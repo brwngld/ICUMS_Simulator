@@ -425,3 +425,47 @@ def test_a_demonstration_record_reload_keeps_the_timeline_single_sourced(db):
     ]  # the reload is the screen the recording is already on: captured once
     record = UcrDeclaration.all_objects.get(pk=saved["id"])
     assert record.demonstration_session_id == world["session"].pk
+
+
+@pytest.mark.django_db
+@frame
+def test_every_navigable_screen_is_approved_for_get(db):
+    """A screen in DEMONSTRATION_NAVIGATION_ACTIONS without GET in the route
+    manifest had its navigation refused inside the capture and silently dropped."""
+    for route in demonstrations.DEMONSTRATION_NAVIGATION_ACTIONS:
+        assert "GET" in demonstrations.DEMONSTRATION_ROUTE_PERMISSIONS.get(route, ()), route
+
+
+@pytest.mark.django_db
+@frame
+@pytest.mark.parametrize("route, code", [
+    ("clearance-workspace", "clearance.opened"),
+    ("consignment-application-create", "consignment.create_form_opened"),
+    ("single-window-search-consignment-application", "consignment.search_opened"),
+])
+def test_clearance_and_consignment_screens_are_captured(db, route, code):
+    world = recording(f"nav-{route[:20]}")
+    client = Client()
+    client.force_login(world["instructor"])
+    bind_client(client, world)
+
+    query = ""
+    if route == "consignment-application-create":
+        # The form is built on an issued UCR; without one the screen redirects.
+        issued = ordinary_ucr(world["instructor"], ucr_no="UCR-NAV-0001", status=UcrDeclaration.Status.SUBMITTED)
+        query = f"?ucr={issued.ucr_no}"
+
+    response = client.get(reverse(route) + query, **FRAME_HEADERS)
+
+    assert response.status_code == 200
+    assert [(event.route_name, event.action_code) for event in events(world)] == [(route, code)]
+
+
+def test_action_codes_are_bounded_by_their_column_not_the_payload_rule():
+    """Longer server-defined codes are storable; text and over-long codes are not."""
+    from hybrid.demonstrations import _SAFE_ACTION_CODE
+
+    for code in demonstrations.DEMONSTRATION_NAVIGATION_ACTIONS.values():
+        assert _SAFE_ACTION_CODE.fullmatch(code), code
+    assert not _SAFE_ACTION_CODE.fullmatch("created a UCR for ACME")
+    assert not _SAFE_ACTION_CODE.fullmatch("a" * 65)

@@ -101,6 +101,12 @@ LIVE_STATES = DemonstrationSession.LIVE_STATES
 #: first character is part of the token alphabet, not free text.
 _SAFE_TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}")
 _SAFE_CODE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,23}")
+#: An event's ``action_code`` is a server-defined constant (the navigation map,
+#: the record services, or the interaction verb allowlist), so it is bounded by
+#: its database column rather than by the payload-value rule above, which
+#: refused ``consignment.create_form_opened`` outright. Same alphabet, so free
+#: text still fails closed.
+_SAFE_ACTION_CODE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}")
 
 
 class DemonstrationError(Exception):
@@ -133,6 +139,11 @@ DEMONSTRATION_ROUTE_PERMISSIONS = {
     "single-window-create-ucr": frozenset({"GET"}),
     "single-window-search-ucr": frozenset({"GET"}),
     "ucr-detail": frozenset({"GET"}),
+    # Navigable screens of DEMONSTRATION_NAVIGATION_ACTIONS: without GET here
+    # their navigation events were refused and silently dropped.
+    "consignment-application-create": frozenset({"GET"}),
+    "single-window-search-consignment-application": frozenset({"GET"}),
+    "clearance-workspace": frozenset({"GET"}),
     "ucr-service-provider-lookup": frozenset({"GET"}),
     "ucr-stakeholder-lookup": frozenset({"GET"}),
     "ucr-save": frozenset({"POST"}),
@@ -1088,7 +1099,7 @@ def _validated(*, event_type, action_code, route_name, record_kind, record_id, p
     """Collapse an event to storable, allowlisted facts. Anything unexpected refuses."""
     if event_type not in DEMONSTRATION_EVENT_PAYLOAD_KEYS:
         raise DemonstrationError("That event type is not approved for demonstrations.", "event_denied", 403)
-    if not isinstance(action_code, str) or not _SAFE_CODE.fullmatch(action_code):
+    if not isinstance(action_code, str) or not _SAFE_ACTION_CODE.fullmatch(action_code):
         raise DemonstrationError("That demonstration action is not approved.", "action_denied", 403)
     if not isinstance(route_name, str) or (route_name and not _SAFE_TOKEN.fullmatch(route_name)):
         raise DemonstrationError("That simulator screen is not approved for demonstrations.", "route_denied", 403)
