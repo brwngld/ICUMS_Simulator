@@ -150,6 +150,18 @@
       return;
     }
 
+    /* [data-press]: a toggle button; inside [data-press-group] only one stays pressed. */
+    var press = t.closest("[data-press]");
+    if (press) {
+      var group = press.closest("[data-press-group]");
+      if (group) {
+        group.querySelectorAll("[data-press]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === press)); });
+      } else {
+        press.setAttribute("aria-pressed", String(press.getAttribute("aria-pressed") !== "true"));
+      }
+      return;
+    }
+
     var demo = t.closest("[data-demo-set]");
     if (demo) {
       var pair = demo.getAttribute("data-demo-set").split(":");

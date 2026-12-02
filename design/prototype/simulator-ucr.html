@@ -24,7 +24,7 @@
     </button>
     <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
     <nav class="sim-menu" aria-label="Service areas">
-      <a href="#">Cargo</a>
+      <a href="cargo-direct-delivery.html">Cargo</a>
       <a href="#">Clearance</a>
       <a href="simulator-ucr.html" aria-current="page">Single Window</a>
       <a href="#" class="is-unbuilt">Agent Management</a>
@@ -50,18 +50,28 @@
         <div class="row row--between"><strong style="font-size:14px">Ama Mensah</strong><a class="icon-btn" href="simulator-portal.html" aria-label="Simulator account settings" style="width:32px;height:32px;color:var(--muted)"><svg class="icon"><use href="#i-cog"></use></svg></a></div>
         <span class="tiny muted">Volta Clearing &amp; Forwarding Ltd</span>
       </section>
-      <p class="nav-label">Registration</p>
-      <a class="nav-link" href="simulator-ucr.html" aria-current="page" style="min-height:38px;font-size:13px;background:var(--sim-50);color:var(--sim-700)">Create UCR</a>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Search UCR</a>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Opt-in / Opt-out</a>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Exporter registration</a>
-      <p class="nav-label">Application</p>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Preparation application</a>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Consignment application</a>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Master application</a>
-      <p class="nav-label">Previous data</p>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Application</a>
-      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Exporter</a>
+      <div class="sim-viewtabs" role="tablist" aria-label="Menu view">
+        <button type="button" role="tab" aria-selected="true" aria-label="All menus"><svg class="icon icon--sm"><use href="#i-grid"></use></svg></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Favourites"><svg class="icon icon--sm"><use href="#i-star"></use></svg></button>
+      </div>
+      <p class="tree-head">Main Navigation · Single Window</p>
+      <nav class="tree" aria-label="Single Window menu">
+        <details open>
+          <summary>Registration</summary>
+          <a href="simulator-ucr.html" aria-current="page">Create UCR</a>
+          <a href="#">Search UCR</a>
+          <a href="#">Opt-in / Opt-out</a>
+          <a href="#">Exporter registration</a>
+        </details>
+        <details><summary>Application</summary><a href="#">Preparation application</a><a href="#">Consignment application</a><a href="#">Master application</a></details>
+        <details><summary>Previous Data</summary><a href="#">Application</a><a href="#">Exporter</a></details>
+      </nav>
+      <div class="nav-spacer"></div>
+      <div style="padding:12px 8px 0;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:2px">
+        <span class="tiny" style="font-weight:600">Training helpdesk</span>
+        <span class="tiny muted">[Helpdesk phone]</span>
+        <span class="tiny muted">[Helpdesk email]</span>
+      </div>
     </aside>
     <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
 
@@ -83,70 +93,70 @@
 
         <section id="s-ucr" class="card form-section" aria-labelledby="h-ucr">
           <h2 id="h-ucr" class="h3" style="font-weight:700">UCR Details</h2>
-          <div class="form-grid">
-            <div class="field"><label class="label" for="u-temp">Temp. No.</label><input class="input" id="u-temp" value="Generated after save" readonly></div>
-            <div class="field"><label class="label" for="u-regime">Regime Type <span class="req">*</span></label><select class="select" id="u-regime"><option>IM, Import</option><option>EX, Export</option></select></div>
-            <label class="checkbox span-2"><input type="checkbox" checked>Display Service Provider</label>
+          <div class="kv">
+            <label class="kv__label" for="u-temp">Temp. No.</label><div class="kv__field kv__field--left"><input class="input" id="u-temp" value="Generated after save" readonly></div>
+            <label class="kv__label" for="u-regime">Regime Type&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="u-regime" style="min-height:38px"><option>IM, Import</option><option>EX, Export</option></select></div>
+            <label class="kv__label" for="u-dsp">Display Service Provider</label><div class="kv__field kv__field--wide"><input type="checkbox" id="u-dsp" checked style="width:20px;height:20px;accent-color:var(--sim)"></div>
           </div>
         </section>
 
         <section id="s-sp" class="card form-section" aria-labelledby="h-sp">
           <div class="row row--between"><h2 id="h-sp" class="h3" style="font-weight:700">Service Provider</h2><span class="small c-success" style="font-weight:600">Complete</span></div>
-          <div class="form-grid">
-            <div class="field"><label class="label" for="sp-dc">Declarant Code</label><input class="input" id="sp-dc" value="CH000184"></div>
-            <div class="field"><label class="label" for="sp-c">Country <span class="req">*</span></label><div class="lookup"><input class="input" id="sp-c" value="GH"><button type="button" class="icon-btn" aria-label="Search service provider country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Service provider country name" value="Ghana" readonly></div></div>
-            <div class="field"><label class="label" for="sp-code">Code</label><input class="input" id="sp-code" value="C0012345678"></div>
-            <div class="field span-2"><label class="label" for="sp-addr">Address <span class="req">*</span></label><textarea class="textarea" id="sp-addr" rows="2">Plot 7, Harbour Road, Tema</textarea></div>
-            <div class="field"><label class="label" for="sp-cn">Contact Name <span class="req">*</span></label><input class="input" id="sp-cn" value="Kofi Mensah"></div>
-            <div class="field"><label class="label" for="sp-tel">Tel. No. <span class="req">*</span></label><input class="input" id="sp-tel" type="tel" value="+233 30 000 0000"></div>
-            <div class="field"><label class="label" for="sp-e1">Approved Email Address 1 <span class="req">*</span></label><input class="input" id="sp-e1" type="email" value="declarations@example.test"></div>
-            <div class="field"><label class="label" for="sp-e2">Approved Email Address 2</label><input class="input" id="sp-e2" type="email"></div>
+          <div class="kv">
+            <label class="kv__label" for="sp-dc">Declarant Code</label><div class="kv__field kv__field--left"><input class="input" id="sp-dc" value="CH000184"></div>
+            <label class="kv__label" for="sp-c">Country&#160;<span class="req">*</span></label><div class="kv__field"><div class="lookup"><input class="input" id="sp-c" value="GH"><button type="button" class="icon-btn" aria-label="Search service provider country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Service provider country name" value="Ghana" readonly></div></div>
+            <label class="kv__label" for="sp-code">Code</label><div class="kv__field kv__field--left"><input class="input" id="sp-code" value="C0012345678"></div>
+            <label class="kv__label" for="sp-addr">Address&#160;<span class="req">*</span></label><div class="kv__field"><textarea class="textarea" id="sp-addr" rows="2" style="min-height:44px">Plot 7, Harbour Road, Tema</textarea></div>
+            <label class="kv__label" for="sp-cn">Contact Name&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="sp-cn" value="Kofi Mensah"></div>
+            <label class="kv__label" for="sp-tel">Tel. No.&#160;<span class="req">*</span></label><div class="kv__field"><input class="input" id="sp-tel" type="tel" value="+233 30 000 0000"></div>
+            <label class="kv__label" for="sp-e1">Approved Email Address 1&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="sp-e1" type="email" value="declarations@example.test"></div>
+            <label class="kv__label" for="sp-e2">Approved Email Address 2</label><div class="kv__field"><input class="input" id="sp-e2" type="email"></div>
           </div>
         </section>
 
         <section id="s-exp" class="card form-section" aria-labelledby="h-exp" style="border-color:var(--error-200)">
           <div class="row row--between row--wrap"><h2 id="h-exp" class="h3" style="font-weight:700">Exporter</h2><label class="checkbox"><input type="checkbox">Same as Declarant</label></div>
-          <div class="form-grid">
-            <div class="field"><label class="label" for="ex-n">Exporter Name <span class="req">*</span></label><input class="input" id="ex-n" value="Volta Agro Exports Ltd"></div>
-            <div class="field"><label class="label" for="ex-c">Country <span class="req">*</span></label><div class="lookup"><input class="input" id="ex-c" value="XX" aria-invalid="true" aria-describedby="ex-c-err"><button type="button" class="icon-btn" aria-label="Search exporter country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Exporter country name" readonly></div><p id="ex-c-err" class="field-error">"XX" isn't a country code. Use the search to pick one.</p></div>
-            <div class="field span-2"><label class="label" for="ex-a">Address <span class="req">*</span></label><textarea class="textarea" id="ex-a" rows="2">14 Riverside Road, Akosombo</textarea></div>
-            <div class="field"><label class="label" for="ex-t">Tel. No. <span class="req">*</span></label><input class="input" id="ex-t" type="tel"></div>
-            <div class="field"><label class="label" for="ex-f">Fax No.</label><input class="input" id="ex-f" type="tel"></div>
-            <div class="field"><label class="label" for="ex-cp">Contact Person <span class="req">*</span></label><input class="input" id="ex-cp"></div>
-            <div class="field"><label class="label" for="ex-cn">Contact No. <span class="req">*</span></label><input class="input" id="ex-cn" type="tel"></div>
-            <div class="field"><label class="label" for="ex-cd">Contact Designation <span class="req">*</span></label><input class="input" id="ex-cd"></div>
+          <div class="kv">
+            <label class="kv__label" for="ex-n">Exporter Name&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="ex-n" value="Volta Agro Exports Ltd"></div>
+            <label class="kv__label" for="ex-c">Country&#160;<span class="req">*</span></label><div class="kv__field kv__field--stack"><div class="lookup"><input class="input" id="ex-c" value="XX" aria-invalid="true" aria-describedby="ex-c-err"><button type="button" class="icon-btn" aria-label="Search exporter country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Exporter country name" readonly></div><p id="ex-c-err" class="field-error">"XX" isn't a country code. Use the search to pick one.</p></div>
+            <label class="kv__label" for="ex-a">Address&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><textarea class="textarea" id="ex-a" rows="2" style="min-height:44px">14 Riverside Road, Akosombo</textarea></div>
+            <label class="kv__label" for="ex-t">Tel. No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="ex-t" type="tel"></div>
+            <label class="kv__label" for="ex-f">Fax No.</label><div class="kv__field"><input class="input" id="ex-f" type="tel"></div>
+            <label class="kv__label" for="ex-cp">Contact Person&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="ex-cp"></div>
+            <label class="kv__label" for="ex-cn">Contact No.&#160;<span class="req">*</span></label><div class="kv__field"><input class="input" id="ex-cn" type="tel"></div>
+            <label class="kv__label" for="ex-cd">Contact Designation&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><input class="input" id="ex-cd"></div>
           </div>
         </section>
 
         <section id="s-imp" class="card form-section" aria-labelledby="h-imp">
           <h2 id="h-imp" class="h3" style="font-weight:700">Importer</h2>
-          <div class="form-grid">
-            <div class="field"><label class="label" for="im-tin">TIN <span class="req">*</span></label><div class="lookup"><input class="input" id="im-tin" style="width:auto;flex:1"><button type="button" class="icon-btn" aria-label="Search importer by TIN"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
-            <div class="field"><label class="label" for="im-c">Country <span class="req">*</span></label><div class="lookup"><input class="input" id="im-c"><button type="button" class="icon-btn" aria-label="Search importer country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Importer country name" readonly></div></div>
-            <div class="field span-2"><label class="label" for="im-a">Address <span class="req">*</span></label><textarea class="textarea" id="im-a" rows="2"></textarea></div>
-            <div class="field"><label class="label" for="im-t">Tel. No. <span class="req">*</span></label><input class="input" id="im-t" type="tel"></div>
-            <div class="field"><label class="label" for="im-f">Fax No.</label><input class="input" id="im-f" type="tel"></div>
-            <div class="field"><label class="label" for="im-cp">Contact Person <span class="req">*</span></label><input class="input" id="im-cp"></div>
-            <div class="field"><label class="label" for="im-cn">Contact No. <span class="req">*</span></label><input class="input" id="im-cn" type="tel"></div>
-            <div class="field"><label class="label" for="im-cd">Contact Designation <span class="req">*</span></label><input class="input" id="im-cd"></div>
+          <div class="kv">
+            <label class="kv__label" for="im-tin">TIN&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="im-tin"><button type="button" aria-label="Search importer by TIN"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
+            <label class="kv__label" for="im-c">Country&#160;<span class="req">*</span></label><div class="kv__field"><div class="lookup"><input class="input" id="im-c"><button type="button" class="icon-btn" aria-label="Search importer country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Importer country name" readonly></div></div>
+            <label class="kv__label" for="im-a">Address&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><textarea class="textarea" id="im-a" rows="2" style="min-height:44px"></textarea></div>
+            <label class="kv__label" for="im-t">Tel. No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="im-t" type="tel"></div>
+            <label class="kv__label" for="im-f">Fax No.</label><div class="kv__field"><input class="input" id="im-f" type="tel"></div>
+            <label class="kv__label" for="im-cp">Contact Person&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="im-cp"></div>
+            <label class="kv__label" for="im-cn">Contact No.&#160;<span class="req">*</span></label><div class="kv__field"><input class="input" id="im-cn" type="tel"></div>
+            <label class="kv__label" for="im-cd">Contact Designation&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><input class="input" id="im-cd"></div>
           </div>
         </section>
 
         <section id="s-con" class="card form-section" aria-labelledby="h-con">
           <h2 id="h-con" class="h3" style="font-weight:700">Consignment Details</h2>
-          <div class="form-grid">
-            <div class="field span-2"><label class="label" for="cd-g">General Goods Description <span class="req">*</span></label><textarea class="textarea" id="cd-g" rows="2"></textarea></div>
-            <div class="field"><label class="label" for="cd-o">Country of Origin <span class="req">*</span></label><div class="lookup"><input class="input" id="cd-o"><button type="button" class="icon-btn" aria-label="Search country of origin"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Country of origin name" readonly></div></div>
-            <div class="field"><label class="label" for="cd-d">Country of Destination <span class="req">*</span></label><div class="lookup"><input class="input" id="cd-d"><button type="button" class="icon-btn" aria-label="Search country of destination"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Country of destination name" readonly></div></div>
-            <div class="field"><label class="label" for="cd-t">Transport Mode <span class="req">*</span></label><select class="select" id="cd-t"><option>-- Select One --</option><option>Sea</option><option>Air</option><option>Road</option></select></div>
-            <div class="field"><label class="label" for="cd-r">User Reference No.</label><input class="input" id="cd-r"></div>
-            <div class="field span-2"><label class="label" for="cd-e">UCR Email Distribution</label><input class="input" id="cd-e" type="email" placeholder="Additional email addresses, separated by commas"></div>
+          <div class="kv">
+            <label class="kv__label" for="cd-g">General Goods Description&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><textarea class="textarea" id="cd-g" rows="2" style="min-height:44px"></textarea></div>
+            <label class="kv__label" for="cd-o">Country of Origin&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="lookup"><input class="input" id="cd-o"><button type="button" class="icon-btn" aria-label="Search country of origin"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Country of origin name" readonly></div></div>
+            <label class="kv__label" for="cd-d">Country of Destination&#160;<span class="req">*</span></label><div class="kv__field"><div class="lookup"><input class="input" id="cd-d"><button type="button" class="icon-btn" aria-label="Search country of destination"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Country of destination name" readonly></div></div>
+            <label class="kv__label" for="cd-t">Transport Mode&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><select class="select" id="cd-t" style="min-height:38px"><option>-- Select One --</option><option>Sea</option><option>Air</option><option>Road</option></select></div>
+            <label class="kv__label" for="cd-r">User Reference No.</label><div class="kv__field"><input class="input" id="cd-r"></div>
+            <label class="kv__label" for="cd-e">UCR Email Distribution</label><div class="kv__field kv__field--wide"><input class="input" id="cd-e" type="email" placeholder="Additional email addresses, separated by commas"></div>
           </div>
         </section>
 
         <section id="s-doc" class="card card--flush" aria-labelledby="h-doc">
           <div class="row row--between" style="padding:16px 18px"><h2 id="h-doc" class="h3" style="font-weight:700">eDocuments Details</h2><button type="button" class="btn btn--secondary" style="min-height:38px">Add</button></div>
-          <div class="table-wrap" style="display:block">
+          <div class="table-wrap">
             <table class="table" style="min-width:640px">
               <thead><tr><th scope="col">No.</th><th scope="col">Document Type</th><th scope="col">Reference No.</th><th scope="col">Attached File</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
               <tbody><tr><td colspan="5" class="small muted" style="text-align:center">No documents yet. Use Add to attach the commercial invoice and bill of lading.</td></tr></tbody>

@@ -110,19 +110,21 @@
           <div class="stack" style="padding:20px;gap:18px">
             <div class="form-section">
               <h2 class="h3" style="font-weight:700">UCR Details</h2>
-              <div class="form-grid">
-                <div class="field"><label class="label" for="w-temp">Temp. No.</label><input class="input" id="w-temp" value="Generated after save" readonly></div>
-                <div class="field"><label class="label" for="w-regime">Regime Type <span class="req">*</span></label><select class="select" id="w-regime"><option>IM, Import</option></select></div>
+              <div class="kv">
+                <label class="kv__label" for="w-temp">Temp. No.</label><div class="kv__field kv__field--left"><input class="input" id="w-temp" value="Generated after save" readonly></div>
+                <label class="kv__label" for="w-regime">Regime Type&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="w-regime" style="min-height:38px"><option>IM, Import</option></select></div>
               </div>
             </div>
             <div class="form-section">
               <h2 class="h3" style="font-weight:700">Exporter</h2>
-              <div class="form-grid">
-                <div class="field highlight-field"><span class="tag">Step 3</span><label class="label" for="w-exp" style="color:var(--primary-700)">Exporter Name <span class="req">*</span></label><input class="input" id="w-exp" placeholder="Type the seller's name" style="border:1.5px solid var(--primary)"></div>
-                <div class="field"><label class="label" for="w-ctry">Country <span class="req">*</span></label><div class="lookup"><input class="input" id="w-ctry"><button type="button" class="icon-btn" aria-label="Search exporter country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Exporter country name" readonly></div></div>
-                <div class="field span-2"><label class="label" for="w-addr">Address <span class="req">*</span></label><textarea class="textarea" id="w-addr" rows="2"></textarea></div>
-                <div class="field"><label class="label" for="w-tel">Tel. No. <span class="req">*</span></label><input class="input" id="w-tel" type="tel"></div>
-                <div class="field"><label class="label" for="w-cp">Contact Person <span class="req">*</span></label><input class="input" id="w-cp"></div>
+              <div class="kv">
+                <label class="kv__label kv__label--hl" for="w-exp">Exporter Name&#160;<span class="req">*</span></label><div class="kv__field kv__field--left kv__field--hl"><span class="tag">Step 3</span><input class="input" id="w-exp" placeholder="Type the seller's name"></div>
+                <label class="kv__label" for="w-ctry">Country&#160;<span class="req">*</span></label><div class="kv__field"><div class="lookup"><input class="input" id="w-ctry"><button type="button" class="icon-btn" aria-label="Search exporter country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Exporter country name" readonly></div></div>
+                <label class="kv__label" for="w-addr">Address&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><textarea class="textarea" id="w-addr" rows="2" style="min-height:44px"></textarea></div>
+                <label class="kv__label" for="w-tel">Tel. No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="w-tel" type="tel"></div>
+                <label class="kv__label" for="w-fax">Fax No.</label><div class="kv__field"><input class="input" id="w-fax" type="tel"></div>
+                <label class="kv__label" for="w-cp">Contact Person&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="w-cp"></div>
+                <label class="kv__label" for="w-cn">Contact No.&#160;<span class="req">*</span></label><div class="kv__field"><input class="input" id="w-cn" type="tel"></div>
               </div>
             </div>
             <p class="small c-subtle">Importer, Consignment Details and eDocuments continue below… (full form to come)</p>

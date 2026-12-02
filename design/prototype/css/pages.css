@@ -171,7 +171,7 @@
 .table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: var(--fs-14); }
 .table th { padding: 12px 16px; text-align: left; font-size: var(--fs-13); font-weight: 600; color: var(--muted); }
 .table td { padding: 14px 16px; border-top: 1px solid var(--line-soft); vertical-align: top; }
-@media (max-width: 767px) { .table-wrap { display: none; } }
+@media (max-width: 767px) { .table-wrap--cards-on-phone { display: none; } }
 .student-cards { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 768px) { .student-cards { display: none; } }
 
@@ -187,6 +187,76 @@
 @media (min-width: 768px) { .actionbar { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px clamp(16px, 3vw, 32px); } .actionbar__btns { display: flex; } }
 .checkbox { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-14); }
 .checkbox input { width: 20px; height: 20px; accent-color: var(--sim); }
+
+/* ---------- Simulator service screens (Cargo, Clearance…) ---------- */
+/* The sidebar is app chrome: same indigo band and item style as the portal's
+   Guide Navigation. Teal belongs to the simulator content only. */
+.tree-head { margin: 14px 4px 6px; padding: 8px; border-radius: var(--r-8); background: var(--primary-50); font-size: var(--fs-12); font-weight: 700; color: var(--primary-700); }
+.tree details { margin: 0 4px; }
+.tree summary { min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 8px; border-radius: var(--r-8); font-size: var(--fs-13); font-weight: 500; color: var(--text); cursor: pointer; list-style: none; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary::after { content: "›"; color: var(--faint); transition: transform .15s; }
+.tree details[open] > summary::after { transform: rotate(90deg); }
+.tree summary:hover { background: var(--surface-2); }
+.tree details details { margin: 0 0 0 10px; }
+.tree a { min-height: 34px; display: flex; align-items: center; margin-left: 18px; padding: 0 8px; border-radius: var(--r-8); font-size: var(--fs-13); color: var(--text); text-decoration: none; }
+.tree a:hover { background: var(--surface-2); }
+.tree a[aria-current="page"] { background: var(--primary-50); color: var(--primary-700); font-weight: 600; }
+.tree details[open] > summary { color: var(--ink); }
+
+.page-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.page-bar__title { display: flex; align-items: center; gap: 6px; }
+.fav-btn { width: 36px; height: 36px; border: 0; border-radius: var(--r-8); background: transparent; color: var(--faint); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.fav-btn[aria-pressed="true"] { color: #D97706; }
+.fav-btn[aria-pressed="true"] .icon { fill: currentColor; }
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-12); color: var(--subtle); }
+.crumbs li + li::before { content: "›"; margin-right: 4px; color: var(--faint); }
+.crumbs a { color: var(--subtle); text-decoration: none; }
+.crumbs [aria-current="page"] { color: var(--sim-700); font-weight: 600; }
+
+.sec-title { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); font-weight: 700; }
+.sec-title::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--sim); }
+.date-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.date-range .input { width: auto; flex: 1 1 120px; min-width: 0; max-width: 180px; }
+.presets { display: flex; gap: 4px; flex-wrap: wrap; }
+.presets button { min-height: 36px; min-width: 40px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-8); background: var(--surface); font-size: var(--fs-12); font-weight: 600; color: var(--text); cursor: pointer; }
+.presets button[aria-pressed="true"] { background: var(--sim-50); border-color: var(--sim-200); color: var(--sim-700); }
+.btn-row { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.empty-row td { text-align: center; color: var(--subtle); padding: 22px 16px; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--line-soft); font-size: var(--fs-13); color: var(--muted); }
+.pager__nav { display: flex; gap: 4px; }
+.pager__nav button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: var(--r-8); background: var(--surface); color: var(--subtle); display: inline-flex; align-items: center; justify-content: center; }
+.pager__nav button:disabled { opacity: .5; }
+.pager select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r-8); background: var(--surface); }
+.input-search { display: flex; }
+.input-search .input { border-radius: var(--r-8) 0 0 var(--r-8); }
+.input-search button { width: 46px; flex: none; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 var(--r-8) var(--r-8) 0; background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* Label-beside-field grid (simulator forms, as in ICUMS): label | field | label | field.
+   Phone keeps label and field on one row: label | field. */
+.kv { display: grid; grid-template-columns: minmax(96px, 120px) minmax(0, 1fr); border: 1px solid var(--line); border-radius: var(--r-10); overflow: hidden; background: var(--surface); }
+/* Every cell draws its bottom border and overlaps the next by 1px; the grid's
+   overflow clips the last row's border, whatever the row pattern. */
+.kv__label, .kv__field { border-bottom: 1px solid var(--line-soft); margin-bottom: -1px; display: flex; align-items: center; min-height: 52px; }
+.kv__label { padding: 6px 10px; background: var(--surface-2); border-right: 1px solid var(--line-soft); font-size: var(--fs-12); font-weight: 600; color: var(--text); line-height: 1.3; }
+.kv__field { padding: 6px 10px; min-width: 0; }
+.kv__field .input, .kv__field .textarea { min-height: 40px; font-size: 15px; }
+.kv__field .input[readonly] { background: var(--surface-2); }
+.kv__field .date-range { width: 100%; }
+.kv__field .lookup { width: 100%; }
+.kv__field--stack { flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; }
+/* The field a lesson step points at */
+.kv__label--hl { background: var(--primary-50); color: var(--primary-700); }
+.kv__field--hl { position: relative; background: var(--primary-50); box-shadow: inset 0 0 0 2px var(--primary); }
+.kv__field--hl .input { border: 1.5px solid var(--primary); }
+.kv__field--hl .tag { position: absolute; top: 2px; right: 8px; padding: 1px 8px; border-radius: var(--r-pill); background: var(--primary); color: #fff; font-size: 11px; font-weight: 700; }
+@media (min-width: 768px) {
+  .kv { grid-template-columns: 130px minmax(0, 1fr) 130px minmax(0, 1fr); }
+  .kv__field--left { border-right: 1px solid var(--line-soft); }
+  .kv__field--wide { grid-column: span 3; }
+  .kv__label { font-size: var(--fs-13); }
+  .kv__field .input, .kv__field .textarea { font-size: var(--fs-14); min-height: 38px; }
+}
 
 /* ---------- Foundations ---------- */
 .swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
