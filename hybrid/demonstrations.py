@@ -31,6 +31,7 @@ sequence counter moves with a conditional update that both engines enforce, and
 the unique constraints on ``(session, sequence)`` and
 ``(session, idempotency_key)`` are the final guard.
 """
+import functools
 import logging
 import re
 import time
@@ -161,8 +162,9 @@ DEMONSTRATION_ROUTE_PERMISSIONS = {
     "boe-idf-lookup": frozenset({"GET"}),
 }
 
-#: Approved ``action_code`` per navigable route. A route absent here is allowed
-#: but produces no event, rather than inventing a code for it.
+#: Named ``action_code`` per navigable route. Routes the conversion knows by a
+#: procedure-specific code are listed here; every other simulator screen is
+#: recorded under :data:`SCREEN_OPENED_ACTION` (see :func:`navigation_action_for`).
 DEMONSTRATION_NAVIGATION_ACTIONS = {
     "simulator-portal": "portal.opened",
     "single-window-overview": "single_window.opened",
@@ -173,6 +175,47 @@ DEMONSTRATION_NAVIGATION_ACTIONS = {
     "single-window-search-consignment-application": "consignment.search_opened",
     "clearance-workspace": "clearance.opened",
 }
+
+#: The navigation code of a simulator screen without a named code above.
+SCREEN_OPENED_ACTION = "screen.opened"
+
+#: URL prefixes (inside ``scenarios.urls``) of the simulator's service areas —
+#: the same areas the studio frame may browse.
+SIMULATOR_SCREEN_PREFIXES = ("portal/", "cargo/", "clearance/", "single-window/")
+
+
+@functools.lru_cache(maxsize=None)
+def simulator_screen_routes():
+    """Every named route in the simulator's service areas.
+
+    Derived from the URLconf, so a screen added to the simulator is recorded
+    without anyone remembering to list it. Lookups, saves and downloads share
+    these prefixes but are never recorded as screens: the frame capture only
+    considers a GET answered with a rendered HTML page.
+    """
+    from scenarios import urls as scenario_urls
+
+    # A route the manifest approves only for writing (a save, a submit) is an
+    # action, never a screen, even though it shares its area's prefix.
+    write_only = {
+        name for name, methods in DEMONSTRATION_ROUTE_PERMISSIONS.items() if "GET" not in methods
+    }
+    return frozenset(
+        pattern.name
+        for pattern in scenario_urls.urlpatterns
+        if pattern.name
+        and pattern.name not in write_only
+        and str(pattern.pattern).startswith(SIMULATOR_SCREEN_PREFIXES)
+    )
+
+
+def navigation_action_for(route_name):
+    """The navigation code for ``route_name``, or ``None`` when it is not a simulator screen."""
+    if route_name in DEMONSTRATION_NAVIGATION_ACTIONS:
+        return DEMONSTRATION_NAVIGATION_ACTIONS[route_name]
+    if route_name in simulator_screen_routes():
+        return SCREEN_OPENED_ACTION
+    return None
 
 #: Payload keys per event type, and nothing else. ``selection`` is still not a
 #: declared event type: field-level keystroke capture remains a later stage. The
@@ -192,8 +235,15 @@ DEMONSTRATION_EVENT_PAYLOAD_KEYS = {
     # Stage A: universal interaction capture. ``control_id`` is the recorder's
     # stable semantic identity for the control; ``label`` and ``selection`` are
     # bounded visible text (a name or a chosen option), never a field value.
+    #
+    # Demonstrations are instructor-made with fictional training data, and the
+    # guide a recording becomes must show what goes in each field, so an
+    # interaction also carries the ``value`` a field was left with, the
+    # ``section`` it sits in, and its ``source`` when the page (a lookup pick,
+    # a calculation) filled it rather than the instructor. Learners never run
+    # the recorder, so their activity stays value-free by construction.
     DemonstrationEvent.EventType.INTERACTION: frozenset({
-        "control_kind", "control_id", "label", "selection",
+        "control_kind", "control_id", "label", "selection", "value", "section", "source",
     }),
 }
 
@@ -205,13 +255,17 @@ DEMONSTRATION_INTERACTION_ACTIONS = frozenset({
     "toggle",    # a checkbox or radio state change
     "complete",  # a text control left with its value unrecorded
     "submit",    # an attempted form submission
+    "pick",      # a row chosen from a lookup list or result table
 })
 
 #: Stage A: control kinds an interaction may name. Codes, not free text — the
 #: same fail-closed shape every other stored value obeys.
 DEMONSTRATION_INTERACTION_KINDS = frozenset({
-    "button", "link", "select", "checkbox", "radio", "input", "search", "textarea", "form",
+    "button", "link", "select", "checkbox", "radio", "input", "search", "textarea", "form", "row",
 })
+
+#: Where a recorded field value came from when the instructor did not type it.
+DEMONSTRATION_INTERACTION_SOURCES = frozenset({"lookup", "script"})
 
 #: Stage A: one interaction batch's ceiling. A recorder flushes well under it;
 #: anything larger is a client defect, not a bigger net.
@@ -220,6 +274,10 @@ INTERACTION_BATCH_LIMIT = 40
 #: Stage A: the longest bounded text an interaction payload may carry — a
 #: control identity (which may be a structural path) or a visible label.
 INTERACTION_TEXT_LIMIT = 120
+
+#: The longest field value an interaction may carry (an address, a goods
+#: description). Bounded like every other stored text.
+INTERACTION_VALUE_LIMIT = 500
 
 #: Outcomes a recording may report. Anything else — including a validation
 #: message — is refused, so no server-generated text can reach a payload. The
@@ -836,16 +894,18 @@ def _delete_demonstration_records(session):
 
 def append_navigation_event(request, *, route_name, idempotency_key=None, result_status="opened"):
     """One approved screen reached inside the bound recording."""
-    if route_name not in DEMONSTRATION_NAVIGATION_ACTIONS:
+    action_code = navigation_action_for(route_name)
+    if action_code is None:
         raise DemonstrationError(
             "This simulator screen is not part of the approved demonstration workflow.", "route_denied", 403
         )
-    assert_route_authorized(route_name, "GET")
+    if route_name in DEMONSTRATION_NAVIGATION_ACTIONS:
+        assert_route_authorized(route_name, "GET")
     session = require_bound_session(request, require_recording=True)
     return _append(
         session,
         event_type=DemonstrationEvent.EventType.NAVIGATION,
-        action_code=DEMONSTRATION_NAVIGATION_ACTIONS[route_name],
+        action_code=action_code,
         route_name=route_name,
         payload={"result_status": _result_status(result_status)},
         idempotency_key=idempotency_key,
@@ -917,7 +977,7 @@ def _route_name_known(name):
     return False
 
 
-def _interaction_text(value, *, field):
+def _interaction_text(value, *, field, limit=None):
     """Bounded, single-line, control-character-free text — or a refusal.
 
     This is the one widening interaction events allow over the codes-only rule:
@@ -931,9 +991,31 @@ def _interaction_text(value, *, field):
     if not isinstance(value, str):
         raise DemonstrationError(f"The {field} of an interaction must be text.", "payload_rejected", 400)
     text = "".join(character for character in " ".join(value.split()) if character >= " " and character != "\x7f")
-    if len(text) > INTERACTION_TEXT_LIMIT:
-        text = text[:INTERACTION_TEXT_LIMIT]
+    limit = limit or INTERACTION_TEXT_LIMIT
+    if len(text) > limit:
+        text = text[:limit]
     return text
+
+
+def _interaction_payload(kind, raw):
+    """The storable payload of one interaction: identity, bounded text, value."""
+    control_id = _interaction_text(raw.get("control_id"), field="control_id")
+    if not control_id:
+        raise DemonstrationError("An interaction must carry its control's identity.", "payload_rejected", 400)
+    payload = {"control_kind": kind, "control_id": control_id}
+    for key in ("label", "selection", "section"):
+        text = _interaction_text(raw.get(key), field=key)
+        if text:
+            payload[key] = text
+    value = _interaction_text(raw.get("value"), field="value", limit=INTERACTION_VALUE_LIMIT)
+    if value:
+        payload["value"] = value
+    source = raw.get("source") or ""
+    if source:
+        if source not in DEMONSTRATION_INTERACTION_SOURCES:
+            raise DemonstrationError("That value source is not approved for demonstrations.", "payload_rejected", 400)
+        payload["source"] = source
+    return payload
 
 
 def _prepared_interaction(raw):
@@ -946,19 +1028,10 @@ def _prepared_interaction(raw):
     kind = raw.get("control_kind")
     if kind not in DEMONSTRATION_INTERACTION_KINDS:
         raise DemonstrationError("That control kind is not approved for demonstrations.", "payload_rejected", 400)
-    control_id = _interaction_text(raw.get("control_id"), field="control_id")
-    if not control_id:
-        raise DemonstrationError("An interaction must carry its control's identity.", "payload_rejected", 400)
+    payload = _interaction_payload(kind, raw)
     route_name = raw.get("route_name") or ""
     if route_name and (not isinstance(route_name, str) or not _SAFE_TOKEN.fullmatch(route_name) or not _route_name_known(route_name)):
         raise DemonstrationError("That simulator screen is not approved for demonstrations.", "route_denied", 403)
-    payload = {"control_kind": kind, "control_id": control_id}
-    label = _interaction_text(raw.get("label"), field="label")
-    if label:
-        payload["label"] = label
-    selection = _interaction_text(raw.get("selection"), field="selection")
-    if selection:
-        payload["selection"] = selection
     return {
         "action_code": action,
         "route_name": route_name,
@@ -1138,14 +1211,7 @@ def _sanitized_payload(event_type, payload):
         kind = payload.get("control_kind")
         if kind not in DEMONSTRATION_INTERACTION_KINDS:
             raise DemonstrationError("That control kind is not approved for demonstrations.", "payload_rejected", 400)
-        clean = {"control_kind": kind, "control_id": _interaction_text(payload.get("control_id"), field="control_id")}
-        label = _interaction_text(payload.get("label"), field="label")
-        if label:
-            clean["label"] = label
-        selection = _interaction_text(payload.get("selection"), field="selection")
-        if selection:
-            clean["selection"] = selection
-        return clean
+        return _interaction_payload(kind, payload)
     clean = {}
     for key, value in payload.items():
         if key == "changed_fields":

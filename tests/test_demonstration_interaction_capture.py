@@ -473,3 +473,70 @@ def test_without_the_flag_even_a_recording_browser_gets_no_recorder(db):
 
     assert response.status_code == 200
     assert 'id="demonstration-recorder"' not in response.content.decode()
+
+
+# --- Values, sections, sources and lookup picks --------------------------------
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_demonstration_records_field_values_sections_and_their_source(db):
+    """Demonstration data is fictional and the guide must show it, so a field
+    event carries the value it was left with, the section it sits in, and —
+    when the page filled it — where the value came from."""
+    world = recording("ix-values")
+    client = bound_client(world)
+
+    response = post_batch(client, [
+        interaction_event("complete", "sem:input:Exporter › TIN/NID", kind="input",
+                          label="TIN/NID", section="Exporter", value="C0012345678"),
+        interaction_event("pick", "#ucr-country-dialog row", kind="row",
+                          label="Country Code", selection="3 · AF · Afghanistan · Country Code"),
+        interaction_event("complete", "#ucr-exporter-country", kind="input",
+                          label="Country", section="Exporter", value="AF", source="lookup"),
+        interaction_event("complete", "#app-cif", kind="input", label="CIF", value="2,950.00", source="script"),
+    ])
+
+    assert response.status_code == 200
+    captured = events(world)
+    assert [event.action_code for event in captured] == ["complete", "pick", "complete", "complete"]
+    assert captured[0].payload == {
+        "control_kind": "input", "control_id": "sem:input:Exporter › TIN/NID",
+        "label": "TIN/NID", "section": "Exporter", "value": "C0012345678",
+    }
+    assert captured[1].payload["control_kind"] == "row"
+    assert captured[1].payload["selection"] == "3 · AF · Afghanistan · Country Code"
+    assert captured[2].payload["source"] == "lookup"
+    assert captured[3].payload["source"] == "script"
+
+
+@pytest.mark.django_db
+@enabled
+def test_field_values_are_bounded_single_line_text(db):
+    world = recording("ix-value-bound")
+    client = bound_client(world)
+
+    response = post_batch(client, [
+        interaction_event("complete", "#address", kind="textarea", value="12 Harbour Rd\n\tTema"),
+        interaction_event("complete", "#notes", kind="textarea", value="N" * 2000),
+    ])
+
+    assert response.status_code == 200
+    captured = events(world)
+    assert captured[0].payload["value"] == "12 Harbour Rd Tema"
+    assert len(captured[1].payload["value"]) == demonstrations.INTERACTION_VALUE_LIMIT
+
+
+@pytest.mark.django_db
+@enabled
+def test_an_unapproved_value_source_refuses_the_batch(db):
+    world = recording("ix-source")
+    client = bound_client(world)
+
+    response = post_batch(client, [
+        interaction_event("complete", "#a", kind="input", value="x"),
+        interaction_event("complete", "#b", kind="input", value="y", source="clipboard"),
+    ])
+
+    assert response.status_code == 400
+    assert events(world) == []

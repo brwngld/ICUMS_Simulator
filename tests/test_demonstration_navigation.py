@@ -469,3 +469,35 @@ def test_action_codes_are_bounded_by_their_column_not_the_payload_rule():
         assert _SAFE_ACTION_CODE.fullmatch(code), code
     assert not _SAFE_ACTION_CODE.fullmatch("created a UCR for ACME")
     assert not _SAFE_ACTION_CODE.fullmatch("a" * 65)
+
+
+@pytest.mark.django_db
+@frame
+def test_every_simulator_screen_records_its_opening(db):
+    """Screens without a procedure-specific code are recorded as
+    ``screen.opened``: a new simulator screen needs no list to be recorded."""
+    world = recording("nav-any-screen")
+    client = Client()
+    client.force_login(world["instructor"])
+    bind_client(client, world)
+
+    assert screen(client, "cargo-direct-delivery").status_code == 200
+    assert screen(client, "search-boe-declaration").status_code == 200
+    assert screen(client, "single-window-create-opt-in-out").status_code == 200
+
+    assert [(event.route_name, event.action_code) for event in events(world)] == [
+        ("cargo-direct-delivery", "screen.opened"),
+        ("search-boe-declaration", "screen.opened"),
+        ("single-window-create-opt-in-out", "screen.opened"),
+    ]
+
+
+def test_screens_are_derived_from_the_simulator_areas_without_write_routes():
+    routes = demonstrations.simulator_screen_routes()
+
+    assert {"cargo-direct-delivery", "clearance-workspace", "single-window-create-opt-in-out", "simulator-portal"} <= routes
+    # Saves and submits share the area prefixes but are actions, not screens.
+    assert not routes & {"ucr-save", "ucr-submit", "boe-submit", "application-save"}
+    # Outside the service areas.
+    assert not routes & {"simulator-more-information", "practice-desk", "scenario-list"}
+    assert demonstrations.navigation_action_for("simulator-more-information") is None

@@ -215,7 +215,7 @@ that do not set them.
   {% if demonstration_recording %}
   {# Served only when the server resolved this browser's binding to a live recording; the recorder never reads the CSRF cookie. #}
   <script id="demonstration-recorder" defer
-          src="{% static 'js/demonstration-recorder.js' %}?v=20261109-1"
+          src="{% static 'js/demonstration-recorder.js' %}?v=20261202-1"
           data-endpoint="{% url 'hybrid-demonstration-interactions' %}"
           data-csrf="{{ csrf_token }}"
           data-route="{{ request.resolver_match.url_name }}"></script>

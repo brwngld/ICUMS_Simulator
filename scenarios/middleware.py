@@ -47,7 +47,7 @@ class DemonstrationFrameSafetyMiddleware:
     instructor document loaded as an iframe may browse only the approved
     simulator route families and may issue only safe document reads.  On top of
     that boundary sits one best-effort side channel: when a 200 HTML document
-    GET names a screen in ``DEMONSTRATION_NAVIGATION_ACTIONS`` and the browser
+    GET names a simulator screen (``navigation_action_for``) and the browser
     holds a live recording, the screen is appended to that recording's
     timeline.  Capture is metadata about the demonstration, never a write to
     simulator content, and it can never alter the response — see
@@ -118,8 +118,9 @@ def _capture_frame_navigation(request, response):
 
     - the response must be a rendered HTML page (a lookup's JSON, a 404 or a
       redirect is not a screen the demonstration visited);
-    - the resolved route name must be in ``DEMONSTRATION_NAVIGATION_ACTIONS``
-      (the manifest's page set — approved-but-non-page routes never record);
+    - the resolved route name must be a simulator screen
+      (``navigation_action_for``: the named codes plus every route in the
+      service areas; non-page routes never answer with HTML, so never record);
     - ``DEMONSTRATION_RECORDING_ENABLED`` must be on;
     - the browser's server-side binding must resolve to the request user's own
       ``recording`` session — the same resolution every control uses, so a
@@ -142,7 +143,7 @@ def _capture_frame_navigation(request, response):
     route = getattr(match, "url_name", None) if match is not None else None
     from hybrid import demonstrations
 
-    if route not in demonstrations.DEMONSTRATION_NAVIGATION_ACTIONS:
+    if demonstrations.navigation_action_for(route) is None:
         return
     if not demonstrations.recording_enabled():
         return
