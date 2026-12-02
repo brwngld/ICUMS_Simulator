@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator portal · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-portal="signed-in" data-provider="assigned">
+<div class="sim-shell">
+
+  <header class="sim-top">
+    <a class="sim-logo" href="index.html">
+      <span class="sim-logo__mark">CTS</span>
+      <span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:14px">Customs</strong><small style="font-size:11px;color:var(--muted)">Training Simulator</small></span>
+    </a>
+    <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="sim-nav" aria-expanded="true" aria-label="Collapse sidebar" style="margin-left:6px">
+      <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+    </button>
+    <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
+
+    <nav class="sim-menu" aria-label="Service areas" data-when="portal:signed-in">
+      <a href="#" aria-current="page">Cargo</a>
+      <a href="#">Clearance</a>
+      <a href="simulator-ucr.html">Single Window</a>
+      <a href="#" class="is-unbuilt">Agent Management</a>
+      <a href="#" class="is-unbuilt">e-Docs</a>
+      <a href="#" class="is-unbuilt">Post Clearance Audit</a>
+      <a href="#" class="is-unbuilt">AEO</a>
+      <a href="#">More Information</a>
+      <a href="#" class="is-unbuilt">DW Service</a>
+    </nav>
+    <nav class="sim-menu" aria-label="Public" data-when="portal:not-in">
+      <a href="#">More Information</a>
+    </nav>
+
+    <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+
+    <div class="sim-tools" data-when="portal:signed-in">
+      <span class="session hide-sm"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>29:52<button type="button">Reset</button></span>
+      <button type="button" class="icon-btn" aria-label="Simulator alerts, 10 unread"><svg class="icon"><use href="#i-bell"></use></svg><span class="count-badge" aria-hidden="true">10</span></button>
+      <button type="button" class="icon-btn hide-sm" aria-label="Share"><svg class="icon"><use href="#i-share"></use></svg></button>
+      <button type="button" class="sim-logout" data-demo-set="portal:signed-out"><svg class="icon icon--sm"><use href="#i-logout"></use></svg><span class="hide-sm">Logout</span></button>
+    </div>
+  </header>
+  <p class="sim-notice-row">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</p>
+
+  <div class="sim-body">
+    <aside id="sim-nav" class="sidebar" aria-label="Simulator">
+      <div class="row" style="justify-content:flex-end"><button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+
+      <section class="sim-login" aria-label="Simulator sign in" data-when="portal:signed-out">
+        <button type="button" class="btn btn--primary btn--block" data-demo-set="portal:signing-in">Login</button>
+        <a href="#" class="small muted" style="text-decoration:none;min-height:32px;display:inline-flex;align-items:center">Forgot Password?</a>
+        <div class="row"><a href="#" class="tiny" style="font-weight:600;text-decoration:none">Request Account</a><a href="#" class="tiny" style="font-weight:600;text-decoration:none">How-to</a></div>
+      </section>
+
+      <form class="sim-signin" aria-label="Simulator sign in" data-when="portal:signing-in" onsubmit="return false">
+        <p class="small" style="font-weight:700">Sign in with your simulator access</p>
+        <div class="field"><label class="label" for="sim-id">Simulator ID</label><input class="input" id="sim-id" value="AM-0412" autocomplete="username"></div>
+        <div class="field"><label class="label" for="sim-pw">Password</label><input class="input" id="sim-pw" type="password" value="training" autocomplete="current-password"></div>
+        <button type="button" class="btn btn--primary btn--block" data-demo-set="portal:signed-in">Sign in</button>
+        <button type="button" class="btn btn--quiet btn--block" data-demo-set="portal:signed-out" style="min-height:32px;color:var(--muted)">Cancel</button>
+        <p class="tiny muted">Your instructor issues simulator access. It is separate from your learning account.</p>
+      </form>
+
+      <section class="sim-account" aria-label="Simulator account" data-when="portal:signed-in">
+        <div class="row row--between">
+          <strong class="small" style="font-size:14px">Ama Mensah</strong>
+          <a class="icon-btn" href="simulator-portal.html" aria-label="Simulator account settings" style="width:32px;height:32px;color:var(--muted)"><svg class="icon"><use href="#i-cog"></use></svg></a>
+        </div>
+        <span class="tiny muted" data-when="provider:assigned">Volta Clearing &amp; Forwarding Ltd</span>
+        <span class="tiny c-warn" data-when="provider:missing">No service provider assigned yet</span>
+      </section>
+
+      <div class="sim-viewtabs" role="tablist" aria-label="Menu view">
+        <button type="button" role="tab" aria-selected="true" aria-label="All menus"><svg class="icon icon--sm"><use href="#i-grid"></use></svg></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Favourites"><svg class="icon icon--sm"><use href="#i-star"></use></svg></button>
+      </div>
+
+      <p class="nav-label">Smuggling</p>
+      <a class="sim-link" href="#"><svg class="icon"><use href="#i-flag"></use></svg>Smuggling Report</a>
+      <p class="nav-label">Videos</p>
+      <a class="sim-link" href="#"><svg class="icon"><use href="#i-video"></use></svg>Training Videos</a>
+      <p class="nav-label">Info</p>
+      <a class="sim-link" href="#"><svg class="icon"><use href="#i-book"></use></svg>Law Information</a>
+      <a class="sim-link" href="#"><svg class="icon"><use href="#i-globe"></use></svg>AfCFTA Information</a>
+      <a class="sim-link" href="#"><svg class="icon"><use href="#i-globe"></use></svg>EU-EPA Information</a>
+      <a class="sim-link" href="#"><svg class="icon"><use href="#i-globe"></use></svg>UK-TPA Information</a>
+      <p class="guide-head">Guide Navigation</p>
+      <a class="sim-link sim-link--chev" href="#">AEO</a>
+      <a class="sim-link sim-link--chev" href="#">Cargo</a>
+      <a class="sim-link sim-link--chev" href="#">Clearance</a>
+      <a class="sim-link sim-link--chev" href="#">Dispute</a>
+      <a class="sim-link sim-link--chev" href="#">Post Clearance Audit</a>
+      <a class="sim-link sim-link--chev" href="#">Passenger Clearance</a>
+      <a class="sim-link sim-link--chev" href="simulator-ucr.html">Single Window</a>
+      <div class="nav-spacer"></div>
+      <div style="padding:12px 8px 0;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:2px">
+        <span class="tiny" style="font-weight:600">Training helpdesk</span>
+        <span class="tiny muted">[Helpdesk phone]</span>
+        <span class="tiny muted">[Helpdesk email]</span>
+      </div>
+    </aside>
+    <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+    <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <section class="banner" aria-labelledby="ct-h">
+        <div class="row row--wrap" style="justify-content:center;gap:4px 12px;align-items:baseline">
+          <h1 id="ct-h">Cargo Tracking</h1>
+          <span class="small muted">For your safe and easy import &amp; export transaction practice</span>
+        </div>
+        <form class="track-form" role="search" aria-label="Track cargo" onsubmit="return false">
+          <label class="sr-only" for="trk-by">Search by</label>
+          <select class="select" id="trk-by"><option>BL No</option><option>CRN</option><option>Container/Chassis No</option><option>BOE No</option><option>DO/SR No</option></select>
+          <div class="track-form__box">
+            <fieldset class="track-form__types">
+              <legend class="sr-only">Search by</legend>
+              <label><input type="radio" name="trk">CRN</label>
+              <label><input type="radio" name="trk" checked>BL No</label>
+              <label><input type="radio" name="trk">Container/Chassis No</label>
+              <label><input type="radio" name="trk">BOE No</label>
+              <label><input type="radio" name="trk">DO/SR No</label>
+            </fieldset>
+            <label class="sr-only" for="trk-q">Number</label>
+            <input id="trk-q" placeholder="Enter a training BL number, e.g. TRN-BL-000184">
+            <button type="submit" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button>
+          </div>
+        </form>
+      </section>
+
+      <div class="portal-grid">
+        <section class="sim-card card--flush" aria-label="Tracking">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="tp-tracking">Tracking</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp-cargo">Cargo</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp-clear" data-when="portal:signed-in">Clearance</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp-etc" data-when="portal:signed-in">ETC</button>
+          </div>
+          <div id="tp-tracking" role="tabpanel" class="tiles">
+            <a href="#"><span class="tile-big"><svg class="icon"><use href="#i-cargo"></use></svg></span>Cargo Tracking</a>
+            <a href="#"><span class="tile-big"><svg class="icon"><use href="#i-ship"></use></svg></span>Vessel Arrival</a>
+            <a href="#"><span class="tile-big"><svg class="icon"><use href="#i-schedule"></use></svg></span>Vessel Schedule</a>
+            <a href="#"><span class="tile-big"><svg class="icon"><use href="#i-manifest"></use></svg></span>Sea Manifest Status</a>
+            <a href="#"><span class="tile-big"><svg class="icon"><use href="#i-shield"></use></svg></span>BOE Status</a>
+          </div>
+          <div id="tp-cargo" role="tabpanel" class="tiles" hidden><p class="small muted" style="grid-column:1/-1">Cargo shortcuts appear here.</p></div>
+          <div id="tp-clear" role="tabpanel" class="tiles" hidden><p class="small muted" style="grid-column:1/-1">Clearance shortcuts appear here.</p></div>
+          <div id="tp-etc" role="tabpanel" class="tiles" hidden><p class="small muted" style="grid-column:1/-1">Other shortcuts appear here.</p></div>
+        </section>
+
+        <section class="sim-card card--flush row-2" aria-labelledby="fx-h">
+          <div class="card-head"><h2 id="fx-h">Exchange Rates</h2><span class="tiny c-subtle">Training rates · fictional</span></div>
+          <table class="rates">
+            <thead><tr><th scope="col">Currency</th><th scope="col">Selling</th><th scope="col">Buying</th></tr></thead>
+            <tbody>
+              <tr><td>USD</td><td>12.0000</td><td>11.9500</td></tr>
+              <tr><td>GBP</td><td>15.4000</td><td>15.3500</td></tr>
+              <tr><td>EUR</td><td>13.0000</td><td>12.9500</td></tr>
+              <tr><td>CAD</td><td>8.5000</td><td>8.4500</td></tr>
+              <tr><td>ZAR</td><td>0.7000</td><td>0.6950</td></tr>
+              <tr><td>CNY</td><td>1.7000</td><td>1.6950</td></tr>
+              <tr><td>NGN</td><td>0.0080</td><td>0.0079</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="two-up">
+          <section class="sim-card info-card" aria-labelledby="code-h">
+            <span class="tile-big"><svg class="icon icon--lg"><use href="#i-code"></use></svg></span>
+            <div style="flex:1"><h2 id="code-h" class="small" style="font-size:14px;font-weight:600;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)">Code</h2>
+              <ul class="list-plain"><li><a href="#">Simulator Code</a></li><li><a href="#">HS Code</a></li><li><a href="#">CPC</a></li><li><a href="#">Customs Regime Codes</a></li></ul></div>
+          </section>
+          <section class="sim-card info-card" aria-labelledby="info-h">
+            <span class="tile-big"><svg class="icon icon--lg"><use href="#i-calc"></use></svg></span>
+            <div style="flex:1"><h2 id="info-h" class="small" style="font-size:14px;font-weight:600;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)">Information</h2>
+              <ul class="list-plain"><li><a href="#">Duty Calculator</a></li><li><a href="#">Used Vehicle Duty Calculator</a></li><li><a href="#">Certificate of Origin / Exporter Registration</a></li><li><a href="#">Attached Docs by HS</a></li><li data-when="portal:signed-in"><a href="#">TIN Information Search</a></li></ul></div>
+          </section>
+        </div>
+
+        <div class="three-up span-all">
+          <section class="sim-card card--flush" aria-label="Notices">
+            <div class="tabs" role="tablist">
+              <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="np-notice">Notice</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="np-qa">Q&amp;A</button>
+              <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="np-faq">FAQ</button>
+            </div>
+            <ul id="np-notice" role="tabpanel" class="list-plain notice-list">
+              <li><a href="#">Training notice: practise Import UCR submission before the Module 5 assessment</a><br><span class="tiny c-subtle">01/12/2026</span></li>
+              <li><a href="#">New exercise: consignment document application with MDA permit</a><br><span class="tiny c-subtle">24/11/2026</span></li>
+              <li><a href="#">Simulator maintenance window: Saturday 06:00–08:00</a><br><span class="tiny c-subtle">18/11/2026</span></li>
+            </ul>
+            <p id="np-qa" role="tabpanel" class="notice-list small muted" hidden>No questions yet.</p>
+            <p id="np-faq" role="tabpanel" class="notice-list small muted" hidden>Frequently asked questions appear here.</p>
+          </section>
+          <section class="sim-card card--flush" aria-labelledby="stat-h">
+            <div class="card-head"><h2 id="stat-h">Statistics</h2><label class="sr-only" for="stat-sel">Statistic</label><select id="stat-sel" class="select" style="min-height:30px;max-width:240px;font-size:12px;padding:0 6px"><option>Monthly training declarations (fictional)</option></select></div>
+            <div style="padding:12px">
+              <svg role="img" aria-label="Line chart of fictional monthly training declarations: imports around 80 thousand, exports around 5 thousand" width="100%" height="160" viewBox="0 0 400 160" preserveAspectRatio="none">
+                <g stroke="#E2E8F0"><path d="M30 20H395M30 50H395M30 80H395M30 110H395M30 140H395"></path></g>
+                <g font-family="Inter, sans-serif" font-size="9" fill="#64748B"><text x="2" y="23">100K</text><text x="6" y="53">75K</text><text x="6" y="83">50K</text><text x="6" y="113">25K</text><text x="18" y="143">0</text></g>
+                <polyline fill="none" stroke="#4338CA" stroke-width="2" points="35,46 65,50 95,56 125,48 155,47 185,49 215,45 245,38 275,42 305,43 335,37 365,44 392,40"></polyline>
+                <polyline fill="none" stroke="#0F766E" stroke-width="2" points="35,134 65,133 95,134 125,132 155,133 185,134 215,131 245,132 275,133 305,131 335,132 365,133 392,132"></polyline>
+              </svg>
+              <div class="row tiny muted" style="gap:16px"><span><span style="display:inline-block;width:10px;height:2px;background:#4338CA;vertical-align:middle"></span> Import</span><span><span style="display:inline-block;width:10px;height:2px;background:#0F766E;vertical-align:middle"></span> Export</span></div>
+            </div>
+          </section>
+          <section class="sim-card card--flush" aria-labelledby="pop-h">
+            <div class="card-head"><h2 id="pop-h">Popup Zone</h2><span class="row" style="gap:0"><button type="button" class="icon-btn" aria-label="Previous" style="width:36px;height:36px"><svg class="icon icon--sm"><use href="#i-chevleft"></use></svg></button><button type="button" class="icon-btn" aria-label="Next" style="width:36px;height:36px"><svg class="icon icon--sm"><use href="#i-chevright"></use></svg></button></span></div>
+            <div class="stack" style="padding:16px;gap:8px">
+              <p style="font-weight:600;line-height:1.45">This week's exercise: submit an Import UCR</p>
+              <span class="tiny c-subtle">02/12/2026 09:00</span>
+              <p class="eyebrow" style="margin-top:4px">Training statement</p>
+              <p class="small" style="color:var(--text)">Record the UCR number the simulator issues in your lesson to complete step 9.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="sim-card strip strip--between span-all" aria-label="Partner agencies">
+          <span>Revenue Authority</span><span>Central Bank</span><span>Ministry of Finance</span><span>Standards Authority</span><span>Registrar-General</span><span class="tiny c-subtle">Placeholders — no official logos</span>
+        </section>
+        <section class="sim-card strip span-all" aria-label="Supported browsers">
+          <span class="pill pill--neutral">Supported browsers</span><span>Chrome</span><span>Firefox</span><span>Microsoft Edge</span>
+        </section>
+      </div>
+      <footer class="sim-footer">Customs Training Simulator · a training copy for learning purposes · fictional data only</footer>
+    </main>
+  </div>
+</div>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Simulator:
+      <button type="button" data-demo-set="portal:signed-out">Signed out</button>
+      <button type="button" data-demo-set="portal:signing-in">Signing in</button>
+      <button type="button" data-demo-set="portal:signed-in">Signed in</button>
+    </div>
+    <div class="demo__row">Service provider:
+      <button type="button" data-demo-set="provider:assigned">Assigned</button>
+      <button type="button" data-demo-set="provider:missing">Not assigned</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

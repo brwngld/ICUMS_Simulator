@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student dashboard · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-access="not-issued">
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Main">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span>ICUMS Simulator</a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="student-dashboard.html" aria-current="page"><svg class="icon"><use href="#i-home"></use></svg>Home</a>
+    <a class="nav-link" href="lesson-workspace.html"><svg class="icon"><use href="#i-book"></use></svg>Learn</a>
+    <a class="nav-link" href="simulator-portal.html"><svg class="icon"><use href="#i-monitor"></use></svg>Practise in simulator</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-checksq"></use></svg>Assessments</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-award"></use></svg>Training record</a>
+    <div class="nav-spacer"></div>
+
+    <section class="access" data-when="access:not-issued" aria-labelledby="acc-h1">
+      <div class="row"><span class="tile-icon tile-icon--warn"><svg class="icon"><use href="#i-monitor"></use></svg></span><span><h2 id="acc-h1" class="small" style="font-weight:600">Simulator access</h2><span class="tiny c-warn" style="font-weight:600">Not issued yet</span></span></div>
+      <p class="small muted">Waiting for an instructor or administrator to issue simulator access.</p>
+      <a class="btn btn--secondary btn--block" href="#">Credential management</a>
+    </section>
+    <section class="access access--warn" data-when="access:expiring" aria-labelledby="acc-h2">
+      <div class="row"><span class="tile-icon tile-icon--warn"><svg class="icon"><use href="#i-monitor"></use></svg></span><span><h2 id="acc-h2" class="small" style="font-weight:600">Simulator access</h2><span class="tiny c-warn" style="font-weight:600">Expires in 3 days</span></span></div>
+      <p class="small muted">Your simulator access ends on 5 December. Ask your instructor to renew it.</p>
+      <a class="btn btn--secondary btn--block" href="#">Credential management</a>
+    </section>
+    <section class="access access--error" data-when="access:expired" aria-labelledby="acc-h3">
+      <div class="row"><span class="tile-icon" style="background:var(--error-50);color:var(--error)"><svg class="icon"><use href="#i-monitor"></use></svg></span><span><h2 id="acc-h3" class="small" style="font-weight:600">Simulator access</h2><span class="tiny" style="font-weight:600;color:var(--error)">Expired</span></span></div>
+      <p class="small muted">Your simulator access ended on 28 November. Ask your instructor to renew it.</p>
+      <a class="btn btn--secondary btn--block" href="#">Credential management</a>
+    </section>
+    <a class="access__line" href="#" data-when="access:active"><span class="dot"></span>Simulator access active · until 30 Jan</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <button type="button" class="switcher" aria-haspopup="listbox" aria-label="Switch programme. Current: Customs Clearance">
+        <span class="switcher__mark">CC</span>
+        <span class="switcher__text"><strong>Customs Clearance</strong><small>Hybrid · 1 of 2 programmes</small></span>
+        <svg class="icon icon--sm" style="color:var(--muted)"><use href="#i-chevdown"></use></svg>
+      </button>
+      <span class="topbar__spacer"></span>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications, 3 unread"><svg class="icon"><use href="#i-bell"></use></svg><span class="count-badge" aria-hidden="true">3</span></button>
+      <div class="menu-anchor">
+        <button type="button" class="avatar-btn" data-menu-toggle="account-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for Ama Mensah"><span class="avatar">AM</span></button>
+        <div id="account-menu" class="menu" role="menu" aria-label="Account">
+          <div class="menu__head"><span class="avatar">AM</span><span><strong>Ama Mensah</strong><small>ama.mensah@example.test</small><small>Student · STU-0412</small></span></div>
+          <a class="menu__item" role="menuitem" href="#"><svg class="icon"><use href="#i-user"></use></svg>Profile &amp; settings</a>
+          <a class="menu__item" role="menuitem" href="#"><svg class="icon"><use href="#i-lock"></use></svg>Change password</a>
+          <a class="menu__item" role="menuitem" href="#"><svg class="icon"><use href="#i-bell"></use></svg>Notification preferences</a>
+          <a class="menu__item" role="menuitem" href="#" data-when="access:active"><svg class="icon"><use href="#i-monitor"></use></svg>Credential management</a>
+          <a class="menu__item" role="menuitem" href="#"><svg class="icon"><use href="#i-help"></use></svg>Help</a>
+          <div class="menu__sep" role="separator"></div>
+          <button type="button" class="menu__item menu__item--danger" role="menuitem"><svg class="icon"><use href="#i-logout"></use></svg>Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="card card--pad-lg hero" aria-labelledby="next-h">
+        <div class="hero__body stack">
+          <p class="muted">Good morning, Ama. Here's your next step.</p>
+          <h1 id="next-h" class="h1">Lesson 2.3 — Bill of lading, air waybill and certificate of origin</h1>
+          <p class="small muted">Course 1 · Module 2: Trade, Shipping and Clearance Documents · about 25 min left</p>
+          <div class="progress-row" style="max-width:520px"><div class="progress" role="progressbar" aria-label="Lesson progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"><span style="width:40%"></span></div><span class="val">40%</span></div>
+          <div class="row row--wrap"><a class="btn btn--primary btn--lg" href="lesson-workspace.html">Resume lesson</a><a class="btn btn--quiet" href="#">View Module 2</a></div>
+        </div>
+        <div class="hero__ring">
+          <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="Customs Clearance programme 23 percent complete">
+            <circle cx="66" cy="66" r="56" fill="none" stroke="#E2E8F0" stroke-width="12"></circle>
+            <circle cx="66" cy="66" r="56" fill="none" stroke="#4338CA" stroke-width="12" stroke-linecap="round" stroke-dasharray="81 271" transform="rotate(-90 66 66)"></circle>
+            <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0F172A">23%</text>
+            <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#475569">programme</text>
+          </svg>
+          <span><strong>Customs Clearance</strong><br><span class="small muted">1 of 15 modules · 1 assessment passed</span></span>
+        </div>
+      </section>
+
+      <section class="milestones" aria-label="Milestones">
+        <div class="milestone"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-check"></use></svg></span><span><strong>3 lessons finished this week</strong><br><span class="small muted">Keep going — Module 2 is half done.</span></span></div>
+        <div class="milestone"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-checksq"></use></svg></span><span><strong>Module 2 assessment</strong><br><span class="small muted">2 lessons away · 12 questions</span></span></div>
+        <div class="milestone"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-award"></use></svg></span><span><strong>Course 1 complete</strong><br><span class="small muted">Module 3 after this one</span></span></div>
+      </section>
+
+      <div class="split split--main-aside">
+        <section class="stack" aria-labelledby="courses-h">
+          <div class="row row--between"><h2 id="courses-h" class="h2">Your courses</h2><a class="small" style="font-weight:600;text-decoration:none" href="#">Full roadmap</a></div>
+          <article class="card card--hl course-feature">
+            <span class="num-badge num-badge--brand">01</span>
+            <div class="course-feature__body stack" style="gap:6px">
+              <h3 class="h3">Customs Foundations, Documents and the Clearance Ecosystem</h3>
+              <span class="small muted">Module 2 of 3 in progress</span>
+              <div class="progress-row"><div class="progress" role="progressbar" aria-label="Course 1 progress" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><span style="width:55%"></span></div><span class="val">55%</span></div>
+            </div>
+            <a class="btn btn--primary" href="#">Continue<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a>
+          </article>
+
+          <div class="courses-grid">
+            <article class="card course-card"><span class="num-badge">02</span><h3 class="h3">Customs Procedures, Electronic Declarations and Import Controls</h3><span class="small muted">3 modules · not started</span><div class="progress-row"><div class="progress progress--thin"><span style="width:0"></span></div><span class="small muted">0%</span></div><a class="btn btn--secondary" href="#">Start course<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></article>
+            <article class="card course-card"><span class="num-badge">03</span><h3 class="h3">Classification, Valuation, Origin and Duty</h3><span class="small muted">3 modules · not started</span><div class="progress-row"><div class="progress progress--thin"><span style="width:0"></span></div><span class="small muted">0%</span></div><a class="btn btn--secondary" href="#">Start course<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></article>
+            <article class="card course-card"><span class="num-badge">04</span><h3 class="h3">Warehousing, Special Movements, Risk and Examination</h3><span class="small muted">3 modules · not started</span><div class="progress-row"><div class="progress progress--thin"><span style="width:0"></span></div><span class="small muted">0%</span></div><a class="btn btn--secondary" href="#">Start course<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></article>
+            <article class="card course-card"><span class="num-badge">05</span><h3 class="h3">Advanced Border Controls, Compliance and Professional Practice</h3><span class="small muted">3 modules · not started</span><div class="progress-row"><div class="progress progress--thin"><span style="width:0"></span></div><span class="small muted">0%</span></div><a class="btn btn--secondary" href="#">Start course<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></article>
+          </div>
+          <ul class="list-plain course-list">
+            <li><a href="#"><span class="num-badge">02</span><span style="flex:1;min-width:0"><strong class="small">Customs Procedures, Electronic Declarations and Import Controls</strong><br><span class="tiny muted">3 modules · not started</span></span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>
+            <li><a href="#"><span class="num-badge">03</span><span style="flex:1;min-width:0"><strong class="small">Classification, Valuation, Origin and Duty</strong><br><span class="tiny muted">3 modules · not started</span></span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>
+            <li><a href="#"><span class="num-badge">04</span><span style="flex:1;min-width:0"><strong class="small">Warehousing, Special Movements, Risk and Examination</strong><br><span class="tiny muted">3 modules · not started</span></span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>
+            <li><a href="#"><span class="num-badge">05</span><span style="flex:1;min-width:0"><strong class="small">Advanced Border Controls, Compliance and Professional Practice</strong><br><span class="tiny muted">3 modules · not started</span></span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>
+          </ul>
+        </section>
+
+        <aside class="split split--tablet-2" aria-label="This module and your journey">
+          <section class="card stack" aria-labelledby="module-h">
+            <div class="stack" style="gap:4px">
+              <p class="eyebrow eyebrow--brand">Module 2 · lesson path</p>
+              <h2 id="module-h" class="h3" style="font-weight:700">Trade, Shipping and Clearance Documents</h2>
+              <div class="progress-row"><div class="progress progress--thin progress--success" role="progressbar" aria-label="Module 2 progress" aria-valuenow="2" aria-valuemin="0" aria-valuemax="5"><span style="width:40%"></span></div><span class="tiny muted" style="font-weight:600">2 of 5 done</span></div>
+            </div>
+            <ol class="path">
+              <span class="path__done-line" style="height:96px" aria-hidden="true"></span>
+              <li><a class="path__item" href="#"><span class="path__node path__node--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="path__meta"><b class="c-success">2.1 · Done</b><span>Modes of transport, vessel operations and cargo types</span></span></a></li>
+              <li><a class="path__item" href="#"><span class="path__node path__node--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="path__meta"><b class="c-success">2.2 · Done</b><span>Commercial invoice, packing list and supporting records</span></span></a></li>
+              <li class="path__item" style="align-items:flex-start;margin:4px 0">
+                <span class="path__node path__node--now" aria-hidden="true"></span>
+                <div class="path__now" aria-current="step">
+                  <b class="tiny c-brand">2.3 · In progress</b>
+                  <span class="h3" style="font-size:14px">Bill of lading, air waybill and certificate of origin</span>
+                  <div class="progress-row"><div class="progress progress--thin" role="progressbar" aria-label="Lesson 2.3 progress" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="background:var(--primary-200)"><span style="width:40%"></span></div><span class="val tiny">40%</span></div>
+                  <a class="btn btn--primary" style="align-self:flex-start;min-height:36px;padding:0 14px;font-size:13px" href="lesson-workspace.html">Resume</a>
+                </div>
+              </li>
+              <li><a class="path__item" href="#"><span class="path__node path__node--todo">2.4</span><span class="path__meta"><b class="c-subtle">Up next</b><span>Incoterms and the allocation of cost, risk and responsibility</span></span></a></li>
+              <li><a class="path__item" href="#"><span class="path__node path__node--test"><svg class="icon icon--sm"><use href="#i-checksq"></use></svg></span><span class="path__meta"><b class="c-warn">Assessment · 12 questions</b><span style="font-weight:600;color:var(--ink)">Module 2 assessment</span></span></a></li>
+            </ol>
+          </section>
+
+          <section class="card stack" aria-labelledby="journey-h">
+            <h2 id="journey-h" class="eyebrow">Training journey</h2>
+            <ol class="list-plain journey">
+              <li><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-book"></use></svg></span><span><strong class="small c-brand">Learn</strong><br><span class="tiny muted">Theory and assessments</span></span></li>
+              <li><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-monitor"></use></svg></span><span><strong class="small" style="color:var(--sim-700)">Practise</strong><br><span class="tiny muted">Guided simulator training</span></span></li>
+              <li><span class="tile-icon tile-icon--rose"><svg class="icon"><use href="#i-award"></use></svg></span><span><strong class="small" style="color:var(--rose-700)">Demonstrate</strong><br><span class="tiny muted">Competency evaluation</span></span></li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Simulator access:
+      <button type="button" data-demo-set="access:not-issued">Not issued</button>
+      <button type="button" data-demo-set="access:expiring">Expiring</button>
+      <button type="button" data-demo-set="access:expired">Expired</button>
+      <button type="button" data-demo-set="access:active">Active</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · Create UCR · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-portal="signed-in" data-provider="assigned">
+<div class="sim-shell">
+
+  <header class="sim-top">
+    <a class="sim-logo" href="simulator-portal.html">
+      <span class="sim-logo__mark">CTS</span>
+      <span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:14px">Customs</strong><small style="font-size:11px;color:var(--muted)">Training Simulator</small></span>
+    </a>
+    <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="sim-nav" aria-expanded="true" aria-label="Collapse sidebar" style="margin-left:6px">
+      <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+    </button>
+    <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
+    <nav class="sim-menu" aria-label="Service areas">
+      <a href="#">Cargo</a>
+      <a href="#">Clearance</a>
+      <a href="simulator-ucr.html" aria-current="page">Single Window</a>
+      <a href="#" class="is-unbuilt">Agent Management</a>
+      <a href="#" class="is-unbuilt">e-Docs</a>
+      <a href="#" class="is-unbuilt">Post Clearance Audit</a>
+      <a href="#" class="is-unbuilt">AEO</a>
+      <a href="#">More Information</a>
+      <a href="#" class="is-unbuilt">DW Service</a>
+    </nav>
+    <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+    <div class="sim-tools">
+      <span class="session hide-sm"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>29:52<button type="button">Reset</button></span>
+      <button type="button" class="icon-btn" aria-label="Simulator alerts, 10 unread"><svg class="icon"><use href="#i-bell"></use></svg><span class="count-badge" aria-hidden="true">10</span></button>
+      <a class="sim-logout" href="simulator-portal.html"><svg class="icon icon--sm"><use href="#i-logout"></use></svg><span class="hide-sm">Logout</span></a>
+    </div>
+  </header>
+  <p class="sim-notice-row">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</p>
+
+  <div class="sim-body">
+    <aside id="sim-nav" class="sidebar" aria-label="Single Window">
+      <div class="row" style="justify-content:flex-end"><button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <section class="sim-account" aria-label="Simulator account">
+        <div class="row row--between"><strong style="font-size:14px">Ama Mensah</strong><a class="icon-btn" href="simulator-portal.html" aria-label="Simulator account settings" style="width:32px;height:32px;color:var(--muted)"><svg class="icon"><use href="#i-cog"></use></svg></a></div>
+        <span class="tiny muted">Volta Clearing &amp; Forwarding Ltd</span>
+      </section>
+      <p class="nav-label">Registration</p>
+      <a class="nav-link" href="simulator-ucr.html" aria-current="page" style="min-height:38px;font-size:13px;background:var(--sim-50);color:var(--sim-700)">Create UCR</a>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Search UCR</a>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Opt-in / Opt-out</a>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Exporter registration</a>
+      <p class="nav-label">Application</p>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Preparation application</a>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Consignment application</a>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Master application</a>
+      <p class="nav-label">Previous data</p>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Application</a>
+      <a class="nav-link" href="#" style="min-height:38px;font-size:13px">Exporter</a>
+    </aside>
+    <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <main class="page" style="max-width:1100px">
+        <div class="row row--between row--wrap">
+          <div><p class="small muted">Single Window › Registration</p><h1 class="h1">Create UCR</h1></div>
+          <p class="small muted"><span class="req">*</span> required</p>
+        </div>
+
+        <nav class="section-chips" aria-label="Form sections">
+          <a href="#s-ucr" class="pill--success" style="background:var(--success-50);color:var(--success)"><svg class="icon icon--sm"><use href="#i-check"></use></svg>UCR Details</a>
+          <a href="#s-sp" style="background:var(--success-50);color:var(--success)"><svg class="icon icon--sm"><use href="#i-check"></use></svg>Service Provider</a>
+          <a href="#s-exp" style="background:var(--error-50);color:var(--error)">Exporter · 1 to fix</a>
+          <a href="#s-imp" style="background:var(--line-soft);color:var(--muted)">Importer</a>
+          <a href="#s-con" style="background:var(--line-soft);color:var(--muted)">Consignment Details</a>
+          <a href="#s-doc" style="background:var(--line-soft);color:var(--muted)">eDocuments Details</a>
+        </nav>
+
+        <section id="s-ucr" class="card form-section" aria-labelledby="h-ucr">
+          <h2 id="h-ucr" class="h3" style="font-weight:700">UCR Details</h2>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="u-temp">Temp. No.</label><input class="input" id="u-temp" value="Generated after save" readonly></div>
+            <div class="field"><label class="label" for="u-regime">Regime Type <span class="req">*</span></label><select class="select" id="u-regime"><option>IM, Import</option><option>EX, Export</option></select></div>
+            <label class="checkbox span-2"><input type="checkbox" checked>Display Service Provider</label>
+          </div>
+        </section>
+
+        <section id="s-sp" class="card form-section" aria-labelledby="h-sp">
+          <div class="row row--between"><h2 id="h-sp" class="h3" style="font-weight:700">Service Provider</h2><span class="small c-success" style="font-weight:600">Complete</span></div>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="sp-dc">Declarant Code</label><input class="input" id="sp-dc" value="CH000184"></div>
+            <div class="field"><label class="label" for="sp-c">Country <span class="req">*</span></label><div class="lookup"><input class="input" id="sp-c" value="GH"><button type="button" class="icon-btn" aria-label="Search service provider country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Service provider country name" value="Ghana" readonly></div></div>
+            <div class="field"><label class="label" for="sp-code">Code</label><input class="input" id="sp-code" value="C0012345678"></div>
+            <div class="field span-2"><label class="label" for="sp-addr">Address <span class="req">*</span></label><textarea class="textarea" id="sp-addr" rows="2">Plot 7, Harbour Road, Tema</textarea></div>
+            <div class="field"><label class="label" for="sp-cn">Contact Name <span class="req">*</span></label><input class="input" id="sp-cn" value="Kofi Mensah"></div>
+            <div class="field"><label class="label" for="sp-tel">Tel. No. <span class="req">*</span></label><input class="input" id="sp-tel" type="tel" value="+233 30 000 0000"></div>
+            <div class="field"><label class="label" for="sp-e1">Approved Email Address 1 <span class="req">*</span></label><input class="input" id="sp-e1" type="email" value="declarations@example.test"></div>
+            <div class="field"><label class="label" for="sp-e2">Approved Email Address 2</label><input class="input" id="sp-e2" type="email"></div>
+          </div>
+        </section>
+
+        <section id="s-exp" class="card form-section" aria-labelledby="h-exp" style="border-color:var(--error-200)">
+          <div class="row row--between row--wrap"><h2 id="h-exp" class="h3" style="font-weight:700">Exporter</h2><label class="checkbox"><input type="checkbox">Same as Declarant</label></div>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="ex-n">Exporter Name <span class="req">*</span></label><input class="input" id="ex-n" value="Volta Agro Exports Ltd"></div>
+            <div class="field"><label class="label" for="ex-c">Country <span class="req">*</span></label><div class="lookup"><input class="input" id="ex-c" value="XX" aria-invalid="true" aria-describedby="ex-c-err"><button type="button" class="icon-btn" aria-label="Search exporter country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Exporter country name" readonly></div><p id="ex-c-err" class="field-error">"XX" isn't a country code. Use the search to pick one.</p></div>
+            <div class="field span-2"><label class="label" for="ex-a">Address <span class="req">*</span></label><textarea class="textarea" id="ex-a" rows="2">14 Riverside Road, Akosombo</textarea></div>
+            <div class="field"><label class="label" for="ex-t">Tel. No. <span class="req">*</span></label><input class="input" id="ex-t" type="tel"></div>
+            <div class="field"><label class="label" for="ex-f">Fax No.</label><input class="input" id="ex-f" type="tel"></div>
+            <div class="field"><label class="label" for="ex-cp">Contact Person <span class="req">*</span></label><input class="input" id="ex-cp"></div>
+            <div class="field"><label class="label" for="ex-cn">Contact No. <span class="req">*</span></label><input class="input" id="ex-cn" type="tel"></div>
+            <div class="field"><label class="label" for="ex-cd">Contact Designation <span class="req">*</span></label><input class="input" id="ex-cd"></div>
+          </div>
+        </section>
+
+        <section id="s-imp" class="card form-section" aria-labelledby="h-imp">
+          <h2 id="h-imp" class="h3" style="font-weight:700">Importer</h2>
+          <div class="form-grid">
+            <div class="field"><label class="label" for="im-tin">TIN <span class="req">*</span></label><div class="lookup"><input class="input" id="im-tin" style="width:auto;flex:1"><button type="button" class="icon-btn" aria-label="Search importer by TIN"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
+            <div class="field"><label class="label" for="im-c">Country <span class="req">*</span></label><div class="lookup"><input class="input" id="im-c"><button type="button" class="icon-btn" aria-label="Search importer country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Importer country name" readonly></div></div>
+            <div class="field span-2"><label class="label" for="im-a">Address <span class="req">*</span></label><textarea class="textarea" id="im-a" rows="2"></textarea></div>
+            <div class="field"><label class="label" for="im-t">Tel. No. <span class="req">*</span></label><input class="input" id="im-t" type="tel"></div>
+            <div class="field"><label class="label" for="im-f">Fax No.</label><input class="input" id="im-f" type="tel"></div>
+            <div class="field"><label class="label" for="im-cp">Contact Person <span class="req">*</span></label><input class="input" id="im-cp"></div>
+            <div class="field"><label class="label" for="im-cn">Contact No. <span class="req">*</span></label><input class="input" id="im-cn" type="tel"></div>
+            <div class="field"><label class="label" for="im-cd">Contact Designation <span class="req">*</span></label><input class="input" id="im-cd"></div>
+          </div>
+        </section>
+
+        <section id="s-con" class="card form-section" aria-labelledby="h-con">
+          <h2 id="h-con" class="h3" style="font-weight:700">Consignment Details</h2>
+          <div class="form-grid">
+            <div class="field span-2"><label class="label" for="cd-g">General Goods Description <span class="req">*</span></label><textarea class="textarea" id="cd-g" rows="2"></textarea></div>
+            <div class="field"><label class="label" for="cd-o">Country of Origin <span class="req">*</span></label><div class="lookup"><input class="input" id="cd-o"><button type="button" class="icon-btn" aria-label="Search country of origin"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Country of origin name" readonly></div></div>
+            <div class="field"><label class="label" for="cd-d">Country of Destination <span class="req">*</span></label><div class="lookup"><input class="input" id="cd-d"><button type="button" class="icon-btn" aria-label="Search country of destination"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" aria-label="Country of destination name" readonly></div></div>
+            <div class="field"><label class="label" for="cd-t">Transport Mode <span class="req">*</span></label><select class="select" id="cd-t"><option>-- Select One --</option><option>Sea</option><option>Air</option><option>Road</option></select></div>
+            <div class="field"><label class="label" for="cd-r">User Reference No.</label><input class="input" id="cd-r"></div>
+            <div class="field span-2"><label class="label" for="cd-e">UCR Email Distribution</label><input class="input" id="cd-e" type="email" placeholder="Additional email addresses, separated by commas"></div>
+          </div>
+        </section>
+
+        <section id="s-doc" class="card card--flush" aria-labelledby="h-doc">
+          <div class="row row--between" style="padding:16px 18px"><h2 id="h-doc" class="h3" style="font-weight:700">eDocuments Details</h2><button type="button" class="btn btn--secondary" style="min-height:38px">Add</button></div>
+          <div class="table-wrap" style="display:block">
+            <table class="table" style="min-width:640px">
+              <thead><tr><th scope="col">No.</th><th scope="col">Document Type</th><th scope="col">Reference No.</th><th scope="col">Attached File</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody><tr><td colspan="5" class="small muted" style="text-align:center">No documents yet. Use Add to attach the commercial invoice and bill of lading.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <div class="actionbar">
+        <p class="small muted">2 of 6 sections complete · last saved 14:32</p>
+        <div class="actionbar__btns"><button type="button" class="btn btn--secondary">Save</button><button type="button" class="btn btn--sim">Submit</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

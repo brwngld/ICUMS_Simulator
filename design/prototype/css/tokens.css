@@ -1,0 +1,73 @@
+/* Clear Desk — design tokens.
+   Every colour, radius and type size in the prototype comes from here.
+   Pages never hard-code a value, so changing a token changes every screen. */
+
+:root {
+  /* Brand: the app (learning, instructor, admin) */
+  --primary: #4338CA;
+  --primary-700: #3730A3;
+  --primary-800: #312E81;
+  --primary-50: #EEF2FF;
+  --primary-100: #E0E7FF;
+  --primary-200: #C7D2FE;
+  --primary-300: #A5B4FC;
+
+  /* Simulator accent: tells learners they are in the practice system */
+  --sim: #0F766E;
+  --sim-700: #115E59;
+  --sim-50: #F0FDFA;
+  --sim-100: #CCFBF1;
+  --sim-200: #99F6E4;
+
+  /* Neutrals */
+  --ink: #0F172A;
+  --text: #334155;
+  --muted: #475569;
+  --subtle: #64748B;
+  --faint: #94A3B8;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --line-soft: #F1F5F9;
+  --ground: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+
+  /* Status */
+  --success: #047857;
+  --success-50: #ECFDF5;
+  --error: #B91C1C;
+  --error-50: #FEF2F2;
+  --error-200: #FECACA;
+  --warn: #92400E;
+  --warn-50: #FFFBEB;
+  --warn-100: #FEF3C7;
+  --warn-200: #FDE68A;
+  --rose: #BE185D;
+  --rose-700: #9D174D;
+  --rose-50: #FDF2F8;
+
+  /* Type */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Menlo, monospace;
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-14: 14px;
+  --fs-15: 15px;
+  --fs-16: 16px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-22: 22px;
+  --fs-28: 28px;
+
+  /* Shape and space */
+  --r-8: 8px;
+  --r-10: 10px;
+  --r-12: 12px;
+  --r-14: 14px;
+  --r-16: 16px;
+  --r-pill: 999px;
+  --tap: 44px;
+  --sidebar-w: 248px;
+  --shadow-pop: 0 16px 40px rgba(15, 23, 42, .14);
+  --shadow-drawer: 8px 0 32px rgba(15, 23, 42, .18);
+}
