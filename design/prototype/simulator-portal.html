@@ -15,7 +15,7 @@
 <div class="sim-shell">
 
   <header class="sim-top">
-    <a class="sim-logo" href="index.html">
+    <a class="sim-logo" href="simulator-portal.html" aria-label="Customs Training Simulator home">
       <span class="sim-logo__mark">CTS</span>
       <span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:14px">Customs</strong><small style="font-size:11px;color:var(--muted)">Training Simulator</small></span>
     </a>
@@ -25,7 +25,7 @@
     <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
 
     <nav class="sim-menu" aria-label="Service areas" data-when="portal:signed-in">
-      <a href="#" aria-current="page">Cargo</a>
+      <a href="#">Cargo</a>
       <a href="#">Clearance</a>
       <a href="simulator-ucr.html">Single Window</a>
       <a href="#" class="is-unbuilt">Agent Management</a>
@@ -54,20 +54,11 @@
     <aside id="sim-nav" class="sidebar" aria-label="Simulator">
       <div class="row" style="justify-content:flex-end"><button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button></div>
 
-      <section class="sim-login" aria-label="Simulator sign in" data-when="portal:signed-out">
-        <button type="button" class="btn btn--primary btn--block" data-demo-set="portal:signing-in">Login</button>
+      <section class="sim-login" aria-label="Simulator sign in" data-when="portal:not-in">
+        <button type="button" class="btn btn--primary btn--block" data-demo-set="portal:signing-in" aria-haspopup="dialog">Login</button>
         <a href="#" class="small muted" style="text-decoration:none;min-height:32px;display:inline-flex;align-items:center">Forgot Password?</a>
         <div class="row"><a href="#" class="tiny" style="font-weight:600;text-decoration:none">Request Account</a><a href="#" class="tiny" style="font-weight:600;text-decoration:none">How-to</a></div>
       </section>
-
-      <form class="sim-signin" aria-label="Simulator sign in" data-when="portal:signing-in" onsubmit="return false">
-        <p class="small" style="font-weight:700">Sign in with your simulator access</p>
-        <div class="field"><label class="label" for="sim-id">Simulator ID</label><input class="input" id="sim-id" value="AM-0412" autocomplete="username"></div>
-        <div class="field"><label class="label" for="sim-pw">Password</label><input class="input" id="sim-pw" type="password" value="training" autocomplete="current-password"></div>
-        <button type="button" class="btn btn--primary btn--block" data-demo-set="portal:signed-in">Sign in</button>
-        <button type="button" class="btn btn--quiet btn--block" data-demo-set="portal:signed-out" style="min-height:32px;color:var(--muted)">Cancel</button>
-        <p class="tiny muted">Your instructor issues simulator access. It is separate from your learning account.</p>
-      </form>
 
       <section class="sim-account" aria-label="Simulator account" data-when="portal:signed-in">
         <div class="row row--between">
@@ -231,6 +222,29 @@
       <footer class="sim-footer">Customs Training Simulator · a training copy for learning purposes · fictional data only</footer>
     </main>
   </div>
+</div>
+
+<div class="modal" data-when="portal:signing-in">
+  <button type="button" class="modal__scrim" data-demo-set="portal:signed-out" aria-label="Close login" tabindex="-1"></button>
+  <section class="modal__card" role="dialog" aria-modal="true" aria-labelledby="login-h">
+    <button type="button" class="modal__close" data-demo-set="portal:signed-out" aria-label="Close login"><svg class="icon"><use href="#i-x"></use></svg></button>
+    <h2 id="login-h" class="login__title">Login</h2>
+    <p class="small muted">Customs Training Simulator</p>
+    <form class="stack" style="gap:12px;margin-top:24px" onsubmit="return false">
+      <label class="sr-only" for="sim-id">ID</label>
+      <input class="input" id="sim-id" placeholder="ID" autocomplete="username">
+      <label class="sr-only" for="sim-pw">Password</label>
+      <input class="input" id="sim-pw" type="password" placeholder="PASSWORD" autocomplete="current-password">
+      <button type="button" class="btn btn--primary login__continue" data-demo-set="portal:signed-in">Continue</button>
+    </form>
+    <div class="login__help">
+      <a href="#">Forgot ID/PW</a>
+      <a href="#">User Status Check</a>
+      <p class="small" style="color:var(--text)">Please contact the Administrator by email or telephone number below.</p>
+      <p class="small row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-phone"></use></svg>[Helpdesk phone]</p>
+      <p class="small row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-mail"></use></svg>[Helpdesk email]</p>
+    </div>
+  </section>
 </div>
 
 <div class="demo" aria-label="Prototype controls">
