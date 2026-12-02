@@ -101,6 +101,72 @@
     $("reset").disabled = state === "idle";
   };
 
+  // --- Simulator frame guard ---------------------------------------------------
+  // The frame is read-only and limited to the simulator's service areas. A
+  // refused form post, an off-area link or a page that forbids framing would
+  // otherwise leave a dead frame; instead the frame goes back to the last
+  // simulator screen it showed, and the studio says why.
+  const FRAME_AREAS = ["/practical/portal/", "/practical/cargo/", "/practical/clearance/", "/practical/single-window/"];
+  const FRAME_NOTICE = "That page can't open inside the studio, so the simulator went back to your last screen.";
+  let simFrame = $("simulatorFrame");
+  let lastFrameScreen = simFrame ? simFrame.src : "";
+  let frameBouncing = false;
+  let frameNotice = "";
+  // Each recording mode below installs its own status renderer here.
+  let refreshStatus = () => {};
+  const showFrameNotice = () => {
+    $("recStatus").className = "status";
+    $("recStatus").textContent = frameNotice;
+  };
+  // The frame's current screen, or null when it is not a simulator screen the
+  // studio may keep: unreadable (an error page), outside the service areas, or
+  // a bare refusal without the simulator shell.
+  const frameScreen = (frame) => {
+    try {
+      const path = frame.contentWindow.location.pathname;
+      const doc = frame.contentDocument;
+      if (!doc || !FRAME_AREAS.some((area) => path.startsWith(area)) || !doc.querySelector(".sim-page")) return null;
+      return frame.contentWindow.location.href;
+    } catch {
+      return null;
+    }
+  };
+  // A fresh frame element: a frame showing a browser error page does not
+  // reliably accept a new src, so the element itself is replaced.
+  const loadFrame = (url) => {
+    const fresh = simFrame.cloneNode(false);
+    fresh.src = url;
+    simFrame.replaceWith(fresh);
+    simFrame = fresh;
+    watchFrame(fresh);
+  };
+  const watchFrame = (frame) => frame.addEventListener("load", () => {
+    if (frame !== simFrame) return;
+    const screen = frameScreen(frame);
+    if (screen) {
+      lastFrameScreen = screen;
+      // The return trip landing keeps the notice; the instructor's next
+      // screen clears it and the status line shows the recording state again.
+      if (frameBouncing) frameBouncing = false;
+      else if (frameNotice) { frameNotice = ""; refreshStatus(); }
+      return;
+    }
+    // One return trip only: if the last screen itself fails, stop rather than loop.
+    if (frameBouncing || !lastFrameScreen) return;
+    frameBouncing = true;
+    frameNotice = FRAME_NOTICE;
+    showFrameNotice();
+    loadFrame(lastFrameScreen);
+  });
+  if (simFrame) watchFrame(simFrame);
+  // Reload the frame's current screen so it renders with the server's current
+  // recording state (the recorder is only served to a live recording).
+  const reloadFrame = () => {
+    if (!simFrame) return;
+    frameNotice = "";
+    loadFrame(frameScreen(simFrame) || lastFrameScreen || simFrame.src);
+  };
+
   {% if demonstration_recording %}
   // --- Live recording (DEMONSTRATION_RECORDING_ENABLED) ----------------------
   // The controls drive the real lifecycle endpoints and the capture timeline
@@ -159,6 +225,7 @@
       $("recStatus").textContent = message;
       return;
     }
+    if (frameNotice) { showFrameNotice(); return; }
     $("recStatus").className = state === "recording" ? "status live" : state === "stopped" ? "status success" : "status";
     if (state === "recording") $("recStatus").innerHTML = '<span class="recordingDot"></span>Recording — saves in the simulator are recorded on this timeline.';
     else if (state === "paused") $("recStatus").textContent = "Paused — saves in the simulator are refused until you resume.";
@@ -360,6 +427,9 @@
       if (data && data.session && data.session.state === "stopped") retainedSessionId = data.session.id;
       else if (data && data.session) retainedSessionId = null;
       await loadSession();
+      // The screen already in the frame was rendered without a live recording,
+      // so it carries no recorder; reloading it attaches one and records it.
+      if ((url === live.urls.start || url === live.urls.resume) && state === "recording") reloadFrame();
     } catch (error) {
       renderLiveStatus(error.message);
       renderControls();
@@ -469,12 +539,14 @@
       renderControls();
     }
   });
+  refreshStatus = () => renderLiveStatus();
   loadSession();
   {% else %}
   // --- Simulated recording (flag off) — unchanged behaviour ------------------
   const render = () => {
     $("recStatus").className = state === "recording" ? "status live" : state === "stopped" ? "status success" : "status";
     $("recStatus").innerHTML = state === "recording" ? '<span class="recordingDot"></span>Recording is simulated. No iframe activity is captured or saved.' : state === "paused" ? "Paused — 0 simulated actions captured." : state === "stopped" ? "Stopped — 0 simulated actions captured. Nothing was saved." : "Idle — simulated recording has not started.";
+    if (frameNotice) showFrameNotice();
     renderControls();
   };
   $("start").addEventListener("click", () => { state = "recording"; render(); });
@@ -482,6 +554,7 @@
   $("resume").addEventListener("click", () => { state = "recording"; render(); });
   $("stop").addEventListener("click", () => { state = "stopped"; render(); });
   $("reset").addEventListener("click", () => { if (window.confirm("Discard this simulated recording? Nothing has been saved.")) { state = "idle"; render(); } });
+  refreshStatus = render;
   render();
   {% endif %}
 })();

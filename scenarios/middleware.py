@@ -68,16 +68,27 @@ class DemonstrationFrameSafetyMiddleware:
         if not self._is_development_instructor_frame(request):
             return self.get_response(request)
         if not any(request.path.startswith(prefix) for prefix in self.APPROVED_PATH_PREFIXES):
-            return HttpResponseForbidden("This simulator route is not approved for the Demonstration Studio frame.")
+            return self._framed(HttpResponseForbidden("This simulator route is not approved for the Demonstration Studio frame."))
         if request.method not in ("GET", "HEAD"):
-            return HttpResponseNotAllowed(("GET", "HEAD"))
+            return self._framed(HttpResponseNotAllowed(("GET", "HEAD")))
 
         request.demonstration_frame_read_only = True
-        response = self.get_response(request)
+        response = self._framed(self.get_response(request))
+        _capture_frame_navigation(request, response)
+        return response
+
+    @staticmethod
+    def _framed(response):
+        """Same-origin framing for every answer the studio frame receives.
+
+        Refusals included: under the site-wide ``X-Frame-Options: DENY`` a
+        refused route or form post became a browser error page, which the
+        studio could neither read nor navigate back from. Framed, the refusal
+        stays same-origin and the studio returns the frame to its last screen.
+        """
         response.headers["X-Frame-Options"] = "SAMEORIGIN"
         response.headers["Content-Security-Policy"] = "frame-ancestors 'self'"
         response.headers["Cache-Control"] = "no-store"
-        _capture_frame_navigation(request, response)
         return response
 
     @staticmethod

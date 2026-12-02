@@ -240,3 +240,79 @@ def test_development_frame_allowlist_and_normal_student_behaviour(db):
     student_client.force_login(student)
     student_response = student_client.get(reverse("simulator-more-information"), **frame_headers)
     assert student_response.status_code == 200
+
+
+# --- Studio frame guard ------------------------------------------------------
+
+
+@pytest.mark.django_db
+@override_settings(DEBUG=True)
+def test_frame_refusals_stay_same_origin_so_the_studio_can_recover(db):
+    """A refused route or form post inside the studio frame is answered with
+    same-origin framing. Under the site-wide DENY it became a browser error
+    page the studio could neither read nor navigate back from."""
+    world = _draft_lesson_world(db)
+    client = Client()
+    client.force_login(world["instructor"])
+    frame_headers = {"HTTP_SEC_FETCH_DEST": "iframe", "HTTP_SEC_FETCH_SITE": "same-origin"}
+
+    off_area = client.get(reverse("simulator-more-information"), **frame_headers)
+    form_post = client.post(reverse("application-delete"), {"application_id": "1"}, **frame_headers)
+
+    assert off_area.status_code == 403
+    assert form_post.status_code == 405
+    for refusal in (off_area, form_post):
+        assert refusal["X-Frame-Options"] == "SAMEORIGIN"
+        assert refusal["Content-Security-Policy"] == "frame-ancestors 'self'"
+        assert refusal["Cache-Control"] == "no-store"
+
+
+@pytest.mark.django_db
+@override_settings(DEBUG=True)
+def test_frame_refusal_does_not_write(db):
+    """Framing the refusal changes nothing about the read-only boundary: the
+    post never reaches the view."""
+    from scenarios.models import UcrDeclaration
+
+    world = _draft_lesson_world(db)
+    client = Client()
+    client.force_login(world["instructor"])
+    before = UcrDeclaration.objects.count()
+
+    response = client.post(
+        reverse("ucr-save"), {}, HTTP_SEC_FETCH_DEST="iframe", HTTP_SEC_FETCH_SITE="same-origin",
+    )
+
+    assert response.status_code == 405
+    assert UcrDeclaration.objects.count() == before
+
+
+@pytest.mark.django_db
+@override_settings(DEBUG=True)
+def test_studio_guards_its_frame_and_names_the_return_trip(db):
+    world = _draft_lesson_world(db)
+    client = Client()
+    client.force_login(world["instructor"])
+
+    html = client.get(_studio_url(world["lesson"])).content.decode()
+
+    assert "That page can't open inside the studio, so the simulator went back to your last screen." in html
+    # The guard keeps the frame within the same service areas the server allows.
+    from scenarios.middleware import DemonstrationFrameSafetyMiddleware
+
+    for area in DemonstrationFrameSafetyMiddleware.APPROVED_PATH_PREFIXES:
+        assert f'"{area}"' in html
+
+
+@pytest.mark.django_db
+@override_settings(DEBUG=True, DEMONSTRATION_RECORDING_ENABLED=True)
+def test_studio_reloads_the_frame_when_recording_starts_or_resumes(db):
+    """The screen already in the frame rendered without a live recording, so
+    it carries no recorder until it is reloaded."""
+    world = _draft_lesson_world(db)
+    client = Client()
+    client.force_login(world["instructor"])
+
+    html = client.get(_studio_url(world["lesson"])).content.decode()
+
+    assert '(url === live.urls.start || url === live.urls.resume) && state === "recording") reloadFrame();' in html
