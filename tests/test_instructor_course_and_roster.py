@@ -4,7 +4,8 @@ from django.test import TestCase
 from django.urls import reverse
 
 from learning.models import Module
-from onboarding.models import Enrolment, ProgrammeVersion
+from hybrid.models import HybridCourse
+from onboarding.models import Enrolment, Programme, ProgrammeVersion
 from scenarios.models import Scenario, ScenarioActionDefinition, ScenarioState, ScenarioVersion
 
 
@@ -53,6 +54,26 @@ class InstructorCourseAndRosterTests(TestCase):
         response = self.client.post(reverse("course-delete", args=[version.pk]), follow=True)
         self.assertContains(response, "cannot be deleted because it already has learner activity")
         self.assertTrue(ProgrammeVersion.objects.filter(pk=version.pk).exists())
+
+    def _hybrid_version(self):
+        programme = Programme.objects.create(name="Hybrid Draft", code="hybrid-draft", learning_track=Programme.Track.HYBRID)
+        version = ProgrammeVersion.objects.create(programme=programme, version=1, status="draft")
+        HybridCourse.objects.create(programme_version=version, code="hybrid-course", title="Hybrid course")
+        return version
+
+    def test_theory_builder_lists_only_theory_programmes(self):
+        self.create_version("Theory Draft")
+        self._hybrid_version()
+        response = self.client.get(f'{reverse("course-builder")}?path=theory')
+        self.assertContains(response, "Theory Draft")
+        self.assertNotContains(response, "Hybrid Draft")
+
+    def test_course_delete_refuses_theory_and_practical_programme(self):
+        version = self._hybrid_version()
+        response = self.client.post(reverse("course-delete", args=[version.pk]), follow=True)
+        self.assertContains(response, "Delete it from the Theory &amp; Practical builder.")
+        self.assertTrue(ProgrammeVersion.objects.filter(pk=version.pk).exists())
+        self.assertTrue(HybridCourse.objects.filter(programme_version=version).exists())
 
     def test_roster_is_scoped_to_enrolments_created_by_instructor(self):
         version = self.create_version("Roster Course")

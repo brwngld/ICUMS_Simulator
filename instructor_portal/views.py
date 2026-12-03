@@ -223,8 +223,12 @@ def course_builder(request):
     status_filter = request.GET.get("status", "all")
     if status_filter not in {"all", "draft", "published", "retired"}:
         status_filter = "all"
+    # Theory & Practical programmes are managed in the hybrid builder, which
+    # owns their content tree and its delete; listing them here offered a
+    # Delete that could never succeed.
     qs = (
-        ProgrammeVersion.objects.select_related("programme")
+        ProgrammeVersion.objects.filter(programme__learning_track=Programme.Track.THEORY)
+        .select_related("programme")
         .prefetch_related("modules__lessons")
         .annotate(module_total=Count("modules", distinct=True), lesson_total=Count("modules__lessons", distinct=True))
         .order_by("programme__name", "version")
@@ -280,6 +284,9 @@ def course_delete(request, version_id):
         pk=version_id,
         status=ProgrammeVersion.Status.DRAFT,
     )
+    if version.programme.learning_track != Programme.Track.THEORY:
+        messages.error(request, "This is a Theory & Practical programme. Delete it from the Theory & Practical builder.")
+        return redirect(f'{reverse("course-builder")}?path=theory')
     if version.enrolments.exists():
         messages.error(request, "This draft cannot be deleted because it already has learner activity.")
         return redirect(f'{reverse("course-builder")}?path=theory')
