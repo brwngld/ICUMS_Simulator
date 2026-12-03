@@ -1,0 +1,73 @@
+/* Clear Desk additions that only the Django app needs (the generated
+   clear-desk.css comes from design/prototype; keep this file small).
+   Everything is scoped to .cd. */
+@scope (.cd) {
+  /* Module rows on the dashboard when a programme has no courses. */
+  .course-list .cd-module-row { min-height: 64px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); color: var(--ink); text-decoration: none; }
+  .course-list li:last-child .cd-module-row { border-bottom: 0; }
+  div.cd-module-row { color: var(--subtle); }
+  .cd-module-row.is-current { background: var(--primary-50); }
+  /* The training journey marks the learner's current stage. */
+  .journey li[aria-current="step"] { outline: 2px solid var(--primary-200); outline-offset: 4px; border-radius: var(--r-10); }
+  /* The sidebar access card sits in Unfold's sidebar, above the account chip. */
+  :scope.cd-sidebar-access { margin: auto 8px 12px; font-family: var(--font); font-size: var(--fs-14); line-height: 1.5; color: var(--ink); }
+  .menu__item[aria-current="true"] { background: var(--primary-50); }
+}
+
+/* Simulator shell: the screens' own sign-in / sign-out controls sit in the
+   indigo top bar, styled like the prototype's Logout button. */
+@scope (.cd-sim) {
+  .sim-tools .dash-secondary, .sim-tools .dash-primary { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .4); border-radius: var(--r-8); background: transparent; color: #fff; font-size: var(--fs-12); font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .sim-tools form { display: flex; }
+  .sim-tools .icon-btn { color: #fff; position: relative; }
+  .sim-skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1.1rem; border-radius: .5rem; background: #fff; color: var(--ink); font-weight: 600; }
+  .sim-skip-link:focus { top: 1rem; }
+  /* The screen bodies keep their own layout inside the page column. */
+  .sim-page { max-width: none; }
+  .sidebar .nav-link { min-height: 38px; font-size: var(--fs-13); }
+}
+
+/* ---------- Create / View / Amend UCR (scenarios/_ucr_form.html) ----------
+   That form's markup is tied to ucr-create.js (ids, label[for] pairs,
+   .boe-box-grid, .ucr-party), so instead of new markup it gets a Clear Desk
+   skin: the prototype's label-beside-field grid, joined lookups, round
+   section markers and same-style List / Save / Submit
+   (design/prototype/simulator-ucr.html). Selectors carry .cd-sim .portal-main
+   so they outrank the legacy cargo-page / simulator-portal rules. */
+.cd-sim .portal-main .ucr-form-panel { padding: 18px; border: 1px solid var(--line); border-radius: var(--r-14); background: var(--surface); box-shadow: none; display: flex; flex-direction: column; gap: 14px; }
+.cd-sim .portal-main :is(.ucr-form-title, .boe-section-title) { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--fs-16); font-weight: 700; color: var(--ink); }
+.cd-sim .portal-main :is(.ucr-form-title, .boe-section-title)::before { content: ""; flex: none; width: 12px; height: 12px; margin: 0; border-radius: 50%; border: 3px solid var(--sim); box-sizing: border-box; font-size: 0; }
+.cd-sim .portal-main .ucr-form-panel .required-note { display: none; }
+.cd-sim .portal-main .ucr-form-panel table.boe-box-grid { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: var(--r-10); border-collapse: separate; border-spacing: 0; overflow: hidden; background: var(--surface); }
+.cd-sim .portal-main .ucr-form-panel .boe-box-grid th { text-transform: none; letter-spacing: normal; padding: 6px 10px; border: 0; border-right: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); background: var(--surface-2); text-align: left; vertical-align: middle; }
+.cd-sim .portal-main .ucr-form-panel .boe-box-grid td { padding: 6px 10px; border: 0; border-bottom: 1px solid var(--line-soft); background: var(--surface); vertical-align: middle; }
+.cd-sim .portal-main .ucr-form-panel .boe-box-grid td + th { border-left: 1px solid var(--line-soft); }
+.cd-sim .portal-main .ucr-form-panel .boe-box-grid tr:last-child > * { border-bottom: 0; }
+.cd-sim .portal-main .ucr-form-panel .boe-box-grid th label { text-transform: none; letter-spacing: normal; font-size: var(--fs-13); font-weight: 600; color: var(--text); }
+.cd-sim .portal-main .ucr-form-panel .boe-box-grid th span { color: var(--error); }
+.cd-sim .portal-main .ucr-form-panel :is(input, select, textarea).boe-field { min-height: 38px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: var(--r-8); background-color: var(--surface); font-size: var(--fs-14); color: var(--ink); box-shadow: none; }
+.cd-sim .portal-main .ucr-form-panel textarea.boe-field { min-height: 88px; padding: 10px 12px; }
+.cd-sim .portal-main .ucr-form-panel :is(input, textarea).boe-field[readonly] { background: var(--surface-2); border-color: var(--line); color: var(--subtle); }
+/* Lookups: code + joined search button, then the grey name. */
+.cd-sim .portal-main .ucr-form-panel .boe-compound { display: flex; gap: 0; align-items: stretch; width: 100%; }
+/* !important: the legacy BOE rules set these with stronger selectors. */
+.cd-sim .portal-main .ucr-form-panel .boe-compound input.boe-code-box { flex: 0 0 72px; width: 72px; border-radius: var(--r-8) 0 0 var(--r-8) !important; text-align: left; }
+.cd-sim .portal-main .ucr-form-panel .boe-compound .boe-lookup-btn { flex: 0 0 40px; width: 40px; min-height: 38px; border: 1px solid var(--line-strong) !important; border-left: 0 !important; border-radius: 0 var(--r-8) var(--r-8) 0 !important; background: var(--surface); color: var(--text); opacity: 1; }
+.cd-sim .portal-main .ucr-form-panel .boe-compound .boe-lookup-btn:disabled { color: var(--faint); }
+.cd-sim .portal-main .ucr-form-panel .boe-compound .boe-lookup-btn:hover { background: var(--surface-2); }
+.cd-sim .portal-main .ucr-form-panel .boe-compound .boe-name-box { flex: 1 1 0; margin-left: 8px; }
+/* List · Save · Submit: one style; Submit greys out until Save. */
+.cd-sim .portal-main .cargo-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+.cd-sim .portal-main .cargo-actions :is(button, a) { gap: 6px; min-height: 40px; min-width: 104px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: var(--r-10); background: var(--surface); color: var(--ink); font-size: var(--fs-14); font-weight: 600; text-decoration: none; box-shadow: none; transform: none; }
+.cd-sim .portal-main .cargo-actions :is(button, a):hover:not(:disabled) { background: var(--surface-2); box-shadow: none; transform: none; }
+.cd-sim .portal-main .cargo-actions button:disabled { background: var(--line); color: var(--subtle); opacity: 1; }
+@media (max-width: 767px) {
+  .cd-sim .portal-main .cargo-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cd-sim .portal-main .cargo-actions :is(button, a) { min-width: 0; }
+  .cd-sim .portal-main .ucr-form-panel .boe-box-grid, .cd-sim .portal-main .ucr-form-panel .boe-box-grid :is(tbody, tr) { display: block; }
+  .cd-sim .portal-main .ucr-form-panel .boe-box-grid tr { display: grid; grid-template-columns: minmax(96px, 120px) minmax(0, 1fr); }
+  .cd-sim .portal-main .ucr-form-panel .boe-box-grid :is(th, td) { display: flex; align-items: center; width: auto !important; border-left: 0 !important; }
+  .cd-sim .portal-main .ucr-form-panel .boe-box-grid colgroup { display: none; }
+  .cd-sim .portal-main .ucr-form-panel .boe-compound { flex-wrap: wrap; }
+  .cd-sim .portal-main .ucr-form-panel .boe-compound .boe-name-box { flex-basis: 100%; margin: 6px 0 0; }
+}

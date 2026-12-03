@@ -67,8 +67,9 @@ def test_dashboard_recommends_the_next_lesson(client, theory_setup):
         "lesson-detail", args=(theory_setup["module"].code, theory_setup["lesson"].slug)
     )
     html = response.content.decode()
-    assert "Your learning roadmap" in html
-    assert "Your training journey" in html
+    # Clear Desk dashboard: the module list and the training journey.
+    assert "Your modules" in html
+    assert "Training journey" in html
     assert "Account access" not in html
 
 

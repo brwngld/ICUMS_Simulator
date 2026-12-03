@@ -1,8 +1,9 @@
 {% extends "admin/base_site.html" %}
-{% load static unfold %}
+{% load static unfold clear_desk %}
 
 {% comment %}
-Shared Unfold shell for the simulator (playground) pages — the same chrome
+Shared shell for the simulator (playground) pages. HISTORY: it used to be
+the Unfold chrome; it is now the Clear Desk shell (see block base). Old note: — the same chrome
 as the admin, tutor and student portals: the Unfold sidebar (navigation
 supplied by core.admin_dashboard.sidebar_navigation, which dispatches the
 simulator area menus for /practical/ playground paths), header, theme and
@@ -18,34 +19,7 @@ sim_title blocks below, which fall back to the admin greeting for pages
 that do not set them.
 {% endcomment %}
 
-{% block nav-sidebar %}{% if user.is_authenticated %}{{ block.super }}{% endif %}{% endblock %}
-
-{% block header %}{% if user.is_authenticated %}
-  {% capture as sim_header_eyebrow silent %}{% block sim_eyebrow %}{% endblock %}{% endcapture %}
-  {% capture as sim_header_title silent %}{% block sim_title %}{% endblock %}{% endcapture %}
-  {% if sim_header_title %}
-  <div class="bg-white border-b border-base-200 mb-4 px-4 z-40 dark:bg-base-900 dark:border-base-800 dark:text-font-default-dark">
-    <div class="container flex items-center h-16 mx-auto py-4">
-      <div id="header-inner" class="flex items-center relative w-full">
-        <div class="flex items-center w-full">
-          <div class="flex flex-row grow font-semibold items-center min-w-0 mr-3">
-            {% if is_nav_sidebar_enabled %}
-              <span class="cursor-pointer flex flex-row items-center">
-                <span class="material-symbols-outlined" x-on:click="sidebarToggle()">dock_to_right</span>
-              </span>
-              <span class="block bg-base-200 h-5 mx-3 w-px dark:bg-base-700"></span>
-            {% endif %}
-            <div class="min-w-0">
-              <p class="sim-header-eyebrow">{{ sim_header_eyebrow }}</p>
-              <h1 class="sim-header-title">{{ sim_header_title }}</h1>
-            </div>
-          </div>
-          {% include "unfold/helpers/userlinks.html" %}
-        </div>
-      </div>
-    </div>
-  </div>
-{% else %}{{ block.super }}{% endif %}{% endif %}{% endblock %}
+{# The Unfold sidebar and header are replaced by the Clear Desk shell in block base below. #}
 
 {% block extrastyle %}
   {{ block.super }}
@@ -129,95 +103,133 @@ that do not set them.
        and the sign-in control keep the first. */
     @media (max-width: 60rem) { .sim-brand-nav { order: 2; flex: 1 0 100%; } .sim-brand-side { order: 1; margin-bottom: 0; } .sim-brand-logo { padding-bottom: .1rem; } }
   </style>
+  <link rel="stylesheet" href="{% static 'css/clear-desk.css' %}?v=20261203-1">
+  <link rel="stylesheet" href="{% static 'css/clear-desk-app.css' %}?v=20261203-1">
+  <script src="{% static 'js/clear-desk.js' %}?v=20261203-1" defer></script>
   {% block simulator_style %}{% endblock %}
 {% endblock %}
 
-{% block content %}
+{% comment %}
+Clear Desk simulator shell (design/prototype/simulator-*.html, cargo-*.html):
+our own top bar and sidebar replace the Unfold chrome on simulator pages, so
+the whole page body is this layout. Unfold still supplies the <head> (fonts,
+theme, base styles). Screen bodies are unchanged: they fill
+simulator_content and keep their own stylesheets (page_css).
+{% endcomment %}
+{% block base %}
+{% sim_shell as shell %}
+<div class="cd cd-sim">
+<div class="sim-shell">
   <a class="sim-skip-link" href="#main-content">Skip to main content</a>
-  <div class="sim-brandbar">
-    <a class="sim-brand-logo" href="{% url 'simulator-portal' %}" aria-label="Customs Training Simulator home"><img src="{% static 'image/brand-lockup.png' %}" alt="Customs Training Simulator" width="256" height="143"></a>
-    {% if simulator_access %}
-    <div class="sim-brand-nav">
-      <button class="sim-nav-arrow" type="button" data-sim-nav="-1" aria-label="Scroll service areas back" hidden><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
-      <nav class="sim-top-nav" aria-label="Logged-in simulator navigation">
+  <header class="sim-top">
+    <a class="sim-logo" href="{% url 'simulator-portal' %}">
+      <span class="sim-logo__mark">CTS</span>
+      <span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:14px">Customs</strong><small style="font-size:11px;color:var(--muted)">Training Simulator</small></span>
+    </a>
+    {% if user.is_authenticated %}
+    <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="sim-nav" aria-expanded="true" aria-label="Collapse sidebar" style="margin-left:6px">
+      <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+    </button>
+    <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
+    {% endif %}
+    <nav class="sim-menu" aria-label="Service areas">
+      {% if simulator_access %}
         <a href="{% url 'cargo-direct-delivery' %}"{% if '/practical/cargo' in request.path %} aria-current="page"{% endif %}>Cargo</a>
         <a href="{% url 'clearance-workspace' %}"{% if '/practical/clearance' in request.path %} aria-current="page"{% endif %}>Clearance</a>
-        <a href="#">Collection</a>
         <a href="{% url 'single-window-create-ucr' %}"{% if '/practical/single-window' in request.path %} aria-current="page"{% endif %}>Single Window</a>
-        <a href="#">Agent Management</a>
-        <a href="#">e-Docs</a>
-        <a href="#">Post Clearance Audit</a>
-        <a href="#">AEO</a>
-        <a href="#">DW Service</a>
-      </nav>
-      <button class="sim-nav-arrow" type="button" data-sim-nav="1" aria-label="Scroll service areas forward" hidden><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+        <a href="#" class="is-unbuilt">Agent Management</a>
+        <a href="#" class="is-unbuilt">e-Docs</a>
+        <a href="#" class="is-unbuilt">Post Clearance Audit</a>
+        <a href="#" class="is-unbuilt">AEO</a>
+        <a href="{% url 'simulator-more-information' %}"{% if '/practical/more-information' in request.path %} aria-current="page"{% endif %}>More Information</a>
+        <a href="#" class="is-unbuilt">DW Service</a>
+      {% else %}
+        {% comment %} Every service area is gated behind simulator access, so offering them here would only be a page of bounces. {% endcomment %}
+        <a href="{% url 'simulator-more-information' %}"{% if '/practical/more-information' in request.path %} aria-current="page"{% endif %}>More Information</a>
+      {% endif %}
+    </nav>
+    <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+    <div class="sim-tools">
+      {% if user.is_authenticated %}
+        <a class="icon-btn" href="{% url 'account-notifications' %}" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}"><svg class="icon"><use href="#i-bell"></use></svg>{% if unread_notifications %}<span class="count-badge" aria-hidden="true">{{ unread_notifications }}</span>{% endif %}</a>
+      {% endif %}
+      {% block sim_brand_actions %}{% endblock %}
     </div>
-    {% else %}
-    {% comment %} Every service area is gated behind simulator access, so offering them here would only be a page of bounces. {% endcomment %}
-    <div class="sim-brand-nav">
-      <a class="sim-more-info" href="{% url 'simulator-more-information' %}">More information</a>
-    </div>
+  </header>
+  <p class="sim-notice-row">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</p>
+
+  <div class="sim-body">
+    {% if user.is_authenticated %}
+    <aside id="sim-nav" class="sidebar" aria-label="Simulator menu">
+      <div class="row" style="justify-content:flex-end"><button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <section class="sim-account" aria-label="Simulator account">
+        <div class="row row--between"><strong style="font-size:14px">{{ user.get_full_name|default:user.username }}</strong><a class="icon-btn" href="{% url 'account-settings' %}" aria-label="Account settings" style="width:32px;height:32px;color:var(--muted)"><svg class="icon"><use href="#i-cog"></use></svg></a></div>
+        {% if shell.provider %}<span class="tiny muted">{{ shell.provider.name }}</span>{% endif %}
+      </section>
+      {% for item in shell.links %}
+        <a class="nav-link" href="{{ item.link }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+      {% if shell.sections %}
+        <div class="sim-viewtabs" role="tablist" aria-label="Menu view">
+          <button type="button" role="tab" aria-selected="true" aria-label="All menus"><svg class="icon icon--sm"><use href="#i-grid"></use></svg></button>
+          <button type="button" role="tab" aria-selected="false" aria-label="Favourites"><svg class="icon icon--sm"><use href="#i-star"></use></svg></button>
+        </div>
+        <p class="tree-head">Main Navigation · {{ shell.area }}</p>
+        <nav class="tree" aria-label="{{ shell.area }} menu">
+          {% for section in shell.sections %}
+            <details{% if section.open %} open{% endif %}>
+              <summary>{{ section.title }}</summary>
+              {% for item in section.items %}<a href="{{ item.link }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+            </details>
+          {% endfor %}
+        </nav>
+      {% endif %}
+      <div class="nav-spacer"></div>
+      <div style="padding:12px 8px 0;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:2px">
+        <span class="tiny" style="font-weight:600">Training helpdesk</span>
+        <span class="tiny muted">Ask your instructor</span>
+      </div>
+    </aside>
+    <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
     {% endif %}
-    <div class="sim-brand-side">{% block sim_brand_actions %}{% endblock %}</div>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div class="page page--sim">
+        {% if simulator_page %}
+          <div class="page-bar">
+            <div class="page-bar__title">
+              <h1 class="h1" style="font-size:24px">{{ simulator_page.title }}</h1>
+              <button type="button" class="fav-btn" data-press aria-pressed="false" aria-label="Favourite"><svg class="icon"><use href="#i-star"></use></svg></button>
+            </div>
+            <ol class="crumbs" aria-label="Breadcrumb">
+              {% for crumb in simulator_page.crumbs %}<li{% if forloop.last %} aria-current="page"{% endif %}>{% if crumb.link and not forloop.last %}<a href="{{ crumb.link }}">{{ crumb.title }}</a>{% else %}{{ crumb.title }}{% endif %}</li>{% endfor %}
+            </ol>
+          </div>
+        {% else %}
+          {% capture as sim_header_title silent %}{% block sim_title %}{% endblock %}{% endcapture %}
+          {% if sim_header_title %}<div class="page-bar"><div class="page-bar__title"><h1 class="h1" style="font-size:24px">{{ sim_header_title }}</h1></div><p class="crumbs">{% block sim_eyebrow %}{% endblock %}</p></div>{% endif %}
+        {% endif %}
+        {% comment %} Screens rebuilt in Clear Desk markup clear these two blocks so the legacy
+        form rules (.dash, .portal-main) do not outrank the Clear Desk ones. {% endcomment %}
+        <div class="{% block sim_wrap_class %}dash sim-page{% endblock %}">
+          {% if guide_panel %}{% include "scenarios/_guide_panel.html" with panel=guide_panel %}{% endif %}
+          {% if messages %}<div class="portal-messages" aria-live="polite">{% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+          <main id="main-content" class="{% block sim_main_class %}portal-main{% endblock %}" tabindex="-1">
+            {% block simulator_content %}{% endblock %}
+          </main>
+        </div>
+      </div>
+    </div>
   </div>
-  <script>
-    (function () {
-      var nav = document.querySelector(".sim-top-nav");
-      var arrows = document.querySelectorAll("[data-sim-nav]");
-      if (!nav || !arrows.length) return;
-      var refresh = function () {
-        var scrollable = nav.scrollWidth - nav.clientWidth > 1;
-        Array.prototype.forEach.call(arrows, function (arrow) {
-          var direction = Number(arrow.getAttribute("data-sim-nav"));
-          arrow.hidden = !scrollable;
-          arrow.classList.toggle("is-ghost", direction < 0 ? nav.scrollLeft <= 1 : nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 1);
-        });
-      };
-      // One press brings the next cut-off tab fully into view. A fixed share of
-      // the row width overshoots: the whole overflow is usually smaller than
-      // one press, which lands mid-label on both edges at once.
-      var step = function (direction) {
-        var box = nav.getBoundingClientRect();
-        var delta = 0;
-        Array.prototype.forEach.call(nav.querySelectorAll("a"), function (tab) {
-          var edge = tab.getBoundingClientRect();
-          if (direction > 0) {
-            if (!delta && edge.right > box.right + 1) delta = edge.right - box.right;
-          } else if (edge.left < box.left - 1) {
-            delta = edge.left - box.left;
-          }
-        });
-        return delta;
-      };
-      Array.prototype.forEach.call(arrows, function (arrow) {
-        arrow.addEventListener("click", function () {
-          nav.scrollBy({ left: step(Number(arrow.getAttribute("data-sim-nav"))), behavior: "smooth" });
-        });
-      });
-      nav.addEventListener("scroll", refresh);
-      window.addEventListener("resize", refresh);
-      window.addEventListener("load", refresh);
-      if (window.ResizeObserver) new ResizeObserver(refresh).observe(nav);
-      // Icon fonts land after first layout, which changes how wide the row is.
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
-      refresh();
-    })();
-  </script>
-  <div class="dash sim-page">
-    <p class="dash-notice">TRAINING SIMULATOR — NOT OFFICIAL ICUMS · FICTIONAL DATA ONLY</p>
-    {% if guide_panel %}{% include "scenarios/_guide_panel.html" with panel=guide_panel %}{% endif %}
-    {% if messages %}<div class="portal-messages" aria-live="polite">{% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
-    <main id="main-content" class="portal-main" tabindex="-1">
-      {% block simulator_content %}{% endblock %}
-    </main>
-  </div>
-  {% if guide_panel %}<script defer src="{% static 'js/guide-panel.js' %}?v=20261016-1"></script>{% endif %}
-  {% if demonstration_recording %}
-  {# Served only when the server resolved this browser's binding to a live recording; the recorder never reads the CSRF cookie. #}
-  <script id="demonstration-recorder" defer
-          src="{% static 'js/demonstration-recorder.js' %}?v=20261202-1"
-          data-endpoint="{% url 'hybrid-demonstration-interactions' %}"
-          data-csrf="{{ csrf_token }}"
-          data-route="{{ request.resolver_match.url_name }}"></script>
-  {% endif %}
+</div>
+</div>
+{% if guide_panel %}<script defer src="{% static 'js/guide-panel.js' %}?v=20261016-1"></script>{% endif %}
+{% if demonstration_recording %}
+{# Served only when the server resolved this browser's binding to a live recording; the recorder never reads the CSRF cookie. #}
+<script id="demonstration-recorder" defer
+        src="{% static 'js/demonstration-recorder.js' %}?v=20261202-1"
+        data-endpoint="{% url 'hybrid-demonstration-interactions' %}"
+        data-csrf="{{ csrf_token }}"
+        data-route="{{ request.resolver_match.url_name }}"></script>
+{% endif %}
 {% endblock %}

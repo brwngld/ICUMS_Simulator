@@ -1,0 +1,25 @@
+{% comment %}
+Simulator access in the learner sidebar (Clear Desk). A full card only when it
+needs attention (not issued, expiring, expired); one quiet line while active.
+The sidebar renders on every learner page, not only those extending
+core/base_student.html, so the card brings its own stylesheets and an inline
+icon instead of relying on the page's Clear Desk sprite.
+{% endcomment %}
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/clear-desk.css' %}?v=20261203-1">
+<link rel="stylesheet" href="{% static 'css/clear-desk-app.css' %}?v=20261203-1">
+<div class="cd cd-sidebar-access">
+  {% if access.state == "active" %}
+    <a class="access__line" href="{% url 'account-credential' %}"><span class="dot"></span>Simulator access active · until {{ access.credential.expires_at|date:"j M" }}</a>
+  {% else %}
+    <section class="access{% if access.state == 'expiring' %} access--warn{% elif access.state == 'expired' %} access--error{% endif %}" aria-labelledby="sidebar-access-h">
+      <div class="row">
+        <span class="tile-icon{% if access.state != 'expired' %} tile-icon--warn{% endif %}"{% if access.state == 'expired' %} style="background:var(--error-50);color:var(--error)"{% endif %}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg></span>
+        <span><h2 id="sidebar-access-h" class="small" style="font-weight:600">Simulator access</h2>
+          <span class="tiny{% if access.state != 'expired' %} c-warn{% endif %}" style="font-weight:600{% if access.state == 'expired' %};color:var(--error){% endif %}">{% if access.state == "not_issued" %}Not issued yet{% elif access.state == "expiring" %}Expires in {{ access.days_left }} day{{ access.days_left|pluralize }}{% else %}Expired{% endif %}</span></span>
+      </div>
+      <p class="small muted">{% if access.state == "not_issued" %}Waiting for an instructor or administrator to issue simulator access.{% elif access.state == "expiring" %}Your simulator access ends on {{ access.credential.expires_at|date:"j F" }}. Ask your instructor to renew it.{% else %}Your simulator access ended on {{ access.credential.expires_at|date:"j F" }}. Ask your instructor to renew it.{% endif %}</p>
+      <a class="btn btn--secondary btn--block" href="{% url 'account-credential' %}">Credential management</a>
+    </section>
+  {% endif %}
+</div>

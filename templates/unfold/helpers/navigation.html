@@ -1,0 +1,23 @@
+{% load i18n unfold %}
+{% comment %}
+Project override of unfold/helpers/navigation.html. Markup matches the vendor
+template; the one addition is the learner's simulator-access card (Clear Desk
+design) above the account chip, supplied by accounts.context_processors
+(sidebar_access is None on admin, instructor and simulator pages).
+{% endcomment %}
+
+<nav id="nav-sidebar-inner" class="bg-base-50 flex flex-col min-h-screen dark:text-font-default-dark dark:bg-base-950/20 {% element_classes 'navigation_inner' %}">
+    {% include "unfold/helpers/navigation_header.html" %}
+
+    {% include "unfold/helpers/search.html" %}
+
+    {% if sidebar_navigation|length > 0 %}
+        {% include "unfold/helpers/app_list.html" with app_list=available_apps %}
+    {% else %}
+        {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
+    {% endif %}
+
+    {% if sidebar_access %}{% include "core/_sidebar_access.html" with access=sidebar_access %}{% endif %}
+
+    {% include "unfold/helpers/navigation_user.html" %}
+</nav>

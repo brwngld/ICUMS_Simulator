@@ -119,8 +119,8 @@ def test_non_staff_tutor_sees_full_header(client, tutor, programme):
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
     assert "sidebarToggle" in html          # hide/show control
-    assert "Welcome" in html                # header title
-    assert "Training environment" in html   # environment badge
+    assert "Dashboard" in html              # header title
+    assert "TRAINING SIMULATOR — NOT OFFICIAL ICUMS" in html   # environment badge
 
 
 def test_student_sees_full_header(client, student, programme):
@@ -128,7 +128,7 @@ def test_student_sees_full_header(client, student, programme):
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
     assert "sidebarToggle" in html
-    assert "Welcome" in html
+    assert "Dashboard" in html
 
 
 def test_student_sidebar_uses_my_learning_hierarchy(client, student, programme):

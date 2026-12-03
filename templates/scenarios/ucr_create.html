@@ -11,7 +11,7 @@
       
       <div class="cargo-content">
         {% include 'scenarios/_ucr_form.html' with ucr_mode='create' %}
-        <div class="cargo-actions"><a class="secondary-button" href="{% url 'single-window-search-ucr' %}">List</a><button class="primary-button" id="ucr-save" type="button">🔗 Save</button><button class="primary-button" id="ucr-submit" type="button" disabled>Submit</button></div>
+        <div class="cargo-actions"><a class="secondary-button" href="{% url 'single-window-search-ucr' %}"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</a><button class="primary-button" id="ucr-save" type="button"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Save</button><button class="primary-button" id="ucr-submit" type="button" disabled><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button></div>
         <p id="ucr-status" role="status" class="dialog-help" hidden></p>
       </div>
 </div>

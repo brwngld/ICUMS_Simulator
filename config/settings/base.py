@@ -139,7 +139,7 @@ UNFOLD = {
         {"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("image/favicon.svg")},
         {"rel": "icon", "sizes": "96x96", "type": "image/png", "href": lambda request: static("image/favicon-96x96.png")},
     ],
-    "ENVIRONMENT": lambda request: ["Training environment", "warning"],
+    "ENVIRONMENT": lambda request: ["TRAINING SIMULATOR — NOT OFFICIAL ICUMS", "warning"],
     "DASHBOARD_CALLBACK": "core.admin_dashboard.dashboard_callback",
     "COLORS": {
         "base": {

@@ -135,6 +135,7 @@ def dashboard(request):
         # a learner enrolled on two programmes can reach the second one.
         "programmes": programme_rows(request.user),
         "roadmap_url": programme_href(reverse("roadmap"), enrolment),
+        **_clear_desk_dashboard(request, learning, module_completion_percentage),
     }
     # Presentation context only: the student/tutor home renders the shared
     # Unfold shell with its role-appropriate navigation. This supplies the
@@ -142,6 +143,42 @@ def dashboard(request):
     # admin resources remain protected by the middleware and model perms.
     context["sidebar_navigation"] = admin.site.get_sidebar_list(request)
     return render_student_page(request, "core/dashboard_unfold.html", context)
+
+
+def _clear_desk_dashboard(request, learning, programme_percentage):
+    """Extra context for the Clear Desk dashboard: greeting, programme ring,
+    course cards and the current module's lesson path."""
+    hour = timezone.localtime().hour
+    greeting = "Good morning" if hour < 12 else "Good afternoon" if hour < 17 else "Good evening"
+    name = request.user.first_name or request.user.get_full_name() or request.user.username
+    courses = []
+    if learning:
+        for level in learning["levels"]:
+            courses.extend(level["courses"])
+    feature = next((card for card in courses if not card["completed"] and not card["locked"]), None)
+    # roadmap_context falls back to the last module when none is open; the
+    # lesson path only shows a module the learner can actually enter.
+    current_module = learning["current_module"] if learning else None
+    if current_module and not current_module["unlocked"]:
+        current_module = None
+    next_lesson = learning["next_lesson"] if learning else None
+    lesson_path = []
+    if current_module:
+        for card in current_module["lessons"]:
+            card = dict(card)
+            card["is_now"] = next_lesson is not None and card["lesson"].pk == next_lesson.pk
+            lesson_path.append(card)
+    circumference = 351.86  # 2 * pi * r, r = 56 in the ring's 132 viewBox
+    return {
+        "greeting": f"{greeting}, {name}.",
+        "ring_dash": f"{circumference * programme_percentage / 100:.1f} {circumference:.1f}",
+        "course_cards": courses,
+        "course_feature": feature,
+        "course_others": [card for card in courses if card is not feature],
+        "current_module_card": current_module,
+        "lesson_path": lesson_path,
+        "lessons_done": sum(card["status"] == "completed" for card in lesson_path),
+    }
 
 
 @login_required

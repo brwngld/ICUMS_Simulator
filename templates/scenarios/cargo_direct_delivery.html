@@ -1,35 +1,95 @@
 {% extends "core/base_simulator.html" %}
-{% load static %}
+{% comment %}
+Cargo › Sea Import › Discharge › Direct Delivery — Clear Desk markup
+(design/prototype/cargo-direct-delivery.html). Field ids are unchanged: the
+demonstration recorder and the tests address them.
+{% endcomment %}
 {% block title %}Direct Delivery · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261020-6">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
+<section class="card form-section" aria-labelledby="delivery-search-title">
+  <h2 id="delivery-search-title" class="form-title">Search</h2>
+  <form class="stack" onsubmit="return false">
+    <div class="kv">
+      <span class="kv__label" id="lbl-submit-date">Submit Date&#160;<span class="req">*</span></span>
+      <div class="kv__field kv__field--wide">
+        <div class="date-range" role="group" aria-labelledby="lbl-submit-date">
+          <label class="sr-only" for="submit-from">From</label><input class="input" id="submit-from" type="date" value="2026-08-31">
+          <span aria-hidden="true" class="muted">–</span>
+          <label class="sr-only" for="submit-to">To</label><input class="input" id="submit-to" type="date" value="2026-09-06">
+          <div class="presets" data-press-group role="group" aria-label="Quick date ranges">
+            <button type="button" data-press aria-pressed="false" title="Reset dates">R</button>
+            <button type="button" data-press aria-pressed="false" title="Today">1D</button>
+            <button type="button" data-press aria-pressed="true" title="Last week">-1W</button>
+            <button type="button" data-press aria-pressed="false" title="Last month">-1M</button>
+            <button type="button" data-press aria-pressed="false" title="Last three months">-3M</button>
+          </div>
+        </div>
+      </div>
+      <label class="kv__label" for="manifest-number">Manifest No.</label><div class="kv__field kv__field--left"><input class="input" id="manifest-number"></div>
+      <label class="kv__label" for="bl-number">BL Number</label><div class="kv__field"><input class="input" id="bl-number"></div>
+      <label class="kv__label" for="boe-number">BOE No.</label><div class="kv__field kv__field--left"><input class="input" id="boe-number"></div>
+      <label class="kv__label" for="declaration-number">Declaration No.</label><div class="kv__field"><input class="input" id="declaration-number"></div>
+    </div>
+    <div class="btn-row">
+      <button type="reset" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
+      <button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    </div>
+  </form>
+</section>
 
+<section class="card card--flush" aria-labelledby="delivery-list-title">
+  <div style="padding:16px 18px 10px"><h2 id="delivery-list-title" class="form-title">List</h2></div>
+  <div class="table-wrap">
+    <table class="table" style="min-width:680px">
+      <thead><tr><th scope="col">Declaration No.</th><th scope="col">BOE No.</th><th scope="col">BL Number</th><th scope="col">Delivery Place</th><th scope="col">Status</th></tr></thead>
+      <tbody><tr class="empty-row"><td colspan="5">No data found.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pager">
+    <span>Total: <strong style="color:var(--ink)">0</strong></span>
+    <div class="pager__nav" aria-label="Pages">
+      <button type="button" disabled aria-label="First page">«</button>
+      <button type="button" disabled aria-label="Previous page"><svg class="icon icon--sm"><use href="#i-chevleft"></use></svg></button>
+      <button type="button" disabled aria-label="Next page"><svg class="icon icon--sm"><use href="#i-chevright"></use></svg></button>
+      <button type="button" disabled aria-label="Last page">»</button>
+    </div>
+    <span class="row" style="gap:8px">Page 1 / 0 <select aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select></span>
+  </div>
+</section>
 
-<div class="cargo-content">
-<section class="cargo-panel" aria-labelledby="delivery-search-title"><div class="cargo-panel-title"><h2 id="delivery-search-title">Search</h2><span class="required-note">* required</span></div>
-<div class="cargo-form-grid">
-  <label for="submit-from">Submit Date <span>*</span></label><div class="date-range"><input id="submit-from" type="date" value="2026-08-31"><span>to</span><input id="submit-to" type="date" value="2026-09-06"><button type="button">R</button><button type="button">1D</button><button type="button">-1W</button><button type="button">-1M</button><button type="button">-3M</button></div>
-  <label for="manifest-number">Manifest No.</label><input id="manifest-number"><label for="bl-number">BL Number</label><input id="bl-number">
-  <label for="boe-number">BOE No.</label><input id="boe-number"><label for="declaration-number">Declaration No.</label><input id="declaration-number">
-</div><div class="cargo-actions"><button class="reset-button" type="reset">Reset</button><button class="search-button" type="button">Search</button></div></section>
-<section class="cargo-panel" aria-labelledby="delivery-list-title"><div class="cargo-panel-title"><h2 id="delivery-list-title">List</h2></div><div class="cargo-table-wrap"><table><thead><tr><th>Declaration No.</th><th>BOE No.</th><th>BL Number</th><th>Delivery Place</th><th>Status</th></tr></thead><tbody><tr><td colspan="5" class="empty-row">No fictional data found.</td></tr></tbody></table></div><div class="table-footer"><span>Total: 0</span><span>‹ &nbsp; ‹ &nbsp; › &nbsp; › &nbsp;&nbsp; Page: 1 / 0 &nbsp; <select aria-label="Rows per page"><option>10</option></select></span></div></section>
-<section class="cargo-panel" aria-labelledby="boe-summary-title"><div class="cargo-panel-title"><h2 id="boe-summary-title">BOE Summary Information</h2></div><div class="summary-grid">
-  <label for="summary-boe">BOE No. <span>*</span></label><input id="summary-boe"><label for="summary-bl">BL Number</label><input id="summary-bl">
-  <label for="vessel">Vessel Name (Voyage)</label><input id="vessel"><label for="goods-location">Location of Goods</label><input id="goods-location">
-  <label for="port-loading">Port of Loading</label><input id="port-loading"><label for="port-discharge">Port of Discharge</label><input id="port-discharge">
-  <label for="package">Package</label><input id="package"><label for="container-count">Container Count</label><input id="container-count">
-  <label for="gross-weight">Gross Weight</label><input id="gross-weight"><label for="net-weight">Net Weight</label><input id="net-weight">
-  <label for="exporter-country">Exporter Country</label><input id="exporter-country"><label for="exporter-name">Exporter Name</label><input id="exporter-name">
-  <label for="importer-code">Importer Code</label><input id="importer-code"><label for="importer-name">Importer Name</label><input id="importer-name">
-  <label for="consignee-code">Consignee Code</label><input id="consignee-code"><label for="consignee-name">Consignee Name</label><input id="consignee-name">
-  <label for="remarks">Remarks</label><input class="full-field" id="remarks">
-</div></section>
-<section class="cargo-panel" aria-labelledby="container-title"><div class="cargo-panel-title"><h2 id="container-title">Container / Chassis List</h2></div><div class="cargo-table-wrap"><table><thead><tr><th>Packing Type</th><th>Container No. / Chassis No.</th><th>Container Size</th><th>Seal No.</th></tr></thead><tbody><tr><td colspan="4" class="empty-row">No fictional data found.</td></tr></tbody></table></div><div class="cargo-actions"><button class="save-button" type="button">Save frontend draft</button></div></section>
-<p class="frontend-note" role="note">Frontend prototype only. Search, save, and declaration data will be connected after the cargo workflow and data rules are supplied.</p>
-</div>
-</div>
-</div>
+<section class="card form-section" aria-labelledby="boe-summary-title">
+  <h2 id="boe-summary-title" class="form-title">BOE Summary Information</h2>
+  <div class="kv">
+    <label class="kv__label" for="summary-boe">BOE No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="summary-boe"><button type="button" aria-label="Search BOE number"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
+    <label class="kv__label" for="summary-bl">BL Number</label><div class="kv__field"><input class="input" id="summary-bl" readonly></div>
+    <label class="kv__label" for="vessel">Vessel Name (Voyage)</label><div class="kv__field kv__field--left"><input class="input" id="vessel" readonly></div>
+    <label class="kv__label" for="goods-location">Location of Goods</label><div class="kv__field"><input class="input" id="goods-location" readonly></div>
+    <label class="kv__label" for="port-loading">Port of Loading</label><div class="kv__field kv__field--left"><input class="input" id="port-loading" readonly></div>
+    <label class="kv__label" for="port-discharge">Port of Discharge</label><div class="kv__field"><input class="input" id="port-discharge" readonly></div>
+    <label class="kv__label" for="package">Package</label><div class="kv__field kv__field--left"><input class="input" id="package" readonly></div>
+    <label class="kv__label" for="container-count">Container Count</label><div class="kv__field"><input class="input" id="container-count" readonly></div>
+    <label class="kv__label" for="gross-weight">Gross Weight</label><div class="kv__field kv__field--left"><input class="input" id="gross-weight" readonly></div>
+    <label class="kv__label" for="net-weight">Net Weight</label><div class="kv__field"><input class="input" id="net-weight" readonly></div>
+    <label class="kv__label" for="exporter-country">Exporter Country</label><div class="kv__field kv__field--left"><input class="input" id="exporter-country" readonly></div>
+    <label class="kv__label" for="exporter-name">Exporter Name</label><div class="kv__field"><input class="input" id="exporter-name" readonly></div>
+    <label class="kv__label" for="importer-code">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="importer-code" readonly></div>
+    <label class="kv__label" for="importer-name">Importer Name</label><div class="kv__field"><input class="input" id="importer-name" readonly></div>
+    <label class="kv__label" for="consignee-code">Consignee Code</label><div class="kv__field kv__field--left"><input class="input" id="consignee-code" readonly></div>
+    <label class="kv__label" for="consignee-name">Consignee Name</label><div class="kv__field"><input class="input" id="consignee-name" readonly></div>
+    <label class="kv__label" for="remarks">Remarks</label><div class="kv__field kv__field--wide"><input class="input" id="remarks"></div>
+  </div>
+</section>
+
+<section class="card card--flush" aria-labelledby="container-title">
+  <div style="padding:16px 18px 10px"><h2 id="container-title" class="form-title">Container / Chassis List</h2></div>
+  <div class="table-wrap">
+    <table class="table" style="min-width:560px">
+      <thead><tr><th scope="col">Packing Type</th><th scope="col">Container No. / Chassis No.</th><th scope="col">Container Size</th><th scope="col">Seal No.</th></tr></thead>
+      <tbody><tr class="empty-row"><td colspan="4">No data found.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+<div class="btn-row"><button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Save</button></div>
 {% endblock %}

@@ -1,4 +1,4 @@
-"""The student dashboard's redesigned layout.
+"""The student dashboard's Clear Desk layout (design/prototype/student-dashboard.html).
 
 The scenario mirrors the approved design mockup: a learner three modules into
 a five-module programme (module four up next, module five locked), enrolled on
@@ -106,15 +106,14 @@ def test_the_dashboard_matches_the_approved_layout(dashboard_setup):
     assert reverse("module-overview", args=[up_next.code]) in html
     assert locked.title in html
 
-    assert "Simulator access" in html
-    assert "Active" in html
+    # Clear Desk: an active credential is one quiet line in the sidebar.
+    assert "Simulator access active" in html
+    # The programme switcher lists every enrolment with its state.
     assert "My programmes" in html
-    assert "3 enrolled" in html
+    assert "3 programmes" in html
     assert "In progress" in html
     assert "Not started" in html
-    assert "Start programme" in html
-    assert "Continue" in html
-    assert "Learn → Practise → Demonstrate" in html
+    assert "Training journey" in html
 
 
 @pytest.mark.django_db

@@ -104,7 +104,7 @@ def test_cargo_direct_delivery_frontend_preview(client):
     response = client.get(reverse("cargo-direct-delivery"))
     assert response.status_code == 200
     assert_page_landmarks(response)
-    for item in (b"Direct Delivery", b"Manifest No.", b"BOE Summary Information", b"Container / Chassis List", b"No fictional data found."):
+    for item in (b"Direct Delivery", b"Manifest No.", b"BOE Summary Information", b"Container / Chassis List", b"No data found."):
         assert item in response.content
     assert b'Student dashboard' in response.content
     assert reverse("dashboard").encode() in response.content
