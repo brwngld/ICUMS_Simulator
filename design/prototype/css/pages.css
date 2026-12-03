@@ -175,16 +175,25 @@
 .student-cards { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 768px) { .student-cards { display: none; } }
 
+/* ---------- Simulator service pages ---------- */
+/* Simulator screens use the full width, as in ICUMS (the learning app keeps .page's cap). */
+.page--sim { max-width: none; }
+
 /* ---------- Create UCR ---------- */
-.section-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
-.section-chips a { flex: none; min-height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: var(--r-pill); font-size: var(--fs-13); font-weight: 600; text-decoration: none; }
 .form-section { display: flex; flex-direction: column; gap: 14px; }
-.lookup { display: flex; gap: 8px; }
-.lookup .input:first-child { width: 72px; flex: none; }
-.lookup .icon-btn { border: 1px solid var(--line-strong); border-radius: var(--r-8); width: 44px; height: auto; min-height: 44px; }
-.actionbar { position: sticky; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--line); padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
-.actionbar__btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-@media (min-width: 768px) { .actionbar { flex-direction: row; align-items: center; justify-content: space-between; padding: 14px clamp(16px, 3vw, 32px); } .actionbar__btns { display: flex; } }
+/* Form section heading with a round marker, as in ICUMS (our simulator teal). */
+.form-title { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); font-weight: 700; color: var(--ink); }
+.form-title::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 3px solid var(--sim); box-sizing: border-box; }
+/* A dropdown inside a label cell (Importer: TIN). */
+.kv__select { min-height: 32px; max-width: 100%; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r-8); background: var(--surface); font: inherit; color: var(--ink); }
+/* Add sits in the last header cell of an eDocuments-style table. */
+.table-add { width: 1%; white-space: nowrap; text-align: right; }
+.table-add .btn { min-height: 32px; padding: 0 14px; font-size: var(--fs-13); }
+/* Form buttons under the last section, as in ICUMS: List · Save · Submit, right-aligned.
+   Submit stays disabled until Save gives the form a temporary number. */
+.form-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.form-actions .btn { min-height: 40px; }
+@media (min-width: 768px) { .form-actions { display: flex; justify-content: flex-end; } .form-actions .btn { min-width: 104px; } }
 .checkbox { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-14); }
 .checkbox input { width: 20px; height: 20px; accent-color: var(--sim); }
 
@@ -214,8 +223,6 @@
 .crumbs a { color: var(--subtle); text-decoration: none; }
 .crumbs [aria-current="page"] { color: var(--sim-700); font-weight: 600; }
 
-.sec-title { display: flex; align-items: center; gap: 8px; font-size: var(--fs-16); font-weight: 700; }
-.sec-title::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--sim); }
 .date-range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .date-range .input { width: auto; flex: 1 1 120px; min-width: 0; max-width: 180px; }
 .presets { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -227,10 +234,26 @@
 .pager__nav { display: flex; gap: 4px; }
 .pager__nav button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: var(--r-8); background: var(--surface); color: var(--subtle); display: inline-flex; align-items: center; justify-content: center; }
 .pager__nav button:disabled { opacity: .5; }
+.table .nowrap { white-space: nowrap; }
+.pager__nav button[aria-current="page"] { border-color: var(--primary); color: var(--primary-700); font-weight: 700; }
 .pager select { min-height: 36px; padding: 0 8px; border: 1px solid var(--line-strong); border-radius: var(--r-8); background: var(--surface); }
-.input-search { display: flex; }
-.input-search .input { border-radius: var(--r-8) 0 0 var(--r-8); }
-.input-search button { width: 46px; flex: none; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 var(--r-8) var(--r-8) 0; background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+/* One search control for every simulator screen, as in ICUMS:
+   field + joined search button (.input-search), and for lookups a grey
+   read-only name field after it (.lookup). The button takes the field's height. */
+.input-search, .lookup { display: flex; align-items: stretch; }
+.input-search .input, .lookup .input:first-child { border-radius: var(--r-8) 0 0 var(--r-8); min-width: 0; }
+.lookup .input:first-child { width: 72px; flex: none; }
+.lookup--long .input:first-child { width: 132px; }
+.input-search button, .lookup .icon-btn { width: 40px; height: auto; min-height: 0; flex: none; border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 var(--r-8) var(--r-8) 0; background: var(--surface); color: var(--text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.input-search button:hover, .lookup .icon-btn:hover { background: var(--surface-2); }
+.lookup { flex-wrap: wrap; }
+.lookup .input[readonly] { margin-left: 8px; flex: 1 1 0; min-width: 0; }
+/* Too narrow for code + button + name on one line: the name drops below. */
+.kv__field { container-type: inline-size; }
+@container (max-width: 240px) {
+  .lookup .input[readonly] { flex-basis: 100%; margin: 6px 0 0; }
+  .lookup--long .input:first-child { flex: 1 1 0; width: auto; }
+}
 
 /* Label-beside-field grid (simulator forms, as in ICUMS): label | field | label | field.
    Phone keeps label and field on one row: label | field. */
@@ -240,7 +263,9 @@
 .kv__label, .kv__field { border-bottom: 1px solid var(--line-soft); margin-bottom: -1px; display: flex; align-items: center; min-height: 52px; }
 .kv__label { padding: 6px 10px; background: var(--surface-2); border-right: 1px solid var(--line-soft); font-size: var(--fs-12); font-weight: 600; color: var(--text); line-height: 1.3; }
 .kv__field { padding: 6px 10px; min-width: 0; }
-.kv__field .input, .kv__field .textarea { min-height: 40px; font-size: 15px; }
+.kv__field .input, .kv__field .select, .kv__field .textarea { min-height: 40px; font-size: 15px; }
+/* Address, descriptions and lists: tall boxes, as in ICUMS */
+.kv__field .textarea { min-height: 92px; }
 .kv__field .input[readonly] { background: var(--surface-2); }
 .kv__field .date-range { width: 100%; }
 .kv__field .lookup { width: 100%; }
@@ -255,7 +280,8 @@
   .kv__field--left { border-right: 1px solid var(--line-soft); }
   .kv__field--wide { grid-column: span 3; }
   .kv__label { font-size: var(--fs-13); }
-  .kv__field .input, .kv__field .textarea { font-size: var(--fs-14); min-height: 38px; }
+  .kv__field .input, .kv__field .select, .kv__field .textarea { font-size: var(--fs-14); min-height: 38px; }
+  .kv__field .textarea { min-height: 88px; }
 }
 
 /* ---------- Foundations ---------- */

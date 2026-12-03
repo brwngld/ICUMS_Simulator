@@ -82,7 +82,7 @@
     </aside>
     <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
 
-    <main class="page" style="max-width:1160px">
+    <main class="page page--sim">
       <div class="page-bar">
         <div class="page-bar__title">
           <h1 class="h1" style="font-size:24px">Direct Delivery</h1>
@@ -98,7 +98,7 @@
       </div>
 
       <section class="card form-section" aria-labelledby="h-search">
-        <h2 id="h-search" class="sec-title">Search</h2>
+        <h2 id="h-search" class="form-title">Search</h2>
         <form class="stack" onsubmit="return false">
           <div class="kv">
             <span class="kv__label" id="lbl-date">Submit Date&#160;<span class="req">*</span></span>
@@ -124,13 +124,13 @@
           <div class="btn-row">
             <button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-file"></use></svg>New</button>
             <button type="reset" class="btn btn--secondary">Reset</button>
-            <button type="submit" class="btn btn--sim"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+            <button type="submit" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
           </div>
         </form>
       </section>
 
       <section class="card card--flush" aria-labelledby="h-list">
-        <div style="padding:16px 18px 10px"><h2 id="h-list" class="sec-title">List</h2></div>
+        <div style="padding:16px 18px 10px"><h2 id="h-list" class="form-title">List</h2></div>
         <div class="table-wrap">
           <table class="table" style="min-width:680px">
             <thead><tr><th scope="col">Declaration No.</th><th scope="col">BOE No.</th><th scope="col">BL Number</th><th scope="col">Delivery Place</th><th scope="col">Status</th></tr></thead>
@@ -150,7 +150,7 @@
       </section>
 
       <section class="card form-section" aria-labelledby="h-boe">
-        <div class="row row--between row--wrap"><h2 id="h-boe" class="sec-title">BOE Summary Information</h2><span class="tiny muted">Filled from the BOE you look up</span></div>
+        <div class="row row--between row--wrap"><h2 id="h-boe" class="form-title">BOE Summary Information</h2><span class="tiny muted">Filled from the BOE you look up</span></div>
         <div class="kv">
           <label class="kv__label" for="b-no">BOE No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="b-no" placeholder="Enter or search a BOE number"><button type="button" aria-label="Search BOE number"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
           <label class="kv__label" for="b-bl">BL Number</label><div class="kv__field"><input class="input" id="b-bl" readonly></div>
@@ -173,7 +173,7 @@
       </section>
 
       <section class="card card--flush" aria-labelledby="h-cont">
-        <div style="padding:16px 18px 10px"><h2 id="h-cont" class="sec-title">Container / Chassis List</h2></div>
+        <div style="padding:16px 18px 10px"><h2 id="h-cont" class="form-title">Container / Chassis List</h2></div>
         <div class="table-wrap">
           <table class="table" style="min-width:620px">
             <thead><tr><th scope="col">Packing Type</th><th scope="col">Container No. / Chassis No.</th><th scope="col">Container Size</th><th scope="col">Seal No.</th></tr></thead>
@@ -182,7 +182,7 @@
         </div>
       </section>
 
-      <div class="btn-row"><button type="button" class="btn btn--sim"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Save</button></div>
+      <div class="btn-row"><button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Save</button></div>
     </main>
   </div>
 </div>

@@ -48,6 +48,11 @@
     ship: '<path d="M12 3v5"/><rect x="8" y="7" width="8" height="4"/><path d="M4 14h16l-2.5 5h-11z"/>',
     schedule: '<rect x="5" y="4" width="10" height="14"/><circle cx="15" cy="15" r="3.5"/><path d="M17.5 17.5l2.5 2.5"/>',
     manifest: '<path d="M4 7h6l2 2h8v11H4z"/><path d="M10 13h6M10 16h4"/>',
+    download: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    pencil: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+    send: '<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
     shield: '<path d="M6 3h9l4 4v14H6z"/><path d="M13 13l3-1.5 3 1.5v3c0 2-1.5 3-3 3.5-1.5-.5-3-1.5-3-3.5z"/>'
   };
 
@@ -159,6 +164,17 @@
       } else {
         press.setAttribute("aria-pressed", String(press.getAttribute("aria-pressed") !== "true"));
       }
+      return;
+    }
+
+    /* [data-save]: prototype Save. Fills the field named by data-save-fill with
+       data-save-value and enables the button named by data-save-enable. */
+    var save = t.closest("[data-save]");
+    if (save) {
+      var fill = document.querySelector(save.getAttribute("data-save-fill"));
+      var enable = document.querySelector(save.getAttribute("data-save-enable"));
+      if (fill) fill.value = save.getAttribute("data-save-value");
+      if (enable) enable.disabled = false;
       return;
     }
 
