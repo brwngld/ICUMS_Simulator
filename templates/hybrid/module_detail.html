@@ -1,7 +1,6 @@
 {% extends "core/base_student.html" %}{% load static %}
 
 {% block title %}Module workspace · {{ module.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Module workspace{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/instructor-theory-builder.css' %}?v=20261016-1"><link rel="stylesheet" href="{% static 'css/hybrid-programme-workspace.css' %}?v=20261101-1"><link rel="stylesheet" href="{% static 'css/hybrid-course-module-workspace.css' %}?v=20261101-1">{% endblock %}
 
 {% comment %}
 The instructor Module Workspace (UI 3), reached from the Course Workspace's
@@ -12,148 +11,121 @@ delete_lesson (with a removal confirmation that also works without
 JavaScript via ?confirm=lesson-<pk>). Only draft editions render here.
 {% endcomment %}
 
-{% block content %}<div class="authoring hyb-workspace">
-  <a class="authoring-back-link" href="{% url 'hybrid-course-edit' module.course_id %}">
-    <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-    Course workspace
-  </a>
-  <nav class="ws-crumbs" aria-label="Breadcrumb">
-    <a href="{% url 'hybrid-programme-detail' module.course.programme_version.programme_id %}">Programme workspace</a>
-    <span class="ws-crumb-sep" aria-hidden="true">→</span>
-    <a href="{% url 'hybrid-course-edit' module.course_id %}">{{ module.course.title }}</a>
-    <span class="ws-crumb-sep" aria-hidden="true">→</span>
-    <span class="ws-crumb-here">{{ module.title }}</span>
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <nav class="small row row--wrap" style="gap:6px" aria-label="Breadcrumb">
+    <a class="cd-card-link" href="{% url 'hybrid-programme-detail' module.course.programme_version.programme_id %}">Programme workspace</a>
+    <span class="muted" aria-hidden="true">→</span>
+    <a class="cd-card-link" href="{% url 'hybrid-course-edit' module.course_id %}">{{ module.course.title }}</a>
+    <span class="muted" aria-hidden="true">→</span>
+    <span class="muted">{{ module.title }}</span>
   </nav>
 
-  <header class="authoring-head">
+  <header class="cd-page-head">
     <div>
-      <p class="authoring-eyebrow">Theory &amp; Practical · Module · draft edition v{{ module.course.programme_version.version }}</p>
-      <h1>{{ module.title }}</h1>
-      <p>Module code · <strong>{{ module.code }}</strong> — Lessons run in the order shown. Interactive Practical lessons open in the Demonstration Studio.</p>
+      <p class="eyebrow eyebrow--brand">Theory &amp; Practical · Module · draft edition v{{ module.course.programme_version.version }}</p>
+      <h1 class="h1">{{ module.title }}</h1>
+      <p class="muted">Module code · <strong>{{ module.code }}</strong> — Lessons run in the order shown. Interactive Practical lessons open in the Demonstration Studio.</p>
     </div>
-    <div class="authoring-actions">
-      <a class="authoring-primary" href="?new=lesson" data-open-lesson-dialog><svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>Add lesson</a>
-    </div>
+    <a class="btn btn--primary" href="?new=lesson" data-open-lesson-dialog>+ Add lesson</a>
   </header>
 
-  <section class="ws-stat-grid" aria-label="Module overview">
-    <div class="authoring-card ws-stat"><span class="ws-stat-icon">{% include "components/icon.html" with name="book" %}</span><span class="ws-stat-figures"><b>{{ lesson_rows|length }}</b><span class="ws-stat-label">Lessons</span></span></div>
-    <div class="authoring-card ws-stat"><span class="ws-stat-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 4 10 4.5L12 13 2 8.5Z"/><path d="M6 10.7V15c0 1.66 2.7 3 6 3s6-1.34 6-3v-4.3"/><path d="M22 8.5V13"/></svg></span><span class="ws-stat-figures"><b>{{ interactive_count }}</b><span class="ws-stat-label">Interactive Practical</span></span></div>
-    <div class="authoring-card ws-stat"><span class="ws-stat-icon">{% include "components/icon.html" with name="edit" %}</span><span class="ws-stat-figures"><b>{{ theory_count }}</b><span class="ws-stat-label">Theory written</span></span></div>
-    <div class="authoring-card ws-stat"><span class="ws-stat-icon">{% include "components/icon.html" with name="assignment" %}</span><span class="ws-stat-figures"><b>{{ not_ready_count }}</b><span class="ws-stat-label">Not publish-ready</span></span></div>
+  <section class="stats" aria-label="Module overview">
+    <div><span class="small muted">Lessons</span><strong>{{ lesson_rows|length }}</strong></div>
+    <div><span class="small muted">Interactive Practical</span><strong>{{ interactive_count }}</strong></div>
+    <div><span class="small muted">Theory written</span><strong>{{ theory_count }}</strong></div>
+    <div><span class="small muted">Not publish-ready</span><strong>{{ not_ready_count }}</strong></div>
   </section>
 
-  <section class="authoring-card ws-panel" aria-label="Lessons">
-    <div class="authoring-editor-header">
-      <div>
-        <h2>Lessons</h2>
-        <p>Interactive Practical lessons build in the Demonstration Studio; the full editor stays available.</p>
-      </div>
-      <span class="ws-chip ws-chip--viewing">{{ lesson_rows|length }} lesson{{ lesson_rows|length|pluralize }}</span>
-    </div>
+  <section class="card stack" aria-label="Lessons">
+    <div class="cd-card-head"><div><h2 class="h2">Lessons</h2><p class="small muted">Interactive Practical lessons build in the Demonstration Studio; the full editor stays available.</p></div><span class="pill pill--neutral">{{ lesson_rows|length }} lesson{{ lesson_rows|length|pluralize }}</span></div>
     {% if lesson_rows %}
-      <div class="ws-course-grid">
+      <div class="stack" style="gap:10px">
         {% for row in lesson_rows %}
-          <article class="authoring-card ws-course-card">
-            <div class="ws-course-top">
-              <div>
-                <h3>{{ row.lesson.title }}</h3>
-                <p class="ws-course-code">Lesson code · <code>{{ row.lesson.slug }}</code></p>
-              </div>
-              {% if row.is_interactive %}<span class="ws-chip ws-chip--draft">Interactive Practical</span>{% else %}<span class="ws-chip ws-chip--retired">Guided Material Study</span>{% endif %}
+          <article class="cd-block stack">
+            <div class="row row--between" style="gap:10px;align-items:flex-start">
+              <div class="stack" style="gap:2px;min-width:0"><h3 class="h3">{{ row.lesson.title }}</h3><p class="tiny c-subtle">Lesson code · <code>{{ row.lesson.slug }}</code></p></div>
+              {% if row.is_interactive %}<span class="pill pill--brand">Interactive Practical</span>{% else %}<span class="pill pill--neutral">Guided Material Study</span>{% endif %}
             </div>
-            <div class="ws-course-meta">
-              {% if row.is_interactive %}<span><b>{{ row.step_count }}</b> step{{ row.step_count|pluralize }}</span>{% else %}<span><b>{{ row.material_count }}</b> material{{ row.material_count|pluralize }}</span>{% endif %}
-              <span>{% if row.has_theory %}theory written{% else %}theory not written yet{% endif %}</span>
-              {% if not row.is_interactive %}<span>Demonstration Studio applies to Interactive Practical lessons</span>{% endif %}
-              {% if row.issues %}<span class="ws-course-notready">Not publish-ready · {{ row.issues|length }} item{{ row.issues|length|pluralize }}</span>{% endif %}
-            </div>
-            <div class="ws-course-foot">
-              <span class="ws-move">
+            <ul class="list-plain stack small" style="gap:2px">
+              <li>{% if row.is_interactive %}<strong>{{ row.step_count }}</strong> step{{ row.step_count|pluralize }}{% else %}<strong>{{ row.material_count }}</strong> material{{ row.material_count|pluralize }}{% endif %} · {% if row.has_theory %}theory written{% else %}theory not written yet{% endif %}</li>
+              {% if not row.is_interactive %}<li class="muted">Demonstration Studio applies to Interactive Practical lessons</li>{% endif %}
+              {% if row.issues %}<li><span class="pill pill--warn">Not publish-ready · {{ row.issues|length }} item{{ row.issues|length|pluralize }}</span></li>{% endif %}
+            </ul>
+            <div class="row row--between row--wrap" style="gap:6px;margin-top:auto">
+              <span class="row" style="gap:2px">
                 <form id="move-lesson-up-{{ row.lesson.pk }}" method="post" action="{% url 'hybrid-module-edit' module.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_lesson"><input type="hidden" name="lesson_id" value="{{ row.lesson.pk }}"><input type="hidden" name="direction" value="up"></form>
-                <button type="submit" form="move-lesson-up-{{ row.lesson.pk }}" aria-label="Move lesson up" {% if forloop.first %}disabled{% endif %}>↑</button>
+                <button class="btn btn--quiet btn--sm" type="submit" form="move-lesson-up-{{ row.lesson.pk }}" aria-label="Move lesson up" {% if forloop.first %}disabled{% endif %}>↑</button>
                 <form id="move-lesson-down-{{ row.lesson.pk }}" method="post" action="{% url 'hybrid-module-edit' module.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_lesson"><input type="hidden" name="lesson_id" value="{{ row.lesson.pk }}"><input type="hidden" name="direction" value="down"></form>
-                <button type="submit" form="move-lesson-down-{{ row.lesson.pk }}" aria-label="Move lesson down" {% if forloop.last %}disabled{% endif %}>↓</button>
+                <button class="btn btn--quiet btn--sm" type="submit" form="move-lesson-down-{{ row.lesson.pk }}" aria-label="Move lesson down" {% if forloop.last %}disabled{% endif %}>↓</button>
               </span>
-              {% if row.is_interactive %}
-                <a class="authoring-secondary" href="{% url 'hybrid-lesson-demonstration-studio' row.lesson.pk %}">Open Demonstration Studio</a>
-                <a class="authoring-primary" href="{% url 'hybrid-lesson-edit' row.lesson.pk %}">Full editor</a>
-              {% else %}
-                <a class="authoring-primary" href="{% url 'hybrid-lesson-edit' row.lesson.pk %}">Full editor</a>
-              {% endif %}
-              <a class="authoring-secondary" href="?confirm=lesson-{{ row.lesson.pk }}" data-confirm="confirm-lesson-{{ row.lesson.pk }}">Remove</a>
+              <span class="row row--wrap" style="gap:6px">
+                <a class="btn btn--sm cd-btn-danger" href="?confirm=lesson-{{ row.lesson.pk }}" data-confirm="confirm-lesson-{{ row.lesson.pk }}">Remove</a>
+                {% if row.is_interactive %}<a class="btn btn--secondary btn--sm" href="{% url 'hybrid-lesson-demonstration-studio' row.lesson.pk %}">Open Demonstration Studio</a>{% endif %}
+                <a class="btn btn--primary btn--sm" href="{% url 'hybrid-lesson-edit' row.lesson.pk %}">Full editor</a>
+              </span>
             </div>
           </article>
         {% endfor %}
       </div>
     {% else %}
-      <div class="authoring-card ws-empty">
-        <span class="ws-empty-icon" aria-hidden="true"><svg class="ui-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-        <h2>No lessons yet</h2>
-        <p>Lessons run in the order shown. Add the first one — Interactive Practical lessons are demonstrated in the studio.</p>
-        <a class="authoring-primary" href="?new=lesson" data-open-lesson-dialog>Add lesson</a>
+      <div class="cd-empty">
+        <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+        <h2 class="h3">No lessons yet</h2>
+        <p class="small muted">Lessons run in the order shown. Add the first one — Interactive Practical lessons are demonstrated in the studio.</p>
+        <a class="btn btn--primary" href="?new=lesson" data-open-lesson-dialog>Add lesson</a>
       </div>
     {% endif %}
   </section>
 
-  <section class="authoring-card ws-panel" aria-label="Module details">
-    <div class="authoring-editor-header">
-      <div>
-        <h2>Module details</h2>
-        <p>The persisted module record.</p>
-      </div>
-      <span class="ws-chip ws-chip--draft">Draft</span>
-    </div>
-    <form method="post" action="{% url 'hybrid-module-edit' module.pk %}" class="authoring-form">{% csrf_token %}
+  <section class="card stack" aria-label="Module details">
+    <div class="cd-card-head"><div><h2 class="h2">Module details</h2><p class="small muted">The persisted module record.</p></div><span class="pill pill--neutral">Draft</span></div>
+    <form method="post" action="{% url 'hybrid-module-edit' module.pk %}" class="stack cd-fields">{% csrf_token %}
       {{ form.title.as_field_group }}
       {{ form.description.as_field_group }}
-      <button class="authoring-primary" type="submit">Save module</button>
+      <div><button class="btn btn--primary" type="submit">Save module</button></div>
     </form>
   </section>
 
   {% for row in lesson_rows %}
-    <dialog id="confirm-lesson-{{ row.lesson.pk }}" class="authoring-course-modal ws-confirm-dialog" aria-labelledby="confirm-lesson-title-{{ row.lesson.pk }}" {% if confirm_lesson == row.lesson %}open{% endif %}>
-      <form method="post" action="{% url 'hybrid-module-edit' module.pk %}" class="authoring-form">
+    <dialog id="confirm-lesson-{{ row.lesson.pk }}" class="dialog" aria-labelledby="confirm-lesson-title-{{ row.lesson.pk }}" {% if confirm_lesson == row.lesson %}open{% endif %}>
+      <form method="post" action="{% url 'hybrid-module-edit' module.pk %}" class="dialog__card">
         {% csrf_token %}
         <input type="hidden" name="action" value="delete_lesson">
         <input type="hidden" name="lesson_id" value="{{ row.lesson.pk }}">
-        <div class="authoring-modal-head">
-          <div>
-            <h2 id="confirm-lesson-title-{{ row.lesson.pk }}">Remove lesson?</h2>
-            <p>You are removing <span class="ws-confirm-name">{{ row.lesson.title }}</span> from this module.</p>
-          </div>
-          <button class="authoring-modal-close" type="button" data-close-lesson-confirm aria-label="Close dialog">×</button>
+        <div class="dialog__head">
+          <div class="stack" style="gap:2px"><h2 id="confirm-lesson-title-{{ row.lesson.pk }}">Remove lesson?</h2><p class="dialog__help">You are removing <strong>{{ row.lesson.title }}</strong> from this module.</p></div>
+          <button class="icon-btn" type="button" data-close-lesson-confirm aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button>
         </div>
-        <p class="ws-empty-note" style="text-align:left">The lesson and its practical activities are removed. This cannot be undone.</p>
-        <div class="form-actions ws-modal-actions">
-          <a class="authoring-secondary" href="{% url 'hybrid-module-edit' module.pk %}">Cancel</a>
-          <button class="authoring-primary" type="submit">Remove lesson</button>
+        <p class="small muted">The lesson and its practical activities are removed. This cannot be undone.</p>
+        <div class="dialog__actions">
+          <a class="btn btn--secondary" href="{% url 'hybrid-module-edit' module.pk %}">Cancel</a>
+          <button class="btn cd-btn-danger" type="submit">Remove lesson</button>
         </div>
       </form>
     </dialog>
   {% endfor %}
 
-  <dialog id="lesson-dialog" class="authoring-course-modal ws-course-dialog" aria-labelledby="lesson-dialog-title" {% if lesson_form.errors %}open data-has-errors{% elif request.GET.new == "lesson" %}open{% endif %}>
-    <form method="post" action="{% url 'hybrid-module-edit' module.pk %}" class="authoring-form">
+  <dialog id="lesson-dialog" class="dialog" aria-labelledby="lesson-dialog-title" {% if lesson_form.errors %}open data-has-errors{% elif request.GET.new == "lesson" %}open{% endif %}>
+    <form method="post" action="{% url 'hybrid-module-edit' module.pk %}" class="dialog__card cd-fields">
       {% csrf_token %}
       <input type="hidden" name="action" value="create_lesson">
-      <div class="authoring-modal-head">
-        <div>
-          <h2 id="lesson-dialog-title">Add lesson</h2>
-          <p>The lesson is created inside this module of draft edition v{{ module.course.programme_version.version }}.</p>
-        </div>
-        <button class="authoring-modal-close" type="button" data-close-lesson-dialog aria-label="Close dialog">×</button>
+      <div class="dialog__head">
+        <div class="stack" style="gap:2px"><h2 id="lesson-dialog-title">Add lesson</h2><p class="dialog__help">The lesson is created inside this module of draft edition v{{ module.course.programme_version.version }}.</p></div>
+        <button class="icon-btn" type="button" data-close-lesson-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button>
       </div>
       {{ lesson_form.title.as_field_group }}
       {{ lesson_form.kind.as_field_group }}
       {{ lesson_form.summary.as_field_group }}
-      <div class="form-actions ws-modal-actions">
-        <a class="authoring-secondary" href="{% url 'hybrid-module-edit' module.pk %}">Cancel</a>
-        <button class="authoring-primary" type="submit">Add lesson</button>
+      <div class="dialog__actions">
+        <a class="btn btn--secondary" href="{% url 'hybrid-module-edit' module.pk %}">Cancel</a>
+        <button class="btn btn--primary" type="submit">Add lesson</button>
       </div>
     </form>
   </dialog>
-
+</main>
+</div>
   <script>
   (() => {
     const open = (id) => {
@@ -182,7 +154,7 @@ JavaScript via ?confirm=lesson-<pk>). Only draft editions render here.
     });
     // Promote a server-rendered open dialog (no-JS fallback or validation
     // errors) to a modal one, and land focus on the first invalid field.
-    document.querySelectorAll(".hyb-workspace dialog[open]").forEach((dialog) => {
+    document.querySelectorAll(".cd-instructor dialog[open]").forEach((dialog) => {
       dialog.close();
       dialog.showModal();
       const invalid = dialog.querySelector('[aria-invalid="true"]');
@@ -190,4 +162,4 @@ JavaScript via ?confirm=lesson-<pk>). Only draft editions render here.
     });
   })();
   </script>
-</div>{% endblock %}
+{% endblock %}

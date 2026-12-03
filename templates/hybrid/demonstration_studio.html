@@ -1,49 +1,63 @@
 {% extends "core/base_student.html" %}{% load static %}
 {% block title %}Demonstration Studio · {{ lesson.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Demonstration Studio{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/demonstration-studio.css' %}?v=20261109-1">{% endblock %}
-{% block content %}<div class="demo-studio">
+{% block content %}
+<div class="cd cd-page cd-instructor cd-studio">
+<main class="cd-page-body">
   {% if guided_gate %}
-  <section class="panel"><div class="panelHead"><div><h2>No Demonstration Studio here</h2><div class="helper">{{ lesson.title }}</div></div></div><div class="panelBody"><p>A Guided Material Study lesson has no simulator walkthrough to record, so its content is written in the theory and materials stages.</p><div class="footer"><a class="primary" href="{% url 'hybrid-lesson-edit' lesson.pk %}">Open the lesson editor →</a></div></div></section>
+  <section class="card stack"><div class="stack" style="gap:2px"><h2 class="h2">No Demonstration Studio here</h2><p class="small muted">{{ lesson.title }}</p></div><p>A Guided Material Study lesson has no simulator walkthrough to record, so its content is written in the theory and materials stages.</p><div><a class="btn btn--primary" href="{% url 'hybrid-lesson-edit' lesson.pk %}">Open the lesson editor →</a></div></section>
   {% else %}
-  {% if demonstration_recording %}<div class="demo-banner">Recording is enabled in this development environment. The embedded simulator browses read-only; saving and submitting a UCR in it while recording creates demonstration records and events on this session's timeline.</div>{% else %}<div class="demo-banner">Development integration proof — the embedded simulator is read-only for instructors. Recording remains simulated client-side; no captured actions or demonstration records are saved.</div>{% endif %}
-  <div class="crumb">Theory &amp; Practical / {{ lesson.module.course.title }} / {{ lesson.title }}</div>
-  <div class="head"><div><h1>Instructor Demonstration Studio</h1><p class="muted">Perform the procedure in the existing simulator — its captured evidence becomes this lesson's practical steps.</p></div>{% if demonstration_recording %}<span class="pill">RECORDING ENABLED · UCR SAVE + SUBMIT CAPTURED</span>{% else %}<span class="pill">READ-ONLY FRAME · RECORDING NOT IMPLEMENTED</span>{% endif %}</div>
-  <div class="tabs" role="tablist"><button class="tab active" data-tab="record" role="tab" aria-selected="true">1 · Demonstrate</button><button class="tab" data-tab="review" role="tab" aria-selected="false">2 · Review steps</button><button class="tab" data-tab="preview" role="tab" aria-selected="false">3 · Student preview</button></div>
+  {% if demonstration_recording %}<p class="access access--warn small" style="margin:0">Recording is enabled in this development environment. The embedded simulator browses read-only; saving and submitting a UCR in it while recording creates demonstration records and events on this session's timeline.</p>{% else %}<p class="access access--warn small" style="margin:0">Development integration proof — the embedded simulator is read-only for instructors. Recording remains simulated client-side; no captured actions or demonstration records are saved.</p>{% endif %}
+  <p class="small muted">Theory &amp; Practical / {{ lesson.module.course.title }} / {{ lesson.title }}</p>
+  <header class="cd-page-head"><div><h1 class="h1">Instructor Demonstration Studio</h1><p class="muted">Perform the procedure in the existing simulator — its captured evidence becomes this lesson's practical steps.</p></div>{% if demonstration_recording %}<span class="pill pill--warn">RECORDING ENABLED · UCR SAVE + SUBMIT CAPTURED</span>{% else %}<span class="pill pill--neutral">READ-ONLY FRAME · RECORDING NOT IMPLEMENTED</span>{% endif %}</header>
+  <section class="card card--flush"><div class="tabs" role="tablist" data-studio-tabs><button class="tab" type="button" data-tab="record" role="tab" aria-selected="true">1 · Demonstrate</button><button class="tab" type="button" data-tab="review" role="tab" aria-selected="false">2 · Review steps</button><button class="tab" type="button" data-tab="preview" role="tab" aria-selected="false">3 · Student preview</button></div></section>
 
-  <section id="record" class="view"><div class="grid">
-    <div class="panel"><div class="panelHead"><div><h2>ICUMS Simulator</h2><div class="helper">Actual Cargo Tracking Dashboard · existing Django view, template, navigation and styles</div></div><button type="button" id="studioExpand" class="quiet">Expand simulator</button></div>
-      <div class="panelBody panelBody--frame">
-        {% if simulator_frame_url %}<iframe class="simulator-frame" id="simulatorFrame" src="{{ simulator_frame_url }}" title="ICUMS Simulator — Cargo Tracking Dashboard"></iframe>
-        {% else %}<div class="empty">The read-only simulator frame is available only in the development environment.</div>{% endif %}
+  <section id="record" data-studio-view><div class="cd-studio-grid" data-studio-grid>
+    <div class="sim-pane cd-studio-sim">
+      <div class="sim-pane__bar">
+        <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>ICUMS Simulator</span>
+        <span class="tiny c-subtle" style="flex:1;min-width:0">Actual Cargo Tracking Dashboard · existing Django view, template, navigation and styles</span>
+        <button type="button" id="studioExpand" class="btn btn--secondary btn--sm">Expand simulator</button>
       </div>
+      {% if simulator_frame_url %}<iframe class="cd-studio-frame" id="simulatorFrame" src="{{ simulator_frame_url }}" title="ICUMS Simulator — Cargo Tracking Dashboard"></iframe>
+      {% else %}<div class="cd-empty empty">The read-only simulator frame is available only in the development environment.</div>{% endif %}
     </div>
-    <aside class="panel"><div class="panelHead"><div><h2>Capture timeline</h2>{% if demonstration_recording %}<div class="helper">Server-side recording · events appear as they are recorded</div>{% else %}<div class="helper">Simulated controls only · no iframe activity is captured</div>{% endif %}</div><span id="count" class="pill">0 events</span></div>
-      <div class="panelBody">
-        <div class="toolbar recording-controls" aria-label="Simulated recording controls">
-          <button id="start" class="primary">● Start Recording</button><button id="pause" disabled>Ⅱ Pause Recording</button><button id="resume" hidden>▶ Resume Recording</button><button id="stop" disabled>■ Stop Recording</button><button id="reset" class="quiet danger" disabled>Clear / discard</button>
-        </div>
-        <div id="recStatus" class="status" role="status" aria-live="polite">{% if demonstration_recording %}Idle — recording has not started.{% else %}Idle — simulated recording has not started.{% endif %}</div>
-        {% if demonstration_recording %}<div id="events" class="empty">No events recorded yet.</div>{% else %}<div id="events" class="empty">No actions are captured in this integration proof.</div>{% endif %}
-        {% if demonstration_recording %}<div id="referenceBlock" class="note small" hidden>
-          <strong>Reference UCR</strong>
-          <div id="referenceChoice" class="toolbar">
-            <button id="referenceNew" type="button">Create New UCR</button>
-            <button id="referencePick" type="button">Select Existing Reference UCR</button>
-          </div>
-          <div id="referenceList" hidden></div>
-          <p id="referenceSelected" hidden></p>
-          <p id="referenceStatus" class="status" role="status" aria-live="polite" hidden></p>
-        </div>{% endif %}
-        {% if demonstration_recording %}<div class="note small"><strong>Scope boundary</strong><br>A save in the simulator creates a demonstration record scoped to this session. It never appears in learner listings, dashboards or assessments.</div>{% else %}<div class="note small"><strong>Safety boundary</strong><br>The server rejects write requests from this instructor iframe. Recording persistence and demonstration data do not exist yet.</div>{% endif %}
-        <button id="goReview" class="primary" disabled style="width:100%">Review captured steps →</button>
+    <aside class="card stack cd-studio-timeline">
+      <div class="cd-card-head"><div><h2 class="h3">Capture timeline</h2>{% if demonstration_recording %}<p class="tiny muted">Server-side recording · events appear as they are recorded</p>{% else %}<p class="tiny muted">Simulated controls only · no iframe activity is captured</p>{% endif %}</div><span id="count" class="pill pill--neutral">0 events</span></div>
+      <div class="row row--wrap recording-controls" style="gap:6px" aria-label="Simulated recording controls">
+        <button id="start" type="button" class="btn btn--primary btn--sm">● Start Recording</button><button id="pause" type="button" class="btn btn--secondary btn--sm" disabled>Ⅱ Pause Recording</button><button id="resume" type="button" class="btn btn--secondary btn--sm" hidden>▶ Resume Recording</button><button id="stop" type="button" class="btn btn--secondary btn--sm" disabled>■ Stop Recording</button><button id="reset" type="button" class="btn btn--sm cd-btn-danger" disabled>Clear / discard</button>
       </div>
+      <div id="recStatus" class="status" role="status" aria-live="polite">{% if demonstration_recording %}Idle — recording has not started.{% else %}Idle — simulated recording has not started.{% endif %}</div>
+      {% if demonstration_recording %}<div id="events" class="empty">No events recorded yet.</div>{% else %}<div id="events" class="empty">No actions are captured in this integration proof.</div>{% endif %}
+      {% if demonstration_recording %}<div id="referenceBlock" class="note small" hidden>
+        <strong>Reference UCR</strong>
+        <div id="referenceChoice" class="row row--wrap" style="gap:6px">
+          <button id="referenceNew" type="button" class="btn btn--secondary btn--sm">Create New UCR</button>
+          <button id="referencePick" type="button" class="btn btn--secondary btn--sm">Select Existing Reference UCR</button>
+        </div>
+        <div id="referenceList" hidden></div>
+        <p id="referenceSelected" hidden></p>
+        <p id="referenceStatus" class="status" role="status" aria-live="polite" hidden></p>
+      </div>{% endif %}
+      {% if demonstration_recording %}<div class="note small"><strong>Scope boundary</strong><br>A save in the simulator creates a demonstration record scoped to this session. It never appears in learner listings, dashboards or assessments.</div>{% else %}<div class="note small"><strong>Safety boundary</strong><br>The server rejects write requests from this instructor iframe. Recording persistence and demonstration data do not exist yet.</div>{% endif %}
+      <button id="goReview" type="button" class="btn btn--primary btn--block" disabled>Review captured steps →</button>
     </aside>
   </div></section>
 
-  <section id="review" class="view hidden"><div class="panel"><div class="panelHead"><div><h2>Review captured journey</h2>{% if demonstration_recording %}<div class="helper">Review the proposed activities from a stopped recording — each grounded in its captured evidence — then apply them to this lesson.</div>{% else %}<div class="helper">No events are captured or converted in this integration proof.</div>{% endif %}</div><div class="summary"><div class="stat"><b id="proposedCount">0</b><span class="small muted">Proposed steps</span></div><div class="stat"><b id="capturedCount">0</b><span class="small muted">Captured events</span></div></div></div><div class="panelBody">{% if demonstration_recording %}<div id="captureWarnings" class="note small" hidden></div><div id="proposalList" class="empty">No proposed activities yet. Stop a recording to review its events.</div><p id="reviewStatus" class="status" role="status" aria-live="polite" hidden></p><div class="toolbar"><button id="applyProposals" class="primary" hidden>Apply to lesson</button><a id="lessonEditorLink" href="{% url 'hybrid-lesson-edit' lesson.pk %}?tab=activities" hidden>Continue in the lesson editor →</a><a id="studentPreviewLink" href="{% url 'hybrid-lesson-preview' lesson.pk %}" hidden>Open student preview →</a></div>{% else %}<div class="empty">Recording persistence and lesson-step conversion remain intentionally unimplemented.</div>{% endif %}<div class="footer"><button data-show="record">← Back to simulator</button><button data-show="preview">Student preview →</button></div></div></div></section>
+  <section id="review" data-studio-view hidden><div class="card stack">
+    <div class="cd-card-head"><div><h2 class="h2">Review captured journey</h2>{% if demonstration_recording %}<p class="small muted">Review the proposed activities from a stopped recording — each grounded in its captured evidence — then apply them to this lesson.</p>{% else %}<p class="small muted">No events are captured or converted in this integration proof.</p>{% endif %}</div><div class="row" style="gap:16px"><div class="stack" style="gap:0;align-items:center"><strong class="h2" id="proposedCount">0</strong><span class="tiny muted">Proposed steps</span></div><div class="stack" style="gap:0;align-items:center"><strong class="h2" id="capturedCount">0</strong><span class="tiny muted">Captured events</span></div></div></div>
+    {% if demonstration_recording %}<div id="captureWarnings" class="note small" hidden></div><div id="proposalList" class="empty">No proposed activities yet. Stop a recording to review its events.</div><p id="reviewStatus" class="status" role="status" aria-live="polite" hidden></p><div class="row row--wrap" style="gap:8px"><button id="applyProposals" type="button" class="btn btn--primary" hidden>Apply to lesson</button><a id="lessonEditorLink" class="btn btn--secondary" href="{% url 'hybrid-lesson-edit' lesson.pk %}?tab=activities" hidden>Continue in the lesson editor →</a><a id="studentPreviewLink" class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}" hidden>Open student preview →</a></div>{% else %}<div class="empty">Recording persistence and lesson-step conversion remain intentionally unimplemented.</div>{% endif %}
+    <div class="cd-form-actions" style="justify-content:space-between"><button type="button" class="btn btn--secondary" data-show="record">← Back to simulator</button><button type="button" class="btn btn--secondary" data-show="preview">Student preview →</button></div>
+  </div></section>
 
-  <section id="preview" class="view hidden"><div class="panel"><div class="panelHead"><div><h2>Student workspace preview</h2><div class="helper">The real Theory &amp; Practical workspace this lesson's students will use — theory and steps on the left, the simulator on the right.</div></div></div><div class="panelBody panelBody--frame"><iframe class="simulator-frame simulator-frame--preview" src="{% url 'hybrid-lesson-preview' lesson.pk %}" title="Student preview — Theory &amp; Practical workspace"></iframe><div class="footer"><button data-show="review">← Review steps</button>{% if demonstration_recording %}<span class="helper">Preview only. Records are written only by demonstration saves from the Demonstrate tab.</span>{% else %}<span class="helper">Preview only. No publication or database writes.</span>{% endif %}</div></div></div></section>
+  <section id="preview" data-studio-view hidden><div class="card stack">
+    <div class="stack" style="gap:2px"><h2 class="h2">Student workspace preview</h2><p class="small muted">The real Theory &amp; Practical workspace this lesson's students will use — theory and steps on the left, the simulator on the right.</p></div>
+    <iframe class="cd-studio-frame cd-studio-frame--preview" src="{% url 'hybrid-lesson-preview' lesson.pk %}" title="Student preview — Theory &amp; Practical workspace"></iframe>
+    <div class="cd-form-actions" style="justify-content:space-between;align-items:center"><button type="button" class="btn btn--secondary" data-show="review">← Review steps</button>{% if demonstration_recording %}<span class="small muted">Preview only. Records are written only by demonstration saves from the Demonstrate tab.</span>{% else %}<span class="small muted">Preview only. No publication or database writes.</span>{% endif %}</div>
+  </div></section>
+  {% endif %}
+</main>
 </div>
+{% if not guided_gate %}
 {% if demonstration_recording %}<script>
   // Stage 1B/1C/2B wiring data only. The conversion URLs carry a sentinel in
   // place of the session id; the client swaps in the stopped session's id.
@@ -71,21 +85,19 @@
   const $ = (id) => document.getElementById(id);
   let state = "idle";
   const show = (tab) => {
-    document.querySelectorAll(".demo-studio .view").forEach((view) => view.classList.toggle("hidden", view.id !== tab));
-    document.querySelectorAll(".demo-studio .tab").forEach((button) => {
-      const active = button.dataset.tab === tab;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-selected", String(active));
+    document.querySelectorAll("[data-studio-view]").forEach((view) => { view.hidden = view.id !== tab; });
+    document.querySelectorAll("[data-studio-tabs] .tab").forEach((button) => {
+      button.setAttribute("aria-selected", String(button.dataset.tab === tab));
     });
   };
-  document.querySelectorAll(".demo-studio .tab").forEach((button) => button.addEventListener("click", () => show(button.dataset.tab)));
-  document.querySelectorAll(".demo-studio [data-show]").forEach((button) => button.addEventListener("click", () => show(button.dataset.show)));
+  document.querySelectorAll("[data-studio-tabs] .tab").forEach((button) => button.addEventListener("click", () => show(button.dataset.tab)));
+  document.querySelectorAll(".cd-studio [data-show]").forEach((button) => button.addEventListener("click", () => show(button.dataset.show)));
   // Expand mode — the simulator takes the whole row and the timeline steps
   // aside, exactly as the approved prototype's toggle behaves.
   const expand = $("studioExpand");
   if (expand) {
     expand.addEventListener("click", () => {
-      const grid = document.querySelector("#record .grid");
+      const grid = document.querySelector("[data-studio-grid]");
       if (!grid) return;
       const wide = grid.classList.toggle("studio-wide");
       expand.textContent = wide ? "Restore timeline" : "Expand simulator";

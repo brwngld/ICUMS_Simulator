@@ -2,209 +2,196 @@
 {% load static %}
 
 {% comment %}
-Integrated Practice Desk spike — theory and the guided-practical step beside the
-real simulator page, framed same-origin so the playground is shown, not copied.
-Discardable in one revert together with scenarios/desk.py.
+Integrated Practice Desk spike in the Clear Desk lesson-workspace design —
+theory and the guided-practical step beside the real simulator page, framed
+same-origin so the playground is shown, not copied. practice-desk.js addresses
+the data-desk-* / data-ucr-* / data-guide-* hooks; the divider keeps the
+learner's resizable split (--desk-left). Discardable in one revert together
+with scenarios/desk.py.
 {% endcomment %}
 
 {% block title %}{% firstof ucr_theory.title guide.scenario_title "Guided practical" %} · ICUMS Simulator{% endblock %}
 
-{% block extrastyle %}
-  {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/lesson.css' %}?v=20261017-1">
-  <link rel="stylesheet" href="{% static 'css/guide-panel.css' %}?v=20261016-1">
-  <link rel="stylesheet" href="{% static 'css/practice-desk.css' %}?v=20261022-6">
-{% endblock %}
-
 {% block content %}
-  <div class="dash desk" data-desk>
-    <header class="dash-head">
-      <div>
-        {% if ucr_theory %}
-          <h1>{{ ucr_theory.title }}</h1>
-        {% else %}
-          <p class="dash-eyebrow">{% if theory %}Module {{ theory.module_number }} · Lesson {{ theory.lesson_number }} of {{ theory.lesson_total }} · {% endif %}{% if guide %}{{ guide.area }} · Guided practical{% else %}Guided practical{% endif %}</p>
-          <h1>{% if theory %}{{ theory.lesson.title }}{% elif guide %}{{ guide.scenario_title }}{% else %}Guided practical{% endif %}</h1>
-        {% endif %}
+<div class="cd cd-page cd-course cd-desk" data-desk>
+<div class="cd-page-body">
+  <header class="cd-page-head">
+    <div>
+      {% if ucr_theory %}
+        <h1 class="h1">{{ ucr_theory.title }}</h1>
+      {% else %}
+        <p class="eyebrow eyebrow--brand">{% if theory %}Module {{ theory.module_number }} · Lesson {{ theory.lesson_number }} of {{ theory.lesson_total }} · {% endif %}{% if guide %}{{ guide.area }} · Guided practical{% else %}Guided practical{% endif %}</p>
+        <h1 class="h1">{% if theory %}{{ theory.lesson.title }}{% elif guide %}{{ guide.scenario_title }}{% else %}Guided practical{% endif %}</h1>
+      {% endif %}
+    </div>
+    <div class="row row--wrap">
+      {% if ucr_theory %}
+      <div class="cd-seg" role="group" aria-label="Panel">
+        <button type="button" data-desk-mode="theory" aria-pressed="true">Theory</button>
+        <button type="button" data-desk-mode="practical" aria-pressed="false">Practical journey</button>
       </div>
-      <div class="desk-head-actions">
-        {% if ucr_theory %}
-        <div class="desk-modes" role="group" aria-label="Panel">
-          <button class="dash-secondary" type="button" data-desk-mode="theory" aria-pressed="true">Theory</button>
-          <button class="dash-secondary" type="button" data-desk-mode="practical" aria-pressed="false">Practical journey</button>
-        </div>
-        {% endif %}
-        <div class="desk-switch" role="group" aria-label="Panel">
-          <button class="dash-secondary" type="button" data-desk-pane-button="theory" aria-pressed="true">Theory &amp; Guide</button>
-          <button class="dash-secondary" type="button" data-desk-pane-button="sim" aria-pressed="false">Simulator</button>
-        </div>
+      {% endif %}
+      <div class="cd-seg cd-desk-switch" role="group" aria-label="Panel">
+        <button type="button" data-desk-pane-button="theory" aria-pressed="true">Theory &amp; Guide</button>
+        <button type="button" data-desk-pane-button="sim" aria-pressed="false">Simulator</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="desk-grid" data-desk-grid{% if not desk.frame_url %} data-desk-pane="theory"{% endif %}>
-      <section class="desk-pane desk-theory" data-desk-pane="theory" aria-label="Theory &amp; Guide">
-        {% if ucr_theory %}
-          {{ reference_guide|json_script:"desk-ucr-guide-data" }}
-        {% elif guide %}
-          <article class="desk-card desk-card-step" data-desk-guide>
-            <p class="desk-card-label">Guided practical · Step {{ guide.step_number }} of {{ guide.step_total }}</p>
-            <h2 class="desk-card-title">{{ guide.state.label }}</h2>
-            {% if guide.task %}<p class="desk-card-text">{{ guide.task }}</p>{% endif %}
-            {% if guide.guidance %}<p class="desk-card-text">{{ guide.guidance }}</p>{% endif %}
-            <div class="desk-card-actions">
-              <form method="post" action="{{ guide.check_url }}">{% csrf_token %}
+  <div class="cd-desk-grid" data-desk-grid{% if not desk.frame_url %} data-desk-pane="theory"{% endif %}>
+    <section class="card card--flush cd-desk-theory" data-desk-pane="theory" aria-label="Theory &amp; Guide">
+      {% if ucr_theory %}
+        {{ reference_guide|json_script:"desk-ucr-guide-data" }}
+      {% elif guide %}
+        <article class="path__now cd-desk-step" data-desk-guide>
+          <b class="tiny c-brand">Guided practical · Step {{ guide.step_number }} of {{ guide.step_total }}</b>
+          <h2 class="h3">{{ guide.state.label }}</h2>
+          {% if guide.task %}<p class="small">{{ guide.task }}</p>{% endif %}
+          {% if guide.guidance %}<p class="small">{{ guide.guidance }}</p>{% endif %}
+          <div class="row row--wrap">
+            <form method="post" action="{{ guide.check_url }}">{% csrf_token %}
+              <input type="hidden" name="guide" value="1">
+              <button class="btn btn--secondary btn--sm" type="submit">Check my work</button>
+            </form>
+            {% if guide.shows_hint %}
+              <form method="post" action="{{ guide.hint_url }}">{% csrf_token %}
                 <input type="hidden" name="guide" value="1">
-                <button class="dash-primary" type="submit">Check my work</button>
+                <button class="btn btn--quiet btn--sm" type="submit">Hint</button>
               </form>
-              {% if guide.shows_hint %}
-                <form method="post" action="{{ guide.hint_url }}">{% csrf_token %}
+            {% endif %}
+            {% if guide.verification_pending %}
+              <button class="btn btn--primary btn--sm" type="button" disabled>Next step →</button>
+            {% elif guide.actions %}
+              {% for action in guide.actions %}
+                <form method="post" action="{% url 'scenario-action' guide.attempt.pk action.pk %}">{% csrf_token %}
                   <input type="hidden" name="guide" value="1">
-                  <button class="dash-secondary" type="submit">Hint</button>
+                  <button class="btn btn--primary btn--sm" type="submit">{% if guide.actions|length == 1 %}Next step →{% else %}{{ action.label }}{% endif %}</button>
                 </form>
-              {% endif %}
-              {% if guide.verification_pending %}
-                <button class="dash-primary" type="button" disabled>Next step →</button>
-              {% elif guide.actions %}
-                {% for action in guide.actions %}
-                  <form method="post" action="{% url 'scenario-action' guide.attempt.pk action.pk %}">{% csrf_token %}
-                    <input type="hidden" name="guide" value="1">
-                    <button class="dash-primary" type="submit">{% if guide.actions|length == 1 %}Next step →{% else %}{{ action.label }}{% endif %}</button>
-                  </form>
-                {% endfor %}
-              {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+          <p class="small hyb-feedback" data-guide-feedback role="status" data-tone="{{ guide.notice.tone }}">{% if guide.verification_pending %}The next step unlocks after a successful check.{% else %}{{ guide.notice.message }}{% endif %}</p>
+        </article>
+      {% endif %}
+
+      <div class="stack cd-desk-scroll" data-desk-scroll>
+        {% if ucr_theory %}
+          {% if desk.frame_url %}
+          <article class="path__now" data-desk-page="practical" data-ucr-guide hidden>
+            <b class="tiny c-brand">UCR guided practical · Step <span data-ucr-step-number>1</span> of 6</b>
+            <h2 class="h3" data-ucr-step-title>Open Single Window</h2>
+            <p class="small" data-ucr-step-instruction>Select Single Window in the simulator navigation.</p>
+            <div class="row row--wrap small" style="gap:8px"><strong>Source UCR</strong><code class="mono">{{ reference_guide.ucr }}</code></div>
+            <ul class="list-plain stack cd-desk-checks" style="gap:4px" data-ucr-checks></ul>
+            <div class="row row--wrap">
+              <button class="btn btn--secondary btn--sm" type="button" data-ucr-check>Check my work</button>
+              <button class="btn btn--quiet btn--sm" type="button" data-ucr-hint>Hint</button>
+              <button class="btn btn--primary btn--sm" type="button" data-ucr-next disabled>Next step →</button>
             </div>
-            <p class="guide-feedback" data-guide-feedback role="status" data-tone="{{ guide.notice.tone }}">{% if guide.verification_pending %}The next step unlocks after a successful check.{% else %}{{ guide.notice.message }}{% endif %}</p>
+            <p class="small hyb-feedback" data-ucr-feedback role="status">Complete the step in the workspace, then check your work.</p>
           </article>
-        {% endif %}
-
-        <div class="desk-scroll">
-          {% if ucr_theory %}
-            {% if desk.frame_url %}
-            <article class="desk-card desk-ucr-guide" data-desk-page="practical" data-ucr-guide hidden>
-              <p class="desk-card-label">UCR guided practical · Step <span data-ucr-step-number>1</span> of 6</p>
-              <h2 class="desk-card-title" data-ucr-step-title>Open Single Window</h2>
-              <p class="desk-card-text" data-ucr-step-instruction>Select Single Window in the simulator navigation.</p>
-              <div class="desk-ucr-reference"><strong>Source UCR</strong><code>{{ reference_guide.ucr }}</code></div>
-              <ul class="desk-ucr-checks" data-ucr-checks></ul>
-              <div class="desk-card-actions">
-                <button class="dash-primary" type="button" data-ucr-check>Check my work</button>
-                <button class="dash-secondary" type="button" data-ucr-hint>Hint</button>
-                <button class="dash-primary" type="button" data-ucr-next disabled>Next step →</button>
-              </div>
-              <p class="guide-feedback" data-ucr-feedback role="status">Complete the step in the workspace, then check your work.</p>
-            </article>
-            {% endif %}
-
-            {# One reading, two uses: the page itself in theory mode, a fold under
-               the task in practical mode, so the concept stays reachable mid-step. #}
-            <details class="desk-card desk-card-theory" data-desk-page="theory practical" data-desk-fold="theory" open>
-              <summary class="desk-card-head">
-                <span class="desk-card-label">Theory</span>
-                <span class="desk-card-toggle" aria-hidden="true">Show / hide</span>
-              </summary>
-              <div class="desk-card-body">
-                <div class="lrn-copy">
-                  <p>{{ ucr_theory.lead }}</p>
-                  {% for group in ucr_theory.sections %}
-                    <h3>{{ group.heading }}</h3>
-                    <ul>
-                      {% for item in group.items %}
-                        <li><strong>{{ item.lead }}:</strong> {{ item.text }}</li>
-                      {% endfor %}
-                    </ul>
-                  {% endfor %}
-                </div>
-              </div>
-            </details>
-
-            {% if desk.frame_url %}
-            <article class="desk-card desk-card-journey" data-desk-page="practical" hidden>
-              <ol class="desk-ucr-journey" data-ucr-journey></ol>
-            </article>
-            {% endif %}
-
-            <article class="desk-card" data-desk-page="practical" hidden>
-              <p class="desk-card-label">Practical journey</p>
-              <div class="lrn-copy">
-                <h3>{{ ucr_howto.label }}</h3>
-                <ol>
-                  {% for item in ucr_howto.items %}
-                    <li>{{ item }}</li>
-                  {% endfor %}
-                </ol>
-              </div>
-            </article>
-          {% elif theory %}
-            <details class="desk-card desk-card-theory" open>
-              <summary class="desk-card-head">
-                <span class="desk-card-label">Section {{ theory.section_number }} · Theory</span>
-                <span class="desk-card-toggle" aria-hidden="true">Show / hide</span>
-              </summary>
-              <div class="desk-card-body">
-                {% if theory.current_section.slug == 'objectives' %}
-                  <div class="lrn-introduction"><p>{{ theory.summary }}</p></div>
-                  <h3 class="guide-sub">What you'll learn</h3>
-                  {% include "learning/_lesson_objective_list.html" with objectives=theory.objectives %}
-                {% else %}
-                  {% include "learning/_lesson_blocks.html" with blocks=theory.blocks copy_class=theory.copy_class empty_message=theory.empty_message %}
-                {% endif %}
-              </div>
-            </details>
-
-            <nav class="desk-card desk-sections" aria-label="Lesson sections">
-              <strong>Lesson sections</strong>
-              <div class="lrn-journey-steps">
-                {% for item in theory.sections %}
-                  {% if item.slug == 'practice' %}
-                    <a class="lrn-journey-step {{ item.state }}" href="{{ theory.practice_url }}"><span>{% if item.state == 'done' %}✓{% else %}{{ forloop.counter }}{% endif %}</span><small>{{ item.title }}</small></a>
-                  {% elif item.state == 'locked' %}
-                    <span class="lrn-journey-step locked" aria-label="{{ item.title }} locked"><span>▣</span><small>{{ item.title }}</small></span>
-                  {% else %}
-                    <a class="lrn-journey-step {{ item.state }}" href="{{ item.url }}"><span>{% if item.state == 'done' %}✓{% else %}{{ forloop.counter }}{% endif %}</span><small>{{ item.title }}</small></a>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            </nav>
           {% endif %}
 
-          {% if guide and not ucr_theory %}
-            <article class="desk-card desk-card-journey">
-              <h3 class="desk-card-title">Lesson journey</h3>
-              <p class="desk-card-text">{{ desk.steps_done }} of {{ guide.step_total }} completed</p>
-              <ol class="desk-stages">
-                {% for stage in guide.stages %}
-                  <li class="desk-stage{% if stage.is_visited and not stage.is_current %} done{% elif stage.is_current %} now{% endif %}" title="{{ stage.label }}">
-                    <span>{% if stage.is_visited and not stage.is_current %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
-                    <small>{{ stage.label }}</small>
-                  </li>
+          {% comment %}One reading, two uses: the page itself in theory mode, a fold under
+             the task in practical mode, so the concept stays reachable mid-step.{% endcomment %}
+          <details class="cd-module" data-desk-page="theory practical" data-desk-fold="theory" open>
+            <summary class="row row--between"><span class="eyebrow">Theory</span><span class="small muted" aria-hidden="true">Show / hide</span></summary>
+            <div class="cd-rich">
+              <p>{{ ucr_theory.lead }}</p>
+              {% for group in ucr_theory.sections %}
+                <h3>{{ group.heading }}</h3>
+                <ul>
+                  {% for item in group.items %}
+                    <li><strong>{{ item.lead }}:</strong> {{ item.text }}</li>
+                  {% endfor %}
+                </ul>
+              {% endfor %}
+            </div>
+          </details>
+
+          {% if desk.frame_url %}
+          <article class="cd-block" data-desk-page="practical" hidden>
+            <ol class="list-plain stack cd-desk-journey" style="gap:6px" data-ucr-journey></ol>
+          </article>
+          {% endif %}
+
+          <article class="cd-block stack" data-desk-page="practical" hidden>
+            <p class="eyebrow">Practical journey</p>
+            <div class="cd-rich">
+              <h3>{{ ucr_howto.label }}</h3>
+              <ol>
+                {% for item in ucr_howto.items %}
+                  <li>{{ item }}</li>
                 {% endfor %}
               </ol>
-            </article>
+            </div>
+          </article>
+        {% elif theory %}
+          <details class="cd-module" open>
+            <summary class="row row--between"><span class="eyebrow">Section {{ theory.section_number }} · Theory</span><span class="small muted" aria-hidden="true">Show / hide</span></summary>
+            <div class="stack">
+              {% if theory.current_section.slug == 'objectives' %}
+                <div class="cd-rich"><p>{{ theory.summary }}</p></div>
+                <h3 class="h3">What you'll learn</h3>
+                {% include "learning/_lesson_objective_list.html" with objectives=theory.objectives %}
+              {% else %}
+                {% include "learning/_lesson_blocks.html" with blocks=theory.blocks copy_class=theory.copy_class empty_message=theory.empty_message %}
+              {% endif %}
+            </div>
+          </details>
 
-            <p class="desk-workflow">
-              <strong>Workflow:</strong>
-              {% for stage in guide.stages %}{% if not forloop.first %} → {% endif %}{% if stage.is_current %}<b>{{ stage.label }}</b>{% else %}{{ stage.label }}{% endif %}{% endfor %}
-            </p>
-          {% endif %}
-        </div>
-      </section>
+          <nav class="cd-block stack" aria-label="Lesson sections">
+            <strong>Lesson sections</strong>
+            <ol class="path">
+              {% for item in theory.sections %}
+                {% if item.state == 'locked' and item.slug != 'practice' %}
+                  <li><span class="path__item" aria-label="{{ item.title }} locked"><span class="path__node path__node--todo"><svg class="icon icon--sm"><use href="#i-lock"></use></svg></span><span class="path__meta"><span>{{ item.title }}</span></span></span></li>
+                {% else %}
+                  <li><a class="path__item" href="{% if item.slug == 'practice' %}{{ theory.practice_url }}{% else %}{{ item.url }}{% endif %}"{% if item.state == 'current' %} aria-current="step"{% endif %}><span class="path__node {% if item.state == 'done' %}path__node--done{% elif item.state == 'current' %}path__node--now{% else %}path__node--todo{% endif %}">{% if item.state == 'done' %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif item.state != 'current' %}{{ forloop.counter }}{% endif %}</span><span class="path__meta"><span>{{ item.title }}</span></span></a></li>
+                {% endif %}
+              {% endfor %}
+            </ol>
+          </nav>
+        {% endif %}
 
-      <div class="desk-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize theory and simulator" data-desk-divider></div>
+        {% if guide and not ucr_theory %}
+          <article class="cd-block stack">
+            <div class="row row--between"><h3 class="h3">Lesson journey</h3><span class="small muted">{{ desk.steps_done }} of {{ guide.step_total }} completed</span></div>
+            <ol class="path">
+              {% for stage in guide.stages %}
+                <li class="path__item" title="{{ stage.label }}"{% if stage.is_current %} aria-current="step"{% endif %}>
+                  <span class="path__node {% if stage.is_visited and not stage.is_current %}path__node--done{% elif stage.is_current %}path__node--now{% else %}path__node--todo{% endif %}">{% if stage.is_visited and not stage.is_current %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif not stage.is_current %}{{ forloop.counter }}{% endif %}</span>
+                  <span class="path__meta"><span>{{ stage.label }}</span></span>
+                </li>
+              {% endfor %}
+            </ol>
+          </article>
 
-      <section class="desk-pane desk-sim" data-desk-pane="sim" aria-label="Simulator">
-        <div class="desk-sim-bar">
-          {% if desk.frame_url %}<a class="dash-secondary" href="{{ desk.frame_url }}" target="_blank" rel="noopener">Open in new tab</a>{% endif %}
-          <button class="dash-secondary" type="button" data-desk-expand>Expand simulator ↔</button>
-        </div>
-        <div class="desk-frame-wrap">
-          {% if desk.frame_url %}
-            <iframe class="desk-frame" data-desk-frame title="Simulator" src="{{ desk.frame_url }}" loading="lazy"></iframe>
-          {% else %}
-            <p class="dash-empty">No simulator page to show.</p>
-          {% endif %}
-        </div>
-      </section>
-    </div>
+          <p class="small muted">
+            <strong>Workflow:</strong>
+            {% for stage in guide.stages %}{% if not forloop.first %} → {% endif %}{% if stage.is_current %}<b>{{ stage.label }}</b>{% else %}{{ stage.label }}{% endif %}{% endfor %}
+          </p>
+        {% endif %}
+      </div>
+    </section>
+
+    <div class="cd-desk-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize theory and simulator" data-desk-divider></div>
+
+    <section class="sim-pane cd-desk-sim" data-desk-pane="sim" aria-label="Simulator">
+      <div class="sim-pane__bar">
+        <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span>
+        <span style="flex:1"></span>
+        {% if desk.frame_url %}<a class="btn btn--secondary btn--sm" href="{{ desk.frame_url }}" target="_blank" rel="noopener">Open in new tab</a>{% endif %}
+        <button class="btn btn--secondary btn--sm" type="button" data-desk-expand>Expand simulator ↔</button>
+      </div>
+      {% if desk.frame_url %}
+        <iframe class="cd-desk-frame" data-desk-frame title="Simulator" src="{{ desk.frame_url }}" loading="lazy"></iframe>
+      {% else %}
+        <p class="cd-empty" style="margin:16px">No simulator page to show.</p>
+      {% endif %}
+    </section>
   </div>
-  <script src="{% static 'js/practice-desk.js' %}?v=20261022-17" defer></script>
+</div>
+</div>
+<script src="{% static 'js/practice-desk.js' %}?v=20261203-1" defer></script>
 {% endblock %}

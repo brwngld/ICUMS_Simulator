@@ -1,16 +1,25 @@
-{% extends "core/base_student.html" %}{% load static %}
+{% extends "core/base_student.html" %}
 {% block title %}Students · Instructor{% endblock %}
 {% block workspace_name %}Students{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/instructor-portal.css' %}?v=20261016-1">
-<div class="dash portal-main">
-  <header class="dash-head"><div><p class="dash-eyebrow">Instructor workspace</p><h1>Students</h1><p>Review students, their programme enrolments and training activity.</p></div></header>
-  <section class="dash-panel">
-    <div class="dash-panel-head"><div><h2>Student roster</h2><p>{{ students|length }} student{{ students|length|pluralize }} · {{ enrolment_count }} enrolment{{ enrolment_count|pluralize }}</p></div></div>
-    <table class="dash-table"><thead><tr><th>Student</th><th>Student ID</th><th>Programmes</th><th>Current status</th><th></th></tr></thead><tbody>
-      {% for item in students %}<tr><td><strong>{{ item.student }}</strong><br><small>{{ item.student.email }}</small></td><td>{{ item.student.student_id|default:"Not assigned" }}</td><td>{{ item.enrolments|length }}</td><td>{% with latest=item.enrolments.0 %}{{ latest.get_status_display }}<br><small>{{ latest.programme_version.programme.name }}</small>{% endwith %}</td><td><a href="{% url 'instructor-student-profile' item.student.pk %}">View details</a></td></tr>
-      {% empty %}<tr><td colspan="5">No students are assigned to you.</td></tr>{% endfor %}
-    </tbody></table>
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Instructor workspace</p><h1 class="h1">Students</h1><p class="muted">Review students, their programme enrolments and training activity.</p></div></header>
+  <section class="card card--flush" aria-labelledby="roster-h">
+    <div class="row row--wrap" style="padding:16px 20px;gap:10px;border-bottom:1px solid var(--line)">
+      <h2 id="roster-h" class="h2" style="flex:1">Student roster</h2>
+      <span class="small muted">{{ students|length }} student{{ students|length|pluralize }} · {{ enrolment_count }} enrolment{{ enrolment_count|pluralize }}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Student</th><th scope="col">Student ID</th><th scope="col">Programmes</th><th scope="col">Current status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+        <tbody>
+          {% for item in students %}<tr><td><strong>{{ item.student }}</strong><br><span class="small c-subtle">{{ item.student.email }}</span></td><td>{{ item.student.student_id|default:"Not assigned" }}</td><td>{{ item.enrolments|length }}</td><td>{% with latest=item.enrolments.0 %}{{ latest.get_status_display }}<br><span class="small c-subtle">{{ latest.programme_version.programme.name }}</span>{% endwith %}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'instructor-student-profile' item.student.pk %}">View details</a></td></tr>
+          {% empty %}<tr><td colspan="5" class="muted">No students are assigned to you.</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
   </section>
+</main>
 </div>
 {% endblock %}

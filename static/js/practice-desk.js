@@ -416,7 +416,7 @@
      both - the page in theory mode, folded under the task in practical mode.
      The mode reached is kept in the tab, so a refresh comes back to it. */
   var pageCards = desk.querySelectorAll("[data-desk-page]");
-  var pageScroll = desk.querySelector(".desk-scroll");
+  var pageScroll = desk.querySelector("[data-desk-scroll]");
   var modeButtons = desk.querySelectorAll("[data-desk-mode]");
   var pageCount = {};
 

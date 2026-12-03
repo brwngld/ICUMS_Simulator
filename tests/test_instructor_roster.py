@@ -109,7 +109,7 @@ def test_a_single_programme_student_keeps_the_plain_row(client, roster):
     client.force_login(roster["instructor"])
     content = client.get(reverse("instructor-dashboard")).content
     assert reverse("instructor-student-detail", args=[roster["single_enrolment"].pk]).encode() in content
-    assert b"dash-programme-trigger" in content  # the other student still has one
+    assert b"cd-programme-trigger" in content  # the other student still has one
     assert b"1 programmes" not in content
 
 
@@ -132,7 +132,7 @@ def test_two_editions_of_one_programme_are_told_apart(client, roster):
     Enrolment.objects.create(student=roster["student"], programme_version=ProgrammeVersion.objects.create(programme=alpha.programme, version=2, status=ProgrammeVersion.Status.PUBLISHED), enrolled_by=roster["instructor"])
     client.force_login(roster["instructor"])
     content = client.get(reverse("instructor-dashboard")).content
-    dialog = content.split(b'class="account-dialog dash-programmes-dialog"')[1].split(b"</dialog>")[0]
+    dialog = content.split(b'class="dialog cd-programmes-dialog"')[1].split(b"</dialog>")[0]
     assert dialog.count(b"Alpha Programme") == 2
     assert b">v1<" in dialog and b">v2<" in dialog
     assert b"3 programmes" in dialog

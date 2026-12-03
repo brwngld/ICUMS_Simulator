@@ -1,74 +1,73 @@
-{% extends "core/base_student.html" %}{% load static %}
+{% extends "core/base_student.html" %}
 
 {% block title %}Theory &amp; Practical builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/instructor-theory-builder.css' %}?v=20261016-1"><link rel="stylesheet" href="{% static 'css/hybrid-builder.css' %}?v=20261023-4">{% endblock %}
 
-{% block content %}<div class="authoring hyb-builder">
-  <header class="authoring-head"><div><p class="authoring-eyebrow">Instructor · Theory &amp; Practical</p><h1>Theory &amp; Practical builder</h1><p>Create programmes, courses, modules and combined theory-and-practical lessons for any approved simulator workflow. Draft editions are editable; published editions are read-only.</p></div></header>
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Instructor · Theory &amp; Practical</p><h1 class="h1">Theory &amp; Practical builder</h1><p class="muted">Create programmes, courses, modules and combined theory-and-practical lessons for any approved simulator workflow. Draft editions are editable; published editions are read-only.</p></div></header>
 
-  <section class="authoring-card">
-    <div class="authoring-editor-header"><div><h2>New programme</h2><p>A Theory &amp; Practical programme opens with a draft edition, ready for its first course.</p></div></div>
-    <form method="post" class="authoring-form hyb-create-form">{% csrf_token %}<input type="hidden" name="action" value="create_programme">
-      {{ programme_form.name.as_field_group }}
-      {{ programme_form.code.as_field_group }}
-      <button class="authoring-primary" type="submit">Create programme</button>
-    </form>
-  </section>
+  <div class="split split--tablet-2">
+    <section class="card stack">
+      <div class="stack" style="gap:2px"><h2 class="h2">New programme</h2><p class="small muted">A Theory &amp; Practical programme opens with a draft edition, ready for its first course.</p></div>
+      <form method="post" class="stack cd-fields">{% csrf_token %}<input type="hidden" name="action" value="create_programme">
+        {{ programme_form.name.as_field_group }}
+        {{ programme_form.code.as_field_group }}
+        <div><button class="btn btn--primary" type="submit">Create programme</button></div>
+      </form>
+    </section>
 
-  <section class="authoring-card">
-    <div class="authoring-editor-header"><div><h2>New course</h2><p>The course is created inside the programme's draft edition, reused or opened automatically.</p></div></div>
-    <form method="post" class="authoring-form hyb-create-form" action="{% url 'hybrid-builder' %}{% if selected_programme %}?programme={{ selected_programme.pk }}{% endif %}">{% csrf_token %}
-      {% if selected_programme %}
-        {{ form.programme.as_hidden }}
-        {# The name is the way out of the context: it links back to the unscoped page. #}
-        <p class="helptext">{{ form.programme.label }}: <a href="{% url 'hybrid-builder' %}"><strong>{{ selected_programme.name }}</strong></a></p>
-      {% else %}
-        {{ form.programme.as_field_group }}
-      {% endif %}
-      {{ form.title.as_field_group }}
-      {{ form.description.as_field_group }}
-      <button class="authoring-primary" type="submit">Create course</button>
-    </form>
-  </section>
+    <section class="card stack">
+      <div class="stack" style="gap:2px"><h2 class="h2">New course</h2><p class="small muted">The course is created inside the programme's draft edition, reused or opened automatically.</p></div>
+      <form method="post" class="stack cd-fields" action="{% url 'hybrid-builder' %}{% if selected_programme %}?programme={{ selected_programme.pk }}{% endif %}">{% csrf_token %}
+        {% if selected_programme %}
+          {{ form.programme.as_hidden }}
+          {# The name is the way out of the context: it links back to the unscoped page. #}
+          <p class="helptext">{{ form.programme.label }}: <a class="cd-card-link" href="{% url 'hybrid-builder' %}"><strong>{{ selected_programme.name }}</strong></a></p>
+        {% else %}
+          {{ form.programme.as_field_group }}
+        {% endif %}
+        {{ form.title.as_field_group }}
+        {{ form.description.as_field_group }}
+        <div><button class="btn btn--primary" type="submit">Create course</button></div>
+      </form>
+    </section>
+  </div>
 
   {% for programme in programmes %}
-    <section class="authoring-card">
-      <div class="authoring-editor-header"><div><h2>{{ programme.name }}</h2><p>Theory &amp; Practical programme</p></div></div>
+    <section class="card stack">
+      <div class="stack" style="gap:2px"><h2 class="h2">{{ programme.name }}</h2><p class="small muted">Theory &amp; Practical programme</p></div>
       {% for version in programme.versions.all %}
-        <div class="authoring-item-list">
-          <article class="authoring-item hyb-edition hyb-edition--{{ version.status }}">
-            <span class="authoring-section-icon">v{{ version.version }}</span>
-            <div>
-              <h3>{{ version.get_status_display }} edition</h3>
-              <p>{{ version.hybrid_courses.all|length }} course{{ version.hybrid_courses.all|length|pluralize }}</p>
+        <article class="cd-block stack" style="gap:10px">
+          <div class="row" style="gap:10px"><span class="pill {% if version.status == "draft" %}pill--neutral{% else %}pill--success{% endif %}">v{{ version.version }}</span><div class="stack" style="gap:0"><h3 class="h3">{{ version.get_status_display }} edition</h3><p class="small muted">{{ version.hybrid_courses.all|length }} course{{ version.hybrid_courses.all|length|pluralize }}</p></div></div>
+          {% if version.status == "draft" %}
+            <div class="row row--wrap" style="gap:6px">
+              <a class="btn btn--secondary btn--sm" href="{% url 'hybrid-builder' %}?programme={{ programme.pk }}">New course</a>
+              {% for course in version.hybrid_courses.all %}
+                <a class="btn btn--secondary btn--sm" href="{% url 'hybrid-course-edit' course.pk %}">{{ course.title }}</a>
+              {% empty %}
+                <span class="small muted">No courses yet — create the first above.</span>
+              {% endfor %}
+              <form id="publish-{{ version.pk }}" method="post" action="{% url 'hybrid-builder' %}">{% csrf_token %}<input type="hidden" name="action" value="publish_edition"><input type="hidden" name="version_id" value="{{ version.pk }}"></form>
+              <button class="btn btn--primary btn--sm" type="submit" form="publish-{{ version.pk }}">Publish edition</button>
             </div>
-            {% if version.status == "draft" %}
-              <div class="authoring-module-tools hyb-course-row">
-                <a class="authoring-secondary" href="{% url 'hybrid-builder' %}?programme={{ programme.pk }}">New course</a>
-                {% for course in version.hybrid_courses.all %}
-                  <a class="authoring-secondary" href="{% url 'hybrid-course-edit' course.pk %}">{{ course.title }}</a>
-                {% empty %}
-                  <span class="authoring-empty">No courses yet — create the first above.</span>
-                {% endfor %}
-                <form id="publish-{{ version.pk }}" method="post" action="{% url 'hybrid-builder' %}">{% csrf_token %}<input type="hidden" name="action" value="publish_edition"><input type="hidden" name="version_id" value="{{ version.pk }}"></form>
-                <button class="authoring-primary" type="submit" form="publish-{{ version.pk }}">Publish edition</button>
-              </div>
-            {% else %}
-              <div class="authoring-module-tools hyb-course-row">
-                {% for course in version.hybrid_courses.all %}
-                  <span class="authoring-secondary" title="Published editions are read-only">{{ course.title }}</span>
-                {% empty %}
-                  <span class="authoring-empty">No courses.</span>
-                {% endfor %}
-                <form id="new-draft-{{ version.pk }}" method="post" action="{% url 'hybrid-builder' %}">{% csrf_token %}<input type="hidden" name="action" value="new_draft"><input type="hidden" name="version_id" value="{{ version.pk }}"></form>
-                <button class="authoring-primary" type="submit" form="new-draft-{{ version.pk }}">New draft from this edition</button>
-              </div>
-            {% endif %}
-          </article>
-        </div>
+          {% else %}
+            <div class="row row--wrap" style="gap:6px">
+              {% for course in version.hybrid_courses.all %}
+                <span class="pill pill--neutral" title="Published editions are read-only">{{ course.title }}</span>
+              {% empty %}
+                <span class="small muted">No courses.</span>
+              {% endfor %}
+              <form id="new-draft-{{ version.pk }}" method="post" action="{% url 'hybrid-builder' %}">{% csrf_token %}<input type="hidden" name="action" value="new_draft"><input type="hidden" name="version_id" value="{{ version.pk }}"></form>
+              <button class="btn btn--primary btn--sm" type="submit" form="new-draft-{{ version.pk }}">New draft from this edition</button>
+            </div>
+          {% endif %}
+        </article>
       {% endfor %}
     </section>
   {% empty %}
-    <section class="authoring-card"><p class="authoring-empty">No Theory &amp; Practical programmes yet — create the first above.</p></section>
+    <section class="card cd-empty"><p class="muted">No Theory &amp; Practical programmes yet — create the first above.</p></section>
   {% endfor %}
-</div>{% endblock %}
+</main>
+</div>
+{% endblock %}

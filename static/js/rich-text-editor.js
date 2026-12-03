@@ -438,7 +438,7 @@
   function button(label, action, title, state) {
     const node = document.createElement("button");
     node.type = "button";
-    node.className = "au-editor-tool";
+    node.className = "cd-editor-tool";
     node.dataset.action = action;
     node.textContent = label;
     node.setAttribute("aria-label", title || label);
@@ -482,14 +482,14 @@
   }
 
   function buildEditor(textarea) {
-    const host = textarea.closest(".au-rich-field") || textarea.parentElement;
+    const host = textarea.closest("[data-rich-field]") || textarea.parentElement;
     if (host.dataset.editorReady) return;
     host.dataset.editorReady = "true";
 
     const bar = document.createElement("div");
-    bar.className = "au-editor-bar";
+    bar.className = "cd-editor-bar";
     const format = document.createElement("select");
-    format.className = "au-editor-format";
+    format.className = "cd-editor-format";
     format.setAttribute("aria-label", "Paragraph style");
     [["p", "Paragraph"], ["h3", "Heading 3"], ["h4", "Heading 4"], ["blockquote", "Quote"]].forEach(([value, label]) => {
       const option = document.createElement("option");
@@ -517,7 +517,7 @@
     );
 
     const editor = document.createElement("div");
-    editor.className = "au-editor";
+    editor.className = "cd-editor";
     editor.contentEditable = "true";
     editor.setAttribute("role", "textbox");
     editor.setAttribute("aria-multiline", "true");
@@ -525,7 +525,7 @@
     editor.innerHTML = textarea.value;
 
     const status = document.createElement("p");
-    status.className = "au-editor-status";
+    status.className = "cd-editor-status";
     status.setAttribute("role", "status");
 
     host.append(bar, editor, status);

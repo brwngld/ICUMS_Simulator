@@ -1,166 +1,113 @@
 {% extends "core/base_student.html" %}{% load static %}
 {% block title %}Edit {{ module.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Edit module{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/instructor-theory-builder.css' %}?v=20261016-1">{% endblock %}
-{% block content %}<div class="authoring">
-  <header class="authoring-head">
-    <div>
-      <p class="authoring-eyebrow">{{ module.programme_version.programme.name }} · Module {{ module.order }}</p>
-      <h1>{{ module.title }}</h1>
-      <p>Manage the module summary, prerequisites, ordered lessons and assessment configuration.</p>
-    </div>
-    <div class="authoring-actions">
-      <a class="authoring-secondary" href="{% url 'course-builder-detail' module.programme_version_id %}">Back to course</a>
-      <button class="authoring-primary" type="button" data-open-lesson-modal>+ Add lesson</button>
-    </div>
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">{{ module.programme_version.programme.name }} · Module {{ module.order }}</p><h1 class="h1">{{ module.title }}</h1><p class="muted">Manage the module summary, prerequisites, ordered lessons and assessment configuration.</p></div>
+    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-builder-detail' module.programme_version_id %}">Back to course</a><button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button></div>
   </header>
 
-  <div class="authoring-progress">
-    <span class="complete">1 Create course</span>
-    <span class="current">2 Add modules</span>
-    <span class="{% if module.lessons.exists %}complete{% endif %}">3 Create lessons</span>
-    <span>4 Add sections</span>
-    <span>5 Configure assessment</span>
-    <span>6 Review and publish</span>
-  </div>
+  <ol class="cd-build-steps" aria-label="Build steps">
+    <li><span class="pill pill--success">1 Create course</span></li>
+    <li><span class="pill pill--brand">2 Add modules</span></li>
+    <li><span class="pill {% if module.lessons.exists %}pill--success{% else %}pill--neutral{% endif %}">3 Create lessons</span></li>
+    <li><span class="pill pill--neutral">4 Add sections</span></li>
+    <li><span class="pill pill--neutral">5 Configure assessment</span></li>
+    <li><span class="pill pill--neutral">6 Review and publish</span></li>
+  </ol>
 
-  <nav class="authoring-tabs" role="tablist" aria-label="Module editor" data-authoring-tabs>
-    <button type="button" role="tab" aria-selected="true"  data-authoring-tab="summary">Summary</button>
-    <button type="button" role="tab" aria-selected="false" data-authoring-tab="lessons" tabindex="-1">Lessons <span class="authoring-tab-count">{{ module.lessons.count }}</span></button>
-    {% for assessment in module.assessments.all %}<a href="{% url 'assessment-edit' assessment.pk %}">Assessment</a>{% endfor %}
-  </nav>
+  <section class="card card--flush">
+    <nav class="tabs" role="tablist" aria-label="Module editor" data-authoring-tabs>
+      <button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="summary">Summary</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="lessons" tabindex="-1">Lessons <span class="num-badge">{{ module.lessons.count }}</span></button>
+      {% for assessment in module.assessments.all %}<a class="tab" href="{% url 'assessment-edit' assessment.pk %}">Assessment</a>{% endfor %}
+    </nav>
+  </section>
 
-  {# ── Tab 1: Summary ───────────────────────────────────────────────────── #}
-  <section class="authoring-panel" data-authoring-panel="summary">
-    <div class="authoring-layout">
-      <form method="post" enctype="multipart/form-data" class="authoring-card authoring-form">
+  <section data-authoring-panel="summary">
+    <div class="split split--main-aside">
+      <form method="post" enctype="multipart/form-data" class="card stack cd-fields">
         {% csrf_token %}
-        <div class="authoring-editor-header">
-          <div><h2>Module information</h2><p>These fields feed the learner's Module Overview and access rules.</p></div>
-          <span class="authoring-status">Draft</span>
-        </div>
+        <div class="cd-card-head"><div><h2 class="h2">Module information</h2><p class="small muted">These fields feed the learner's Module Overview and access rules.</p></div><span class="pill pill--neutral">Draft</span></div>
         {{ form.title.as_field_group }}
         {{ form.description.as_field_group }}
-
-        <div class="authoring-field-group">
-          <label>Cover image</label>
+        <div>
+          <span class="label">Cover image</span>
           {% if module.cover_image %}
-          <div class="authoring-image-preview">
+          <div class="cd-image-preview" data-image-preview>
             <img src="{{ module.cover_image.url }}" alt="Current module cover image">
-            <div class="authoring-image-actions">
-              <label class="authoring-secondary authoring-upload-label">
-                Change image <input type="file" name="cover_image" accept="image/*" style="display:none">
-              </label>
-              <label class="authoring-image-remove">
-                <input type="checkbox" name="clear_cover_image"> Remove
-              </label>
+            <div class="row row--wrap" style="gap:10px" data-image-actions>
+              <label class="btn btn--secondary btn--sm cd-upload-label">Change image <input type="file" name="cover_image" accept="image/*" hidden></label>
+              <label class="row small" style="gap:6px;font-weight:500"><input type="checkbox" name="clear_cover_image"> Remove</label>
             </div>
           </div>
           {% else %}
-          <div class="authoring-image-upload">
-            <span>◼</span>
-            <p>No cover image yet</p>
-            <label class="authoring-secondary authoring-upload-label">
-              Choose image <input type="file" name="cover_image" accept="image/*" style="display:none">
-            </label>
-            <small>Recommended: 1200 × 400 px. JPG or PNG.</small>
+          <div class="cd-image-upload" data-image-upload>
+            <span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <p class="small muted">No cover image yet</p>
+            <label class="btn btn--secondary btn--sm cd-upload-label">Choose image <input type="file" name="cover_image" accept="image/*" hidden></label>
+            <span class="tiny c-subtle">Recommended: 1200 × 400 px. JPG or PNG.</span>
           </div>
           {% endif %}
           <p class="helptext">Optional. Shown on the learner module overview and as a thumbnail on the course overview. Leave empty to keep the current image.</p>
         </div>
-
         {{ form.difficulty.as_field_group }}
         {{ form.course.as_field_group }}
         {{ form.prerequisite.as_field_group }}
-        <div class="authoring-sticky-actions">
-          <a class="authoring-secondary" href="{% url 'course-builder-detail' module.programme_version_id %}">Cancel</a>
-          <button class="authoring-primary" type="submit">Save module</button>
-        </div>
+        <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'course-builder-detail' module.programme_version_id %}">Cancel</a><button class="btn btn--primary" type="submit">Save module</button></div>
       </form>
-      <aside class="authoring-aside">
-        <section class="authoring-card">
-          <h2>Module content</h2>
-          <dl class="authoring-facts">
-            <div><dt>Order</dt><dd>{{ module.order }}</dd></div>
-            <div><dt>Lessons</dt><dd>{{ module.lessons.count }}</dd></div>
-            <div><dt>Assessment</dt><dd>{% if module.assessments.exists %}<span style="color:var(--au-accent)">Configured</span>{% else %}<span style="color:#b91c1c">Missing</span>{% endif %}</dd></div>
-            <div><dt>Visibility</dt><dd>Draft</dd></div>
-          </dl>
-          <button class="authoring-primary" type="button" data-open-lesson-modal>+ Add lesson</button>
+      <aside class="stack">
+        <section class="card stack">
+          <h2 class="h3">Module content</h2>
+          <dl class="cd-dl small"><dt>Order</dt><dd>{{ module.order }}</dd><dt>Lessons</dt><dd>{{ module.lessons.count }}</dd><dt>Assessment</dt><dd>{% if module.assessments.exists %}<span class="pill pill--success">Configured</span>{% else %}<span class="pill pill--error">Missing</span>{% endif %}</dd><dt>Visibility</dt><dd>Draft</dd></dl>
+          <button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button>
         </section>
         {% if not module.assessments.exists %}
-        <section class="authoring-card">
-          <h2>Assessment</h2>
-          <p>Students complete this module by passing its assessment.</p>
-          <a class="authoring-secondary" href="{% url 'module-assessment-create' module.pk %}">Add module assessment</a>
-        </section>
+        <section class="card stack"><h2 class="h3">Assessment</h2><p class="small muted">Students complete this module by passing its assessment.</p><a class="btn btn--secondary" href="{% url 'module-assessment-create' module.pk %}">Add module assessment</a></section>
         {% endif %}
       </aside>
     </div>
   </section>
 
-  {# ── Tab 2: Lessons ───────────────────────────────────────────────────── #}
-  <section class="authoring-panel" data-authoring-panel="lessons" hidden>
-    <div class="authoring-layout">
-      <div>
-        <div class="authoring-head" style="margin-bottom:.75rem">
-          <div><h2 style="margin:0;font-size:1rem">Module lessons</h2><p style="margin:.2rem 0 0;font-size:.72rem;color:var(--au-muted)">Lessons are presented to learners in the order shown. Use the arrows to reorder.</p></div>
-          <button class="authoring-primary" type="button" data-open-lesson-modal>+ Add lesson</button>
-        </div>
-        <div class="authoring-module-list">
-          {% for lesson in module.lessons.all %}
-          <article class="authoring-module">
-            <span class="authoring-module-number">{{ forloop.counter }}</span>
-            <div>
-              <h3>{{ lesson.title }}</h3>
-              <p>{{ lesson.summary|default:"No summary yet." }} · {{ lesson.blocks.count }} content section{{ lesson.blocks.count|pluralize }}</p>
-            </div>
-            <div class="authoring-module-tools">
-              <a class="authoring-secondary" href="{% url 'lesson-preview' lesson.pk %}">Preview</a>
-              <a class="authoring-secondary" href="{% url 'lesson-edit' lesson.pk %}">Edit</a>
-              <form method="post" action="{% url 'lesson-delete' lesson.pk %}" onsubmit="return confirm('Delete this lesson and all of its draft sections and practice questions? This cannot be undone.');">
-                {% csrf_token %}<button class="authoring-secondary authoring-danger" type="submit">Delete</button>
-              </form>
-              <form method="post" action="{% url 'lesson-move' lesson.pk %}" class="authoring-table-actions">
-                {% csrf_token %}
-                <input type="hidden" name="direction" value="up">
-                <button class="authoring-secondary" type="submit" aria-label="Move {{ lesson.title }} up">↑</button>
-              </form>
-              <form method="post" action="{% url 'lesson-move' lesson.pk %}" class="authoring-table-actions">
-                {% csrf_token %}
-                <input type="hidden" name="direction" value="down">
-                <button class="authoring-secondary" type="submit" aria-label="Move {{ lesson.title }} down">↓</button>
-              </form>
-            </div>
-          </article>
-          {% empty %}
-          <div class="authoring-card authoring-empty">No lessons yet. Add the first lesson to this module.</div>
-          {% endfor %}
-        </div>
-        <dialog id="add-lesson" class="authoring-course-modal">
-          <div class="authoring-modal-head"><div><h2>Add lesson</h2><p>Create the lesson here, then open it from the list to add sections and practice questions.</p></div><button type="button" class="authoring-modal-close" data-close-lesson-modal aria-label="Close">×</button></div>
-          <form method="post" action="{% url 'lesson-create' module.pk %}" class="authoring-form">
+  <section data-authoring-panel="lessons" hidden>
+    <div class="split split--main-aside">
+      <div class="stack">
+        <div class="row row--between row--wrap" style="gap:10px"><div class="stack" style="gap:2px"><h2 class="h2">Module lessons</h2><p class="small muted">Lessons are presented to learners in the order shown. Use the arrows to reorder.</p></div><button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button></div>
+        {% for lesson in module.lessons.all %}
+        <article class="card row row--between row--wrap" style="gap:12px;align-items:flex-start">
+          <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:2px;min-width:0"><h3 class="h3">{{ lesson.title }}</h3><p class="small muted">{{ lesson.summary|default:"No summary yet." }} · {{ lesson.blocks.count }} content section{{ lesson.blocks.count|pluralize }}</p></div></div>
+          <div class="cd-row-actions">
+            <a class="btn btn--secondary btn--sm" href="{% url 'lesson-preview' lesson.pk %}">Preview</a>
+            <a class="btn btn--secondary btn--sm" href="{% url 'lesson-edit' lesson.pk %}">Edit</a>
+            <form method="post" action="{% url 'lesson-delete' lesson.pk %}" onsubmit="return confirm('Delete this lesson and all of its draft sections and practice questions? This cannot be undone.');">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Delete</button></form>
+            <form method="post" action="{% url 'lesson-move' lesson.pk %}">{% csrf_token %}<input type="hidden" name="direction" value="up"><button class="btn btn--quiet btn--sm" type="submit" aria-label="Move {{ lesson.title }} up">↑</button></form>
+            <form method="post" action="{% url 'lesson-move' lesson.pk %}">{% csrf_token %}<input type="hidden" name="direction" value="down"><button class="btn btn--quiet btn--sm" type="submit" aria-label="Move {{ lesson.title }} down">↓</button></form>
+          </div>
+        </article>
+        {% empty %}
+        <section class="card cd-empty"><p class="muted">No lessons yet. Add the first lesson to this module.</p></section>
+        {% endfor %}
+        <dialog id="add-lesson" class="dialog" aria-labelledby="add-lesson-title">
+          <form method="post" action="{% url 'lesson-create' module.pk %}" class="dialog__card cd-fields">
             {% csrf_token %}
+            <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="add-lesson-title">Add lesson</h2><p class="dialog__help">Create the lesson here, then open it from the list to add sections and practice questions.</p></div><button type="button" class="icon-btn" data-close-lesson-modal aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
             {{ lesson_form.title.as_field_group }}
             {{ lesson_form.summary.as_field_group }}
             {{ lesson_form.objectives.as_field_group }}
             {{ lesson_form.key_terms.as_field_group }}
-            <button class="authoring-primary" type="submit">Create lesson</button>
+            <div class="dialog__actions"><button class="btn btn--primary" type="submit">Create lesson</button></div>
           </form>
         </dialog>
       </div>
-      <aside class="authoring-aside">
-        <section class="authoring-card">
-          <h2>Lesson requirements</h2>
-          <dl class="authoring-facts">
-            <div><dt>Published lessons</dt><dd>{{ module.lessons.count }}</dd></div>
-            <div><dt>Sections per lesson</dt><dd>5 (fixed)</dd></div>
-            <div><dt>Knowledge check</dt><dd>Required</dd></div>
-          </dl>
-          <p>Each lesson must have five sections and at least one knowledge-check question before the course can be published.</p>
-        </section>
+      <aside class="card stack">
+        <h2 class="h3">Lesson requirements</h2>
+        <dl class="cd-dl small"><dt>Published lessons</dt><dd>{{ module.lessons.count }}</dd><dt>Sections per lesson</dt><dd>5 (fixed)</dd><dt>Knowledge check</dt><dd>Required</dd></dl>
+        <p class="small muted">Each lesson must have five sections and at least one knowledge-check question before the course can be published.</p>
       </aside>
     </div>
   </section>
+</main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261015-5"></script>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
 {% endblock %}

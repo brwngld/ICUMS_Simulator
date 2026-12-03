@@ -214,7 +214,7 @@ def _edition_lesson(enrolment, lesson_id):
 def roadmap(request):
     """The Theory & Practical Course Overview: the student learning portal.
 
-    Reuses the approved theory Course Overview design (course-overview.css)
+    Reuses the approved theory Course Overview design (Clear Desk)
     over the hybrid curriculum — Programme → Course → Module → Lesson, with
     per-course progress, completion and the lesson the learner should open
     next. Completion and lock states come from the learner's own attempts.

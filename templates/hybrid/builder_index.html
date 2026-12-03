@@ -1,115 +1,98 @@
 {% extends "core/base_student.html" %}{% load static %}
 
 {% block title %}Theory &amp; Practical builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/hybrid-builder-landing.css' %}?v=20261105-1">{% endblock %}
-
-{% block content %}<div class="hyb-landing">
-  <header class="authoring-head">
-    <div>
-      <p class="authoring-eyebrow">Instructor · Theory &amp; Practical</p>
-      <h1>Programmes</h1>
-      <p>Create programmes, courses, modules and combined theory-and-practical lessons. Draft editions are editable; published editions are read-only.</p>
-    </div>
-    <div class="authoring-actions">
-      <a class="authoring-primary" href="?new=programme" data-open-programme-dialog><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> New programme</a>
-    </div>
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">Instructor · Theory &amp; Practical</p><h1 class="h1">Programmes</h1><p class="muted">Create programmes, courses, modules and combined theory-and-practical lessons. Draft editions are editable; published editions are read-only.</p></div>
+    <a class="btn btn--primary" href="?new=programme" data-open-programme-dialog>+ New programme</a>
   </header>
 
   {% if total_count == 0 %}
-    <section class="hyb-empty">
-      <h2>No Theory &amp; Practical programmes yet</h2>
-      <p>A programme opens with a draft edition, ready for its first course. Create the first one to begin building the curriculum.</p>
-      <a class="authoring-primary" href="?new=programme" data-open-programme-dialog>New programme</a>
+    <section class="card cd-empty">
+      <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+      <h2 class="h2">No Theory &amp; Practical programmes yet</h2>
+      <p class="small muted">A programme opens with a draft edition, ready for its first course. Create the first one to begin building the curriculum.</p>
+      <a class="btn btn--primary" href="?new=programme" data-open-programme-dialog>New programme</a>
     </section>
   {% else %}
-    <section class="stat-grid" aria-label="Curriculum summary">
-      <div class="stat"><div class="stat-figures"><b>{{ landing_stats.programmes }}</b><span class="stat-label">Programmes</span></div></div>
-      <div class="stat"><div class="stat-figures"><b>{{ landing_stats.courses }}</b><span class="stat-label">Courses</span></div></div>
-      <div class="stat"><div class="stat-figures"><b>{{ landing_stats.modules }}</b><span class="stat-label">Modules</span></div></div>
-      <div class="stat"><div class="stat-figures"><b>{{ landing_stats.lessons }}</b><span class="stat-label">Lessons</span></div></div>
+    <section class="stats" aria-label="Curriculum summary">
+      <div><span class="small muted">Programmes</span><strong>{{ landing_stats.programmes }}</strong></div>
+      <div><span class="small muted">Courses</span><strong>{{ landing_stats.courses }}</strong></div>
+      <div><span class="small muted">Modules</span><strong>{{ landing_stats.modules }}</strong></div>
+      <div><span class="small muted">Lessons</span><strong>{{ landing_stats.lessons }}</strong></div>
     </section>
 
-    <section class="hyb-toolbar" aria-label="Search and filter programmes">
-      <form method="get" action="{% url 'hybrid-builder' %}" class="hyb-toolbar-form">
-        <label class="hyb-search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-          <input type="search" name="q" value="{{ query }}" placeholder="Search programmes by name or code" aria-label="Search programmes">
-        </label>
-        <div class="hyb-segments" role="group" aria-label="Filter programmes by edition status">
-          <button type="submit" name="status" value="" {% if not status_filter %}class="on" aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>All</button>
-          <button type="submit" name="status" value="draft" {% if status_filter == "draft" %}class="on" aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>Draft</button>
-          <button type="submit" name="status" value="published" {% if status_filter == "published" %}class="on" aria-pressed="true"{% else %}aria-pressed="false"{% endif %}>Published</button>
+    <section class="card card--flush" aria-label="Search and filter programmes">
+      <form method="get" action="{% url 'hybrid-builder' %}" class="cd-card-bar cd-hyb-toolbar" style="border-bottom:0">
+        <label class="sr-only" for="programme-q">Search programmes</label>
+        <input class="input" id="programme-q" type="search" name="q" value="{{ query }}" placeholder="Search programmes by name or code" style="flex:1 1 240px;max-width:360px">
+        <div class="cd-seg" role="group" aria-label="Filter programmes by edition status">
+          <button type="submit" name="status" value="" aria-pressed="{% if not status_filter %}true{% else %}false{% endif %}">All</button>
+          <button type="submit" name="status" value="draft" aria-pressed="{% if status_filter == "draft" %}true{% else %}false{% endif %}">Draft</button>
+          <button type="submit" name="status" value="published" aria-pressed="{% if status_filter == "published" %}true{% else %}false{% endif %}">Published</button>
         </div>
-        <span class="hyb-count">Showing {{ programme_rows|length }} of {{ total_count }}</span>
+        <span class="small muted" style="margin-left:auto">Showing {{ programme_rows|length }} of {{ total_count }}</span>
       </form>
     </section>
 
     {% if programme_rows %}
-      <section class="hyb-card-grid" aria-label="Programmes">
+      <section class="cd-card-grid" aria-label="Programmes">
         {% for row in programme_rows %}
-          <article class="hyb-card">
-            <div class="hyb-card-top">
-              <div>
-                <h3>{{ row.programme.name }}</h3>
-                <p class="hyb-card-code"><code>{{ row.programme.code }}</code></p>
-              </div>
-              <div class="hyb-chip-row">
-                {% for edition in row.editions %}<span class="hyb-chip hyb-chip--{{ edition.status }}">v{{ edition.version }} · {% if edition.status == "draft" %}Draft{% else %}Published{% endif %}</span>{% endfor %}
-              </div>
+          <article class="card stack">
+            <div class="row row--between" style="gap:10px;align-items:flex-start">
+              <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+              <div class="row row--wrap" style="gap:6px;justify-content:flex-end">{% for edition in row.editions %}<span class="pill {% if edition.status == "draft" %}pill--neutral{% else %}pill--success{% endif %}">v{{ edition.version }} · {% if edition.status == "draft" %}Draft{% else %}Published{% endif %}</span>{% endfor %}</div>
             </div>
-            <div class="hyb-editions">
+            <div class="stack" style="gap:2px"><h3 class="h3">{{ row.programme.name }}</h3><p class="tiny c-subtle"><code>{{ row.programme.code }}</code></p></div>
+            <div class="stack" style="gap:4px">
               {% for edition in row.editions %}
                 {% if edition.lessons > 0 %}
-                <div class="hyb-edition hyb-edition--{{ edition.status }}">
-                  <p><b>{{ edition.courses }}</b> course{{ edition.courses|pluralize }} · <b>{{ edition.modules }}</b> module{{ edition.modules|pluralize }} · <b>{{ edition.lessons }}</b> lesson{{ edition.lessons|pluralize }}</p>
-                </div>
+                  <p class="small"><strong>{{ edition.courses }}</strong> course{{ edition.courses|pluralize }} · <strong>{{ edition.modules }}</strong> module{{ edition.modules|pluralize }} · <strong>{{ edition.lessons }}</strong> lesson{{ edition.lessons|pluralize }}</p>
                 {% else %}
-                <div class="hyb-edition hyb-edition--draft"><p class="hyb-edition-empty">No modules or lessons yet — start by adding a module.</p></div>
+                  <p class="small muted">No modules or lessons yet — start by adding a module.</p>
                 {% endif %}
               {% endfor %}
             </div>
-            <div class="hyb-card-foot">
-              <span class="hyb-card-meta">{% for edition in row.editions %}{% if edition.status == "draft" %}Draft edition · editable{% endif %}{% endfor %}</span>
-              <div style="display:flex;gap:6px;align-items:center;">
-                {% if row.can_delete %}<button type="button" class="authoring-secondary" data-delete-programme="{{ row.programme.pk }}" data-delete-name="{{ row.programme.name }}" aria-label="Delete programme {{ row.programme.name }}">Delete</button>{% endif %}
-                <a class="authoring-primary" href="{% url 'hybrid-programme-detail' row.programme.pk %}">Manage <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <div class="row row--between row--wrap" style="gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line-soft)">
+              <span class="tiny muted">{% for edition in row.editions %}{% if edition.status == "draft" %}Draft edition · editable{% endif %}{% endfor %}</span>
+              <div class="row" style="gap:6px">
+                {% if row.can_delete %}<button type="button" class="btn btn--sm cd-btn-danger" data-delete-programme="{{ row.programme.pk }}" data-delete-name="{{ row.programme.name }}" aria-label="Delete programme {{ row.programme.name }}">Delete</button>{% endif %}
+                <a class="btn btn--primary btn--sm" href="{% url 'hybrid-programme-detail' row.programme.pk %}">Manage<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a>
               </div>
             </div>
           </article>
         {% endfor %}
       </section>
     {% else %}
-      <section class="hyb-empty">
-        <h2>No programmes match</h2>
-        <p>Nothing matches the current search and filter.</p>
-        <a class="authoring-primary" href="{% url 'hybrid-builder' %}">Clear search and filters</a>
+      <section class="card cd-empty">
+        <h2 class="h2">No programmes match</h2>
+        <p class="small muted">Nothing matches the current search and filter.</p>
+        <a class="btn btn--primary" href="{% url 'hybrid-builder' %}">Clear search and filters</a>
       </section>
     {% endif %}
   {% endif %}
 
-  <dialog id="programme-dialog" class="authoring-course-modal" aria-labelledby="programme-dialog-title" {% if programme_form.errors %}open data-has-errors{% elif request.GET.new == "programme" %}open{% endif %}>
-  <form method="post" action="{% url 'hybrid-builder' %}">
-    {% csrf_token %}
-    <input type="hidden" name="action" value="create_programme">
-    <div class="authoring-modal-head">
-      <div>
-        <h2 id="programme-dialog-title">New programme</h2>
-        <p>A Theory &amp; Practical programme opens with a draft edition, ready for its first course.</p>
+  <dialog id="programme-dialog" class="dialog" aria-labelledby="programme-dialog-title" {% if programme_form.errors %}open data-has-errors{% elif request.GET.new == "programme" %}open{% endif %}>
+    <form method="post" action="{% url 'hybrid-builder' %}" class="dialog__card cd-fields">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_programme">
+      <div class="dialog__head">
+        <div class="stack" style="gap:2px"><h2 id="programme-dialog-title">New programme</h2><p class="dialog__help">A Theory &amp; Practical programme opens with a draft edition, ready for its first course.</p></div>
+        <button class="icon-btn" type="button" data-close-programme-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button>
       </div>
-      <button class="authoring-modal-close" type="button" data-close-programme-dialog aria-label="Close dialog">×</button>
-    </div>
-    <div class="hyb-modal-body">
       {{ programme_form.name.as_field_group }}
       <p class="helptext">Shown to instructors and learners across the builder.</p>
       {{ programme_form.code.as_field_group }}
       <p class="helptext">Letters, numbers, underscores or hyphens. Must be unique.</p>
-    </div>
-    <div class="hyb-modal-actions">
-      <a class="authoring-secondary" href="{% url 'hybrid-builder' %}">Cancel</a>
-      <button class="authoring-primary" type="submit">Create programme</button>
-    </div>
-  </form>
-</dialog>
+      <div class="dialog__actions">
+        <a class="btn btn--secondary" href="{% url 'hybrid-builder' %}">Cancel</a>
+        <button class="btn btn--primary" type="submit">Create programme</button>
+      </div>
+    </form>
+  </dialog>
+</main>
 </div>
 
 <script>

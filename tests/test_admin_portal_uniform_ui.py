@@ -3,8 +3,8 @@
 The instructor portal must follow the simulator's form-design convention:
 submitted (read-only) pages render the SAME form layout and control appearance
 as their editable counterparts, with only editability differing (readonly/
-disabled attributes), plus a "View mode" badge. The shared contract stylesheet
-is static/css/instructor-portal.css, scoped by the .portal-main wrapper.
+disabled attributes), plus a "View mode" badge. The pages share the Clear Desk
+page wrapper (.cd.cd-page.cd-instructor, main.cd-page-body).
 """
 import pytest
 from django.contrib.auth.models import Group
@@ -17,7 +17,7 @@ from learning.models import ContentBlock, Lesson, Module
 from onboarding.models import Enrolment, Programme, ProgrammeVersion
 from scenarios.models import Scenario, ScenarioState, ScenarioVersion
 
-SHARED_CSS = static("css/instructor-portal.css")
+SHARED_CSS = 'class="cd cd-page cd-instructor"'
 
 
 def make_instructor(username):
@@ -74,8 +74,8 @@ def test_course_review_links_to_the_student_view_of_each_lesson(client):
     content = response.content.decode()
     # Shared-CSS contract and view-mode indication.
     assert SHARED_CSS in content
-    assert "portal-main" in content
-    assert "view-mode-badge" in content
+    assert "cd-page-body" in content
+    assert ">View mode<" in content
     # The review page hands the read-only content review to the student view,
     # so every lesson is reachable there in the learner presentation.
     assert reverse("lesson-preview", args=(lesson.pk,)) in content
@@ -111,7 +111,7 @@ def test_course_review_links_to_the_student_view_of_each_practical(client):
     assert response.status_code == 200
     content = response.content.decode()
     assert SHARED_CSS in content
-    assert "view-mode-badge" in content
+    assert ">View mode<" in content
     # The guided practical is reviewed in the learner presentation, not as a
     # form dump on this page.
     assert reverse("practical-preview", args=(practical.pk,)) in content
@@ -129,7 +129,7 @@ def test_course_review_blocks_publish_while_issues_outstanding(client):
     assert response.status_code == 200
     content = response.content.decode()
     assert SHARED_CSS in content
-    assert "view-mode-badge" in content
+    assert ">View mode<" in content
     assert "Not ready to publish" in content
     # Only the publish button is disabled; no controls are greyed by restyle.
     assert "disabled>Publish course</button>" in content
@@ -147,8 +147,8 @@ def test_student_detail_is_marked_as_read_only_view_mode(client):
     assert response.status_code == 200
     content = response.content.decode()
     assert SHARED_CSS in content
-    assert "portal-main" in content
-    assert "view-mode-badge" in content
+    assert "cd-page-body" in content
+    assert ">View mode<" in content
     assert "shown read-only" in content
 
 
@@ -167,7 +167,7 @@ def test_credential_reveal_readonly_input_follows_shared_contract(client):
     assert response.status_code == 200
     content = response.content.decode()
     assert SHARED_CSS in content
-    assert "portal-main" in content
+    assert "cd-page-body" in content
     assert 'id="one-time-password"' in content
     assert "readonly" in content
 

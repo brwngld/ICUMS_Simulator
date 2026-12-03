@@ -190,8 +190,8 @@ def test_the_practical_mode_leads_with_the_step_card(client, signed_in):
     assert "data-ucr-progress" not in body
     script = (Path(settings.BASE_DIR) / "static" / "js" / "practice-desk.js").read_text(encoding="utf-8")
     assert '"icums.desk.state"' in script
-    css = (Path(settings.BASE_DIR) / "static" / "css" / "practice-desk.css").read_text(encoding="utf-8")
-    assert ".desk-ucr-guide { background:" in css
+    css = (Path(settings.BASE_DIR) / "static" / "css" / "clear-desk-app.css").read_text(encoding="utf-8")
+    assert "@scope (.cd-desk)" in css
     assert ".desk-ucr-progress" not in css
 
 
@@ -215,7 +215,7 @@ def test_the_reference_practical_shows_one_page_of_ucr_theory(client, signed_in)
     assert "What It Is" in body and "Key Uses in ICUMS" in body
     assert "certificates of origin (COO)" in body
     assert "Ghana Revenue Authority" in body
-    assert "Section " not in body.split('class="desk-scroll"')[1]
+    assert "Section " not in body.split('data-desk-scroll')[1]
     assert "Lesson sections" not in body
 
 
@@ -293,9 +293,9 @@ def test_the_step_card_holds_the_step_and_its_buttons(client, signed_in):
 def test_the_step_stays_pinned_while_the_reading_scrolls(client, signed_in):
     """The step is the head of the pane; the theory and journey scroll under it."""
     body = client.get(signed_in.desk_url).content.decode()
-    assert body.index("data-desk-guide") < body.index('class="desk-scroll"')
-    assert "Check my work" in body[: body.index('class="desk-scroll"')]
-    assert "Lesson journey" in body[body.index('class="desk-scroll"') :]
+    assert body.index("data-desk-guide") < body.index('data-desk-scroll')
+    assert "Check my work" in body[: body.index('data-desk-scroll')]
+    assert "Lesson journey" in body[body.index('data-desk-scroll') :]
 
 
 @pytest.mark.django_db

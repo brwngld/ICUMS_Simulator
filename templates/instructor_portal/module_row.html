@@ -1,29 +1,33 @@
 {# One module row of the course builder, included per course group and for modules that have no course yet. #}
-<article class="authoring-module">
-  <span class="authoring-module-number">{{ module.order }}</span>
-  <div>
-    <h3>{{ module.title }}</h3>
-    <p>{{ module.description|default:"No module description yet." }} · {{ module.lessons.count }} lesson{{ module.lessons.count|pluralize }}</p>
-  </div>
-  <div class="authoring-module-tools">
-    <a class="authoring-primary" href="{% url 'module-edit' module.pk %}?tab=lessons&amp;add=lesson">+ Add lesson</a>
-    <a class="authoring-secondary" href="{% url 'module-edit' module.pk %}">Edit module</a>
-    {% for assessment in module.assessments.all %}{% if assessment.assessment_type == 'module' %}<a class="authoring-secondary" href="{% url 'assessment-edit' assessment.pk %}">Assessment</a>{% endif %}{% empty %}<a class="authoring-secondary" href="{% url 'module-assessment-create' module.pk %}">Add assessment</a>{% endfor %}
-    <form method="post" action="{% url 'module-move' module.pk %}" class="authoring-table-actions">
-      {% csrf_token %}<button class="authoring-secondary" type="submit" name="direction" value="up" aria-label="Move {{ module.title }} up">↑</button><button class="authoring-secondary" type="submit" name="direction" value="down" aria-label="Move {{ module.title }} down">↓</button>
-    </form>
-  </div>
-  <div class="authoring-lesson-list">
-    {% for lesson in module.lessons.all %}
-    <div class="authoring-lesson">
-      <span><strong>{{ forloop.counter }}. {{ lesson.title }}</strong> · {{ lesson.blocks.count }} content section{{ lesson.blocks.count|pluralize }}</span>
-      <div>
-        <a href="{% url 'lesson-preview' lesson.pk %}">Preview</a><a href="{% url 'lesson-edit' lesson.pk %}">Edit</a>
-        <form method="post" action="{% url 'lesson-move' lesson.pk %}" class="authoring-table-actions">{% csrf_token %}<button type="submit" name="direction" value="up" aria-label="Move {{ lesson.title }} up">↑</button><button type="submit" name="direction" value="down" aria-label="Move {{ lesson.title }} down">↓</button></form>
+<article class="card stack cd-author-module" style="gap:12px">
+  <div class="row row--between row--wrap" style="gap:12px;align-items:flex-start">
+    <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px">
+      <span class="num-badge num-badge--brand">{{ module.order }}</span>
+      <div class="stack" style="gap:2px;min-width:0">
+        <h3 class="h3">{{ module.title }}</h3>
+        <p class="small muted">{{ module.description|default:"No module description yet." }} · {{ module.lessons.count }} lesson{{ module.lessons.count|pluralize }}</p>
       </div>
     </div>
-    {% empty %}
-    <p class="authoring-empty">No lessons yet. Add the first lesson to this module.</p>
-    {% endfor %}
+    <div class="row row--wrap" style="gap:6px">
+      <a class="btn btn--primary btn--sm" href="{% url 'module-edit' module.pk %}?tab=lessons&amp;add=lesson">+ Add lesson</a>
+      <a class="btn btn--secondary btn--sm" href="{% url 'module-edit' module.pk %}">Edit module</a>
+      {% for assessment in module.assessments.all %}{% if assessment.assessment_type == 'module' %}<a class="btn btn--secondary btn--sm" href="{% url 'assessment-edit' assessment.pk %}">Assessment</a>{% endif %}{% empty %}<a class="btn btn--secondary btn--sm" href="{% url 'module-assessment-create' module.pk %}">Add assessment</a>{% endfor %}
+      <form method="post" action="{% url 'module-move' module.pk %}" class="row" style="gap:4px">
+        {% csrf_token %}<button class="btn btn--quiet btn--sm" type="submit" name="direction" value="up" aria-label="Move {{ module.title }} up">↑</button><button class="btn btn--quiet btn--sm" type="submit" name="direction" value="down" aria-label="Move {{ module.title }} down">↓</button>
+      </form>
+    </div>
   </div>
+  <ul class="list-plain cd-author-lessons">
+    {% for lesson in module.lessons.all %}
+    <li class="row row--between row--wrap" style="gap:8px">
+      <span class="small"><strong>{{ forloop.counter }}. {{ lesson.title }}</strong> <span class="muted">· {{ lesson.blocks.count }} content section{{ lesson.blocks.count|pluralize }}</span></span>
+      <span class="row" style="gap:4px">
+        <a class="btn btn--quiet btn--sm" href="{% url 'lesson-preview' lesson.pk %}">Preview</a><a class="btn btn--quiet btn--sm" href="{% url 'lesson-edit' lesson.pk %}">Edit</a>
+        <form method="post" action="{% url 'lesson-move' lesson.pk %}" class="row" style="gap:4px">{% csrf_token %}<button class="btn btn--quiet btn--sm" type="submit" name="direction" value="up" aria-label="Move {{ lesson.title }} up">↑</button><button class="btn btn--quiet btn--sm" type="submit" name="direction" value="down" aria-label="Move {{ lesson.title }} down">↓</button></form>
+      </span>
+    </li>
+    {% empty %}
+    <li class="small muted">No lessons yet. Add the first lesson to this module.</li>
+    {% endfor %}
+  </ul>
 </article>

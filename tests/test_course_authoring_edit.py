@@ -171,7 +171,7 @@ def test_lesson_editor_renders_structured_details_workspace(client, instructor, 
     content = response.content.decode()
 
     assert response.status_code == 200
-    assert 'class="authoring-tabs authoring-assessment-tabs authoring-lesson-tabs"' in content
+    assert 'class="tabs cd-lesson-tabs"' in content
     assert 'data-structured-field="objectives"' in content
     assert 'data-structured-field="key-terms"' in content
     assert "Lesson readiness" in content

@@ -22,7 +22,7 @@ class ModuleLessonTabFlowTests(TestCase):
 
     def test_module_lessons_tab_contains_inline_create_form(self):
         response = self.client.get(f'{reverse("module-edit", args=[self.module.pk])}?tab=lessons')
-        self.assertContains(response, '<dialog id="add-lesson" class="authoring-course-modal">', html=False)
+        self.assertContains(response, '<dialog id="add-lesson" class="dialog"', html=False)
         self.assertContains(response, "data-close-lesson-modal")
         self.assertContains(response, reverse("lesson-create", args=[self.module.pk]))
         self.assertContains(response, reverse("course-builder-detail", args=[self.version.pk]))

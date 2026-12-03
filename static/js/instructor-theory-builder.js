@@ -1,7 +1,7 @@
 (() => {
   document.querySelectorAll('[data-authoring-tabs]').forEach((tabset) => {
     const tabs = [...tabset.querySelectorAll('[data-authoring-tab]')];
-    const scope = tabset.closest('.authoring') || document;
+    const scope = tabset.closest('.cd-page') || document;
     const panels = [...scope.querySelectorAll('[data-authoring-panel]')];
     const activate = (name, focus = false) => {
       const activeTabInput = scope.querySelector('input[name="active_tab"]');
@@ -36,10 +36,10 @@
       || (tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0])?.dataset.authoringTab;
     if (initial) activate(initial);
   });
-  document.querySelectorAll('.authoring-section-nav [data-authoring-tab]').forEach((shortcut) => {
+  document.querySelectorAll('[data-authoring-shortcuts] [data-authoring-tab]').forEach((shortcut) => {
     shortcut.addEventListener('click', () => {
       document.querySelector(`[data-authoring-tabs] [data-authoring-tab="${shortcut.dataset.authoringTab}"]`)?.click();
-      document.querySelectorAll('.authoring-section-nav [data-authoring-tab]').forEach((item) => item.setAttribute('aria-selected', String(item === shortcut)));
+      document.querySelectorAll('[data-authoring-shortcuts] [data-authoring-tab]').forEach((item) => item.setAttribute('aria-selected', String(item === shortcut)));
     });
   });
 
@@ -85,7 +85,7 @@
   if (new URLSearchParams(location.search).get('add') === 'lesson') openLessonModal();
 
   document.querySelectorAll('[data-structured-field]').forEach((field) => {
-    const source = field.querySelector('.authoring-source-field textarea');
+    const source = field.querySelector('[data-structured-source] textarea');
     const list = field.querySelector('[data-structured-list]');
     const addButton = field.querySelector('[data-add-structured-row]');
     if (!source || !list || !addButton) return;
@@ -109,9 +109,9 @@
       list.replaceChildren();
       rows.forEach((row, index) => {
         const wrapper = document.createElement('div');
-        wrapper.className = `authoring-structured-row authoring-structured-row--${type}`;
+        wrapper.className = `cd-structured-row cd-structured-row--${type}`;
         const marker = document.createElement('span');
-        marker.className = 'authoring-structured-number';
+        marker.className = 'cd-structured-number';
         marker.textContent = index + 1;
         wrapper.append(marker);
         const addInput = (value, placeholder, key) => {
@@ -131,7 +131,7 @@
         }
         const remove = document.createElement('button');
         remove.type = 'button';
-        remove.className = 'authoring-structured-remove';
+        remove.className = 'btn btn--quiet btn--sm';
         remove.textContent = 'Remove';
         remove.addEventListener('click', () => { rows.splice(index, 1); sync(); render(); });
         wrapper.append(remove);
@@ -143,7 +143,7 @@
     addButton.addEventListener('click', () => {
       rows.push(type === 'key-terms' ? { term: '', definition: '' } : { value: '' });
       render();
-      list.querySelector('.authoring-structured-row:last-child input')?.focus();
+      list.querySelector('.cd-structured-row:last-child input')?.focus();
     });
     render();
   });
@@ -160,15 +160,15 @@
     const reader = new FileReader();
     reader.onload = function (e) {
       const dataUrl = e.target.result;
-      const zone = document.querySelector('.authoring-image-upload');
-      const preview = document.querySelector('.authoring-image-preview');
+      const zone = document.querySelector('[data-image-upload]');
+      const preview = document.querySelector('[data-image-preview]');
 
       function ensureNote(parent, insertBeforeLabel) {
-        let note = parent.querySelector('.authoring-image-live-note');
+        let note = parent.querySelector('[data-image-live-note]');
         if (!note) {
           note = document.createElement('p');
-          note.className = 'authoring-image-live-note';
-          note.style.cssText = 'margin:0;color:var(--au-muted);font-size:.68rem';
+          note.className = 'small muted';
+          note.dataset.imageLiveNote = '';
           if (insertBeforeLabel) parent.prepend(note);
           else parent.append(note);
         }
@@ -177,12 +177,11 @@
       }
 
       if (zone) {
-        let live = zone.querySelector('.authoring-image-live');
+        let live = zone.querySelector('.cd-image-live');
         if (!live) {
           live = document.createElement('img');
-          live.className = 'authoring-image-live';
+          live.className = 'cd-image-live';
           live.alt = 'Selected image';
-          live.style.cssText = 'width:100%;max-height:14rem;object-fit:cover;border-radius:.55rem;display:block';
           zone.insertBefore(live, zone.firstChild);
           const icon = zone.querySelector(':scope > span');
           const placeholder = zone.querySelector(':scope > p');
@@ -194,17 +193,18 @@
       } else if (preview) {
         const img = preview.querySelector('img');
         if (img) img.src = dataUrl;
-        ensureNote(preview.querySelector('.authoring-image-actions'), true);
+        ensureNote(preview.querySelector('[data-image-actions]'), true);
       }
 
-      const asideImg = document.querySelector('.authoring-preview-cover');
+      const asideImg = document.querySelector('[data-preview-cover]');
       if (asideImg) {
         asideImg.src = dataUrl;
       } else {
-        const asidePreview = document.querySelector('.authoring-preview');
+        const asidePreview = document.querySelector('[data-preview]');
         if (asidePreview) {
           const newImg = document.createElement('img');
-          newImg.className = 'authoring-preview-cover';
+          newImg.className = 'cd-preview-cover';
+          newImg.dataset.previewCover = '';
           newImg.src = dataUrl;
           newImg.alt = 'Cover preview';
           asidePreview.insertBefore(newImg, asidePreview.firstChild);

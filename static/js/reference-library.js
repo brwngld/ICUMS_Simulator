@@ -48,6 +48,10 @@
     return s === "working" ? "Working" : s === "approved" ? "Approved" : s === "retired" ? "Retired" : "Temporary";
   }
 
+  function statePill(s) {
+    return s === "approved" ? "pill--success" : s === "retired" ? "pill--neutral" : "pill--warn";
+  }
+
   function statusLabel(s) {
     return s === "submitted" ? "Submitted" : "Draft";
   }
@@ -115,30 +119,33 @@
 
     els.cards.replaceChildren.apply(els.cards, filtered.map(function (r) {
       var card = document.createElement("div");
-      card.className = "ref-card";
+      card.className = "cd-block row row--between row--wrap";
+      card.style.gap = "10px";
       card.setAttribute("role", "listitem");
 
       var main = document.createElement("div");
-      main.className = "ref-card-main";
+      main.className = "stack";
+      main.style.cssText = "gap:4px;min-width:0;flex:1 1 260px";
       var number = document.createElement("div");
-      number.className = "ref-card-number";
+      number.className = "h3";
       number.textContent = r.ucr_no || r.temp_no || "—";
       main.append(number);
       var meta = document.createElement("div");
-      meta.className = "ref-card-meta";
+      meta.className = "small muted row row--wrap";
+      meta.style.gap = "6px";
       meta.innerHTML =
-        '<span class="ref-pill ref-pill--' + escapeHtml(r.reference_state || "temporary") + '">' + escapeHtml(stateLabel(r.reference_state)) + "</span>" +
-        ' <span class="ref-pill ref-pill--' + escapeHtml(r.status) + '">' + escapeHtml(statusLabel(r.status)) + "</span>" +
+        '<span class="pill ' + statePill(r.reference_state) + '">' + escapeHtml(stateLabel(r.reference_state)) + "</span>" +
+        ' <span class="pill pill--neutral">' + escapeHtml(statusLabel(r.status)) + "</span>" +
         " " + escapeHtml(regimeLabel(r.regime)) + " · " + escapeHtml(r.exporter_name || "");
       main.append(meta);
       card.append(main);
 
       var actions = document.createElement("div");
-      actions.className = "ref-card-actions";
+      actions.className = "cd-row-actions";
       if (canApprove(r)) {
         var approveBtn = document.createElement("button");
         approveBtn.type = "button";
-        approveBtn.className = "ref-button";
+        approveBtn.className = "btn btn--secondary btn--sm";
         approveBtn.textContent = "Approve";
         approveBtn.addEventListener("click", function () { mutate("approve", r.id); });
         actions.append(approveBtn);
@@ -146,7 +153,7 @@
       if (canRetire(r)) {
         var retireBtn = document.createElement("button");
         retireBtn.type = "button";
-        retireBtn.className = "ref-button ref-button--danger";
+        retireBtn.className = "btn btn--sm cd-btn-danger";
         retireBtn.textContent = "Retire";
         retireBtn.addEventListener("click", function () {
           if (window.confirm("Retire this reference? It becomes immutable and cannot be selected for authoring.")) {
@@ -158,14 +165,14 @@
       if (canPromote(r)) {
         var keepBtn = document.createElement("button");
         keepBtn.type = "button";
-        keepBtn.className = "ref-button ref-button--primary";
+        keepBtn.className = "btn btn--primary btn--sm";
         keepBtn.textContent = "Keep as Reference";
         keepBtn.addEventListener("click", function () { mutate("promote", r.id); });
         actions.append(keepBtn);
       }
       var detailBtn = document.createElement("button");
       detailBtn.type = "button";
-      detailBtn.className = "ref-button";
+      detailBtn.className = "btn btn--quiet btn--sm";
       detailBtn.textContent = "Detail";
       detailBtn.addEventListener("click", function () { openDetail(r.id); });
       actions.append(detailBtn);
@@ -203,7 +210,7 @@
   function openDetail(recordId) {
     fetchJSON(urls.detail(recordId)).then(function (data) {
       var r = data.reference;
-      var bannerClass = r.reference_state === "approved" ? "approved" : r.reference_state === "retired" ? "retired" : "working";
+      var bannerClass = r.reference_state === "approved" ? "access--success" : r.reference_state === "retired" ? "" : "access--warn";
       var bannerText = r.reference_state === "approved"
         ? "Approved references are immutable and can be selected for future authoring."
         : r.reference_state === "retired"
@@ -212,8 +219,8 @@
             ? "Working draft. Continue editing through the UCR workflow."
             : "Working reference. Submit and then approve when ready.";
 
-      var html = '<div class="ref-state-banner ref-state-banner--' + bannerClass + '">' + escapeHtml(bannerText) + "</div>";
-      html += '<dl class="ref-detail-grid">';
+      var html = '<div class="access ' + bannerClass + '" style="margin:0"><p class="small">' + escapeHtml(bannerText) + "</p></div>";
+      html += '<dl class="cd-dl">';
       html += "<dt>Temporary no.</dt><dd>" + escapeHtml(r.temp_no || r.number || "—") + "</dd>";
       html += "<dt>UCR no.</dt><dd>" + escapeHtml(r.ucr_no || "—") + "</dd>";
       html += "<dt>State</dt><dd>" + escapeHtml(stateLabel(r.reference_state)) + "</dd>";
@@ -226,15 +233,15 @@
 
       var actionsHtml = "";
       if (canEdit(r) && r.status === "submitted") {
-        actionsHtml += '<button type="button" class="ref-button ref-button--primary" data-action="approve" data-id="' + r.id + '">Approve</button> ';
+        actionsHtml += '<button type="button" class="btn btn--primary btn--sm" data-action="approve" data-id="' + r.id + '">Approve</button> ';
       }
       if (canRetire(r)) {
-        actionsHtml += '<button type="button" class="ref-button ref-button--danger" data-action="retire" data-id="' + r.id + '">Retire</button>';
+        actionsHtml += '<button type="button" class="btn btn--sm cd-btn-danger" data-action="retire" data-id="' + r.id + '">Retire</button>';
       }
       if (!actionsHtml) {
-        actionsHtml = '<p class="ref-library-empty" style="padding:.5rem">No actions available for this reference.</p>';
+        actionsHtml = '<p class="small muted">No actions available for this reference.</p>';
       }
-      html += '<div class="ref-card-actions" style="margin-top:1rem">' + actionsHtml + "</div>";
+      html += '<div class="cd-row-actions">' + actionsHtml + "</div>";
 
       els.detailBody.innerHTML = html;
       els.detailTitle.textContent = "Reference " + (r.ucr_no || r.temp_no || "");

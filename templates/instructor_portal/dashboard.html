@@ -1,130 +1,121 @@
 {% extends "core/base_student.html" %}
 
+{% comment %}
+Instructor dashboard — the approved design, design/prototype/instructor-dashboard.html,
+on real data: the builder shortcuts, the four counts, then one Students card with
+the roster table (desktop) and student cards (phone). The inline script filters
+both by the data-roster-* hooks; a student in more than one programme opens a
+dialog listing each enrolment with its own Review link.
+{% endcomment %}
+
 {% block title %}Instructor dashboard · ICUMS Simulator{% endblock %}
-{% block workspace_name %}Instructor dashboard{% endblock %}
+{% block workspace_name %}Student progress{% endblock %}
 
 {% block content %}
-<div class="dash" role="main" aria-labelledby="instructor-dashboard-title">
-  <header class="dash-head">
-    <div>
-      <p class="dash-eyebrow">Instructor workspace</p>
-      <h1 id="instructor-dashboard-title">Student progress</h1>
-      <p>Monitor learning, review assessment evidence, and manage simulator access.</p>
-    </div>
-  </header>
-
-  <div class="dash-cards">
-    <section class="dash-card">
-      <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="users" %}</span>
-      <small class="dash-card-label">Total enrolments</small>
-      <strong class="dash-card-value">{{ stats.total_enrolments }}</strong>
-      <small class="dash-card-sub">Across all programmes</small>
-    </section>
-    <section class="dash-card">
-      <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="check" %}</span>
-      <small class="dash-card-label">Active enrolments</small>
-      <strong class="dash-card-value">{{ stats.active_enrolments }}</strong>
-      <small class="dash-card-sub">Currently enrolled</small>
-    </section>
-    <section class="dash-card">
-      <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="book" %}</span>
-      <small class="dash-card-label">Lessons completed</small>
-      <strong class="dash-card-value">{{ stats.lessons_completed }}</strong>
-      <small class="dash-card-sub">Across visible records</small>
-    </section>
-    <section class="dash-card">
-      <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="award" %}</span>
-      <small class="dash-card-label">Assessment attempts</small>
-      <strong class="dash-card-value">{{ stats.attempts }}</strong>
-      <small class="dash-card-sub">Recorded attempts</small>
-    </section>
+<div class="cd cd-page cd-instructor">
+<main class="page" style="max-width:none;margin:0;padding:0" aria-labelledby="instructor-dashboard-title">
+  <h1 id="instructor-dashboard-title" class="sr-only">Student progress</h1>
+  <div class="row row--between row--wrap" style="gap:12px">
+    <p class="muted">Monitor learning, review assessment evidence, and manage simulator access.</p>
+    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-builder' %}?path=theory">Theory builder</a><a class="btn btn--primary" href="{% url 'hybrid-builder' %}">Theory &amp; Practical builder</a></div>
   </div>
 
-  <div class="dash-grid">
-    <section class="dash-panel">
-      <div class="dash-panel-head">
-        <div><h2>Theory builder</h2><p>Create lessons, knowledge checks, quizzes, and module assessments.</p></div>
-        <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="book" %}</span>
-      </div>
-      <a href="{% url 'course-builder' %}?path=theory">Open builder ↗</a>
-    </section>
-    <section class="dash-panel">
-      <div class="dash-panel-head">
-        <div><h2>Theory &amp; Practical builder</h2><p>Build guided simulator experiences and practical assessments.</p></div>
-        <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="layers" %}</span>
-      </div>
-      <a href="{% url 'hybrid-builder' %}">Open builder ↗</a>
-    </section>
-  </div>
+  <section class="stats" aria-label="Summary">
+    <div><span class="small muted">Total enrolments</span><strong>{{ stats.total_enrolments }}</strong></div>
+    <div><span class="small muted">Active enrolments</span><strong>{{ stats.active_enrolments }}</strong></div>
+    <div><span class="small muted">Lessons completed</span><strong>{{ stats.lessons_completed }}</strong></div>
+    <div><span class="small muted">Assessment attempts</span><strong>{{ stats.attempts }}</strong></div>
+  </section>
 
-  <section class="dash-panel">
-    <div class="dash-panel-head">
-      <div><h2>Student progress</h2><p>One row per student, counting every programme they are enrolled in</p></div>
-      <span class="dash-pill is-info" data-roster-count>{{ rows|length }} student{{ rows|length|pluralize }}</span>
-    </div>
-
-    <div class="dash-grid roster-filters">
-      <label class="sr-only" for="roster-search">Search student, ID, or programme</label>
-      <input id="roster-search" type="search" placeholder="Search student, ID, or programme…" data-roster-search>
-      <label class="sr-only" for="roster-programme">Filter programme</label>
-      <select id="roster-programme" data-roster-programme>
+  <section class="card card--flush" aria-labelledby="students-h">
+    <div class="row row--wrap cd-roster-filters" style="padding:16px 20px;gap:10px;border-bottom:1px solid var(--line)">
+      <h2 id="students-h" class="h2" style="flex:1;min-width:140px">Students <span class="pill pill--neutral" data-roster-count>{{ rows|length }} student{{ rows|length|pluralize }}</span></h2>
+      <label class="sr-only" for="roster-search">Search students</label>
+      <input class="input" id="roster-search" type="search" placeholder="Search student, ID or programme" style="flex:1 1 220px;max-width:320px" data-roster-search>
+      <label class="sr-only" for="roster-programme">Programme</label>
+      <select class="select" id="roster-programme" style="width:auto" data-roster-programme>
         <option value="">All programmes</option>
         {% for name in programme_filters %}<option value="{{ name }}">{{ name }}</option>{% endfor %}
       </select>
-      <label class="sr-only" for="roster-status">Filter status</label>
-      <select id="roster-status" data-roster-status>
+      <label class="sr-only" for="roster-status">Status</label>
+      <select class="select" id="roster-status" style="width:auto" data-roster-status>
         <option value="">All statuses</option>
         {% for value, label in status_filters %}<option value="{{ value }}">{{ label }}</option>{% endfor %}
       </select>
     </div>
 
-    <div class="roster-table-wrap" role="region" aria-label="Student progress roster" tabindex="0">
-    <table class="dash-table">
-      <thead><tr><th>Student</th><th>Programme / Status</th><th>Training activity</th><th>Simulator access</th><th>Action</th></tr></thead>
-      <tbody>
-        {% for row in rows %}
-          <tr data-roster-row data-search="{{ row.search_terms }}" data-programme="{{ row.programme_filter }}" data-status="{{ row.status_filter }}">
-            <td><span class="student-module-state" aria-hidden="true">{{ row.initials }}</span> <b>{{ row.student }}</b><br><small>{{ row.student.student_id|default:"Student ID not assigned" }}</small></td>
-            <td>{{ row.primary.programme_name }} <span class="dash-programme-edition">v{{ row.primary.enrolment.programme_version.version }}</span><br><span class="dash-pill {% if row.primary.enrolment.status == 'withdrawn' %}is-warn{% else %}is-ok{% endif %}">{{ row.primary.enrolment.get_status_display }}</span>{% if row.programme_count > 1 %} <button type="button" class="dash-programme-trigger" data-open-programmes="student-programmes-{{ row.student.pk }}" aria-haspopup="dialog" title="All {{ row.programme_count }} programmes">{% include "components/icon.html" with name="eye" %}<span>{{ row.programme_count }} programmes</span></button>{% endif %}</td>
-            <td>
-              <div class="student-programme-row"><span>{{ row.completed_modules }} of {{ row.total_modules }} modules</span><strong>{{ row.percentage }}%</strong></div>
-              <span class="student-module-track"><span style="width: {{ row.percentage }}%"></span></span>
-              <small class="dash-muted">{{ row.lessons_completed }} lesson{{ row.lessons_completed|pluralize }} · {{ row.attempts }} attempt{{ row.attempts|pluralize }}</small>
-            </td>
-            <td>{% with credential=row.student.simulator_credential %}<span class="dash-pill {% if credential.issued_at %}is-ok{% else %}is-muted{% endif %}">{% if credential.issued_at %}Login issued{% else %}Not issued{% endif %}</span>{% if credential.issued_at %}<br><small class="dash-muted">{% if credential.password_state == "revealed" %}Password viewed by the student — shown once{% if credential.revealed_at %} {{ credential.revealed_at|date:"j M Y, H:i" }}{% endif %}{% else %}Password issued — the student views it once on their credential page{% endif %} · {% if credential.is_current %}Expires {{ credential.expires_at|date:"j M Y, H:i" }}{% else %}<strong>Expired — reset required</strong>{% endif %}{% if credential.reset_requested_at %} · <strong>Student requested reset</strong>{% if credential.reset_reason %} — {{ credential.get_reset_reason_display }}{% endif %}{% endif %}</small>{% endif %}{% endwith %}</td>
-            <td>
-              {% with credential=row.student.simulator_credential %}<form id="credential-issue-{{ row.student.pk }}" method="post" action="{% url 'simulator-credential-issue' row.student.pk %}">{% csrf_token %}</form>
-              <div class="student-module-main"><button class="student-ghost-action" type="submit" form="credential-issue-{{ row.student.pk }}">{% if credential.issued_at %}Reset password{% else %}Issue login{% endif %}</button>{% if row.programme_count == 1 %}<a class="student-ghost-action" href="{% url 'instructor-student-detail' row.primary.enrolment.pk %}">Review →</a>{% endif %}</div>{% endwith %}
-            </td>
-          </tr>
-        {% empty %}
-          <tr><td colspan="5">No enrolments are available.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+    <div class="table-wrap table-wrap--cards-on-phone" role="region" aria-label="Student progress roster" tabindex="0" data-roster-table>
+      <table class="table">
+        <thead><tr><th scope="col">Student</th><th scope="col">Programme</th><th scope="col">Training activity</th><th scope="col">Simulator access</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+        <tbody>
+          {% for row in rows %}
+            {% with credential=row.student.simulator_credential %}
+            <tr data-roster-row data-search="{{ row.search_terms }}" data-programme="{{ row.programme_filter }}" data-status="{{ row.status_filter }}">
+              <td><strong>{{ row.student }}</strong><br><span class="small c-subtle">{{ row.student.student_id|default:"Student ID not assigned" }}</span></td>
+              <td>{{ row.primary.programme_name }} <span class="small c-subtle">v{{ row.primary.enrolment.programme_version.version }}</span><br><span class="small {% if row.primary.enrolment.status == 'withdrawn' %}muted{% else %}c-success{% endif %}" style="font-weight:600">{{ row.primary.enrolment.get_status_display }}</span>{% if row.programme_count > 1 %}<br><button type="button" class="cd-tab-link small cd-programme-trigger" data-open-programmes="student-programmes-{{ row.student.pk }}" aria-haspopup="dialog">{{ row.programme_count }} programmes</button>{% endif %}</td>
+              <td>{{ row.completed_modules }} of {{ row.total_modules }} modules · {{ row.percentage }}%<div class="progress progress--thin" style="max-width:180px;margin:6px 0" role="progressbar" aria-label="Programme progress" aria-valuenow="{{ row.percentage }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ row.percentage }}%"></span></div><span class="small c-subtle">{{ row.lessons_completed }} lesson{{ row.lessons_completed|pluralize }} · {{ row.attempts }} attempt{{ row.attempts|pluralize }}</span></td>
+              <td>{% include "instructor_portal/_credential_state.html" %}</td>
+              <td style="text-align:right">
+                <form id="credential-issue-{{ row.student.pk }}" method="post" action="{% url 'simulator-credential-issue' row.student.pk %}">{% csrf_token %}</form>
+                <div class="stack" style="gap:6px;align-items:flex-end">
+                  <button class="btn btn--secondary btn--sm" type="submit" form="credential-issue-{{ row.student.pk }}">{% if credential.issued_at %}Reset password{% else %}Issue login{% endif %}</button>
+                  {% if row.programme_count == 1 %}<a class="cd-card-link" style="font-weight:600" href="{% url 'instructor-student-detail' row.primary.enrolment.pk %}">Review →</a>{% endif %}
+                </div>
+              </td>
+            </tr>
+            {% endwith %}
+          {% empty %}
+            <tr><td colspan="5" class="muted">No enrolments are available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
     </div>
-    <p class="dash-empty" data-roster-empty hidden>No students match your filters.</p>
-    <p class="dash-muted" data-roster-showing>Showing {{ rows|length }} of {{ rows|length }} student{{ rows|length|pluralize }}</p>
 
-    {# One dialog per multi-programme student, held after the table so no
-       dialog sits inside a cell. Each lists the student's own enrolments. #}
+    <ul class="list-plain student-cards" style="padding:12px" data-roster-cards>
+      {% for row in rows %}
+        {% with credential=row.student.simulator_credential %}
+        <li class="card stack" style="gap:8px" data-roster-card data-search="{{ row.search_terms }}" data-programme="{{ row.programme_filter }}" data-status="{{ row.status_filter }}">
+          <div class="row row--between" style="align-items:flex-start;gap:8px">
+            <span><strong>{{ row.student }}</strong><br><span class="small c-subtle">{{ row.student.student_id|default:"Student ID not assigned" }} · {{ row.primary.programme_name }}{% if row.primary.enrolment.status == 'withdrawn' %} · {{ row.primary.enrolment.get_status_display|lower }}{% endif %}</span></span>
+            <span class="pill {% if not credential.issued_at %}pill--warn{% elif credential.is_current %}pill--success{% else %}pill--error{% endif %}">{% if not credential.issued_at %}Access not issued{% elif credential.is_current %}Access active{% else %}Access expired{% endif %}</span>
+          </div>
+          <p class="small">{{ row.completed_modules }} of {{ row.total_modules }} modules · {{ row.percentage }}% · {{ row.lessons_completed }} lesson{{ row.lessons_completed|pluralize }} · {{ row.attempts }} attempt{{ row.attempts|pluralize }}</p>
+          {% if credential.reset_requested_at %}<p class="small"><strong>Student requested reset</strong></p>{% endif %}
+          <button class="btn btn--secondary btn--block" type="submit" form="credential-issue-{{ row.student.pk }}">{% if credential.issued_at %}Reset password{% else %}Issue simulator access{% endif %}</button>
+          {% if row.programme_count == 1 %}
+            <a class="btn btn--quiet btn--block" href="{% url 'instructor-student-detail' row.primary.enrolment.pk %}">View work</a>
+          {% else %}
+            <button type="button" class="btn btn--quiet btn--block" data-open-programmes="student-programmes-{{ row.student.pk }}" aria-haspopup="dialog">{{ row.programme_count }} programmes</button>
+          {% endif %}
+        </li>
+        {% endwith %}
+      {% empty %}
+        <li class="muted small">No enrolments are available.</li>
+      {% endfor %}
+    </ul>
+
+    <p class="cd-empty" data-roster-empty hidden style="padding:16px 20px">No students match your filters.</p>
+    <div class="row row--between small muted" style="padding:14px 20px;border-top:1px solid var(--line-soft)"><span data-roster-showing>Showing {{ rows|length }} of {{ rows|length }} student{{ rows|length|pluralize }}</span></div>
+
+    {% comment %}One dialog per multi-programme student, held after the table so no
+       dialog sits inside a cell. Each lists the student's own enrolments.{% endcomment %}
     {% for row in rows %}{% if row.programme_count > 1 %}
-      <dialog id="student-programmes-{{ row.student.pk }}" class="account-dialog dash-programmes-dialog" aria-labelledby="student-programmes-{{ row.student.pk }}-title">
-        <div class="account-dialog-card">
-          <header class="account-dialog-head">
+      <dialog id="student-programmes-{{ row.student.pk }}" class="dialog cd-programmes-dialog" aria-labelledby="student-programmes-{{ row.student.pk }}-title">
+        <div class="dialog__card">
+          <header class="dialog__head">
             <div>
-              <p class="account-dialog-eyebrow">Enrolled programmes</p>
+              <p class="eyebrow">Enrolled programmes</p>
               <h2 id="student-programmes-{{ row.student.pk }}-title">{{ row.student }}</h2>
             </div>
-            <button type="button" class="account-dialog-close" aria-label="Close" data-close-dialog>×</button>
+            <button type="button" class="icon-btn" aria-label="Close" data-close-dialog><svg class="icon"><use href="#i-x"></use></svg></button>
           </header>
-          <p class="account-dialog-note">{{ row.student }} is enrolled in {{ row.programme_count }} programmes. Progress below is counted per programme.</p>
-          <ul class="dash-programme-list">
+          <p class="dialog__help">{{ row.student }} is enrolled in {{ row.programme_count }} programmes. Progress below is counted per programme.</p>
+          <ul class="list-plain stack" style="gap:10px">
             {% for programme in row.programmes %}
-              <li>
-                <div class="dash-programme-list-head"><span><b>{{ programme.programme_name }}</b> <span class="dash-programme-edition">v{{ programme.enrolment.programme_version.version }}</span></span><span class="dash-pill {% if programme.enrolment.status == 'withdrawn' %}is-warn{% else %}is-ok{% endif %}">{{ programme.enrolment.get_status_display }}</span></div>
-                <small class="dash-muted">{{ programme.completed_modules }} of {{ programme.total_modules }} modules · {{ programme.percentage }}% · {{ programme.lessons_completed }} lesson{{ programme.lessons_completed|pluralize }} · {{ programme.attempts }} attempt{{ programme.attempts|pluralize }}</small>
-                <a class="student-ghost-action" href="{% url 'instructor-student-detail' programme.enrolment.pk %}">Review →</a>
+              <li class="cd-block stack" style="gap:4px">
+                <div class="row row--between" style="gap:8px"><span><strong>{{ programme.programme_name }}</strong> <span class="small c-subtle">v{{ programme.enrolment.programme_version.version }}</span></span><span class="pill {% if programme.enrolment.status == 'withdrawn' %}pill--warn{% else %}pill--success{% endif %}">{{ programme.enrolment.get_status_display }}</span></div>
+                <span class="small muted">{{ programme.completed_modules }} of {{ programme.total_modules }} modules · {{ programme.percentage }}% · {{ programme.lessons_completed }} lesson{{ programme.lessons_completed|pluralize }} · {{ programme.attempts }} attempt{{ programme.attempts|pluralize }}</span>
+                <a class="cd-card-link small" style="font-weight:600" href="{% url 'instructor-student-detail' programme.enrolment.pk %}">Review →</a>
               </li>
             {% endfor %}
           </ul>
@@ -132,18 +123,20 @@
       </dialog>
     {% endif %}{% endfor %}
   </section>
+</main>
 </div>
 <script>
   (() => {
     const rows = Array.from(document.querySelectorAll('[data-roster-row]'));
+    const cards = Array.from(document.querySelectorAll('[data-roster-card]'));
     // Programme names carry spaces, so the row's dataset joins them with "||".
     const list = (value, joiner) => value.split(joiner).filter(Boolean);
     document.querySelectorAll('[data-open-programmes]').forEach((trigger) => {
       const dialog = document.getElementById(trigger.dataset.openProgrammes);
       if (!dialog) return;
       trigger.addEventListener('click', () => dialog.showModal());
-      dialog.querySelectorAll('[data-close-dialog]').forEach((button) => button.addEventListener('click', () => dialog.close()));
     });
+    document.querySelectorAll('.cd-programmes-dialog [data-close-dialog]').forEach((button) => button.addEventListener('click', () => button.closest('dialog').close()));
     if (!rows.length) return;
     const search = document.querySelector('[data-roster-search]');
     const programme = document.querySelector('[data-roster-programme]');
@@ -152,13 +145,14 @@
     const showing = document.querySelector('[data-roster-showing]');
     const unmatched = document.querySelector('[data-roster-empty]');
     const pluralise = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+    const matches = (item, query) => (!query || item.dataset.search.includes(query))
+      && (!programme.value || list(item.dataset.programme, '||').includes(programme.value))
+      && (!status.value || list(item.dataset.status, ' ').includes(status.value));
     const filterRows = () => {
       const query = search.value.trim().toLowerCase();
-      const matches = rows.map((row) => (!query || row.dataset.search.includes(query))
-        && (!programme.value || list(row.dataset.programme, '||').includes(programme.value))
-        && (!status.value || list(row.dataset.status, ' ').includes(status.value)));
-      rows.forEach((row, index) => { row.hidden = !matches[index]; });
-      const visible = matches.filter(Boolean).length;
+      let visible = 0;
+      rows.forEach((row) => { row.hidden = !matches(row, query); if (!row.hidden) visible += 1; });
+      cards.forEach((card) => { card.hidden = !matches(card, query); });
       badge.textContent = pluralise(visible, 'student');
       showing.textContent = `Showing ${visible} of ${rows.length} student${rows.length === 1 ? '' : 's'}`;
       unmatched.hidden = visible > 0;

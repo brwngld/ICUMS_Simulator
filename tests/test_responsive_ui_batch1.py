@@ -22,12 +22,11 @@ def test_admin_dash_grid_can_shrink_below_its_preferred_card_width():
 
 def test_instructor_roster_owns_its_horizontal_scroll():
     template = source("templates/instructor_portal/dashboard.html")
-    css = source("static/css/dash.css")
-    assert 'class="dash-grid roster-filters"' in template
-    assert 'class="roster-table-wrap" role="region"' in template
+    css = source("static/css/clear-desk.css")
+    assert 'class="table-wrap table-wrap--cards-on-phone" role="region"' in template
     assert 'aria-label="Student progress roster" tabindex="0"' in template
-    assert ".roster-table-wrap { max-width: 100%; overflow-x: auto; }" in css
-    assert ".roster-filters { grid-template-columns: 1fr; }" in css
+    assert 'class="list-plain student-cards"' in template
+    assert ".table-wrap--cards-on-phone { display: none; }" in css
 
 
 def test_account_navigation_is_a_bounded_internal_scroller():
@@ -45,7 +44,7 @@ def test_affected_pages_have_one_labelled_main_landmark():
     }
     for path, (heading_id, heading) in expectations.items():
         template = source(path)
-        assert template.count('role="main"') == 1
+        assert template.count('role="main"') + template.count("<main") == 1
         assert f'aria-labelledby="{heading_id}"' in template
         assert template.count(f'id="{heading_id}"') == 1
         assert f">{heading}</h1>" in template

@@ -23,7 +23,7 @@ class InstructorCourseAndRosterTests(TestCase):
 
     def test_course_create_form_is_presented_in_modal(self):
         response = self.client.get(f'{reverse("course-builder")}?path=theory')
-        self.assertContains(response, '<dialog class="authoring-course-modal" id="create-course"', html=False)
+        self.assertContains(response, '<dialog class="dialog" id="create-course"', html=False)
         self.assertContains(response, "data-close-course-modal")
         self.assertNotContains(response, '<details class="authoring-card authoring-create"', html=False)
 

@@ -82,7 +82,7 @@ def test_the_training_record_shows_the_mockup_sections(record_setup):
 
     assert "Training record" in html
     assert "shown read-only" in html
-    assert "view-mode-badge" in html
+    assert ">View mode<" in html
     # The programme switcher lists both enrolments, current one active.
     assert "2 enrolled" in html
     assert "Experience Ladder (sample)" in html

@@ -1,15 +1,22 @@
-{% extends "core/base_student.html" %}{% load static %}
+{% extends "core/base_student.html" %}
 {% block title %}New guided practical · {{ module.title }}{% endblock %}
 {% block workspace_name %}Practical flow builder{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/instructor-theory-builder.css' %}?v=20261016-1"><link rel="stylesheet" href="{% static 'css/instructor-practical-builder.css' %}?v=20261015-1">{% endblock %}
 {% block content %}
-<div class="authoring">
-<header class="authoring-head"><div><p class="authoring-eyebrow">{{ module.programme_version.programme.name }} · {{ module.title }}</p><h1>Create a guided practical</h1><p>Start with the exercise and its main stages. You can bind simulator pages, validation rules and training documents on the next screen.</p></div><a class="authoring-secondary" href="{% url 'practical-builder-index' %}">Back to practicals</a></header>
-<form method="post" action="{% url 'practical-create' module.pk %}" class="authoring-form">{% csrf_token %}
-  <section class="authoring-card"><div class="authoring-card-head"><div><h2>Exercise setup</h2><p>Define the purpose, learner briefing and assistance level.</p></div><span class="authoring-status">Draft</span></div>{{ form.title.as_field_group }}<div class="form-columns"><div>{{ form.area.as_field_group }}{{ form.assistance_mode.as_field_group }}</div><div>{{ form.maximum_attempts.as_field_group }}</div></div>{{ form.briefing.as_field_group }}{{ form.learning_objective.as_field_group }}</section>
-  <section class="authoring-card"><h2>Initial guided stages</h2><p>Enter the high-level workflow in order. Each line becomes an editable stage.</p>{{ form.steps.as_field_group }}</section>
-  <section class="authoring-card"><h2>What is created automatically</h2><div class="journey-panel"><div class="journey-step"><span class="step-number">1</span><div><strong>Independent attempt</strong><p>Every learner receives isolated fictional state.</p></div></div><div class="journey-step"><span class="step-number">2</span><div><strong>Ordered stages</strong><p>Each workflow line becomes a controlled transition.</p></div></div><div class="journey-step"><span class="step-number">3</span><div><strong>Completion evidence</strong><p>The platform records actions and evaluates completion.</p></div></div></div></section>
-  <div class="form-actions"><a class="authoring-secondary" href="{% url 'practical-builder-index' %}">Cancel</a><button class="authoring-primary" type="submit">Create and configure</button></div>
-</form>
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ module.programme_version.programme.name }} · {{ module.title }}</p><h1 class="h1">Create a guided practical</h1><p class="muted">Start with the exercise and its main stages. You can bind simulator pages, validation rules and training documents on the next screen.</p></div><a class="btn btn--secondary" href="{% url 'practical-builder-index' %}">Back to practicals</a></header>
+  <form method="post" action="{% url 'practical-create' module.pk %}" class="stack" style="max-width:900px">{% csrf_token %}
+    <section class="card stack cd-fields"><div class="cd-card-head"><div><h2 class="h2">Exercise setup</h2><p class="small muted">Define the purpose, learner briefing and assistance level.</p></div><span class="pill pill--neutral">Draft</span></div>{{ form.title.as_field_group }}<div class="cd-fields-grid"><div class="cd-fields">{{ form.area.as_field_group }}{{ form.assistance_mode.as_field_group }}</div><div class="cd-fields">{{ form.maximum_attempts.as_field_group }}</div></div>{{ form.briefing.as_field_group }}{{ form.learning_objective.as_field_group }}</section>
+    <section class="card stack cd-fields"><div class="stack" style="gap:2px"><h2 class="h2">Initial guided stages</h2><p class="small muted">Enter the high-level workflow in order. Each line becomes an editable stage.</p></div>{{ form.steps.as_field_group }}</section>
+    <section class="card stack"><h2 class="h2">What is created automatically</h2>
+      <ol class="cd-readiness">
+        <li><span class="num-badge num-badge--brand">1</span><span class="stack" style="gap:0"><strong class="small">Independent attempt</strong><span class="small muted">Every learner receives isolated fictional state.</span></span></li>
+        <li><span class="num-badge num-badge--brand">2</span><span class="stack" style="gap:0"><strong class="small">Ordered stages</strong><span class="small muted">Each workflow line becomes a controlled transition.</span></span></li>
+        <li><span class="num-badge num-badge--brand">3</span><span class="stack" style="gap:0"><strong class="small">Completion evidence</strong><span class="small muted">The platform records actions and evaluates completion.</span></span></li>
+      </ol>
+    </section>
+    <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'practical-builder-index' %}">Cancel</a><button class="btn btn--primary" type="submit">Create and configure</button></div>
+  </form>
+</main>
 </div>
 {% endblock %}

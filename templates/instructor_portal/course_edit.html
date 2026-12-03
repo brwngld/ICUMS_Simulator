@@ -1,162 +1,120 @@
 {% extends "core/base_student.html" %}{% load static %}
 {% block title %}Edit course · ICUMS Simulator{% endblock %}{% block workspace_name %}Edit course{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/instructor-theory-builder.css' %}?v=20261016-1">{% endblock %}
-{% block content %}<div class="authoring">
-  <header class="authoring-head">
-    <div>
-      <p class="authoring-eyebrow">{{ version.programme.name }} · Version {{ version.version }}</p>
-      <h1>Edit Course</h1>
-      <p>Configure the course name, description, learning outcomes and settings. Changes are saved per section.</p>
-    </div>
-    <div class="authoring-actions">
-      <a class="authoring-secondary" href="{% url 'course-builder-detail' version.pk %}">Back to course</a>
-      <a class="authoring-primary" href="{% url 'course-review' version.pk %}">Review course</a>
-    </div>
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">{{ version.programme.name }} · Version {{ version.version }}</p><h1 class="h1">Edit Course</h1><p class="muted">Configure the course name, description, learning outcomes and settings. Changes are saved per section.</p></div>
+    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-builder-detail' version.pk %}">Back to course</a><a class="btn btn--primary" href="{% url 'course-review' version.pk %}">Review course</a></div>
   </header>
+  {% include "instructor_portal/_build_steps.html" %}
 
-  <div class="authoring-progress">
-    <span class="complete">1 Create course</span>
-    <span class="{% if version.modules.exists %}complete{% else %}current{% endif %}">2 Add modules</span>
-    <span class="{% if version.modules.first.lessons.exists %}complete{% endif %}">3 Create lessons</span>
-    <span>4 Add sections</span>
-    <span>5 Configure assessment</span>
-    <span>6 Review and publish</span>
-  </div>
+  <section class="card card--flush">
+    <nav class="tabs" role="tablist" aria-label="Course editor sections" data-authoring-tabs>
+      <button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="basic"><span class="num-badge">1</span>Basic information</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="overview" tabindex="-1"><span class="num-badge">2</span>Course overview</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="settings" tabindex="-1"><span class="num-badge">3</span>Course settings</button>
+      <a class="tab" href="{% url 'course-builder-detail' version.pk %}#modules"><span class="num-badge">4</span>Structure</a>
+      <a class="tab" href="{% url 'course-review' version.pk %}"><span class="num-badge">5</span>Review</a>
+    </nav>
+  </section>
 
-  <nav class="authoring-tabs authoring-assessment-tabs authoring-course-tabs" role="tablist" aria-label="Course editor sections" data-authoring-tabs>
-    <button type="button" role="tab" aria-selected="true" data-authoring-tab="basic"><span class="authoring-tab-number">1</span><span>Basic information</span></button>
-    <button type="button" role="tab" aria-selected="false" data-authoring-tab="overview" tabindex="-1"><span class="authoring-tab-number">2</span><span>Course overview</span></button>
-    <button type="button" role="tab" aria-selected="false" data-authoring-tab="settings" tabindex="-1"><span class="authoring-tab-number">3</span><span>Course settings</span></button>
-    <a href="{% url 'course-builder-detail' version.pk %}#modules"><span class="authoring-tab-number">4</span><span>Structure</span></a>
-    <a href="{% url 'course-review' version.pk %}"><span class="authoring-tab-number">5</span><span>Review</span></a>
-  </nav>
-
-  {# ── Tab 1: Basic information ─────────────────────────────────────────── #}
-  <section class="authoring-panel" data-authoring-panel="basic">
-    <div class="authoring-layout">
-      <form method="post" action="?tab=basic" enctype="multipart/form-data" class="authoring-card authoring-form">
+  {# Tab 1: Basic information #}
+  <section data-authoring-panel="basic">
+    <div class="split split--main-aside">
+      <form method="post" action="?tab=basic" enctype="multipart/form-data" class="card stack cd-fields">
         {% csrf_token %}<input type="hidden" name="tab" value="basic">
-        <div class="authoring-editor-header">
-          <div><h2>Basic information</h2><p>The course name and description appear throughout the learner experience.</p></div>
-          <span class="authoring-status">Draft</span>
-        </div>
+        <div class="cd-card-head"><div><h2 class="h2">Basic information</h2><p class="small muted">The course name and description appear throughout the learner experience.</p></div><span class="pill pill--neutral">Draft</span></div>
         {{ form.name.as_field_group }}
         {{ form.description.as_field_group }}
-        <div class="authoring-field-group">
-          <label>Cover image</label>
+        <div>
+          <span class="label">Cover image</span>
           {% if version.programme.cover_image %}
-          <div class="authoring-image-preview">
+          <div class="cd-image-preview" data-image-preview>
             <img src="{{ version.programme.cover_image.url }}" alt="Current cover image">
-            <div class="authoring-image-actions">
-              <label class="authoring-secondary authoring-upload-label">
-                Change image <input type="file" name="cover_image" accept="image/*" style="display:none">
-              </label>
-              <label class="authoring-image-remove">
-                <input type="checkbox" name="clear_cover_image"> Remove
-              </label>
+            <div class="row row--wrap" style="gap:10px" data-image-actions>
+              <label class="btn btn--secondary btn--sm cd-upload-label">Change image <input type="file" name="cover_image" accept="image/*" hidden></label>
+              <label class="row small" style="gap:6px;font-weight:500"><input type="checkbox" name="clear_cover_image"> Remove</label>
             </div>
           </div>
           {% else %}
-          <div class="authoring-image-upload">
-            <span>◼</span>
-            <p>No cover image yet</p>
-            <label class="authoring-secondary authoring-upload-label">
-              Choose image <input type="file" name="cover_image" accept="image/*" style="display:none">
-            </label>
-            <small>Recommended: 1200 × 600 px. JPG or PNG.</small>
+          <div class="cd-image-upload" data-image-upload>
+            <span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <p class="small muted">No cover image yet</p>
+            <label class="btn btn--secondary btn--sm cd-upload-label">Choose image <input type="file" name="cover_image" accept="image/*" hidden></label>
+            <span class="tiny c-subtle">Recommended: 1200 × 600 px. JPG or PNG.</span>
           </div>
           {% endif %}
           <p class="helptext">Displayed in the learner course overview hero. Leave empty to use the default.</p>
         </div>
-
-        <div class="authoring-sticky-actions">
-          <a class="authoring-secondary" href="{% url 'course-builder-detail' version.pk %}">Cancel</a>
-          <button class="authoring-primary" type="submit">Save basic information</button>
-        </div>
+        <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'course-builder-detail' version.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Save basic information</button></div>
       </form>
-      <aside class="authoring-aside">
-        <section class="authoring-card">
-          <h2>Stored course data</h2>
-          <dl class="authoring-facts">
-            <div><dt>Version</dt><dd>{{ version.version }}</dd></div>
-            <div><dt>Status</dt><dd>{{ version.get_status_display }}</dd></div>
-            <div><dt>Modules</dt><dd>{{ version.modules.count }}</dd></div>
-          </dl>
-          <p>The course name appears in the learner navigation sidebar, course overview hero, and all breadcrumbs.</p>
+      <aside class="stack">
+        <section class="card stack">
+          <h2 class="h3">Stored course data</h2>
+          <dl class="cd-dl small"><dt>Version</dt><dd>{{ version.version }}</dd><dt>Status</dt><dd>{{ version.get_status_display }}</dd><dt>Modules</dt><dd>{{ version.modules.count }}</dd></dl>
+          <p class="small muted">The course name appears in the learner navigation sidebar, course overview hero, and all breadcrumbs.</p>
         </section>
-        <section class="authoring-card">
-          <h2>Learner preview</h2>
-          <div class="authoring-preview">
-            {% if version.programme.cover_image %}
-            <img class="authoring-preview-cover" src="{{ version.programme.cover_image.url }}" alt="Cover preview">
-            {% endif %}
-            <span class="authoring-status">Course overview</span>
-            <h3>{{ version.programme.name }}</h3>
-            <p>{{ version.programme.description|default:"Your description will appear here." }}</p>
+        <section class="card stack">
+          <h2 class="h3">Learner preview</h2>
+          <div class="stack" style="gap:8px" data-preview>
+            {% if version.programme.cover_image %}<img class="cd-preview-cover" data-preview-cover src="{{ version.programme.cover_image.url }}" alt="Cover preview">{% endif %}
+            <span><span class="pill pill--brand">Course overview</span></span>
+            <h3 class="h3">{{ version.programme.name }}</h3>
+            <p class="small muted">{{ version.programme.description|default:"Your description will appear here." }}</p>
           </div>
         </section>
       </aside>
     </div>
   </section>
 
-  {# ── Tab 2: Course overview ───────────────────────────────────────────── #}
-  <section class="authoring-panel" data-authoring-panel="overview" hidden>
-    <form method="post" action="?tab=overview" class="authoring-form">
+  {# Tab 2: Course overview #}
+  <section data-authoring-panel="overview" hidden>
+    <form method="post" action="?tab=overview" class="stack">
       {% csrf_token %}<input type="hidden" name="tab" value="overview"><input type="hidden" name="name" value="{{ version.programme.name }}">
-      <div class="authoring-layout authoring-course-overview-layout">
-        <main class="authoring-course-overview-fields">
-          <section class="authoring-card"><div class="authoring-editor-header"><div><h2>What you’ll learn</h2><p>Summarise the knowledge learners will gain from this course.</p></div><span class="authoring-status">Draft</span></div>{{ form.overview_summary.as_field_group }}</section>
-          <section class="authoring-card"><div class="authoring-editor-header"><div><h2>Who is this for?</h2><p>Describe the intended audience for the course.</p></div></div>{{ form.target_audience.as_field_group }}</section>
-          <section class="authoring-card authoring-structured-field" data-structured-field="lines" data-row-placeholder="Skill"><div class="authoring-editor-header"><div><h2>Skills you’ll build</h2><p>Add each course-level skill separately.</p></div><span class="authoring-status">{{ skill_count }} skill{{ skill_count|pluralize }}</span></div>{{ form.learning_outcomes.errors }}<div class="authoring-source-field">{{ form.learning_outcomes }}</div><span class="helptext">{{ form.learning_outcomes.help_text }}</span><div class="authoring-structured-list" data-structured-list></div><button class="authoring-secondary authoring-add-row" type="button" data-add-structured-row>+ Add skill</button></section>
-          <section class="authoring-card authoring-structured-field" data-structured-field="lines" data-row-placeholder="Learning method"><div class="authoring-editor-header"><div><h2>How you’ll learn</h2><p>Add each learning method separately.</p></div><span class="authoring-status">{{ method_count }} method{{ method_count|pluralize }}</span></div>{{ form.learning_approach.errors }}<div class="authoring-source-field">{{ form.learning_approach }}</div><span class="helptext">{{ form.learning_approach.help_text }}</span><div class="authoring-structured-list" data-structured-list></div><button class="authoring-secondary authoring-add-row" type="button" data-add-structured-row>+ Add learning method</button></section>
-        </main>
-        <aside class="authoring-aside"><section class="authoring-card"><div class="authoring-editor-header"><div><h2>Overview readiness</h2><p>Content shown in the four learner overview cards.</p></div></div><div class="authoring-readiness-list"><div><span class="authoring-readiness-marker{% if form.overview_summary.value %} complete{% endif %}">{% if form.overview_summary.value %}✓{% else %}•{% endif %}</span><span><strong>What you’ll learn</strong><small>{% if form.overview_summary.value %}Summary added{% else %}Summary missing{% endif %}</small></span></div><div><span class="authoring-readiness-marker{% if form.target_audience.value %} complete{% endif %}">{% if form.target_audience.value %}✓{% else %}•{% endif %}</span><span><strong>Who is this for?</strong><small>{% if form.target_audience.value %}Audience added{% else %}Audience missing{% endif %}</small></span></div><div><span class="authoring-readiness-marker{% if skill_count %} complete{% endif %}">{% if skill_count %}✓{% else %}•{% endif %}</span><span><strong>Skills you’ll build</strong><small>{{ skill_count }} configured</small></span></div><div><span class="authoring-readiness-marker{% if method_count %} complete{% endif %}">{% if method_count %}✓{% else %}•{% endif %}</span><span><strong>How you’ll learn</strong><small>{{ method_count }} configured</small></span></div></div></section></aside>
+      <div class="split split--main-aside">
+        <div class="stack">
+          <section class="card stack cd-fields"><div class="cd-card-head"><div><h2 class="h3">What you’ll learn</h2><p class="small muted">Summarise the knowledge learners will gain from this course.</p></div><span class="pill pill--neutral">Draft</span></div>{{ form.overview_summary.as_field_group }}</section>
+          <section class="card stack cd-fields"><div class="cd-card-head"><div><h2 class="h3">Who is this for?</h2><p class="small muted">Describe the intended audience for the course.</p></div></div>{{ form.target_audience.as_field_group }}</section>
+          <section class="card stack cd-fields" data-structured-field="lines" data-row-placeholder="Skill"><div class="cd-card-head"><div><h2 class="h3">Skills you’ll build</h2><p class="small muted">Add each course-level skill separately.</p></div><span class="pill pill--neutral">{{ skill_count }} skill{{ skill_count|pluralize }}</span></div>{{ form.learning_outcomes.errors }}<div data-structured-source>{{ form.learning_outcomes }}</div><span class="helptext">{{ form.learning_outcomes.help_text }}</span><div class="cd-structured-list" data-structured-list></div><div><button class="btn btn--secondary btn--sm" type="button" data-add-structured-row>+ Add skill</button></div></section>
+          <section class="card stack cd-fields" data-structured-field="lines" data-row-placeholder="Learning method"><div class="cd-card-head"><div><h2 class="h3">How you’ll learn</h2><p class="small muted">Add each learning method separately.</p></div><span class="pill pill--neutral">{{ method_count }} method{{ method_count|pluralize }}</span></div>{{ form.learning_approach.errors }}<div data-structured-source>{{ form.learning_approach }}</div><span class="helptext">{{ form.learning_approach.help_text }}</span><div class="cd-structured-list" data-structured-list></div><div><button class="btn btn--secondary btn--sm" type="button" data-add-structured-row>+ Add learning method</button></div></section>
+        </div>
+        <aside class="card stack">
+          <div class="stack" style="gap:2px"><h2 class="h3">Overview readiness</h2><p class="small muted">Content shown in the four learner overview cards.</p></div>
+          <ul class="cd-readiness">
+            <li><span class="path__node {% if form.overview_summary.value %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if form.overview_summary.value %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">What you’ll learn</strong><span class="tiny muted">{% if form.overview_summary.value %}Summary added{% else %}Summary missing{% endif %}</span></span></li>
+            <li><span class="path__node {% if form.target_audience.value %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if form.target_audience.value %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Who is this for?</strong><span class="tiny muted">{% if form.target_audience.value %}Audience added{% else %}Audience missing{% endif %}</span></span></li>
+            <li><span class="path__node {% if skill_count %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if skill_count %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Skills you’ll build</strong><span class="tiny muted">{{ skill_count }} configured</span></span></li>
+            <li><span class="path__node {% if method_count %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if method_count %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">How you’ll learn</strong><span class="tiny muted">{{ method_count }} configured</span></span></li>
+          </ul>
+        </aside>
       </div>
-      <div class="authoring-sticky-actions"><a class="authoring-secondary" href="{% url 'course-builder-detail' version.pk %}">Cancel</a><button class="authoring-primary" type="submit">Save course overview</button></div>
+      <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'course-builder-detail' version.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Save course overview</button></div>
     </form>
   </section>
 
-  {# ── Tab 3: Course settings ───────────────────────────────────────────── #}
-  <section class="authoring-panel" data-authoring-panel="settings" hidden>
-    <div class="authoring-layout">
-      <form method="post" action="?tab=settings" class="authoring-card authoring-form">
+  {# Tab 3: Course settings #}
+  <section data-authoring-panel="settings" hidden>
+    <div class="split split--main-aside">
+      <form method="post" action="?tab=settings" class="card stack cd-fields">
         {% csrf_token %}<input type="hidden" name="tab" value="settings"><input type="hidden" name="name" value="{{ version.programme.name }}">
-        <div class="authoring-editor-header">
-          <div><h2>Course settings</h2><p>Difficulty level and estimated duration are shown as metadata on the learner course overview.</p></div>
-          <span class="authoring-status">Draft</span>
-        </div>
+        <div class="cd-card-head"><div><h2 class="h2">Course settings</h2><p class="small muted">Difficulty level and estimated duration are shown as metadata on the learner course overview.</p></div><span class="pill pill--neutral">Draft</span></div>
         {{ form.difficulty.as_field_group }}
         {{ form.estimated_weeks.as_field_group }}
-        <div class="authoring-sticky-actions">
-          <a class="authoring-secondary" href="{% url 'course-builder-detail' version.pk %}">Cancel</a>
-          <button class="authoring-primary" type="submit">Save settings</button>
-        </div>
+        <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'course-builder-detail' version.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Save settings</button></div>
       </form>
-      <aside class="authoring-aside">
-        <section class="authoring-card">
-          <h2>Settings preview</h2>
-          <dl class="authoring-facts">
-            <div>
-              <dt>Difficulty</dt>
-              <dd>
-                {% if version.programme.difficulty %}
-                  <span class="authoring-difficulty-badge authoring-difficulty-badge--{{ version.programme.difficulty }}">{{ version.programme.get_difficulty_display }}</span>
-                {% else %}
-                  <span class="authoring-status">Not set</span>
-                {% endif %}
-              </dd>
-            </div>
-            <div>
-              <dt>Duration</dt>
-              <dd>{% if version.programme.estimated_weeks %}~{{ version.programme.estimated_weeks }} week{{ version.programme.estimated_weeks|pluralize }}{% else %}Self-paced{% endif %}</dd>
-            </div>
-            <div><dt>Modules</dt><dd>{{ version.modules.count }}</dd></div>
-          </dl>
-          <p>These values feed the metadata strip on the learner course overview hero.</p>
-        </section>
+      <aside class="card stack">
+        <h2 class="h3">Settings preview</h2>
+        <dl class="cd-dl small">
+          <dt>Difficulty</dt><dd>{% if version.programme.difficulty %}<span class="pill pill--brand">{{ version.programme.get_difficulty_display }}</span>{% else %}<span class="pill pill--neutral">Not set</span>{% endif %}</dd>
+          <dt>Duration</dt><dd>{% if version.programme.estimated_weeks %}~{{ version.programme.estimated_weeks }} week{{ version.programme.estimated_weeks|pluralize }}{% else %}Self-paced{% endif %}</dd>
+          <dt>Modules</dt><dd>{{ version.modules.count }}</dd>
+        </dl>
+        <p class="small muted">These values feed the metadata strip on the learner course overview hero.</p>
       </aside>
     </div>
   </section>
+</main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261015-5"></script>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
 {% endblock %}

@@ -9,7 +9,7 @@ anything. Progression is untouched: the desk renders the same guide panel and
 
 The footprint is small on purpose, so the spike can be dropped in one revert:
 ``scenarios/desk.py``, ``templates/scenarios/practice_desk.html``,
-``static/css/practice-desk.css``, ``static/js/practice-desk.js``, the two lines in
+the ``.cd-desk`` block in ``static/css/clear-desk-app.css``, ``static/js/practice-desk.js``, the two lines in
 ``scenarios/urls.py``, the ``/test`` route in ``config/urls.py``, and the framing
 gate in ``scenarios/views.py``. ``practical_roadmap`` below, its template
 ``scenarios/practical_roadmap.html`` and its url line are the same kind of spike:
@@ -74,15 +74,15 @@ DESK_SECTIONS = ("objectives", "concepts", "example", "note")
 
 #: Reading style per section, reusing the lesson page's own classes.
 SECTION_COPY_CLASS = {
-    "objectives": "lrn-introduction",
-    "concepts": "lrn-copy",
-    "example": "lrn-copy lrn-scenario",
-    "note": "lrn-key",
+    "objectives": "",
+    "concepts": "",
+    "example": "cd-rich--example",
+    "note": "cd-rich--note",
 }
 
 #: The theory shown beside the UCR practical: one page, no section machinery.
 #: Body copy is Bernard's, dictated 2026-10-22; the two headings are his too.
-#: Rendered with ``lesson.css``'s own ``.lrn-copy``, so nothing new is styled.
+#: Rendered with the Clear Desk ``.cd-rich`` reading style, so nothing new is styled.
 UCR_THEORY = {
     "title": "What is UCR and How to Create UCR",
     "lead": "UCR in ICUMS stands for Unique Consignment Reference.",
@@ -297,7 +297,7 @@ def _theory(request, enrolment):
             "objectives": [line.strip() for line in (lesson.objectives or "").splitlines() if line.strip()],
             "summary": (lesson.summary or "").strip(),
             "blocks": [block for block in lesson.blocks.all() if block.kind == kind] if kind else [],
-            "copy_class": SECTION_COPY_CLASS.get(current["slug"], "lrn-copy"),
+            "copy_class": SECTION_COPY_CLASS.get(current["slug"], ""),
             "empty_message": "This section has no published content for this lesson yet.",
             "lesson_url": programme_href(reverse("lesson-section", args=[*section_args, current["slug"]]), enrolment),
             "practice_url": programme_href(reverse("lesson-section", args=[*section_args, "practice"]), enrolment),

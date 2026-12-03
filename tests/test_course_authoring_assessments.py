@@ -166,9 +166,9 @@ def test_assessment_editor_renders_structured_question_navigation(client, instru
     content = response.content.decode()
 
     assert response.status_code == 200
-    assert 'class="authoring-tabs authoring-assessment-tabs"' in content
-    assert 'class="authoring-tab-count">1</span>' in content
-    assert 'class="authoring-assessment-question"' in content
+    assert 'class="tabs cd-assessment-tabs"' in content
+    assert 'class="pill pill--neutral cd-tab-count">1</span>' in content
+    assert 'class="card stack cd-assessment-question"' in content
     assert "Which document records the shipment?" in content
     assert "Correct answer" in content
     assert "Feedback included" in content

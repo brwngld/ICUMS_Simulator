@@ -1,100 +1,64 @@
 {% extends "core/base_student.html" %}{% load static %}
 {% block title %}Edit {{ course.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Edit course{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/instructor-theory-builder.css' %}?v=20261016-1">{% endblock %}
-{% block content %}<div class="authoring">
-  <header class="authoring-head">
-    <div>
-      <p class="authoring-eyebrow">{{ course.programme_version.programme.name }} · Course {{ course.order }}</p>
-      <h1>{{ course.title }}</h1>
-      <p>Manage the course title, its difficulty level on the learner roadmap and the modules it contains.</p>
-    </div>
-    <div class="authoring-actions">
-      <a class="authoring-secondary" href="{% url 'course-builder-detail' course.programme_version_id %}">Back to course</a>
-      <a class="authoring-secondary" href="{% url 'course-content-preview' course.pk %}">Student view</a>
-    </div>
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">{{ course.programme_version.programme.name }} · Course {{ course.order }}</p><h1 class="h1">{{ course.title }}</h1><p class="muted">Manage the course title, its difficulty level on the learner roadmap and the modules it contains.</p></div>
+    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-builder-detail' course.programme_version_id %}">Back to course</a><a class="btn btn--secondary" href="{% url 'course-content-preview' course.pk %}">Student view</a></div>
   </header>
 
-  <nav class="authoring-tabs" role="tablist" aria-label="Course editor" data-authoring-tabs>
-    <button type="button" role="tab" aria-selected="true"  data-authoring-tab="summary">Summary</button>
-    <button type="button" role="tab" aria-selected="false" data-authoring-tab="modules" tabindex="-1">Modules <span class="authoring-tab-count">{{ course.modules.count }}</span></button>
-  </nav>
+  <section class="card card--flush">
+    <nav class="tabs" role="tablist" aria-label="Course editor" data-authoring-tabs>
+      <button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="summary">Summary</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="modules" tabindex="-1">Modules <span class="num-badge">{{ course.modules.count }}</span></button>
+    </nav>
+  </section>
 
-  {# ── Tab 1: Summary ───────────────────────────────────────────────────── #}
-  <section class="authoring-panel" data-authoring-panel="summary">
-    <div class="authoring-layout">
-      <form method="post" class="authoring-card authoring-form">
+  <section data-authoring-panel="summary">
+    <div class="split split--main-aside">
+      <form method="post" class="card stack cd-fields">
         {% csrf_token %}
-        <div class="authoring-editor-header">
-          <div><h2>Course information</h2><p>These fields feed the learner's roadmap and the difficulty ladder.</p></div>
-          <span class="authoring-status">Draft</span>
-        </div>
+        <div class="cd-card-head"><div><h2 class="h2">Course information</h2><p class="small muted">These fields feed the learner's roadmap and the difficulty ladder.</p></div><span class="pill pill--neutral">Draft</span></div>
         {{ form.title.as_field_group }}
         {{ form.description.as_field_group }}
         {{ form.difficulty.as_field_group }}
         {{ form.is_required.as_field_group }}
-        <div class="authoring-sticky-actions">
-          <a class="authoring-secondary" href="{% url 'course-builder-detail' course.programme_version_id %}">Cancel</a>
-          <button class="authoring-primary" type="submit">Save course</button>
-        </div>
+        <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'course-builder-detail' course.programme_version_id %}">Cancel</a><button class="btn btn--primary" type="submit">Save course</button></div>
       </form>
-      <aside class="authoring-aside">
-        <section class="authoring-card">
-          <h2>Course content</h2>
-          <dl class="authoring-facts">
-            <div><dt>Order</dt><dd>{{ course.order }}</dd></div>
-            <div><dt>Modules</dt><dd>{{ course.modules.count }}</dd></div>
-            <div><dt>Difficulty</dt><dd>{% if course.difficulty %}<span class="authoring-difficulty-badge authoring-difficulty-badge--{{ course.difficulty }}">{{ course.get_difficulty_display }}</span>{% else %}<span style="color:#b91c1c">Missing</span>{% endif %}</dd></div>
-            <div><dt>Visibility</dt><dd>Draft</dd></div>
-          </dl>
+      <aside class="stack">
+        <section class="card stack">
+          <h2 class="h3">Course content</h2>
+          <dl class="cd-dl small"><dt>Order</dt><dd>{{ course.order }}</dd><dt>Modules</dt><dd>{{ course.modules.count }}</dd><dt>Difficulty</dt><dd>{% if course.difficulty %}<span class="pill pill--brand">{{ course.get_difficulty_display }}</span>{% else %}<span class="pill pill--error">Missing</span>{% endif %}</dd><dt>Visibility</dt><dd>Draft</dd></dl>
         </section>
         {% if issues %}
-        <section class="authoring-card">
-          <h2>Before publishing</h2>
-          <ul class="authoring-guidance-list">{% for issue in issues %}<li>{{ issue }}</li>{% endfor %}</ul>
-        </section>
+        <section class="card stack"><h2 class="h3">Before publishing</h2><ul class="cd-bullets small">{% for issue in issues %}<li>{{ issue }}</li>{% endfor %}</ul></section>
         {% endif %}
       </aside>
     </div>
   </section>
 
-  {# ── Tab 2: Modules ───────────────────────────────────────────────────── #}
-  <section class="authoring-panel" data-authoring-panel="modules" hidden>
-    <div class="authoring-layout">
-      <div>
-        <div class="authoring-head" style="margin-bottom:.75rem">
-          <div><h2 style="margin:0;font-size:1rem">Course modules</h2><p style="margin:.2rem 0 0;font-size:.72rem;color:var(--au-muted)">Assign a module to this course from its edit page, under Course.</p></div>
-          <a class="authoring-secondary" href="{% url 'course-builder-detail' course.programme_version_id %}">All modules</a>
-        </div>
-        <div class="authoring-module-list">
-          {% for module in modules %}
-          <article class="authoring-module">
-            <span class="authoring-module-number">{{ forloop.counter }}</span>
-            <div>
-              <h3>{{ module.title }}</h3>
-              <p>{{ module.description|default:"No module description yet." }} · {{ module.lessons.count }} lesson{{ module.lessons.count|pluralize }}</p>
-            </div>
-            <div class="authoring-module-tools">
-              <a class="authoring-primary" href="{% url 'module-edit' module.pk %}?tab=lessons&amp;add=lesson">+ Add lesson</a>
-              <a class="authoring-secondary" href="{% url 'module-edit' module.pk %}">Edit module</a>
-            </div>
-          </article>
-          {% empty %}
-          <div class="authoring-card authoring-empty">No modules in this course yet.</div>
-          {% endfor %}
-        </div>
+  <section data-authoring-panel="modules" hidden>
+    <div class="split split--main-aside">
+      <div class="stack">
+        <div class="row row--between row--wrap" style="gap:10px"><div class="stack" style="gap:2px"><h2 class="h2">Course modules</h2><p class="small muted">Assign a module to this course from its edit page, under Course.</p></div><a class="btn btn--secondary" href="{% url 'course-builder-detail' course.programme_version_id %}">All modules</a></div>
+        {% for module in modules %}
+        <article class="card row row--between row--wrap" style="gap:12px;align-items:flex-start">
+          <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:2px;min-width:0"><h3 class="h3">{{ module.title }}</h3><p class="small muted">{{ module.description|default:"No module description yet." }} · {{ module.lessons.count }} lesson{{ module.lessons.count|pluralize }}</p></div></div>
+          <div class="cd-row-actions"><a class="btn btn--primary btn--sm" href="{% url 'module-edit' module.pk %}?tab=lessons&amp;add=lesson">+ Add lesson</a><a class="btn btn--secondary btn--sm" href="{% url 'module-edit' module.pk %}">Edit module</a></div>
+        </article>
+        {% empty %}
+        <section class="card cd-empty"><p class="muted">No modules in this course yet.</p></section>
+        {% endfor %}
       </div>
-      <aside class="authoring-aside">
-        <section class="authoring-card">
-          <h2>Roadmap rules</h2>
-          <dl class="authoring-facts">
-            <div><dt>Required</dt><dd>{% if course.is_required %}Gates the next level{% else %}Optional{% endif %}</dd></div>
-            <div><dt>Level</dt><dd>{{ course.get_difficulty_display|default:"Any level" }}</dd></div>
-          </dl>
-          <p>Learners open a difficulty level only after completing every required course above it.</p>
-        </section>
+      <aside class="card stack">
+        <h2 class="h3">Roadmap rules</h2>
+        <dl class="cd-dl small"><dt>Required</dt><dd>{% if course.is_required %}Gates the next level{% else %}Optional{% endif %}</dd><dt>Level</dt><dd>{{ course.get_difficulty_display|default:"Any level" }}</dd></dl>
+        <p class="small muted">Learners open a difficulty level only after completing every required course above it.</p>
       </aside>
     </div>
   </section>
+</main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261015-5"></script>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
 {% endblock %}

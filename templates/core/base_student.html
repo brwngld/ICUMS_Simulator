@@ -23,8 +23,6 @@ fallback for the reference pages that only set that.
 {% block extrastyle %}
   {{ block.super }}
   <script src="{% static 'js/theme.js' %}?v=20261015-1"></script>
-  <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20261021-2">
-  <link rel="stylesheet" href="{% static 'css/theory-workspace.css' %}?v=20261014-1">
   <style>
     /* Keep the Unfold chrome's own colours and metrics where app.css
        element rules (body, headings, sidebar links) would otherwise
@@ -51,7 +49,6 @@ fallback for the reference pages that only set that.
       color: #fff;
     }
   </style>
-    <link rel="stylesheet" href="{% static 'css/dash.css' %}?v=20261029-1">
 {% endblock %}
 
 {% block content %}{% endblock %}
