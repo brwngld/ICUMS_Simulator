@@ -159,36 +159,41 @@ def instructor_walk(world, client):
     assert session.state == "stopped"
     assert demonstrations.ACTIVE_SESSION_KEY not in client.session
 
-    # 8-9. The Review tab's proposals: the procedure's milestones, grounded in
-    # the captured evidence, with nothing invented to fill gaps.
+    # 8-9. The Review stage's proposals: one step per recorded action, grounded
+    # in the captured evidence, with nothing invented to fill gaps.
     proposals_url = reverse("hybrid-demonstration-proposals", args=[lesson.pk, session.pk])
     convert_url = reverse("hybrid-demonstration-convert", args=[lesson.pk, session.pk])
     proposals_response = client.get(proposals_url).json()
     proposals = proposals_response["activities"]
-    assert [proposal["id"] for proposal in proposals] == [
-        "screen:simulator-portal", "screen:single-window-overview", "screen:single-window-search-ucr",
-        "milestone:regime", "milestone:sections", "milestone:save", "milestone:submit",
+    # The simulator opens on the portal, so that visit is no step; the detail
+    # screen the submit lands on is a record's own screen and stays evidence.
+    assert [(proposal["action"], proposal["screen"], proposal["title"]) for proposal in proposals] == [
+        ("open", "single-window-overview", "Open Single Window overview"),
+        ("open", "single-window-create-ucr", "Open Create a UCR declaration"),
+        ("click", "single-window-create-ucr", "Click Save"),
+        ("click", "single-window-create-ucr", "Click Submit"),
+        ("open", "single-window-search-ucr", "Open Search UCR declarations"),
     ]
     assert proposals_response["capture_warnings"] == []
-    assert next(p for p in proposals if p["id"] == "milestone:submit")["condition"]["required_status"] == "submitted"
-    assert next(p for p in proposals if p["id"] == "milestone:regime")["condition"]["expected_fields"] == {"stage": "regime_selected", "value": "TN"}
+    assert proposals[2]["condition"]["required_status"] == "draft"
+    assert proposals[3]["condition"]["required_status"] == "submitted"
     assert all(proposal["evidence"] for proposal in proposals)
 
-    # 10-11. Select, edit, and apply — dropping the portal stop-over.
+    # 10-11. Select, edit, and apply.
     activities = [
         {
             "proposal_id": proposal["id"],
-            "title": "Create and save a UCR draft" if proposal["id"] == "milestone:save" else proposal["title"],
+            "title": "Create and save a UCR draft" if proposal["title"] == "Click Save" else proposal["title"],
             "instruction": proposal["instruction"],
             "outcome": proposal["outcome"],
             "hint": "",
             "with_condition": proposal["has_condition"],
         }
-        for proposal in proposals if proposal["id"] != "screen:simulator-portal"
+        for proposal in proposals
     ]
     applied = client.post(convert_url, json.dumps({"activities": activities}), content_type="application/json")
     assert applied.status_code == 200
-    assert applied.json()["lesson_url"].endswith("?tab=activities")
+    assert applied.json()["lesson_url"].endswith("?stage=review")
 
     # 12. Persisted steps appear in the ordinary lesson editor.
     editor = client.get(reverse("hybrid-lesson-edit", args=[lesson.pk]) + "?tab=activities")
@@ -196,18 +201,12 @@ def instructor_walk(world, client):
     assert "Create and save a UCR draft" in editor.content.decode()
     steps = list(lesson.practical_steps.order_by("order"))
     assert [step.screen for step in steps] == [
-        "single-window-overview", "single-window-search-ucr",
-        "single-window-create-ucr", "single-window-create-ucr",
-        "single-window-create-ucr", "single-window-create-ucr",
+        "single-window-overview", "single-window-create-ucr",
+        "single-window-create-ucr", "single-window-create-ucr", "single-window-search-ucr",
     ]
-    regime_condition = steps[2].conditions.get()
-    assert regime_condition.kind == "stage_evidence"
-    assert regime_condition.expected_fields == {"stage": "regime_selected", "value": "TN"}
-    sections_condition = steps[3].conditions.get()
-    assert sections_condition.kind == "stage_evidence"
-    save_condition = steps[4].conditions.get()
+    save_condition = steps[2].conditions.get()
     assert (save_condition.kind, save_condition.record_kind, save_condition.required_status) == ("saved_record", "ucr", "draft")
-    submit_condition = steps[5].conditions.get()
+    submit_condition = steps[3].conditions.get()
     assert submit_condition.required_status == "submitted"
     condition = save_condition
 
@@ -260,7 +259,7 @@ def test_instructor_records_converts_and_publishes(db):
         title="Create and save a UCR draft"
     ).conditions.get().required_status == "draft"
     assert prepared["lesson"].practical_steps.get(
-        title="Submit the UCR — obtain the final UCR number"
+        title="Click Submit"
     ).conditions.get().required_status == "submitted"
 
 
@@ -311,48 +310,29 @@ def test_student_completes_the_published_lesson(db):
         updated_at=timezone.now() - timedelta(seconds=30), created_at=timezone.now() - timedelta(seconds=30),
     )
 
-    # 5. Open the screens: condition-free steps (0, 1) satisfy on entry; the
-    #    saved-record steps' freshness clocks start at their own opens.
-    for index in (0, 1, 2, 3, 4, 5):
+    # 5. Open every step: the screen steps (0, 1, 4) are checked by their
+    #    screens opening; the save and submit steps' freshness clocks start at
+    #    their own opens.
+    for index in (0, 1, 2, 3, 4):
         assert student_browser.post(reverse("hybrid-step-open", args=[attempt.pk, index])).json()["ok"] is True
 
     early = student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 2])).json()
     assert early["passed"] is False
-    assert any("Select the regime" in result["message"] for result in early["results"])
 
     # 6-7. Save a fresh ordinary draft through the real simulator route, then
-    # verify the regime, sections and save steps against it.
+    # verify the save step against it.
     saved = student_browser.post(reverse("ucr-save"), json.dumps(save_body()), content_type="application/json")
     assert saved.status_code == 200
     fresh = UcrDeclaration.objects.get(pk=saved.json()["id"])
     assert fresh.temp_no.startswith("TEMPUCR")
     assert fresh.demonstration_session_id is None
 
-    for screen_index in (0, 1):
+    for screen_index in (0, 1, 4):
         assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, screen_index])).json()["passed"] is True
-    # Set stage evidence for the regime and sections steps via the beacon endpoint.
-    evidence_url = reverse("hybrid-stage-evidence", args=[attempt.pk])
-    csrf = student_browser.session.get("_auth_user_id")  # use the session's CSRF
-    import json as _json
-    student_browser.post(
-        evidence_url,
-        _json.dumps({"stage": "regime_selected", "value": "TN"}),
-        content_type="application/json",
-    )
-    student_browser.post(
-        evidence_url,
-        _json.dumps({"stage": "sections_completed"}),
-        content_type="application/json",
-    )
     assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 2])).json()["passed"] is True
-    assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 3])).json()["passed"] is True
-    assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 4])).json()["passed"] is True
 
-    # 9. Advance the verified regime step; the screen steps verify on their own opens.
-    assert student_browser.post(reverse("hybrid-step-advance", args=[attempt.pk, 2])).status_code == 200
-
-    # The submit step (5) requires the learner's own final UCR number.
-    assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 5])).json()["passed"] is False
+    # The submit step (3) requires the learner's own final UCR number.
+    assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 3])).json()["passed"] is False
     submitted = student_browser.post(
         reverse("ucr-submit"), json.dumps(save_body(draft_id=fresh.pk)), content_type="application/json"
     )
@@ -360,7 +340,7 @@ def test_student_completes_the_published_lesson(db):
     assert submitted.json()["ucr_no"].startswith("KGHTESTUCR")
     fresh.refresh_from_db()
     assert fresh.status == UcrDeclaration.Status.SUBMITTED
-    assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 5])).json()["passed"] is True
+    assert student_browser.post(reverse("hybrid-step-check", args=[attempt.pk, 3])).json()["passed"] is True
 
     # 10. Completion lands once every step is satisfied and theory is acknowledged.
     assert student_browser.post(reverse("hybrid-acknowledge-theory", args=[attempt.pk])).json()["lesson_complete"] is True

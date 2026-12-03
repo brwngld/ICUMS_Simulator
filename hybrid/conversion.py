@@ -16,18 +16,12 @@ Rules the service enforces:
   demonstration record's id or payload values — only route names, registry
   labels and the regime *code* the timeline captured travel to the review
   interface.
-- **Proposals are milestones, not screens.** One proposal per captured
-  milestone, in procedure order, each with a stable ``proposal_id`` the review
-  submits back. Two proposals may share a screen: the Create UCR screen
-  carries the regime, sections, save and submit milestones, because that is
-  where the procedure actually performs them. Revisiting a screen is
-  demonstration, not curriculum — repeats strengthen the milestone's evidence
-  instead of creating a second step.
-- **The condition is derived from capture.** A screen milestone proposes no
-  condition; a record milestone proposes the saved-record pair the evidence
-  supports — status-level always, and the captured regime pinned as an
-  expected field where the timeline shows it. Nothing is proposed that no
-  event grounds.
+- **One step per action.** Every screen opened, field filled, option chosen,
+  popup row picked and button clicked is a proposed step, in the order the
+  instructor did it, grouped by screen and form section, with the value that
+  goes in. A click that saved a record is checked against that record; one
+  that opened a screen, by the screen opening. Numbers the simulator issued
+  are never written into a step: a learner gets their own.
 - **Missing capture is named, not papered over.** ``capture_warnings``
   reports what the timeline cannot evidence, so a recording without a
   submission can never quietly become a lesson presented as complete.
@@ -41,6 +35,8 @@ Rules the service enforces:
   the same transaction, under a row lock on the session — is what makes a
   second application of the same recording a refusal instead of a duplicate.
 """
+import re
+
 from django.db import transaction
 from django.utils import timezone
 
@@ -55,53 +51,34 @@ from .demonstrations import (
 from .forms import StepForm
 from .models import DemonstrationSession, PracticalStep, VerificationCondition
 
-#: The suggested verification pair for a draft-stage milestone. The
-#: demonstration save writes a draft UCR by construction, so the proposed
-#: condition is the pair the editor's own condition form offers for it.
-PROPOSED_RECORD_KIND = "ucr"
-PROPOSED_REQUIRED_STATUS = "draft"
-
 #: The audit record that marks a recording as converted. Append-only, written
 #: inside the apply transaction, and the duplicate-application gate.
 CONVERSION_ACTION_CODE = "demonstration.converted"
 CONVERSION_TARGET_TYPE = "hybrid_demonstrationsession"
 
-#: Where a save proposal anchors when its screen was never navigated to. The
-#: studio's UCR save always happens on the Create UCR screen.
-_UCR_SAVE_ANCHOR_ROUTE = "single-window-create-ucr"
+#: How far (in timeline positions) a save may sit from the click that caused
+#: it. Clicks reach the server in batches while saves are written at once, so
+#: the click can land just before or just after its own save.
+_SAVE_CLICK_REACH = 40
 
-#: The screen the UCR procedure's record milestones are performed on. When the
-#: timeline carries record evidence, this screen's plain navigation proposal is
-#: replaced by the milestone proposals below.
-_UCR_RECORD_SCREEN = "single-window-create-ucr"
-
-#: Reading labels for the section codes a record event may carry. These name
-#: the form's shape for the generated instruction, never the recorded values.
-_SECTION_LABELS = {
-    "provider": "Service Provider",
-    "exporter": "Exporter",
-    "importer": "Importer",
-    "consignment": "Consignment Details",
-    "documents": "eDocuments",
-}
+_RECORD_EVENTS = ("record_created", "record_updated")
+_CLICK_KINDS = ("button", "link")
+_FIELD_ACTIONS = ("type", "choose", "tick")
 
 
 def _screen_label(route):
     return SIMULATOR_BINDING_ROUTES.get(route, route)
 
 
-def _regime_label(code):
-    from scenarios.views import UCR_REGIME_LABELS
-
-    return UCR_REGIME_LABELS.get(code, code)
+def _label(text):
+    """A control's visible label without the required-field star."""
+    return (text or "").strip().rstrip("*").strip()
 
 
 def _condition(condition):
     """The proposed verification as the review interface and apply both read it."""
     if condition.get("kind") == "screen_opened":
         return {"kind": "screen_opened", "record_kind": "", "required_status": "", "expected_fields": {}}
-    if condition.get("kind") == "stage_evidence":
-        return {"kind": "stage_evidence", "record_kind": "", "required_status": "", "expected_fields": condition.get("expected_fields") or {}}
     return {
         "kind": "saved_record",
         "record_kind": condition["record_kind"],
@@ -110,546 +87,345 @@ def _condition(condition):
     }
 
 
-def _stage_condition_label(condition):
-    expected = condition.get("expected_fields") or {}
-    stage = expected.get("stage", "")
-    if stage == "regime_selected":
-        regime = expected.get("value", "")
-        return f"The {_regime_label(regime)} regime is selected"
-    if stage == "sections_completed":
-        return "The required sections are completed"
-    return f"Stage: {stage}"
-
-
 def _condition_label(condition):
     if condition.get("kind") == "screen_opened":
         return "The step's simulator screen has been opened"
-    if condition.get("kind") == "stage_evidence":
-        return _stage_condition_label(condition)
     record_model, record_label = VERIFY_RECORDS[condition["record_kind"]]
     statuses = dict(record_model._meta.get_field("status").choices)
-    label = f"A {record_label} saved as “{statuses[condition['required_status']]}”"
-    expected = condition.get("expected_fields") or {}
-    if expected:
-        details = ", ".join(f"{name} = {value}" for name, value in sorted(expected.items()))
-        label = f"{label} ({details})"
-    return label
+    return f"A {record_label} saved as “{statuses[condition['required_status']]}”"
 
 
-def _proposal(proposal_id, screen, title, instruction, outcome, condition=None, evidence=()):
-    """One proposed activity: authoring fields, its verification, its evidence."""
-    spec = _condition(condition) if condition else None
-    return {
-        "id": proposal_id,
-        "screen": screen,
-        "screen_label": _screen_label(screen),
-        "title": title,
-        "instruction": instruction,
-        "outcome": outcome,
-        "hint": "",
-        "has_condition": spec is not None,
-        "condition": spec,
-        "condition_label": _condition_label(spec) if spec else "",
-        "evidence": [
-            {"sequence": event.sequence, "action_code": event.action_code}
-            for event in evidence
-        ],
-    }
-
-
-def _captured_form_detail(session, records):
-    """Read the demonstration record's actual field values and build a
-    learner-facing guide: what to type into each section of the form."""
+def _issued_numbers(session):
+    """Every number the simulator issued to this recording's records (temp
+    no, UCR no, application no, declaration no …). A learner gets their own,
+    so a step never tells them to type the instructor's."""
     from scenarios.demonstration_ucr import demonstration_ucrs
 
-    demo_records = demonstration_ucrs(session)
-    record = demo_records.first()
-    if record is None:
-        return ""
-
-    def section(title, rows):
-        body = "".join(
-            f"<tr><td><strong>{label}</strong></td><td>{value}</td></tr>"
-            for label, value in rows if value
-        )
-        if not body:
-            return ""
-        return f"<p><strong>{title}</strong></p><table>{body}</table>"
-
-    html = ""
-    html += section("Service Provider", [
-        ("Country", record.provider_country),
-        ("Address", record.provider_address),
-        ("Contact Name", record.provider_contact),
-        ("Tel. No.", record.provider_phone),
-        ("Approved Email Address 1", record.provider_email),
-    ])
-    html += section("Exporter", [
-        ("Name", record.exporter_name),
-        ("Country", record.exporter_country),
-        ("Address", record.exporter_address),
-        ("Tel. No.", record.exporter_phone),
-        ("Contact Person", record.exporter_contact),
-        ("Contact No.", record.exporter_contact_no),
-        ("Contact Designation", record.exporter_designation),
-    ])
-    html += section("Importer", [
-        ("TIN / NID", record.importer_identity),
-        ("Name", record.importer_name),
-        ("Country", record.importer_country),
-        ("Address", record.importer_address),
-        ("Tel. No.", record.importer_phone),
-        ("Contact Person", record.importer_contact),
-        ("Contact No.", record.importer_contact_no),
-        ("Contact Designation", record.importer_designation),
-    ])
-    html += section("Consignment Details", [
-        ("General Goods Description", record.goods_description),
-        ("Country of Origin", record.origin_country),
-        ("Country of Destination", record.destination_country),
-        ("Transport Mode", record.transport_mode),
-    ])
-    return html
+    numbers = set()
+    for kind, (model, _label_text) in VERIFY_RECORDS.items():
+        rows = demonstration_ucrs(session) if kind == "ucr" else model.all_objects.filter(demonstration_session=session)
+        issued = [
+            field.name for field in model._meta.fields
+            if not field.editable and not field.is_relation and field.get_internal_type() == "CharField"
+        ]
+        for values in rows.values_list(*issued) if issued else ():
+            numbers.update(str(value) for value in values if value)
+    return numbers
 
 
-def _captured_consignment_detail(session):
-    """The demonstration consignment application's actual field values, as a
-    learner-facing guide for the consignment stage — same rule as the UCR's
-    captured form detail: what the instructor typed is what the student sees."""
-    from scenarios.models import ConsignmentApplication
+def _record_condition(session, event):
+    """The saved-record check a recorded save or submit grounds."""
+    kind = event.record_kind
+    if kind not in VERIFY_RECORDS:
+        return None
+    submitted = event.payload.get("result_status") == "submitted"
+    if kind == "mda":
+        # IDF and GSA applications approve on submission; every other one
+        # lands on SU. The recorded request's own status is the evidence.
+        from scenarios.models import MdaConsignmentRequest
 
-    record = ConsignmentApplication.all_objects.filter(demonstration_session=session).first()
-    if record is None:
-        return ""
-
-    def section(title, rows):
-        body = "".join(
-            f"<tr><td><strong>{label}</strong></td><td>{value}</td></tr>"
-            for label, value in rows if value
-        )
-        if not body:
-            return ""
-        return f"<p><strong>{title}</strong></p><table>{body}</table>"
-
-    def party(title, prefix, name_label="Name", same=None):
-        rows = []
-        if same is not None:
-            rows.append(("Same as above", "Yes" if same else "No"))
-        rows.extend([
-            (name_label, getattr(record, f"{prefix}_name", "") or getattr(record, f"{prefix}_code", "")),
-            ("Physical Country", getattr(record, f"{prefix}_physical_country", "")),
-            ("Physical Address", getattr(record, f"{prefix}_physical_address", "")),
-            ("Tel. No.", getattr(record, f"{prefix}_tel", "")),
-            ("Email", getattr(record, f"{prefix}_email", "")),
-        ])
-        return section(title, rows)
-
-    def money(label, field):
-        value = getattr(record, field)
-        return (label, str(value) if value is not None else "")
-
-    html = ""
-    html += party("Exporter", "exporter")
-    html += party("Consignor", "consignor", same=record.consignor_same)
-    html += party("Importer", "importer", name_label="Code / Name")
-    html += party("Consignee", "consignee", name_label="Code / Name", same=record.consignee_same)
-    html += section("Consignment and Valuation", [
-        ("Delivery Term", record.delivery_term),
-        ("Currency", record.currency),
-        ("Exchange Rate", str(record.exchange_rate) if record.exchange_rate else ""),
-        money("FOB (FCY)", "fob_fcy"),
-        money("Freight (FCY)", "freight_fcy"),
-        money("Insurance (FCY)", "insurance_fcy"),
-        money("Customs Value (FCY)", "customs_value_fcy"),
-    ])
-    return html
+        record = MdaConsignmentRequest.all_objects.filter(demonstration_session=session).first()
+        required = (record.status if record else "SU") if submitted else "DR"
+    else:
+        required = "submitted" if submitted else "draft"
+    return {"kind": "saved_record", "record_kind": kind, "required_status": required, "expected_fields": {}}
 
 
-def _captured_mda_detail(session):
-    """The demonstration MDA request's actual agency, application and process
-    choices, so the generated step names what the instructor chose."""
-    from scenarios.models import MdaConsignmentRequest
-
-    record = MdaConsignmentRequest.all_objects.filter(demonstration_session=session).first()
-    if record is None:
-        return ""
-
-    def section(title, rows):
-        body = "".join(
-            f"<tr><td><strong>{label}</strong></td><td>{value}</td></tr>"
-            for label, value in rows if value
-        )
-        if not body:
-            return ""
-        return f"<p><strong>{title}</strong></p><table>{body}</table>"
-
-    return section("MDA Request", [
-        ("Agency", f"{record.mda.code}, {record.mda.name}" if record.mda else ""),
-        ("Application", f"{record.application.code}, {record.application.name}" if record.application else ""),
-        ("Process", f"{record.process.code}, {record.process.name}" if record.process else ""),
-        ("Consignment Type", record.consignment_type),
-        ("Linked Consignment Application", record.consignment_application.application_no),
-        ("Approval Purpose", record.approval_purpose),
-    ])
+def _record_outcome(condition):
+    record_model, record_label = VERIFY_RECORDS[condition["record_kind"]]
+    statuses = dict(record_model._meta.get_field("status").choices)
+    label = record_label[:1].upper() + record_label[1:]
+    return f"{label} is saved as {statuses.get(condition['required_status'], condition['required_status'])}."
 
 
-def _captured_boe_detail(session):
-    """The demonstration BOE's actual creation choices, so the generated step
-    names the regime, CPC and zone the instructor declared."""
-    from scenarios.models import BoeDeclaration
+class _Step:
+    """One proposed step while the timeline is read; becomes a proposal dict."""
 
-    record = BoeDeclaration.all_objects.filter(demonstration_session=session).first()
-    if record is None:
-        return ""
+    def __init__(self, action, screen, section="", target="", label="", value="", evidence=()):
+        self.action = action
+        self.screen = screen
+        self.section = section
+        self.target = target
+        self.label = label
+        self.value = value
+        self.evidence = list(evidence)
+        self.opens = None          # the screen a click opens
+        self.condition = None
+        self.record_outcome = ""
+        self.searches = []         # what was typed to find a popup row
+        self.notes = []            # what the page filled in by itself
+        self.own_number = False    # the value is a number the system issues
 
-    def section(title, rows):
-        body = "".join(
-            f"<tr><td><strong>{label}</strong></td><td>{value}</td></tr>"
-            for label, value in rows if value
-        )
-        if not body:
-            return ""
-        return f"<p><strong>{title}</strong></p><table>{body}</table>"
+    def texts(self):
+        label, value = self.label, self.value
+        where = f"In {self.section}, " if self.section and self.action in _FIELD_ACTIONS else ""
+        if self.action == "open":
+            screen = _screen_label(self.screen)
+            title, instruction, outcome = f"Open {screen}", f"Open the {screen} screen.", f"The {screen} screen is open."
+        elif self.action == "type":
+            title = f"Type {label}"
+            if self.own_number:
+                instruction = f"{where}type the number your earlier step gave you in {label}."
+                outcome = f"{label} shows your number."
+            else:
+                instruction = f"{where}type “{value}” in {label}."
+                outcome = f"{label} shows “{value}”."
+        elif self.action == "choose":
+            title, instruction, outcome = f"Choose {label}", f"{where}choose “{value}” in {label}.", f"{label} shows “{value}”."
+        elif self.action == "tick":
+            on = value != "unchecked"
+            verb = "Tick" if on else "Untick"
+            title, instruction = f"{verb} {label}", f"{where}{verb.lower()} {label}."
+            outcome = f"{label} is {'ticked' if on else 'not ticked'}."
+        elif self.action == "pick":
+            search = f"search with {', '.join(self.searches)}, then " if self.searches else ""
+            title = f"Pick {value}"
+            instruction = f"In the {label} popup, {search}pick “{value}”."
+            outcome = f"“{value}” is picked."
+        else:  # click
+            title, instruction = f"Click {label}", f"Click “{label}”."
+            if self.record_outcome:
+                outcome = self.record_outcome
+            elif self.opens:
+                outcome = f"The {_screen_label(self.opens)} screen opens."
+            else:
+                outcome = "" if self.notes else f"The simulator responds to {label}."
+        if instruction[:1].islower():
+            instruction = instruction[:1].upper() + instruction[1:]
+        # A label that ends in a full stop ("Tel. No.") ends the sentence too.
+        if instruction.endswith(".."):
+            instruction = instruction[:-1]
+        outcome = " ".join(part for part in (outcome, *self.notes) if part)
+        return title[:180], instruction, outcome
 
-    return section("BOE Declaration", [
-        ("Reuse Document", f"IDF — {record.idf.application_no}" if record.idf else ""),
-        ("Regime", record.regime),
-        ("CPC Code", record.cpc),
-        ("Zone", record.zone),
-        ("Linked UCR", record.ucr.ucr_no if record.ucr else ""),
-    ])
+    def proposal(self):
+        title, instruction, outcome = self.texts()
+        spec = _condition(self.condition) if self.condition else None
+        first = min((event.sequence for event in self.evidence), default=0)
+        return {
+            "id": f"{self.action}:{first}",
+            "screen": self.screen,
+            "screen_label": _screen_label(self.screen),
+            "section": self.section,
+            "action": self.action,
+            "target": self.target,
+            "value": "" if self.own_number else self.value,
+            "title": title,
+            "instruction": instruction,
+            "outcome": outcome,
+            "hint": "",
+            "has_condition": spec is not None,
+            "condition": spec,
+            "condition_label": _condition_label(spec) if spec else "",
+            "evidence": [
+                {"sequence": event.sequence, "action_code": event.action_code}
+                for event in sorted(self.evidence, key=lambda item: item.sequence)
+            ],
+        }
 
 
-def _milestone_evidence(records):
-    """The record events grounding a milestone, ordered as captured."""
-    return [event for _route, event in records]
+def _pair_saves_with_clicks(events):
+    """Which click caused each recorded save: the nearest button click.
+
+    Returns ``{click_pk: [record events]}`` and the set of earlier clicks of
+    the same button that saved nothing (a Save pressed before the form was
+    complete), which the guide leaves out.
+    """
+    clicks = [
+        event for event in events
+        if event.event_type == "interaction" and event.action_code == "activate"
+        and event.payload.get("control_kind") == "button"
+    ]
+    paired = {}
+    for record in (event for event in events if event.event_type in _RECORD_EVENTS):
+        free = [click for click in clicks if click.pk not in paired]
+        near = min(free, key=lambda click: abs(click.sequence - record.sequence), default=None)
+        if near is None or abs(near.sequence - record.sequence) > _SAVE_CLICK_REACH:
+            near = min(clicks, key=lambda click: abs(click.sequence - record.sequence), default=None)
+            if near is None or abs(near.sequence - record.sequence) > _SAVE_CLICK_REACH:
+                continue
+        paired.setdefault(near.pk, []).append(record)
+    by_pk = {click.pk: click for click in clicks}
+    saving = {(by_pk[pk].route_name, by_pk[pk].payload.get("control_id")): by_pk[pk].sequence for pk in paired}
+    failed = {
+        click.pk for click in clicks
+        if click.pk not in paired
+        and click.sequence < saving.get((click.route_name, click.payload.get("control_id")), -1)
+    }
+    return paired, failed
 
 
 def proposals_for(session):
-    """Proposed activities read from a stopped session's timeline, in order.
+    """One proposed step per thing the instructor did, in the order they did it.
 
-    The session must be the caller's own, stopped, and still inside its
-    retention window — resolved by :func:`conversion_session` before this is
-    called. With no captured record the proposals are the visited screens in
-    first-visit order, as before. With record evidence the proposals become
-    the procedure's milestones: the incidental screens first, then the
-    regime, sections, save and submit milestones the timeline grounds. No
-    demonstration record identifier and no payload value beyond the captured
-    regime code is included.
+    Opening a screen, typing in a field, choosing an option, ticking a box,
+    picking a row in a popup list and clicking a button each become a step.
+    Typing in a field again keeps the last value; what a popup search typed
+    folds into the pick; what the page filled in by itself becomes a note on
+    the step that caused it; a click that saved nothing before the same
+    button saved is left out. A click that saved a record is checked against
+    the saved record; a click that opened a screen is checked by the screen
+    opening. Numbers the simulator issued are never written into a step.
     """
-    nav_events = {}
-    nav_routes = []
-    current_route = None
-    records = []
-    for event in session.events.order_by("sequence"):
-        if event.event_type == "navigation" and event.route_name in SIMULATOR_BINDING_ROUTES:
-            current_route = event.route_name
-            if event.route_name not in nav_events:
-                nav_events[event.route_name] = event
-                nav_routes.append(event.route_name)
-        elif event.event_type in ("record_created", "record_updated"):
-            records.append((current_route or _UCR_SAVE_ANCHOR_ROUTE, event))
+    events = list(session.events.order_by("sequence"))
+    issued = _issued_numbers(session)
+    paired, failed = _pair_saves_with_clicks(events)
+    attached = {record.pk for records in paired.values() for record in records}
 
-    ucr_records = [(route, event) for route, event in records if event.record_kind == PROPOSED_RECORD_KIND]
+    steps = []
+    bindable = None          # the last screen a step can point the learner at
+    current = None           # the screen the instructor was last on
+    seen_navigation = False
 
-    def _screen_condition():
-        return {"kind": "screen_opened"}
+    def screen_for(route):
+        return route if route in SIMULATOR_BINDING_ROUTES else bindable
 
-    if not records:
-        return [
-            _proposal(
-                f"screen:{route}", route, _screen_label(route),
-                f"Open the {_screen_label(route)} screen in the simulator and complete the activity shown.",
-                f"The {_screen_label(route)} screen has been reached.",
-                condition=_screen_condition(),
-                evidence=[nav_events[route]],
-            )
-            for route in nav_routes
-        ]
+    def field_step(target, screen):
+        """The step still open for this field on this screen visit, if any."""
+        for step in reversed(steps):
+            if step.action == "open":
+                return None
+            if step.target == target and step.action in _FIELD_ACTIONS and step.screen == screen:
+                return step
+        return None
 
-    regime_code = next(
-        (event.payload.get("regime_code") for _route, event in reversed(ucr_records) if event.payload.get("regime_code")),
-        None,
-    )
-    saved_event = next((event for _route, event in ucr_records if event.event_type == "record_created"), None)
-    submitted_events = [event for _route, event in ucr_records if event.payload.get("result_status") == "submitted"]
-    sections = sorted({name for _route, event in ucr_records for name in (event.payload.get("filled_sections") or [])})
-
-    proposals = []
-    for route in nav_routes:
-        if route in (_UCR_RECORD_SCREEN, "ucr-detail"):
+    previous_event = None
+    for event in events:
+        payload = event.payload or {}
+        after_save, previous_event = previous_event is not None and previous_event.event_type in _RECORD_EVENTS, event
+        if event.event_type == "navigation":
+            route = event.route_name
+            previous, current = current, route
+            first, seen_navigation = not seen_navigation, True
+            if route not in SIMULATOR_BINDING_ROUTES:
+                if after_save and steps and steps[-1].condition and steps[-1].condition["kind"] == "saved_record":
+                    steps[-1].evidence.append(event)
+                continue
+            bindable = route
+            if route == previous or (first and route == "simulator-portal"):
+                continue  # a reload, or the screen the simulator opens on
+            last = steps[-1] if steps else None
+            if last and last.action == "click" and not last.opens and not last.condition and last.screen != route:
+                last.opens, last.screen = route, route
+                last.condition = {"kind": "screen_opened"}
+                last.evidence.append(event)
+                continue
+            step = _Step("open", route, evidence=[event])
+            step.condition = {"kind": "screen_opened"}
+            steps.append(step)
             continue
-        proposals.append(_proposal(
-            f"screen:{route}", route, _screen_label(route),
-            f"Open the {_screen_label(route)} screen in the simulator and complete the activity shown.",
-            f"The {_screen_label(route)} screen has been reached.",
-            condition=_screen_condition(),
-            evidence=[nav_events[route]],
-        ))
 
-    if saved_event is not None:
-        # The owner's five stages: open Single Window, select regime, complete
-        # sections, save the draft, submit. Stages 2 and 3 are verified by
-        # stage-evidence signals the learner produced in the simulator before
-        # saving; stages 4 and 5 by the saved and submitted records.
-        label = _regime_label(regime_code) if regime_code else None
-        evidence = _milestone_evidence(ucr_records)
-        if _UCR_RECORD_SCREEN in nav_events:
-            evidence = [nav_events[_UCR_RECORD_SCREEN], *evidence]
+        if event.event_type in _RECORD_EVENTS:
+            if event.pk in attached:
+                continue
+            # A save no click accounts for still gets its step.
+            screen = screen_for(event.route_name) or screen_for(current)
+            condition = _record_condition(session, event)
+            if not screen or condition is None:
+                continue
+            label = "Submit" if event.payload.get("result_status") == "submitted" else "Save"
+            step = _Step("click", screen, label=label, evidence=[event])
+            step.condition, step.record_outcome = condition, _record_outcome(condition)
+            steps.append(step)
+            continue
 
-        if regime_code:
-            proposals.append(_proposal(
-                "milestone:regime", _UCR_RECORD_SCREEN,
-                f"Select the {label} regime",
-                f"Open the Create UCR screen and choose the {label} regime.",
-                f"The {label} regime is selected on the UCR registration.",
-                condition={
-                    "kind": "stage_evidence",
-                    "record_kind": "",
-                    "required_status": "",
-                    "expected_fields": {"stage": "regime_selected", "value": regime_code},
-                },
-                evidence=evidence,
-            ))
+        if event.event_type != "interaction":
+            continue
+        kind = payload.get("control_kind", "")
+        label = _label(payload.get("label"))
+        section = (payload.get("section") or "").strip()
+        target = payload.get("control_id", "")
+        screen = screen_for(event.route_name)
+        if not screen:
+            continue
+        value = payload.get("selection") or payload.get("value") or ""
 
-        if sections:
-            names = ", ".join(_SECTION_LABELS.get(name, name) for name in sections)
-            detail = _captured_form_detail(session, ucr_records)
-            proposals.append(_proposal(
-                "milestone:sections", _UCR_RECORD_SCREEN,
-                "Complete the required UCR form sections",
-                f"Complete every required section of the UCR form: {names}."
-                + (chr(10) + chr(10) + detail if detail else ""),
-                "The required sections are completed and validated.",
-                condition={
-                    "kind": "stage_evidence",
-                    "record_kind": "",
-                    "required_status": "",
-                    "expected_fields": {"stage": "sections_completed"},
-                },
-                evidence=_milestone_evidence(ucr_records),
-            ))
+        if payload.get("source"):
+            # Filled in by the page: a note on the step that caused it. A
+            # number the system issued is named without its value.
+            if steps and label:
+                last = steps[-1]
+                if last.action == "pick" and not last.section and section:
+                    # A pick belongs with the field it fills, and so does the
+                    # button that opened its popup.
+                    last.section = section
+                    opener = steps[-2] if len(steps) > 1 else None
+                    if opener and opener.action == "click" and not opener.section and not opener.condition:
+                        opener.section = section
+                note = f"{label} fills in." if (value in issued or last.record_outcome or not value) else f"{label} fills in: {value}."
+                if note not in last.notes:
+                    last.notes.append(note)
+                last.evidence.append(event)
+            continue
 
-        proposals.append(_proposal(
-            "milestone:save", _UCR_RECORD_SCREEN,
-            "Save and obtain the temporary UCR reference",
-            "Save the UCR registration. The simulator issues the temporary reference.",
-            "The draft is saved and a temporary UCR reference has been issued.",
-            condition={
-                "kind": "saved_record",
-                "record_kind": PROPOSED_RECORD_KIND,
-                "required_status": PROPOSED_REQUIRED_STATUS,
-                "expected_fields": {},
-            },
-            evidence=[saved_event],
-        ))
+        if event.action_code == "activate" and kind in _CLICK_KINDS:
+            if event.pk in failed:
+                continue
+            last = steps[-1] if steps else None
+            if (kind == "link" and last and last.action == "open" and len(last.evidence) == 1
+                    and event.route_name != last.screen):
+                # The navigation reached the server before the click that caused it.
+                last.action, last.target, last.label, last.opens = "click", target, label, last.screen
+                last.section = section
+                last.evidence.append(event)
+                continue
+            step = _Step("click", screen, section, target, label, evidence=[event])
+            records = paired.get(event.pk, [])
+            if records:
+                step.evidence.extend(records)
+                condition = _record_condition(session, records[-1])
+                if condition:
+                    step.condition, step.record_outcome = condition, _record_outcome(condition)
+            steps.append(step)
+            continue
 
-    if submitted_events:
-        condition = {
-            "record_kind": PROPOSED_RECORD_KIND,
-            "required_status": "submitted",
-            "expected_fields": {},
-        }
-        proposals.append(_proposal(
-            "milestone:submit", _UCR_RECORD_SCREEN,
-            "Submit the UCR — obtain the final UCR number",
-            "Submit the UCR registration. The simulator issues the final UCR number.",
-            "The UCR is submitted and a final UCR number has been issued.",
-            condition=condition,
-            evidence=submitted_events,
-        ))
+        if event.action_code == "pick":
+            # Steps typed into this popup's search fold into the pick.
+            # A popup's own buttons (Search) may sit outside its titled
+            # section, so the run reaches back to the popup's first field.
+            run = len(steps)
+            while (run > 0 and steps[run - 1].section in (label, "") and not steps[run - 1].condition
+                   and steps[run - 1].action in ("type", "choose", "click")):
+                run -= 1
+            start = next((index for index in range(run, len(steps)) if steps[index].section == label), len(steps))
+            searches, absorbed = [], []
+            for gone in steps[start:]:
+                absorbed.extend(gone.evidence)
+                if gone.action in ("type", "choose") and gone.value:
+                    searches.append(f"{gone.label} “{gone.value}”")
+            del steps[start:]
+            value = re.sub(r"^\d+ · ", "", value)  # the list's row number
+            opener = steps[-1] if steps else None
+            step = _Step("pick", screen, opener.section if opener else "", target, label, value, evidence=[*absorbed, event])
+            step.searches = searches
+            if opener and opener.action == "click" and not opener.condition and not opener.notes:
+                opener.notes.append(f"The {label} popup opens.")
+            steps.append(step)
+            continue
 
-    # Consignment application milestones from the captured events — the
-    # procedure's next stage after the UCR, in capture order.
-    consignment_records = [
-        (route, event) for route, event in records
-        if event.record_kind == "consignment"
-    ]
-    if consignment_records:
-        consignment_saved = next(
-            (event for _route, event in consignment_records if event.payload.get("result_status") == "saved"),
-            None,
-        )
-        consignment_submitted = [
-            event for _route, event in consignment_records if event.payload.get("result_status") == "submitted"
-        ]
-        app_no = next(
-            (event.payload.get("application_no") for _route, event in reversed(consignment_records) if event.payload.get("application_no")),
-            None,
-        )
+        action = {"select": "choose", "radio": "choose", "checkbox": "tick"}.get(kind)
+        if action is None and kind in ("input", "textarea", "search"):
+            action = "type"
+        if action is None or (action != "tick" and not value):
+            continue
+        existing = field_step(target, screen)
+        if existing is not None:
+            existing.value, existing.own_number = value, value in issued
+            existing.evidence.append(event)
+            continue
+        step = _Step(action, screen, section, target, label, value, evidence=[event])
+        step.own_number = action == "type" and value in issued
+        steps.append(step)
 
-        if consignment_saved is not None:
-            detail = _captured_consignment_detail(session)
-            proposals.append(_proposal(
-                "milestone:consignment-create", "consignment-application-create",
-                "Create the consignment application",
-                "Open the Consignment Document screen, link it to your submitted UCR, and complete every required tab before saving."
-                + (chr(10) + chr(10) + detail if detail else ""),
-                f"A consignment application draft exists with its application number issued{f' ({app_no})' if app_no else ''}.",
-                condition={
-                    "kind": "saved_record",
-                    "record_kind": "consignment",
-                    "required_status": "draft",
-                    "expected_fields": {},
-                },
-                evidence=[consignment_saved],
-            ))
-
-        if consignment_submitted:
-            proposals.append(_proposal(
-                "milestone:consignment-submit", "consignment-application-create",
-                "Submit the consignment application",
-                "Submit the completed consignment application. The simulator confirms the submission and issues the CD reference.",
-                "The consignment application is submitted.",
-                condition={
-                    "kind": "saved_record",
-                    "record_kind": "consignment",
-                    "required_status": "submitted",
-                    "expected_fields": {},
-                },
-                evidence=consignment_submitted,
-            ))
-
-    # MDA milestones from the captured events
-    mda_records = [
-        (route, event) for route, event in records
-        if event.record_kind == "mda"
-    ]
-    if mda_records:
-        mda_saved = next(
-            (event for _route, event in mda_records if event.payload.get("result_status") == "saved"),
-            None,
-        )
-        mda_submitted = [
-            event for _route, event in mda_records if event.payload.get("result_status") == "submitted"
-        ]
-        mda_no = next(
-            (event.payload.get("application_no") for _route, event in reversed(mda_records) if event.payload.get("application_no")),
-            None,
-        )
-
-        if mda_saved is not None:
-            detail = _captured_mda_detail(session)
-            proposals.append(_proposal(
-                "milestone:mda-create", "consignment-application-create",
-                f"Create the MDA request{f' ({mda_no})' if mda_no else ''}",
-                "On the consignment application, create the MDA request: choose the agency and application, link it to your consignment document, and save it."
-                + (chr(10) + chr(10) + detail if detail else ""),
-                f"The MDA request is saved with application number {mda_no or 'issued on save'}.",
-                condition={
-                    "kind": "saved_record",
-                    "record_kind": "mda",
-                    "required_status": "DR",
-                    "expected_fields": {},
-                },
-                evidence=[mda_saved],
-            ))
-
-        if mda_submitted:
-            # The condition matches what the simulator actually issued: IDF and
-            # GSA applications approve on submission; every other application
-            # lands on SU. The captured record's final status is the evidence.
-            from scenarios.models import MdaConsignmentRequest as _MdaRecord
-
-            submitted_record = _MdaRecord.all_objects.filter(demonstration_session=session).first()
-            required_status = submitted_record.status if submitted_record else "SU"
-            proposals.append(_proposal(
-                "milestone:mda-submit", "consignment-application-create",
-                "Submit the MDA request to obtain approval",
-                "Open the saved MDA request, complete the approval section, and submit it. For IDF and GSA applications the system approves automatically.",
-                f"The MDA request is submitted{' and approved' if required_status == 'AP' else ''}.",
-                condition={
-                    "kind": "saved_record",
-                    "record_kind": "mda",
-                    "required_status": required_status,
-                    "expected_fields": {},
-                },
-                evidence=mda_submitted,
-            ))
-
-    # BOE milestones from the captured events — the procedure's final stage.
-    boe_records = [
-        (route, event) for route, event in records
-        if event.record_kind == "boe"
-    ]
-    if boe_records:
-        boe_saved = next(
-            (event for _route, event in boe_records if event.payload.get("result_status") == "saved"),
-            None,
-        )
-        boe_submitted = [
-            event for _route, event in boe_records if event.payload.get("result_status") == "submitted"
-        ]
-        boe_no = next(
-            (event.payload.get("declaration_no") for _route, event in reversed(boe_records) if event.payload.get("declaration_no")),
-            None,
-        )
-
-        if boe_saved is not None:
-            detail = _captured_boe_detail(session)
-            proposals.append(_proposal(
-                "milestone:boe-create", "clearance-workspace",
-                "Create the BOE declaration",
-                "Open the Clearance workspace and create the BOE declaration by reusing your approved IDF, then save the draft."
-                + (chr(10) + chr(10) + detail if detail else ""),
-                "A BOE declaration draft exists with its job number issued.",
-                condition={
-                    "kind": "saved_record",
-                    "record_kind": "boe",
-                    "required_status": "draft",
-                    "expected_fields": {},
-                },
-                evidence=[boe_saved],
-            ))
-
-        if boe_submitted:
-            proposals.append(_proposal(
-                "milestone:boe-submit", "clearance-workspace",
-                "Submit the BOE declaration",
-                f"Complete the declaration's tabs and submit the BOE. The simulator issues the declaration number{f' ({boe_no})' if boe_no else ''}.",
-                "The BOE is submitted and a declaration number has been issued.",
-                condition={
-                    "kind": "saved_record",
-                    "record_kind": "boe",
-                    "required_status": "submitted",
-                    "expected_fields": {},
-                },
-                evidence=boe_submitted,
-            ))
-
-    # A visited ucr-detail screen stays captured evidence (it appears in the
-    # timeline and in the proposals' evidence lists) but generates no step:
-    # ``PracticalStep.screen`` is the bindable-screen registry, and the detail
-    # screen addresses a specific record, so a step cannot anchor to it.
-
-    return proposals
+    return [step.proposal() for step in steps]
 
 
 def capture_warnings(session):
-    """What the timeline cannot evidence, so the review can say so plainly.
+    """What the recording cannot check, said plainly in the review."""
+    if not session.events.filter(event_type__in=_RECORD_EVENTS).exists():
+        return ["Nothing was saved while recording, so no step checks a saved form. Record the save too if learners must save."]
+    return []
 
-    A recording that never saved proposes no practical step for the
-    procedure's record milestones; one that never submitted cannot propose
-    the submit step. Both are stated outright rather than left for the
-    instructor to discover in the generated lesson.
-    """
-    records = [
-        event
-        for event in session.events.order_by("sequence")
-        if event.event_type in ("record_created", "record_updated") and event.record_kind == PROPOSED_RECORD_KIND
-    ]
-    warnings = []
-    if not records:
-        return [
-            "No UCR save was captured — only screen-opening steps can be proposed. "
-            "Record the form save in the simulator to generate its practical steps."
-        ]
-    if not any(event.payload.get("result_status") == "submitted" for event in records):
-        warnings.append(
-            "Submission was not captured — the lesson cannot include the submit step. "
-            "Record the Submit action to capture the final UCR number."
-        )
-    return warnings
 
 
 def conversion_session(user, lesson, session_id):
@@ -740,7 +516,7 @@ def _validated_activities(session, activities):
 
 
 @transaction.atomic
-def apply_proposals(user, lesson, session_id, activities):
+def apply_proposals(user, lesson, session_id, activities, replace=False):
     """Create the selected steps and conditions on the draft lesson, once.
 
     The session row is locked for the whole transaction so two concurrent
@@ -761,11 +537,26 @@ def apply_proposals(user, lesson, session_id, activities):
     ).exists():
         raise DemonstrationError(
             "This recording has already been converted into lesson steps. "
-            "Edit the existing activities in the lesson editor instead.",
+            "Edit its steps in Review instead.",
             "already_converted",
             409,
         )
     validated = _validated_activities(session, activities)
+
+    if replace:
+        # Re-recording: the new steps take the place of the lesson's current
+        # ones. A step a practical workflow still uses is protected, and the
+        # whole application is refused rather than half-applied.
+        from django.db.models import ProtectedError
+
+        try:
+            lesson.practical_steps.all().delete()
+        except ProtectedError:
+            raise DemonstrationError(
+                "Some of this lesson's steps are used by a practical workflow, so they can't be replaced.",
+                "steps_protected",
+                409,
+            )
 
     created = []
     order = lesson.practical_steps.count()
@@ -774,6 +565,10 @@ def apply_proposals(user, lesson, session_id, activities):
         step.lesson = lesson
         step.key = _unique_slug(PracticalStep, "key", step.title or "Activity", lesson=lesson)
         step.order = order
+        step.section = proposal["section"][:160]
+        step.action = proposal["action"]
+        step.target = proposal["target"][:255]
+        step.value = proposal["value"]
         step.save()
         condition_spec = proposal["condition"] if with_condition else None
         if condition_spec:
@@ -822,3 +617,65 @@ def apply_proposals(user, lesson, session_id, activities):
         },
     )
     return created
+
+
+# --- Assessment versions (2026-12-03) -------------------------------------------
+
+
+def captured_values(session):
+    """What a stopped recording saved, for marking an assessment version.
+
+    For each record kind the session saved, the latest record's checkable
+    columns that hold a value: ``[{kind, label, status, status_label,
+    fields: [{field, label, value}]}]``. Only columns verification can compare
+    exactly are offered (``checkable_fields``); empty ones are left out.
+    """
+    from scenarios.bindings import checkable_fields
+    from scenarios.demonstration_ucr import demonstration_ucrs
+
+    found = []
+    for kind, (model, label) in VERIFY_RECORDS.items():
+        if kind == "ucr":
+            rows = demonstration_ucrs(session)
+        else:
+            rows = model.all_objects.filter(demonstration_session=session, owner=session.instructor)
+        record = rows.order_by("-created_at").first()
+        if record is None:
+            continue
+        statuses = dict(model._meta.get_field("status").choices)
+        fields = []
+        for name, column_label, _kind in checkable_fields(kind):
+            if not model._meta.get_field(name).editable:
+                # Numbers the system generates (a UCR's temp no) differ for
+                # every learner, so they can never be marked.
+                continue
+            value = getattr(record, name)
+            if value in (None, "") or value is False:
+                continue
+            fields.append({"field": name, "label": column_label[:1].upper() + column_label[1:], "value": value})
+        found.append({
+            "kind": kind,
+            "label": label[:1].upper() + label[1:],
+            "status": record.status,
+            "status_label": str(statuses.get(record.status, record.status)),
+            "fields": fields,
+        })
+    return found
+
+
+def version_checks(session, selected):
+    """The marking for an assessment version: each selected ``kind:field``
+    the recording saved, with the value read from the record itself (never
+    from the browser) and the status the record was saved with."""
+    checks = []
+    for record in captured_values(session):
+        for item in record["fields"]:
+            if f"{record['kind']}:{item['field']}" in selected:
+                checks.append({
+                    "record_kind": record["kind"],
+                    "required_status": record["status"],
+                    "field": item["field"],
+                    "label": f"{record['label']} · {item['label']}",
+                    "value": item["value"],
+                })
+    return checks

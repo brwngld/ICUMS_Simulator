@@ -9,13 +9,14 @@ Publication itself (the draft→published sweep and clone-to-draft) is Stage 4.
 """
 from django.contrib import messages
 from django.conf import settings
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.db.models import ProtectedError, Q
+from django.db.models import ProtectedError
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.text import slugify
 
 from core.admin_dashboard import render_student_page
@@ -25,14 +26,21 @@ from learning.rich_text import plain_text
 from onboarding.models import Programme, ProgrammeVersion
 from scenarios.bindings import VERIFY_RECORDS
 
-from . import demonstrations, journey_services
+from . import demonstrations, journey_services, updates
 from .forms import (
+    StudioStepForm,
     CourseCreateForm,
-    CourseEditForm,
+    CourseDetailsForm,
+    FinalQuestionForm,
+    FinalSettingsForm,
     KnowledgeCheckForm,
     LessonDetailsForm,
     MaterialUploadForm,
     ModuleForm,
+    NewCourseForm,
+    NewLessonForm,
+    OutlineModuleForm,
+    PanelAttachmentForm,
     ProgrammeCreateForm,
     StepForm,
     TheoryForm,
@@ -40,6 +48,12 @@ from .forms import (
 )
 from .journey_forms import DependencyForm, JourneyCreateForm, JourneyEditForm, RecordRoleForm
 from .models import (
+    AssessmentDocument,
+    AssessmentVersion,
+    FinalAssessment,
+    FinalAttempt,
+    FinalQuestion,
+    LessonAssessment,
     HybridCourse,
     HybridLesson,
     HybridModule,
@@ -69,7 +83,9 @@ STAGES = ("details", "theory", "activities", "review")
 
 #: Index POSTs that target neither create form, so both stay unbound and an
 #: error re-render never shows validation messages for the wrong form.
-_CARD_ACTIONS = ("publish_edition", "new_draft", "create_programme", "delete_programme")
+_CARD_ACTIONS = (
+    "publish_edition", "new_draft", "create_programme", "delete_programme", "new_course", "delete_course",
+)
 
 #: Removing a lesson cascades to its demonstration session, its events and the
 #: records scoped to it, so a lesson that is being recorded right now is not
@@ -189,6 +205,7 @@ def _check_card(check, post=None):
             post if post is not None and f"{prefix}-prompt" in post else None,
             instance=check,
             prefix=prefix,
+            label_suffix="",
         ),
     }
 
@@ -324,16 +341,148 @@ def _course_row(course):
     }
 
 
+def _course_home(programmes):
+    """The builder home page: one row per course, newest work first.
+
+    The course is the top level instructors see. Each row reads the course in
+    its programme's current edition (the open draft, else the latest
+    published one), so a course is listed once however many editions sit
+    behind it.
+    """
+    from hybrid.models import DemonstrationSession, LessonAttempt
+    from onboarding.models import Enrolment
+
+    rows = []
+    for programme in programmes:
+        edition = _current_edition(programme)
+        if edition is None:
+            continue
+        versions = list(programme.versions.all())
+        has_published = any(v.status == ProgrammeVersion.Status.PUBLISHED for v in versions)
+        learners = (
+            Enrolment.objects.filter(programme_version__in=versions, status=Enrolment.Status.ACTIVE)
+            .values("student").distinct().count()
+        )
+        courses = list(edition.hybrid_courses.all())
+        deletable_programme = (
+            len(courses) == 1
+            and not has_published
+            and not any(v.status == ProgrammeVersion.Status.RETIRED for v in versions)
+            and not Enrolment.objects.filter(programme_version__in=versions).exists()
+            and not DemonstrationSession.objects.filter(lesson__module__course__programme_version__in=versions).exists()
+            and not LessonAttempt.objects.filter(lesson__module__course__programme_version__in=versions).exists()
+        )
+        for course in courses:
+            rows.append(_course_home_row(course, edition, has_published, learners, deletable_programme))
+    next_row = next((row for row in rows if row["next_step"]), None)
+    return {"course_rows": rows, "next_course": next_row}
+
+
+def _course_home_row(course, edition, has_published, learners, can_delete):
+    """One course on the home page: counts, status, readiness and next step.
+
+    Readiness counts the parts an instructor finishes one by one: each module
+    (ready once it has a lesson) and each lesson (ready once nothing is
+    missing). The next step is the first thing still missing, in course order.
+    """
+    modules = list(course.hybrid_modules.order_by("order", "title"))
+    lessons = [lesson for module in modules for lesson in module.hybrid_lessons.all()]
+    # Finals count as parts too: each module's and the course's, where added.
+    final_rows = [
+        row for row in [_outline_final_row(getattr(module, "final", None)) for module in modules]
+        + [_outline_final_row(getattr(course, "final", None))] if row
+    ]
+    parts = len(modules) + len(lessons) + len(final_rows)
+    done = sum(1 for module in modules if module.hybrid_lessons.all()) + sum(
+        1 for lesson in lessons if not lesson_issues(lesson)
+    ) + sum(1 for row in final_rows if row["ready"])
+    if edition.status == ProgrammeVersion.Status.DRAFT and has_published:
+        status = ("changes", "Unpublished changes")
+    elif edition.status == ProgrammeVersion.Status.PUBLISHED:
+        status = ("published", "Published")
+    else:
+        status = ("draft", "Draft")
+    next_step = ""
+    if edition.status == ProgrammeVersion.Status.DRAFT:
+        if not modules:
+            next_step = "Add the first module"
+        else:
+            empty = next((module for module in modules if not module.hybrid_lessons.all()), None)
+            unfinished = next((lesson for lesson in lessons if lesson_issues(lesson)), None)
+            if unfinished is not None:
+                next_step = f"Finish the lesson “{unfinished.title}”"
+            elif empty is not None:
+                next_step = f"Add a lesson to “{empty.title}”"
+            elif any(not row["ready"] for row in final_rows):
+                unfinished_final = next(row for row in final_rows if not row["ready"])
+                next_step = f"Finish the {unfinished_final['label'].lower()}"
+            else:
+                next_step = "Ready to publish"
+    return {
+        "course": course,
+        "module_count": len(modules),
+        "lesson_count": len(lessons),
+        "learner_count": learners,
+        "status": status[0],
+        "status_label": status[1],
+        "parts": parts,
+        "done": done,
+        "percent": round(done * 100 / parts) if parts else 0,
+        "next_step": next_step,
+        "waiting": waiting_count(course),
+        "can_delete": can_delete,
+    }
+
+
+def _start_course(data):
+    """Create a course with the programme and draft edition that carry it."""
+    title = data["title"].strip()
+    programme = Programme.objects.create(
+        name=title,
+        code=_unique_slug(Programme, "code", title[:44]),
+        learning_track=Programme.Track.HYBRID,
+        description=data["description"],
+    )
+    version = _draft_version(programme)
+    return HybridCourse.objects.create(
+        programme_version=version,
+        code=_unique_slug(HybridCourse, "code", title, programme_version=version),
+        title=title,
+        description=data["description"],
+        order=1,
+    )
+
+
+def _delete_course_action(request, course_id):
+    """Delete a course that was never published and nobody has started.
+
+    A course is carried by its own programme, so this removes that programme
+    through the same guarded path; a legacy programme holding several courses
+    is refused rather than taking its other courses with it.
+    """
+    course = HybridCourse.objects.filter(
+        pk=course_id, programme_version__programme__learning_track=Programme.Track.HYBRID,
+    ).select_related("programme_version__programme").first()
+    if course is None:
+        messages.error(request, "That course no longer exists.")
+        return
+    programme = course.programme_version.programme
+    if HybridCourse.objects.filter(programme_version__programme=programme).exclude(code=course.code).exists():
+        messages.error(request, "This course shares its programme with other courses and cannot be deleted here.")
+        return
+    _delete_programme_action(request, programme.pk, label=f'Course "{course.title}"')
+
+
 @login_required
 @transaction.atomic
 def builder_index(request):
-    """The Theory & Practical programme dashboard, or one programme's page.
+    """The Theory & Practical builder home page, or one programme's page.
 
-    Without ``?programme=`` this is the approved landing (UI 1): summary
-    statistics, search, a Draft/Published filter, programme cards and the
-    New-programme dialog — the same ``ProgrammeCreateForm`` and
-    ``create_programme`` action as before. ``?programme=<pk>`` renders the
-    long-standing programme-scoped authoring page unchanged.
+    Without ``?programme=`` this is the course-first home page: the "Your next
+    step" banner, one row per course with its readiness, and the New course
+    dialog, which creates the course together with the programme and draft
+    edition that carry it. ``?programme=<pk>`` renders the long-standing
+    programme-scoped authoring page unchanged.
     """
     _require_instructor(request.user)
     programmes = (
@@ -359,26 +508,18 @@ def builder_index(request):
         form.fields["programme"].initial = selected.pk
         context["selected_programme"] = selected
     template_name = "hybrid/builder_programme.html" if selected is not None else "hybrid/builder_index.html"
-    # Landing context: search, status filter and summary statistics. The
-    # statistics count each programme's current edition — the open draft if one
-    # exists, otherwise its latest published edition — so a programme cloned
-    # into a new draft is never counted twice and retired editions never count.
-    query = (request.GET.get("q") or "").strip()
-    status_filter = request.GET.get("status") or ""
-    total_count = programmes.count()
-    visible = programmes
-    if query:
-        visible = visible.filter(Q(name__icontains=query) | Q(code__icontains=query))
-    if status_filter in {ProgrammeVersion.Status.DRAFT, ProgrammeVersion.Status.PUBLISHED}:
-        visible = visible.filter(versions__status=status_filter).distinct()
-    context.update(
-        query=query,
-        status_filter=status_filter,
-        total_count=total_count,
-        programme_rows=[_landing_row(p) for p in visible],
-        landing_stats=_landing_stats(programmes),
-    )
+    new_course_form = NewCourseForm(request.POST if action == "new_course" else None)
+    context.update(new_course_form=new_course_form, **_course_home(programmes))
     if request.method == "POST":
+        if action == "new_course":
+            if new_course_form.is_valid():
+                course = _start_course(new_course_form.cleaned_data)
+                messages.success(request, f"“{course.title}” is ready. Add its first module.")
+                return redirect("hybrid-course-edit", course_id=course.pk)
+            return render_student_page(request, template_name, context, status=400)
+        if action == "delete_course":
+            _delete_course_action(request, request.POST.get("course_id"))
+            return redirect("hybrid-builder")
         if action == "create_programme":
             if programme_form.is_valid():
                 programme = programme_form.save()
@@ -405,7 +546,7 @@ def builder_index(request):
     return render_student_page(request, template_name, context)
 
 
-def _publish_edition_action(request, version_id, programme=None):
+def _publish_edition_action(request, version_id, programme=None, course=None):
     """The publish_edition POST action, shared by the landing and workspace.
 
     Refuses anything that is not an open draft of the programme's track (or of
@@ -423,9 +564,22 @@ def _publish_edition_action(request, version_id, programme=None):
     if blockers:
         messages.error(request, "This edition is not ready to publish: " + " ".join(blockers))
     else:
+        had_live = updates.previous_version(version) is not None
         published, skipped = publish_edition(version)
+        # Learners on the earlier version move across with their work kept
+        # and are told what changed (2026-12-03).
+        moved = updates.bring_learners_across(version)
+        if course is not None:
+            if moved:
+                messages.success(request, f"Changes published. {moved} learner{'s' if moved != 1 else ''} moved to the new version and {'were' if moved != 1 else 'was'} told what changed.")
+            elif had_live:
+                messages.success(request, "Changes published.")
+            else:
+                messages.success(request, "Published. Learners can see the course now.")
+            return version
         note = f" {len(skipped)} unfinished course(s) stayed unpublished." if skipped else ""
-        messages.success(request, f"Edition v{version.version} published with {len(published)} course(s).{note}")
+        moved_note = f" {moved} learner(s) moved to it." if moved else ""
+        messages.success(request, f"Edition v{version.version} published with {len(published)} course(s).{note}{moved_note}")
     return version
 
 
@@ -511,7 +665,7 @@ def programme_detail(request, programme_id):
     return render_student_page(request, "hybrid/programme_detail.html", _workspace_context(request, programme, form))
 
 
-def _delete_programme_action(request, programme_id):
+def _delete_programme_action(request, programme_id, label=None):
     """Delete a programme whose editions are all drafts with no learner activity.
 
     Refuses if any version is published or retired, if any enrolment exists,
@@ -528,21 +682,22 @@ def _delete_programme_action(request, programme_id):
     if programme is None:
         messages.error(request, "No such hybrid programme.")
         return
+    noun = "course" if label else "programme"
     versions = list(programme.versions.all())
     published = [v for v in versions if v.status != ProgrammeVersion.Status.DRAFT]
     if published:
-        messages.error(request, "This programme has published or retired editions and cannot be deleted. Retire them first.")
+        messages.error(request, "This course has been published and cannot be deleted." if label else "This programme has published or retired editions and cannot be deleted. Retire them first.")
         return
     enrolments = Enrolment.objects.filter(programme_version__in=versions)
     if enrolments.exists():
-        messages.error(request, "This programme has learner enrolments and cannot be deleted.")
+        messages.error(request, f"This {noun} has learner enrolments and cannot be deleted.")
         return
     version_ids = [v.pk for v in versions]
     if DemonstrationSession.objects.filter(lesson__module__course__programme_version_id__in=version_ids).exists():
-        messages.error(request, "This programme has demonstration recordings and cannot be deleted. Discard them first.")
+        messages.error(request, f"This {noun} has demonstration recordings and cannot be deleted. Discard them first.")
         return
     if LessonAttempt.objects.filter(lesson__module__course__programme_version_id__in=version_ids).exists():
-        messages.error(request, "This programme has learner lesson attempts and cannot be deleted.")
+        messages.error(request, f"This {noun} has learner lesson attempts and cannot be deleted.")
         return
 
     name = programme.name
@@ -561,7 +716,7 @@ def _delete_programme_action(request, programme_id):
             course.delete()
         version.delete()
     programme.delete()
-    messages.success(request, f'Programme "{name}" deleted.')
+    messages.success(request, f"{label} deleted." if label else f'Programme "{name}" deleted.')
 
 
 def _workspace_context(request, programme, form):
@@ -622,20 +777,6 @@ def _edition_counts(version):
     return {"courses": len(courses), "modules": modules, "lessons": lessons}
 
 
-def _landing_row(programme):
-    """One card's data: every non-retired edition, newest first, with counts."""
-    editions = [
-        {"version": version.version, "status": version.status, **_edition_counts(version)}
-        for version in reversed(list(programme.versions.all()))
-        if version.status != ProgrammeVersion.Status.RETIRED
-    ]
-    can_delete = (
-        all(v.status == ProgrammeVersion.Status.DRAFT for v in programme.versions.all())
-        and not any(v.enrolments.exists() for v in programme.versions.all())
-    )
-    return {"programme": programme, "editions": editions, "can_delete": can_delete}
-
-
 def _current_edition(programme):
     """The edition the tiles count: the open draft, else the latest published.
 
@@ -647,18 +788,6 @@ def _current_edition(programme):
         return drafts[0]
     published = [v for v in programme.versions.all() if v.status == ProgrammeVersion.Status.PUBLISHED]
     return max(published, key=lambda v: v.version) if published else None
-
-
-def _landing_stats(programmes):
-    """Programme, course, module and lesson totals across current editions."""
-    totals = {"programmes": 0, "courses": 0, "modules": 0, "lessons": 0}
-    for programme in programmes:
-        totals["programmes"] += 1
-        edition = _current_edition(programme)
-        if edition is not None:
-            for key, value in _edition_counts(edition).items():
-                totals[key] += value
-    return totals
 
 
 def _ensure_draft_tracking(programme):
@@ -693,109 +822,368 @@ def _draft_lesson(lesson_id):
     )
 
 
+def _outline_course(course_id):
+    """The course the outline shows, or a redirect to its open draft.
+
+    A published course with an open draft redirects to the draft's copy, so
+    the instructor always lands on the version they are changing. Retired
+    editions are not shown."""
+    course = get_object_or_404(
+        HybridCourse.objects.select_related("programme_version__programme"),
+        pk=course_id,
+        programme_version__programme__learning_track=Programme.Track.HYBRID,
+        programme_version__status__in=(ProgrammeVersion.Status.DRAFT, ProgrammeVersion.Status.PUBLISHED),
+    )
+    version = course.programme_version
+    if version.status == ProgrammeVersion.Status.PUBLISHED:
+        draft = version.programme.versions.filter(status=ProgrammeVersion.Status.DRAFT).first()
+        if draft is not None:
+            copy = draft.hybrid_courses.filter(code=course.code).first()
+            if copy is not None:
+                return course, copy
+    return course, None
+
+
+def _outline_lesson_row(lesson):
+    is_practical = lesson.kind == HybridLesson.Kind.INTERACTIVE_PRACTICAL
+    issues = lesson_issues(lesson)
+    if is_practical:
+        steps = lesson.practical_steps.count()
+        meta = f"Theory + guided practical · {steps} step{'s' if steps != 1 else ''}"
+    else:
+        parts = ["Theory"]
+        materials = lesson.materials.count()
+        if materials:
+            parts.append(f"{materials} attachment{'s' if materials != 1 else ''}")
+        checks = lesson.knowledge_checks.count()
+        if checks:
+            parts.append(f"{checks} knowledge check{'s' if checks != 1 else ''}")
+        meta = " · ".join(parts)
+    return {"lesson": lesson, "is_practical": is_practical, "meta": meta, "issues": issues, "ready": not issues}
+
+
+def empty_module_exists(modules):
+    return any(not row["lessons"] for row in modules)
+
+
+def _outline_final_row(final):
+    """A module or course final as the outline lists it."""
+    if final is None:
+        return None
+    from .finals import final_label
+    from .publishing import final_issues
+
+    issues = final_issues(final)
+    versions = final.versions.count()
+    questions = final.questions.count()
+    parts = []
+    if versions:
+        parts.append(f"{versions} task version{'s' if versions != 1 else ''}")
+    if questions:
+        parts.append(f"{questions} question{'s' if questions != 1 else ''}")
+    parts.append(f"{final.time_limit_minutes} min · pass {final.pass_mark}%")
+    return {
+        "final": final, "label": final_label(final), "issues": issues, "ready": not issues,
+        "meta": " · ".join(parts),
+    }
+
+
+def _outline_context(request, course, editable, forms_in_play):
+    """Everything the course outline renders: header facts, the next step,
+    readiness, and each module with its lessons."""
+    from onboarding.models import Enrolment
+
+    version = course.programme_version
+    versions = list(version.programme.versions.all())
+    has_published = any(v.status == ProgrammeVersion.Status.PUBLISHED for v in versions)
+    learners = (
+        Enrolment.objects.filter(programme_version__in=versions, status=Enrolment.Status.ACTIVE)
+        .values("student").distinct().count()
+    )
+    summary = _course_home_row(course, version, has_published, learners, can_delete=False)
+    modules = []
+    for number, module in enumerate(course.hybrid_modules.order_by("order", "title"), start=1):
+        lessons = [_outline_lesson_row(lesson) for lesson in module.hybrid_lessons.order_by("order", "title")]
+        ready = sum(1 for row in lessons if row["ready"])
+        modules.append({
+            "module": module,
+            "number": number,
+            "final": _outline_final_row(getattr(module, "final", None)),
+            "lessons": lessons,
+            "ready": ready,
+            "to_finish": len(lessons) - ready,
+            "percent": round(ready * 100 / len(lessons)) if lessons else 0,
+        })
+    next_action = None
+    if editable:
+        if not modules:
+            next_action = {"kind": "dialog", "label": "Add a module", "href": "?new=module", "dialog": "module-dialog"}
+        else:
+            unfinished = next((row for m in modules for row in m["lessons"] if not row["ready"]), None)
+            empty = next((m for m in modules if not m["lessons"]), None)
+            unfinished_final = next(
+                (row for row in [m["final"] for m in modules] + [_outline_final_row(getattr(course, "final", None))]
+                 if row and not row["ready"]), None,
+            )
+            if unfinished is None and unfinished_final is not None and not empty_module_exists(modules):
+                next_action = {
+                    "kind": "link", "label": "Open the final",
+                    "href": reverse("hybrid-final-edit", args=[unfinished_final["final"].pk]),
+                }
+            elif unfinished is not None:
+                next_action = {
+                    "kind": "link", "label": "Open the lesson",
+                    "href": reverse("hybrid-lesson-edit", args=[unfinished["lesson"].pk]),
+                }
+            elif empty is not None:
+                next_action = {
+                    "kind": "dialog", "label": "Add a lesson", "dialog": "lesson-dialog",
+                    "href": f"?new=lesson&module={empty['module'].pk}", "module": empty["module"].pk,
+                }
+            else:
+                next_action = {"kind": "publish", "label": "Publish changes" if has_published else "Publish"}
+    lesson_module = request.GET.get("module") if request.GET.get("new") == "lesson" else None
+    return {
+        "course": course,
+        "version": version,
+        "editable": editable,
+        "summary": summary,
+        "has_published": has_published,
+        "modules": modules,
+        "course_final": _outline_final_row(getattr(course, "final", None)),
+        "next_action": next_action,
+        "blockers": course_blockers(course) if editable else [],
+        "lesson_module": forms_in_play.get("lesson_module") or lesson_module,
+        "rename_module": next(
+            (m["module"] for m in modules if request.GET.get("rename") == f"module-{m['module'].pk}"), None,
+        ),
+        "confirm_module": next(
+            (m["module"] for m in modules if request.GET.get("confirm") == f"module-{m['module'].pk}"), None,
+        ),
+        **forms_in_play,
+    }
+
+
+@login_required
+def course_publish(request, course_id):
+    """Publish changes to a live course (2026-12-03): what learners will see
+    changed, who moves to the new version and is told, and the button that
+    publishes. A course's first publish happens on the outline itself."""
+    _require_instructor(request.user)
+    course, draft_copy = _outline_course(course_id)
+    if draft_copy is not None:
+        return redirect("hybrid-course-publish", course_id=draft_copy.pk)
+    version = course.programme_version
+    if version.status != ProgrammeVersion.Status.DRAFT or updates.previous_version(version) is None:
+        return redirect("hybrid-course-edit", course_id=course.pk)
+    blockers = course_blockers(course)
+    if request.method == "POST":
+        if blockers:
+            messages.error(request, "This course is not ready to publish yet: " + " ".join(blockers))
+            return redirect("hybrid-course-edit", course_id=course.pk)
+        _publish_edition_action(request, version.pk, programme=version.programme, course=course)
+        return redirect("hybrid-course-edit", course_id=course.pk)
+    changes = updates.pending_changes(course)
+    new = sum(1 for item in changes if item["change"] == "new")
+    return render_student_page(request, "hybrid/course_publish.html", {
+        "course": course,
+        "changes": changes,
+        "new_count": new,
+        "updated_count": len(changes) - new,
+        "redo_count": sum(1 for item in changes if item["practical"]),
+        "learners": updates.learners_to_move(version).values("student").distinct().count(),
+        "blockers": blockers,
+    })
+
+
+def _course_links(lesson):
+    """Courses a Theory lesson's reading can link to, with the learner URL
+    each opens: live theory programmes and published Theory & Practical
+    courses other than this lesson's own."""
+    links = []
+    for programme in Programme.objects.filter(learning_track=Programme.Track.THEORY, is_active=True).order_by("name"):
+        links.append({"title": programme.name, "group": "Theory courses", "url": f"{reverse('roadmap')}?programme={programme.code}"})
+    own = lesson.module.course.programme_version.programme_id
+    published = (
+        HybridCourse.objects.filter(
+            is_published=True,
+            programme_version__status=ProgrammeVersion.Status.PUBLISHED,
+            programme_version__programme__is_active=True,
+        )
+        .exclude(programme_version__programme_id=own)
+        .select_related("programme_version__programme")
+        .order_by("title")
+    )
+    seen = set()
+    for course in published:
+        programme = course.programme_version.programme
+        if programme.pk in seen:
+            continue
+        seen.add(programme.pk)
+        links.append({
+            "title": course.title, "group": "Theory & Practical courses",
+            "url": f"{reverse('hybrid-roadmap')}?programme={programme.code}",
+        })
+    return links
+
+
 @login_required
 @transaction.atomic
 def course_edit(request, course_id):
+    """The course outline: modules and their lessons on one page.
+
+    Modules fold open like a checklist; each lesson shows its type and
+    whether anything is still missing. The "Your next step" banner names the
+    one thing to do next. Lessons are added, moved and removed here, modules
+    are added, renamed, moved and removed here, and the course is published
+    from here.
+
+    A published course is shown read-only with a "Make changes" button,
+    which opens a draft copy behind the scenes (the learner-facing version is
+    untouched until the changes are published).
+    """
     _require_instructor(request.user)
-    course = _draft_course(course_id)
-    modules = list(course.hybrid_modules.order_by("order", "title"))
-    form = CourseEditForm(initial={"title": course.title, "description": course.description})
-    module_form = ModuleForm()
-    journey_form = JourneyCreateForm()
+    course, draft_copy = _outline_course(course_id)
+    if draft_copy is not None:
+        return redirect("hybrid-course-edit", course_id=draft_copy.pk)
+    version = course.programme_version
+    editable = version.status == ProgrammeVersion.Status.DRAFT
+    forms_in_play = {
+        "module_form": OutlineModuleForm(auto_id="module_%s"),
+        "lesson_form": NewLessonForm(auto_id="lesson_%s"),
+        "details_form": CourseDetailsForm(
+            initial={"title": course.title, "description": course.description}, auto_id="details_%s",
+        ),
+        "rename_form": None,
+    }
 
     def _render(status=200):
-        return render_student_page(request, "hybrid/course_detail.html", {
-            "course": course,
-            "form": form,
-            "modules": modules,
-            "module_form": module_form,
-            "journey_form": journey_form,
-            "journeys": [
-                {
-                    "journey": journey,
-                    "issue_count": len(journey_services.structural_issues(journey))
-                    + len(journey_services.unbound_condition_issues(journey)),
-                }
-                for journey in course.practical_journeys.order_by("order", "title")
-            ],
-            "lesson_count": sum(module.hybrid_lessons.count() for module in modules),
-            "blockers": course_blockers(course),
-            # ?confirm=module-<pk> opens that module's removal confirmation
-            # without JavaScript; with JavaScript the Remove control opens the
-            # same dialog directly.
-            "confirm_module": next(
-                (module for module in modules if request.GET.get("confirm") == f"module-{module.pk}"), None,
-            ),
-        }, status=status)
+        context = _outline_context(request, course, editable, forms_in_play)
+        return render_student_page(request, "hybrid/course_detail.html", context, status=status)
 
-    if request.method == "POST":
-        action = request.POST.get("action")
-        if action == "create_journey":
-            # The same form and service the journey organizer uses, so the
-            # course page is a shortcut to the workflow rather than a second one.
-            journey_form = JourneyCreateForm(request.POST)
-            if journey_form.is_valid():
-                try:
-                    journey = journey_services.create_journey(
-                        course.programme_version,
-                        course,
-                        title=journey_form.cleaned_data["title"],
-                        description=journey_form.cleaned_data["description"],
-                        start_mode=journey_form.cleaned_data["start_mode"],
-                    )
-                except (PermissionDenied, ValidationError) as error:
-                    messages.error(request, _error_text(error))
-                else:
-                    messages.success(request, "Journey created.")
-                    return redirect("hybrid-journey-detail", journey_id=journey.pk)
-            else:
-                messages.error(request, "The journey needs a title.")
-            return redirect("hybrid-course-edit", course_id=course.pk)
-        if action == "create_module":
-            module_form = ModuleForm(request.POST)
-            if module_form.is_valid():
-                HybridModule.objects.create(
-                    course=course,
-                    code=_unique_slug(HybridModule, "code", module_form.cleaned_data["title"], course=course),
-                    title=module_form.cleaned_data["title"],
-                    description=module_form.cleaned_data["description"],
-                    order=course.hybrid_modules.count() + 1,
-                )
-                messages.success(request, "Module created.")
-                return redirect("hybrid-course-edit", course_id=course.pk)
-            # The Add-module dialog reopens with the errors and entered values.
-            return _render(status=400)
-        if action == "move_module":
-            module = get_object_or_404(HybridModule, pk=request.POST.get("module_id"), course=course)
-            _move(
-                HybridModule.objects.filter(course=course).order_by("order", "title"),
-                module,
-                request.POST.get("direction"),
-            )
-            return redirect("hybrid-course-edit", course_id=course.pk)
-        if action == "delete_module":
-            module = get_object_or_404(HybridModule, pk=request.POST.get("module_id"), course=course)
-            if demonstrations.lesson_is_recording(module.hybrid_lessons.values_list("id", flat=True)):
-                messages.error(request, MODULE_RECORDING_IN_USE)
-                return redirect("hybrid-course-edit", course_id=course.pk)
-            try:
-                module.delete()
-                messages.success(request, "Module removed.")
-            except ProtectedError:
-                messages.error(request, "This module still has lessons. Remove its lessons first.")
-            return redirect("hybrid-course-edit", course_id=course.pk)
+    def _back():
+        return redirect("hybrid-course-edit", course_id=course.pk)
 
-        form = CourseEditForm(request.POST)
+    if request.method != "POST":
+        return _render()
+    action = request.POST.get("action")
+
+    if not editable:
+        if action == "start_changes":
+            draft = clone_to_draft(version)
+            copy = draft.hybrid_courses.get(code=course.code)
+            messages.success(request, "You can change the course now. Learners keep the published version until you publish your changes.")
+            return redirect("hybrid-course-edit", course_id=copy.pk)
+        raise Http404("This course is published. Choose Make changes first.")
+
+    if action == "publish":
+        blockers = course_blockers(course)
+        if blockers:
+            messages.error(request, "This course is not ready to publish yet: " + " ".join(blockers))
+            return _back()
+        _publish_edition_action(request, version.pk, programme=version.programme, course=course)
+        return _back()
+    if action == "update_course":
+        form = CourseDetailsForm(request.POST, auto_id="details_%s")
+        forms_in_play["details_form"] = form
         if form.is_valid():
             course.title = form.cleaned_data["title"]
             course.description = form.cleaned_data["description"]
             course.save(update_fields=("title", "description"))
-            messages.success(request, "Course updated.")
-            return redirect("hybrid-course-edit", course_id=course.pk)
-    else:
-        form = CourseEditForm(initial={"title": course.title, "description": course.description})
-
-    return _render()
+            messages.success(request, "Course details saved.")
+            return _back()
+        return _render(status=400)
+    if action == "create_module":
+        form = OutlineModuleForm(request.POST, auto_id="module_%s")
+        forms_in_play["module_form"] = form
+        if form.is_valid():
+            HybridModule.objects.create(
+                course=course,
+                code=_unique_slug(HybridModule, "code", form.cleaned_data["title"], course=course),
+                title=form.cleaned_data["title"],
+                description=form.cleaned_data["description"],
+                order=course.hybrid_modules.count() + 1,
+            )
+            messages.success(request, "Module added.")
+            return _back()
+        return _render(status=400)
+    if action == "rename_module":
+        module = get_object_or_404(HybridModule, pk=request.POST.get("module_id"), course=course)
+        form = OutlineModuleForm(request.POST, auto_id="rename_%s")
+        if form.is_valid():
+            module.title = form.cleaned_data["title"]
+            module.description = form.cleaned_data["description"]
+            module.save(update_fields=("title", "description"))
+            messages.success(request, "Module renamed.")
+            return _back()
+        forms_in_play["rename_form"] = form
+        forms_in_play["rename_target"] = module
+        return _render(status=400)
+    if action == "move_module":
+        module = get_object_or_404(HybridModule, pk=request.POST.get("module_id"), course=course)
+        _move(
+            HybridModule.objects.filter(course=course).order_by("order", "title"),
+            module,
+            request.POST.get("direction"),
+        )
+        return _back()
+    if action == "delete_module":
+        module = get_object_or_404(HybridModule, pk=request.POST.get("module_id"), course=course)
+        if demonstrations.lesson_is_recording(module.hybrid_lessons.values_list("id", flat=True)):
+            messages.error(request, MODULE_RECORDING_IN_USE)
+            return _back()
+        try:
+            module.delete()
+            messages.success(request, "Module removed.")
+        except ProtectedError:
+            messages.error(request, "This module still has lessons. Remove its lessons first.")
+        return _back()
+    if action == "add_module_final":
+        module = get_object_or_404(HybridModule, pk=request.POST.get("module_id"), course=course)
+        final, _created = FinalAssessment.objects.get_or_create(
+            module=module, defaults={"kind": FinalAssessment.Kind.MODULE},
+        )
+        return redirect("hybrid-final-edit", final_id=final.pk)
+    if action == "add_course_final":
+        final, _created = FinalAssessment.objects.get_or_create(
+            course=course, defaults={
+                "kind": FinalAssessment.Kind.COURSE, "time_limit_minutes": 180, "pass_mark": 80, "max_attempts": 3,
+            },
+        )
+        return redirect("hybrid-final-edit", final_id=final.pk)
+    if action == "create_lesson":
+        module = get_object_or_404(HybridModule, pk=request.POST.get("module_id"), course=course)
+        form = NewLessonForm(request.POST, auto_id="lesson_%s")
+        if form.is_valid():
+            lesson = HybridLesson.objects.create(
+                module=module,
+                slug=_unique_slug(HybridLesson, "slug", form.cleaned_data["title"], module=module),
+                title=form.cleaned_data["title"],
+                kind=form.cleaned_data["kind"],
+                order=module.hybrid_lessons.count() + 1,
+            )
+            messages.success(request, "Lesson added. Write its reading next.")
+            return redirect("hybrid-lesson-edit", lesson_id=lesson.pk)
+        forms_in_play["lesson_form"] = form
+        forms_in_play["lesson_module"] = str(module.pk)
+        return _render(status=400)
+    if action in ("move_lesson", "delete_lesson"):
+        lesson = get_object_or_404(HybridLesson, pk=request.POST.get("lesson_id"), module__course=course)
+        if action == "move_lesson":
+            _move(
+                HybridLesson.objects.filter(module=lesson.module).order_by("order", "title"),
+                lesson,
+                request.POST.get("direction"),
+            )
+            return _back()
+        if demonstrations.lesson_is_recording([lesson.pk]):
+            messages.error(request, LESSON_RECORDING_IN_USE)
+            return _back()
+        lesson.delete()
+        _renumber(HybridLesson.objects.filter(module=lesson.module).order_by("order", "title"))
+        messages.success(request, "Lesson removed.")
+        return _back()
+    return _back()
 
 
 @login_required
@@ -901,41 +1289,264 @@ def module_edit(request, module_id):
 @login_required
 @transaction.atomic
 def lesson_demonstration_studio(request, lesson_id):
-    """Stage 1 Instructor Demonstration Studio for one draft lesson.
+    """The Demonstration Studio for one Theory + guided practical lesson
+    (approved style 2026-12-03): Record → Review → Done on one page.
 
-    Renders the approved client-side demonstration prototype scoped to this
-    lesson. Recording is simulated in the browser only: nothing here writes
-    demonstrations, captured actions or any backend state. Draft-scoped like
-    the rest of the instructor builder."""
+    Record: the instructor works in the simulator while the studio records.
+    Review: a stopped recording's proposed steps are added to the lesson, and
+    every saved step's wording is edited here (name, what the learner does,
+    what they see when it is done, hint); steps move and are removed here too.
+    Done: what the lesson still needs, and the way back to the course.
+    """
     _require_instructor(request.user)
     lesson = _draft_lesson(lesson_id)
-    if request.method != "GET":
-        return HttpResponse(status=405)
     if lesson.kind == HybridLesson.Kind.GUIDED_MATERIAL_STUDY:
-        # A Guided Material Study lesson has no simulator walkthrough to
-        # record, so the studio only explains where its content is written —
-        # the prototype's guided explanation, served from the real route.
-        return render_student_page(request, "hybrid/demonstration_studio.html", {
-            "title": f"Demonstration Studio · {lesson.title}",
-            "lesson": lesson,
-            "guided_gate": True,
-        })
-    context = {
-        "title": f"Demonstration Studio · {lesson.title}",
-        "lesson": lesson,
-        "step_count": lesson.practical_steps.count(),
-        "course_title": lesson.module.course.title,
-        # Development-only UI 4 proof.  The frame safety middleware makes
-        # instructor iframe traffic read-only and route-allowlisted before a
-        # simulator view can run.  Production receives no frame URL.
-        "simulator_frame_url": reverse("simulator-portal") if settings.DEBUG else "",
-        # Stage 1B: when the flag is on, the studio's controls drive the real
-        # lifecycle endpoints and the timeline lists the recorded events. Off,
-        # the page keeps its original client-side behaviour untouched.
-        "demonstration_recording": demonstrations.recording_enabled(),
-    }
-    return render_student_page(request, "hybrid/demonstration_studio.html", context)
+        # A Theory lesson has nothing to record: its page is the lesson editor.
+        return redirect("hybrid-lesson-edit", lesson.pk)
+    version_id = request.POST.get("version") or request.GET.get("version")
+    if version_id:
+        version = get_object_or_404(AssessmentVersion, pk=version_id, assessment__lesson=lesson)
+        return _version_studio(request, lesson, version)
+    studio_url = reverse("hybrid-lesson-demonstration-studio", args=[lesson.pk])
+    steps = list(lesson.practical_steps.order_by("order", "id"))
+    forms_by_step = {step.pk: StudioStepForm(instance=step, prefix=f"step-{step.pk}") for step in steps}
+    status = 200
+    if request.method == "POST":
+        action = request.POST.get("action")
+        step = get_object_or_404(PracticalStep, pk=request.POST.get("step_id"), lesson=lesson)
+        if action == "save_step":
+            form = StudioStepForm(request.POST, instance=step, prefix=f"step-{step.pk}")
+            if form.is_valid():
+                form.save()
+                messages.success(request, f"Step {steps.index(step) + 1} saved.")
+                return redirect(f"{studio_url}?stage=review#step-{step.pk}")
+            forms_by_step[step.pk] = form
+            messages.error(request, f"Step {steps.index(step) + 1} was not saved. Check the highlighted fields.")
+            status = 400
+        elif action == "move_step":
+            _move(PracticalStep.objects.filter(lesson=lesson).order_by("order", "id"), step, request.POST.get("direction"))
+            return redirect(f"{studio_url}?stage=review#step-{step.pk}")
+        elif action == "delete_step":
+            try:
+                step.delete()
+            except ProtectedError:
+                messages.error(request, f"“{step.title}” is used by a practical workflow, so it can't be removed here.")
+            else:
+                _renumber(PracticalStep.objects.filter(lesson=lesson).order_by("order", "id"))
+                messages.success(request, "Step removed.")
+            return redirect(f"{studio_url}?stage=review")
+        else:
+            return HttpResponse(status=400)
+    elif request.method != "GET":
+        return HttpResponse(status=405)
 
+    stage = request.GET.get("stage")
+    if status == 400:
+        stage = "review"
+    if stage not in ("record", "review", "done"):
+        stage = "review" if steps else "record"
+    modules = list(lesson.module.course.hybrid_modules.order_by("order", "title").values_list("pk", flat=True))
+    step_cards = []
+    for number, step in enumerate(steps, start=1):
+        form = forms_by_step[step.pk]
+        step_cards.append({
+            "step": step,
+            "number": number,
+            "first": number == 1,
+            "last": number == len(steps),
+            "form": form,
+            "open": form.is_bound,
+            "screen": _screen_label(step.screen),
+            "checks": [condition.describe() for condition in step.conditions.order_by("order", "id")
+                       if condition.kind != VerificationCondition.Kind.SAVED_RECORD or condition.record_kind in VERIFY_RECORDS],
+        })
+    # Steps follow the simulator page by page: consecutive steps on one
+    # screen and form section are one foldable group ("Create UCR › Exporter").
+    step_groups = []
+    for card in step_cards:
+        step = card["step"]
+        key = (step.screen, step.section)
+        if not step_groups or step_groups[-1]["key"] != key:
+            label = card["screen"] or "Simulator"
+            step_groups.append({"key": key, "label": f"{label} › {step.section}" if step.section else label, "cards": []})
+        step_groups[-1]["cards"].append(card)
+    for group in step_groups:
+        group["open"] = any(card["open"] for card in group["cards"])
+    return render_student_page(request, "hybrid/demonstration_studio.html", {
+        "title": f"Studio · {lesson.title}",
+        "lesson": lesson,
+        "module_number": modules.index(lesson.module_id) + 1,
+        "stage": stage,
+        "step_cards": step_cards,
+        "step_groups": step_groups,
+        "issues": lesson_issues(lesson),
+        "step_issues": [issue for issue in lesson_issues(lesson) if issue.startswith("Step ")],
+        "has_summary": bool(lesson.summary.strip()),
+        "has_theory": bool(plain_text(lesson.theory).strip()),
+        # The simulator is framed in development only: the frame safety
+        # middleware keeps instructor frame traffic read-only there.
+        "simulator_frame_url": reverse("simulator-portal") if settings.DEBUG else "",
+        "demonstration_recording": demonstrations.recording_enabled(),
+    }, status=status)
+
+
+#: Assessment set-up on a Theory + guided practical lesson (2026-12-03).
+_ASSESSMENT_ACTIONS = ("add_assessment", "delete_assessment", "set_time_limit", "add_version", "delete_version")
+
+
+def _assessment_rows(lesson):
+    rows = []
+    for assessment in lesson.assessments.order_by("order", "id").prefetch_related("versions__documents"):
+        versions = []
+        for number, version in enumerate(assessment.versions.all(), start=1):
+            versions.append({
+                "version": version,
+                "number": number,
+                "issues": version.issues(),
+                "checks": len(version.checks or []),
+                "documents": len(version.documents.all()),
+            })
+        rows.append({"assessment": assessment, "versions": versions})
+    return rows
+
+
+def _assessment_action(request, lesson, action):
+    """Add or remove an assessment or a version, or change a time limit.
+    A new version opens straight in the studio, ready to record."""
+    editor = reverse("hybrid-lesson-edit", args=[lesson.pk]) + "#assessments"
+    if action == "add_assessment":
+        LessonAssessment.objects.create(lesson=lesson, order=lesson.assessments.count() + 1)
+        return redirect(editor)
+    assessment = get_object_or_404(LessonAssessment, pk=request.POST.get("assessment_id"), lesson=lesson)
+    if action == "delete_assessment":
+        assessment.delete()
+        _renumber(LessonAssessment.objects.filter(lesson=lesson).order_by("order", "id"))
+        messages.success(request, "Assessment removed.")
+        return redirect(editor)
+    if action == "set_time_limit":
+        raw = request.POST.get("time_limit_minutes", "")
+        if not raw.isdigit() or not 5 <= int(raw) <= 300:
+            messages.error(request, "Choose a time limit between 5 and 300 minutes.")
+            return redirect(editor)
+        assessment.time_limit_minutes = int(raw)
+        assessment.save(update_fields=("time_limit_minutes",))
+        messages.success(request, f"Assessment {assessment.order} time limit saved.")
+        return redirect(editor)
+    if action == "add_version":
+        version = AssessmentVersion.objects.create(assessment=assessment, order=assessment.versions.count() + 1)
+        return redirect(reverse("hybrid-lesson-demonstration-studio", args=[lesson.pk]) + f"?version={version.pk}&stage=record")
+    version = get_object_or_404(AssessmentVersion, pk=request.POST.get("version_id"), assessment=assessment)
+    version.delete()
+    _renumber(AssessmentVersion.objects.filter(assessment=assessment).order_by("order", "id"))
+    messages.success(request, "Version removed.")
+    return redirect(editor)
+
+
+def _version_studio(request, lesson, version, final=None):
+    """The studio for one assessment version (2026-12-03): Record the task
+    once with the values learners must enter; Review the task wording, the
+    learner documents and which saved values are marked; Done.
+
+    A module or course final's task version uses the same page; its
+    recording is held by a lesson of the module or course (``lesson``)."""
+    from . import conversion
+
+    if final is not None:
+        url = reverse("hybrid-final-studio", args=[final.pk]) + f"?version={version.pk}"
+    else:
+        url = reverse("hybrid-lesson-demonstration-studio", args=[lesson.pk]) + f"?version={version.pk}"
+    status = 200
+    upload_form = PanelAttachmentForm(label_suffix="")
+    if request.method == "POST":
+        action = request.POST.get("action")
+        if action == "save_task":
+            version.task = request.POST.get("task", "").strip()
+            version.save(update_fields=("task",))
+            messages.success(request, "Task saved.")
+            return redirect(url + "&stage=review")
+        if action == "add_document":
+            upload_form = PanelAttachmentForm(request.POST, request.FILES, label_suffix="")
+            if upload_form.is_valid():
+                AssessmentDocument.objects.create(
+                    version=version, file=upload_form.cleaned_data["file"], order=version.documents.count() + 1,
+                )
+                messages.success(request, "Document added.")
+                return redirect(url + "&stage=review")
+            status = 400
+        elif action == "delete_document":
+            get_object_or_404(AssessmentDocument, pk=request.POST.get("document_id"), version=version).delete()
+            _renumber(AssessmentDocument.objects.filter(version=version).order_by("order", "id"))
+            messages.success(request, "Document removed.")
+            return redirect(url + "&stage=review")
+        elif action == "save_checks":
+            try:
+                session = conversion.conversion_session(request.user, lesson, request.POST.get("session_id"))
+            except (demonstrations.DemonstrationError, ValidationError):
+                messages.error(request, "That recording can't be used any more. Record the task again.")
+                return redirect(url + "&stage=record")
+            checks = conversion.version_checks(session, set(request.POST.getlist("check")))
+            if not checks:
+                messages.error(request, "Tick at least one value to mark.")
+                return redirect(url + "&stage=review")
+            version.checks = checks
+            version.recorded_at = timezone.now()
+            version.save(update_fields=("checks", "recorded_at"))
+            messages.success(request, f"{len(checks)} value{'s' if len(checks) != 1 else ''} will be marked.")
+            return redirect(url + "&stage=review")
+        elif status == 200:
+            return HttpResponse(status=400)
+    elif request.method != "GET":
+        return HttpResponse(status=405)
+
+    stage = request.GET.get("stage")
+    if status == 400:
+        stage = "review"
+    if stage not in ("record", "review", "done"):
+        stage = "review" if version.checks else "record"
+    modules = list(lesson.module.course.hybrid_modules.order_by("order", "title").values_list("pk", flat=True))
+    owner = final if final is not None else version.assessment
+    number = list(owner.versions.order_by("order", "id").values_list("pk", flat=True)).index(version.pk) + 1
+    if final is not None:
+        from .finals import final_label
+
+        name = final_label(final)
+        place = {
+            "version_eyebrow": f"Studio · {name} · Task version {number}",
+            "version_heading": f"{name}: task version {number}",
+            "version_back_url": reverse("hybrid-final-edit", args=[final.pk]) + "#task",
+            "version_back_label": name,
+        }
+    else:
+        place = {
+            "version_eyebrow": f"Studio · Assessment {version.assessment.order} · Version {number}",
+            "version_heading": f"{lesson.title}: Assessment {version.assessment.order}, version {number}",
+            "version_back_url": reverse("hybrid-lesson-edit", args=[lesson.pk]) + "#assessments",
+            "version_back_label": lesson.title,
+        }
+    return render_student_page(request, "hybrid/demonstration_studio.html", {
+        **place,
+        "title": place["version_eyebrow"],
+        "lesson": lesson,
+        "module_number": modules.index(lesson.module_id) + 1,
+        "stage": stage,
+        "version": version,
+        "version_number": number,
+        "version_issues": version.issues(),
+        "marked": [
+            {"label": check["label"], "value": "Yes" if check["value"] is True else check["value"]}
+            for check in version.checks
+        ],
+        "documents": list(version.documents.order_by("order", "id")),
+        "upload_form": upload_form,
+        "simulator_frame_url": reverse("simulator-portal") if settings.DEBUG else "",
+        "demonstration_recording": demonstrations.recording_enabled(),
+    }, status=status)
+
+
+def _screen_label(route):
+    from .conversion import _screen_label as label
+
+    return label(route) if route else ""
 
 def lesson_edit(request, lesson_id):
     """The four-stage lesson editor: Lesson Details, Theory & Guidance,
@@ -960,8 +1571,8 @@ def lesson_edit(request, lesson_id):
     # Only a lesson POST carries the lesson's own fields; binding the details
     # and theory forms to any other action would light up errors nobody typed.
     lesson_data = request.POST if action == "save_lesson" else None
-    lesson_form = LessonDetailsForm(lesson_data, initial={"title": lesson.title, "summary": lesson.summary})
-    theory_form = TheoryForm(lesson_data, body=lesson.theory)
+    lesson_form = LessonDetailsForm(lesson_data, initial={"title": lesson.title, "summary": lesson.summary}, label_suffix="")
+    theory_form = TheoryForm(lesson_data, body=lesson.theory, label_suffix="")
     cards = {step.pk: _activity_card(step) for step in steps}
     check_cards = {check.pk: _check_card(check) for check in checks}
     status = 200
@@ -1006,7 +1617,7 @@ def lesson_edit(request, lesson_id):
             )
             return redirect(_editor_url(lesson, "activities"))
         if action == "add_material":
-            upload = MaterialUploadForm(request.POST, request.FILES)
+            upload = (PanelAttachmentForm if is_guided else MaterialUploadForm)(request.POST, request.FILES)
             if upload.is_valid():
                 LessonMaterial.objects.create(
                     lesson=lesson,
@@ -1119,33 +1730,44 @@ def lesson_edit(request, lesson_id):
             cards[step.pk] = card
             messages.error(request, f'“{step.title}” was not saved — check the highlighted fields.')
             status = 400
+        if action in _ASSESSMENT_ACTIONS:
+            if is_guided:
+                return HttpResponse(status=400)
+            return _assessment_action(request, lesson, action)
         if action == "save_lesson":
-            if lesson_form.is_valid() and theory_form.is_valid():
+            side_panel = request.POST.get("side_panel", lesson.side_panel)
+            if lesson_form.is_valid() and theory_form.is_valid() and side_panel in HybridLesson.SidePanel.values:
                 lesson.title = lesson_form.cleaned_data["title"]
                 lesson.summary = lesson_form.cleaned_data["summary"]
                 lesson.theory = theory_form.cleaned_data["body"]
-                lesson.save(update_fields=("title", "summary", "theory"))
+                lesson.side_panel = side_panel
+                lesson.save(update_fields=("title", "summary", "theory", "side_panel"))
                 messages.success(request, "Lesson updated.")
                 return redirect(_editor_url(lesson, _lesson_stage(request)))
             messages.error(request, "Check the highlighted fields — nothing was saved.")
             status = 400
 
+    # Both lesson types share one editor page (approved 2026-12-03): the
+    # practical lesson swaps the attachment and question cards for its
+    # recorded steps and the way into the Demonstration Studio.
     return render_student_page(request, "hybrid/lesson_editor.html", {
+        "is_practical": not is_guided,
+        "steps": steps,
+        "assessments": _assessment_rows(lesson),
+        "step_issues": [issue for issue in lesson_issues(lesson) if issue.startswith("Step ")],
+        "assessment_issues": [issue for issue in lesson_issues(lesson) if issue.startswith("Assessment ")],
         "lesson": lesson,
         "lesson_form": lesson_form,
         "theory_form": theory_form,
-        "activity_cards": [cards[step.pk] for step in steps],
-        "step_count": len(steps),
-        "is_guided": is_guided,
         "materials": list(lesson.materials.order_by("order", "id")),
         "check_cards": [check_cards[check.pk] for check in checks],
-        "guided_item_count": lesson.materials.count() + len(checks),
-        "course_journeys": list(lesson.module.course.practical_journeys.order_by("order", "title")),
         "has_theory": bool(plain_text(lesson.theory).strip()),
         "issues": lesson_issues(lesson),
-        "binding_rows": _unbound_record_checks(lesson),
-        "course_blockers_list": edition_blockers(lesson.module.course.programme_version),
-        "active_tab": _lesson_stage(request),
+        "module_number": list(
+            lesson.module.course.hybrid_modules.order_by("order", "title").values_list("pk", flat=True)
+        ).index(lesson.module_id) + 1,
+        "course_links": _course_links(lesson),
+        "side_panels": HybridLesson.SidePanel,
     }, status=status)
 
 
@@ -1163,6 +1785,12 @@ def lesson_preview(request, lesson_id):
         HybridLesson.objects.select_related("module__course__programme_version__programme"),
         pk=lesson_id,
     )
+    if lesson.kind == HybridLesson.Kind.GUIDED_MATERIAL_STUDY:
+        from .views import theory_lesson_context
+
+        context = theory_lesson_context(lesson)
+        context["preview_mode"] = True
+        return render_student_page(request, "hybrid/theory_workspace.html", context)
     context = lesson_workspace_context(lesson)
     context["preview_mode"] = True
     return render_student_page(request, "hybrid/workspace.html", context)
@@ -1379,3 +2007,294 @@ def journey_detail(request, journey_id):
         return redirect("hybrid-journey-detail", journey_id=journey.pk)
 
     return render_student_page(request, "hybrid/journey_detail.html", context)
+
+
+# --- Module and course finals (2026-12-03) -----------------------------------------
+
+
+def _draft_final(final_id):
+    final = get_object_or_404(
+        FinalAssessment.objects.select_related("module__course__programme_version", "course__programme_version"),
+        pk=final_id,
+    )
+    if final.owner_course().programme_version.status != ProgrammeVersion.Status.DRAFT:
+        raise Http404("This course is published. Choose Make changes first.")
+    return final
+
+
+def _host_lesson(final):
+    """The lesson that holds a final's task recordings: the first lesson of
+    its module, or of the course."""
+    if final.kind == FinalAssessment.Kind.MODULE:
+        lessons = final.module.hybrid_lessons.all()
+    else:
+        lessons = HybridLesson.objects.filter(module__course=final.course)
+    return lessons.order_by("module__order", "order", "title").first()
+
+
+def _question_card(question, post=None):
+    prefix = f"question-{question.pk}"
+    return {
+        "question": question,
+        "form": FinalQuestionForm(
+            post if post is not None and f"{prefix}-prompt" in post else None,
+            instance=question, prefix=prefix, label_suffix="",
+        ),
+    }
+
+
+@login_required
+@transaction.atomic
+def final_edit(request, final_id):
+    """One page for a module or course final: its settings, the simulator
+    task's versions (recorded in the studio) and the question bank."""
+    from .finals import final_label
+    from .publishing import final_issues
+
+    _require_instructor(request.user)
+    final = _draft_final(final_id)
+    course = final.owner_course()
+    url = reverse("hybrid-final-edit", args=[final.pk])
+    status = 200
+    question_cards = {}
+    settings_form = FinalSettingsForm(initial={
+        "time_limit_minutes": final.time_limit_minutes, "pass_mark": final.pass_mark,
+        "question_count": final.question_count, "max_attempts": final.max_attempts,
+    }, label_suffix="")
+    if request.method == "POST":
+        action = request.POST.get("action")
+        if action == "save_settings":
+            settings_form = FinalSettingsForm(request.POST, label_suffix="")
+            if settings_form.is_valid():
+                data = settings_form.cleaned_data
+                final.time_limit_minutes = data["time_limit_minutes"]
+                final.pass_mark = data["pass_mark"]
+                final.question_count = data["question_count"]
+                if final.kind == FinalAssessment.Kind.COURSE:
+                    final.max_attempts = data["max_attempts"] or 3
+                final.save()
+                messages.success(request, "Settings saved.")
+                return redirect(url)
+            status = 400
+        elif action == "add_version":
+            if _host_lesson(final) is None:
+                messages.error(request, "Add a lesson to the module first. The task is recorded through one of its lessons.")
+                return redirect(url + "#task")
+            version = AssessmentVersion.objects.create(final=final, order=final.versions.count() + 1)
+            return redirect(reverse("hybrid-final-studio", args=[final.pk]) + f"?version={version.pk}&stage=record")
+        elif action == "delete_version":
+            get_object_or_404(AssessmentVersion, pk=request.POST.get("version_id"), final=final).delete()
+            _renumber(AssessmentVersion.objects.filter(final=final).order_by("order", "id"))
+            messages.success(request, "Version removed.")
+            return redirect(url + "#task")
+        elif action == "add_question":
+            FinalQuestion.objects.create(final=final, options=["", "", "", ""], order=final.questions.count() + 1)
+            return redirect(url + "#questions")
+        elif action == "save_question":
+            question = get_object_or_404(FinalQuestion, pk=request.POST.get("question_id"), final=final)
+            card = _question_card(question, request.POST)
+            if card["form"].is_valid():
+                card["form"].save()
+                messages.success(request, "Question saved.")
+                return redirect(url + f"#question-{question.pk}")
+            question_cards[question.pk] = card
+            messages.error(request, "The question was not saved — check the highlighted fields.")
+            status = 400
+        elif action == "delete_question":
+            get_object_or_404(FinalQuestion, pk=request.POST.get("question_id"), final=final).delete()
+            _renumber(FinalQuestion.objects.filter(final=final).order_by("order", "id"))
+            return redirect(url + "#questions")
+        elif action == "move_question":
+            _move(
+                FinalQuestion.objects.filter(final=final).order_by("order", "id"),
+                get_object_or_404(FinalQuestion, pk=request.POST.get("question_id"), final=final),
+                request.POST.get("direction"),
+            )
+            return redirect(url + "#questions")
+        elif action == "delete_final":
+            final.delete()
+            messages.success(request, "Final removed.")
+            return redirect("hybrid-course-edit", course_id=course.pk)
+        else:
+            return HttpResponse(status=400)
+    questions = list(final.questions.order_by("order", "id"))
+    versions = []
+    for number, version in enumerate(final.versions.order_by("order", "id"), start=1):
+        versions.append({
+            "version": version, "number": number, "checks": len(version.checks),
+            "documents": version.documents.count(), "issues": version.issues(),
+        })
+    answerable = sum(1 for question in questions if question.answerable())
+    return render_student_page(request, "hybrid/final_editor.html", {
+        "title": f"{final_label(final)} · {course.title}",
+        "final": final,
+        "label": final_label(final),
+        "course": course,
+        "settings_form": settings_form,
+        "versions": versions,
+        "question_cards": [question_cards.get(question.pk) or _question_card(question) for question in questions],
+        "answerable": answerable,
+        "per_learner": min(final.question_count, answerable),
+        "issues": final_issues(final),
+        "host_lesson": _host_lesson(final),
+    }, status=status)
+
+
+@login_required
+def final_studio(request, final_id):
+    """The studio for one task version of a module or course final."""
+    _require_instructor(request.user)
+    final = _draft_final(final_id)
+    version_id = request.POST.get("version") or request.GET.get("version")
+    version = get_object_or_404(AssessmentVersion, pk=version_id, final=final)
+    host = _host_lesson(final)
+    if host is None:
+        messages.error(request, "Add a lesson to the module first. The task is recorded through one of its lessons.")
+        return redirect("hybrid-final-edit", final_id=final.pk)
+    return _version_studio(request, host, version, final=final)
+
+
+# --- Learner results and review (2026-12-03) -----------------------------------------
+
+
+def _course_family(course):
+    """The course in every edition: learners stay on the edition they joined,
+    so their results sit on that edition's copy."""
+    return HybridCourse.objects.filter(
+        programme_version__programme=course.programme_version.programme, code=course.code,
+    )
+
+
+def final_result_rows(course):
+    """One row per learner and final they have tried, waiting-for-review
+    first, then the most recent."""
+    from django.db.models import Q
+
+    from . import finals
+
+    family = _course_family(course)
+    attempts = (
+        FinalAttempt.objects.filter(
+            Q(final__course__in=family) | Q(final__module__course__in=family), submitted_at__isnull=False,
+        )
+        .select_related("enrolment__student", "final__module__course", "final__course")
+        .order_by("submitted_at")
+    )
+    grouped = {}
+    for attempt in attempts:
+        grouped.setdefault((attempt.enrolment_id, attempt.final_id), []).append(attempt)
+    rows = []
+    for tries in grouped.values():
+        first = tries[0]
+        enrolment, final = first.enrolment, first.final
+        student = enrolment.student
+        rows.append({
+            "enrolment": enrolment,
+            "final": final,
+            "learner": student.get_full_name() or student.username,
+            "username": student.username,
+            "label": finals.final_label(final),
+            "tries": len(tries),
+            "best": max(attempt.score or 0 for attempt in tries),
+            "passed": any(attempt.passed for attempt in tries),
+            "locked": finals.locked(enrolment, final),
+            "latest": tries[-1].submitted_at,
+        })
+    rows.sort(key=lambda row: (not row["locked"], -row["latest"].timestamp()))
+    return rows
+
+
+def waiting_count(course):
+    return sum(1 for row in final_result_rows(course) if row["locked"])
+
+
+@login_required
+def course_results(request, course_id):
+    """Learner results for a course's finals, with who is waiting for review."""
+    _require_instructor(request.user)
+    course = get_object_or_404(
+        HybridCourse.objects.select_related("programme_version__programme"), pk=course_id,
+        programme_version__programme__learning_track=Programme.Track.HYBRID,
+    )
+    rows = final_result_rows(course)
+    return render_student_page(request, "hybrid/course_results.html", {
+        "title": f"Learner results · {course.title}",
+        "course": course,
+        "waiting": [row for row in rows if row["locked"]],
+        "others": [row for row in rows if not row["locked"]],
+    })
+
+
+def _try_view(attempt):
+    """One submitted try as the instructor reviews it: every marked value with
+    what the learner entered and what was expected, and every question with
+    the learner's choice and the right answer."""
+    from . import finals
+
+    expected = {check["label"]: check["value"] for check in (attempt.version.checks if attempt.version else [])}
+    lines = [
+        {**line, "expected": ("Yes" if expected.get(line["label"]) is True else expected.get(line["label"], ""))}
+        for line in attempt.result
+    ]
+    marked = {item["id"]: item for item in attempt.question_result}
+    questions = []
+    for number, question in enumerate(finals.questions_for(attempt), start=1):
+        options = [text for text in (question.options or [])]
+        chosen = marked.get(str(question.pk), {}).get("chosen")
+        questions.append({
+            "number": number,
+            "prompt": question.prompt,
+            "chosen": options[chosen] if isinstance(chosen, int) and 0 <= chosen < len(options) else "",
+            "answer": options[question.answer_index] if question.answer_index < len(options) else "",
+            "ok": marked.get(str(question.pk), {}).get("ok", False),
+        })
+    return {"attempt": attempt, "lines": lines, "questions": questions}
+
+
+@login_required
+@transaction.atomic
+def final_review(request, final_id, enrolment_id):
+    """Review one learner's tries at a final, and give another try when they
+    have used them all."""
+    from onboarding.models import Enrolment
+
+    from . import finals
+
+    _require_instructor(request.user)
+    final = get_object_or_404(
+        FinalAssessment.objects.select_related("module__course", "course"), pk=final_id,
+    )
+    enrolment = get_object_or_404(Enrolment.objects.select_related("student"), pk=enrolment_id)
+    tries = list(
+        FinalAttempt.objects.filter(enrolment=enrolment, final=final, submitted_at__isnull=False)
+        .select_related("version").order_by("-submitted_at")
+    )
+    if not tries:
+        raise Http404("This learner has not taken this final.")
+    url = reverse("hybrid-final-review", args=[final.pk, enrolment.pk])
+    if request.method == "POST":
+        if request.POST.get("action") != "grant":
+            return HttpResponse(status=400)
+        if not finals.locked(enrolment, final):
+            messages.error(request, "This learner still has a try left, so there is nothing to give.")
+            return redirect(url)
+        finals.grant(enrolment, final, request.user, request.POST.get("note", "")[:1000])
+        messages.success(request, "Another try given. The learner has been told.")
+        return redirect(url)
+    student = enrolment.student
+    course = final.owner_course()
+    return render_student_page(request, "hybrid/final_review.html", {
+        "title": f"Review · {student.get_full_name() or student.username}",
+        "final": final,
+        "label": finals.final_label(final),
+        "course": course,
+        "learner": student.get_full_name() or student.username,
+        "username": student.username,
+        "tries": [_try_view(attempt) for attempt in tries],
+        "locked": finals.locked(enrolment, final),
+        "passed": finals.has_passed(enrolment, final),
+        "tries_left": finals.tries_left(enrolment, final),
+        "grants": list(final.grants.filter(enrolment=enrolment).select_related("granted_by").order_by("-granted_at")),
+        "results_url": reverse("hybrid-course-results", args=[course.pk]),
+    })
+

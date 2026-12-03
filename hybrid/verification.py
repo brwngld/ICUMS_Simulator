@@ -592,6 +592,16 @@ def satisfied_steps(attempt):
     }
 
 
+def answerable_checks(lesson):
+    """The knowledge-check questions a learner sees and is marked on: an
+    unfinished question (no wording, or fewer than two answers) is left out,
+    so it can never block the lesson."""
+    return [
+        check for check in lesson.knowledge_checks.order_by("order", "id")
+        if check.prompt.strip() and sum(1 for text in (check.options or []) if str(text).strip()) >= 2
+    ]
+
+
 def refresh_completion(attempt):
     """Write lesson completion when theory is acknowledged and all steps are
     satisfied; returns True when the attempt is (or just became) complete."""
@@ -599,7 +609,15 @@ def refresh_completion(attempt):
         return True
     if attempt.theory_acknowledged_at is None:
         return False
+    # A Theory lesson with a knowledge check completes only once it is passed.
+    if answerable_checks(attempt.lesson) and attempt.checks_passed_at is None:
+        return False
     if satisfied_steps(attempt) != {step.pk for step in attempt.lesson.practical_steps.all()}:
+        return False
+    # A guided practical with assessments completes once each one is passed.
+    from . import assessments
+
+    if not assessments.all_passed(attempt.enrolment, attempt.lesson):
         return False
     attempt.completed_at = timezone.now()
     attempt.save(update_fields=("completed_at",))

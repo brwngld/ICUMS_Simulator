@@ -120,12 +120,11 @@ def test_the_course_workspace_shows_statistics_and_readiness(client, instructor,
     client.force_login(instructor)
     response = client.get(_course_url(draft_course))
     html = response.content.decode()
-    # Statistics come from the real records.
-    assert response.context["lesson_count"] == 2
+    # The counts and readiness come from the real records.
+    assert response.context["summary"]["lesson_count"] == 2
     assert len(response.context["blockers"]) >= 2  # bare lesson + journey requirements
-    assert "Items to resolve" in html
-    assert "Not ready to publish" in html
-    assert "Show details" in html
+    assert "3 of 4 parts ready" in html  # both modules have a lesson; one lesson is ready
+    assert "Finish it" in html
 
 
 @pytest.mark.django_db
@@ -134,7 +133,7 @@ def test_a_fully_ready_course_reads_ready_to_publish(client, instructor, draft_c
     client.force_login(instructor)
     response = client.get(_course_url(draft_course))
     assert response.context["blockers"] == []
-    assert "Ready to publish" in response.content.decode()
+    assert "Everything is ready. Publish the course" in response.content.decode()
 
 
 # --- Add module dialog -----------------------------------------------------------------
@@ -376,20 +375,6 @@ def test_the_module_workspace_counts_interactive_and_theory(client, instructor, 
 
 
 @pytest.mark.django_db
-def test_the_course_workspace_uses_workflow_terminology(client, instructor, draft_course):
-    client.force_login(instructor)
-    html = client.get(_course_url(draft_course)).content.decode()
-    assert "Practical Workflows (Journeys)" in html
-    assert "New Practical Workflow (Journey)" in html
-    assert "Create workflow" in html
-    assert "record roles, dependencies and completion checkpoints" in html
-    # The internal action name is unchanged.
-    assert 'value="create_journey"' in html
-    # The old heading is gone.
-    assert "<h2>Practical journeys</h2>" not in html
-
-
-@pytest.mark.django_db
 def test_the_organizer_uses_workflow_terminology_and_guides_empty_workflows(client, instructor, draft_course):
     journey = PracticalJourney.objects.create(
         programme_version=draft_course.programme_version, course=draft_course,
@@ -409,9 +394,10 @@ def test_the_organizer_uses_workflow_terminology_and_guides_empty_workflows(clie
 def test_navigation_links_between_the_workspaces(client, instructor, draft_course):
     module = _module(draft_course, "m1")
     client.force_login(instructor)
+    lesson = _lesson(module, "linked")
     course_html = client.get(_course_url(draft_course)).content.decode()
-    assert reverse("hybrid-programme-detail", args=[draft_course.programme_version.programme_id]) in course_html
-    assert reverse("hybrid-module-edit", args=[module.pk]) in course_html
+    assert reverse("hybrid-builder") in course_html
+    assert reverse("hybrid-lesson-edit", args=[lesson.pk]) in course_html
     module_html = client.get(_module_url(module)).content.decode()
     assert reverse("hybrid-course-edit", args=[draft_course.pk]) in module_html
     assert reverse("hybrid-programme-detail", args=[draft_course.programme_version.programme_id]) in module_html

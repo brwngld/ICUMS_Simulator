@@ -14,6 +14,29 @@ links are hybrid's.
 {% block content %}
 <div class="cd cd-page cd-course">
 <main class="cd-page-body">
+{% for item in course_updates %}
+<section class="card stack tp-update" role="status" aria-labelledby="update-{{ item.notice.pk }}-h">
+  <div class="tp-update__head">
+    <div class="stack" style="gap:2px">
+      <h2 class="h3" id="update-{{ item.notice.pk }}-h">{{ item.course.title }} was updated</h2>
+      <p class="small muted" style="margin:0">Your instructor changed the course on {{ item.published_at|date:"j M Y" }}. Your progress and marks are kept.</p>
+    </div>
+    <form method="post" action="{% url 'hybrid-update-seen' item.notice.pk %}">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">Got it</button></form>
+  </div>
+  <ul class="tp-change-list">
+    {% for change in item.changes %}
+      <li>
+        <span class="tp-type{% if change.kind == 'final' %} tp-type--assess{% endif %}" aria-hidden="true"><svg class="icon"><use href="{% if change.kind == 'final' %}#i-award{% else %}#i-book{% endif %}"></use></svg></span>
+        <span class="tp-course__body">
+          {% if change.kind == "final" %}<a class="tp-course__link" href="{% url 'hybrid-final' change.id %}">{{ change.title }}</a>{% else %}<a class="tp-course__link" href="{% url 'hybrid-workspace' change.id %}">{{ change.title }}</a>{% endif %}
+          <small>{{ change.where }}</small>
+        </span>
+        <span class="pill {% if change.change == 'new' %}pill--brand{% else %}pill--warn{% endif %}">{% if change.change == "new" %}New{% elif change.redo %}Updated · you can redo it{% else %}Updated{% endif %}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
 <section class="card card--pad-lg hero" aria-labelledby="hyb-course-h">
   {% include "components/cover_image.html" with cover=programme.cover_image css_class="cd-course__cover" alt=programme.name|add:" course illustration" %}
   <div class="hero__body stack">
@@ -25,7 +48,7 @@ links are hybrid's.
       <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-book"></use></svg>{{ lesson_total }} lesson{{ lesson_total|pluralize }}</span>
       <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>Self-paced</span>
     </div>
-    {% if next_state %}<div><a class="btn btn--primary btn--lg" href="{% url 'hybrid-workspace' next_state.lesson.pk %}">Continue learning</a></div>{% endif %}
+    {% if next_final %}<div><a class="btn btn--primary btn--lg" href="{% url 'hybrid-final' next_final.final.pk %}">Take the {{ next_final.label|lower }}</a></div>{% elif next_state %}<div><a class="btn btn--primary btn--lg" href="{% url 'hybrid-workspace' next_state.lesson.pk %}">Continue learning</a></div>{% endif %}
   </div>
   <div class="hero__ring">
     <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="Programme progress {{ course_percentage }} percent">
@@ -91,16 +114,24 @@ links are hybrid's.
                       {% if state.unlocked %}
                         <li><a class="cd-lesson{% if state.complete %} is-done{% elif next_state and next_state.lesson.pk == state.lesson.pk %} is-now{% endif %}" href="{% url 'hybrid-workspace' state.lesson.pk %}"><span class="cd-lesson__state" aria-hidden="true">{% if state.complete %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><strong>{{ forloop.counter }}. {{ state.lesson.title }}</strong><span class="tiny muted">{{ state.lesson.summary }}</span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>
                       {% else %}
-                        <li><span class="cd-lesson is-locked"><span class="cd-lesson__state" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-lock"></use></svg></span><strong>{{ forloop.counter }}. {{ state.lesson.title }}</strong><span class="tiny muted">Finish the previous lesson to open this one.</span></span></li>
+                        <li><span class="cd-lesson is-locked"><span class="cd-lesson__state" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-lock"></use></svg></span><strong>{{ forloop.counter }}. {{ state.lesson.title }}</strong><span class="tiny muted">{% if forloop.first %}Pass the previous module's final to open this one.{% else %}Finish the previous lesson to open this one.{% endif %}</span></span></li>
                       {% endif %}
                     {% empty %}
                       <li><p class="cd-lesson muted">No published lessons are available in this module.</p></li>
                     {% endfor %}
+                    {% if module_row.final %}{% with item=module_row.final %}
+                      <li>{% if item.available or item.passed or item.tries %}<a class="cd-lesson cd-final{% if item.passed %} is-done{% elif next_final and next_final.final.pk == item.final.pk %} is-now{% endif %}" href="{% url 'hybrid-final' item.final.pk %}">{% else %}<span class="cd-lesson cd-final is-locked">{% endif %}<span class="cd-lesson__state" aria-hidden="true">{% if item.passed %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif not item.available %}<svg class="icon icon--sm"><use href="#i-lock"></use></svg>{% else %}<svg class="icon icon--sm"><use href="#i-award"></use></svg>{% endif %}</span><strong>{{ item.label }}</strong><span class="tiny muted">{% if item.passed %}Passed · {{ item.best }}%{% elif item.locked %}Waiting for your instructor{% elif not item.available %}Finish every lesson in this module to open it.{% elif item.latest %}Not passed yet · {{ item.latest.score }}%{% else %}{{ item.final.time_limit_minutes }} minutes · pass mark {{ item.final.pass_mark }}%{% endif %}</span>{% if item.available or item.passed or item.tries %}<svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a>{% else %}</span>{% endif %}</li>
+                    {% endwith %}{% endif %}
                   </ul>
                 </details>
               {% empty %}
                 <p class="small muted">No published modules are available in this course.</p>
               {% endfor %}
+              {% if row.final %}<ul class="list-plain cd-lessons">
+                    {% if row.final %}{% with item=row.final %}
+                      <li>{% if item.available or item.passed or item.tries %}<a class="cd-lesson cd-final{% if item.passed %} is-done{% elif next_final and next_final.final.pk == item.final.pk %} is-now{% endif %}" href="{% url 'hybrid-final' item.final.pk %}">{% else %}<span class="cd-lesson cd-final is-locked">{% endif %}<span class="cd-lesson__state" aria-hidden="true">{% if item.passed %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif not item.available %}<svg class="icon icon--sm"><use href="#i-lock"></use></svg>{% else %}<svg class="icon icon--sm"><use href="#i-award"></use></svg>{% endif %}</span><strong>{{ item.label }}</strong><span class="tiny muted">{% if item.passed %}Passed · {{ item.best }}%{% elif item.locked %}Waiting for your instructor{% elif not item.available %}Finish every module and its final to open it.{% elif item.latest %}Not passed yet · {{ item.latest.score }}%{% else %}{{ item.final.time_limit_minutes }} minutes · pass mark {{ item.final.pass_mark }}%{% endif %}</span>{% if item.available or item.passed or item.tries %}<svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a>{% else %}</span>{% endif %}</li>
+                    {% endwith %}{% endif %}
+              </ul>{% endif %}
             </div>
           </details>
         {% empty %}
@@ -129,7 +160,9 @@ links are hybrid's.
     <section class="cd-tab-panel stack" id="course-panel-next" role="tabpanel" aria-labelledby="course-tab-next" data-course-panel="next" hidden>
       <div><h2 class="h2">Your next learning step</h2><p class="small muted">Pick up where you left off and continue your training.</p></div>
       <article class="card card--hl stack">
-        {% if total and completed >= total %}<span class="pill pill--success" style="align-self:flex-start">Programme complete</span><h3 class="h3">Every required lesson is complete</h3><p class="small muted">Your completion stays recorded. Reopen any practical lesson and practise again whenever you want to sharpen the procedure.</p>
+        {% if total and completed >= total and not finals_pending %}<span class="pill pill--success" style="align-self:flex-start">Programme complete</span><h3 class="h3">Every required lesson is complete</h3><p class="small muted">Your completion stays recorded. Reopen any practical lesson and practise again whenever you want to sharpen the procedure.</p>
+        {% elif next_final %}<span class="pill pill--brand" style="align-self:flex-start">Recommended next</span><span class="eyebrow">{{ next_final.final.owner_course.title }}</span><h3 class="h3">{{ next_final.label }}</h3><p class="small muted">You have finished everything before it. Pass the final to move on.</p><div><a class="btn btn--primary" href="{% url 'hybrid-final' next_final.final.pk %}">Take the {{ next_final.label|lower }} →</a></div>
+        {% elif locked_final %}<span class="pill pill--neutral" style="align-self:flex-start">Waiting for your instructor</span><h3 class="h3">{{ locked_final.label }}</h3><p class="small muted">You have used every try. Your instructor will review your work and can give you another try.</p>
         {% elif next_state %}<span class="pill pill--brand" style="align-self:flex-start">Recommended next</span><span class="eyebrow">{{ next_state.course.title }} · {{ next_state.module.title }}</span><h3 class="h3">{{ next_state.lesson.title }}</h3><p class="small muted">Continue from your current stage and complete the next lesson in the roadmap.</p><div><a class="btn btn--primary" href="{% url 'hybrid-workspace' next_state.lesson.pk %}">Continue learning →</a></div>
         {% else %}<span class="pill pill--neutral" style="align-self:flex-start">No next activity</span><h3 class="h3">Your roadmap is not available yet</h3><p class="small muted">Your instructor will publish the next learning activity here.</p>{% endif %}
       </article>

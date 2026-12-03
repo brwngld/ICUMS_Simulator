@@ -69,6 +69,13 @@ def _editor_url(lesson):
     return reverse("hybrid-lesson-edit", args=[lesson.pk])
 
 
+def _studio_js():
+    from pathlib import Path
+    from django.conf import settings
+
+    return (Path(settings.BASE_DIR) / "static" / "js" / "demonstration-studio.js").read_text(encoding="utf-8")
+
+
 @pytest.mark.django_db
 @override_settings(DEBUG=True)
 def test_instructor_sees_the_studio_for_a_draft_lesson(db):
@@ -80,51 +87,47 @@ def test_instructor_sees_the_studio_for_a_draft_lesson(db):
 
     assert response.status_code == 200
     html = response.content.decode()
-    assert "Instructor Demonstration Studio" in html
-    # Three tabs, the real simulator frame, capture controls and preview.
-    assert "1 · Demonstrate" in html
-    assert "2 · Review steps" in html
-    assert "3 · Student preview" in html
+    # Record → Review → Done on one page; a lesson with steps opens on Review.
+    for stage in ("Record", "Review", "Done"):
+        assert f'data-stage-link="{stage.lower()}"' in html
+    assert response.context["stage"] == "review"
     assert 'src="/practical/portal/"' in html
-    assert "Actual Cargo Tracking Dashboard" in html
-    assert "Capture timeline" in html
-    assert "Review captured journey" in html
-    assert "Student workspace preview" in html
-    # Honest non-operational and read-only markers.
-    assert "RECORDING NOT IMPLEMENTED" in html
-    assert "read-only" in html.lower()
-    assert "no captured actions or demonstration records are saved" in html.lower()
-    # Lesson identity in the breadcrumb.
+    assert "Lesson steps" in html
     assert world["lesson"].title in html
+    assert "studio-instructor step" in html
+    # With recording switched off the page says so and offers no controls.
+    assert "Recording isn't switched on for this site" in html
+    assert 'id="start"' not in html
 
 
 @pytest.mark.django_db
 @override_settings(DEBUG=True, DEMONSTRATION_RECORDING_ENABLED=True)
-def test_the_studio_swaps_its_placeholders_for_recording_wording_while_enabled(db):
-    """Stage 1B.1: with the flag on the page speaks about the recording that
-    actually exists; the flag-off markers are gone, not doubled up."""
+def test_the_studio_shows_the_recording_controls_while_enabled(db):
     world = _draft_lesson_world(db)
     client = Client()
     client.force_login(world["instructor"])
 
-    html = client.get(_studio_url(world["lesson"])).content.decode()
+    html = client.get(_studio_url(world["lesson"]) + "?stage=record").content.decode()
 
-    assert "RECORDING ENABLED · UCR SAVE + SUBMIT CAPTURED" in html
-    assert "Recording is enabled in this development environment" in html
-    assert "saving and submitting a UCR in it while recording creates demonstration records and events" in html
-    assert "Server-side recording · events appear as they are recorded" in html
-    assert "No events recorded yet." in html
-    assert "Scope boundary" in html
-    assert "It never appears in learner listings, dashboards or assessments." in html
-    assert "Discard this recording? Its events and demonstration records will be deleted now." in html
-    # The frame still identifies itself as browse-only.
-    assert "The embedded simulator browses read-only" in html
-    # No flag-off placeholder survives the swap.
-    assert "RECORDING NOT IMPLEMENTED" not in html
-    assert "Recording is simulated" not in html
-    assert "no captured actions or demonstration records are saved" not in html
-    assert "Nothing has been saved." not in html
-    assert "No publication or database writes." not in html
+    assert "● Start recording" in html
+    assert "Learners never see it in their lists." in html
+    assert "From your recording" in html
+    assert "Replace the 1 step already in this lesson" in html
+    assert "window.demonstrationRecording" in html
+    assert "Recording isn't switched on" not in html
+
+
+@pytest.mark.django_db
+def test_a_lesson_without_steps_opens_on_record(db):
+    world = _draft_lesson_world(db)
+    world["lesson"].practical_steps.all().delete()
+    client = Client()
+    client.force_login(world["instructor"])
+
+    response = client.get(_studio_url(world["lesson"]))
+
+    assert response.context["stage"] == "record"
+    assert "No steps yet." in response.content.decode()
 
 
 @pytest.mark.django_db
@@ -178,24 +181,99 @@ def test_the_lesson_editor_links_to_the_studio(db):
     html = client.get(_editor_url(world["lesson"])).content.decode()
 
     assert _studio_url(world["lesson"]) in html
-    assert "Open Demonstration Studio" in html
+    assert "Guided practical" in html
+    assert "Open the studio" in html
 
 
 @pytest.mark.django_db
-def test_the_studio_persists_nothing(db):
-    """The studio is a GET-only, client-side surface: no GET mutation, no
-    evidence rows, no demonstration records."""
+def test_opening_the_studio_writes_nothing(db):
     world = _draft_lesson_world(db)
     client = Client()
     client.force_login(world["instructor"])
 
     response = client.get(_studio_url(world["lesson"]))
-    client.post(_studio_url(world["lesson"]))
 
     assert response.status_code == 200
     assert SimulatorRecordCreation.objects.count() == 0
-    # POST is not allowed on a GET-only page.
-    assert client.post(_studio_url(world["lesson"])).status_code in (403, 405)
+    # A post without a known step is refused.
+    assert client.post(_studio_url(world["lesson"])).status_code == 404
+
+
+# --- Review: editing the lesson's steps ----------------------------------------
+
+
+@pytest.mark.django_db
+def test_a_step_is_edited_in_review(db):
+    world = _draft_lesson_world(db)
+    step = world["lesson"].practical_steps.get()
+    client = Client()
+    client.force_login(world["instructor"])
+
+    response = client.post(_studio_url(world["lesson"]), {
+        "action": "save_step", "step_id": step.pk,
+        f"step-{step.pk}-title": "Open Create UCR",
+        f"step-{step.pk}-instruction": "Click Single Window, then Create UCR.",
+        f"step-{step.pk}-outcome": "The Create UCR form opens.",
+        f"step-{step.pk}-hint": "It is in the top menu.",
+    })
+
+    assert response.url == _studio_url(world["lesson"]) + f"?stage=review#step-{step.pk}"
+    step.refresh_from_db()
+    assert (step.title, step.hint, step.screen) == ("Open Create UCR", "It is in the top menu.", "single-window-overview")
+
+
+@pytest.mark.django_db
+def test_a_step_without_an_instruction_is_not_saved(db):
+    world = _draft_lesson_world(db)
+    step = world["lesson"].practical_steps.get()
+    client = Client()
+    client.force_login(world["instructor"])
+
+    response = client.post(_studio_url(world["lesson"]), {
+        "action": "save_step", "step_id": step.pk,
+        f"step-{step.pk}-title": "Renamed", f"step-{step.pk}-instruction": "",
+        f"step-{step.pk}-outcome": "Done.", f"step-{step.pk}-hint": "",
+    })
+
+    assert response.status_code == 400
+    assert response.context["stage"] == "review"
+    step.refresh_from_db()
+    assert step.title == "studio-instructor step"
+
+
+@pytest.mark.django_db
+def test_steps_move_and_are_removed_in_review(db):
+    world = _draft_lesson_world(db)
+    first = world["lesson"].practical_steps.get()
+    second = PracticalStep.objects.create(
+        lesson=world["lesson"], key="second", title="Second", instruction="Do.", outcome="Done.",
+        screen="single-window-overview", order=2,
+    )
+    client = Client()
+    client.force_login(world["instructor"])
+    url = _studio_url(world["lesson"])
+
+    client.post(url, {"action": "move_step", "step_id": second.pk, "direction": "up"})
+    assert list(world["lesson"].practical_steps.order_by("order").values_list("pk", flat=True)) == [second.pk, first.pk]
+    client.post(url, {"action": "delete_step", "step_id": second.pk})
+    first.refresh_from_db()
+    assert list(world["lesson"].practical_steps.values_list("pk", flat=True)) == [first.pk]
+    assert first.order == 1
+
+
+@pytest.mark.django_db
+def test_done_lists_what_the_lesson_still_needs(db):
+    world = _draft_lesson_world(db)
+    world["lesson"].summary = ""
+    world["lesson"].save(update_fields=("summary",))
+    client = Client()
+    client.force_login(world["instructor"])
+
+    html = client.get(_studio_url(world["lesson"]) + "?stage=done").content.decode()
+
+    assert "Almost there" in html
+    assert "Write a short summary." in html
+    assert reverse("hybrid-course-edit", args=[world["course"].pk]) in html
 
 
 @pytest.mark.django_db
@@ -288,31 +366,50 @@ def test_frame_refusal_does_not_write(db):
 
 
 @pytest.mark.django_db
-@override_settings(DEBUG=True)
 def test_studio_guards_its_frame_and_names_the_return_trip(db):
-    world = _draft_lesson_world(db)
-    client = Client()
-    client.force_login(world["instructor"])
+    js = _studio_js()
 
-    html = client.get(_studio_url(world["lesson"])).content.decode()
-
-    assert "That page can't open inside the studio, so the simulator went back to your last screen." in html
+    assert "That page can't open inside the studio, so the simulator went back to your last screen." in js
     # The guard keeps the frame within the same service areas the server allows.
     from scenarios.middleware import DemonstrationFrameSafetyMiddleware
 
     for area in DemonstrationFrameSafetyMiddleware.APPROVED_PATH_PREFIXES:
-        assert f'"{area}"' in html
+        assert f'"{area}"' in js
+
+
+def test_studio_reloads_the_frame_when_recording_starts_or_resumes():
+    """The screen already in the frame rendered without a live recording, so
+    it carries no recorder until it is reloaded."""
+    assert '(url === live.urls.start || url === live.urls.resume) && state === "recording") reloadFrame();' in _studio_js()
 
 
 @pytest.mark.django_db
-@override_settings(DEBUG=True, DEMONSTRATION_RECORDING_ENABLED=True)
-def test_studio_reloads_the_frame_when_recording_starts_or_resumes(db):
-    """The screen already in the frame rendered without a live recording, so
-    it carries no recorder until it is reloaded."""
+def test_review_groups_steps_by_screen_and_section(db):
+    """Fine-grained steps (2026-12-03): consecutive steps on one screen and form
+    section are one foldable group; numbering runs on across groups."""
     world = _draft_lesson_world(db)
+    lesson = world["lesson"]
+    for order, (key, section, title) in enumerate([
+        ("regime", "UCR Details", "Choose Regime Type"),
+        ("exporter-name", "Exporter", "Type Exporter name"),
+        ("exporter-tin", "Exporter", "Type TIN"),
+    ], start=2):
+        PracticalStep.objects.create(
+            lesson=lesson, key=key, title=title, instruction="Do it.", outcome="Done.",
+            screen="single-window-create-ucr", section=section, action="type", order=order,
+        )
     client = Client()
     client.force_login(world["instructor"])
 
-    html = client.get(_studio_url(world["lesson"])).content.decode()
+    response = client.get(_studio_url(lesson) + "?stage=review")
 
-    assert '(url === live.urls.start || url === live.urls.resume) && state === "recording") reloadFrame();' in html
+    groups = response.context["step_groups"]
+    assert [(group["label"], len(group["cards"])) for group in groups] == [
+        ("Single Window overview", 1),
+        ("Create a UCR declaration › UCR Details", 1),
+        ("Create a UCR declaration › Exporter", 2),
+    ]
+    assert [card["number"] for group in groups for card in group["cards"]] == [1, 2, 3, 4]
+    html = response.content.decode()
+    assert html.count('class="tp-step-group"') == 3
+    assert "Create a UCR declaration › Exporter" in html

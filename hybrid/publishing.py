@@ -21,6 +21,10 @@ from scenarios.bindings import VERIFY_RECORDS
 
 from . import journey_services
 from .models import (
+    AssessmentDocument,
+    AssessmentVersion,
+    FinalAssessment,
+    FinalQuestion,
     HybridCourse,
     HybridLesson,
     HybridModule,
@@ -30,6 +34,7 @@ from .models import (
     JourneyRecordRole,
     JourneyStep,
     KnowledgeCheck,
+    LessonAssessment,
     LessonAttempt,
     LessonMaterial,
     PracticalJourney,
@@ -41,30 +46,41 @@ from .models import (
 def lesson_issues(lesson):
     """What a reviewer still has to fill in before this lesson is complete.
 
-    Readiness follows the lesson's kind: an Interactive Practical lesson is
-    its steps, a Guided Material Study lesson is its theory with at least one
-    supporting material — knowledge checks stay optional on both the editor's
-    review stage and here.
+    Readiness follows the lesson's kind. A Theory lesson (Guided Material
+    Study) needs its reading; an attachment is needed only when the instructor
+    chose to show an attachment beside the reading rather than the simulator.
+    Knowledge checks stay optional. An Interactive Practical lesson needs its
+    summary, reading and steps.
     """
     issues = []
-    if not lesson.summary.strip():
-        issues.append("The lesson summary is missing.")
-    if not plain_text(lesson.theory).strip():
-        issues.append("No theory reading yet — write the lesson's theory.")
     if lesson.kind == HybridLesson.Kind.GUIDED_MATERIAL_STUDY:
-        if not lesson.materials.exists():
-            issues.append("No supporting materials yet — attach at least one document.")
+        if not plain_text(lesson.theory).strip():
+            issues.append("Write the reading.")
+        if lesson.side_panel == HybridLesson.SidePanel.ATTACHMENT and not lesson.materials.exists():
+            issues.append("Add an attachment, or show the simulator beside the reading instead.")
         return issues
+    if not lesson.summary.strip():
+        issues.append("Write a short summary.")
+    if not plain_text(lesson.theory).strip():
+        issues.append("Write the reading.")
     steps = list(lesson.practical_steps.all())
     if not steps:
-        issues.append("No practical steps yet — the journey is empty.")
+        issues.append("Record the practical in the studio.")
     for index, step in enumerate(steps, start=1):
         if not step.instruction.strip():
-            issues.append(f"Step {index} ({step.title}) has no instruction.")
+            issues.append(f"Step {index} ({step.title}): write what the learner does.")
         if not step.outcome.strip():
-            issues.append(f"Step {index} ({step.title}) has no expected outcome.")
+            issues.append(f"Step {index} ({step.title}): write what they see when it's done.")
         if not step.screen:
-            issues.append(f"Step {index} ({step.title}) has no simulator screen.")
+            issues.append(f"Step {index} ({step.title}) has no simulator screen. Record this part again.")
+    for assessment in lesson.assessments.order_by("order", "id"):
+        versions = list(assessment.versions.order_by("order", "id"))
+        if not versions:
+            issues.append(f"Assessment {assessment.order}: add a version.")
+        for number, version in enumerate(versions, start=1):
+            problems = version.issues()
+            if problems:
+                issues.append(f"Assessment {assessment.order}, version {number}: {' and '.join(problems)}.")
     return issues
 
 
@@ -89,6 +105,10 @@ def course_blockers(course):
             continue
         for lesson in lessons:
             blockers.extend(f"Lesson “{lesson.title}”: {issue}" for issue in lesson_issues(lesson))
+        if getattr(module, "final", None) is not None:
+            blockers.extend(final_issues(module.final))
+    if getattr(course, "final", None) is not None:
+        blockers.extend(final_issues(course.final))
     for journey in course.practical_journeys.order_by("order", "title"):
         blockers.extend(
             f"Journey “{journey.title}”: {blocker}"
@@ -262,6 +282,52 @@ def publish_edition(version):
     return published, skipped
 
 
+def _clone_versions(versions, **owner):
+    for version_row in versions.order_by("order", "id"):
+        version_copy = AssessmentVersion.objects.create(
+            order=version_row.order, task=version_row.task,
+            checks=version_row.checks, recorded_at=version_row.recorded_at, **owner,
+        )
+        for document in version_row.documents.order_by("order", "id"):
+            AssessmentDocument.objects.create(version=version_copy, file=document.file, order=document.order)
+
+
+def _clone_final(final, **owner):
+    """Copy a module or course final: its settings, task versions and questions."""
+    if final is None:
+        return
+    final_copy = FinalAssessment.objects.create(
+        kind=final.kind, time_limit_minutes=final.time_limit_minutes, pass_mark=final.pass_mark,
+        max_attempts=final.max_attempts, question_count=final.question_count, **owner,
+    )
+    _clone_versions(final.versions, final=final_copy)
+    for question in final.questions.order_by("order", "id"):
+        FinalQuestion.objects.create(
+            final=final_copy, prompt=question.prompt, options=question.options,
+            answer_index=question.answer_index, order=question.order,
+        )
+
+
+def final_issues(final):
+    """What a module or course final still needs before it can be published."""
+    from .finals import final_label
+
+    issues = []
+    label = final_label(final)
+    versions = list(final.versions.order_by("order", "id"))
+    questions = list(final.questions.order_by("order", "id"))
+    if not versions and not questions:
+        issues.append(f"{label}: add a simulator task or questions.")
+    for number, version_row in enumerate(versions, start=1):
+        problems = version_row.issues()
+        if problems:
+            issues.append(f"{label}, task version {number}: {' and '.join(problems)}.")
+    for number, question in enumerate(questions, start=1):
+        if not question.answerable():
+            issues.append(f"{label}, question {number}: write the question and at least two answers.")
+    return issues
+
+
 @transaction.atomic
 def clone_to_draft(version):
     """Copy a published edition into a fresh draft the instructor can improve.
@@ -288,6 +354,7 @@ def clone_to_draft(version):
             order=course.order,
         )
         course_map[course.pk] = course_copy
+        _clone_final(getattr(course, "final", None), course=course_copy)
         for module in course.hybrid_modules.order_by("order", "title"):
             module_copy = HybridModule.objects.create(
                 course=course_copy,
@@ -296,6 +363,7 @@ def clone_to_draft(version):
                 description=module.description,
                 order=module.order,
             )
+            _clone_final(getattr(module, "final", None), module=module_copy)
             for lesson in module.hybrid_lessons.order_by("order", "title"):
                 lesson_copy = HybridLesson.objects.create(
                     module=module_copy,
@@ -304,6 +372,7 @@ def clone_to_draft(version):
                     summary=lesson.summary,
                     theory=lesson.theory,
                     kind=lesson.kind,
+                    side_panel=lesson.side_panel,
                     order=lesson.order,
                 )
                 for material in lesson.materials.order_by("order", "id"):
@@ -320,6 +389,11 @@ def clone_to_draft(version):
                         answer_index=check.answer_index,
                         order=check.order,
                     )
+                for assessment in lesson.assessments.order_by("order", "id"):
+                    assessment_copy = LessonAssessment.objects.create(
+                        lesson=lesson_copy, order=assessment.order, time_limit_minutes=assessment.time_limit_minutes,
+                    )
+                    _clone_versions(assessment.versions, assessment=assessment_copy)
                 for step in lesson.practical_steps.order_by("order", "id"):
                     step_copy = PracticalStep.objects.create(
                         lesson=lesson_copy,
@@ -329,6 +403,10 @@ def clone_to_draft(version):
                         outcome=step.outcome,
                         hint=step.hint,
                         screen=step.screen,
+                        section=step.section,
+                        action=step.action,
+                        target=step.target,
+                        value=step.value,
                         order=step.order,
                     )
                     step_map[step.pk] = step_copy

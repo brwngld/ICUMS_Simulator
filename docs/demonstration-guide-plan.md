@@ -23,7 +23,7 @@ only) and the studio-frame fixes in commits `5821d07` and `44057d9`.
 |---|---|
 | 1. Capture everything | **Mostly done**: built and committed (`e8ac1cd`); 3 items open |
 | 2. Document pack per lesson | Not started |
-| 3. Recordings become a real guide | Not started |
+| 3. Recordings become a real guide | **Mostly done** (2026-12-03, not committed); 2 items open |
 | 4. Visuals | Not started (decision needed) |
 | 5. Errors | Not started |
 
@@ -82,15 +82,17 @@ Commit `e8ac1cd`, pushed to `feat/theory-experience-faithful`.
 
 ## Phase 3: Recordings become a real guide
 
-- [ ] Conversion (`hybrid/conversion.py`) uses every event: navigation,
-  interactions, picks and values. Today it uses only navigation and UCR
-  saves.
-- [ ] Group the steps by screen and form section: *Open Create UCR → Regime: EX
-  → Exporter TIN (from invoice) → … → Save → Submit*.
-- [ ] Cover every form: UCR, consignment application, MDA, BOE. Today only UCR
-  is covered (`PROPOSED_RECORD_KIND = "ucr"`).
-- [ ] The instructor edits the step wording in the Review tab. The studio
-  timeline shows the recorded values.
+- [x] Conversion (`hybrid/conversion.py`) uses every event: navigation,
+  interactions, picks and values. One step per action (open, click, type,
+  choose, tick, pick), with the control (`PracticalStep.target`) and value.
+- [x] Group the steps by screen and form section: *Open Create UCR → Regime: EX
+  → Exporter TIN (from invoice) → … → Save → Submit*. ("From invoice" waits
+  for Phase 2.)
+- [x] Cover every form: UCR, consignment application, MDA, BOE. Steps come
+  from the recorder's generic events; saves of all four are checked against
+  the saved record. Only UCR has been tried live.
+- [x] The instructor edits the step wording in the Review tab.
+- [ ] The studio timeline (Record stage) shows the recorded values.
 - [ ] Check published guides against the current simulator and flag steps
   whose control or screen no longer exists.
 

@@ -252,7 +252,9 @@ def demonstration_convert(request, lesson_id, session_id):
         lesson = _lesson_for_conversion(lesson_id)
         body = _body(request)
         activities = body.get("activities")
-        created = conversion.apply_proposals(request.user, lesson, session_id, activities)
+        created = conversion.apply_proposals(
+            request.user, lesson, session_id, activities, replace=body.get("replace") is True,
+        )
         return JsonResponse({
             "ok": True,
             "steps": [
@@ -267,8 +269,25 @@ def demonstration_convert(request, lesson_id, session_id):
                 }
                 for step in created
             ],
-            "lesson_url": reverse("hybrid-lesson-edit", args=[lesson.pk]) + "?tab=activities",
+            "lesson_url": reverse("hybrid-lesson-demonstration-studio", args=[lesson.pk]) + "?stage=review",
         })
+
+    return _answered(run)
+
+
+@login_required
+@require_GET
+def demonstration_captured(request, lesson_id, session_id):
+    """The values a stopped recording saved, for marking an assessment version."""
+    if not demonstrations.recording_enabled():
+        return _disabled()
+
+    def run():
+        from . import conversion
+
+        lesson = _lesson_for_conversion(lesson_id)
+        session = conversion.conversion_session(request.user, lesson, session_id)
+        return JsonResponse({"ok": True, "records": conversion.captured_values(session)})
 
     return _answered(run)
 

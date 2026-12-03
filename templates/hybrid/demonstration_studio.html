@@ -1,70 +1,259 @@
 {% extends "core/base_student.html" %}{% load static %}
-{% block title %}Demonstration Studio · {{ lesson.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Demonstration Studio{% endblock %}
+{% block title %}Studio · {{ lesson.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+The Demonstration Studio (approved style 2026-12-03): Record → Review → Done
+on one page. Record drives the recording lifecycle endpoints while the
+instructor works in the simulator; Review adds a stopped recording's proposed
+steps to the lesson and edits every saved step in place; Done lists what the
+lesson still needs. The stage shows server-side from ?stage= and the stepper
+switches it in the page without a reload.
+With ?version= the same page records one assessment version: the task is
+recorded once with the values learners must enter; Review sets the task
+wording, the learner documents and which saved values are marked.
+{% endcomment %}
+
+
 {% block content %}
 <div class="cd cd-page cd-instructor cd-studio">
-<main class="cd-page-body">
-  {% if guided_gate %}
-  <section class="card stack"><div class="stack" style="gap:2px"><h2 class="h2">No Demonstration Studio here</h2><p class="small muted">{{ lesson.title }}</p></div><p>A Guided Material Study lesson has no simulator walkthrough to record, so its content is written in the theory and materials stages.</p><div><a class="btn btn--primary" href="{% url 'hybrid-lesson-edit' lesson.pk %}">Open the lesson editor →</a></div></section>
-  {% else %}
-  {% if demonstration_recording %}<p class="access access--warn small" style="margin:0">Recording is enabled in this development environment. The embedded simulator browses read-only; saving and submitting a UCR in it while recording creates demonstration records and events on this session's timeline.</p>{% else %}<p class="access access--warn small" style="margin:0">Development integration proof — the embedded simulator is read-only for instructors. Recording remains simulated client-side; no captured actions or demonstration records are saved.</p>{% endif %}
-  <p class="small muted">Theory &amp; Practical / {{ lesson.module.course.title }} / {{ lesson.title }}</p>
-  <header class="cd-page-head"><div><h1 class="h1">Instructor Demonstration Studio</h1><p class="muted">Perform the procedure in the existing simulator — its captured evidence becomes this lesson's practical steps.</p></div>{% if demonstration_recording %}<span class="pill pill--warn">RECORDING ENABLED · UCR SAVE + SUBMIT CAPTURED</span>{% else %}<span class="pill pill--neutral">READ-ONLY FRAME · RECORDING NOT IMPLEMENTED</span>{% endif %}</header>
-  <section class="card card--flush"><div class="tabs" role="tablist" data-studio-tabs><button class="tab" type="button" data-tab="record" role="tab" aria-selected="true">1 · Demonstrate</button><button class="tab" type="button" data-tab="review" role="tab" aria-selected="false">2 · Review steps</button><button class="tab" type="button" data-tab="preview" role="tab" aria-selected="false">3 · Student preview</button></div></section>
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb">{% if version %}<a class="cd-card-link" href="{{ version_back_url }}">← {{ version_back_label }}</a>{% else %}<a class="cd-card-link" href="{% url 'hybrid-lesson-edit' lesson.pk %}">← {{ lesson.title }}</a>{% endif %}</nav>
 
-  <section id="record" data-studio-view><div class="cd-studio-grid" data-studio-grid>
-    <div class="sim-pane cd-studio-sim">
-      <div class="sim-pane__bar">
-        <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>ICUMS Simulator</span>
-        <span class="tiny c-subtle" style="flex:1;min-width:0">Actual Cargo Tracking Dashboard · existing Django view, template, navigation and styles</span>
-        <button type="button" id="studioExpand" class="btn btn--secondary btn--sm">Expand simulator</button>
-      </div>
-      {% if simulator_frame_url %}<iframe class="cd-studio-frame" id="simulatorFrame" src="{{ simulator_frame_url }}" title="ICUMS Simulator — Cargo Tracking Dashboard"></iframe>
-      {% else %}<div class="cd-empty empty">The read-only simulator frame is available only in the development environment.</div>{% endif %}
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      {% if version %}
+      <p class="eyebrow eyebrow--brand">{{ version_eyebrow }}</p>
+      <h1 class="h1">{{ version_heading }}</h1>
+      {% else %}
+      <p class="eyebrow eyebrow--brand">Studio · Module {{ module_number }}: {{ lesson.module.title }}</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+      {% endif %}
     </div>
-    <aside class="card stack cd-studio-timeline">
-      <div class="cd-card-head"><div><h2 class="h3">Capture timeline</h2>{% if demonstration_recording %}<p class="tiny muted">Server-side recording · events appear as they are recorded</p>{% else %}<p class="tiny muted">Simulated controls only · no iframe activity is captured</p>{% endif %}</div><span id="count" class="pill pill--neutral">0 events</span></div>
-      <div class="row row--wrap recording-controls" style="gap:6px" aria-label="Simulated recording controls">
-        <button id="start" type="button" class="btn btn--primary btn--sm">● Start Recording</button><button id="pause" type="button" class="btn btn--secondary btn--sm" disabled>Ⅱ Pause Recording</button><button id="resume" type="button" class="btn btn--secondary btn--sm" hidden>▶ Resume Recording</button><button id="stop" type="button" class="btn btn--secondary btn--sm" disabled>■ Stop Recording</button><button id="reset" type="button" class="btn btn--sm cd-btn-danger" disabled>Clear / discard</button>
-      </div>
-      <div id="recStatus" class="status" role="status" aria-live="polite">{% if demonstration_recording %}Idle — recording has not started.{% else %}Idle — simulated recording has not started.{% endif %}</div>
-      {% if demonstration_recording %}<div id="events" class="empty">No events recorded yet.</div>{% else %}<div id="events" class="empty">No actions are captured in this integration proof.</div>{% endif %}
-      {% if demonstration_recording %}<div id="referenceBlock" class="note small" hidden>
-        <strong>Reference UCR</strong>
-        <div id="referenceChoice" class="row row--wrap" style="gap:6px">
-          <button id="referenceNew" type="button" class="btn btn--secondary btn--sm">Create New UCR</button>
-          <button id="referencePick" type="button" class="btn btn--secondary btn--sm">Select Existing Reference UCR</button>
+    {% if not version.final_id %}<a class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}" target="_blank" rel="noopener">Preview as learner</a>{% endif %}
+  </header>
+
+  <nav class="tp-stepper" aria-label="Studio stages" data-stepper>
+    <a class="tp-stepper__item" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=record" data-stage-link="record" {% if stage == "record" %}aria-current="step"{% endif %}><span class="tp-step-num">1</span>Record</a>
+    <span class="tp-stepper__line" aria-hidden="true"></span>
+    <a class="tp-stepper__item" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=review" data-stage-link="review" {% if stage == "review" %}aria-current="step"{% endif %}><span class="tp-step-num">2</span>Review</a>
+    <span class="tp-stepper__line" aria-hidden="true"></span>
+    <a class="tp-stepper__item" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=done" data-stage-link="done" {% if stage == "done" %}aria-current="step"{% endif %}><span class="tp-step-num">3</span>Done</a>
+  </nav>
+
+  {# ---- 1 · Record ------------------------------------------------------- #}
+  <section data-stage="record" aria-label="Record" {% if stage != "record" %}hidden{% endif %}>
+    <div class="cd-studio-grid" data-studio-grid>
+      <div class="sim-pane cd-studio-sim">
+        <div class="sim-pane__bar">
+          <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span>
+          <span style="flex:1"></span>
+          <button type="button" id="studioExpand" class="btn btn--secondary btn--sm">Wider simulator</button>
         </div>
-        <div id="referenceList" hidden></div>
-        <p id="referenceSelected" hidden></p>
-        <p id="referenceStatus" class="status" role="status" aria-live="polite" hidden></p>
-      </div>{% endif %}
-      {% if demonstration_recording %}<div class="note small"><strong>Scope boundary</strong><br>A save in the simulator creates a demonstration record scoped to this session. It never appears in learner listings, dashboards or assessments.</div>{% else %}<div class="note small"><strong>Safety boundary</strong><br>The server rejects write requests from this instructor iframe. Recording persistence and demonstration data do not exist yet.</div>{% endif %}
-      <button id="goReview" type="button" class="btn btn--primary btn--block" disabled>Review captured steps →</button>
-    </aside>
-  </div></section>
+        {% if simulator_frame_url %}<iframe class="cd-studio-frame" id="simulatorFrame" src="{{ simulator_frame_url }}" title="Simulator"></iframe>
+        {% else %}<div class="cd-empty empty">The simulator can't be shown in the studio on this site.</div>{% endif %}
+      </div>
 
-  <section id="review" data-studio-view hidden><div class="card stack">
-    <div class="cd-card-head"><div><h2 class="h2">Review captured journey</h2>{% if demonstration_recording %}<p class="small muted">Review the proposed activities from a stopped recording — each grounded in its captured evidence — then apply them to this lesson.</p>{% else %}<p class="small muted">No events are captured or converted in this integration proof.</p>{% endif %}</div><div class="row" style="gap:16px"><div class="stack" style="gap:0;align-items:center"><strong class="h2" id="proposedCount">0</strong><span class="tiny muted">Proposed steps</span></div><div class="stack" style="gap:0;align-items:center"><strong class="h2" id="capturedCount">0</strong><span class="tiny muted">Captured events</span></div></div></div>
-    {% if demonstration_recording %}<div id="captureWarnings" class="note small" hidden></div><div id="proposalList" class="empty">No proposed activities yet. Stop a recording to review its events.</div><p id="reviewStatus" class="status" role="status" aria-live="polite" hidden></p><div class="row row--wrap" style="gap:8px"><button id="applyProposals" type="button" class="btn btn--primary" hidden>Apply to lesson</button><a id="lessonEditorLink" class="btn btn--secondary" href="{% url 'hybrid-lesson-edit' lesson.pk %}?tab=activities" hidden>Continue in the lesson editor →</a><a id="studentPreviewLink" class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}" hidden>Open student preview →</a></div>{% else %}<div class="empty">Recording persistence and lesson-step conversion remain intentionally unimplemented.</div>{% endif %}
-    <div class="cd-form-actions" style="justify-content:space-between"><button type="button" class="btn btn--secondary" data-show="record">← Back to simulator</button><button type="button" class="btn btn--secondary" data-show="preview">Student preview →</button></div>
-  </div></section>
+      <aside class="card stack cd-studio-timeline" aria-labelledby="rec-h">
+        <div class="row row--between" style="gap:8px"><h2 class="h3" id="rec-h">Recording</h2><span id="count" class="pill pill--neutral">0 actions</span></div>
+        {% if demonstration_recording %}
+          <p class="small muted" style="margin:0">{% if version %}Start recording, then do the task once with this version's values, exactly as learners must. Save the record, then stop.{% else %}Start recording, then do the task in the simulator exactly as learners should. Stop when you're done.{% endif %}</p>
+          <div class="row row--wrap" style="gap:6px">
+            <button id="start" type="button" class="btn btn--primary btn--sm">● Start recording</button>
+            <button id="pause" type="button" class="btn btn--secondary btn--sm" disabled>Pause</button>
+            <button id="resume" type="button" class="btn btn--secondary btn--sm" hidden>Resume</button>
+            <button id="stop" type="button" class="btn btn--secondary btn--sm" disabled>■ Stop</button>
+          </div>
+          <div id="recStatus" class="status" role="status" aria-live="polite">Not recording yet.</div>
+          <div id="referenceBlock" class="tp-reference" hidden>
+            <strong class="small">Start from</strong>
+            <div id="referenceChoice" class="row row--wrap" style="gap:6px">
+              <button id="referenceNew" type="button" class="btn btn--secondary btn--sm">A new UCR</button>
+              <button id="referencePick" type="button" class="btn btn--secondary btn--sm">A UCR I made before</button>
+            </div>
+            <div id="referenceList" class="stack" style="gap:6px" hidden></div>
+            <p id="referenceSelected" class="small" style="margin:0" hidden></p>
+            <p id="referenceStatus" class="status" role="status" aria-live="polite" hidden></p>
+          </div>
+          <ol id="events" class="tp-events" aria-label="Recorded actions"></ol>
+          <p class="tiny muted" style="margin:0">What you save while recording stays in this demonstration. Learners never see it in their lists.</p>
+          <div class="row row--wrap" style="gap:8px">
+            <button id="goReview" type="button" class="btn btn--primary" disabled>{% if version %}Choose what's marked →{% else %}Review the steps →{% endif %}</button>
+            <button id="reset" type="button" class="btn btn--quiet cd-btn-danger" disabled>Discard recording</button>
+          </div>
+        {% else %}
+          <p class="status" role="status">Recording isn't switched on for this site, so nothing you do in the simulator is recorded.</p>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
 
-  <section id="preview" data-studio-view hidden><div class="card stack">
-    <div class="stack" style="gap:2px"><h2 class="h2">Student workspace preview</h2><p class="small muted">The real Theory &amp; Practical workspace this lesson's students will use — theory and steps on the left, the simulator on the right.</p></div>
-    <iframe class="cd-studio-frame cd-studio-frame--preview" src="{% url 'hybrid-lesson-preview' lesson.pk %}" title="Student preview — Theory &amp; Practical workspace"></iframe>
-    <div class="cd-form-actions" style="justify-content:space-between;align-items:center"><button type="button" class="btn btn--secondary" data-show="review">← Review steps</button>{% if demonstration_recording %}<span class="small muted">Preview only. Records are written only by demonstration saves from the Demonstrate tab.</span>{% else %}<span class="small muted">Preview only. No publication or database writes.</span>{% endif %}</div>
-  </div></section>
-  {% endif %}
+  {# ---- 2 · Review ------------------------------------------------------- #}
+  <section class="stack" data-stage="review" aria-label="Review" style="gap:16px" {% if stage != "review" %}hidden{% endif %}>
+    {% if version %}
+      <section class="card stack" aria-labelledby="task-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="task-h">What learners must do</h2><p class="small muted" style="margin:0">Shown at the start of the assessment. Name the documents to use; don't give the values.</p></div>
+        <form method="post" action="?version={{ version.pk }}" class="stack cd-fields" style="gap:10px">{% csrf_token %}
+          <input type="hidden" name="action" value="save_task">
+          <div><label for="version-task" class="sr-only">Task</label><textarea class="textarea" id="version-task" name="task" rows="4" placeholder="For example: Using the invoice and bill of lading, create and save a UCR for this shipment.">{{ version.task }}</textarea></div>
+          <div><button class="btn btn--secondary btn--sm" type="submit">Save task</button></div>
+        </form>
+      </section>
+
+      <section class="card stack" aria-labelledby="docs-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="docs-h">Documents <span class="muted" style="font-weight:400">(optional)</span></h2><p class="small muted" style="margin:0">The documents learners take the values from, such as an invoice or a bill of lading.</p></div>
+        {% for document in documents %}
+          <div class="tp-lesson">
+            <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <span class="tp-course__body"><strong style="font-size:var(--fs-14)">{{ document.name }}</strong><small>{{ document.size_display }} · <a class="cd-card-link" href="{{ document.file.url }}" target="_blank" rel="noopener">Open in a new tab</a></small></span>
+            <form method="post" action="?version={{ version.pk }}" data-confirm-submit="Remove “{{ document.name }}”?">{% csrf_token %}<input type="hidden" name="action" value="delete_document"><input type="hidden" name="document_id" value="{{ document.pk }}"><button class="btn btn--quiet btn--sm cd-btn-danger" type="submit">Remove</button></form>
+          </div>
+        {% endfor %}
+        <form method="post" action="?version={{ version.pk }}" enctype="multipart/form-data" class="tp-upload">{% csrf_token %}
+          <input type="hidden" name="action" value="add_document">
+          <label class="tp-upload__drop" for="document-file">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span><strong>Choose a PDF or image</strong><small>PDF, PNG, JPG, GIF or WebP, up to 25 MB</small></span>
+            <input id="document-file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp" required data-upload-input>
+          </label>
+          <span class="small muted" data-upload-name></span>
+          <button class="btn btn--secondary" type="submit">Add</button>
+        </form>
+        {% if upload_form.errors %}<p class="errorlist">{{ upload_form.file.errors|first }}</p>{% endif %}
+      </section>
+
+      {% if demonstration_recording %}
+        <section class="card stack" id="fromRecording" aria-labelledby="fresh-h" hidden>
+          <div class="stack" style="gap:2px"><h2 class="h3" id="fresh-h">From your recording</h2><p class="small muted" style="margin:0">Tick the values learners must get right. Their score is the share they match.</p></div>
+          <form method="post" action="?version={{ version.pk }}" class="stack" style="gap:12px" id="capturedForm">{% csrf_token %}
+            <input type="hidden" name="action" value="save_checks"><input type="hidden" name="session_id" id="capturedSession">
+            <div id="capturedValues" class="stack" style="gap:12px"></div>
+            <p id="reviewStatus" class="status" role="status" aria-live="polite" hidden></p>
+            <div><button class="btn btn--primary" type="submit">Mark these values</button></div>
+          </form>
+        </section>
+      {% endif %}
+
+      <section class="card stack" aria-labelledby="marked-h">
+        <div class="row row--between" style="gap:10px;align-items:flex-start">
+          <div class="stack" style="gap:2px"><h2 class="h3" id="marked-h">What's marked</h2><p class="small muted" style="margin:0">Learners pass with 70% or more of these right. Record again to change them.</p></div>
+          <span class="pill {% if version.checks %}pill--success{% else %}pill--neutral{% endif %}">{{ version.checks|length }} value{{ version.checks|length|pluralize }}</span>
+        </div>
+        {% if version.checks %}
+          <table class="tp-marked">
+            <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
+            <tbody>{% for check in marked %}<tr><td>{{ check.label }}</td><td>{{ check.value }}</td></tr>{% endfor %}</tbody>
+          </table>
+        {% else %}
+          <div class="tp-empty-steps"><p class="small muted" style="margin:0">Nothing is marked yet. Record the task and choose the values here.</p><a class="btn btn--primary btn--sm" href="?version={{ version.pk }}&amp;stage=record" data-stage-link="record">Record the task</a></div>
+        {% endif %}
+      </section>
+      {% if version.checks %}<div class="row" style="justify-content:flex-end"><a class="btn btn--primary" href="?version={{ version.pk }}&amp;stage=done" data-stage-link="done">Next: check the version →</a></div>{% endif %}
+    {% else %}
+    {% if demonstration_recording %}
+      <section class="card stack" id="fromRecording" aria-labelledby="fresh-h" hidden>
+        <div class="row row--between" style="gap:10px;align-items:flex-start">
+          <div class="stack" style="gap:2px"><h2 class="h3" id="fresh-h">From your recording</h2><p class="small muted" style="margin:0">One step for each thing you did, grouped by screen and section. Untick any step you don't want. You can change the wording after adding them.</p></div>
+          <span class="pill pill--neutral"><span id="proposedCount">0</span>&nbsp;steps</span>
+        </div>
+        <div id="captureWarnings" class="note small" hidden></div>
+        <div id="proposalList" class="tp-proposals"></div>
+        {% if step_cards %}<label class="tp-replace"><input type="checkbox" id="replaceSteps" checked> Replace the {{ step_cards|length }} step{{ step_cards|length|pluralize }} already in this lesson</label>{% endif %}
+        <p id="reviewStatus" class="status" role="status" aria-live="polite" hidden></p>
+        <div><button id="applyProposals" type="button" class="btn btn--primary">Add these steps to the lesson</button></div>
+      </section>
+    {% endif %}
+
+    <section class="card stack" aria-labelledby="steps-h">
+      <div class="row row--between" style="gap:10px;align-items:flex-start">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="steps-h">Lesson steps</h2><p class="small muted" style="margin:0">Learners follow these one at a time in the simulator. Say exactly what to click or type, and where.</p></div>
+        <span class="pill {% if step_cards %}pill--success{% else %}pill--neutral{% endif %}">{{ step_cards|length }} step{{ step_cards|length|pluralize }}</span>
+      </div>
+      {% if step_cards %}
+        {% for group in step_groups %}
+        <details class="tp-step-group" open>
+          <summary><span class="tp-step-group__name">{{ group.label }}</span><small class="muted">{{ group.cards|length }} step{{ group.cards|length|pluralize }}</small></summary>
+        <ol class="tp-steps tp-steps--edit">
+          {% for card in group.cards %}{% with step=card.step form=card.form %}
+            <li class="tp-step-card" id="step-{{ step.pk }}">
+              <details {% if card.open %}open{% endif %}>
+                <summary>
+                  <span class="tp-step-num">{{ card.number }}</span>
+                  <span class="tp-course__body"><strong style="font-size:var(--fs-14)">{{ step.title }}</strong><small>{% if step.instruction %}{{ step.instruction|truncatechars:120 }}{% else %}<span class="tp-course__next">Write what the learner does.</span>{% endif %}</small></span>
+                  <span class="tp-step-card__edit small">Edit</span>
+                </summary>
+                <form method="post" class="stack cd-fields tp-step-card__form">{% csrf_token %}
+                  <input type="hidden" name="action" value="save_step"><input type="hidden" name="step_id" value="{{ step.pk }}">
+                  {{ form.title.as_field_group }}
+                  {{ form.instruction.as_field_group }}
+                  {{ form.outcome.as_field_group }}
+                  <div><label for="{{ form.hint.id_for_label }}">Hint <span class="muted" style="font-weight:400">(optional)</span></label>{{ form.hint }}<p class="helptext">Shown when a learner asks for help on this step.</p></div>
+                  <p class="small muted" style="margin:0">{% if card.screen %}Screen: {{ card.screen }}{% endif %}{% if card.checks %}{% if card.screen %} · {% endif %}Checked when: {{ card.checks|join:"; " }}{% endif %}</p>
+                  <div><button class="btn btn--secondary btn--sm" type="submit">Save step</button></div>
+                </form>
+              </details>
+              <details class="tp-menu">
+                <summary class="icon-btn" aria-label="More for step {{ card.number }}">⋯</summary>
+                <div class="menu is-open">
+                  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="direction" value="up"><button class="menu__item" type="submit" {% if card.first %}disabled{% endif %}>Move up</button></form>
+                  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="direction" value="down"><button class="menu__item" type="submit" {% if card.last %}disabled{% endif %}>Move down</button></form>
+                  <div class="menu__sep"></div>
+                  <form method="post" data-confirm-submit="Remove step {{ card.number }}?">{% csrf_token %}<input type="hidden" name="action" value="delete_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove step</button></form>
+                </div>
+              </details>
+            </li>
+          {% endwith %}{% endfor %}
+        </ol>
+        </details>
+        {% endfor %}
+      {% else %}
+        <div class="tp-empty-steps"><p class="small muted" style="margin:0">No steps yet. Record the task and the steps appear here.</p><a class="btn btn--primary btn--sm" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=record" data-stage-link="record">Record the practical</a></div>
+      {% endif %}
+    </section>
+    {% if step_cards %}<div class="row" style="justify-content:flex-end"><a class="btn btn--primary" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=done" data-stage-link="done">Next: check the lesson →</a></div>{% endif %}
+    {% endif %}
+  </section>
+
+  {# ---- 3 · Done --------------------------------------------------------- #}
+  <section data-stage="done" aria-label="Done" {% if stage != "done" %}hidden{% endif %}>
+    {% if version %}
+    <section class="card stack tp-done" aria-labelledby="done-h">
+      <div class="stack" style="gap:2px"><h2 class="h3" id="done-h">{% if version_issues %}Almost there{% else %}This version is ready{% endif %}</h2><p class="small muted" style="margin:0">{% if version_issues %}Finish these, then add more versions if you like. Learners get one at random.{% else %}Add more versions so a retake gets different values.{% endif %}</p></div>
+      <ul class="tp-checklist">
+        <li><span class="tp-check {% if version.task %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if version.task %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Task</strong><small>{% if version.task %}Written{% else %}<a class="cd-card-link" href="?version={{ version.pk }}&amp;stage=review" data-stage-link="review">Write the task</a>{% endif %}</small></span></li>
+        <li><span class="tp-check {% if documents %}tp-check--done{% endif %}" aria-hidden="true">{% if documents %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Documents</strong><small>{% if documents %}{{ documents|length }} document{{ documents|length|pluralize }}{% else %}Optional{% endif %}</small></span></li>
+        <li><span class="tp-check {% if version.checks %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if version.checks %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>What's marked</strong><small>{% if version.checks %}{{ version.checks|length }} value{{ version.checks|length|pluralize }}{% else %}<a class="cd-card-link" href="?version={{ version.pk }}&amp;stage=record" data-stage-link="record">Record the task</a>{% endif %}</small></span></li>
+      </ul>
+      <div class="row row--wrap" style="gap:8px">
+        <a class="btn btn--primary" href="{{ version_back_url }}">{% if version.final_id %}Back to the final{% else %}Back to the lesson{% endif %}</a>
+      </div>
+    </section>
+    {% else %}
+    <section class="card stack tp-done" aria-labelledby="done-h">
+      <div class="stack" style="gap:2px"><h2 class="h3" id="done-h">{% if issues %}Almost there{% else %}This lesson is ready{% endif %}</h2><p class="small muted" style="margin:0">{% if issues %}Finish these, then publish the course from its page.{% else %}Publish the course from its page when the rest of it is ready.{% endif %}</p></div>
+      <ul class="tp-checklist">
+        <li><span class="tp-check {% if has_summary %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if has_summary %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Summary</strong><small>{% if has_summary %}Written{% else %}<a class="cd-card-link" href="{% url 'hybrid-lesson-edit' lesson.pk %}">Write a short summary</a>{% endif %}</small></span></li>
+        <li><span class="tp-check {% if has_theory %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if has_theory %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Reading</strong><small>{% if has_theory %}Written{% else %}<a class="cd-card-link" href="{% url 'hybrid-lesson-edit' lesson.pk %}">Write the reading</a>{% endif %}</small></span></li>
+        <li><span class="tp-check {% if step_cards and not step_issues %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if step_cards and not step_issues %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Guided practical</strong><small>{% if not step_cards %}<a class="cd-card-link" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=record" data-stage-link="record">Record the practical</a>{% elif step_issues %}<a class="cd-card-link" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=review" data-stage-link="review">Some steps need wording</a>{% else %}{{ step_cards|length }} step{{ step_cards|length|pluralize }}{% endif %}</small></span></li>
+      </ul>
+      {% if issues %}<ul class="tp-issues small">{% for issue in issues %}<li>{{ issue }}</li>{% endfor %}</ul>{% endif %}
+      <div class="row row--wrap" style="gap:8px">
+        <a class="btn btn--primary" href="{% url 'hybrid-course-edit' lesson.module.course.pk %}">Back to the course</a>
+        <a class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}" target="_blank" rel="noopener">Preview as learner</a>
+      </div>
+    </section>
+    {% endif %}
+  </section>
 </main>
 </div>
-{% if not guided_gate %}
+
 {% if demonstration_recording %}<script>
-  // Stage 1B/1C/2B wiring data only. The conversion URLs carry a sentinel in
-  // place of the session id; the client swaps in the stopped session's id.
+  // The conversion URLs carry a sentinel in place of the session id; the page
+  // swaps in the stopped session's id.
   window.demonstrationRecording = {
-    lessonId: "{{ lesson.pk }}",
     csrfToken: "{{ csrf_token }}",
     sentinel: "00000000-0000-0000-0000-000000000000",
+    reviewUrl: "?{% if version %}version={{ version.pk }}&{% endif %}stage=review",
+    mode: "{% if version %}version{% else %}steps{% endif %}",
     urls: {
       start: "{% url 'hybrid-demonstration-start' lesson.pk %}",
       pause: "{% url 'hybrid-demonstration-pause' %}",
@@ -74,500 +263,12 @@
       session: "{% url 'hybrid-demonstration-session' %}",
       proposals: "{% url 'hybrid-demonstration-proposals' lesson.pk '00000000-0000-0000-0000-000000000000' %}",
       convert: "{% url 'hybrid-demonstration-convert' lesson.pk '00000000-0000-0000-0000-000000000000' %}",
+      captured: "{% url 'hybrid-demonstration-captured' lesson.pk '00000000-0000-0000-0000-000000000000' %}",
       reference: "{% url 'hybrid-demonstration-reference' lesson.pk %}",
       referenceSelect: "{% url 'hybrid-demonstration-reference-select' lesson.pk %}",
       referenceClear: "{% url 'hybrid-demonstration-reference-clear' lesson.pk %}"
     }
   };
 </script>{% endif %}
-<script>
-(() => {
-  const $ = (id) => document.getElementById(id);
-  let state = "idle";
-  const show = (tab) => {
-    document.querySelectorAll("[data-studio-view]").forEach((view) => { view.hidden = view.id !== tab; });
-    document.querySelectorAll("[data-studio-tabs] .tab").forEach((button) => {
-      button.setAttribute("aria-selected", String(button.dataset.tab === tab));
-    });
-  };
-  document.querySelectorAll("[data-studio-tabs] .tab").forEach((button) => button.addEventListener("click", () => show(button.dataset.tab)));
-  document.querySelectorAll(".cd-studio [data-show]").forEach((button) => button.addEventListener("click", () => show(button.dataset.show)));
-  // Expand mode — the simulator takes the whole row and the timeline steps
-  // aside, exactly as the approved prototype's toggle behaves.
-  const expand = $("studioExpand");
-  if (expand) {
-    expand.addEventListener("click", () => {
-      const grid = document.querySelector("[data-studio-grid]");
-      if (!grid) return;
-      const wide = grid.classList.toggle("studio-wide");
-      expand.textContent = wide ? "Restore timeline" : "Expand simulator";
-    });
-  }
-
-  const renderControls = () => {
-    $("start").disabled = state === "recording" || state === "paused";
-    $("pause").disabled = state !== "recording";
-    $("pause").hidden = state === "paused";
-    $("resume").hidden = state !== "paused";
-    $("stop").disabled = state !== "recording" && state !== "paused";
-    $("reset").disabled = state === "idle";
-  };
-
-  // --- Simulator frame guard ---------------------------------------------------
-  // The frame is read-only and limited to the simulator's service areas. A
-  // refused form post, an off-area link or a page that forbids framing would
-  // otherwise leave a dead frame; instead the frame goes back to the last
-  // simulator screen it showed, and the studio says why.
-  const FRAME_AREAS = ["/practical/portal/", "/practical/cargo/", "/practical/clearance/", "/practical/single-window/"];
-  const FRAME_NOTICE = "That page can't open inside the studio, so the simulator went back to your last screen.";
-  let simFrame = $("simulatorFrame");
-  let lastFrameScreen = simFrame ? simFrame.src : "";
-  let frameBouncing = false;
-  let frameNotice = "";
-  // Each recording mode below installs its own status renderer here.
-  let refreshStatus = () => {};
-  const showFrameNotice = () => {
-    $("recStatus").className = "status";
-    $("recStatus").textContent = frameNotice;
-  };
-  // The frame's current screen, or null when it is not a simulator screen the
-  // studio may keep: unreadable (an error page), outside the service areas, or
-  // a bare refusal without the simulator shell.
-  const frameScreen = (frame) => {
-    try {
-      const path = frame.contentWindow.location.pathname;
-      const doc = frame.contentDocument;
-      if (!doc || !FRAME_AREAS.some((area) => path.startsWith(area)) || !doc.querySelector(".sim-page")) return null;
-      return frame.contentWindow.location.href;
-    } catch {
-      return null;
-    }
-  };
-  // A fresh frame element: a frame showing a browser error page does not
-  // reliably accept a new src, so the element itself is replaced.
-  const loadFrame = (url) => {
-    const fresh = simFrame.cloneNode(false);
-    fresh.src = url;
-    simFrame.replaceWith(fresh);
-    simFrame = fresh;
-    watchFrame(fresh);
-  };
-  const watchFrame = (frame) => frame.addEventListener("load", () => {
-    if (frame !== simFrame) return;
-    const screen = frameScreen(frame);
-    if (screen) {
-      lastFrameScreen = screen;
-      // The return trip landing keeps the notice; the instructor's next
-      // screen clears it and the status line shows the recording state again.
-      if (frameBouncing) frameBouncing = false;
-      else if (frameNotice) { frameNotice = ""; refreshStatus(); }
-      return;
-    }
-    // One return trip only: if the last screen itself fails, stop rather than loop.
-    if (frameBouncing || !lastFrameScreen) return;
-    frameBouncing = true;
-    frameNotice = FRAME_NOTICE;
-    showFrameNotice();
-    loadFrame(lastFrameScreen);
-  });
-  if (simFrame) watchFrame(simFrame);
-  // Reload the frame's current screen so it renders with the server's current
-  // recording state (the recorder is only served to a live recording).
-  const reloadFrame = () => {
-    if (!simFrame) return;
-    frameNotice = "";
-    loadFrame(frameScreen(simFrame) || lastFrameScreen || simFrame.src);
-  };
-
-  {% if demonstration_recording %}
-  // --- Live recording (DEMONSTRATION_RECORDING_ENABLED) ----------------------
-  // The controls drive the real lifecycle endpoints and the capture timeline
-  // lists the events the server has recorded. Status text comes from the
-  // server's state; refusal messages come from the server itself.
-  const live = window.demonstrationRecording;
-  let liveSession = null;
-  let liveEvents = [];
-  let pollTimer = null;
-  // The stopped session's id, kept in page state only (never browser storage):
-  // stopping unbinds the browser, and Review fetches proposals for the retained
-  // id afterwards. The server re-checks instructor ownership on every request,
-  // so the identifier itself authorizes nothing.
-  let retainedSessionId = null;
-  const liveRequest = (url, body) => fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json", "X-CSRFToken": live.csrfToken },
-    body: JSON.stringify(body || {}),
-  }).then(async (response) => {
-    const data = await response.json().catch(() => ({}));
-    if (!response.ok) {
-      const error = new Error(data.error || "Request refused.");
-      error.code = data.code || "";
-      throw error;
-    }
-    return data;
-  });
-  const eventRow = (event) => {
-    const row = document.createElement("div");
-    row.className = "note small";
-    const line = document.createElement("div");
-    const when = new Date(event.created_at);
-    // A readable label derived from the approved action code itself
-    // ("ucr.create_form_opened" → "Ucr create form opened"); the raw code and
-    // route stay on the row (and in the tooltip) for exactness.
-    const label = (code) => code
-      .split(/[._]/).filter(Boolean)
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
-    const action = event.action_code || event.event_type;
-    const parts = [`#${event.sequence}`, label(action)];
-    if (event.route_name) parts.push(event.route_name);
-    if (event.record) parts.push(event.record);
-    line.textContent = `${parts.join(" · ")} — ${isNaN(when) ? event.created_at : when.toLocaleTimeString()}`;
-    line.title = event.action_code ? `${event.action_code}${event.route_name ? ` · ${event.route_name}` : ""}` : "";
-    row.append(line);
-    return row;
-  };
-  const renderLiveStatus = (message) => {
-    const count = liveSession ? (liveSession.event_count ?? liveEvents.length) : 0;
-    $("count").textContent = `${count} events`;
-    $("capturedCount").textContent = count;
-    $("events").replaceChildren(...liveEvents.map(eventRow));
-    if (message) {
-      // A message the server itself returned (an idle seal, a refusal).
-      $("recStatus").className = "status";
-      $("recStatus").textContent = message;
-      return;
-    }
-    if (frameNotice) { showFrameNotice(); return; }
-    $("recStatus").className = state === "recording" ? "status live" : state === "stopped" ? "status success" : "status";
-    if (state === "recording") $("recStatus").innerHTML = '<span class="recordingDot"></span>Recording — saves in the simulator are recorded on this timeline.';
-    else if (state === "paused") $("recStatus").textContent = "Paused — saves in the simulator are refused until you resume.";
-    else if (state === "stopped") $("recStatus").textContent = `Stopped — ${count} events recorded. Start a new recording to continue.`;
-    else $("recStatus").textContent = "Idle — recording has not started.";
-  };
-  const applyPayload = (data) => {
-    if (data && data.session) {
-      // A bound session supersedes any earlier review retention.
-      liveSession = data.session;
-      liveEvents = data.events || [];
-      retainedSessionId = null;
-    } else {
-      // The binding is gone; a retained session's stale payload must not keep
-      // driving the state, so the live session object is dropped either way.
-      liveSession = null;
-      if (!retainedSessionId) liveEvents = [];
-    }
-    state = liveSession ? liveSession.state : (retainedSessionId ? "stopped" : "idle");
-    renderLiveStatus();
-    renderControls();
-    schedulePolling();
-    $("referenceBlock").hidden = state !== "recording";
-    if (state === "recording") loadReference();
-    if (state === "stopped") loadProposals();
-    else if (!retainedSessionId) resetProposals();
-  };
-  const loadSession = async () => {
-    try {
-      const response = await fetch(live.urls.session, { headers: { "Accept": "application/json" } });
-      if (!response.ok) return;
-      applyPayload(await response.json());
-    } catch { /* the next poll retries; the page stays on its last known state */ }
-  };
-  const schedulePolling = () => {
-    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
-    if (state === "recording" || state === "paused") pollTimer = setInterval(loadSession, 5000);
-  };
-
-  // --- Stage 2B: proposed activities from the stopped recording --------------
-  const urlFor = (template) => template.replace(live.sentinel, liveSession ? liveSession.id : live.sentinel);
-  const reviewNote = (message, isError) => {
-    const note = $("reviewStatus");
-    note.hidden = !message;
-    note.className = isError ? "status" : "status success";
-    note.textContent = message || "";
-  };
-  const resetProposals = () => {
-    $("proposalList").replaceChildren();
-    $("proposalList").classList.add("empty");
-    $("proposalList").textContent = "No proposed activities yet. Stop a recording to review its events.";
-    $("captureWarnings").hidden = true;
-    $("applyProposals").hidden = true;
-    $("lessonEditorLink").hidden = true;
-    $("studentPreviewLink").hidden = true;
-    $("proposedCount").textContent = "0";
-    $("goReview").disabled = true;
-    reviewNote("");
-  };
-  const proposalRow = (activity) => {
-    const row = document.createElement("div");
-    row.className = "note small proposal-row";
-    row.dataset.proposalId = activity.id;
-    if (activity.has_condition) row.dataset.hasCondition = "1";
-    const pick = document.createElement("label");
-    const box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = true;
-    box.className = "proposal-include";
-    pick.append(box);
-    const caption = document.createElement("span");
-    caption.textContent = activity.screen_label + (activity.has_condition ? ` · ${activity.condition_label}` : "");
-    pick.append(caption);
-    row.append(pick);
-    const title = document.createElement("input");
-    title.className = "proposal-title";
-    title.value = activity.title;
-    row.append(title);
-    const instruction = document.createElement("textarea");
-    instruction.className = "proposal-instruction";
-    instruction.rows = 2;
-    instruction.value = activity.instruction;
-    row.append(instruction);
-    const outcome = document.createElement("textarea");
-    outcome.className = "proposal-outcome";
-    outcome.rows = 2;
-    outcome.value = activity.outcome;
-    row.append(outcome);
-    if (activity.evidence && activity.evidence.length) {
-      const evidence = document.createElement("div");
-      evidence.className = "small muted";
-      // Codes only, exactly as captured: the sequence and action of each
-      // grounding event, so the instructor can trace the proposal to the
-      // timeline above.
-      evidence.textContent = "Evidence: " + activity.evidence
-        .map((item) => `#${item.sequence} ${item.action_code}`)
-        .join(" · ");
-      row.append(evidence);
-    }
-    return row;
-  };
-  const renderProposals = (activities) => {
-    const list = $("proposalList");
-    list.classList.remove("empty");
-    list.replaceChildren(...activities.map(proposalRow));
-    $("proposedCount").textContent = String(activities.length);
-    const hasAny = activities.length > 0;
-    $("applyProposals").hidden = !hasAny;
-    $("goReview").disabled = !hasAny;
-    reviewNote("");
-  };
-  const loadProposals = async () => {
-    // Review works for the retained stopped session even though the browser is
-    // no longer bound: the proposals endpoint re-checks instructor ownership
-    // server-side. An expired, discarded or foreign session clears the review
-    // and reports the server's own refusal.
-    const target = retainedSessionId;
-    if (!target) return;
-    try {
-      const response = await fetch(urlFor(live.urls.proposals).replace(live.sentinel, target), { headers: { "Accept": "application/json" } });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        resetProposals();
-        retainedSessionId = null;
-        state = "idle";
-        renderLiveStatus();
-        renderControls();
-        reviewNote(data.error || "Request refused.", true);
-        return;
-      }
-      const warnings = $("captureWarnings");
-      if (data.capture_warnings && data.capture_warnings.length) {
-        warnings.replaceChildren(...data.capture_warnings.map((text) => {
-          const line = document.createElement("p");
-          line.textContent = text;
-          return line;
-        }));
-        warnings.hidden = false;
-      } else {
-        warnings.replaceChildren();
-        warnings.hidden = true;
-      }
-      renderProposals(data.activities || []);
-    } catch { /* the studio keeps its last known review state; a reload retries */ }
-  };
-  $("applyProposals").addEventListener("click", async () => {
-    const target = retainedSessionId;
-    if (!target) return;
-    const activities = [...document.querySelectorAll("#proposalList .proposal-row")]
-      .filter((row) => row.querySelector(".proposal-include").checked)
-      .map((row) => ({
-        proposal_id: row.dataset.proposalId,
-        title: row.querySelector(".proposal-title").value.trim(),
-        instruction: row.querySelector(".proposal-instruction").value.trim(),
-        outcome: row.querySelector(".proposal-outcome").value.trim(),
-        hint: "",
-        with_condition: Boolean(row.dataset.hasCondition),
-      }));
-    if (!activities.length) { reviewNote("Select at least one activity to apply.", true); return; }
-    $("applyProposals").disabled = true;
-    try {
-      const response = await fetch(urlFor(live.urls.convert).replace(live.sentinel, target), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json", "X-CSRFToken": live.csrfToken },
-        body: JSON.stringify({ activities }),
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) { reviewNote(data.error || "Request refused.", true); return; }
-      reviewNote(`Applied ${data.steps.length} activities to the lesson.`, false);
-      $("applyProposals").hidden = true;
-      $("lessonEditorLink").hidden = false;
-      $("studentPreviewLink").hidden = false;
-    } catch (error) {
-      reviewNote(error.message, true);
-    } finally {
-      $("applyProposals").disabled = false;
-    }
-  });
-  const control = (url, body) => async () => {
-    if (!liveSession && url !== live.urls.start) return;
-    try {
-      let data;
-      try {
-        data = await liveRequest(url, body());
-      } catch (error) {
-        if (error.code !== "stale_session") throw error;
-        // A save inside the frame moves the session's version after the last
-        // poll, so the control can arrive with the version the page last saw.
-        // Refresh this page's own state and try once more with what the server
-        // says now — the studio doing for itself what the refusal asks of the
-        // instructor ("reload and try again").
-        await loadSession();
-        if (!liveSession) throw error;
-        data = await liveRequest(url, body());
-      }
-      // Stopping unbinds the browser on the server; keep the stopped session's
-      // id in page state so Review can still reach it. Any other terminal
-      // response (a discard, a refusal) drops the retention.
-      if (data && data.session && data.session.state === "stopped") retainedSessionId = data.session.id;
-      else if (data && data.session) retainedSessionId = null;
-      await loadSession();
-      // The screen already in the frame was rendered without a live recording,
-      // so it carries no recorder; reloading it attaches one and records it.
-      if ((url === live.urls.start || url === live.urls.resume) && state === "recording") reloadFrame();
-    } catch (error) {
-      renderLiveStatus(error.message);
-      renderControls();
-      if (error.code === "session_idle" || error.code === "no_active_session") await loadSession();
-    }
-  };
-
-  // --- Stage 2F: reference UCR selection --------------------------------------
-  const referenceNote = (message, isError) => {
-    const note = $("referenceStatus");
-    note.hidden = !message;
-    note.className = isError ? "status" : "status";
-    note.textContent = message || "";
-  };
-  const renderSelectedReference = (selected) => {
-    const line = $("referenceSelected");
-    if (!selected) {
-      line.hidden = true;
-      line.textContent = "";
-      $("referenceChoice").hidden = false;
-      return;
-    }
-    $("referenceChoice").hidden = true;
-    const label = selected.intent === "continue" ? "Continuing from" : "Copying values from";
-    line.hidden = false;
-    line.textContent = `${label} ${selected.number} (${selected.status})`;
-    const clear = document.createElement("button");
-    clear.type = "button";
-    clear.textContent = "Clear reference";
-    clear.addEventListener("click", async () => {
-      try {
-        await liveRequest(live.urls.referenceClear, {});
-        await loadReference();
-      } catch (error) {
-        referenceNote(error.message, true);
-      }
-    });
-    line.append(clear);
-  };
-  const renderReferenceOptions = (options) => {
-    const list = $("referenceList");
-    list.hidden = false;
-    list.replaceChildren(...options.map((option) => {
-      const row = document.createElement("div");
-      row.className = "note small";
-      const label = document.createElement("span");
-      label.textContent = `${option.ucr_no || option.temp_no} · ${option.status} · ${option.exporter_name || option.regime}`;
-      row.append(label);
-      const copy = document.createElement("button");
-      copy.type = "button";
-      copy.textContent = "Copy values";
-      copy.addEventListener("click", () => pickReference(option.id, "copy"));
-      row.append(copy);
-      if (option.status === "draft") {
-        const cont = document.createElement("button");
-        cont.type = "button";
-        cont.textContent = "Continue";
-        cont.addEventListener("click", () => pickReference(option.id, "continue"));
-        row.append(cont);
-      }
-      return row;
-    }));
-  };
-  const pickReference = async (recordId, intent) => {
-    try {
-      const data = await liveRequest(live.urls.referenceSelect, { record_id: recordId, intent });
-      renderSelectedReference(data.selected);
-      referenceNote("", false);
-      $("referenceList").hidden = true;
-    } catch (error) {
-      referenceNote(error.message, true);
-    }
-  };
-  const loadReference = async () => {
-    try {
-      const response = await fetch(live.urls.reference, { headers: { "Accept": "application/json" } });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) return;
-      renderSelectedReference(data.selected);
-      if (!data.selected && data.options && data.options.length) renderReferenceOptions(data.options);
-      else if (!data.selected) $("referenceList").hidden = true;
-    } catch { /* the reference block keeps its last known state */ }
-  };
-  $("referenceNew").addEventListener("click", async () => {
-    try {
-      await liveRequest(live.urls.referenceClear, {});
-      await loadReference();
-    } catch (error) {
-      referenceNote(error.message, true);
-    }
-  });
-  $("referencePick").addEventListener("click", loadReference);
-  $("start").addEventListener("click", control(live.urls.start, () => ({})));
-  $("pause").addEventListener("click", control(live.urls.pause, () => ({ session_id: liveSession && liveSession.id, version: liveSession && liveSession.version })));
-  $("resume").addEventListener("click", control(live.urls.resume, () => ({ session_id: liveSession && liveSession.id, version: liveSession && liveSession.version })));
-  $("stop").addEventListener("click", control(live.urls.stop, () => ({ session_id: liveSession && liveSession.id, version: liveSession && liveSession.version })));
-  $("reset").addEventListener("click", async () => {
-    const target = liveSession ? liveSession.id : retainedSessionId;
-    if (!target) return;
-    if (!window.confirm("Discard this recording? Its events and demonstration records will be deleted now.")) return;
-    try {
-      await liveRequest(live.urls.discard, { session_id: target });
-      retainedSessionId = null;
-      await loadSession();
-    } catch (error) {
-      renderLiveStatus(error.message);
-      renderControls();
-    }
-  });
-  refreshStatus = () => renderLiveStatus();
-  loadSession();
-  {% else %}
-  // --- Simulated recording (flag off) — unchanged behaviour ------------------
-  const render = () => {
-    $("recStatus").className = state === "recording" ? "status live" : state === "stopped" ? "status success" : "status";
-    $("recStatus").innerHTML = state === "recording" ? '<span class="recordingDot"></span>Recording is simulated. No iframe activity is captured or saved.' : state === "paused" ? "Paused — 0 simulated actions captured." : state === "stopped" ? "Stopped — 0 simulated actions captured. Nothing was saved." : "Idle — simulated recording has not started.";
-    if (frameNotice) showFrameNotice();
-    renderControls();
-  };
-  $("start").addEventListener("click", () => { state = "recording"; render(); });
-  $("pause").addEventListener("click", () => { state = "paused"; render(); });
-  $("resume").addEventListener("click", () => { state = "recording"; render(); });
-  $("stop").addEventListener("click", () => { state = "stopped"; render(); });
-  $("reset").addEventListener("click", () => { if (window.confirm("Discard this simulated recording? Nothing has been saved.")) { state = "idle"; render(); } });
-  refreshStatus = render;
-  render();
-  {% endif %}
-})();
-</script>{% endif %}{% endblock %}
+<script src="{% static 'js/demonstration-studio.js' %}?v=20261203-5"></script>
+{% endblock %}

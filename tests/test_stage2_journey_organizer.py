@@ -423,19 +423,6 @@ def test_the_organizer_reports_unbound_conditions(client, db):
 # --- Existing lesson editor regression guard --------------------------------------------
 
 
-@pytest.mark.django_db
-def test_the_lesson_editor_still_serves_all_four_stages(client, db):
-    instructor = _instructor(db)
-    world = _world(db)
-    lesson = world["lessons"][0]
-    client.force_login(instructor)
-    html = client.get(reverse("hybrid-lesson-edit", args=[lesson.pk])).content.decode()
-    for stage in ("details", "theory", "activities", "review"):
-        assert f'data-authoring-tab="{stage}"' in html
-    for retired in ("journey", "simulator"):
-        assert f'data-authoring-tab="{retired}"' not in html
-
-
 # --- Role-reference protection (Checkpoint 4 final verification) -----------------
 # A role referenced by learner associations, dependencies, or condition
 # bindings can never be deleted or re-identified; metadata edits preserve all
@@ -557,18 +544,16 @@ def test_an_unused_role_can_be_deleted_normally(client, db):
 
 
 @pytest.mark.django_db
-def test_the_live_course_editor_renders_and_its_organizer_link_resolves(client, db):
-    """Render /instructor/hybrid/courses/<id>/edit/ exactly as the live server
-    does; every journey URL it references must reverse and load."""
+def test_the_live_course_editor_renders_and_the_organizer_still_loads(client, db):
+    """The course outline renders, and the journey organizer stays reachable by
+    its own URL although the outline no longer links to it."""
     instructor = _instructor(db)
     world = _world(db)
     client.force_login(instructor)
     editor_url = reverse("hybrid-course-edit", args=[world["course"].pk])
+    assert client.get(editor_url).status_code == 200
 
-    html = client.get(editor_url).content.decode()
     organizer_href = reverse("hybrid-course-journeys", args=[world["course"].pk])
-    assert organizer_href in html
-
     response = client.get(organizer_href)
     assert response.status_code == 200
     assert "New Practical Workflow (Journey)" in response.content.decode()

@@ -146,8 +146,8 @@ def test_creating_a_guided_material_study_lesson_opens_the_editor(db):
     assert response["Location"] == reverse("hybrid-lesson-edit", args=[lesson.pk])
 
     html = client.get(response["Location"]).content.decode()
-    assert "Supporting materials" in html
-    assert "Knowledge checks" in html
+    assert "Beside the reading" in html
+    assert "Knowledge check" in html
     assert "Add practical activity" not in html
     assert "Open Demonstration Studio" not in html
 
@@ -216,8 +216,8 @@ def test_guided_readiness_asks_for_materials_not_practical_steps(db):
     )
 
     issues = " ".join(lesson_issues(guided))
-    assert "No supporting materials yet" in issues
-    assert "No practical steps yet" not in issues
+    assert "Add an attachment" in issues
+    assert "Record the practical in the studio." not in issues
 
     LessonMaterial.objects.create(lesson=guided, file="lesson_materials/notice.pdf", order=1)
 

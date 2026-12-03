@@ -142,24 +142,18 @@ def test_the_studio_live_branch_refreshes_controls_and_retains_the_stopped_sessi
 
     world, client, session = bound_client("fix-studio-wiring")
 
-    html = client.get(
-        reverse("hybrid-lesson-demonstration-studio", args=[world["lesson"].pk])
-    ).content.decode()
+    response = client.get(reverse("hybrid-lesson-demonstration-studio", args=[world["lesson"].pk]))
+    assert response.status_code == 200
+    script = (Path(settings.BASE_DIR) / "static" / "js" / "demonstration-studio.js").read_text(encoding="utf-8")
 
     # Fix 2: every lifecycle response refreshes the button states.
-    assert "renderControls();" in html
+    assert "renderControls();" in script
     # Fix 3: the stopped session's id is retained in page state and Review
     # fetches proposals for it after the binding is gone.
-    assert "retainedSessionId" in html
-    assert "loadProposals()" in html
-
+    assert "retainedSessionId" in script
+    assert "loadProposals()" in script
     # The identifier is page state only — never persisted to browser storage.
-    # (Scoped to the studio's own script: the site chrome's sidebar uses
-    # localStorage for itself and is none of this feature's business.)
-    template = Path(settings.BASE_DIR) / "templates" / "hybrid" / "demonstration_studio.html"
-    scripts = re.findall(r"<script>(.*?)</script>", template.read_text(encoding="utf-8"), re.S)
-    studio_script = next(script for script in scripts if "retainedSessionId" in script)
-    assert "sessionStorage" not in studio_script and "localStorage" not in studio_script
+    assert "sessionStorage" not in script and "localStorage" not in script
 
 
 @pytest.mark.django_db

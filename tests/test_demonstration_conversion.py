@@ -20,7 +20,7 @@ from accounts.models import User
 from audit.models import AuditEvent
 from demonstration_world import demo_ucr, draft_world, instructor, recording
 from hybrid import conversion, demonstrations
-from hybrid.models import DemonstrationSession, LessonAttempt, StepEvent
+from hybrid.models import DemonstrationSession, LessonAttempt, PracticalStep, StepEvent
 from onboarding.models import Enrolment
 from scenarios.models import UcrDeclaration, allocate_ucr_number
 
@@ -75,27 +75,73 @@ def stop(world):
     )
 
 
+CREATE = "single-window-create-ucr"
+
+
+def act(world, *events, route=CREATE):
+    """Append recorder interactions (clicks, typing, choices, picks) to the live session."""
+    from demonstration_world import request_for
+
+    request = request_for(world["instructor"], bound=world["session"].pk)
+    return demonstrations.append_interaction_events(
+        request, [{"route_name": route, **event} for event in events],
+    )
+
+
+def typed(label, value, control_id, section="Exporter", **extra):
+    return {"action": "complete", "control_kind": "input", "control_id": control_id,
+            "label": label, "value": value, "section": section, **extra}
+
+
+def chose(label, selection, control_id, section="UCR Details"):
+    return {"action": "choose", "control_kind": "select", "control_id": control_id,
+            "label": label, "selection": selection, "section": section}
+
+
+def clicked(label, control_id, kind="button", section=""):
+    event = {"action": "activate", "control_kind": kind, "control_id": control_id, "label": label}
+    if section:
+        event["section"] = section
+    return event
+
+
+def fill_ucr_form(world):
+    act(world,
+        chose("Regime Type *", "TN, Transhipment", "#ucr-regime"),
+        typed("Exporter name *", "ACME Trading", "#ucr-exporter-name"))
+
+
 def demo_walk(world):
-    """A demonstration with one save: portal → overview → create → save → search → create again."""
+    """Portal → overview → create (regime, exporter, Save) → search → create again."""
     drive(world, route_name="simulator-portal")
     drive(world, route_name="single-window-overview")
-    drive(world, route_name="single-window-create-ucr")
+    drive(world, route_name=CREATE)
+    fill_ucr_form(world)
+    act(world, clicked("Save", "#ucr-save"))
     drive(world, save=True)
     drive(world, route_name="single-window-search-ucr")
-    drive(world, route_name="single-window-create-ucr")  # genuine return, later
+    drive(world, route_name=CREATE)  # genuine return, later
 
 
 def import_ucr_walk(world):
-    """The Import-UCR foundation's canonical demonstration: the whole procedure.
-
-    Overview → Create UCR (regime chosen on the form) → save (sections
-    validated, temporary reference) → submit (final number) → detail screen.
-    """
+    """The Import-UCR procedure, whole: overview → Create UCR → fill → Save →
+    Submit → the detail screen (a record's own screen, which anchors no step)."""
     drive(world, route_name="single-window-overview")
-    drive(world, route_name="single-window-create-ucr")
+    drive(world, route_name=CREATE)
+    fill_ucr_form(world)
+    act(world, clicked("Save", "#ucr-save"))
     drive(world, save=True)
+    act(world, clicked("Submit", "#ucr-submit"))
     drive(world, submit=True)
     drive(world, route_name="ucr-detail")
+
+
+def kinds(proposals):
+    return [(proposal["action"], proposal["screen"]) for proposal in proposals]
+
+
+def step_id(proposals, action, label=""):
+    return next(p["id"] for p in proposals if p["action"] == action and label in p["title"])
 
 
 def proposals_url(world):
@@ -150,55 +196,50 @@ def applied_activities(client, world):
 
 @pytest.mark.django_db
 @enabled
-def test_proposals_follow_first_visit_order_and_collapse_repeats(db):
+def test_every_recorded_action_becomes_a_step_in_order(db):
     world = recording("conv-order")
     demo_walk(world)
     stop(world)
 
     proposals = conversion.proposals_for(world["session"])
 
-    # The incidental screens in first-visit order (the later return to
-    # create-ucr collapsed into its first visit), then the one attested
-    # create milestone: choosing the regime, completing the sections and
-    # saving are one action on one screen, attested by the saved draft.
-    assert [proposal["id"] for proposal in proposals] == [
-        "screen:simulator-portal",
-        "screen:single-window-overview",
-        "screen:single-window-search-ucr",
-        "milestone:regime",
-        "milestone:sections",
-        "milestone:save",
+    # The simulator opens on the portal, so that first screen is no step; a
+    # later return to a screen is a real step, because the learner does it too.
+    assert kinds(proposals) == [
+        ("open", "single-window-overview"),
+        ("open", CREATE),
+        ("choose", CREATE),
+        ("type", CREATE),
+        ("click", CREATE),
+        ("open", "single-window-search-ucr"),
+        ("open", CREATE),
     ]
     assert len({proposal["id"] for proposal in proposals}) == len(proposals)
+    choose, typed_step = proposals[2], proposals[3]
+    assert (choose["section"], choose["target"], choose["value"]) == ("UCR Details", "#ucr-regime", "TN, Transhipment")
+    assert choose["instruction"] == "In UCR Details, choose “TN, Transhipment” in Regime Type."
+    assert typed_step["title"] == "Type Exporter name"
+    assert typed_step["outcome"] == "Exporter name shows “ACME Trading”."
 
 
 @pytest.mark.django_db
 @enabled
-def test_the_ucr_save_is_anchored_to_its_screen_as_a_condition_suggestion(db):
+def test_a_save_is_checked_against_the_saved_record_and_screens_by_opening(db):
     world = recording("conv-save")
     demo_walk(world)
     stop(world)
 
     proposals = conversion.proposals_for(world["session"])
-    regime = next(p for p in proposals if p["id"] == "milestone:regime")
-    sections_p = next(p for p in proposals if p["id"] == "milestone:sections")
-    save = next(p for p in proposals if p["id"] == "milestone:save")
+    save = proposals[4]
 
-    assert regime["has_condition"] is True
-    assert regime["condition"]["kind"] == "stage_evidence"
-    assert regime["condition"]["expected_fields"] == {"stage": "regime_selected", "value": "TN"}
-    assert sections_p["has_condition"] is True
-    assert sections_p["condition"]["kind"] == "stage_evidence"
-    assert save["has_condition"] is True
+    assert save["title"] == "Click Save"
     assert save["condition"]["kind"] == "saved_record"
-    assert "UCR declaration" in save["condition_label"]
-    assert regime["instruction"] and regime["outcome"]
-    assert all(proposal["has_condition"] is True for proposal in proposals)
-    assert all(
-        proposal["condition"]["kind"] == "screen_opened"
-        for proposal in proposals
-        if proposal["id"].startswith("screen:")
-    )
+    assert (save["condition"]["record_kind"], save["condition"]["required_status"]) == ("ucr", "draft")
+    assert save["outcome"].startswith("UCR declaration is saved as Draft.")
+    assert any(item["action_code"] == "ucr.saved" for item in save["evidence"])
+    assert all(p["condition"]["kind"] == "screen_opened" for p in proposals if p["action"] == "open")
+    # A field is checked in the learner's own simulator as they go, not here.
+    assert all(p["condition"] is None for p in proposals if p["action"] in ("choose", "type"))
 
 
 @pytest.mark.django_db
@@ -206,27 +247,105 @@ def test_the_ucr_save_is_anchored_to_its_screen_as_a_condition_suggestion(db):
 def test_proposals_never_carry_demonstration_record_identifiers(db):
     world = recording("conv-no-ids")
     demo_walk(world)
+    record = UcrDeclaration.all_objects.filter(demonstration_session=world["session"]).first()
+    # The page fills the issued number in after the save, and the instructor
+    # types it into another field: neither reaches a step.
+    act(world,
+        typed("Temp. No.", record.temp_no, "#ucr-temp", section="UCR Details", source="script"),
+        typed("UCR No.", record.temp_no, "#cd-ucr", section="Consignment"))
     stop(world)
 
     proposals = conversion.proposals_for(world["session"])
     payload = json.dumps(proposals)
-    record = UcrDeclaration.all_objects.filter(demonstration_session=world["session"]).first()
 
-    assert record is not None
     assert record.temp_no not in payload
-    assert '"record_id"' not in payload  # no event names a demonstration record
-    # The proposal shape carries only authoring fields, the derived condition
-    # and the evidence references — no record references, nothing keyed to the
-    # demonstration's rows. The captured regime *code* is the one payload value
-    # that travels, because the regime step's condition is pinned to it.
+    assert '"record_id"' not in payload
     assert all(
         set(proposal) == {
-            "id", "screen", "screen_label", "title", "instruction", "outcome", "hint",
-            "has_condition", "condition", "condition_label", "evidence",
+            "id", "screen", "screen_label", "section", "action", "target", "value", "title",
+            "instruction", "outcome", "hint", "has_condition", "condition", "condition_label", "evidence",
         }
         for proposal in proposals
     )
-    assert "record" not in json.dumps([sorted(proposal) for proposal in proposals])
+    own_number = proposals[-1]
+    assert own_number["instruction"] == "In Consignment, type the number your earlier step gave you in UCR No."
+    assert own_number["value"] == ""
+
+
+@pytest.mark.django_db
+@enabled
+def test_typing_again_keeps_the_last_value_and_page_fills_become_notes(db):
+    world = recording("conv-merge")
+    drive(world, route_name=CREATE)
+    act(world,
+        typed("Country *", "GA", "#ucr-exporter-country"),
+        typed("Country *", "GH", "#ucr-exporter-country"),
+        typed("Exporter country name", "Ghana", "#ucr-exporter-country-name", source="script"))
+    stop(world)
+
+    [opened, country] = conversion.proposals_for(world["session"])
+
+    assert opened["action"] == "open"
+    assert country["value"] == "GH"
+    assert country["outcome"] == "Country shows “GH”. Exporter country name fills in: Ghana."
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_popup_search_folds_into_the_pick(db):
+    world = recording("conv-pick")
+    drive(world, route_name=CREATE)
+    act(world,
+        clicked("Find country", "#ucr-exporter-country-find"),
+        typed("Code", "GH", "#ucr-country-filter-code", section="Common Code — Country"),
+        clicked("Search", "#ucr-country-search"),  # the popup's button sits outside its titled section
+        {"action": "pick", "control_kind": "row", "control_id": "#ucr-country-dialog row",
+         "label": "Common Code — Country", "selection": "1 · GH · Ghana"},
+        typed("Country *", "GH", "#ucr-exporter-country", source="lookup"))
+    stop(world)
+
+    [_opened, finder, pick] = conversion.proposals_for(world["session"])
+
+    assert (finder["title"], finder["section"]) == ("Click Find country", "Exporter")
+    assert finder["outcome"] == "The Common Code — Country popup opens."
+    assert (pick["action"], pick["section"], pick["value"]) == ("pick", "Exporter", "GH · Ghana")
+    assert pick["instruction"] == "In the Common Code — Country popup, search with Code “GH”, then pick “GH · Ghana”."
+    assert pick["outcome"] == "“GH · Ghana” is picked. Country fills in: GH."
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_save_that_saved_nothing_is_left_out(db):
+    world = recording("conv-failed-save")
+    drive(world, route_name=CREATE)
+    act(world, clicked("Save", "#ucr-save"))  # pressed before the form was complete
+    fill_ucr_form(world)
+    drive(world, save=True)                   # the save reaches the server first …
+    act(world, clicked("Save", "#ucr-save"))  # … and its click arrives after it
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert [p["action"] for p in proposals] == ["open", "choose", "type", "click"]
+    assert proposals[-1]["condition"]["kind"] == "saved_record"
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_link_click_and_the_screen_it_opens_are_one_step(db):
+    world = recording("conv-link")
+    drive(world, route_name="single-window-overview")
+    drive(world, route_name=CREATE)  # the new page is requested before the click is sent
+    act(world, clicked("Create UCR", "#nav-create-ucr", kind="link"), route="single-window-overview")
+    stop(world)
+
+    [overview, link] = conversion.proposals_for(world["session"])
+
+    assert overview["action"] == "open"
+    assert (link["action"], link["screen"], link["target"]) == ("click", CREATE, "#nav-create-ucr")
+    assert link["title"] == "Click Create UCR"
+    assert link["outcome"] == "The Create a UCR declaration screen opens."
+    assert link["condition"]["kind"] == "screen_opened"
 
 
 @pytest.mark.django_db
@@ -263,28 +382,22 @@ def test_a_stopped_recording_converts_into_editor_ready_steps(db):
 
     proposals = json.loads(get_proposals(client, world).content)["activities"]
     response = post_convert(client, world, submission(proposals, **{
-        "milestone:save": {"title": "Create and save a UCR draft"},
+        step_id(proposals, "click", "Save"): {"title": "Create and save a UCR draft"},
     }))
 
     assert response.status_code == 200
     data = json.loads(response.content)
-    assert [step["order"] for step in data["steps"]] == [1, 2, 3, 4, 5, 6]
+    assert [step["order"] for step in data["steps"]] == list(range(1, len(proposals) + 1))
     created = list(world["lesson"].practical_steps.order_by("order"))
-    assert [step.screen for step in created] == [
-        "simulator-portal", "single-window-overview", "single-window-search-ucr",
-        "single-window-create-ucr", "single-window-create-ucr", "single-window-create-ucr",
-    ]
-    assert created[5].title == "Create and save a UCR draft"  # the instructor's edit landed
-    # Every step carries its own attestation.
-    screen_conditions = [step.conditions.get() for step in created[:3]]
-    assert all(condition.kind == "screen_opened" for condition in screen_conditions)
-    regime_condition = created[3].conditions.get()
-    assert regime_condition.kind == "stage_evidence"
-    assert regime_condition.expected_fields == {"stage": "regime_selected", "value": "TN"}
-    sections_condition = created[4].conditions.get()
-    assert sections_condition.kind == "stage_evidence"
-    save_condition = created[5].conditions.get()
+    assert [(step.action, step.screen) for step in created] == kinds(proposals)
+    choose = created[2]
+    assert (choose.section, choose.target, choose.value) == ("UCR Details", "#ucr-regime", "TN, Transhipment")
+    assert not choose.conditions.exists()
+    save = created[4]
+    assert save.title == "Create and save a UCR draft"  # the instructor's edit landed
+    save_condition = save.conditions.get()
     assert (save_condition.kind, save_condition.record_kind, save_condition.required_status) == ("saved_record", "ucr", "draft")
+    assert all(step.conditions.get().kind == "screen_opened" for step in created if step.action == "open")
     assert DemonstrationSession.objects.get(pk=world["session"].pk).state == "stopped"
     audit = AuditEvent.objects.get(
         action_code=conversion.CONVERSION_ACTION_CODE, target_id=str(world["session"].pk),
@@ -308,14 +421,14 @@ def test_deselected_activities_are_not_created_and_order_is_the_submitted_one(db
 
     chosen = [
         proposal for proposal in proposals
-        if proposal["id"] in ("screen:single-window-search-ucr", "milestone:save")
+        if proposal["id"] in (step_id(proposals, "open", "Search"), step_id(proposals, "click", "Save"))
     ]
     chosen.reverse()  # the instructor's submitted order, not the proposal order
     response = post_convert(client, world, submission(chosen))
 
     assert response.status_code == 200
     created = list(world["lesson"].practical_steps.order_by("order"))
-    assert [step.screen for step in created] == ["single-window-create-ucr", "single-window-search-ucr"]
+    assert [step.screen for step in created] == ["single-window-search-ucr", CREATE]
 
 
 @pytest.mark.django_db
@@ -332,7 +445,7 @@ def test_a_second_application_of_the_same_recording_is_refused(db):
 
     assert refused.status_code == 409
     assert json.loads(refused.content)["code"] == "already_converted"
-    assert world["lesson"].practical_steps.count() == 6  # nothing doubled
+    assert world["lesson"].practical_steps.count() == len(body)  # nothing doubled
 
 
 # --- Gates: identity, lesson, lifecycle, flag --------------------------------
@@ -493,7 +606,7 @@ def test_an_unsupported_activity_is_refused(db):
 
     response = post_convert(client, world, [{
         # A plausible id this recording never proposed.
-        "proposal_id": "screen:clearance-workspace",
+        "proposal_id": "open:999",
         "title": "Forged", "instruction": "x", "outcome": "y", "with_condition": False,
     }])
 
@@ -532,7 +645,7 @@ def test_blank_required_fields_are_refused_by_the_authoring_rules(db):
     proposals = json.loads(get_proposals(client, world).content)["activities"]
 
     response = post_convert(client, world, submission(proposals, **{
-        "screen:simulator-portal": {"title": "", "instruction": ""},
+        proposals[0]["id"]: {"title": "", "instruction": ""},
     }))
 
     assert response.status_code == 400
@@ -568,30 +681,29 @@ def test_converted_steps_are_ordinary_editor_rows(db):
     client = client_for(world["instructor"])
     post_convert(client, world, applied_activities(client, world))
 
-    # The activities stage renders the converted steps through the ordinary cards.
-    editor = client.get(reverse("hybrid-lesson-edit", args=[world["lesson"].pk]) + "?tab=activities")
+    # The studio's Review stage lists the converted steps with their screens.
+    studio = reverse("hybrid-lesson-demonstration-studio", args=[world["lesson"].pk])
+    editor = client.get(studio + "?stage=review")
     assert editor.status_code == 200
     assert "Create a UCR declaration" in editor.content.decode()
 
-    # A converted step edits through the ordinary activity card.
+    # A converted step's wording is edited in Review.
     step = world["lesson"].practical_steps.filter(
         screen="single-window-create-ucr",
         conditions__kind="saved_record",
     ).first()
     response = client.post(
-        reverse("hybrid-lesson-edit", args=[world["lesson"].pk]),
+        studio,
         {
-            "action": "save_activity",
+            "action": "save_step",
             "step_id": str(step.pk),
             f"step-{step.pk}-title": "Save a UCR draft",
             f"step-{step.pk}-instruction": step.instruction,
             f"step-{step.pk}-outcome": step.outcome,
             f"step-{step.pk}-hint": "",
-            f"step-{step.pk}-screen": step.screen,
-            "active_tab": "activities",
         },
     )
-    assert response.status_code in (302, 200)
+    assert response.status_code == 302
     step.refresh_from_db()
     assert step.title == "Save a UCR draft"
 
@@ -647,70 +759,46 @@ def test_the_condition_verifies_an_ordinary_student_draft(db):
 @pytest.mark.django_db
 @enabled
 def test_the_import_ucr_procedure_generates_the_complete_sequence(db):
-    """Overview → regime → sections → save → submit — the five stages, all
-    evidence-backed. The detail visit stays captured evidence in the timeline
-    but anchors no step (the detail screen addresses a record, not a binding)."""
+    """Overview → Create UCR → regime → exporter → Save → Submit. The detail
+    screen the submit lands on is a record's own screen: it anchors no step
+    and stays evidence of the submit."""
     world = recording("conv-import")
     import_ucr_walk(world)
     stop(world)
 
     proposals = conversion.proposals_for(world["session"])
 
-    assert [proposal["id"] for proposal in proposals] == [
-        "screen:single-window-overview",
-        "milestone:regime", "milestone:sections", "milestone:save",
-        "milestone:submit",
+    assert kinds(proposals) == [
+        ("open", "single-window-overview"), ("open", CREATE),
+        ("choose", CREATE), ("type", CREATE), ("click", CREATE), ("click", CREATE),
     ]
-    by_id = {proposal["id"]: proposal for proposal in proposals}
-    assert by_id["milestone:regime"]["condition"]["expected_fields"] == {"stage": "regime_selected", "value": "TN"}
-    assert by_id["milestone:submit"]["condition"]["required_status"] == "submitted"
-    assert by_id["screen:single-window-overview"]["condition"]["kind"] == "screen_opened"
-    # The create milestone names the regime the capture actually shows.
-    assert "Transhipment" in by_id["milestone:regime"]["title"]
-    assert "final UCR number" in by_id["milestone:submit"]["outcome"]
-    # Every proposal grounds itself in captured evidence, and the submit step's
-    # evidence is the submission event itself.
+    save, submit = proposals[4], proposals[5]
+    assert save["condition"]["required_status"] == "draft"
+    assert submit["title"] == "Click Submit"
+    assert submit["condition"]["required_status"] == "submitted"
+    assert submit["outcome"] == "UCR declaration is saved as Submitted."
+    assert any(item["action_code"] == "ucr.submitted" for item in submit["evidence"])
     assert all(proposal["evidence"] for proposal in proposals)
-    assert by_id["milestone:submit"]["evidence"][0]["action_code"] == "ucr.submitted"
     assert conversion.capture_warnings(world["session"]) == []
 
 
 @pytest.mark.django_db
 @enabled
-def test_a_recording_without_a_submission_warns_instead_of_inventing_the_step(db):
-    world = recording("conv-no-submit")
-    demo_walk(world)
-    stop(world)
-
-    proposals = conversion.proposals_for(world["session"])
-    warnings = conversion.capture_warnings(world["session"])
-
-    assert "milestone:submit" not in [proposal["id"] for proposal in proposals]
-    assert len(warnings) == 1
-    assert "Submission was not captured" in warnings[0]
-
-
-@pytest.mark.django_db
-@enabled
-def test_a_recording_without_a_save_warns_and_proposes_screens_only(db):
+def test_a_recording_without_a_save_warns_and_proposes_what_was_done(db):
     world = recording("conv-no-save")
     drive(world, route_name="single-window-overview")
-    drive(world, route_name="single-window-create-ucr")
+    drive(world, route_name=CREATE)
+    fill_ucr_form(world)
     stop(world)
 
     proposals = conversion.proposals_for(world["session"])
     warnings = conversion.capture_warnings(world["session"])
 
-    assert [proposal["id"] for proposal in proposals] == [
-        "screen:single-window-overview",
-        "screen:single-window-create-ucr",
+    assert [p["action"] for p in proposals] == ["open", "open", "choose", "type"]
+    assert not any(p["condition"] and p["condition"]["kind"] == "saved_record" for p in proposals)
+    assert warnings == [
+        "Nothing was saved while recording, so no step checks a saved form. Record the save too if learners must save."
     ]
-    assert all(
-        proposal["condition"]["kind"] == "screen_opened"
-        for proposal in proposals
-    )
-    assert len(warnings) == 1
-    assert "No UCR save was captured" in warnings[0]
 
 
 @pytest.mark.django_db
@@ -725,7 +813,7 @@ def test_the_submit_condition_verifies_a_real_student_submission(db):
     stop(world)
     client = client_for(world["instructor"])
     post_convert(client, world, applied_activities(client, world))
-    submit_step = world["lesson"].practical_steps.get(key__contains="submit-the-ucr")
+    submit_step = world["lesson"].practical_steps.get(conditions__required_status="submitted")
 
     learner = User.objects.create_user(username="conv-import-learner", email="il@example.test", password="x")
     enrolment = Enrolment.objects.create(student=learner, programme_version=world["version"])
@@ -751,33 +839,49 @@ def test_the_submit_condition_verifies_a_real_student_submission(db):
     assert verify_step(attempt, submit_step)["passed"] is True
 
 
+# --- Re-recording: the new steps can replace the lesson's current ones -------
+
+
+def _existing_step(world):
+    return PracticalStep.objects.create(
+        lesson=world["lesson"], key="old-step", title="Old step", instruction="Old.", outcome="Old.",
+        screen="single-window-overview", order=world["lesson"].practical_steps.count() + 1,
+    )
+
+
 @pytest.mark.django_db
 @enabled
-def test_the_regime_condition_requires_the_captured_regime(db):
-    from hybrid.verification import verify_step
-
-    world = recording("conv-import-regime")
-    import_ucr_walk(world)
+def test_applying_a_recording_adds_its_steps_after_the_current_ones(db):
+    world = recording("conv-append")
+    old = _existing_step(world)
+    demo_walk(world)
     stop(world)
     client = client_for(world["instructor"])
-    post_convert(client, world, applied_activities(client, world))
-    regime_step = world["lesson"].practical_steps.get(key__contains="regime")
-    assert regime_step.conditions.get().expected_fields == {"stage": "regime_selected", "value": "TN"}
 
-    learner = User.objects.create_user(username="conv-regime-learner", email="rl@example.test", password="x")
-    enrolment = Enrolment.objects.create(student=learner, programme_version=world["version"])
-    attempt = LessonAttempt.objects.create(enrolment=enrolment, lesson=world["lesson"])
-    StepEvent.objects.create(attempt=attempt, step=regime_step, kind=StepEvent.Kind.OPENED, occurred_at=timezone.now())
+    response = post_convert(client, world, applied_activities(client, world))
 
-    # No stage evidence yet: refused.
-    assert verify_step(attempt, regime_step)["passed"] is False
+    assert response.status_code == 200
+    steps = list(world["lesson"].practical_steps.order_by("order"))
+    assert steps[0] == old
+    assert len(steps) > 1
 
-    # Stage evidence with the wrong regime: refused.
-    attempt.stage_evidence = {"regime_selected": "EX"}
-    attempt.save(update_fields=("stage_evidence",))
-    assert verify_step(attempt, regime_step)["passed"] is False
 
-    # Stage evidence with the captured regime: passes.
-    attempt.stage_evidence = {"regime_selected": "TN"}
-    attempt.save(update_fields=("stage_evidence",))
-    assert verify_step(attempt, regime_step)["passed"] is True
+@pytest.mark.django_db
+@enabled
+def test_applying_a_recording_can_replace_the_current_steps(db):
+    world = recording("conv-replace")
+    old = _existing_step(world)
+    demo_walk(world)
+    stop(world)
+    client = client_for(world["instructor"])
+    activities = applied_activities(client, world)
+
+    response = client.post(
+        convert_url(world), json.dumps({"activities": activities, "replace": True}), content_type="application/json",
+    )
+
+    assert response.status_code == 200
+    assert not PracticalStep.objects.filter(pk=old.pk).exists()
+    assert list(world["lesson"].practical_steps.order_by("order").values_list("order", flat=True)) == list(
+        range(1, len(activities) + 1)
+    )

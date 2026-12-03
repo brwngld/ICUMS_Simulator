@@ -122,13 +122,13 @@ def test_anonymous_visitors_are_sent_to_login(client, db):
 
 
 @pytest.mark.django_db
-def test_the_builder_lists_hybrid_programmes_and_their_editions(client, db):
+def test_the_builder_lists_hybrid_courses(client, db):
     instructor = _instructor(db)
     programme, version = _hybrid_programme("listed")
+    course = _course(version)
     client.force_login(instructor)
     html = client.get(reverse("hybrid-builder")).content.decode()
-    assert programme.name in html
-    assert "Draft edition" in html
+    assert course.title in html
 
 
 # --- Programme authoring -------------------------------------------------------
@@ -161,19 +161,6 @@ def test_a_programme_with_a_taken_code_is_rejected_without_creating(client, db):
     )
     assert response.status_code == 400
     assert not Programme.objects.filter(name="Lookalike").exists()
-
-
-@pytest.mark.django_db
-def test_a_programme_post_does_not_validate_the_course_form(client, db):
-    """The two create cards are independent: a bare programme POST must not come
-    back complaining about the course title it was never meant to carry."""
-    _instructor(db)
-    client.force_login(User.objects.get(username="builder"))
-    response = client.post(reverse("hybrid-builder"), {"action": "create_programme", "name": "", "code": ""})
-    assert response.status_code == 400
-    html = response.content.decode()
-    assert "This field is required." in html
-    assert html.count("This field is required.") == 2  # programme name and code, nothing else
 
 
 @pytest.mark.django_db
@@ -230,7 +217,14 @@ def test_published_editions_are_not_editable(client, db):
     module = _module(course)
     lesson = _lesson(module)
     client.force_login(instructor)
-    assert client.get(reverse("hybrid-course-edit", args=[course.pk])).status_code == 404
+    # The course outline shows a published course read-only; it changes
+    # nothing until the instructor chooses Make changes.
+    page = client.get(reverse("hybrid-course-edit", args=[course.pk]))
+    assert page.status_code == 200
+    assert "Make changes" in page.content.decode()
+    refused = client.post(reverse("hybrid-course-edit", args=[course.pk]), {"action": "create_module", "title": "Sneaky"})
+    assert refused.status_code == 404
+    assert not course.hybrid_modules.filter(title="Sneaky").exists()
     assert client.get(reverse("hybrid-module-edit", args=[module.pk])).status_code == 404
     assert client.get(reverse("hybrid-lesson-edit", args=[lesson.pk])).status_code == 404
 
@@ -289,7 +283,7 @@ def test_a_selected_programme_is_carried_instead_of_asked_again(client, db):
     assert 'name="programme"' in scoped
     assert programme.name in scoped
     landing = client.get(reverse("hybrid-builder")).content.decode()
-    assert "Create course" not in landing
+    assert 'name="programme"' not in landing
     assert "<select" not in landing
 
 
@@ -325,51 +319,15 @@ def test_a_scoped_course_post_cannot_move_to_another_programme(client, db):
 
 
 @pytest.mark.django_db
-def test_the_course_page_creates_a_journey(client, db):
-    """The course page is a shortcut to the organizer's own create flow, so the
-    instructor does not need a second page visit to start a journey."""
-    instructor = _instructor(db)
-    _, version = _hybrid_programme("journey-home")
-    course = _course(version)
-    client.force_login(instructor)
-    response = client.post(
-        reverse("hybrid-course-edit", args=[course.pk]),
-        {"action": "create_journey", "title": "Cargo to clearance", "description": "", "start_mode": "new_record"},
-    )
-    assert response.status_code == 302
-    journey = PracticalJourney.objects.get(course=course, title="Cargo to clearance")
-    assert journey.programme_version == version
-    assert journey.start_mode == "new_record"
-    assert response.url == reverse("hybrid-journey-detail", args=[journey.pk])
-
-
-@pytest.mark.django_db
-def test_a_journey_post_without_a_title_creates_nothing(client, db):
-    instructor = _instructor(db)
-    _, version = _hybrid_programme("journey-blank")
-    course = _course(version)
-    client.force_login(instructor)
-    response = client.post(
-        reverse("hybrid-course-edit", args=[course.pk]),
-        {"action": "create_journey", "title": "", "description": "", "start_mode": "new_record"},
-    )
-    assert response.status_code == 302
-    assert response.url == reverse("hybrid-course-edit", args=[course.pk])
-    assert not PracticalJourney.objects.filter(course=course).exists()
-    assert [message.message for message in get_messages(response.wsgi_request)] == [
-        "The journey needs a title."
-    ]
-
-
-@pytest.mark.django_db
-def test_the_course_page_offers_the_journey_form(client, db):
+def test_the_course_page_no_longer_offers_the_journey_form(client, db):
     instructor = _instructor(db)
     _, version = _hybrid_programme("journey-form")
     course = _course(version)
     client.force_login(instructor)
     html = client.get(reverse("hybrid-course-edit", args=[course.pk])).content.decode()
-    assert 'value="create_journey"' in html
-    assert 'name="start_mode"' in html
+    # Workflows are no longer set up from the course page.
+    assert 'value="create_journey"' not in html
+    assert 'name="start_mode"' not in html
 
 
 # --- The four-stage lesson editor -------------------------------------------------
@@ -508,8 +466,8 @@ def test_the_review_tab_reports_what_is_missing(client, db):
     client.force_login(instructor)
     response = client.get(reverse("hybrid-lesson-edit", args=[lesson.pk]))
     issues = " ".join(response.context["issues"])
-    assert "No theory reading yet" in issues
-    assert "No practical steps yet" in issues
+    assert "Write the reading." in issues
+    assert "Record the practical in the studio." in issues
 
 
 # --- Authoring defects ------------------------------------------------------------
@@ -531,32 +489,6 @@ def test_the_module_page_describes_theory_instead_of_counting_deleted_blocks(cli
     assert "theory block" not in html
     assert "theory written" in html
     assert "theory not written yet" in html
-
-
-@pytest.mark.django_db
-def test_a_step_has_one_simulator_screen_control(client, db):
-    instructor = _instructor(db)
-    _, version = _hybrid_programme("one-screen")
-    lesson = _lesson(_module(_course(version)))
-    step = PracticalStep.objects.create(lesson=lesson, key="open", title="Open", order=1)
-    client.force_login(instructor)
-
-    html = client.get(reverse("hybrid-lesson-edit", args=[lesson.pk])).content.decode()
-    assert html.count(f'name="step-{step.pk}-screen"') == 1
-
-
-@pytest.mark.django_db
-def test_an_activity_card_carries_its_own_checks(client, db):
-    """Stage 3 is one integrated card: the activity's text, its screen and the
-    checks hanging off it are all on the same page, in the same form."""
-    instructor = _instructor(db)
-    step = _condition_step(db, "card-checks")
-    client.force_login(instructor)
-    condition = _add_condition(client, step)
-
-    html = client.get(f"{reverse('hybrid-lesson-edit', args=[step.lesson.pk])}?tab=activities").content.decode()
-    assert f'name="step-{step.pk}-instruction"' in html
-    assert f'name="cond-{condition.pk}-record_status"' in html
 
 
 @pytest.mark.django_db
@@ -636,10 +568,6 @@ def test_a_saved_value_is_chosen_from_the_record_not_written_as_json(client, db)
     condition.refresh_from_db()
     assert condition.expected_fields == {"exporter_name": "ACME Trading"}
 
-    html = client.get(f"{reverse('hybrid-lesson-edit', args=[step.lesson.pk])}?tab=activities").content.decode()
-    assert 'name="expected_fields"' not in html
-    assert 'value="ucr:exporter_name" selected' in html
-    assert "ACME Trading" in html
 
 
 @pytest.mark.django_db
@@ -856,9 +784,6 @@ def test_an_activity_is_assigned_to_a_journey_from_its_card(client, db):
     assert response.status_code == 302
     assert JourneyStep.objects.filter(journey=journey, step=step).exists()
 
-    html = client.get(f"{_editor(step)}?tab=activities").content.decode()
-    assert journey.title in html
-    assert reverse("hybrid-journey-detail", args=[journey.pk]) in html
 
     client.post(_editor(step), {"action": "unassign_journey", "step_id": step.pk})
     assert not JourneyStep.objects.filter(step=step).exists()
@@ -890,8 +815,6 @@ def test_a_check_is_bound_from_the_activity_card(client, db):
     binding = JourneyConditionBinding.objects.get(condition=condition)
     assert binding.role == role
 
-    html = client.get(f"{_editor(step)}?tab=activities").content.decode()
-    assert "Bound to record role “Your UCR”." in html
 
 
 @pytest.mark.django_db
@@ -970,40 +893,6 @@ def test_no_role_is_invented_without_a_name(client, db):
 
 
 @pytest.mark.django_db
-def test_a_journey_that_already_names_the_record_is_not_given_a_second_role(client, db):
-    """The guided creation only appears when nothing in the journey can hold
-    this record; with a matching role present the card asks which one."""
-    instructor = _instructor(db)
-    step = _condition_step(db, "card-no-double")
-    journey = _card_journey(step)
-    _assigned(step, journey)
-    _role(journey, "primary-ucr", "Your UCR")
-    client.force_login(instructor)
-    _saved_check(client, step)
-
-    html = client.get(f"{_editor(step)}?tab=activities").content.decode()
-    assert 'value="create_role_and_bind"' not in html
-    assert 'value="bind_role"' in html
-
-
-@pytest.mark.django_db
-def test_a_check_that_has_no_record_yet_is_not_offered_a_role(client, db):
-    """A half-authored saved-record check names no record, so there is nothing
-    for a role to answer for until the card is saved with one."""
-    instructor = _instructor(db)
-    step = _condition_step(db, "card-half")
-    journey = _card_journey(step)
-    _assigned(step, journey)
-    _role(journey, "primary-ucr", "Your UCR")
-    client.force_login(instructor)
-    _add_condition(client, step)
-
-    html = client.get(f"{_editor(step)}?tab=activities").content.decode()
-    assert "choose the record and its status above" in html
-    assert 'value="bind_role"' not in html
-
-
-@pytest.mark.django_db
 def test_a_navigation_check_is_never_offered_a_record_role(client, db):
     instructor = _instructor(db)
     step = _condition_step(db, "card-navigation")
@@ -1021,30 +910,6 @@ def test_a_navigation_check_is_never_offered_a_record_role(client, db):
 
 
 # --- Publication readiness --------------------------------------------------------
-
-
-@pytest.mark.django_db
-def test_review_names_a_check_the_journey_cannot_attribute(client, db):
-    """A saved-record check inside a journey is resolved through its record role
-    at runtime, so Review & Publish names the check and links to the card that
-    can bind it — and stops naming it once it is bound."""
-    instructor = _instructor(db)
-    step = _condition_step(db, "review-attribute")
-    journey = _card_journey(step)
-    _assigned(step, journey)
-    client.force_login(instructor)
-    condition = _saved_check(client, step)
-
-    html = client.get(f"{_editor(step)}?tab=review").content.decode()
-    assert "Checks the journey cannot attribute" in html
-    assert f"?tab=activities#activity-{step.pk}" in html
-    assert reverse("hybrid-journey-detail", args=[journey.pk]) in html
-
-    role = _role(journey, "primary-ucr", "Your UCR")
-    client.post(_editor(step), {"action": "bind_role", "condition_id": condition.pk, "role_id": role.pk})
-
-    html = client.get(f"{_editor(step)}?tab=review").content.decode()
-    assert "Checks the journey cannot attribute" not in html
 
 
 @pytest.mark.django_db
@@ -1103,21 +968,6 @@ def test_an_unbound_check_holds_the_edition_back_until_the_card_binds_it(client,
     assert "published with 1 course" in messages
     version.refresh_from_db()
     assert version.status == ProgrammeVersion.Status.PUBLISHED
-
-
-@pytest.mark.django_db
-def test_review_points_publishing_at_the_edition_not_this_lesson(client, db):
-    """The editor has no publish control of its own: it says so and hands the
-    instructor to the builder index, where the edition is published."""
-    instructor = _instructor(db)
-    step = _condition_step(db, "review-edition")
-    client.force_login(instructor)
-    _saved_check(client, step)
-
-    html = client.get(f"{_editor(step)}?tab=review").content.decode()
-    assert "never one lesson" in html
-    assert reverse("hybrid-builder") in html
-    assert 'value="publish_edition"' not in html
 
 
 # --- Preview --------------------------------------------------------------------
@@ -1266,18 +1116,18 @@ def test_delete_button_hidden_for_published_programmes(db):
     programme, version = _hybrid_programme("del-btn")
     version.status = ProgrammeVersion.Status.PUBLISHED
     version.save(update_fields=("status",))
+    _course(version)
     user, client = _instructor_client("del-btn-inst")
 
     html = client.get(reverse("hybrid-builder")).content.decode()
-    assert "data-delete-programme" not in html.replace(
-        'button.dataset.deleteProgramme', ''
-    ).replace('closest("[data-delete-programme]")', '')  # JS selector strings are always present
+    assert "data-delete-course=" not in html
 
 
 @pytest.mark.django_db
 def test_delete_button_shown_for_draft_only_programmes(db):
     programme, version = _hybrid_programme("del-btn-show")
+    _course(version)
     user, client = _instructor_client("del-btn-show-inst")
 
     html = client.get(reverse("hybrid-builder")).content.decode()
-    assert "data-delete-programme" in html
+    assert "data-delete-course=" in html

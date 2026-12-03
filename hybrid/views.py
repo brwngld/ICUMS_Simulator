@@ -5,9 +5,10 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
+from django.utils.html import strip_tags
 from django.utils import timezone
 from django.utils.html import escape
 from django.views.decorators.http import require_POST
@@ -16,11 +17,18 @@ from core.admin_dashboard import render_student_page
 from onboarding.services import needs_disclaimer_acceptance
 from scenarios.bindings import VERIFY_RECORDS
 
+from . import assessments as assessment_services
+from . import finals as final_services
 from . import attribution as attribution_services
 from . import journey_services, journey_verification
 from . import services
+from . import updates as update_services
 from . import verification
 from .models import (
+    AssessmentAttempt,
+    FinalAssessment,
+    FinalAttempt,
+    LessonAssessment,
     HybridCourse,
     HybridLesson,
     JourneyAttempt,
@@ -28,6 +36,7 @@ from .models import (
     JourneyStep,
     LessonAttempt,
     PracticalJourney,
+    VerificationCondition,
 )
 from .publishing import learner_edition_progress
 
@@ -133,14 +142,22 @@ def lesson_workspace_context(lesson, attempt=None, review_mode=False):
         pk: journey_services.journey_step_rows(journey_attempt)
         for pk, journey_attempt in journey_attempts.items()
     }
+    steps = list(lesson.practical_steps.order_by("order", "id").prefetch_related("conditions"))
     step_views = []
-    for index, step in enumerate(lesson.practical_steps.all()):
+    guide_steps = []
+    for index, step in enumerate(steps):
         journey = journey_by_step.get(step.pk)
         journey_attempt = journey_attempts.get(journey.pk) if journey else None
+        screen_label = step.screen_label()
+        group = f"{screen_label} › {step.section}" if step.section else screen_label
+        kinds = {condition.kind for condition in step.conditions.all()}
         step_views.append({
             "index": index,
+            "number": index + 1,
             "step": step,
-            "screen_label": step.screen_label(),
+            "screen_label": screen_label,
+            "group": group,
+            "new_group": not step_views or step_views[-1]["group"] != group,
             "journey": journey,
             "role_rows": [] if journey_attempt is None else _role_rows(
                 journey_attempt,
@@ -151,27 +168,48 @@ def lesson_workspace_context(lesson, attempt=None, review_mode=False):
                 review_mode,
             ),
         })
-    # The pane frames the real simulator home. The student drives the
-    # simulator's own navigation — the workspace never redirects the frame as
-    # steps advance; each step card names the screen its work happens on.
-    # A Guided Material Study lesson has no simulator walkthrough: its right
-    # pane lists the supporting materials and its checks render under the
-    # theory, so the frame is not used at all.
+        # What the page's guide needs to highlight and check the step inside
+        # the simulator. Field steps are checked there, in the learner's own
+        # browser; a saved record is checked on the server.
+        guide_steps.append({
+            "index": index,
+            "group": group,
+            "screen": step.screen,
+            "screen_label": screen_label,
+            "screen_url": _screen_url(step.screen),
+            "action": step.action,
+            "target": step.target,
+            "value": step.value,
+            "server_check": bool(kinds - {VerificationCondition.Kind.SCREEN_OPENED}),
+            "opens_screen": VerificationCondition.Kind.SCREEN_OPENED in kinds,
+        })
+    # The pane frames the real simulator, the whole page. The learner drives
+    # it; the guide highlights the field each step is about.
     is_guided = lesson.kind == HybridLesson.Kind.GUIDED_MATERIAL_STUDY
     frame_url = reverse("simulator-portal")
+    modules = list(lesson.module.course.hybrid_modules.order_by("order", "title").values_list("pk", flat=True))
     context = {
         "title": lesson.title,
         "lesson": lesson,
-        "theory": lesson.theory,
+        "theory": lesson.theory if (strip_tags(lesson.theory or "").strip() or "<img" in (lesson.theory or "")) else "",
+        "module_number": modules.index(lesson.module_id) + 1 if lesson.module_id in modules else None,
         "step_views": step_views,
+        "guide_steps": guide_steps,
         "frame_url": frame_url,
         "is_guided": is_guided,
         "materials": list(lesson.materials.order_by("order", "id")) if is_guided else [],
         "knowledge_checks": list(lesson.knowledge_checks.order_by("order", "id")) if is_guided else [],
         "attempt": None,
+        "complete": False,
+        "next_url": None,
         "review_mode": review_mode,
+        "roadmap_url": reverse("hybrid-roadmap"),
+        "assessments": assessment_services.summaries(attempt.enrolment if attempt is not None else None, lesson),
+        "practical_done": False,
+        "pass_mark": AssessmentAttempt.PASS_MARK,
     }
     if attempt is not None:
+        context["practical_done"] = assessment_services.practical_done(attempt.enrolment, lesson)
         snapshot = verification.attempt_snapshot(attempt)
         # Practice mode: a repeat of an already-completed lesson. Check my work
         # behaves exactly as on the first pass — same engine, same messages,
@@ -179,6 +217,11 @@ def lesson_workspace_context(lesson, attempt=None, review_mode=False):
         # the guide freely and practise what they want.
         snapshot["practice"] = services.is_practice_attempt(attempt)
         context["attempt"] = snapshot
+        context["complete"] = attempt.completed_at is not None
+        states = services.module_lesson_states_multi(attempt.enrolment, lesson.module.course)
+        position = next((i for i, state in enumerate(states) if state["lesson"].pk == lesson.pk), None)
+        if position is not None and position + 1 < len(states):
+            context["next_url"] = states[position + 1]["url"]
         # Practical lessons are training: a completed attempt can be repeated
         # with a fresh one. Journey-bound steps are worked inside their
         # journey's own lifecycle, so the repeat action is offered only where
@@ -187,6 +230,17 @@ def lesson_workspace_context(lesson, attempt=None, review_mode=False):
             attempt.completed_at is not None and not journey_by_step and not review_mode
         )
     return context
+
+
+def _screen_url(route):
+    """The address of a step's screen, when it is one the learner can open
+    directly (a record's own screen needs the record, so it has none)."""
+    if not route:
+        return ""
+    try:
+        return reverse(route)
+    except NoReverseMatch:
+        return ""
 
 
 def _edition_lesson(enrolment, lesson_id):
@@ -235,8 +289,10 @@ def roadmap(request):
         for module in course.hybrid_modules.filter(is_published=True).order_by("order", "title"):
             states = services.module_lesson_states(enrolment, module)
             completed_count = sum(1 for state in states if state["complete"])
+            module_final = final_services.final_of(module)
             module_rows.append({
                 "module": module,
+                "final": final_services.summary(enrolment, module_final) if module_final else None,
                 "lessons": states,
                 "complete": services.module_complete(enrolment, module),
                 "completed_count": completed_count,
@@ -245,8 +301,10 @@ def roadmap(request):
             module_total += 1
             course_completed += completed_count
             course_lessons += len(states)
+        course_final = final_services.final_of(course)
         course_rows.append({
             "course": course,
+            "final": final_services.summary(enrolment, course_final) if course_final else None,
             "modules": module_rows,
             "completed_count": course_completed,
             "lesson_count": course_lessons,
@@ -277,8 +335,26 @@ def roadmap(request):
             ),
             "position_total": (len(rows) if rows else journey.step_assignments.count()),
         })
+    # A final that is due comes before any later lesson.
+    next_final = None
+    for row in course_rows:
+        for item in [module_row["final"] for module_row in row["modules"]] + [row["final"]]:
+            if item and item["available"] and not item["passed"] and not item["locked"]:
+                next_final = item
+                break
+        if next_final:
+            break
+    if next_final and next_state and next_final["final"].owner_course().order > next_state["course"].order:
+        next_final = None
+    all_finals = [item for row in course_rows for item in [m["final"] for m in row["modules"]] + [row["final"]] if item]
+    finals_pending = any(not item["passed"] for item in all_finals)
+    locked_final = next((item for item in all_finals if item["locked"]), None)
     return render_student_page(request, "hybrid/roadmap.html", {
         "title": "Course Overview",
+        "course_updates": update_services.notices_for(enrolment),
+        "next_final": next_final,
+        "finals_pending": finals_pending,
+        "locked_final": locked_final,
         "programme": programme,
         "courses": course_rows,
         "module_total": module_total,
@@ -340,11 +416,124 @@ def workspace(request, lesson_id):
         request.session[PRACTICE_ACTIVE_KEY] = str(attempt.pk)
     else:
         request.session.pop(PRACTICE_ACTIVE_KEY, None)
+    if lesson.kind == HybridLesson.Kind.GUIDED_MATERIAL_STUDY:
+        return render_student_page(
+            request,
+            "hybrid/theory_workspace.html",
+            theory_lesson_context(lesson, attempt, enrolment=enrolment, review_mode=review_mode),
+        )
     return render_student_page(
         request,
         "hybrid/workspace.html",
         lesson_workspace_context(lesson, attempt, review_mode=review_mode),
     )
+
+
+#: A Theory lesson's knowledge check is passed at this score (per cent).
+CHECK_PASS_MARK = 70
+
+_IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp")
+
+
+def _attachment_view(material):
+    name = material.name()
+    lower = name.lower()
+    kind = "pdf" if lower.endswith(".pdf") else "image" if lower.endswith(_IMAGE_SUFFIXES) else "file"
+    return {"material": material, "name": name, "kind": kind, "url": material.file.url}
+
+
+def theory_lesson_context(lesson, attempt=None, enrolment=None, review_mode=False):
+    """Everything the Theory lesson page renders: the reading, what sits
+    beside it, the knowledge check with the learner's latest try, and where
+    to go next. Shared with the instructor preview (no attempt, writes
+    nothing)."""
+    checks = verification.answerable_checks(lesson)
+    result = (attempt.check_result if attempt is not None else {}) or {}
+    answers = result.get("answers", {})
+    wrong = set(result.get("wrong", []))
+    questions = []
+    for number, check in enumerate(checks, start=1):
+        chosen = answers.get(str(check.pk))
+        questions.append({
+            "check": check,
+            "number": number,
+            "options": [(index, text) for index, text in enumerate(check.options or []) if str(text).strip()],
+            "chosen": chosen,
+            "state": "" if chosen is None else ("wrong" if str(check.pk) in wrong else "right"),
+        })
+    next_url = None
+    module_number = None
+    if enrolment is not None:
+        states = services.module_lesson_states_multi(enrolment, lesson.module.course)
+        index = next((i for i, state in enumerate(states) if state["lesson"].pk == lesson.pk), None)
+        if index is not None and index + 1 < len(states):
+            next_url = states[index + 1]["url"]
+    modules = list(lesson.module.course.hybrid_modules.order_by("order", "title").values_list("pk", flat=True))
+    if lesson.module_id in modules:
+        module_number = modules.index(lesson.module_id) + 1
+    complete = attempt is not None and attempt.completed_at is not None
+    return {
+        "title": lesson.title,
+        "lesson": lesson,
+        # An editor left empty saves "<p></p>": show the not-written note instead.
+        "theory": lesson.theory if (strip_tags(lesson.theory or "").strip() or "<img" in (lesson.theory or "")) else "",
+        "module_number": module_number,
+        "show_simulator": lesson.side_panel == HybridLesson.SidePanel.SIMULATOR,
+        "attachments": [_attachment_view(material) for material in lesson.materials.order_by("order", "id")],
+        "frame_url": reverse("simulator-portal"),
+        "questions": questions,
+        "pass_mark": CHECK_PASS_MARK,
+        "result": result,
+        # The banner speaks about the latest try; the lesson stays complete
+        # once any try has passed.
+        "passed": bool(result) and result.get("score", 0) >= CHECK_PASS_MARK,
+        "complete": complete,
+        "next_url": next_url,
+        "attempt": attempt,
+        "review_mode": review_mode,
+        "roadmap_url": reverse("hybrid-roadmap"),
+    }
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def theory_submit(request, lesson_id):
+    """Finish a Theory lesson: Mark as read, or submit the knowledge check.
+
+    With no questions the lesson completes once read. With questions, the
+    answers are marked on the server; the lesson completes when the score
+    reaches the pass mark, and any number of tries is allowed. The latest try
+    is kept so the page can show which questions were wrong.
+    """
+    if needs_disclaimer_acceptance(request.user):
+        return redirect("disclaimer")
+    enrolment = services.enrolment_for_request(request)
+    lesson = _edition_lesson(enrolment, lesson_id)
+    if lesson.kind != HybridLesson.Kind.GUIDED_MATERIAL_STUDY or request.session.get("simulator_review_user_id"):
+        raise PermissionDenied("This lesson is not finished this way.")
+    attempt = services.get_or_create_attempt(enrolment, lesson)
+    now = timezone.now()
+    if attempt.theory_acknowledged_at is None:
+        attempt.theory_acknowledged_at = now
+    checks = verification.answerable_checks(lesson)
+    if checks:
+        answers, wrong = {}, []
+        for check in checks:
+            raw = request.POST.get(f"q-{check.pk}", "")
+            chosen = int(raw) if raw.isdigit() else None
+            if chosen is not None:
+                answers[str(check.pk)] = chosen
+            if chosen != check.answer_index:
+                wrong.append(str(check.pk))
+        score = round((len(checks) - len(wrong)) * 100 / len(checks))
+        tries = int((attempt.check_result or {}).get("tries", 0)) + 1
+        attempt.check_result = {"score": score, "answers": answers, "wrong": wrong, "tries": tries}
+        if score >= CHECK_PASS_MARK and attempt.checks_passed_at is None:
+            attempt.checks_passed_at = now
+    attempt.save()
+    verification.refresh_completion(attempt)
+    return redirect(f"{reverse('hybrid-workspace', args=[lesson.pk])}#finish")
 
 
 @login_required
@@ -518,7 +707,11 @@ def acknowledge_theory(request, attempt_id):
         attempt.save(update_fields=("theory_acknowledged_at",))
     lesson_complete = verification.refresh_completion(attempt)
     _dispose_if_practice_run_complete(request, attempt)
-    return JsonResponse({"ok": True, "lesson_complete": lesson_complete})
+    return JsonResponse({
+        "ok": True,
+        "lesson_complete": lesson_complete,
+        "practical_done": assessment_services.practical_done(attempt.enrolment, attempt.lesson),
+    })
 
 
 @login_required
@@ -700,3 +893,241 @@ def journey_role_attribute(request, journey_id, role_id):
         "attributed": True,
         "message": "Record attributed to this journey role.",
     })
+
+
+# --- Lesson assessments (2026-12-03) ---------------------------------------------
+
+
+def _learner_assessment(request, assessment_id):
+    """An assessment of a lesson in the learner's own edition, once its
+    lesson is open to them."""
+    enrolment = services.enrolment_for_request(request)
+    assessment = get_object_or_404(LessonAssessment.objects.select_related("lesson"), pk=assessment_id)
+    _edition_lesson(enrolment, assessment.lesson_id)
+    if assessment not in assessment_services.lesson_assessments(assessment.lesson):
+        raise Http404("No such assessment.")
+    return enrolment, assessment
+
+
+@login_required
+@require_POST
+def assessment_start(request, assessment_id):
+    """Start (or go back to) a run of one lesson assessment. It opens once
+    the lesson's guided practical is done."""
+    enrolment, assessment = _learner_assessment(request, assessment_id)
+    if not assessment_services.practical_done(enrolment, assessment.lesson):
+        messages.error(request, "Finish the guided practical before the assessments.")
+        return redirect(reverse("hybrid-workspace", args=[assessment.lesson_id]) + "#assessments")
+    attempt = assessment_services.start(enrolment, assessment)
+    return redirect("hybrid-assessment-run", attempt.pk)
+
+
+def _own_run(request, run_id):
+    enrolment = services.enrolment_for_request(request)
+    attempt = get_object_or_404(
+        AssessmentAttempt.objects.select_related("assessment__lesson__module__course", "version"),
+        pk=run_id, enrolment=enrolment,
+    )
+    return enrolment, attempt
+
+
+@login_required
+def assessment_run(request, run_id):
+    """One run of a lesson assessment: the task, its documents and the clock
+    beside the simulator while it is open; the result once it is marked."""
+    if needs_disclaimer_acceptance(request.user):
+        return redirect("disclaimer")
+    enrolment, attempt = _own_run(request, run_id)
+    assessment_services.close_if_overdue(attempt)
+    # Assessment work is ordinary simulator work, never a practice run's scratch.
+    from scenarios.practice_ucr import PRACTICE_ACTIVE_KEY
+
+    request.session.pop(PRACTICE_ACTIVE_KEY, None)
+    lesson = attempt.assessment.lesson
+    number = assessment_services.assessment_number(attempt.assessment)
+    rows = assessment_services.summaries(enrolment, lesson)
+    following = next((row for row in rows if row["number"] > number and not row["passed"]), None)
+    next_url = None
+    if attempt.passed and following is None and assessment_services.all_passed(enrolment, lesson):
+        states = services.module_lesson_states_multi(enrolment, lesson.module.course)
+        position = next((i for i, state in enumerate(states) if state["lesson"].pk == lesson.pk), None)
+        if position is not None and position + 1 < len(states):
+            next_url = states[position + 1]["url"]
+    remaining = max(0, int((attempt.deadline - timezone.now()).total_seconds()))
+    return render_student_page(request, "hybrid/assessment_run.html", {
+        "title": f"Assessment {number} · {lesson.title}",
+        "attempt": attempt,
+        "assessment": attempt.assessment,
+        "number": number,
+        "lesson": lesson,
+        "documents": [_attachment_view(document) for document in attempt.version.documents.order_by("order", "id")],
+        "frame_url": reverse("simulator-portal"),
+        "remaining": remaining,
+        "remaining_text": f"{remaining // 3600}:{remaining % 3600 // 60:02d}:{remaining % 60:02d} left" if remaining >= 3600 else f"{remaining // 60}:{remaining % 60:02d} left",
+        "pass_mark": AssessmentAttempt.PASS_MARK,
+        "wrong": [line for line in attempt.result if not line["ok"]],
+        "right": [line for line in attempt.result if line["ok"]],
+        "following": following,
+        "lesson_complete": LessonAttempt.objects.filter(enrolment=enrolment, lesson=lesson, completed_at__isnull=False).exists(),
+        "next_url": next_url,
+        "lesson_url": reverse("hybrid-workspace", args=[lesson.pk]),
+    })
+
+
+@login_required
+@require_POST
+def assessment_submit(request, run_id):
+    """Check my work: mark the run against the learner's saved records."""
+    _enrolment, attempt = _own_run(request, run_id)
+    if attempt.submitted_at is None:
+        timed_out = timezone.now() >= attempt.deadline
+        assessment_services.mark(attempt, timed_out=timed_out)
+    return redirect("hybrid-assessment-run", attempt.pk)
+
+
+# --- Module and course finals (2026-12-03) -----------------------------------------
+
+
+def _learner_final(request, final_id):
+    """A final of a published module or course in the learner's own edition."""
+    enrolment = services.enrolment_for_request(request)
+    final = get_object_or_404(
+        FinalAssessment.objects.select_related("module__course", "course"), pk=final_id,
+    )
+    course = final.owner_course()
+    if (
+        course.programme_version_id != enrolment.programme_version_id or not course.is_published
+        or (final.module is not None and not final.module.is_published)
+        or not final_services.has_content(final)
+    ):
+        raise Http404("No such final.")
+    return enrolment, final
+
+
+def _clock(seconds):
+    if seconds >= 3600:
+        return f"{seconds // 3600}:{seconds % 3600 // 60:02d}:{seconds % 60:02d} left"
+    return f"{seconds // 60}:{seconds % 60:02d} left"
+
+
+@login_required
+@require_POST
+def update_seen(request, notice_id):
+    """Dismiss a course-updated notice on the course overview."""
+    from onboarding.services import programme_href
+
+    from .models import CourseUpdateNotice
+
+    notice = get_object_or_404(CourseUpdateNotice, pk=notice_id, enrolment__student=request.user)
+    if notice.seen_at is None:
+        notice.seen_at = timezone.now()
+        notice.save(update_fields=("seen_at",))
+    return redirect(programme_href(reverse("hybrid-roadmap"), notice.enrolment))
+
+
+@login_required
+def final_overview(request, final_id):
+    """What a final holds, the learner's standing in it, and the way in."""
+    if needs_disclaimer_acceptance(request.user):
+        return redirect("disclaimer")
+    enrolment, final = _learner_final(request, final_id)
+    row = final_services.summary(enrolment, final)
+    return render_student_page(request, "hybrid/final_overview.html", {
+        "title": f"{row['label']} · {final.owner_course().title}",
+        "row": row,
+        "final": final,
+        "course": final.owner_course(),
+        "attempts": list(FinalAttempt.objects.filter(enrolment=enrolment, final=final, submitted_at__isnull=False).order_by("-started_at")),
+        "roadmap_url": reverse("hybrid-roadmap"),
+    })
+
+
+@login_required
+@require_POST
+def final_start(request, final_id):
+    enrolment, final = _learner_final(request, final_id)
+    overview = reverse("hybrid-final", args=[final.pk])
+    if final_services.has_passed(enrolment, final) or final_services.locked(enrolment, final):
+        return redirect(overview)
+    if not final_services.final_open(enrolment, final):
+        messages.error(request, "This final opens once everything before it is done.")
+        return redirect(overview)
+    attempt = final_services.start(enrolment, final)
+    return redirect("hybrid-final-run", attempt.pk)
+
+
+def _own_final_run(request, run_id):
+    enrolment = services.enrolment_for_request(request)
+    attempt = get_object_or_404(
+        FinalAttempt.objects.select_related("final__module__course", "final__course", "version"),
+        pk=run_id, enrolment=enrolment,
+    )
+    return enrolment, attempt
+
+
+@login_required
+def final_run(request, run_id):
+    """One run of a final: the task, documents and questions beside the
+    simulator while open; the marked result once done."""
+    if needs_disclaimer_acceptance(request.user):
+        return redirect("disclaimer")
+    enrolment, attempt = _own_final_run(request, run_id)
+    final_services.close_if_overdue(attempt)
+    from scenarios.practice_ucr import PRACTICE_ACTIVE_KEY
+
+    request.session.pop(PRACTICE_ACTIVE_KEY, None)
+    final = attempt.final
+    questions = final_services.questions_for(attempt)
+    marked = {item["id"]: item for item in attempt.question_result}
+    question_rows = []
+    for number, question in enumerate(questions, start=1):
+        chosen = attempt.answers.get(str(question.pk))
+        question_rows.append({
+            "question": question,
+            "number": number,
+            "options": [(index, text) for index, text in enumerate(question.options or []) if str(text).strip()],
+            "chosen": chosen,
+            "ok": marked.get(str(question.pk), {}).get("ok"),
+        })
+    remaining = max(0, int((attempt.deadline - timezone.now()).total_seconds()))
+    label = final_services.final_label(final)
+    return render_student_page(request, "hybrid/final_run.html", {
+        "title": f"{label} · {final.owner_course().title}",
+        "attempt": attempt,
+        "final": final,
+        "label": label,
+        "course": final.owner_course(),
+        "documents": [_attachment_view(document) for document in attempt.version.documents.order_by("order", "id")] if attempt.version else [],
+        "questions": question_rows,
+        "wrong": [line for line in attempt.result if not line["ok"]],
+        "right": [line for line in attempt.result if line["ok"]],
+        "wrong_questions": [row for row in question_rows if row["ok"] is False],
+        "both_parts": attempt.version is not None and bool(questions),
+        "frame_url": reverse("simulator-portal"),
+        "remaining": remaining,
+        "remaining_text": _clock(remaining),
+        "row": final_services.summary(enrolment, final),
+        "overview_url": reverse("hybrid-final", args=[final.pk]),
+        "roadmap_url": reverse("hybrid-roadmap"),
+    })
+
+
+@login_required
+@require_POST
+def final_answers(request, run_id):
+    """Keep the learner's answers as they choose them."""
+    _enrolment, attempt = _own_final_run(request, run_id)
+    final_services.save_answers(attempt, request.POST)
+    return JsonResponse({"ok": attempt.submitted_at is None})
+
+
+@login_required
+@require_POST
+def final_submit(request, run_id):
+    """Check my work: keep the posted answers, then mark both parts."""
+    _enrolment, attempt = _own_final_run(request, run_id)
+    if attempt.submitted_at is None:
+        final_services.save_answers(attempt, request.POST)
+        final_services.mark(attempt, timed_out=timezone.now() >= attempt.deadline)
+    return redirect("hybrid-final-run", attempt.pk)
+

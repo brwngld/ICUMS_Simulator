@@ -1,0 +1,71 @@
+{% extends "core/base_student.html" %}
+{% block title %}Publish changes · {{ course.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+Publish changes to a live course (2026-12-03). Lists what learners will see
+changed (new and updated lessons and finals) and who is moved across and
+told, then publishes. Enrolled learners keep their progress and marks.
+{% endcomment %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-course-edit' course.pk %}">← {{ course.title }}</a></nav>
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">Course · {{ course.title }}</p>
+      <h1 class="h1">Publish changes</h1>
+      <p class="muted" style="margin:0">Check what learners will see changed before you publish.</p>
+    </div>
+  </header>
+
+  <div class="tp-editor">
+    <div class="tp-editor__main">
+      <section class="card stack" aria-labelledby="changes-h">
+        <div class="row row--between" style="gap:10px">
+          <h2 class="h3" id="changes-h">What changed</h2>
+          {% if changes %}<span class="small muted">{% if new_count %}{{ new_count }} new{% endif %}{% if new_count and updated_count %} · {% endif %}{% if updated_count %}{{ updated_count }} updated{% endif %}</span>{% endif %}
+        </div>
+        {% if changes %}
+          <ul class="tp-change-list">
+            {% for item in changes %}
+              <li>
+                <span class="tp-type{% if item.kind == 'final' %} tp-type--assess{% endif %}" aria-hidden="true"><svg class="icon"><use href="{% if item.kind == 'final' %}#i-award{% else %}#i-book{% endif %}"></use></svg></span>
+                <span class="tp-course__body">
+                  <strong>{{ item.title }}</strong>
+                  <small>{{ item.where }}{% if item.practical %} · the practical changed, so learners who finished it can redo it{% endif %}</small>
+                </span>
+                <span class="pill {% if item.change == 'new' %}pill--brand{% else %}pill--warn{% endif %}">{% if item.change == "new" %}New{% else %}Updated{% endif %}</span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="small muted" style="margin:0">Nothing learners can see has changed. You can still publish; no one is sent a notice.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside class="tp-editor__aside">
+      <section class="card stack" aria-labelledby="who-h">
+        <h2 class="h3" id="who-h">Your learners</h2>
+        {% if learners %}
+          <p class="small muted" style="margin:0">{{ learners }} learner{{ learners|pluralize }} {{ learners|pluralize:"is,are" }} on the live version. When you publish:</p>
+          <ul class="tp-checklist">
+            <li><span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>They move to this version</strong><small>Finished lessons stay finished. Marks and final results are kept.</small></span></li>
+            <li><span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>{% if changes %}They are told what changed{% else %}No notice is sent{% endif %}</strong><small>{% if changes %}A notification, and this list on their course overview.{% else %}Nothing they can see has changed.{% endif %}</small></span></li>
+            {% if new_count %}<li><span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>New parts join their path</strong><small>They take {{ new_count|pluralize:"it,them" }} in order. Lessons they already reached stay open.</small></span></li>{% endif %}
+          </ul>
+        {% else %}
+          <p class="small muted" style="margin:0">No learner is on the live version yet. New learners get this version.</p>
+        {% endif %}
+        {% if blockers %}<p class="small tp-course__next" style="margin:0">{{ blockers|first }}</p>{% endif %}
+        <form method="post" class="stack" style="gap:8px">{% csrf_token %}
+          <button class="btn btn--primary" type="submit" {% if blockers %}disabled{% endif %}>Publish changes</button>
+        </form>
+        <a class="btn btn--quiet btn--sm" href="{% url 'hybrid-course-edit' course.pk %}">Keep editing</a>
+      </section>
+    </aside>
+  </div>
+</main>
+</div>
+{% endblock %}

@@ -134,6 +134,16 @@ class HybridLesson(models.Model):
             "Guided Material Study lessons carry supporting materials and optional knowledge checks."
         ),
     )
+    class SidePanel(models.TextChoices):
+        ATTACHMENT = "attachment", "An attachment"
+        SIMULATOR = "simulator", "The simulator"
+
+    side_panel = models.CharField(
+        max_length=12,
+        choices=SidePanel.choices,
+        default=SidePanel.ATTACHMENT,
+        help_text="Theory lessons only: what learners see beside the reading.",
+    )
     order = models.PositiveIntegerField(default=1)
     is_published = models.BooleanField(default=False)
 
@@ -181,6 +191,23 @@ class PracticalStep(models.Model):
         blank=True,
         help_text="An approved simulator screen route name; blank keeps the current screen.",
     )
+    # Fine-grained steps (2026-12-03): one recorded action each. ``section``
+    # groups steps under a form section in the studio and the learner's step
+    # list; ``target`` is the recorder's identity for the control the step acts
+    # on, so the learner's simulator can highlight it; ``value`` is what goes in
+    # it (blank for a click, or for a number the system issues the learner).
+    class Action(models.TextChoices):
+        OPEN = "open", "Open a screen"
+        CLICK = "click", "Click"
+        TYPE = "type", "Type"
+        CHOOSE = "choose", "Choose"
+        TICK = "tick", "Tick or untick"
+        PICK = "pick", "Pick from a popup list"
+
+    section = models.CharField(max_length=160, blank=True)
+    action = models.CharField(max_length=10, choices=Action.choices, blank=True)
+    target = models.CharField(max_length=255, blank=True)
+    value = models.TextField(blank=True)
     order = models.PositiveIntegerField(default=1)
 
     class Meta:
@@ -320,6 +347,292 @@ class LessonMaterial(models.Model):
         return self.name()
 
 
+class LessonAssessment(models.Model):
+    """One graded assessment of a Theory + guided practical lesson
+    (2026-12-03). A lesson has as many as the instructor adds; a learner must
+    pass each (70% or more) before the next lesson opens. Each assessment holds
+    a pool of versions: a learner gets one at random, and a retake draws
+    another when the pool has one. Timed; the clock keeps running."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    lesson = models.ForeignKey(HybridLesson, on_delete=models.CASCADE, related_name="assessments")
+    order = models.PositiveIntegerField(default=1)
+    time_limit_minutes = models.PositiveSmallIntegerField(default=60)
+
+    class Meta:
+        ordering = ("order", "id")
+
+    def __str__(self):
+        return f"{self.lesson.title} · Assessment {self.order}"
+
+
+class AssessmentVersion(models.Model):
+    """One version of an assessment: the task learners are given, the
+    documents they work from, and the saved-record values they are marked on.
+
+    ``checks`` is copied out of the instructor's recording when it is used, so
+    the version keeps its marking after the recording expires. Each item is
+    ``{"record_kind", "required_status", "field", "label", "value"}``; a
+    learner's score is the share of these their saved record matches."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    assessment = models.ForeignKey(
+        LessonAssessment, on_delete=models.CASCADE, related_name="versions", null=True, blank=True,
+    )
+    final = models.ForeignKey(
+        "FinalAssessment", on_delete=models.CASCADE, related_name="versions", null=True, blank=True,
+        help_text="A version of a module or course final's simulator task (instead of a lesson assessment).",
+    )
+    order = models.PositiveIntegerField(default=1)
+    task = models.TextField(blank=True)
+    checks = models.JSONField(default=list, blank=True)
+    recorded_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("order", "id")
+
+    def issues(self):
+        problems = []
+        if not self.task.strip():
+            problems.append("write the task")
+        if not self.checks:
+            problems.append("record what is marked")
+        return problems
+
+    def __str__(self):
+        return f"{self.assessment or self.final} · Version {self.order}"
+
+
+class AssessmentDocument(models.Model):
+    """A document a learner works from in one assessment version (an invoice,
+    a bill of lading). Served as published curriculum, like lesson materials."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    version = models.ForeignKey(AssessmentVersion, on_delete=models.CASCADE, related_name="documents")
+    file = models.FileField(upload_to="assessment_documents/")
+    order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ("order", "id")
+
+    def name(self):
+        return Path(self.file.name).name
+
+    def size_display(self):
+        size = self.file.size
+        if size >= 1024 * 1024:
+            return f"{size / (1024 * 1024):.1f} MB"
+        return f"{max(size / 1024, 0.1):.1f} KB"
+
+
+class AssessmentAttempt(models.Model):
+    """One learner's run at one lesson assessment (2026-12-03).
+
+    The version is drawn at random when the run starts (a retake draws one the
+    learner has not had, while the pool has one). The clock runs from
+    ``started_at`` to ``deadline`` and keeps running if the learner leaves; a
+    run still open after its deadline is marked as it stands. Marking reads
+    the learner's own saved records, never values from the browser, and keeps
+    one line per marked value in ``result`` so the learner can see where they
+    went wrong: ``[{"label", "ok", "entered"}]``."""
+
+    PASS_MARK = 70
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    enrolment = models.ForeignKey(Enrolment, on_delete=models.CASCADE, related_name="assessment_attempts")
+    assessment = models.ForeignKey(LessonAssessment, on_delete=models.CASCADE, related_name="attempts")
+    version = models.ForeignKey(AssessmentVersion, on_delete=models.PROTECT, related_name="attempts")
+    started_at = models.DateTimeField()
+    deadline = models.DateTimeField()
+    submitted_at = models.DateTimeField(null=True, blank=True)
+    timed_out = models.BooleanField(default=False)
+    score = models.PositiveSmallIntegerField(null=True, blank=True)
+    passed = models.BooleanField(default=False)
+    result = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("enrolment", "assessment"),
+                condition=models.Q(submitted_at__isnull=True),
+                name="unique_open_assessment_attempt",
+            ),
+        ]
+        ordering = ("started_at",)
+
+    def __str__(self):
+        return f"{self.enrolment_id} · {self.assessment}"
+
+
+class FinalAssessment(models.Model):
+    """The final assessment at the end of a module or of the whole course
+    (2026-12-03).
+
+    A final has a simulator task part (a pool of versions recorded in the
+    studio, one drawn per learner) and a question part (a bank of
+    multiple-choice questions, a random set of ``question_count`` per learner
+    in random order). Either part may be left out; with both, the score is
+    the average of the two. A module final opens once every lesson of the
+    module is complete and holds the next module back until passed; the
+    course final opens once every module is done. ``max_attempts`` limits
+    the course final's tries (blank = unlimited)."""
+
+    class Kind(models.TextChoices):
+        MODULE = "module", "Module final"
+        COURSE = "course", "Course final"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    kind = models.CharField(max_length=10, choices=Kind.choices)
+    module = models.OneToOneField(
+        HybridModule, on_delete=models.CASCADE, related_name="final", null=True, blank=True,
+    )
+    course = models.OneToOneField(
+        HybridCourse, on_delete=models.CASCADE, related_name="final", null=True, blank=True,
+    )
+    time_limit_minutes = models.PositiveSmallIntegerField(default=60)
+    pass_mark = models.PositiveSmallIntegerField(default=70)
+    max_attempts = models.PositiveSmallIntegerField(null=True, blank=True)
+    question_count = models.PositiveSmallIntegerField(
+        default=10, help_text="How many questions each learner gets from the bank.",
+    )
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=(Q(kind="module", module__isnull=False, course__isnull=True)
+                           | Q(kind="course", course__isnull=False, module__isnull=True)),
+                name="final_belongs_to_its_module_or_course",
+            ),
+        ]
+
+    def owner_course(self):
+        return self.course if self.kind == self.Kind.COURSE else self.module.course
+
+    def __str__(self):
+        if self.kind == self.Kind.COURSE:
+            return f"{self.course.title} · Course final"
+        return f"{self.module.title} · Module final"
+
+
+class FinalQuestion(models.Model):
+    """One multiple-choice question in a final's question bank. Authored like
+    a knowledge check: up to four options and the index of the right one."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    final = models.ForeignKey(FinalAssessment, on_delete=models.CASCADE, related_name="questions")
+    prompt = models.TextField(blank=True)
+    options = models.JSONField(default=list, blank=True)
+    answer_index = models.PositiveSmallIntegerField(default=0)
+    order = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ("order", "id")
+
+    def answerable(self):
+        return bool(self.prompt.strip()) and sum(1 for text in (self.options or []) if str(text).strip()) >= 2
+
+    def __str__(self):
+        return self.prompt or "Untitled question"
+
+
+class FinalAttempt(models.Model):
+    """One learner's run at a module or course final.
+
+    The task version and the questions (``question_ids``, in the order the
+    learner sees them) are drawn when the run starts. ``answers`` maps a
+    question id to the chosen option index. Marking fills ``task_score`` and
+    ``question_score`` (either may stay empty when the final has no such
+    part), ``score`` (their average), ``result`` (the task's marked lines,
+    as for lesson assessments) and ``question_result``
+    (``[{"id", "ok", "chosen"}]``)."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    enrolment = models.ForeignKey(Enrolment, on_delete=models.CASCADE, related_name="final_attempts")
+    final = models.ForeignKey(FinalAssessment, on_delete=models.CASCADE, related_name="attempts")
+    version = models.ForeignKey(
+        AssessmentVersion, on_delete=models.PROTECT, related_name="final_attempts", null=True, blank=True,
+    )
+    question_ids = models.JSONField(default=list, blank=True)
+    answers = models.JSONField(default=dict, blank=True)
+    started_at = models.DateTimeField()
+    deadline = models.DateTimeField()
+    submitted_at = models.DateTimeField(null=True, blank=True)
+    timed_out = models.BooleanField(default=False)
+    task_score = models.PositiveSmallIntegerField(null=True, blank=True)
+    question_score = models.PositiveSmallIntegerField(null=True, blank=True)
+    score = models.PositiveSmallIntegerField(null=True, blank=True)
+    passed = models.BooleanField(default=False)
+    result = models.JSONField(default=list, blank=True)
+    question_result = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=("enrolment", "final"),
+                condition=models.Q(submitted_at__isnull=True),
+                name="unique_open_final_attempt",
+            ),
+        ]
+        ordering = ("started_at",)
+
+    def __str__(self):
+        return f"{self.enrolment_id} · {self.final}"
+
+
+class FinalGrant(models.Model):
+    """One more try at a final, given by an instructor after reviewing a
+    learner who used every try (2026-12-03). Each grant adds one try;
+    ``note`` is the instructor's message, shown to the learner."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    enrolment = models.ForeignKey(Enrolment, on_delete=models.CASCADE, related_name="final_grants")
+    final = models.ForeignKey(FinalAssessment, on_delete=models.CASCADE, related_name="grants")
+    granted_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="+")
+    granted_at = models.DateTimeField(auto_now_add=True)
+    note = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ("granted_at",)
+
+    def __str__(self):
+        return f"{self.enrolment_id} · {self.final} · another try"
+
+
+class CourseUpdate(models.Model):
+    """What changed when an instructor published changes to a live course
+    (2026-12-03). ``changes`` lists the new and updated lessons and finals:
+    ``[{"kind": "lesson"|"final", "id", "title", "where", "change":
+    "new"|"updated", "practical": bool}]``; ``practical`` marks a practical
+    or task that changed, which learners who finished it may redo."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    course = models.ForeignKey(HybridCourse, on_delete=models.CASCADE, related_name="updates")
+    published_at = models.DateTimeField(default=timezone.now)
+    changes = models.JSONField(default=list, blank=True)
+
+    class Meta:
+        ordering = ("-published_at",)
+
+    def __str__(self):
+        return f"{self.course} · updated {self.published_at:%Y-%m-%d}"
+
+
+class CourseUpdateNotice(models.Model):
+    """One learner's notice of a course update, shown on their course
+    overview until they dismiss it."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    update = models.ForeignKey(CourseUpdate, on_delete=models.CASCADE, related_name="notices")
+    enrolment = models.ForeignKey(Enrolment, on_delete=models.CASCADE, related_name="course_update_notices")
+    seen_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=("update", "enrolment"), name="unique_course_update_notice")]
+
+    def __str__(self):
+        return f"{self.enrolment_id} · {self.update}"
+
+
 class KnowledgeCheck(models.Model):
     """One optional multiple-choice question under a guided lesson's reading.
 
@@ -377,6 +690,14 @@ class LessonAttempt(models.Model):
         help_text="Where the learner stands; the workspace reopens here.",
     )
     theory_acknowledged_at = models.DateTimeField(null=True, blank=True)
+    checks_passed_at = models.DateTimeField(
+        null=True, blank=True,
+        help_text="Theory lessons with a knowledge check: when the learner first scored the pass mark.",
+    )
+    check_result = models.JSONField(
+        default=dict, blank=True,
+        help_text="The learner's latest knowledge-check try: score, answers and which questions were wrong.",
+    )
     started_at = models.DateTimeField(auto_now_add=True)
     completed_at = models.DateTimeField(null=True, blank=True)
     stage_evidence = models.JSONField(

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory &amp; Practical builder · style options · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+<style>
+  /* Comparison page only: three takes on the same course outline, same
+     palette and type. Nothing here ships; the chosen option moves into
+     pages.css. */
+  .compare { display: grid; gap: 20px; align-items: start; }
+  @media (min-width: 1280px) { body[data-view="side"] .compare { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  body[data-view="one"] .compare > .frame:not(.is-shown) { display: none; }
+  .frame { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .frame__label { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .frame__label h2 { font-size: var(--fs-18); font-weight: 700; }
+  .frame__screen { border: 1px solid var(--line); border-radius: 18px; background: var(--ground); overflow: hidden; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); }
+  .frame__inner { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .frame .changes-pill { white-space: nowrap; flex: none; }
+
+  /* ---- Option A · Calm path ---- */
+  .a-head { display: flex; flex-direction: column; gap: 6px; }
+  .a-title { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; }
+  .a-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: var(--fs-13); color: var(--muted); }
+  .a-module { display: flex; flex-direction: column; gap: 4px; }
+  .a-module__name { display: flex; align-items: center; gap: 10px; padding: 6px 0 10px; }
+  .a-module__name span.n { width: 30px; height: 30px; border-radius: var(--r-pill); background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-13); flex: none; }
+  .a-module__name strong { font-size: var(--fs-16); }
+  .a-list { position: relative; margin: 0 0 0 14px; padding: 0 0 0 22px; list-style: none; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .a-item { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border-radius: var(--r-12); box-shadow: 0 1px 2px rgba(15, 23, 42, .05); }
+  .a-item::before { content: ""; position: absolute; left: -29px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: var(--r-pill); background: var(--surface); border: 2px solid var(--primary-300); }
+  .a-item > span.body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .a-item strong { font-size: var(--fs-14); font-weight: 600; }
+  .a-item small { font-size: var(--fs-12); color: var(--muted); }
+  .a-item--final { background: var(--warn-50); box-shadow: none; border: 1px dashed var(--warn-200); }
+  .a-item--final::before { border-color: var(--warn); border-radius: 3px; }
+  .a-type { width: 34px; height: 34px; flex: none; border-radius: var(--r-10); display: inline-flex; align-items: center; justify-content: center; }
+  .a-type--theory { background: var(--primary-50); color: var(--primary-700); }
+  .a-type--practical { background: var(--sim-50); color: var(--sim); }
+  .a-type--final { background: var(--warn-100); color: var(--warn); }
+  .a-add { margin-left: 36px; align-self: flex-start; }
+  .a-course-final { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--r-14); background: var(--rose-50); }
+  .a-course-final .a-type { background: #fff; color: var(--rose); width: 42px; height: 42px; }
+
+  /* ---- Option B · Friendly cards ---- */
+  .b-hero { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 16px; background: linear-gradient(135deg, var(--primary-50), var(--sim-50)); }
+  .b-hero__title { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+  .b-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .b-stat { padding: 10px; border-radius: var(--r-12); background: rgba(255, 255, 255, .75); text-align: center; }
+  .b-stat strong { display: block; font-size: var(--fs-18); }
+  .b-stat span { font-size: var(--fs-12); color: var(--muted); }
+  .b-module { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+  .b-module__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .b-module__head strong { font-size: var(--fs-16); }
+  .b-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .b-tile { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); min-height: 128px; }
+  .b-tile--theory { border-top: 4px solid var(--primary-300); }
+  .b-tile--practical { border-top: 4px solid var(--sim); }
+  .b-tile--final { border-top: 4px solid var(--warn); background: var(--warn-50); }
+  .b-tile strong { font-size: var(--fs-13); line-height: 1.35; }
+  .b-tile small { font-size: var(--fs-12); color: var(--muted); margin-top: auto; }
+  .b-tile--add { align-items: center; justify-content: center; border-style: dashed; color: var(--primary-700); font-weight: 600; font-size: var(--fs-13); background: var(--surface-2); }
+  .b-final { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: var(--ink); color: #fff; }
+  .b-final small { color: var(--faint); }
+  .b-final .btn { margin-left: auto; background: #fff; color: var(--ink); }
+
+  /* ---- Option C · Next-step guide ---- */
+  .c-next { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: var(--primary); color: #fff; }
+  .c-next small { color: var(--primary-200); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+  .c-next strong { font-size: var(--fs-16); line-height: 1.35; }
+  .c-next .btn { align-self: flex-start; background: #fff; color: var(--primary-700); }
+  .c-progress { display: flex; flex-direction: column; gap: 6px; }
+  .c-module { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .c-module summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; }
+  .c-module summary::-webkit-details-marker { display: none; }
+  .c-module summary > span.body { flex: 1; min-width: 0; }
+  .c-module summary strong { display: block; font-size: var(--fs-15); }
+  .c-ring { width: 38px; height: 38px; flex: none; border-radius: var(--r-pill); background: conic-gradient(var(--success) var(--p), var(--line) 0); display: inline-flex; align-items: center; justify-content: center; }
+  .c-ring::after { content: attr(data-label); width: 30px; height: 30px; border-radius: var(--r-pill); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--text); }
+  .c-row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--line-soft); }
+  .c-row > span.body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .c-row strong { font-size: var(--fs-14); font-weight: 500; }
+  .c-row small { font-size: var(--fs-12); color: var(--muted); }
+  .c-check { width: 22px; height: 22px; flex: none; border-radius: var(--r-pill); border: 2px solid var(--line-strong); display: inline-flex; align-items: center; justify-content: center; }
+  .c-check--done { background: var(--success); border-color: var(--success); color: #fff; }
+  .c-check--todo { border-color: var(--warn); background: var(--warn-50); }
+  .c-todo { font-size: var(--fs-12); font-weight: 600; color: var(--warn); }
+  .c-add { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--line-soft); background: var(--surface-2); }
+</style>
+</head>
+<body data-view="side">
+<main class="page" style="max-width:none">
+  <div class="row row--between row--wrap" style="gap:12px">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">Theory &amp; Practical builder · style options</p>
+      <h1 class="h1">Pick the look for the new builder</h1>
+      <p class="muted" style="max-width:760px">The same course outline in three styles, all with the approved Clear Desk colours and font. Each shows a course with two modules, theory and practical lessons, module finals, the course final and one lesson with unpublished changes. Pick one and the rest of the screens follow it.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Layout">
+      <button type="button" aria-pressed="true" data-view-btn="side">Side by side</button>
+      <button type="button" aria-pressed="false" data-view-btn="one">One at a time</button>
+    </div>
+  </div>
+  <div class="seg" role="group" aria-label="Option" data-one-picker hidden>
+    <button type="button" aria-pressed="true" data-show="a">Option A</button>
+    <button type="button" aria-pressed="false" data-show="b">Option B</button>
+    <button type="button" aria-pressed="false" data-show="c">Option C</button>
+  </div>
+
+  <div class="compare">
+
+    <!-- ================= Option A ================= -->
+    <section class="frame is-shown" data-frame="a" aria-labelledby="opt-a">
+      <div class="frame__label"><h2 id="opt-a">Option A · Calm path</h2><span class="small muted">Quiet, airy, reads top to bottom like the learner's roadmap.</span></div>
+      <div class="frame__screen"><div class="frame__inner">
+        <div class="a-head">
+          <p class="eyebrow eyebrow--brand">Course</p>
+          <h3 class="a-title">Import Clearance Essentials</h3>
+          <div class="a-meta"><span>2 modules · 6 lessons</span><span>24 learners</span><span class="changes-pill">1 lesson has unpublished changes</span></div>
+          <div class="row row--wrap" style="margin-top:6px"><button type="button" class="btn btn--primary">Publish changes</button><button type="button" class="btn btn--secondary">Preview as learner</button></div>
+        </div>
+
+        <div class="a-module">
+          <div class="a-module__name"><span class="n">1</span><strong>Getting started with Single Window</strong></div>
+          <ol class="a-list">
+            <li class="a-item"><span class="a-type a-type--theory"><svg class="icon"><use href="#i-book"></use></svg></span><span class="body"><strong>What a UCR is and why it matters</strong><small>Theory · 1 PDF · knowledge check</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+            <li class="a-item"><span class="a-type a-type--practical"><svg class="icon"><use href="#i-monitor"></use></svg></span><span class="body"><strong>Create an Import UCR</strong><small>Practical · 14 steps · 3 assessments</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+            <li class="a-item"><span class="a-type a-type--practical"><svg class="icon"><use href="#i-monitor"></use></svg></span><span class="body"><strong>Amend a UCR to attach documents</strong><small>Practical · 8 steps · <span class="c-warn" style="font-weight:600">unpublished changes</span></small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+            <li class="a-item a-item--final"><span class="a-type a-type--final"><svg class="icon"><use href="#i-award"></use></svg></span><span class="body"><strong>Module 1 final</strong><small>2 tasks + 10 questions · 60 min · pass 70%</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+          </ol>
+          <button type="button" class="btn btn--quiet a-add">+ Add a lesson</button>
+        </div>
+
+        <div class="a-module">
+          <div class="a-module__name"><span class="n">2</span><strong>From UCR to MDA and BOE</strong></div>
+          <ol class="a-list">
+            <li class="a-item"><span class="a-type a-type--theory"><svg class="icon"><use href="#i-book"></use></svg></span><span class="body"><strong>How MDA and BOE use your UCR</strong><small>Theory · simulator beside the reading</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+            <li class="a-item"><span class="a-type a-type--practical"><svg class="icon"><use href="#i-monitor"></use></svg></span><span class="body"><strong>Apply for an MDA from your UCR</strong><small>Practical · uses the learner's UCR · 2 assessments</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+            <li class="a-item"><span class="a-type a-type--practical"><svg class="icon"><use href="#i-monitor"></use></svg></span><span class="body"><strong>Declare a BOE</strong><small>Practical · not recorded yet</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+            <li class="a-item a-item--final"><span class="a-type a-type--final"><svg class="icon"><use href="#i-award"></use></svg></span><span class="body"><strong>Module 2 final</strong><small>Not set up yet</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></li>
+          </ol>
+          <button type="button" class="btn btn--quiet a-add">+ Add a lesson</button>
+        </div>
+
+        <button type="button" class="btn btn--secondary" style="align-self:flex-start">+ Add a module</button>
+
+        <div class="a-course-final"><span class="a-type"><svg class="icon icon--lg"><use href="#i-award"></use></svg></span><span class="stack" style="gap:2px;flex:1"><strong>Course final</strong><span class="small muted">3 tasks + 30 questions · 3 h · pass 80% · 3 attempts</span></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></div>
+      </div></div>
+    </section>
+
+    <!-- ================= Option B ================= -->
+    <section class="frame" data-frame="b" aria-labelledby="opt-b">
+      <div class="frame__label"><h2 id="opt-b">Option B · Friendly cards</h2><span class="small muted">Colourful and visual; each lesson is a tile you can scan at a glance.</span></div>
+      <div class="frame__screen"><div class="frame__inner">
+        <div class="b-hero">
+          <div class="row row--between" style="align-items:flex-start;gap:10px"><div class="stack" style="gap:4px"><p class="eyebrow eyebrow--brand">Course</p><h3 class="b-hero__title">Import Clearance Essentials</h3></div><span class="changes-pill">1 change to publish</span></div>
+          <div class="b-stats"><div class="b-stat"><strong>2</strong><span>modules</span></div><div class="b-stat"><strong>6</strong><span>lessons</span></div><div class="b-stat"><strong>24</strong><span>learners</span></div></div>
+          <div class="row row--wrap"><button type="button" class="btn btn--primary">Publish changes</button><button type="button" class="btn btn--secondary">Preview as learner</button></div>
+        </div>
+
+        <div class="b-module">
+          <div class="b-module__head"><strong>1 · Getting started with Single Window</strong><span class="pill pill--success">Published</span></div>
+          <div class="b-tiles">
+            <div class="b-tile b-tile--theory"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-book"></use></svg></span><strong>What a UCR is and why it matters</strong><small>Theory · PDF · quiz</small></div>
+            <div class="b-tile b-tile--practical"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-monitor"></use></svg></span><strong>Create an Import UCR</strong><small>14 steps · 3 assessments</small></div>
+            <div class="b-tile b-tile--practical"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-monitor"></use></svg></span><strong>Amend a UCR to attach documents</strong><small class="c-warn" style="font-weight:600">Unpublished changes</small></div>
+            <div class="b-tile b-tile--final"><span class="tile-icon tile-icon--warn"><svg class="icon"><use href="#i-award"></use></svg></span><strong>Module 1 final</strong><small>60 min · pass 70%</small></div>
+            <button type="button" class="b-tile b-tile--add">+ Add a lesson</button>
+          </div>
+        </div>
+
+        <div class="b-module">
+          <div class="b-module__head"><strong>2 · From UCR to MDA and BOE</strong><span class="pill pill--neutral">Draft</span></div>
+          <div class="b-tiles">
+            <div class="b-tile b-tile--theory"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-book"></use></svg></span><strong>How MDA and BOE use your UCR</strong><small>Theory · simulator</small></div>
+            <div class="b-tile b-tile--practical"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-monitor"></use></svg></span><strong>Apply for an MDA from your UCR</strong><small>Uses their UCR · 2 assessments</small></div>
+            <div class="b-tile b-tile--practical"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-monitor"></use></svg></span><strong>Declare a BOE</strong><small>Not recorded yet</small></div>
+            <div class="b-tile b-tile--final"><span class="tile-icon tile-icon--warn"><svg class="icon"><use href="#i-award"></use></svg></span><strong>Module 2 final</strong><small>Not set up yet</small></div>
+            <button type="button" class="b-tile b-tile--add">+ Add a lesson</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn--secondary" style="align-self:flex-start">+ Add a module</button>
+
+        <div class="b-final"><span class="tile-icon" style="background:rgba(255,255,255,.12);color:#fff"><svg class="icon"><use href="#i-award"></use></svg></span><span class="stack" style="gap:2px"><strong>Course final</strong><small>3 h · pass 80% · 3 attempts</small></span><button type="button" class="btn">Set up</button></div>
+      </div></div>
+    </section>
+
+    <!-- ================= Option C ================= -->
+    <section class="frame" data-frame="c" aria-labelledby="opt-c">
+      <div class="frame__label"><h2 id="opt-c">Option C · Next-step guide</h2><span class="small muted">Tells you what to do next; modules fold away like a checklist.</span></div>
+      <div class="frame__screen"><div class="frame__inner">
+        <div class="stack" style="gap:4px">
+          <p class="eyebrow eyebrow--brand">Course</p>
+          <h3 style="font-size:22px;font-weight:700;letter-spacing:-.01em">Import Clearance Essentials</h3>
+          <p class="small muted">24 learners · last published 1 Dec 2026</p>
+        </div>
+
+        <div class="c-next">
+          <small>Your next step</small>
+          <strong>Record the demonstration for “Declare a BOE”, then set up the Module 2 final.</strong>
+          <button type="button" class="btn">Open the studio →</button>
+        </div>
+
+        <div class="c-progress"><div class="row row--between small"><strong>Course ready to publish</strong><span class="muted">7 of 10 parts done</span></div><div class="progress progress--success"><span style="width:70%"></span></div></div>
+
+        <details class="c-module" open>
+          <summary><span class="c-ring" style="--p:100%" data-label="4/4"></span><span class="body"><strong>Getting started with Single Window</strong><span class="small muted">Module 1 · 1 change to publish</span></span><svg class="icon c-subtle"><use href="#i-chevdown"></use></svg></summary>
+          <div class="c-row"><span class="c-check c-check--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="body"><strong>What a UCR is and why it matters</strong><small>Theory · PDF · quiz</small></span></div>
+          <div class="c-row"><span class="c-check c-check--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="body"><strong>Create an Import UCR</strong><small>Practical · 14 steps · 3 assessments</small></span></div>
+          <div class="c-row"><span class="c-check c-check--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="body"><strong>Amend a UCR to attach documents</strong><small>Practical · 8 steps</small></span><span class="changes-pill">Publish</span></div>
+          <div class="c-row"><span class="c-check c-check--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="body"><strong>Module 1 final</strong><small>60 min · pass 70%</small></span></div>
+          <div class="c-add"><button type="button" class="btn btn--quiet" style="padding:0">+ Add a lesson</button></div>
+        </details>
+
+        <details class="c-module" open>
+          <summary><span class="c-ring" style="--p:50%" data-label="2/4"></span><span class="body"><strong>From UCR to MDA and BOE</strong><span class="small muted">Module 2 · 2 things to finish</span></span><svg class="icon c-subtle"><use href="#i-chevdown"></use></svg></summary>
+          <div class="c-row"><span class="c-check c-check--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="body"><strong>How MDA and BOE use your UCR</strong><small>Theory · simulator</small></span></div>
+          <div class="c-row"><span class="c-check c-check--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="body"><strong>Apply for an MDA from your UCR</strong><small>Practical · uses their UCR</small></span></div>
+          <div class="c-row"><span class="c-check c-check--todo"></span><span class="body"><strong>Declare a BOE</strong><small>Practical</small></span><span class="c-todo">Record it</span></div>
+          <div class="c-row"><span class="c-check c-check--todo"></span><span class="body"><strong>Module 2 final</strong><small>Final assessment</small></span><span class="c-todo">Set it up</span></div>
+          <div class="c-add"><button type="button" class="btn btn--quiet" style="padding:0">+ Add a lesson</button></div>
+        </details>
+
+        <button type="button" class="btn btn--secondary" style="align-self:flex-start">+ Add a module</button>
+
+        <div class="c-module"><div class="c-row" style="border-top:0;padding:14px 16px"><span class="c-check c-check--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="body"><strong style="font-weight:600">Course final</strong><small>3 h · pass 80% · 3 attempts</small></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></div></div>
+      </div></div>
+    </section>
+  </div>
+
+  <p class="tiny c-subtle">All course names and numbers are fictional sample data. Prototype only: nothing here is live.</p>
+</main>
+<script>
+  (() => {
+    const picker = document.querySelector('[data-one-picker]');
+    const show = (key) => {
+      document.querySelectorAll('[data-frame]').forEach((f) => f.classList.toggle('is-shown', f.dataset.frame === key));
+      picker.querySelectorAll('[data-show]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === key)));
+    };
+    document.querySelectorAll('[data-view-btn]').forEach((btn) => btn.addEventListener('click', () => {
+      document.body.dataset.view = btn.dataset.viewBtn;
+      document.querySelectorAll('[data-view-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      picker.hidden = btn.dataset.viewBtn !== 'one';
+    }));
+    picker.querySelectorAll('[data-show]').forEach((b) => b.addEventListener('click', () => show(b.dataset.show)));
+  })();
+</script>
+</body>
+</html>

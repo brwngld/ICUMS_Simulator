@@ -191,18 +191,24 @@ def module_lesson_states(enrolment, module):
     Completed lessons stay open for revisiting — completion is never reset.
     """
     lessons = list(module.hybrid_lessons.filter(is_published=True).order_by("order", "title"))
-    completed = set(
-        LessonAttempt.objects.filter(
-            enrolment=enrolment, lesson__in=[lesson.pk for lesson in lessons], completed_at__isnull=False,
-        ).values_list("lesson_id", flat=True)
+    attempts = list(
+        LessonAttempt.objects.filter(enrolment=enrolment, lesson__in=[lesson.pk for lesson in lessons])
+        .values_list("lesson_id", "completed_at")
     )
+    completed = {lesson_id for lesson_id, completed_at in attempts if completed_at is not None}
+    reached = {lesson_id for lesson_id, _completed_at in attempts}
     states = []
-    previous_complete = True
+    # A module's lessons wait until each earlier module's final is passed.
+    # Anything the learner already reached stays open, so a lesson or final
+    # added to a live course never locks them out of work they started.
+    from .finals import module_unlocked
+
+    previous_complete = bool(reached) or module_unlocked(enrolment, module)
     for lesson in lessons:
         states.append({
             "lesson": lesson,
             "complete": lesson.pk in completed,
-            "unlocked": previous_complete,
+            "unlocked": previous_complete or lesson.pk in reached,
         })
         previous_complete = lesson.pk in completed
     return states

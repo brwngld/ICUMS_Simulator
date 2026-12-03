@@ -33,6 +33,11 @@ urlpatterns = [
     path("modules/<uuid:module_id>/edit/", instructor_views.module_edit, name="hybrid-module-edit"),
     path("lessons/<uuid:lesson_id>/edit/", instructor_views.lesson_edit, name="hybrid-lesson-edit"),
     path("lessons/<uuid:lesson_id>/demonstration-studio/", instructor_views.lesson_demonstration_studio, name="hybrid-lesson-demonstration-studio"),
+    path("courses/<uuid:course_id>/publish/", instructor_views.course_publish, name="hybrid-course-publish"),
+    path("courses/<uuid:course_id>/results/", instructor_views.course_results, name="hybrid-course-results"),
+    path("finals/<uuid:final_id>/review/<uuid:enrolment_id>/", instructor_views.final_review, name="hybrid-final-review"),
+    path("finals/<uuid:final_id>/edit/", instructor_views.final_edit, name="hybrid-final-edit"),
+    path("finals/<uuid:final_id>/studio/", instructor_views.final_studio, name="hybrid-final-studio"),
     path("lessons/<uuid:lesson_id>/preview/", instructor_views.lesson_preview, name="hybrid-lesson-preview"),
     # Demonstration recording lifecycle. Server-side authorization only; every
     # route is refused while DEMONSTRATION_RECORDING_ENABLED is off, and none of
@@ -49,6 +54,7 @@ urlpatterns = [
     # Stage 2B: converting a stopped recording into draft lesson steps.
     # Instructor-only, draft-lesson-scoped, refused while the flag is off.
     path("demonstration/proposals/<uuid:lesson_id>/<uuid:session_id>/", demonstration_views.demonstration_proposals, name="hybrid-demonstration-proposals"),
+    path("demonstration/captured/<uuid:lesson_id>/<uuid:session_id>/", demonstration_views.demonstration_captured, name="hybrid-demonstration-captured"),
     path("demonstration/convert/<uuid:lesson_id>/<uuid:session_id>/", demonstration_views.demonstration_convert, name="hybrid-demonstration-convert"),
     # Stage 2F: reference UCR selection for the Studio.
     path("demonstration/reference/<uuid:lesson_id>/", demonstration_views.demonstration_reference, name="hybrid-demonstration-reference"),

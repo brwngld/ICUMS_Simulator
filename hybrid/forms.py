@@ -21,6 +21,7 @@ from scenarios.bindings import (
 )
 
 from .models import (
+    FinalQuestion,
     HybridLesson,
     HybridModule,
     KnowledgeCheck,
@@ -105,6 +106,68 @@ class CourseCreateForm(forms.Form):
         ).order_by("name")
 
 
+class NewCourseForm(forms.Form):
+    """Start a Theory & Practical course from the builder home page.
+
+    The course is the top level the instructor sees: the programme and its
+    edition that carry it are created behind the scenes by the view.
+    """
+
+    title = forms.CharField(max_length=150, label="Course name")
+    description = forms.CharField(
+        required=False,
+        label="Short description",
+        widget=forms.Textarea(attrs={"rows": 3}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("label_suffix", "")
+        super().__init__(*args, **kwargs)
+
+
+class NewLessonForm(forms.Form):
+    """Add a lesson from the course outline: its name and which of the two
+    lesson types it is. Everything else is written in the lesson editor."""
+
+    KIND_CHOICES = (
+        (HybridLesson.Kind.GUIDED_MATERIAL_STUDY, "Theory"),
+        (HybridLesson.Kind.INTERACTIVE_PRACTICAL, "Theory + guided practical"),
+    )
+
+    title = forms.CharField(max_length=180, label="Lesson name")
+    kind = forms.ChoiceField(choices=KIND_CHOICES, label="Lesson type", widget=forms.RadioSelect)
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("label_suffix", "")
+        super().__init__(*args, **kwargs)
+
+
+class OutlineModuleForm(forms.Form):
+    """Add or rename a module from the course outline."""
+
+    title = forms.CharField(max_length=180, label="Module name")
+    description = forms.CharField(
+        required=False, label="Short description", widget=forms.Textarea(attrs={"rows": 2}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("label_suffix", "")
+        super().__init__(*args, **kwargs)
+
+
+class CourseDetailsForm(forms.Form):
+    """Rename a course or change its description from the course outline."""
+
+    title = forms.CharField(max_length=180, label="Course name")
+    description = forms.CharField(
+        required=False, label="Short description", widget=forms.Textarea(attrs={"rows": 3}),
+    )
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("label_suffix", "")
+        super().__init__(*args, **kwargs)
+
+
 class CourseEditForm(forms.Form):
     title = forms.CharField(max_length=180, label="Course title")
     description = forms.CharField(required=False, widget=forms.Textarea(attrs={"rows": 3}))
@@ -173,6 +236,23 @@ class MaterialUploadForm(forms.Form):
         uploaded = self.cleaned_data["file"]
         if Path(uploaded.name).suffix.lower() not in self.ALLOWED_EXTENSIONS:
             raise ValidationError("Attach a document or image (PDF, Office, CSV, PNG, JPG, GIF or WebP).")
+        if uploaded.size > self.MAX_BYTES:
+            raise ValidationError("That file is larger than the 25 MB limit.")
+        return uploaded
+
+
+class PanelAttachmentForm(MaterialUploadForm):
+    """An attachment shown inside the panel beside a Theory lesson's reading.
+
+    Only what the panel can display: PDFs and images (video comes later).
+    """
+
+    ALLOWED_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".gif", ".webp"}
+
+    def clean_file(self):
+        uploaded = self.cleaned_data["file"]
+        if Path(uploaded.name).suffix.lower() not in self.ALLOWED_EXTENSIONS:
+            raise ValidationError("Attach a PDF or an image (PNG, JPG, GIF or WebP).")
         if uploaded.size > self.MAX_BYTES:
             raise ValidationError("That file is larger than the 25 MB limit.")
         return uploaded
@@ -421,3 +501,50 @@ class VerificationConditionForm(forms.ModelForm):
         if field_errors:
             raise forms.ValidationError(field_errors)
         return cleaned
+
+
+class StudioStepForm(forms.ModelForm):
+    """One recorded step's wording, edited in the studio's Review stage
+    (2026-12-03). The simulator screen and the check come from the recording
+    and are not edited here."""
+
+    class Meta:
+        model = PracticalStep
+        fields = ("title", "instruction", "outcome", "hint")
+        labels = {
+            "title": "Step name",
+            "instruction": "What the learner does",
+            "outcome": "What they see when it's done",
+            "hint": "Hint",
+        }
+        widgets = {
+            "instruction": forms.Textarea(attrs={"rows": 3}),
+            "outcome": forms.Textarea(attrs={"rows": 2}),
+            "hint": forms.Textarea(attrs={"rows": 2}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("label_suffix", "")
+        super().__init__(*args, **kwargs)
+        self.fields["instruction"].required = True
+        self.fields["outcome"].required = True
+
+
+class FinalQuestionForm(KnowledgeCheckForm):
+    """One question of a module or course final's bank, authored exactly
+    like a knowledge check."""
+
+    class Meta:
+        model = FinalQuestion
+        fields = ()
+
+
+class FinalSettingsForm(forms.Form):
+    """A final's time limit, pass mark, how many questions each learner gets
+    and (course final) how many tries."""
+
+    time_limit_minutes = forms.IntegerField(label="Time limit (minutes)", min_value=5, max_value=480)
+    pass_mark = forms.IntegerField(label="Pass mark (%)", min_value=1, max_value=100)
+    question_count = forms.IntegerField(label="Questions each learner gets", min_value=1, max_value=200)
+    max_attempts = forms.IntegerField(label="Tries before you review", min_value=1, max_value=20, required=False)
+

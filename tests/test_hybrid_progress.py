@@ -551,16 +551,3 @@ def test_the_roadmap_announces_programme_completion(client, db):
     assert "Programme complete" in html
 
 
-@pytest.mark.django_db
-def test_the_review_tab_carries_course_readiness(client, db):
-    instructor = _user(db, "reviewer", "Instructor")
-    _, version, course, module, lessons = _published_edition("reviewing", lesson_count=1)
-    version.status = ProgrammeVersion.Status.DRAFT
-    version.save(update_fields=("status",))
-    # The lesson is fine, but a sibling course is empty: that blocker surfaces.
-    HybridCourse.objects.create(programme_version=version, code="hollow", title="Hollow course", order=2)
-    lesson = lessons[0]
-    client.force_login(instructor)
-    response = client.get(reverse("hybrid-lesson-edit", args=[lesson.pk]))
-    assert response.context["course_blockers_list"]
-    assert "Add at least one module." in response.context["course_blockers_list"][0]

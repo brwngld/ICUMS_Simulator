@@ -117,9 +117,8 @@ def test_only_the_current_step_card_is_visible(client, db):
     client.get(reverse("hybrid-workspace", args=[lesson.pk]))  # creates the attempt, redirects to theory
     LessonAttempt.objects.filter(enrolment__student=learner, lesson=lesson).update(theory_acknowledged_at=_tz.now())
     html = client.get(reverse("hybrid-workspace", args=[lesson.pk])).content.decode()
-    assert 'data-hyb-step-card="0"' in html  # first card: server-visible
-    assert 'data-hyb-step-card="1"' in html
-    assert "hidden" in html
+    assert '<article class="tp-guide-step" data-guide-step="0" aria' in html  # first step: server-visible
+    assert '<article class="tp-guide-step" data-guide-step="1" hidden' in html
     assert "Step 1 of 2" in html
     # The theory reading is rich text, so it renders through the same safe-body
     # filter every other learner page uses; escaped source would show the learner
@@ -261,3 +260,61 @@ def test_step_keys_are_unique_within_a_lesson(db):
 
 def test_system_check_passes():
     call_command("check")
+
+
+# --- The guided practical (2026-12-03) ------------------------------------------
+
+
+def _guide_page(client, db, code):
+    learner = _learner(db, code)
+    version = _edition(code)
+    Enrolment.objects.create(student=learner, programme_version=version)
+    lesson = _hybrid_lesson(version, code=code)
+    client.force_login(learner)
+
+    from django.utils import timezone as _tz
+    from hybrid.models import LessonAttempt
+    client.get(reverse("hybrid-workspace", args=[lesson.pk]))
+    LessonAttempt.objects.filter(enrolment__student=learner, lesson=lesson).update(theory_acknowledged_at=_tz.now())
+    return lesson, client.get(reverse("hybrid-workspace", args=[lesson.pk]))
+
+
+@pytest.mark.django_db
+def test_the_guide_gets_each_steps_target_screen_and_check(client, db):
+    from hybrid.models import VerificationCondition
+    learner_lesson, _ = _guide_page(client, db, "guide-data")
+    first, second = learner_lesson.practical_steps.order_by("order")
+    first.section, first.action, first.target, first.value = "Exporter", "type", "form:ucr [name=exporter_name]", "ACME"
+    first.save()
+    VerificationCondition.objects.create(step=second, kind=VerificationCondition.Kind.SCREEN_OPENED, order=1)
+
+    response = client.get(reverse("hybrid-workspace", args=[learner_lesson.pk]))
+
+    one, two = response.context["guide_steps"]
+    assert one["group"].endswith("› Exporter")
+    assert (one["action"], one["target"], one["value"]) == ("type", "form:ucr [name=exporter_name]", "ACME")
+    assert one["screen_url"] == reverse("single-window-overview")
+    assert (one["server_check"], two["server_check"], two["opens_screen"]) == (False, False, True)
+    html = response.content.decode()
+    assert 'id="guide-steps"' in html
+    assert "data-guide-start" in html
+    assert "Use a larger screen for the practical" in html
+
+
+@pytest.mark.django_db
+def test_a_saved_record_check_goes_to_the_server(client, db):
+    from hybrid.models import VerificationCondition
+    lesson, _ = _guide_page(client, db, "guide-save")
+    step = lesson.practical_steps.order_by("order").last()
+    VerificationCondition.objects.create(step=step, kind=VerificationCondition.Kind.SAVED_RECORD, order=1, record_kind="ucr")
+
+    response = client.get(reverse("hybrid-workspace", args=[lesson.pk]))
+
+    assert response.context["guide_steps"][-1]["server_check"] is True
+
+
+def test_a_screen_without_its_own_address_has_no_link():
+    from hybrid.views import _screen_url
+    assert _screen_url("single-window-overview") == reverse("single-window-overview")
+    assert _screen_url("") == ""
+    assert _screen_url("not-a-route") == ""

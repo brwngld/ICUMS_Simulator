@@ -1,0 +1,244 @@
+{% extends "core/base_student.html" %}
+{% load static %}
+
+{% comment %}
+One run of a module or course final (2026-12-03). While open: the task,
+its documents and the questions on the left, the clock in the header, and
+the whole simulator on the right (a questions-only final has no simulator).
+Answers are kept as the learner chooses them. Check my work marks both
+parts. Once marked: the score of each part, where the learner went wrong,
+and what to do next.
+{% endcomment %}
+
+{% block title %}{{ label }} · {{ course.title }} · ICUMS Simulator{% endblock %}
+{% block workspace_name %}{{ course.title }}{% endblock %}
+
+{% block content %}
+{% if attempt.submitted_at %}
+<div class="cd cd-page cd-course tp-learn">
+<div class="cd-page-body">
+  <header class="cd-page-head">
+    <div class="stack" style="gap:4px">
+      <a class="cd-card-link small" href="{{ overview_url }}">← Back to the final</a>
+      <p class="eyebrow eyebrow--brand">{{ course.title }}</p>
+      <h1 class="h1">{{ label }} result</h1>
+    </div>
+  </header>
+
+  <section class="card stack tp-assess-result" aria-labelledby="result-h">
+    <div class="tp-result {% if attempt.passed %}tp-result--pass{% else %}tp-result--fail{% endif %}" role="status">
+      <strong id="result-h">{% if attempt.passed %}Passed ✓ · {{ attempt.score }}%{% else %}Not passed · {{ attempt.score }}%{% endif %}</strong>
+      <span class="small">{% if attempt.passed %}You reached the pass mark of {{ final.pass_mark }}%.{% else %}The pass mark is {{ final.pass_mark }}%.{% endif %}{% if both_parts %} Task {{ attempt.task_score }}% and questions {{ attempt.question_score }}%, averaged.{% endif %}{% if attempt.timed_out %} Time ran out, so your work was marked as it stood.{% endif %}</span>
+    </div>
+
+    {% if wrong %}
+      <section class="stack" style="gap:8px" aria-labelledby="wrong-h">
+        <h2 class="h3" id="wrong-h">Where you went wrong in the task</h2>
+        <ul class="tp-mark-list">
+          {% for line in wrong %}
+            <li class="tp-mark tp-mark--wrong"><span class="tp-mark__icon" aria-hidden="true">✕</span><div class="stack" style="gap:2px"><strong>{{ line.label }}</strong><span class="small muted">{% if line.entered %}You entered: {{ line.entered }}{% else %}Left empty{% endif %} — check this against the documents.</span></div></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if wrong_questions %}
+      <section class="stack" style="gap:8px" aria-labelledby="wrongq-h">
+        <h2 class="h3" id="wrongq-h">Questions you got wrong</h2>
+        <ul class="tp-mark-list">
+          {% for row in wrong_questions %}
+            <li class="tp-mark tp-mark--wrong"><span class="tp-mark__icon" aria-hidden="true">✕</span><div class="stack" style="gap:2px"><strong>{{ row.question.prompt }}</strong><span class="small muted">{% if row.chosen is None %}Not answered{% else %}{% for index, text in row.options %}{% if index == row.chosen %}You chose: {{ text }}{% endif %}{% endfor %}{% endif %}</span></div></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if right %}
+      <details class="tp-guide-all"{% if not wrong and not wrong_questions %} open{% endif %}>
+        <summary>What you got right in the task ({{ right|length }})</summary>
+        <ul class="tp-mark-list">{% for line in right %}<li class="tp-mark tp-mark--right"><span class="tp-mark__icon" aria-hidden="true">✓</span><span>{{ line.label }}</span></li>{% endfor %}</ul>
+      </details>
+    {% endif %}
+
+    {% if attempt.passed %}
+      <div class="row row--wrap" style="gap:8px"><a class="btn btn--primary" href="{{ roadmap_url }}">Back to the course overview</a></div>
+    {% elif row.locked %}
+      <div class="tp-result tp-result--fail" role="status"><strong>Waiting for your instructor</strong><span class="small">You have used all {{ final.max_attempts }} tries. Your instructor will review your work and can give you another try.</span></div>
+      <div><a class="btn btn--secondary" href="{{ roadmap_url }}">Back to the course overview</a></div>
+    {% else %}
+      <div class="row row--wrap" style="gap:8px">
+        <form method="post" action="{% url 'hybrid-final-start' final.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Try again</button></form>
+        <a class="btn btn--secondary" href="{{ roadmap_url }}">Back to the course overview</a>
+      </div>
+      {% if row.tries_left is not None %}<p class="small muted" style="margin:0">{{ row.tries_left }} tr{{ row.tries_left|pluralize:"y,ies" }} left.</p>{% endif %}
+    {% endif %}
+  </section>
+</div>
+</div>
+{% else %}
+<div class="cd cd-page cd-course{% if attempt.version %} cd-hyb tp-guided{% endif %} tp-learn tp-run" data-hyb data-run>
+<div class="cd-page-body">
+  <header class="cd-page-head">
+    <div class="stack" style="gap:4px">
+      <a class="cd-card-link small" href="{{ overview_url }}">← Back to the final</a>
+      <p class="eyebrow eyebrow--brand">{{ course.title }}</p>
+      <h1 class="h1">{{ label }}</h1>
+    </div>
+    <div class="row row--wrap" style="gap:10px;align-items:center">
+      <span class="tp-clock" data-run-clock data-remaining="{{ remaining }}" role="timer" aria-label="Time left"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg><span data-run-clock-text>{{ remaining_text }}</span></span>
+      {% if attempt.version %}<div class="cd-seg cd-hyb-switch" role="group" aria-label="Panel">
+        <button type="button" data-hyb-pane-button="theory" aria-pressed="true">Task</button>
+        <button type="button" data-hyb-pane-button="sim" aria-pressed="false">Simulator</button>
+      </div>{% endif %}
+    </div>
+  </header>
+
+  <form method="post" action="{% url 'hybrid-final-submit' attempt.pk %}" id="final-form" data-run-submit data-answers-url="{% url 'hybrid-final-answers' attempt.pk %}">{% csrf_token %}</form>
+
+  <div class="{% if attempt.version %}workspace cd-hyb-grid{% else %}tp-final-solo{% endif %}"{% if attempt.version %} data-hyb-grid{% endif %}>
+    <section class="card card--flush{% if attempt.version %} workspace__lesson cd-hyb-lesson{% endif %}" data-hyb-pane="theory" aria-label="Final">
+      <div class="tp-guide-tabs" role="tablist" aria-label="Final">
+        {% if attempt.version %}<button type="button" role="tab" id="tab-task" aria-controls="panel-task" aria-selected="true" data-run-tab="task">Task</button>{% endif %}
+        {% if documents %}<button type="button" role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="false" data-run-tab="docs">Documents <span class="tp-guide-tabs__count">{{ documents|length }}</span></button>{% endif %}
+        {% if questions %}<button type="button" role="tab" id="tab-questions" aria-controls="panel-questions" aria-selected="{% if attempt.version %}false{% else %}true{% endif %}" data-run-tab="questions">Questions <span class="tp-guide-tabs__count" data-answered>0 of {{ questions|length }}</span></button>{% endif %}
+      </div>
+
+      {% if attempt.version %}
+        <div class="stack cd-hyb-scroll tp-run__task" id="panel-task" role="tabpanel" aria-labelledby="tab-task" data-run-panel="task">
+          <div class="tp-guide-small" role="note"><strong>Use a larger screen for the final</strong><p class="small" style="margin:0">The task uses the whole simulator page, so it needs a laptop or desktop.</p></div>
+          <div class="stack tp-guide-body" style="gap:16px">
+            <section class="stack" style="gap:6px" aria-labelledby="task-h">
+              <h2 class="h3" id="task-h">Your task</h2>
+              <div class="cd-rich">{{ attempt.version.task|linebreaks }}</div>
+              {% if documents %}<p class="small muted" style="margin:0">Work from the documents in the Documents tab.</p>{% endif %}
+            </section>
+            <ul class="tp-run__rules small">
+              <li>Work on your own in the simulator. There are no hints in a final.</li>
+              {% if questions %}<li>Answer the questions in the Questions tab too. Your score is the average of the task and the questions.</li>{% endif %}
+              <li>Save your work, then press Check my work. You need {{ final.pass_mark }}% to pass.</li>
+              <li>The clock keeps running if you leave. When time runs out, your work is marked as it stands.</li>
+            </ul>
+            {% include "hybrid/_final_check.html" %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% if documents %}
+        <div class="cd-hyb-scroll tp-viewer tp-run__docs" id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" data-run-panel="docs" hidden>
+          {% if documents|length > 1 %}<div class="tp-viewer__bar"><div class="tp-viewer__tabs" role="tablist" aria-label="Documents">{% for item in documents %}<button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-viewer-tab="{{ forloop.counter0 }}"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"></use></svg>{{ item.name }}</button>{% endfor %}</div></div>{% endif %}
+          {% for item in documents %}
+            <div class="tp-viewer__doc" data-viewer-doc="{{ forloop.counter0 }}"{% if not forloop.first %} hidden{% endif %}>
+              <div class="tp-viewer__tools"><span class="small muted">{{ item.name }} · {{ item.material.size_display }}</span><a class="btn btn--secondary btn--sm" href="{{ item.url }}" target="_blank" rel="noopener">Open in a new tab</a></div>
+              {% if item.kind == "pdf" %}<iframe class="tp-viewer__frame" src="{{ item.url }}" title="{{ item.name }}"></iframe>
+              {% elif item.kind == "image" %}<div class="tp-viewer__image"><img src="{{ item.url }}" alt="{{ item.name }}"></div>
+              {% else %}<div class="tp-viewer__other"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><p class="small muted">This file can't be shown here. Open it in a new tab to read it.</p></div>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if questions %}
+        <div class="stack cd-hyb-scroll tp-run__task" id="panel-questions" role="tabpanel" aria-labelledby="tab-questions" data-run-panel="questions"{% if attempt.version %} hidden{% endif %}>
+          {% for row in questions %}
+            <fieldset class="tp-q">
+              <legend><span class="tp-q__num">{{ row.number }}</span>{{ row.question.prompt }}</legend>
+              {% for index, text in row.options %}
+                <label class="tp-q__opt"><input type="radio" form="final-form" name="q-{{ row.question.pk }}" value="{{ index }}"{% if row.chosen == index %} checked{% endif %} data-answer><span>{{ text }}</span></label>
+              {% endfor %}
+            </fieldset>
+          {% endfor %}
+          {% if not attempt.version %}{% include "hybrid/_final_check.html" %}{% else %}<p class="small muted" style="margin:0">Your answers are kept as you choose them. Press Check my work in the Task tab when you have finished both parts.</p>{% endif %}
+        </div>
+      {% endif %}
+    </section>
+
+    {% if attempt.version %}
+      <div class="cd-hyb-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize the task and the simulator" data-hyb-divider></div>
+      <section class="sim-pane workspace__sim cd-hyb-sim" data-hyb-pane="sim" aria-label="Simulator">
+        <div class="sim-pane__bar"><span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span></div>
+        <iframe class="cd-hyb-frame" data-hyb-frame title="Simulator" src="{{ frame_url }}"></iframe>
+      </section>
+    {% endif %}
+  </div>
+</div>
+</div>
+<script>
+(() => {
+  const all = (selector) => document.querySelectorAll(selector);
+  all("[data-run-tab]").forEach((button) => button.addEventListener("click", () => {
+    all("[data-run-tab]").forEach((other) => other.setAttribute("aria-selected", String(other === button)));
+    all("[data-run-panel]").forEach((panel) => { panel.hidden = panel.dataset.runPanel !== button.dataset.runTab; });
+  }));
+  all("[data-viewer-tab]").forEach((tab) => tab.addEventListener("click", () => {
+    all("[data-viewer-tab]").forEach((other) => other.setAttribute("aria-selected", String(other === tab)));
+    all("[data-viewer-doc]").forEach((doc) => { doc.hidden = doc.dataset.viewerDoc !== tab.dataset.viewerTab; });
+  }));
+
+  // Answers are kept as they are chosen, so leaving the page loses nothing.
+  const form = document.getElementById("final-form");
+  const token = form.querySelector("[name=csrfmiddlewaretoken]").value;
+  const answered = document.querySelector("[data-answered]");
+  function count() {
+    if (!answered) return;
+    const names = new Set([...all("[data-answer]")].map((input) => input.name));
+    const chosen = new Set([...all("[data-answer]:checked")].map((input) => input.name));
+    answered.textContent = chosen.size + " of " + names.size;
+  }
+  all("[data-answer]").forEach((input) => input.addEventListener("change", () => {
+    count();
+    // Every chosen answer goes each time, so quick changes never undo each other.
+    const body = new URLSearchParams();
+    all("[data-answer]:checked").forEach((chosen) => body.append(chosen.name, chosen.value));
+    fetch(form.dataset.answersUrl, { method: "POST", headers: { "X-CSRFToken": token }, body, credentials: "same-origin" });
+  }));
+  count();
+
+  // Check my work asks once before marking: the run can't be changed after.
+  const check = document.querySelector("[data-run-check]");
+  const cancel = document.querySelector("[data-run-cancel]");
+  const ask = document.querySelector("[data-run-ask]");
+  const askText = ask.innerHTML;
+  let confirmed = false;
+  form.addEventListener("submit", (event) => {
+    if (confirmed) return;
+    event.preventDefault();
+    confirmed = true;
+    const names = new Set([...all("[data-answer]")].map((input) => input.name));
+    const chosen = new Set([...all("[data-answer]:checked")].map((input) => input.name));
+    const open = names.size - chosen.size;
+    ask.innerHTML = '<h2 class="h3">Mark your work now?</h2><p class="small muted" style="margin:0">' +
+      (open ? open + (open === 1 ? " question is" : " questions are") + " not answered. " : "") +
+      {% if attempt.version %}"Make sure your work is saved in the simulator first."{% else %}"You can't change your answers after."{% endif %} + "</p>";
+    check.textContent = "Yes, mark my work";
+    cancel.hidden = false;
+  });
+  cancel.addEventListener("click", () => {
+    confirmed = false;
+    ask.innerHTML = askText;
+    check.textContent = "Check my work";
+    cancel.hidden = true;
+  });
+
+  const clock = document.querySelector("[data-run-clock]");
+  const text = document.querySelector("[data-run-clock-text]");
+  const end = Date.now() + Number(clock.dataset.remaining) * 1000;
+  const pad = (value) => String(value).padStart(2, "0");
+  function tick() {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    const hours = Math.floor(left / 3600);
+    const minutes = Math.floor((left % 3600) / 60);
+    text.textContent = (hours ? hours + ":" + pad(minutes) : minutes) + ":" + pad(left % 60) + " left";
+    clock.classList.toggle("tp-clock--low", left <= 300);
+    if (left === 0) {
+      confirmed = true;
+      form.requestSubmit ? form.requestSubmit() : form.submit();
+      return;
+    }
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+{% if attempt.version %}<script src="{% static 'js/hybrid-workspace.js' %}?v=20261203-1" defer></script>{% endif %}
+{% endif %}
+{% endblock %}

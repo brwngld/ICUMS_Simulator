@@ -302,7 +302,7 @@ def permission_denied(request, exception=None):
 # guided-lesson supporting materials are part of the published reading; but
 # everything else under MEDIA_ROOT is a learner's own material (simulator
 # attachments), served only to its owner or to staff.
-PUBLIC_MEDIA_PREFIXES = ("course_covers/", "module_covers/", "lesson_rich_text/", "lesson_materials/")
+PUBLIC_MEDIA_PREFIXES = ("course_covers/", "module_covers/", "lesson_rich_text/", "lesson_materials/", "assessment_documents/")
 OWNED_MEDIA_PREFIXES = ("ucr_attachments/",)
 
 
@@ -326,6 +326,10 @@ def media_file(request, path):
             raise Http404("No such file.")
     response = FileResponse(candidate.open("rb"), content_type=mimetypes.guess_type(path)[0] or "application/octet-stream")
     response["X-Content-Type-Options"] = "nosniff"
+    if path.startswith(("lesson_materials/", "assessment_documents/")):
+        # A Theory lesson shows its PDF inside the page beside the reading;
+        # only this site may frame it (the middleware keeps DENY elsewhere).
+        response["X-Frame-Options"] = "SAMEORIGIN"
     return response
 
 

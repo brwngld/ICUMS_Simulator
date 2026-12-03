@@ -115,7 +115,7 @@ def test_material_upload_refuses_unsafe_extensions(client, db, tmp_path, setting
     }, follow=True)
 
     assert not LessonMaterial.objects.filter(lesson=world["lesson"]).exists()
-    assert "Attach a document or image" in response.content.decode()
+    assert "Attach a PDF or an image" in response.content.decode()
 
 
 @pytest.mark.django_db
@@ -183,7 +183,7 @@ def test_add_check_creates_an_editable_card(client, db):
     assert check.order == 1
     html = response.content.decode()
     assert f'id="check-{check.pk}"' in html
-    assert "Save check" in html
+    assert "Save question" in html
 
 
 @pytest.mark.django_db
@@ -286,7 +286,7 @@ def test_guided_readiness_needs_one_material_and_no_steps(db):
     lesson = world["lesson"]
 
     issues = lesson_issues(lesson)
-    assert issues == ["No supporting materials yet — attach at least one document."]
+    assert issues == ["Add an attachment, or show the simulator beside the reading instead."]
 
     LessonMaterial.objects.create(lesson=lesson, file="lesson_materials/guide.pdf", order=1)
     KnowledgeCheck.objects.create(lesson=lesson, options=["", "", "", ""], order=1)
@@ -327,13 +327,11 @@ def test_the_studio_url_gates_a_guided_lesson_back_to_the_editor(client, db):
     world = _guided_world(db)
     client.force_login(world["instructor"])
 
-    html = client.get(reverse("hybrid-lesson-demonstration-studio", args=[world["lesson"].pk])).content.decode()
+    response = client.get(reverse("hybrid-lesson-demonstration-studio", args=[world["lesson"].pk]))
 
-    assert "No Demonstration Studio here" in html
-    assert _editor_url(world["lesson"]) in html
-    # Neither the recording controls nor their script reach the page.
-    assert 'id="start"' not in html
-    assert "demonstrationRecording" not in html
+    # A Theory lesson has nothing to record: the studio sends it to its editor.
+    assert response.status_code == 302
+    assert response.url == _editor_url(world["lesson"])
 
 
 # --- Preview and the student workspace -----------------------------------------
@@ -354,67 +352,185 @@ def _published_guided(db, username, tmp_path, settings):
     return world
 
 
+def _learner(db, world, username):
+    learner = _user(db, username)
+    learner.groups.add(Group.objects.get_or_create(name="Student")[0])
+    disclaimer, _ = DisclaimerVersion.objects.get_or_create(
+        version=1, defaults={"title": "Notice", "body": "Training only.", "is_current": True},
+    )
+    DisclaimerAcceptance.objects.get_or_create(user=learner, disclaimer=disclaimer)
+    return Enrolment.objects.create(student=learner, programme_version=world["version"])
+
+
+def _second_lesson(world):
+    return HybridLesson.objects.create(
+        module=world["module"], slug="second", title="Second lesson", order=2,
+        kind=HybridLesson.Kind.GUIDED_MATERIAL_STUDY, is_published=True,
+        theory="<p>More reading.</p>",
+    )
+
+
+def _finish(client, lesson, **answers):
+    return client.post(reverse("hybrid-theory-submit", args=[lesson.pk]), answers)
+
+
 @pytest.mark.django_db
-def test_preview_lists_materials_and_marks_the_answer(client, db, tmp_path, settings):
+def test_preview_shows_the_reading_the_pdf_and_the_answers(client, db, tmp_path, settings):
     world = _published_guided(db, "guided-preview", tmp_path, settings)
     client.force_login(world["instructor"])
 
     html = client.get(reverse("hybrid-lesson-preview", args=[world["lesson"].pk])).content.decode()
 
+    assert "The tariff explained." in html
     assert "guide.pdf" in html
+    assert 'class="tp-viewer__frame"' in html
     assert "Which chapter covers live animals?" in html
-    assert "Chapter 84" in html
     assert "Correct answer" in html
-    assert "Materials" in html
-    assert "<iframe" not in html
+    assert "Check my answers" not in html
 
 
 @pytest.mark.django_db
-def test_the_student_workspace_hides_answers_and_frames_materials(client, db, tmp_path, settings):
+def test_the_learner_page_shows_the_reading_and_the_attachment_beside_it(client, db, tmp_path, settings):
     world = _published_guided(db, "guided-student-view", tmp_path, settings)
-    learner = _user(db, "guided-learner")
-    learner.groups.add(Group.objects.get_or_create(name="Student")[0])
-    disclaimer, _ = DisclaimerVersion.objects.get_or_create(
-        version=1, defaults={"title": "Notice", "body": "Training only.", "is_current": True},
-    )
-    DisclaimerAcceptance.objects.get_or_create(user=learner, disclaimer=disclaimer)
-    Enrolment.objects.create(student=learner, programme_version=world["version"])
-    client.force_login(learner)
+    world["lesson"].theory = '<p>The tariff explained. <a href="https://example.test/hs">HS codes</a></p>'
+    world["lesson"].save(update_fields=("theory",))
+    client.force_login(_learner(db, world, "guided-learner").student)
 
     html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
 
-    theory_html = client.get(reverse("hybrid-lesson-theory", args=[world["lesson"].pk])).content.decode()
-    assert "The tariff explained." in theory_html
+    assert "The tariff explained." in html
+    assert "data-reading" in html
     assert "guide.pdf" in html
-    assert "Open the document" in html
+    assert 'class="tp-viewer__frame"' in html
+    assert "Open in a new tab" in html
+    assert "Your phone may not show PDFs here." in html
     assert "Which chapter covers live animals?" in html
-    assert "Chapter 1" in html
     assert "Correct answer" not in html
-    assert "Materials" in html
-    assert "<iframe" not in html
+    assert "Check my answers" in html
 
 
 @pytest.mark.django_db
-def test_a_guided_lesson_completes_on_theory_acknowledgement(client, db, tmp_path, settings):
-    """No steps exist to satisfy, and knowledge checks never gate completion:
-    acknowledging the theory completes the lesson."""
+def test_an_image_attachment_shows_as_a_picture(client, db, tmp_path, settings):
+    world = _published_guided(db, "guided-image", tmp_path, settings)
+    LessonMaterial.objects.filter(lesson=world["lesson"]).update(file="lesson_materials/chart.png")
+    (tmp_path / "lesson_materials" / "chart.png").write_bytes(b"png")
+    client.force_login(_learner(db, world, "guided-image-learner").student)
+
+    html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
+
+    assert '<img src="' in html and "chart.png" in html
+    assert "Your phone may not show PDFs here." not in html
+    assert "tp-viewer__frame" not in html
+
+
+@pytest.mark.django_db
+def test_the_simulator_can_sit_beside_the_reading(client, db, tmp_path, settings):
+    world = _published_guided(db, "guided-sim", tmp_path, settings)
+    world["lesson"].side_panel = HybridLesson.SidePanel.SIMULATOR
+    world["lesson"].save(update_fields=("side_panel",))
+    client.force_login(_learner(db, world, "guided-sim-learner").student)
+
+    html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
+
+    assert reverse("simulator-portal") in html
+    assert "data-hyb-frame" in html
+    assert "tp-viewer" not in html
+
+
+@pytest.mark.django_db
+def test_a_lesson_without_questions_completes_on_mark_as_read(client, db, tmp_path, settings):
+    world = _published_guided(db, "guided-read", tmp_path, settings)
+    world["lesson"].knowledge_checks.all().delete()
+    second = _second_lesson(world)
+    enrolment = _learner(db, world, "guided-reader")
+    client.force_login(enrolment.student)
+
+    html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
+    assert "Mark as read" in html
+
+    response = _finish(client, world["lesson"])
+    assert response.url.endswith("#finish")
+    attempt = LessonAttempt.objects.get(enrolment=enrolment, lesson=world["lesson"])
+    assert attempt.completed_at is not None
+    html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
+    assert "Lesson complete" in html
+    assert reverse("hybrid-workspace", args=[second.pk]) in html
+
+
+@pytest.mark.django_db
+def test_a_failed_knowledge_check_marks_the_wrong_question_and_keeps_the_lesson_open(client, db, tmp_path, settings):
+    world = _published_guided(db, "guided-fail", tmp_path, settings)
+    check = world["lesson"].knowledge_checks.get()
+    second = _second_lesson(world)
+    enrolment = _learner(db, world, "guided-failer")
+    client.force_login(enrolment.student)
+
+    _finish(client, world["lesson"], **{f"q-{check.pk}": "1"})
+
+    attempt = LessonAttempt.objects.get(enrolment=enrolment, lesson=world["lesson"])
+    assert attempt.completed_at is None
+    assert attempt.checks_passed_at is None
+    assert attempt.check_result["score"] == 0
+    assert attempt.check_result["wrong"] == [str(check.pk)]
+    html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
+    assert "You scored 0%. You need 70%." in html
+    assert "tp-q--wrong" in html
+    assert "Try again" in html
+    # The next lesson stays locked.
+    assert client.get(reverse("hybrid-workspace", args=[second.pk])).status_code in (302, 403)
+
+
+@pytest.mark.django_db
+def test_a_retake_that_passes_completes_the_lesson_and_opens_the_next(client, db, tmp_path, settings):
+    world = _published_guided(db, "guided-retake", tmp_path, settings)
+    check = world["lesson"].knowledge_checks.get()
+    second = _second_lesson(world)
+    enrolment = _learner(db, world, "guided-retaker")
+    client.force_login(enrolment.student)
+
+    _finish(client, world["lesson"], **{f"q-{check.pk}": "1"})
+    _finish(client, world["lesson"], **{f"q-{check.pk}": "0"})
+
+    attempt = LessonAttempt.objects.get(enrolment=enrolment, lesson=world["lesson"])
+    assert attempt.check_result["tries"] == 2
+    assert attempt.checks_passed_at is not None
+    assert attempt.completed_at is not None
+    html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
+    assert "You scored 100%. Passed" in html
+    assert reverse("hybrid-workspace", args=[second.pk]) in html
+    assert client.get(reverse("hybrid-workspace", args=[second.pk])).status_code == 200
+
+
+@pytest.mark.django_db
+def test_the_pass_mark_is_seventy_percent(client, db, tmp_path, settings):
+    world = _published_guided(db, "guided-mark", tmp_path, settings)
+    for order in (2, 3):
+        KnowledgeCheck.objects.create(
+            lesson=world["lesson"], prompt=f"Question {order}", options=["Yes", "No"], answer_index=0, order=order,
+        )
+    checks = list(world["lesson"].knowledge_checks.order_by("order"))
+    enrolment = _learner(db, world, "guided-marker")
+    client.force_login(enrolment.student)
+
+    # Two of three right is 67%: not enough.
+    _finish(client, world["lesson"], **{f"q-{checks[0].pk}": "0", f"q-{checks[1].pk}": "0", f"q-{checks[2].pk}": "1"})
+    attempt = LessonAttempt.objects.get(enrolment=enrolment, lesson=world["lesson"])
+    assert (attempt.check_result["score"], attempt.completed_at) == (67, None)
+
+
+@pytest.mark.django_db
+def test_theory_acknowledgement_alone_does_not_pass_a_lesson_with_questions(client, db, tmp_path, settings):
     world = _published_guided(db, "guided-complete", tmp_path, settings)
-    learner = _user(db, "guided-completer")
-    learner.groups.add(Group.objects.get_or_create(name="Student")[0])
-    disclaimer, _ = DisclaimerVersion.objects.get_or_create(
-        version=1, defaults={"title": "Notice", "body": "Training only.", "is_current": True},
-    )
-    DisclaimerAcceptance.objects.get_or_create(user=learner, disclaimer=disclaimer)
-    Enrolment.objects.create(student=learner, programme_version=world["version"])
-    client.force_login(learner)
+    enrolment = _learner(db, world, "guided-completer")
+    client.force_login(enrolment.student)
     client.get(reverse("hybrid-workspace", args=[world["lesson"].pk]))
-    attempt = LessonAttempt.objects.get(enrolment__student=learner, lesson=world["lesson"])
+    attempt = LessonAttempt.objects.get(enrolment=enrolment, lesson=world["lesson"])
 
     response = client.post(reverse("hybrid-acknowledge-theory", args=[attempt.pk]))
 
-    assert response.json() == {"ok": True, "lesson_complete": True}
+    assert response.json()["lesson_complete"] is False
     attempt.refresh_from_db()
-    assert attempt.completed_at is not None
+    assert attempt.completed_at is None
 
 
 # --- Media serving -------------------------------------------------------------
@@ -434,4 +550,112 @@ def test_material_files_are_served_as_published_reading(client, db, tmp_path, se
 
     assert response.status_code == 200
     assert response["X-Content-Type-Options"] == "nosniff"
+    # Shown inside the lesson page beside the reading, so this site may frame it.
+    assert response["X-Frame-Options"] == "SAMEORIGIN"
     assert b"".join(response.streaming_content) == b"%PDF-1.4 a tiny guide"
+
+# --- The Theory lesson editor (2026-12-03) -----------------------------------------------
+
+
+@pytest.mark.django_db
+def test_a_theory_lesson_showing_the_simulator_needs_no_attachment(db):
+    world = _guided_world(db)
+    lesson = world["lesson"]
+    lesson.side_panel = HybridLesson.SidePanel.SIMULATOR
+    lesson.save(update_fields=("side_panel",))
+    assert lesson_issues(lesson) == []
+    lesson.theory = ""
+    lesson.save(update_fields=("theory",))
+    assert lesson_issues(lesson) == ["Write the reading."]
+
+
+@pytest.mark.django_db
+def test_a_theory_lesson_needs_no_summary(db):
+    world = _guided_world(db)
+    lesson = world["lesson"]
+    lesson.summary = ""
+    lesson.side_panel = HybridLesson.SidePanel.SIMULATOR
+    lesson.save(update_fields=("summary", "side_panel"))
+    assert lesson_issues(lesson) == []
+
+
+@pytest.mark.django_db
+def test_saving_the_lesson_stores_what_sits_beside_the_reading(client, db):
+    world = _guided_world(db)
+    lesson = world["lesson"]
+    client.force_login(world["instructor"])
+    client.post(_editor_url(lesson), {
+        "action": "save_lesson", "title": "Renamed", "summary": "",
+        "form-body": "<p>New reading</p>", "side_panel": "simulator",
+    })
+    lesson.refresh_from_db()
+    assert (lesson.title, lesson.side_panel) == ("Renamed", HybridLesson.SidePanel.SIMULATOR)
+    refused = client.post(_editor_url(lesson), {
+        "action": "save_lesson", "title": "Again", "summary": "", "form-body": "<p>x</p>", "side_panel": "video",
+    })
+    assert refused.status_code == 400
+    lesson.refresh_from_db()
+    assert lesson.title == "Renamed"
+
+
+@pytest.mark.django_db
+def test_theory_attachments_accept_only_pdfs_and_images(client, db, tmp_path, settings):
+    settings.MEDIA_ROOT = tmp_path
+    world = _guided_world(db)
+    client.force_login(world["instructor"])
+    client.post(_editor_url(world["lesson"]), {
+        "action": "add_material",
+        "file": SimpleUploadedFile("notes.docx", b"PK", content_type="application/octet-stream"),
+    })
+    assert not LessonMaterial.objects.filter(lesson=world["lesson"]).exists()
+    client.post(_editor_url(world["lesson"]), {
+        "action": "add_material",
+        "file": SimpleUploadedFile("invoice.pdf", b"%PDF-1.4", content_type="application/pdf"),
+    })
+    assert LessonMaterial.objects.filter(lesson=world["lesson"]).count() == 1
+
+
+@pytest.mark.django_db
+def test_the_editor_offers_links_to_live_courses(client, db):
+    from onboarding.models import Programme
+
+    Programme.objects.create(name="Customs basics", code="customs-basics", learning_track=Programme.Track.THEORY)
+    world = _guided_world(db)
+    client.force_login(world["instructor"])
+    html = client.get(_editor_url(world["lesson"])).content.decode()
+    assert "Link to another course" in html
+    assert f'value="{reverse("roadmap")}?programme=customs-basics"' in html
+
+
+@pytest.mark.django_db
+def test_the_side_panel_choice_is_copied_into_a_new_draft(db):
+    from hybrid.publishing import clone_to_draft
+    from onboarding.models import ProgrammeVersion
+
+    world = _guided_world(db)
+    lesson = world["lesson"]
+    lesson.side_panel = HybridLesson.SidePanel.SIMULATOR
+    lesson.save(update_fields=("side_panel",))
+    version = lesson.module.course.programme_version
+    version.status = ProgrammeVersion.Status.PUBLISHED
+    version.save(update_fields=("status",))
+    draft = clone_to_draft(version)
+    copy = HybridLesson.objects.get(module__course__programme_version=draft, slug=lesson.slug)
+    assert copy.side_panel == HybridLesson.SidePanel.SIMULATOR
+
+
+@pytest.mark.django_db
+def test_an_unfinished_question_is_left_out_and_never_blocks_the_lesson(client, db, tmp_path, settings):
+    world = _published_guided(db, "guided-blank", tmp_path, settings)
+    world["lesson"].knowledge_checks.all().delete()
+    KnowledgeCheck.objects.create(lesson=world["lesson"], prompt="", options=["", "", "", ""], answer_index=0, order=1)
+    enrolment = _learner(db, world, "guided-blank-learner")
+    client.force_login(enrolment.student)
+
+    html = client.get(reverse("hybrid-workspace", args=[world["lesson"].pk])).content.decode()
+    assert "Mark as read" in html
+    assert "Knowledge check" not in html
+
+    _finish(client, world["lesson"])
+    attempt = LessonAttempt.objects.get(enrolment=enrolment, lesson=world["lesson"])
+    assert attempt.completed_at is not None

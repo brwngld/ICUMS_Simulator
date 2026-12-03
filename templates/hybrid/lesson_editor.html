@@ -1,286 +1,294 @@
 {% extends "core/base_student.html" %}{% load static %}
-{% block title %}Edit {{ lesson.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Edit lesson{% endblock %}
+{% block title %}{{ lesson.title }} · {% if is_practical %}Theory + guided practical{% else %}Theory lesson{% endif %} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+The lesson editor (approved style 2026-12-03). One page: the lesson's
+name and reading, what sits beside the reading (an attachment or the
+simulator), the attachments themselves, and optional knowledge-check
+questions. The lesson's own fields save from #lesson-form; attachments and
+questions each post their own small forms, so no form nests another.
+A Theory + guided practical lesson uses the same page with its own third
+card: the steps recorded in the Demonstration Studio, and the way into it.
+{% endcomment %}
+
 {% block content %}
 <div class="cd cd-page cd-instructor">
-<main class="cd-page-body">
-  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ lesson.module.course.title }} · {{ lesson.module.title }} · draft edition v{{ lesson.module.course.programme_version.version }}</p><h1 class="h1">Edit Lesson — {{ lesson.title }}</h1><p class="muted">The learner sees this lesson in the Theory &amp; Practical workspace. Saving does not publish the edition.</p></div><div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}">Student preview</a><a class="btn btn--secondary" href="{% url 'hybrid-course-journeys' lesson.module.course.pk %}">Practical Workflows</a><a class="btn btn--secondary" href="{% url 'hybrid-module-edit' lesson.module_id %}">Back to module</a></div></header>
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-course-edit' lesson.module.course.pk %}">← {{ lesson.module.course.title }}</a></nav>
 
-  <section class="card card--flush">
-    <nav class="tabs" role="tablist" aria-label="Lesson editor stages" data-authoring-tabs><button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="details"><span class="num-badge">1</span>Lesson details</button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="theory" tabindex="-1"><span class="num-badge">2</span>Theory &amp; guidance</button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="activities" tabindex="-1"><span class="num-badge">3</span>{% if is_guided %}Materials &amp; knowledge checks{% else %}Practical activities{% endif %} <span class="pill pill--neutral cd-tab-count">{% if is_guided %}{{ guided_item_count }}{% else %}{{ step_count }}{% endif %}</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="review" tabindex="-1"><span class="num-badge">4</span>Review &amp; publish</button></nav>
-  </section>
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">{% if is_practical %}Theory + guided practical{% else %}Theory lesson{% endif %} · Module {{ module_number }}: {{ lesson.module.title }}</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+    </div>
+    <a class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}" target="_blank" rel="noopener">Preview as learner</a>
+  </header>
 
-  {% comment %} Stages 1 and 2 are the lesson's own record, so they save from one
-     form. Every activity card below is a form of its own, and every structural
-     action posts a standalone form — one form element never nests another. {% endcomment %}
-  <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="action" value="save_lesson"><input type="hidden" name="active_tab" value="{{ active_tab }}">
+  <div class="tp-editor">
+    <div class="tp-editor__main">
+      <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" id="lesson-form" class="tp-editor__main">{% csrf_token %}
+        <input type="hidden" name="action" value="save_lesson">
 
-    <section data-authoring-panel="details">
-      <div class="split split--main-aside">
-        <section class="card stack cd-fields"><div class="cd-card-head"><div><h2 class="h2">Lesson details</h2><p class="small muted">The persisted lesson record the workspace renders.</p></div><span class="pill pill--neutral">Draft</span></div>
+        <section class="card stack cd-fields" aria-labelledby="tp-lesson-h">
+          <h2 class="h3" id="tp-lesson-h">Lesson</h2>
           {{ lesson_form.title.as_field_group }}
-          {{ lesson_form.summary.as_field_group }}
-          <dl class="cd-dl small"><dt>Module</dt><dd>{{ lesson.module.title }}</dd><dt>Course</dt><dd>{{ lesson.module.course.title }}</dd><dt>Edition</dt><dd>draft v{{ lesson.module.course.programme_version.version }}</dd><dt>URL slug</dt><dd>{{ lesson.slug }}</dd></dl>
+          <div><label for="{{ lesson_form.summary.id_for_label }}">Short summary{% if not is_practical %} <span class="muted" style="font-weight:400">(optional)</span>{% endif %}</label>{{ lesson_form.summary }}<p class="helptext">Shown at the top of the lesson.</p></div>
         </section>
-        <aside class="card stack">
-          <div class="stack" style="gap:2px"><h2 class="h3">Lesson readiness</h2><p class="small muted">What this lesson currently contains.</p></div>
-          <ul class="cd-readiness">
-            <li><span class="path__node {% if has_theory %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if has_theory %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Theory reading</strong><span class="tiny muted">{% if has_theory %}Written{% else %}Not written yet{% endif %}</span></span></li>
-            {% if is_guided %}
-              <li><span class="path__node {% if materials %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if materials %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Supporting materials</strong><span class="tiny muted">{{ materials|length }} attached</span></span></li>
-              <li><span class="path__node {% if check_cards %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if check_cards %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Knowledge checks</strong><span class="tiny muted">{{ check_cards|length }} — optional</span></span></li>
-            {% else %}
-              <li><span class="path__node {% if step_count %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if step_count %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Practical activities</strong><span class="tiny muted">{{ step_count }} configured</span></span></li>
-            {% endif %}
-          </ul>
-        </aside>
-      </div>
-    </section>
 
-    <section class="card stack cd-fields" data-authoring-panel="theory" hidden>
-      <div class="cd-card-head"><div><h2 class="h2">Theory reading</h2><p class="small muted">One continuous reading for the lesson's theory panel — write it as one document; headings inside the text become the learner's section markers.</p></div><span class="pill {% if has_theory %}pill--success{% else %}pill--neutral{% endif %}">{% if has_theory %}Written{% else %}Empty{% endif %}</span></div>
-      <div data-rich-field>{{ theory_form.body.as_field_group }}</div>
-    </section>
-
-    <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'hybrid-module-edit' lesson.module_id %}">Cancel</a><button class="btn btn--primary" type="submit">Save lesson</button></div>
-  </form>
-
-  {% comment %} Stage 3: one integrated card per practical activity. The card's own
-     form saves the activity text, its simulator screen and every check hanging
-     off it in one POST. A Guided Material Study lesson has no simulator
-     walkthrough to record, so its stage 3 is the materials stage instead:
-     supporting documents and optional knowledge checks, each card saving on
-     its own the same way. {% endcomment %}
-  {% if is_guided %}
-  <section class="stack" data-authoring-panel="activities" hidden>
-    <section class="card stack">
-      <div class="stack" style="gap:2px"><h2 class="h2">Supporting materials</h2><p class="small muted">Documents and images learners read beside the theory.</p></div>
-      {% for material in materials %}
-        <article class="cd-block row row--between row--wrap" style="gap:10px" id="material-{{ material.pk }}">
-          <div class="row" style="gap:12px;align-items:flex-start;flex:1 1 240px;min-width:0"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:2px;min-width:0"><strong>{{ material.name }}</strong><p class="small muted">{{ material.size_display }} · <a class="cd-card-link" href="{{ material.file.url }}" target="_blank" rel="noopener">Open the file</a></p></div></div>
-          <div class="cd-row-actions">
-            <button class="btn btn--quiet btn--sm" type="submit" form="move-material-up-{{ material.pk }}" aria-label="Move material up" {% if forloop.first %}disabled{% endif %}>↑</button>
-            <button class="btn btn--quiet btn--sm" type="submit" form="move-material-down-{{ material.pk }}" aria-label="Move material down" {% if forloop.last %}disabled{% endif %}>↓</button>
-            <button class="btn btn--sm cd-btn-danger" type="submit" form="delete-material-{{ material.pk }}">Remove</button>
-          </div>
-        </article>
-      {% empty %}
-        <p class="small muted">No supporting documents attached yet.</p>
-      {% endfor %}
-      <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" enctype="multipart/form-data" class="row row--wrap cd-fields" style="gap:10px;flex-direction:row;align-items:center">{% csrf_token %}
-        <input type="hidden" name="action" value="add_material">
-        <label for="material-file">Attach a document or image</label>
-        <input id="material-file" type="file" name="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.png,.jpg,.jpeg,.gif,.webp">
-        <button class="btn btn--secondary btn--sm" type="submit">+ Attach document</button>
-      </form>
-    </section>
-
-    <section class="card stack">
-      <div class="stack" style="gap:2px"><h2 class="h2">Knowledge checks</h2><p class="small muted">Optional multiple-choice questions under the reading.</p></div>
-      {% for card in check_cards %}{% with check=card.check check_form=card.form %}
-        <article class="cd-block stack" style="gap:12px" id="check-{{ check.pk }}">
-          <div class="row" style="gap:10px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><strong class="small">Knowledge check {{ forloop.counter }}</strong></div>
-          <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" id="save-check-{{ check.pk }}" class="cd-fields">{% csrf_token %}
-            <input type="hidden" name="action" value="save_check">
-            <input type="hidden" name="check_id" value="{{ check.pk }}">
-            <input type="hidden" name="active_tab" value="activities">
-            {{ check_form.prompt.as_field_group }}
-            <div class="cd-fields-grid"><div class="cd-fields">{{ check_form.option_0.as_field_group }}{{ check_form.option_1.as_field_group }}</div><div class="cd-fields">{{ check_form.option_2.as_field_group }}{{ check_form.option_3.as_field_group }}</div></div>
-            {{ check_form.answer.as_field_group }}
-          </form>
-          <div class="cd-row-actions">
-            <button class="btn btn--quiet btn--sm" type="submit" form="move-check-up-{{ check.pk }}" aria-label="Move check up" {% if forloop.first %}disabled{% endif %}>↑</button>
-            <button class="btn btn--quiet btn--sm" type="submit" form="move-check-down-{{ check.pk }}" aria-label="Move check down" {% if forloop.last %}disabled{% endif %}>↓</button>
-            <button class="btn btn--sm cd-btn-danger" type="submit" form="delete-check-{{ check.pk }}">Remove</button>
-            <button class="btn btn--primary btn--sm" type="submit" form="save-check-{{ check.pk }}">Save check</button>
-          </div>
-        </article>
-      {% endwith %}{% empty %}
-        <p class="small muted">No knowledge checks yet — they stay optional.</p>
-      {% endfor %}
-      <div><button class="btn btn--secondary btn--sm" type="submit" form="add-check-form">+ Add knowledge check</button></div>
-      <p class="helptext small muted">No Demonstration Studio here: a Guided Material Study lesson has no simulator walkthrough to record, so its content is written in the theory and materials stages.</p>
-    </section>
-  </section>
-  {% else %}
-  <section class="stack" data-authoring-panel="activities" hidden>
-    <section class="card cd-card-head"><div><h2 class="h2">Practical activities</h2><p class="small muted">What the learner does in the simulator, in this order. Each activity saves on its own.</p></div><a class="btn btn--secondary btn--sm" href="{% url 'hybrid-lesson-demonstration-studio' lesson.pk %}">Open Demonstration Studio →</a></section>
-    {% for card in activity_cards %}{% with step=card.step step_form=card.form %}
-      <article class="card stack" id="activity-{{ step.pk }}">
-        <div class="cd-card-head"><div><h2 class="h2">{{ forloop.counter }}. {{ step.title }}</h2><p class="small muted">The numbered task the learner works through in the simulator.</p></div><span class="pill pill--neutral">{{ card.checks|length }} check{{ card.checks|length|pluralize }}</span></div>
-        <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" class="stack">{% csrf_token %}
-          <input type="hidden" name="action" value="save_activity">
-          <input type="hidden" name="step_id" value="{{ step.pk }}">
-          <input type="hidden" name="active_tab" value="activities">
-          <h3 class="h3">Task and instructions</h3>
-          <div class="cd-fields">{{ step_form.title.as_field_group }}{{ step_form.instruction.as_field_group }}{{ step_form.outcome.as_field_group }}{{ step_form.hint.as_field_group }}</div>
-          <h3 class="h3">Simulator screen</h3>
-          <div class="cd-fields">{{ step_form.screen.as_field_group }}</div>
-          <h3 class="h3">Checking the student's work</h3>
-          <div class="stack" style="gap:10px">
-            {% for check in card.checks %}{% with condition=check.condition condition_form=check.form %}
-              <article class="cd-block stack" style="gap:10px">
-                <div class="row row--between" style="gap:10px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span>
-                  <div class="cd-row-actions">
-                    <button class="btn btn--quiet btn--sm" type="submit" form="move-cond-up-{{ condition.pk }}" aria-label="Move check up">↑</button>
-                    <button class="btn btn--quiet btn--sm" type="submit" form="move-cond-down-{{ condition.pk }}" aria-label="Move check down">↓</button>
-                    <button class="btn btn--sm cd-btn-danger" type="submit" form="delete-cond-{{ condition.pk }}">Remove</button>
-                  </div>
-                </div>
-                <div class="cd-fields">
-                  {% for hidden in condition_form.hidden_fields %}{{ hidden }}{% endfor %}
-                  {{ condition_form.kind.as_field_group }}
-                  {{ condition_form.record_status.as_field_group }}
-                  {% for row in condition_form.saved_value_rows %}<div class="cd-fields-grid"><div class="cd-fields">{{ row.check.as_field_group }}</div><div class="cd-fields">{{ row.value.as_field_group }}</div></div>{% endfor %}
-                </div>
-              </article>
-            {% endwith %}{% empty %}
-              <p class="small muted">No checks — this activity passes “Check my work” as soon as its screen has been opened.</p>
-            {% endfor %}
-            <p class="tiny muted">Saved-record checks use the learner's own simulator records with the guided engine's ownership, freshness, status and exact-value rules. A browser can never certify them.</p>
-          </div>
-          <div class="cd-form-actions">
-            <button class="btn btn--quiet btn--sm" type="submit" form="move-step-up-{{ step.pk }}" aria-label="Move activity up">↑</button>
-            <button class="btn btn--quiet btn--sm" type="submit" form="move-step-down-{{ step.pk }}" aria-label="Move activity down">↓</button>
-            <button class="btn btn--sm cd-btn-danger" type="submit" form="delete-step-{{ step.pk }}">Remove activity</button>
-            <button class="btn btn--primary btn--sm" type="submit">Save activity</button>
-          </div>
-        </form>
-        <div class="row row--wrap" style="gap:6px">
-          <button class="btn btn--secondary btn--sm" type="submit" form="add-cond-record-{{ step.pk }}">+ Add saved-record check</button>
-          <button class="btn btn--secondary btn--sm" type="submit" form="add-cond-screen-{{ step.pk }}">+ Add navigation check</button>
-        </div>
-
-        <h3 class="h3">Workflow and record role</h3>
-        <div class="stack" style="gap:10px">
-          <p class="small">{% if card.journey %}Runs inside <a class="cd-card-link" href="{% url 'hybrid-journey-detail' card.journey.pk %}">{{ card.journey.title }}</a>.{% else %}Not in a Practical Workflow yet.{% endif %}</p>
-          {% for check in card.record_checks %}
-            <article class="cd-block stack" style="gap:8px">
-              <div class="row" style="gap:10px;align-items:flex-start"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><strong class="small">{{ check.summary }}</strong></div>
-              {% if check.binding %}
-                <p class="small muted">Bound to record role “{{ check.binding.role.label }}”.</p>
-              {% elif card.journey %}
-                <p class="small muted">Not bound to a record role — the learner's own record cannot be attributed to this check.</p>
-              {% else %}
-                <p class="small muted">Add this activity to a Practical Workflow, then bind the record it checks.</p>
-              {% endif %}
-              {% if card.journey and check.roles %}
-                <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" class="row row--wrap cd-fields" style="gap:8px;flex-direction:row;align-items:center">{% csrf_token %}
-                  <input type="hidden" name="action" value="bind_role">
-                  <input type="hidden" name="condition_id" value="{{ check.condition.pk }}">
-                  <label for="bind-role-{{ check.condition.pk }}">Record role</label>
-                  <select id="bind-role-{{ check.condition.pk }}" name="role_id" style="width:auto">{% for role in check.roles %}<option value="{{ role.pk }}"{% if check.binding.role.pk == role.pk %} selected{% endif %}>{{ role.label }}</option>{% endfor %}</select>
-                  <button class="btn btn--secondary btn--sm" type="submit">{% if check.binding %}Change binding{% else %}Bind to record role{% endif %}</button>
-                </form>
-              {% elif card.journey and check.record_label and not check.binding %}
-                <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" class="stack cd-fields" style="gap:8px">{% csrf_token %}
-                  <input type="hidden" name="action" value="create_role_and_bind">
-                  <input type="hidden" name="condition_id" value="{{ check.condition.pk }}">
-                  <label for="new-role-{{ check.condition.pk }}">Name the record role</label>
-                  <input id="new-role-{{ check.condition.pk }}" type="text" name="label" required maxlength="180" placeholder="Your UCR" style="max-width:320px">
-                  <div><button class="btn btn--secondary btn--sm" type="submit">Create role and bind</button></div>
-                  <p class="helptext">This journey has no “{{ check.record_label }}” role yet. The learner creates the record it names.</p>
-                </form>
-              {% endif %}
-              {% if check.binding %}
-                <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}
-                  <input type="hidden" name="action" value="unbind_role">
-                  <input type="hidden" name="binding_id" value="{{ check.binding.pk }}">
-                  <button class="btn btn--quiet btn--sm" type="submit">Unbind</button>
-                </form>
-              {% endif %}
-            </article>
-          {% empty %}
-            <p class="small muted">No saved-record checks — navigation checks follow the journey's step order by themselves.</p>
-          {% endfor %}
-          <details class="cd-module">
-            <summary class="small" style="font-weight:600">Advanced journey settings<svg class="icon icon--sm cd-module__chev" style="margin-left:auto" aria-hidden="true"><use href="#i-chevdown"></use></svg></summary>
-            <div class="stack" style="gap:8px;padding:12px 14px">
-              <p class="small muted">Step order, dependencies and roles shared between activities are configured in the Practical Workflow organizer.</p>
-              {% if card.journey %}
-                <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}
-                  <input type="hidden" name="action" value="unassign_journey">
-                  <input type="hidden" name="step_id" value="{{ step.pk }}">
-                  <button class="btn btn--secondary btn--sm" type="submit">Remove from {{ card.journey.title }}</button>
-                </form>
-              {% elif course_journeys %}
-                <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" class="row row--wrap cd-fields" style="gap:8px;flex-direction:row;align-items:center">{% csrf_token %}
-                  <input type="hidden" name="action" value="assign_journey">
-                  <input type="hidden" name="step_id" value="{{ step.pk }}">
-                  <label for="assign-journey-{{ step.pk }}">Practical journey</label>
-                  <select id="assign-journey-{{ step.pk }}" name="journey_id" style="width:auto">{% for journey in course_journeys %}<option value="{{ journey.pk }}">{{ journey.title }}</option>{% endfor %}</select>
-                  <button class="btn btn--secondary btn--sm" type="submit">Assign to journey</button>
-                </form>
-              {% else %}
-                <p class="small muted">This course has no practical journey yet.</p>
-              {% endif %}
-              <div><a class="btn btn--secondary btn--sm" href="{% url 'hybrid-course-journeys' lesson.module.course.pk %}">Open the Practical Workflow organizer</a></div>
+        <section class="card stack cd-fields" aria-labelledby="tp-reading-h">
+          <div class="row row--between" style="gap:10px"><h2 class="h3" id="tp-reading-h">Reading</h2><span class="pill {% if has_theory %}pill--success{% else %}pill--neutral{% endif %}">{% if has_theory %}Written{% else %}Not written yet{% endif %}</span></div>
+          <p class="small muted" style="margin:0">Headings you add become the sections learners see.</p>
+          <div data-rich-field>{{ theory_form.body }}</div>
+          {% if course_links %}
+            <div class="tp-link-course" data-course-link>
+              <label for="course-link-select">Link to another course</label>
+              <div class="row row--wrap" style="gap:8px">
+                <select class="select" id="course-link-select" style="flex:1 1 240px;max-width:420px">
+                  {% regroup course_links by group as groups %}
+                  {% for group in groups %}<optgroup label="{{ group.grouper }}">{% for link in group.list %}<option value="{{ link.url }}">{{ link.title }}</option>{% endfor %}</optgroup>{% endfor %}
+                </select>
+                <button class="btn btn--secondary" type="button" data-insert-course-link>Insert link</button>
+              </div>
+              <p class="helptext">Select some words in the reading first, or the course name is added where your cursor is. Learners open the course in a new tab.</p>
             </div>
-          </details>
+          {% endif %}
+        </section>
+      </form>
+
+      {% if is_practical %}
+      <section class="card stack" aria-labelledby="tp-practical-h">
+        <div class="row row--between" style="gap:10px;align-items:flex-start">
+          <div class="stack" style="gap:2px"><h2 class="h3" id="tp-practical-h">Guided practical</h2><p class="small muted" style="margin:0">Learners follow these steps in the simulator beside the reading. Record them in the studio.</p></div>
+          <span class="pill {% if steps %}pill--success{% else %}pill--neutral{% endif %}">{% if steps %}{{ steps|length }} step{{ steps|length|pluralize }}{% else %}Not recorded yet{% endif %}</span>
         </div>
-      </article>
-    {% endwith %}{% empty %}
-      <p class="card cd-empty muted">No practical activities yet — add the first one below.</p>
-    {% endfor %}
-    <div><button class="btn btn--secondary" type="submit" form="add-step-form">+ Add practical activity</button></div>
-  </section>
-  {% endif %}
+        {% if steps %}
+          <ol class="tp-steps">
+            {% for step in steps %}<li><span class="tp-step-num">{{ forloop.counter }}</span><span class="tp-course__body"><strong style="font-size:var(--fs-14)">{{ step.title }}</strong>{% if step.instruction %}<small>{{ step.instruction|truncatechars:110 }}</small>{% endif %}</span></li>{% endfor %}
+          </ol>
+        {% endif %}
+        <div><a class="btn {% if steps %}btn--secondary{% else %}btn--primary{% endif %}" href="{% url 'hybrid-lesson-demonstration-studio' lesson.pk %}">{% if steps %}Open the studio{% else %}Record the practical{% endif %}</a></div>
+      </section>
 
-  <section class="card stack" data-authoring-panel="review" hidden>
-    <div class="stack" style="gap:2px"><h2 class="h2">Review this lesson</h2><p class="small muted">What this lesson contains and what is still missing before it is learner-ready.</p></div>
-    {% if is_guided %}<dl class="cd-dl small"><dt>Lesson title</dt><dd>{{ lesson.title }}</dd><dt>Theory reading</dt><dd>{% if has_theory %}Written{% else %}<em>Missing</em>{% endif %}</dd><dt>Supporting materials</dt><dd>{{ materials|length }}</dd><dt>Knowledge checks</dt><dd>{{ check_cards|length }} (optional)</dd></dl>
-    {% else %}<dl class="cd-dl small"><dt>Lesson title</dt><dd>{{ lesson.title }}</dd><dt>Theory reading</dt><dd>{% if has_theory %}Written{% else %}<em>Missing</em>{% endif %}</dd><dt>Practical activities</dt><dd>{{ step_count }}</dd><dt>Screens selected</dt><dd>{% for card in activity_cards %}{% if card.step.screen %}{{ card.step.screen_label }}{% if not forloop.last %} · {% endif %}{% else %}<em>activity {{ forloop.counter }}: none</em> {% endif %}{% endfor %}</dd></dl>{% endif %}
-    <ul class="cd-readiness">
-      {% if issues %}{% for issue in issues %}<li><span class="path__node path__node--todo" aria-hidden="true"></span><span class="stack" style="gap:0"><strong class="small">To do</strong><span class="tiny muted">{{ issue }}</span></span></li>{% endfor %}{% else %}<li><span class="path__node path__node--done" aria-hidden="true">✓</span><span class="stack" style="gap:0"><strong class="small">Draft ready</strong><span class="tiny muted">Nothing is missing at lesson level.</span></span></li>{% endif %}
-    </ul>
-    {% if binding_rows %}
-      <h3 class="h3">Checks the journey cannot attribute</h3>
-      <ul class="cd-readiness">
-        {% for row in binding_rows %}
-          <li><span class="path__node path__node--todo" aria-hidden="true"></span><span class="stack" style="gap:0"><strong class="small">{{ row.step.title }}</strong><span class="tiny muted">{{ row.condition.describe }} has no record role, so {{ row.journey.title }} cannot verify it. <a class="cd-card-link" href="{% url 'hybrid-lesson-edit' lesson.pk %}?tab=activities#activity-{{ row.step.pk }}">Bind it on the activity</a> · <a class="cd-card-link" href="{% url 'hybrid-journey-detail' row.journey.pk %}">Open {{ row.journey.title }}</a></span></span></li>
+      <section class="card stack" id="assessments" aria-labelledby="tp-assess-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="tp-assess-h">Assessments <span class="muted" style="font-weight:400">(optional)</span></h2><p class="small muted" style="margin:0">Learners must score 70% or more on each assessment to open the next lesson. Each learner gets one version at random; a retake gets a different version when there is one.</p></div>
+        {% for row in assessments %}{% with assessment=row.assessment %}
+          <article class="tp-assessment" id="assessment-{{ assessment.pk }}">
+            <div class="row row--between" style="gap:10px;align-items:center">
+              <div class="row row--wrap" style="gap:10px;align-items:center;min-width:0"><span class="tp-type tp-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span><strong>Assessment {{ assessment.order }}</strong><span class="pill pill--neutral">{{ assessment.time_limit_minutes }} min</span></div>
+              <details class="tp-menu">
+                <summary class="icon-btn" aria-label="More for assessment {{ assessment.order }}">⋯</summary>
+                <div class="menu is-open">
+                  <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" class="tp-menu__form">{% csrf_token %}<input type="hidden" name="action" value="set_time_limit"><input type="hidden" name="assessment_id" value="{{ assessment.pk }}"><label class="small" for="limit-{{ assessment.pk }}">Time limit (minutes)</label><div class="row" style="gap:6px"><input class="input" id="limit-{{ assessment.pk }}" type="number" name="time_limit_minutes" min="5" max="300" value="{{ assessment.time_limit_minutes }}" style="width:90px"><button class="btn btn--secondary btn--sm" type="submit">Save</button></div></form>
+                  <div class="menu__sep"></div>
+                  <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" data-confirm-submit="Remove assessment {{ assessment.order }} and its versions?">{% csrf_token %}<input type="hidden" name="action" value="delete_assessment"><input type="hidden" name="assessment_id" value="{{ assessment.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove assessment</button></form>
+                </div>
+              </details>
+            </div>
+            {% if row.versions %}
+              <ul class="tp-versions">
+                {% for item in row.versions %}
+                  <li class="tp-lesson">
+                    <span class="tp-course__body">
+                      <a class="tp-course__link" style="font-size:var(--fs-14)" href="{% url 'hybrid-lesson-demonstration-studio' lesson.pk %}?version={{ item.version.pk }}">Version {{ item.number }}</a>
+                      <small>{{ item.checks }} value{{ item.checks|pluralize }} marked · {{ item.documents }} document{{ item.documents|pluralize }}{% if item.issues %} · <span class="tp-course__next">{{ item.issues|join:" and "|capfirst }}</span>{% endif %}</small>
+                    </span>
+                    <span class="tp-course__side">
+                      <span class="pill {% if item.issues %}pill--neutral{% else %}pill--success{% endif %}">{% if item.issues %}Not finished{% else %}Ready{% endif %}</span>
+                      <details class="tp-menu">
+                        <summary class="icon-btn" aria-label="More for version {{ item.number }}">⋯</summary>
+                        <div class="menu is-open">
+                          <a class="menu__item" href="{% url 'hybrid-lesson-demonstration-studio' lesson.pk %}?version={{ item.version.pk }}">Open in the studio</a>
+                          <div class="menu__sep"></div>
+                          <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" data-confirm-submit="Remove version {{ item.number }}?">{% csrf_token %}<input type="hidden" name="action" value="delete_version"><input type="hidden" name="assessment_id" value="{{ assessment.pk }}"><input type="hidden" name="version_id" value="{{ item.version.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove version</button></form>
+                        </div>
+                      </details>
+                    </span>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="small tp-course__next" style="margin:0">Add a version: record the task once with the values learners must enter.</p>
+            {% endif %}
+            <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}<input type="hidden" name="action" value="add_version"><input type="hidden" name="assessment_id" value="{{ assessment.pk }}"><button class="btn btn--quiet" type="submit" style="padding:0">+ Add a version</button></form>
+          </article>
+        {% endwith %}{% empty %}
+          <p class="small muted" style="margin:0">No assessments. The lesson is complete once its steps are done.</p>
         {% endfor %}
-      </ul>
-      <p class="small muted">A saved-record check the journey cannot attribute holds the whole edition back from publication.</p>
-    {% endif %}
-    <h3 class="h3">Edition readiness</h3>
-    {% if course_blockers_list %}
-      <ul class="cd-readiness">{% for blocker in course_blockers_list %}<li><span class="path__node path__node--todo" aria-hidden="true"></span><span class="tiny muted">{{ blocker }}</span></li>{% endfor %}</ul>
-      <p class="small muted">Publishing covers the whole edition, never one lesson: publish from the Theory &amp; Practical builder index once every blocker above is cleared.</p>
-    {% else %}
-      <p class="small muted">Every lesson in this edition is ready — publish the edition from the Theory &amp; Practical builder index. Publishing covers the whole edition, not this lesson alone.</p>
-    {% endif %}
-    <div class="row row--wrap" style="gap:8px"><a class="btn btn--secondary" href="{% url 'hybrid-builder' %}">Theory &amp; Practical builder index</a><a class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}">Preview as student</a></div>
-  </section>
+        <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}<input type="hidden" name="action" value="add_assessment"><button class="btn btn--secondary btn--sm" type="submit">+ Add an assessment</button></form>
+      </section>
+      {% else %}
+      <section class="card stack" aria-labelledby="tp-panel-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="tp-panel-h">Beside the reading</h2><p class="small muted" style="margin:0">What learners see in the panel next to the reading.</p></div>
+        <fieldset class="tp-kinds">
+          <legend class="sr-only">What sits beside the reading</legend>
+          <label class="tp-kind">
+            <input type="radio" name="side_panel" value="{{ side_panels.ATTACHMENT }}" form="lesson-form" {% if lesson.side_panel == side_panels.ATTACHMENT %}checked{% endif %} data-side-panel>
+            <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <span class="stack" style="gap:2px"><strong>An attachment</strong><small>A PDF or image, shown inside the panel. Learners can also open it in a new tab.</small></span>
+          </label>
+          <label class="tp-kind">
+            <input type="radio" name="side_panel" value="{{ side_panels.SIMULATOR }}" form="lesson-form" {% if lesson.side_panel == side_panels.SIMULATOR %}checked{% endif %} data-side-panel>
+            <span class="tp-type tp-type--practical" aria-hidden="true"><svg class="icon"><use href="#i-monitor"></use></svg></span>
+            <span class="stack" style="gap:2px"><strong>The simulator</strong><small>Learners can try things in the simulator while they read.</small></span>
+          </label>
+        </fieldset>
 
-  {% comment %} Standalone per-row action forms. They sit outside every other form
-     so no form element nests another; the row buttons above reference them by id
-     with the form attribute. {% endcomment %}
-  {% if not is_guided %}<form id="add-step-form" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="add_step"></form>{% endif %}
-  {% for card in activity_cards %}{% with step=card.step %}
-    <form id="move-step-up-{{ step.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="direction" value="up"></form>
-    <form id="move-step-down-{{ step.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="direction" value="down"></form>
-    <form id="delete-step-{{ step.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="delete_step"><input type="hidden" name="step_id" value="{{ step.pk }}"></form>
-    <form id="add-cond-record-{{ step.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="add_condition"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="kind" value="saved_record"></form>
-    <form id="add-cond-screen-{{ step.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="add_condition"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="kind" value="screen_opened"></form>
-    {% for check in card.checks %}{% with condition=check.condition %}
-      <form id="move-cond-up-{{ condition.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_condition"><input type="hidden" name="condition_id" value="{{ condition.pk }}"><input type="hidden" name="direction" value="up"></form>
-      <form id="move-cond-down-{{ condition.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_condition"><input type="hidden" name="condition_id" value="{{ condition.pk }}"><input type="hidden" name="direction" value="down"></form>
-      <form id="delete-cond-{{ condition.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="delete_condition"><input type="hidden" name="condition_id" value="{{ condition.pk }}"></form>
-    {% endwith %}{% endfor %}
-  {% endwith %}{% endfor %}
-  {% if is_guided %}
-    {% for material in materials %}
-      <form id="move-material-up-{{ material.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_material"><input type="hidden" name="material_id" value="{{ material.pk }}"><input type="hidden" name="direction" value="up"></form>
-      <form id="move-material-down-{{ material.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_material"><input type="hidden" name="material_id" value="{{ material.pk }}"><input type="hidden" name="direction" value="down"></form>
-      <form id="delete-material-{{ material.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="delete_material"><input type="hidden" name="material_id" value="{{ material.pk }}"></form>
-    {% endfor %}
-    {% for card in check_cards %}{% with check=card.check %}
-      <form id="move-check-up-{{ check.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_check"><input type="hidden" name="check_id" value="{{ check.pk }}"><input type="hidden" name="direction" value="up"></form>
-      <form id="move-check-down-{{ check.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="move_check"><input type="hidden" name="check_id" value="{{ check.pk }}"><input type="hidden" name="direction" value="down"></form>
-      <form id="delete-check-{{ check.pk }}" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="delete_check"><input type="hidden" name="check_id" value="{{ check.pk }}"></form>
-    {% endwith %}{% endfor %}
-    <form id="add-check-form" method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" hidden>{% csrf_token %}<input type="hidden" name="action" value="add_check"></form>
-  {% endif %}
+        <div class="tp-attachments" data-attachments {% if lesson.side_panel == side_panels.SIMULATOR %}hidden{% endif %}>
+          <h3 class="small" style="font-weight:600;margin:0">Attachments</h3>
+          {% for material in materials %}
+            <div class="tp-lesson">
+              <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span>
+              <span class="tp-course__body"><strong class="tp-course__link" style="font-size:var(--fs-14)">{{ material.name }}</strong><small>{{ material.size_display }} · <a class="cd-card-link" href="{{ material.file.url }}" target="_blank" rel="noopener">Open in a new tab</a></small></span>
+              <span class="tp-course__side">
+                <details class="tp-menu">
+                  <summary class="icon-btn" aria-label="More for {{ material.name }}">⋯</summary>
+                  <div class="menu is-open">
+                    <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_material"><input type="hidden" name="material_id" value="{{ material.pk }}"><input type="hidden" name="direction" value="up"><button class="menu__item" type="submit" {% if forloop.first %}disabled{% endif %}>Move up</button></form>
+                    <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_material"><input type="hidden" name="material_id" value="{{ material.pk }}"><input type="hidden" name="direction" value="down"><button class="menu__item" type="submit" {% if forloop.last %}disabled{% endif %}>Move down</button></form>
+                    <div class="menu__sep"></div>
+                    <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" data-confirm-submit="Remove “{{ material.name }}” from this lesson?">{% csrf_token %}<input type="hidden" name="action" value="delete_material"><input type="hidden" name="material_id" value="{{ material.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove</button></form>
+                  </div>
+                </details>
+              </span>
+            </div>
+          {% empty %}
+            <p class="small muted" style="margin:0">No attachments yet.</p>
+          {% endfor %}
+          <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" enctype="multipart/form-data" class="tp-upload">{% csrf_token %}
+            <input type="hidden" name="action" value="add_material">
+            <label class="tp-upload__drop" for="material-file">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+              <span><strong>Choose a PDF or image</strong><small>PDF, PNG, JPG, GIF or WebP, up to 25 MB</small></span>
+              <input id="material-file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp" required data-upload-input>
+            </label>
+            <span class="small muted" data-upload-name></span>
+            <button class="btn btn--secondary" type="submit">Attach</button>
+          </form>
+        </div>
+        <p class="small muted" data-simulator-note style="margin:0" {% if lesson.side_panel != side_panels.SIMULATOR %}hidden{% endif %}>Learners see the simulator beside the reading.</p>
+      </section>
+
+      <section class="card stack" aria-labelledby="tp-checks-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="tp-checks-h">Knowledge check <span class="muted" style="font-weight:400">(optional)</span></h2><p class="small muted" style="margin:0">If you add questions, learners must score 70% to open the next lesson.</p></div>
+        {% for card in check_cards %}{% with check=card.check check_form=card.form %}
+          <article class="tp-question" id="check-{{ check.pk }}">
+            <div class="row row--between" style="gap:10px"><strong class="small">Question {{ forloop.counter }}</strong>
+              <details class="tp-menu">
+                <summary class="icon-btn" aria-label="More for question {{ forloop.counter }}">⋯</summary>
+                <div class="menu is-open">
+                  <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_check"><input type="hidden" name="check_id" value="{{ check.pk }}"><input type="hidden" name="direction" value="up"><button class="menu__item" type="submit" {% if forloop.first %}disabled{% endif %}>Move up</button></form>
+                  <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_check"><input type="hidden" name="check_id" value="{{ check.pk }}"><input type="hidden" name="direction" value="down"><button class="menu__item" type="submit" {% if forloop.last %}disabled{% endif %}>Move down</button></form>
+                  <div class="menu__sep"></div>
+                  <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" data-confirm-submit="Remove question {{ forloop.counter }}?">{% csrf_token %}<input type="hidden" name="action" value="delete_check"><input type="hidden" name="check_id" value="{{ check.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove question</button></form>
+                </div>
+              </details>
+            </div>
+            <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}" class="cd-fields">{% csrf_token %}
+              <input type="hidden" name="action" value="save_check"><input type="hidden" name="check_id" value="{{ check.pk }}">
+              {{ check_form.prompt.as_field_group }}
+              <fieldset class="tp-options">
+                <legend>Answers · tick the correct one</legend>
+                {% for slot in check_form.answer %}
+                  <div class="tp-option">
+                    <input type="radio" name="{{ slot.data.name }}" value="{{ slot.data.value }}" id="{{ slot.id_for_label }}" {% if slot.data.selected %}checked{% endif %} aria-label="Option {{ forloop.counter }} is correct">
+                    {% if forloop.counter0 == 0 %}{{ check_form.option_0 }}{% elif forloop.counter0 == 1 %}{{ check_form.option_1 }}{% elif forloop.counter0 == 2 %}{{ check_form.option_2 }}{% else %}{{ check_form.option_3 }}{% endif %}
+                  </div>
+                {% endfor %}
+                {% if check_form.non_field_errors %}<div class="errorlist">{{ check_form.non_field_errors }}</div>{% endif %}
+                {% for field in check_form %}{% if field.errors and field.name != "prompt" %}<p class="errorlist">{{ field.errors|first }}</p>{% endif %}{% endfor %}
+              </fieldset>
+              <div><button class="btn btn--secondary btn--sm" type="submit">Save question</button></div>
+            </form>
+          </article>
+        {% endwith %}{% empty %}
+          <p class="small muted" style="margin:0">No questions. The lesson is complete once it is read.</p>
+        {% endfor %}
+        <form method="post" action="{% url 'hybrid-lesson-edit' lesson.pk %}">{% csrf_token %}<input type="hidden" name="action" value="add_check"><button class="btn btn--quiet" type="submit" style="padding:0">+ Add a question</button></form>
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="tp-editor__aside">
+      <section class="card stack" aria-labelledby="tp-check-h">
+        <h2 class="h3" id="tp-check-h">Lesson checklist</h2>
+        <ul class="tp-checklist">
+          {% if is_practical %}
+          <li><span class="tp-check {% if lesson.summary %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if lesson.summary %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Summary</strong><small>{% if lesson.summary %}Written{% else %}Not written yet{% endif %}</small></span></li>
+          <li><span class="tp-check {% if has_theory %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if has_theory %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Reading</strong><small>{% if has_theory %}Written{% else %}Not written yet{% endif %}</small></span></li>
+          <li><span class="tp-check {% if steps and not step_issues %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if steps and not step_issues %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Guided practical</strong><small>{% if not steps %}Not recorded yet{% elif step_issues %}Some steps need wording{% else %}{{ steps|length }} step{{ steps|length|pluralize }}{% endif %}</small></span></li>
+          <li><span class="tp-check {% if assessments and not assessment_issues %}tp-check--done{% elif assessment_issues %}tp-check--todo{% endif %}" aria-hidden="true">{% if assessments and not assessment_issues %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Assessments</strong><small>{% if not assessments %}Optional{% elif assessment_issues %}Some need finishing{% else %}{{ assessments|length }} ready{% endif %}</small></span></li>
+          {% else %}
+          <li><span class="tp-check {% if has_theory %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if has_theory %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Reading</strong><small>{% if has_theory %}Written{% else %}Not written yet{% endif %}</small></span></li>
+          {% if lesson.side_panel == side_panels.SIMULATOR %}
+            <li><span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>Beside the reading</strong><small>The simulator</small></span></li>
+          {% else %}
+            <li><span class="tp-check {% if materials %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if materials %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Beside the reading</strong><small>{% if materials %}{{ materials|length }} attachment{{ materials|length|pluralize }}{% else %}Add an attachment{% endif %}</small></span></li>
+          {% endif %}
+          <li><span class="tp-check {% if check_cards %}tp-check--done{% endif %}" aria-hidden="true">{% if check_cards %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Knowledge check</strong><small>{% if check_cards %}{{ check_cards|length }} question{{ check_cards|length|pluralize }}{% else %}Optional{% endif %}</small></span></li>
+          {% endif %}
+        </ul>
+        {% if issues %}<p class="small tp-course__next" style="margin:0">{{ issues|first }}</p>{% else %}<p class="small c-success" style="margin:0;font-weight:600">This lesson is ready.</p>{% endif %}
+        <button class="btn btn--primary" type="submit" form="lesson-form">Save lesson</button>
+        <a class="btn btn--quiet" href="{% url 'hybrid-course-edit' lesson.module.course.pk %}">Back to the course</a>
+      </section>
+    </aside>
+  </div>
 </main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script><script src="{% static 'js/rich-text-editor.js' %}?v=20261203-1"></script>
+<script src="{% static 'js/rich-text-editor.js' %}?v=20261203-1"></script>
+<script>
+(() => {
+  // What sits beside the reading: the attachment list follows the choice
+  // straight away; the choice itself saves with the lesson.
+  const attachments = document.querySelector("[data-attachments]");
+  const note = document.querySelector("[data-simulator-note]");
+  if (attachments) document.querySelectorAll("[data-side-panel]").forEach((radio) => radio.addEventListener("change", () => {
+    const simulator = radio.value === "{{ side_panels.SIMULATOR }}" && radio.checked;
+    attachments.hidden = simulator;
+    note.hidden = !simulator;
+  }));
+
+  const input = document.querySelector("[data-upload-input]");
+  const name = document.querySelector("[data-upload-name]");
+  if (input) input.addEventListener("change", () => { name.textContent = input.files[0] ? input.files[0].name : ""; });
+
+  document.querySelectorAll("form[data-confirm-submit]").forEach((form) => {
+    form.addEventListener("submit", (event) => { if (!window.confirm(form.dataset.confirmSubmit)) event.preventDefault(); });
+  });
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll("details.tp-menu[open]").forEach((menu) => { if (!menu.contains(event.target)) menu.removeAttribute("open"); });
+  });
+
+  // Link to another course: remember where the cursor was in the reading,
+  // then turn the selected words (or the course name) into a link.
+  let saved = null;
+  document.addEventListener("selectionchange", () => {
+    const editor = document.querySelector(".cd-editor");
+    const selection = window.getSelection();
+    if (editor && selection.rangeCount && editor.contains(selection.anchorNode)) saved = selection.getRangeAt(0).cloneRange();
+  });
+  const insert = document.querySelector("[data-insert-course-link]");
+  if (insert) insert.addEventListener("click", () => {
+    const editor = document.querySelector(".cd-editor");
+    const select = document.getElementById("course-link-select");
+    if (!editor || !select.value) return;
+    editor.focus();
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    if (saved) { selection.addRange(saved); } else { const end = document.createRange(); end.selectNodeContents(editor); end.collapse(false); selection.addRange(end); }
+    const range = selection.getRangeAt(0);
+    if (range.collapsed) {
+      const anchor = document.createElement("a");
+      anchor.href = select.value;
+      anchor.textContent = select.options[select.selectedIndex].text;
+      range.insertNode(anchor);
+      range.setStartAfter(anchor);
+      range.collapse(true);
+    } else {
+      document.execCommand("createLink", false, select.value);
+    }
+    editor.dispatchEvent(new CustomEvent("au-editor:sync"));
+  });
+})();
+</script>
 {% endblock %}

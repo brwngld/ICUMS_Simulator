@@ -923,25 +923,18 @@ def test_the_studio_page_wires_the_recording_client_only_while_enabled(db):
     off_html = off.content.decode()
     start_url = reverse("hybrid-demonstration-start", args=[world["lesson"].pk])
     assert start_url not in off_html
-    # Flag off: the original Stage 1A wording, untouched.
-    assert "READ-ONLY FRAME · RECORDING NOT IMPLEMENTED" in off_html
-    assert "Recording is simulated" in off_html
+    # Flag off: the page says recording is off and offers no controls.
+    assert "Recording isn't switched on for this site" in off_html
+    assert 'id="start"' not in off_html
 
     with enabled:
         on = client.get(url)
     html = on.content.decode()
     assert start_url in html
     assert reverse("hybrid-demonstration-discard") in html
-    # Flag on: the approved conditional wording replaces the placeholders.
-    assert "RECORDING ENABLED · UCR SAVE + SUBMIT CAPTURED" in html
-    assert "Recording is enabled in this development environment" in html
-    assert "No events recorded yet." in html
-    assert "Scope boundary" in html
-    assert "Discard this recording? Its events and demonstration records will be deleted now." in html
-    # ...and none of the flag-off placeholders are rendered with it.
-    assert "RECORDING NOT IMPLEMENTED" not in html
-    assert "Recording is simulated" not in html
-    assert "no captured actions or demonstration records are saved" not in html
+    # Flag on: the controls are there and the off notice is gone.
+    assert "● Start recording" in html
+    assert "Recording isn't switched on" not in html
 
 
 @pytest.mark.django_db
