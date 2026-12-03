@@ -130,8 +130,8 @@ def test_lesson_base_url_resumes_first_unfinished_section(client, theory_setup):
     response = client.get(response.url)
     html = response.content.decode()
     assert "Mark Complete &amp; Continue" in html
-    assert "learning-workspace-grid" in html
-    assert "learning-workspace-aside" in html
+    assert "cd-lesson-grid" in html
+    assert "cd-lesson-aside" in html
     assert "Module 1" in html
     # §4: the global sidebar carries one roadmap entry, not individual lessons.
     assert "1. Lesson One" not in html
@@ -171,8 +171,8 @@ def test_sidebar_summarizes_current_section_and_refresher_is_contextual(client, 
     )
     concepts_page = client.get(concepts_url)
     concepts_html = concepts_page.content.decode()
-    progress_card = concepts_html.split('class="lrn-card lrn-progress-card"', 1)[1].split(
-        'class="lrn-card lrn-resources-card"', 1
+    progress_card = concepts_html.split('cd-lesson-progress"', 1)[1].split(
+        'cd-lesson-resources"', 1
     )[0]
     assert "Current section" in progress_card
     assert "Key concepts" in progress_card
@@ -232,7 +232,7 @@ def test_course_overview_uses_real_progress_modules_and_assessments(client, theo
     response = client.get(reverse("roadmap"))
     assert response.status_code == 200
     html = response.content.decode()
-    assert "course-overview-layout" in html
+    assert "cd-course" in html
     assert "Course modules" in html
     assert "Module One" in html
     assert "Lesson One" in html
@@ -265,9 +265,9 @@ def test_assessment_answers_resume_after_refresh_and_return_to_lesson(client, th
     )
     assert save.status_code == 204
     resumed = client.get(f"{assessment_url}?return_to={lesson_url}")
-    assert "learning-workspace-page" in resumed.content.decode()
-    assert "quiz-layout learning-workspace-grid" in resumed.content.decode()
-    assert "quiz-aside learning-workspace-aside" in resumed.content.decode()
+    assert "cd-quiz" in resumed.content.decode()
+    assert "cd-quiz-grid" in resumed.content.decode()
+    assert "cd-quiz-aside" in resumed.content.decode()
     assert "Mark for review" in resumed.content.decode()
     assert resumed.context["return_to"] == lesson_url
     assert resumed.context["saved_answers"][theory_setup["question"].pk] == theory_setup["wrong"].pk
@@ -672,13 +672,12 @@ def test_module_difficulty_badge_appears_only_when_set(client, theory_setup):
     module = theory_setup["module"]
 
     without = client.get(reverse("module-overview", args=[module.code]))
-    assert "◇ Intermediate".encode() not in without.content
-    assert "◇ Intermediate".encode() not in client.get(reverse("roadmap")).content
+    assert b'cd-level">Intermediate' not in without.content
+    assert b'cd-level">Intermediate' not in client.get(reverse("roadmap")).content
 
     module.difficulty = "intermediate"
     module.save(update_fields=("difficulty",))
     module_page = client.get(reverse("module-overview", args=[module.code]))
-    assert "◇ Intermediate".encode() in module_page.content
+    assert b'cd-level">Intermediate' in module_page.content
     course_page = client.get(reverse("roadmap"))
-    assert b"course-level" in course_page.content
-    assert "◇ Intermediate".encode() in course_page.content
+    assert b'cd-level">Intermediate' in course_page.content

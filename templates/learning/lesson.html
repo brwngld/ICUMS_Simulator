@@ -5,204 +5,200 @@
 {% block title %}{{ lesson.title }} · {{ current_section.title }} · ICUMS Simulator{% endblock %}
 {% block workspace_name %}{{ lesson.title }}{% endblock %}
 
-{% block extrastyle %}
-  {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/lesson.css' %}?v=20261017-1">
-{% endblock %}
+{% comment %}
+Theory lesson in the Clear Desk design: hero card, the lesson journey as a step row
+(path nodes from design/prototype), the section in a card, and an aside with progress,
+resources, the refresher link and the module's lessons. lesson-progress.js disables the
+completion button on submit (data-completion-form).
+{% endcomment %}
 
 {% block content %}
-  <div class="lrn learning-workspace-page">
-    {% if preview_mode %}<div class="dash-notice">PREVIEW — read-only draft lesson for instructors. Nothing here is saved, answered, or completed. <a href="{% url 'lesson-edit' lesson.pk %}">Back to lesson editor →</a></div>{% endif %}
+<div class="cd cd-page cd-course cd-lesson-page">
+<main class="cd-page-body">
+  {% if preview_mode %}<p class="form-status">PREVIEW — read-only draft lesson for instructors. Nothing here is saved, answered, or completed. <a href="{% url 'lesson-edit' lesson.pk %}">Back to lesson editor →</a></p>{% endif %}
 
-    <header class="lrn-head lrn-hero">
-      <div>
-        <div class="lrn-hero-kicker"><span>Module {{ module.order }}</span><span>Lesson {{ lesson_position }} of {{ lessons_in_module|length }}</span></div>
-        <h1>{{ lesson.title }}</h1>
-        <p class="lrn-sub">{% if lesson.summary %}{{ lesson.summary }}{% else %}Build your understanding through guided concepts, examples and practice.{% endif %}</p>
-        <div class="lrn-meta" aria-label="Lesson information">
-          {% if not preview_mode %}<span>◷ ~{{ reading_minutes }} min</span>{% endif %}
-          <span>▤ Reading</span>
-          <span class="lrn-status-pill">{% if progress.completed_at %}Completed{% else %}Not completed{% endif %}</span>
-        </div>
-      </div>
-    </header>
+  <section class="card card--pad-lg stack" aria-labelledby="lesson-h">
+    <p class="eyebrow eyebrow--brand">Module {{ module.order }} · Lesson {{ lesson_position }} of {{ lessons_in_module|length }}</p>
+    <h1 id="lesson-h" class="h1">{{ lesson.title }}</h1>
+    <p class="muted">{% if lesson.summary %}{{ lesson.summary }}{% else %}Build your understanding through guided concepts, examples and practice.{% endif %}</p>
+    <div class="row row--wrap" aria-label="Lesson information">
+      {% if not preview_mode %}<span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>~{{ reading_minutes }} min</span>{% endif %}
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-book"></use></svg>Reading</span>
+      <span class="pill {% if progress.completed_at %}pill--success{% else %}pill--brand{% endif %}">{% if progress.completed_at %}Completed{% else %}Not completed{% endif %}</span>
+    </div>
+  </section>
 
-    <nav class="lrn-journey" aria-label="Lesson journey">
-      <div class="lrn-journey-heading"><strong>Lesson journey</strong><span>{{ completed_section_count }} of {{ sections|length }} completed</span></div>
-      <div class="lrn-journey-steps">
-        {% for item in sections %}{% if item.state == 'locked' %}<span class="lrn-journey-step locked" aria-label="{{ item.title }} locked"><span>▣</span><small>{{ item.title }}</small></span>{% else %}<a class="lrn-journey-step {{ item.state }}" href="{{ item.url }}"><span>{% if item.state == 'done' %}✓{% else %}{{ forloop.counter }}{% endif %}</span><small>{{ item.title }}</small></a>{% endif %}{% endfor %}
-      </div>
-    </nav>
+  <nav class="card stack cd-journey" aria-label="Lesson journey">
+    <div class="row row--between"><strong>Lesson journey</strong><span class="small muted">{{ completed_section_count }} of {{ sections|length }} completed</span></div>
+    <ol class="list-plain cd-steps">
+      {% for item in sections %}
+        <li class="cd-step is-{{ item.state }}">{% if item.state == 'locked' %}<span class="cd-step__link" aria-label="{{ item.title }} locked"><span class="path__node path__node--todo"><svg class="icon icon--sm"><use href="#i-lock"></use></svg></span><small>{{ item.title }}</small></span>{% else %}<a class="cd-step__link" href="{{ item.url }}"{% if item.state == 'current' %} aria-current="step"{% endif %}><span class="path__node {% if item.state == 'done' %}path__node--done{% elif item.state == 'current' %}path__node--now{% else %}path__node--todo{% endif %}">{% if item.state == 'done' %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif item.state != 'current' %}{{ forloop.counter }}{% endif %}</span><small>{{ item.title }}</small></a>{% endif %}</li>
+      {% endfor %}
+    </ol>
+  </nav>
 
-    <div class="lrn-grid learning-workspace-grid">
-      <aside class="lrn-nav learning-workspace-aside" aria-label="Lesson support">
-        <div class="lrn-card lrn-progress-card">
-          <div class="lrn-nav-heading"><h4>Lesson progress</h4><span>{{ section_progress_percentage }}%</span></div>
-          <p class="lrn-progress-copy">{{ completed_section_count }} of {{ sections|length }} sections completed</p>
-          <div class="lrn-rail-progress" aria-hidden="true"><span style="width: {{ section_progress_percentage }}%"></span></div>
-          <div class="lrn-current-summary"><span>Current section</span><strong>{{ current_section.title }}</strong></div>
-        </div>
-        {% if lesson.resources.all %}
-        <div class="lrn-card lrn-resources-card">
-          <h4>Lesson Resources</h4>
-          <ul class="lrn-resources">
-            {% for resource in lesson.resources.all %}<li>{% if resource.url %}<a href="{{ resource.url }}" target="_blank" rel="noopener">{{ resource.title }}</a>{% else %}{{ resource.title }}{% endif %}</li>{% endfor %}
-          </ul>
-        </div>
-        {% endif %}
-        {% if current_section.slug == "example" or current_section.slug == "note" or current_section.slug == "practice" %}
-        <div class="lrn-card lrn-refresher-card">
-          <h4>Need a refresher?</h4>
-          <p>Review key concepts before continuing with your lesson.</p>
-          <a href="{{ concepts_url }}">Review key concepts →</a>
-        </div>
-        {% endif %}
-      </aside>
-
-      <article class="lrn-article learning-workspace-main{% if overview_mode %} lrn-overview{% endif %}" data-lrn-pane>
-        {% if overview_mode %}
-        <section class="lrn-enter lrn-overview-intro">
-          <span class="lrn-section-label">Lesson overview</span>
-          <h2>{{ lesson.title }}</h2>
-          <p>{% if lesson.summary %}{{ lesson.summary }}{% else %}This lesson brings together the essential ideas, practical context and decisions needed for this part of the programme.{% endif %}</p>
-          <div class="lrn-overview-meta">
-            <span>~{{ reading_minutes }} min reading</span>
-            <span>{{ sections|length }} learning steps</span>
-            {% if progress.completed_at %}<span class="lrn-status">Completed</span>{% else %}<span class="lrn-status">In progress</span>{% endif %}
+  <div class="split split--main-aside cd-lesson-grid">
+    <article class="card card--pad-lg stack cd-lesson-main{% if overview_mode %} is-overview{% endif %}" data-lrn-pane>
+      {% if overview_mode %}
+        <section class="stack">
+          <p class="eyebrow eyebrow--brand">Lesson overview</p>
+          <h2 class="h2">{{ lesson.title }}</h2>
+          <p class="muted">{% if lesson.summary %}{{ lesson.summary }}{% else %}This lesson brings together the essential ideas, practical context and decisions needed for this part of the programme.{% endif %}</p>
+          <div class="row row--wrap">
+            <span class="pill pill--neutral">~{{ reading_minutes }} min reading</span>
+            <span class="pill pill--neutral">{{ sections|length }} learning steps</span>
+            {% if progress.completed_at %}<span class="pill pill--success">Completed</span>{% else %}<span class="pill pill--brand">In progress</span>{% endif %}
           </div>
         </section>
 
-        <section class="lrn-enter lrn-overview-section lrn-objectives-panel">
-          <div class="lrn-objectives-heading"><span class="lrn-target" aria-hidden="true">◎</span><div><h2>What you'll learn</h2><p>By the end of this lesson, you should be able to:</p></div></div>
+        <section class="stack">
+          <div class="row"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-flag"></use></svg></span><div><h2 class="h3">What you'll learn</h2><p class="small muted">By the end of this lesson, you should be able to:</p></div></div>
           {% include "learning/_lesson_objective_list.html" %}
         </section>
 
-        <section class="lrn-enter lrn-overview-section">
-          <h2><small>Follow the journey</small>Lesson content</h2>
-          <div class="lrn-content-list">
+        <section class="stack">
+          <div><p class="eyebrow">Follow the journey</p><h2 class="h3">Lesson content</h2></div>
+          <ul class="list-plain cd-rows">
             {% for item in sections %}
-            <a class="lrn-content-item {{ item.state }}" href="{{ item.url }}">
-              <span class="lrn-content-number" aria-hidden="true">{% if item.state == "done" %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
-              <span class="lrn-content-copy"><strong>{{ item.title }}</strong><small>{{ item.stage }}{% if item.state == "current" %} · Continue here{% elif item.state == "done" %} · Completed{% endif %}</small></span>
-              <span class="lrn-content-arrow" aria-hidden="true">→</span>
-            </a>
+              <li><a class="cd-lesson-row{% if item.state == 'done' %} is-done{% elif item.state == 'current' %} is-now{% endif %}" href="{{ item.url }}">
+                <span class="cd-lesson__state" aria-hidden="true">{% if item.state == "done" %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% else %}{{ forloop.counter }}{% endif %}</span>
+                <span style="flex:1;min-width:0"><strong class="small">{{ item.title }}</strong><br><span class="tiny muted">{{ item.stage }}{% if item.state == "current" %} · Continue here{% elif item.state == "done" %} · Completed{% endif %}</span></span>
+                <svg class="icon icon--sm c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg>
+              </a></li>
+            {% endfor %}
+          </ul>
+        </section>
+
+        <div class="cd-lesson-actions"><a class="btn btn--primary" href="{{ current_section.url }}">{% if progress.completed_at %}Review lesson{% else %}Continue lesson{% endif %} →</a></div>
+      {% else %}
+        {% if current_section.slug == "objectives" %}
+          <section class="stack">
+            <div><p class="eyebrow eyebrow--brand">{{ current_section.stage }}</p><h2 class="h2">Why this lesson matters</h2></div>
+            <div class="cd-rich"><p>{% if lesson.summary %}{{ lesson.summary }}{% else %}This lesson introduces the key ideas, practical context and decisions you will need to understand this part of the programme.{% endif %}</p></div>
+            <div class="cd-block stack"><h3 class="h3">What you'll learn</h3>{% include "learning/_lesson_objective_list.html" %}</div>
+          </section>
+
+        {% elif current_section.slug == "concepts" %}
+          <section class="stack">
+            <div><p class="eyebrow eyebrow--brand">{{ current_section.stage }}</p><h2 class="h2">Key concepts</h2></div>
+            {% include "learning/_lesson_blocks.html" with blocks=part_units copy_class="" empty_message="Key concepts for this lesson have not been published yet." %}
+          </section>
+
+        {% elif current_section.slug == "example" %}
+          <section class="stack">
+            <div><p class="eyebrow eyebrow--brand">{{ current_section.stage }}</p><h2 class="h2">Worked example</h2></div>
+            {% include "learning/_lesson_blocks.html" with blocks=part_units copy_class="cd-rich--example" empty_message="A worked example for this lesson has not been published yet." %}
+          </section>
+
+        {% elif current_section.slug == "note" %}
+          <section class="stack">
+            <div><p class="eyebrow eyebrow--brand">{{ current_section.stage }}</p><h2 class="h2">Important note</h2></div>
+            {% include "learning/_lesson_blocks.html" with blocks=part_units copy_class="cd-rich--note" empty_message="There are no additional notes for this lesson yet." %}
+          </section>
+
+        {% elif current_section.slug == "practice" %}
+          <section class="stack" id="feedback">
+            <div><p class="eyebrow eyebrow--brand">{{ current_section.stage }}</p><h2 class="h2">Check what you have learned</h2></div>
+            {% if messages %}
+              {% for message in messages %}<p class="form-status{% if message.level_tag == 'error' or message.level_tag == 'warning' %} is-error{% endif %} cd-feedback {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
+            {% endif %}
+            {% if checks %}
+              {% if not preview_mode %}<p class="small muted">{{ checks_answered_correctly }} of {{ checks|length }} answered correctly</p>{% endif %}
+              {% include "learning/_part_rail.html" with unit="Question" %}
+              <div class="stack">
+                {% for check in part_units %}
+                  <form method="post" class="cd-block stack cd-check-form" id="check-{{ check.pk }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="answer_check">
+                    <input type="hidden" name="check_id" value="{{ check.pk }}">
+                    <h3 class="h3">{{ check.question_version.prompt }}</h3>
+                    <div class="stack cd-options" style="gap:8px">
+                      {% for option in check.question_version.options.all %}
+                        <label class="cd-option">
+                          <input type="radio" name="option" value="{{ option.pk }}" required>
+                          <span class="num-badge">{{ forloop.counter }}</span>
+                          <span>{{ option.label }}</span>
+                        </label>
+                      {% endfor %}
+                    </div>
+                    <div><button class="btn btn--primary" type="submit">Check response</button></div>
+                    <p class="small muted">Practice questions do not affect your assessment score. Retry an answer until it is correct.</p>
+                  </form>
+                {% endfor %}
+              </div>
+            {% else %}
+              <p class="muted">This lesson has no practice questions.</p>
+            {% endif %}
+          </section>
+        {% endif %}
+      {% endif %}
+
+      {% if key_terms %}
+        <section class="cd-block stack">
+          <h3 class="h3">Key terms</h3>
+          <div class="stack" style="gap:8px">
+            {% for term, definition in key_terms %}
+              <details class="cd-module" name="lesson-key-terms">
+                <summary><svg class="icon icon--sm c-brand" aria-hidden="true"><use href="#i-book"></use></svg><strong style="flex:1">{{ term }}</strong><svg class="icon icon--sm c-subtle cd-module__chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></summary>
+                <p class="small" style="padding:12px 14px">{{ definition }}</p>
+              </details>
             {% endfor %}
           </div>
         </section>
+      {% endif %}
 
-        <div class="lrn-overview-actions">
-          <a class="lrn-button" href="{{ current_section.url }}">{% if progress.completed_at %}Review lesson{% else %}Continue lesson{% endif %} →</a>
-        </div>
-        {% else %}
-        {% if current_section.slug == "objectives" %}
-        <section class="lrn-enter">
-          <h2><small>{{ current_section.stage }}</small>Why this lesson matters</h2>
-          <div class="lrn-introduction"><p>{% if lesson.summary %}{{ lesson.summary }}{% else %}This lesson introduces the key ideas, practical context and decisions you will need to understand this part of the programme.{% endif %}</p></div>
-          <div class="lrn-objectives-panel lrn-objectives-inline"><h3>What you'll learn</h3>{% include "learning/_lesson_objective_list.html" %}</div>
-        </section>
-
-        {% elif current_section.slug == "concepts" %}
-        <section class="lrn-enter">
-          <h2><small>{{ current_section.stage }}</small>Key concepts</h2>
-          {% include "learning/_lesson_blocks.html" with blocks=part_units copy_class="lrn-copy" empty_message="Key concepts for this lesson have not been published yet." %}
-        </section>
-
-        {% elif current_section.slug == "example" %}
-        <section class="lrn-enter">
-          <h2><small>{{ current_section.stage }}</small>Worked example</h2>
-          {% include "learning/_lesson_blocks.html" with blocks=part_units copy_class="lrn-copy lrn-scenario" empty_message="A worked example for this lesson has not been published yet." %}
-        </section>
-
-        {% elif current_section.slug == "note" %}
-        <section class="lrn-enter">
-          <h2><small>{{ current_section.stage }}</small>Important note</h2>
-          {% include "learning/_lesson_blocks.html" with blocks=part_units copy_class="lrn-key" empty_message="There are no additional notes for this lesson yet." %}
-        </section>
-
-        {% elif current_section.slug == "practice" %}
-        <section class="lrn-enter" id="feedback">
-          <h2><small>{{ current_section.stage }}</small>Check what you have learned</h2>
-          {% if messages %}
-            {% for message in messages %}<div class="lrn-feedback {{ message.tags }}" role="status">{{ message }}</div>{% endfor %}
-          {% endif %}
-          {% if checks %}
-          {% if not preview_mode %}<p class="lrn-hint">{{ checks_answered_correctly }} of {{ checks|length }} answered correctly</p>{% endif %}
-          {% include "learning/_part_rail.html" with unit="Question" %}
-          <div class="lrn-check-list">
-          {% for check in part_units %}
-          <form method="post" class="lrn-check" id="check-{{ check.pk }}">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="answer_check">
-            <input type="hidden" name="check_id" value="{{ check.pk }}">
-            <h5>{{ check.question_version.prompt }}</h5>
-            <div class="lrn-options">
-              {% for option in check.question_version.options.all %}
-              <label class="lrn-option">
-                <input type="radio" name="option" value="{{ option.pk }}" required>
-                <span class="lrn-option-letter">{{ forloop.counter }}</span>
-                <span>{{ option.label }}</span>
-              </label>
-              {% endfor %}
-            </div>
-            <button class="lrn-button" type="submit">Check response</button>
-            <p class="lrn-hint">Practice questions do not affect your assessment score. Retry an answer until it is correct.</p>
-          </form>
-          {% endfor %}
-          </div>
-          {% else %}
-          <p class="lrn-empty">This lesson has no practice questions.</p>
-          {% endif %}
-        </section>
-        {% endif %}
-
-        {% endif %}
-
-        {% if key_terms %}
-        <div class="lrn-supporting">
-          <section class="lrn-card lrn-glossary">
-            <h4>Key terms</h4>
-            <div class="lrn-glossary-list">
-              {% for term, definition in key_terms %}
-              <details name="lesson-key-terms">
-                <summary><span class="lrn-glossary-icon" aria-hidden="true">▤</span><span class="lrn-glossary-term">{{ term }}</span><span class="lrn-glossary-toggle" aria-hidden="true">＋</span></summary>
-                <p>{{ definition }}</p>
-              </details>
-              {% endfor %}
-            </div>
-          </section>
-        </div>
-        {% endif %}
-
-        {% if not overview_mode %}
-        <div class="lrn-complete">
-          <a href="{% if preview_mode %}{% url 'lesson-edit' lesson.pk %}{% else %}{% url 'module-overview' module.code %}{% endif %}">{% if preview_mode %}Back to lesson editor{% else %}Return to module overview{% endif %}</a>
-          <div class="lrn-pager">
-            {% if prev_section %}<a class="lrn-button is-ghost" href="{{ prev_section.url }}">← {{ prev_section.title }}</a>{% endif %}
+      {% if not overview_mode %}
+        <div class="cd-lesson-actions">
+          <a class="btn btn--quiet" href="{% if preview_mode %}{% url 'lesson-edit' lesson.pk %}{% else %}{% url 'module-overview' module.code %}{% endif %}">{% if preview_mode %}Back to lesson editor{% else %}Return to module overview{% endif %}</a>
+          <div class="row row--wrap">
+            {% if prev_section %}<a class="btn btn--secondary" href="{{ prev_section.url }}">← {{ prev_section.title }}</a>{% endif %}
             {% if next_part_url %}
-            <a class="lrn-button" href="{{ next_part_url }}">Next →</a>
+              <a class="btn btn--primary" href="{{ next_part_url }}">Next →</a>
             {% elif part_locked %}
-            <span class="lrn-hint">Answer this question to continue.</span>
+              <span class="small muted">Answer this question to continue.</span>
             {% else %}
-            <form method="post" data-completion-form>
-              {% csrf_token %}
-              <input type="hidden" name="action" value="continue">
-              <button class="lrn-button" type="submit">{% if progress.completed_at %}{% if next_section %}Next: {{ next_section.title }} →{% else %}Return to module →{% endif %}{% elif next_section %}Mark Complete &amp; Continue →{% else %}Complete Lesson →{% endif %}</button>
-            </form>
+              <form method="post" data-completion-form>
+                {% csrf_token %}
+                <input type="hidden" name="action" value="continue">
+                <button class="btn btn--primary" type="submit">{% if progress.completed_at %}{% if next_section %}Next: {{ next_section.title }} →{% else %}Return to module →{% endif %}{% elif next_section %}Mark Complete &amp; Continue →{% else %}Complete Lesson →{% endif %}</button>
+              </form>
             {% endif %}
           </div>
         </div>
-        {% endif %}
-      </article>
+      {% endif %}
+    </article>
 
-      <section class="lrn-module-continuation" aria-label="Module continuation">
-        <div class="lrn-card">
-          <h4>Module lessons</h4>
-          <ol class="lrn-lessons">
-            {% for item in lessons_in_module %}<li{% if item.pk == lesson.pk %} class="on"{% endif %}>{{ item.title }}</li>{% endfor %}
-          </ol>
-        </div>
+    <aside class="stack cd-lesson-aside" aria-label="Lesson support">
+      <section class="card stack cd-lesson-progress">
+        <div class="row row--between"><h2 class="h3">Lesson progress</h2><span class="small c-brand" style="font-weight:600">{{ section_progress_percentage }}%</span></div>
+        <p class="small muted">{{ completed_section_count }} of {{ sections|length }} sections completed</p>
+        <div class="progress progress--thin" style="flex:none" aria-hidden="true"><span style="width: {{ section_progress_percentage }}%"></span></div>
+        <p class="small"><span class="muted">Current section</span><br><strong>{{ current_section.title }}</strong></p>
       </section>
-    </div>
+      {% if lesson.resources.all %}
+        <section class="card stack cd-lesson-resources">
+          <h2 class="h3">Lesson Resources</h2>
+          <ul class="list-plain stack" style="gap:8px">
+            {% for resource in lesson.resources.all %}<li class="small">{% if resource.url %}<a href="{{ resource.url }}" target="_blank" rel="noopener">{{ resource.title }}</a>{% else %}{{ resource.title }}{% endif %}</li>{% endfor %}
+          </ul>
+        </section>
+      {% endif %}
+      {% if current_section.slug == "example" or current_section.slug == "note" or current_section.slug == "practice" %}
+        <section class="card stack">
+          <h2 class="h3">Need a refresher?</h2>
+          <p class="small muted">Review key concepts before continuing with your lesson.</p>
+          <a class="small cd-card-link" href="{{ concepts_url }}">Review key concepts →</a>
+        </section>
+      {% endif %}
+      <section class="card card--flush" aria-label="Module continuation">
+        <h2 class="h3" style="padding:16px 18px 10px">Module lessons</h2>
+        <ol class="list-plain cd-module-lessons">
+          {% for item in lessons_in_module %}<li{% if item.pk == lesson.pk %} class="is-current" aria-current="true"{% endif %}><span class="num-badge{% if item.pk == lesson.pk %} num-badge--brand{% endif %}">{{ forloop.counter }}</span>{{ item.title }}</li>{% endfor %}
+        </ol>
+      </section>
+    </aside>
   </div>
-  <script src="{% static 'js/lesson-progress.js' %}?v=20261014-1"></script>
+</main>
+</div>
+<script src="{% static 'js/lesson-progress.js' %}?v=20261014-1"></script>
 {% endblock %}

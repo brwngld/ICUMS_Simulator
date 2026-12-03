@@ -12,103 +12,55 @@ displays and links.
 {% block title %}{{ journey.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Journey{% endblock %}
 
 {% block content %}
-  <div class="dash hyb-roadmap">
-    <header class="dash-head">
-      <div>
-        <p class="dash-eyebrow">{{ journey.course.title }} · Theory &amp; Practical</p>
-        <h1>{{ journey.title }}</h1>
-        <p class="dash-eyebrow">{{ journey.get_start_mode_display }}</p>
-      </div>
-    </header>
+<div class="cd cd-page cd-course">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">{{ journey.course.title }} · Theory &amp; Practical</p>
+      <h1 class="h1">{{ journey.title }}</h1>
+      <p class="eyebrow">{{ journey.get_start_mode_display }}</p>
+    </div>
+  </header>
 
-    {% if complete %}
-      <p class="hyb-done-note" role="status">Journey complete — every step is verified and all required records are in place.</p>
-    {% endif %}
+  {% if complete %}
+    <p class="form-status hyb-done-note" role="status">Journey complete — every step is verified and all required records are in place.</p>
+  {% endif %}
 
-    <section class="hyb-card">
-      <h2>Journey steps</h2>
-      <ol class="hyb-journey">
+  <div class="split split--main-aside">
+    <section class="card card--pad-lg stack">
+      <h2 class="h2">Journey steps</h2>
+      <ol class="path">
         {% for row in rows %}
-          <li class="{% if row.satisfied %}done{% elif row.is_current %}now{% endif %}">
-            {% if row.satisfied %}
-              <span>✓</span>
-            {% else %}
-              <span>{{ row.position }}</span>
-            {% endif %}
-            <small>
-              {{ row.step.title }}
-              {% if row.is_current %} <strong class="dash-pill is-ok">Resume here</strong>{% endif %}
-              {% if row.requirement %} — {{ row.requirement }}{% endif %}
-            </small>
+          <li class="path__item">
+            <span class="path__node {% if row.satisfied %}path__node--done{% elif row.is_current %}path__node--now{% else %}path__node--todo{% endif %}">{% if row.satisfied %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif not row.is_current %}{{ row.position }}{% endif %}</span>
+            <span class="path__meta"{% if row.is_current %} style="color:var(--ink)"{% endif %}>
+              <span>{{ row.step.title }}{% if row.is_current %} <strong class="pill pill--brand">Resume here</strong>{% endif %}</span>
+              {% if row.requirement %}<span class="tiny muted">{{ row.requirement }}</span>{% endif %}
+            </span>
           </li>
         {% endfor %}
       </ol>
-      {% if current_step %}
-        <a class="dash-primary" href="{% url 'hybrid-workspace' current_step.lesson.pk %}">Continue in the workspace</a>
-      {% endif %}
-      {% if not complete and rows %}
-        <form method="post" action="{% url 'hybrid-journey-advance' journey.pk %}">
-          {% csrf_token %}
-          <button class="dash-secondary" type="submit">I have completed this step — continue</button>
-        </form>
-      {% endif %}
+      <div class="row row--wrap">
+        {% if current_step %}
+          <a class="btn btn--primary" href="{% url 'hybrid-workspace' current_step.lesson.pk %}">Continue in the workspace</a>
+        {% endif %}
+        {% if not complete and rows %}
+          <form method="post" action="{% url 'hybrid-journey-advance' journey.pk %}">
+            {% csrf_token %}
+            <button class="btn btn--secondary" type="submit">I have completed this step — continue</button>
+          </form>
+        {% endif %}
+      </div>
     </section>
 
     {% if role_rows %}
-      <section class="hyb-card">
-        <h2>Required records</h2>
-        <ul class="hyb-journey">
-          {% for role_row in role_rows %}
-            <li class="{% if role_row.step_verified %}done{% elif role_row.association %}now{% endif %}" data-role-row="{{ role_row.role.pk }}">
-              <span>{% if role_row.step_verified %}✓{% elif role_row.association %}•{% else %}○{% endif %}</span>
-              <div>
-                <strong>{{ role_row.role.label }}</strong>
-                <small>{{ role_row.record_type_label }} · {{ role_row.role.get_creation_mode_display }}</small>
-                <p class="hyb-feedback" data-role-state>{{ role_row.state_label }}</p>
-                {% if role_row.association %}
-                  <p class="hyb-feedback">Current record: #{{ role_row.association.record_id }} · {{ role_row.association.get_assignment_source_display }}</p>
-                {% else %}
-                  <p class="hyb-feedback">{{ role_row.message }}</p>
-                {% endif %}
-                {% if role_row.state == "ineligible" %}<p class="hyb-feedback" data-tone="fail">{{ role_row.message }}</p>{% endif %}
-
-                {% if role_row.can_attribute %}
-                  <button class="dash-secondary" type="button" data-record-select aria-expanded="false" aria-controls="record-options-{{ role_row.role.pk }}">
-                    {% if role_row.association %}Replace record{% else %}Select record{% endif %}
-                  </button>
-                  <div id="record-options-{{ role_row.role.pk }}" data-record-options hidden>
-                    {% if role_row.eligible %}
-                      <form data-attribution-form data-endpoint="{% url 'hybrid-journey-role-attribute' journey.pk role_row.role.pk %}">
-                        {% csrf_token %}
-                        <fieldset>
-                          <legend>Select an eligible {{ role_row.record_type_label|lower }}</legend>
-                          {% for record in role_row.eligible %}
-                            <label>
-                              <input type="radio" name="record_choice" required
-                                     data-attribution-key="{% if record.creation_id %}creation_id{% else %}record_id{% endif %}"
-                                     value="{{ record.creation_id|default:record.record_id }}"
-                                     {% if record.chosen %}checked{% endif %}>
-                              {{ record.record_label }} · {{ record.record_status }} · created {{ record.record_created_at|date:"j M Y, H:i" }}
-                              {% if not record.in_window %}· Changed before this step.{% endif %}
-                            </label>
-                          {% endfor %}
-                        </fieldset>
-                        <button class="dash-primary" type="submit">Use selected record</button>
-                        <p class="hyb-feedback" data-attribution-message role="status" aria-live="polite"></p>
-                      </form>
-                    {% else %}
-                      <p class="hyb-feedback" role="status">No eligible records are available. Create the required record in the simulator, then return to this page.</p>
-                    {% endif %}
-                  </div>
-                {% elif review_mode %}
-                  <p class="hyb-feedback">Instructor review is view-only.</p>
-                {% endif %}
-              </div>
-            </li>
-          {% endfor %}
-        </ul>
+      <section class="card stack">
+        <h2 class="h3">Required records</h2>
+        {% include "hybrid/_role_rows.html" %}
       </section>
     {% endif %}
   </div>
-  <script src="{% static 'js/hybrid-attribution.js' %}?v=20261029-1" defer></script>
+</main>
+</div>
+<script src="{% static 'js/hybrid-attribution.js' %}?v=20261029-1" defer></script>
 {% endblock %}

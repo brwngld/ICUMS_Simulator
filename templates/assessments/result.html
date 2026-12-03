@@ -4,62 +4,59 @@
 {% block title %}{{ attempt.assessment.title }} · Result · ICUMS Simulator{% endblock %}
 {% block workspace_name %}{{ attempt.assessment.title }} · Result{% endblock %}
 
-{% block extrastyle %}
-  {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/quiz.css' %}?v=20261015-1">
-{% endblock %}
-
 {% block content %}
-  <div class="quiz learning-workspace-page learning-workspace-main learning-workspace-main-wide">
-    <section class="quiz-result {% if passed %}is-pass{% endif %}" role="status">
-      <span class="quiz-result-icon" aria-hidden="true">{% if passed %}♙{% else %}↻{% endif %}</span>
-      <h1>Assessment completed</h1>
-      <p>{{ attempt.assessment.title }} · Attempt {{ attempt.attempt_number }}</p>
-      <div class="quiz-result-score">{{ attempt.percentage }}%</div>
-      <span class="quiz-outcome">{% if passed %}Passed{% else %}Not passed yet{% endif %}</span>
-      <p>Required score: {{ pass_mark }}% · {{ attempt.score }} of {{ attempt.maximum_score }} points</p>
-      {% if attempts_limited %}<p>{{ remaining_attempts }} attempt{{ remaining_attempts|pluralize }} remaining.</p>{% endif %}
-      {% if not passed %}
-      <p>You need {{ pass_mark }}% or more to pass. Review the questions below, revisit the lesson sections, and retake the assessment when you are ready.</p>
-      {% endif %}
-      <div class="quiz-result-actions">
-        <a class="quiz-button is-ghost" href="#answer-review">Review answers</a>
-        {% if passed %}
-        <a class="quiz-button" href="{{ continue_url }}">{{ continue_label }}</a>
+<div class="cd cd-page cd-course cd-quiz">
+<main class="cd-page-body">
+  <section class="card card--pad-lg cd-result{% if passed %} is-pass{% endif %}" role="status">
+    <span class="cd-result__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="{% if passed %}#i-award{% else %}#i-refresh{% endif %}"></use></svg></span>
+    <h1 class="h1">Assessment completed</h1>
+    <p class="muted">{{ attempt.assessment.title }} · Attempt {{ attempt.attempt_number }}</p>
+    <div class="cd-result__score">{{ attempt.percentage }}%</div>
+    <span class="pill {% if passed %}pill--success{% else %}pill--warn{% endif %}">{% if passed %}Passed{% else %}Not passed yet{% endif %}</span>
+    <p class="small muted">Required score: {{ pass_mark }}% · {{ attempt.score }} of {{ attempt.maximum_score }} points</p>
+    {% if attempts_limited %}<p class="small muted">{{ remaining_attempts }} attempt{{ remaining_attempts|pluralize }} remaining.</p>{% endif %}
+    {% if not passed %}
+      <p class="small" style="max-width:560px">You need {{ pass_mark }}% or more to pass. Review the questions below, revisit the lesson sections, and retake the assessment when you are ready.</p>
+    {% endif %}
+    <div class="row row--wrap" style="justify-content:center">
+      <a class="btn btn--secondary" href="#answer-review">Review answers</a>
+      {% if passed %}
+        <a class="btn btn--primary" href="{{ continue_url }}">{{ continue_label }}</a>
+      {% else %}
+        {% if retake_allowed %}
+          <a class="btn btn--primary" href="{{ retake_url }}">Retake assessment</a>
         {% else %}
-          {% if retake_allowed %}
-          <a class="quiz-button" href="{{ retake_url }}">Retake assessment</a>
-          {% else %}
-          <span class="quiz-button" aria-disabled="true">No attempts remaining — ask your instructor</span>
-          {% endif %}
-        <a class="quiz-button is-ghost" href="{{ return_to }}">Return to lessons</a>
+          <span class="btn" aria-disabled="true">No attempts remaining — ask your instructor</span>
         {% endif %}
-      </div>
-    </section>
+        <a class="btn btn--secondary" href="{{ return_to }}">Return to lessons</a>
+      {% endif %}
+    </div>
+  </section>
 
-    <div class="quiz-review-grid" id="answer-review">
-      {% for entry in review %}
-      <article class="quiz-response">
-        <h3>{{ forloop.counter }}. {{ entry.question.prompt }}</h3>
+  <div class="cd-card-grid" id="answer-review">
+    {% for entry in review %}
+      <article class="card stack" style="gap:8px">
+        <h2 class="h3">{{ forloop.counter }}. {{ entry.question.prompt }}</h2>
         {% if entry.response %}
           {% if entry.response.is_correct %}
-          <span class="tag ok">Correct</span>
+            <span class="pill pill--success" style="align-self:flex-start">Correct</span>
           {% else %}
-          <span class="tag no">Incorrect</span>
+            <span class="pill pill--error" style="align-self:flex-start">Incorrect</span>
           {% endif %}
         {% else %}
-        <span class="tag no">Not answered</span>
+          <span class="pill pill--error" style="align-self:flex-start">Not answered</span>
         {% endif %}
-        <p><strong>Your answer:</strong> {% if entry.chosen %}{{ entry.chosen.label }}{% else %}—{% endif %}</p>
+        <p class="small"><strong>Your answer:</strong> {% if entry.chosen %}{{ entry.chosen.label }}{% else %}—{% endif %}</p>
         {% if entry.response and not entry.response.is_correct and entry.correct %}
-        <p><strong>Correct answer:</strong> {{ entry.correct.label }}</p>
+          <p class="small"><strong>Correct answer:</strong> {{ entry.correct.label }}</p>
         {% endif %}
-        {% if entry.question.explanation %}<p class="why"><strong>Why:</strong> {{ entry.question.explanation }}</p>{% endif %}
+        {% if entry.question.explanation %}<p class="small muted"><strong>Why:</strong> {{ entry.question.explanation }}</p>{% endif %}
         {% if entry.response and not entry.response.is_correct and entry.question.remediation_resource %}
-        <p class="why">Recommended reading: {% if entry.question.remediation_resource.url %}<a href="{{ entry.question.remediation_resource.url }}">{{ entry.question.remediation_resource.title }}</a>{% else %}{{ entry.question.remediation_resource.title }}{% endif %}</p>
+          <p class="small muted">Recommended reading: {% if entry.question.remediation_resource.url %}<a href="{{ entry.question.remediation_resource.url }}">{{ entry.question.remediation_resource.title }}</a>{% else %}{{ entry.question.remediation_resource.title }}{% endif %}</p>
         {% endif %}
       </article>
-      {% endfor %}
-    </div>
+    {% endfor %}
   </div>
+</main>
+</div>
 {% endblock %}

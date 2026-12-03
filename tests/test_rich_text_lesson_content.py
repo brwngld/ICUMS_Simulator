@@ -36,7 +36,7 @@ UNSAFE_BODY = (
 
 
 def _lesson_markup(html):
-    return re.findall(r'<div class="lrn-copy[^"]*">(.*?)</div>', html, flags=re.S)
+    return re.findall(r'<div class="cd-rich[^"]*">(.*?)</div>', html, flags=re.S)
 
 
 def _learner_on_concepts(client, course):

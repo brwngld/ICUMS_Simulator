@@ -4,82 +4,78 @@
 {% block workspace_name %}{{ attempt.scenario_version.scenario.title }}{% endblock %}
 
 {% block content %}
-  <div class="dash">
-    <header class="dash-head">
-      <div>
-        <p class="dash-eyebrow">{{ attempt.scenario_version.scenario.get_area_display }} · {{ attempt.scenario_version.get_purpose_display }} · {{ attempt.get_assistance_mode_display }} · Attempt {{ attempt.attempt_number }}</p>
-        <h1>{{ attempt.scenario_version.scenario.title }}</h1>
-        <p>Saved {{ attempt.last_saved_at }}</p>
-      </div>
-      <span class="dash-status">{{ attempt.get_status_display }}</span>
-    </header>
-    <p class="dash-reference"><strong>Training layout:</strong> {{ attempt.scenario_version.get_reference_status_display }}. This is not a live ICUMS transaction.</p>
-
-    <div class="dash-workspace">
-      <aside class="dash-panel">
-        <div class="dash-panel-head">
-          <div><h2>Workflow</h2><p>Stages of this scenario</p></div>
-        </div>
-        <ol class="dash-workflow-list">
-          {% for state in attempt.scenario_version.states.all %}<li{% if state.pk == attempt.current_state_id %} aria-current="step"{% endif %}>{{ state.label }}</li>{% endfor %}
-        </ol>
-      </aside>
-
-      <section class="dash-panel">
-        <div class="dash-panel-head">
-          <div><p class="dash-eyebrow">Current status</p><h2>{{ attempt.current_state.label }}</h2></div>
-        </div>
-        {% if attempt.assistance_mode == "beginner" or attempt.assistance_mode == "intermediate" %}<p>{{ attempt.current_state.guidance }}</p>{% endif %}
-        {% if state_binding and attempt.status == "in_progress" %}
-          <div class="dash-callout">
-            <p><strong>Simulator task:</strong> {{ state_binding.task }}</p>
-            <p class="dash-muted">Open the simulator page in a separate tab, complete the task, then come back and check your work.</p>
-            <div class="dash-actions">
-              <form method="post" target="_blank" rel="noopener" action="{% url 'scenario-open-step' attempt.pk %}">{% csrf_token %}<button class="dash-secondary" type="submit">Open simulator step</button></form>
-              {% if state_binding.verify %}<form method="post" action="{% url 'scenario-check-step' attempt.pk %}">{% csrf_token %}<button class="dash-primary" type="submit">Check my work</button></form>{% endif %}
-            </div>
-          </div>
-        {% endif %}
-        <h3 style="margin: 1rem 0 0; font-size: .85rem;">Available actions</h3>
-        <div class="dash-action-list">
-          {% for action in available_actions %}
-            <form method="post" action="{% url 'scenario-action' attempt.pk action.pk %}">{% csrf_token %}<button class="dash-primary" type="submit">{{ action.label }}</button></form>
-          {% empty %}<p class="dash-empty">No actions are currently available.</p>{% endfor %}
-        </div>
-        {% if attempt.status == "in_progress" and attempt.assistance_mode != "advanced" and attempt.assistance_mode != "competency" %}
-          <form method="post" action="{% url 'scenario-hint' attempt.pk %}" style="margin: .75rem 0 0;">{% csrf_token %}<button class="dash-secondary" type="submit">Request a hint</button></form>
-        {% endif %}
-        {% if attempt.status == "completed" %}<div class="dash-callout"><strong>Scenario complete.</strong> Your full action history has been retained.{% if attempt.evaluation %} <a href="{% url 'practical-evaluation' attempt.evaluation.pk %}">View competency evidence</a>.{% endif %}</div>{% endif %}
-      </section>
-
-      <aside class="dash-panel dash-docs">
-        <div class="dash-panel-head">
-          <div><h2>Fictitious documents</h2><p>Reference paperwork for this scenario</p></div>
-        </div>
-        {% for bill in attempt.scenario_version.bills_of_lading.all %}
-          {% if bill.status == "published" %}<details open><summary>{{ bill.title }}</summary><p class="dash-muted">Bill of Lading · {{ bill.reference }} · {{ bill.get_template_display }}</p><div class="dash-actions"><a class="dash-secondary" target="_blank" rel="noopener" href="{% url 'bill-of-lading-pdf' bill.pk %}">View PDF</a><a class="dash-module-link" href="{% url 'bill-of-lading-pdf' bill.pk %}?download=1">Download PDF</a></div></details>{% endif %}
-        {% endfor %}
-        {% for document in attempt.scenario_version.commercial_documents.all %}
-          {% if document.status == 'published' %}<p><strong>{{ document.get_document_type_display }}:</strong> {{ document.reference }} — <a href="{% url 'commercial-document-pdf' document.pk %}">View PDF</a> · <a href="{% url 'commercial-document-pdf' document.pk %}?download=1">Download PDF</a></p>{% endif %}
-        {% endfor %}
-        {% for document in attempt.scenario_version.documents.all %}
-          <details{% if forloop.first %} open{% endif %}>
-            <summary>{{ document.title }}</summary>
-            <p class="dash-muted">{{ document.document_type }} · {{ document.reference }}</p>
-            <dl>{% for key, value in document.learner_data.items %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% endfor %}</dl>
-            <div class="dash-actions"><a class="dash-secondary" target="_blank" rel="noopener" href="{% url 'scenario-document-pdf' document.pk %}">View PDF</a><a class="dash-module-link" href="{% url 'scenario-document-pdf' document.pk %}?download=1">Download PDF</a></div>
-          </details>
-        {% empty %}<p class="dash-empty">No documents are attached.</p>{% endfor %}
-      </aside>
+<div class="cd cd-page">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">{{ attempt.scenario_version.scenario.get_area_display }} · {{ attempt.scenario_version.get_purpose_display }} · {{ attempt.get_assistance_mode_display }} · Attempt {{ attempt.attempt_number }}</p>
+      <h1 class="h1">{{ attempt.scenario_version.scenario.title }}</h1>
+      <p class="small muted">Saved {{ attempt.last_saved_at }}</p>
     </div>
+    <span class="pill pill--brand">{{ attempt.get_status_display }}</span>
+  </header>
+  <p class="small muted"><strong>Training layout:</strong> {{ attempt.scenario_version.get_reference_status_display }}. This is not a live ICUMS transaction.</p>
 
-    <section class="dash-panel">
-      <div class="dash-panel-head">
-        <div><h2>Recorded activity</h2><p>Actions taken in this attempt</p></div>
-      </div>
-      <ol class="dash-history">
-        {% for action in attempt.actions.all %}<li><strong>{{ action.action_code }}</strong> — {{ action.state_before }} → {{ action.state_after }}</li>{% empty %}<li>No actions recorded yet.</li>{% endfor %}
+  <div class="cd-practice-grid">
+    <aside class="card stack">
+      <div><h2 class="h3">Workflow</h2><p class="small muted">Stages of this scenario</p></div>
+      <ol class="path">
+        {% for state in attempt.scenario_version.states.all %}<li class="path__item"{% if state.pk == attempt.current_state_id %} aria-current="step"{% endif %}><span class="path__node {% if state.pk == attempt.current_state_id %}path__node--now{% else %}path__node--todo{% endif %}">{% if state.pk != attempt.current_state_id %}{{ forloop.counter }}{% endif %}</span><span class="path__meta"{% if state.pk == attempt.current_state_id %} style="color:var(--ink)"{% endif %}><span>{{ state.label }}</span></span></li>{% endfor %}
       </ol>
+    </aside>
+
+    <section class="card card--pad-lg stack">
+      <div><p class="eyebrow eyebrow--brand">Current status</p><h2 class="h2">{{ attempt.current_state.label }}</h2></div>
+      {% if attempt.assistance_mode == "beginner" or attempt.assistance_mode == "intermediate" %}<p>{{ attempt.current_state.guidance }}</p>{% endif %}
+      {% if state_binding and attempt.status == "in_progress" %}
+        <div class="path__now">
+          <p><strong>Simulator task:</strong> {{ state_binding.task }}</p>
+          <p class="small muted">Open the simulator page in a separate tab, complete the task, then come back and check your work.</p>
+          <div class="row row--wrap">
+            <form method="post" target="_blank" rel="noopener" action="{% url 'scenario-open-step' attempt.pk %}">{% csrf_token %}<button class="btn btn--secondary" type="submit">Open simulator step</button></form>
+            {% if state_binding.verify %}<form method="post" action="{% url 'scenario-check-step' attempt.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Check my work</button></form>{% endif %}
+          </div>
+        </div>
+      {% endif %}
+      <h3 class="h3">Available actions</h3>
+      <div class="row row--wrap">
+        {% for action in available_actions %}
+          <form method="post" action="{% url 'scenario-action' attempt.pk action.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">{{ action.label }}</button></form>
+        {% empty %}<p class="small muted">No actions are currently available.</p>{% endfor %}
+      </div>
+      {% if attempt.status == "in_progress" and attempt.assistance_mode != "advanced" and attempt.assistance_mode != "competency" %}
+        <form method="post" action="{% url 'scenario-hint' attempt.pk %}">{% csrf_token %}<button class="btn btn--quiet" type="submit">Request a hint</button></form>
+      {% endif %}
+      {% if attempt.status == "completed" %}<p class="form-status"><strong>Scenario complete.</strong> Your full action history has been retained.{% if attempt.evaluation %} <a href="{% url 'practical-evaluation' attempt.evaluation.pk %}">View competency evidence</a>.{% endif %}</p>{% endif %}
     </section>
+
+    <aside class="card stack">
+      <div><h2 class="h3">Fictitious documents</h2><p class="small muted">Reference paperwork for this scenario</p></div>
+      {% for bill in attempt.scenario_version.bills_of_lading.all %}
+        {% if bill.status == "published" %}<details class="cd-module" open><summary><strong style="flex:1">{{ bill.title }}</strong><svg class="icon icon--sm c-subtle cd-module__chev"><use href="#i-chevdown"></use></svg></summary><div class="stack" style="padding:12px 14px;gap:8px"><p class="small muted">Bill of Lading · {{ bill.reference }} · {{ bill.get_template_display }}</p><div class="row row--wrap"><a class="btn btn--secondary btn--sm" target="_blank" rel="noopener" href="{% url 'bill-of-lading-pdf' bill.pk %}">View PDF</a><a class="btn btn--quiet btn--sm" href="{% url 'bill-of-lading-pdf' bill.pk %}?download=1">Download PDF</a></div></div></details>{% endif %}
+      {% endfor %}
+      {% for document in attempt.scenario_version.commercial_documents.all %}
+        {% if document.status == 'published' %}<p class="small"><strong>{{ document.get_document_type_display }}:</strong> {{ document.reference }} — <a href="{% url 'commercial-document-pdf' document.pk %}">View PDF</a> · <a href="{% url 'commercial-document-pdf' document.pk %}?download=1">Download PDF</a></p>{% endif %}
+      {% endfor %}
+      {% for document in attempt.scenario_version.documents.all %}
+        <details class="cd-module"{% if forloop.first %} open{% endif %}>
+          <summary><strong style="flex:1">{{ document.title }}</strong><svg class="icon icon--sm c-subtle cd-module__chev"><use href="#i-chevdown"></use></svg></summary>
+          <div class="stack" style="padding:12px 14px;gap:8px">
+            <p class="small muted">{{ document.document_type }} · {{ document.reference }}</p>
+            <dl class="cd-dl small">{% for key, value in document.learner_data.items %}<dt>{{ key }}</dt><dd>{{ value }}</dd>{% endfor %}</dl>
+            <div class="row row--wrap"><a class="btn btn--secondary btn--sm" target="_blank" rel="noopener" href="{% url 'scenario-document-pdf' document.pk %}">View PDF</a><a class="btn btn--quiet btn--sm" href="{% url 'scenario-document-pdf' document.pk %}?download=1">Download PDF</a></div>
+          </div>
+        </details>
+      {% empty %}<p class="small muted">No documents are attached.</p>{% endfor %}
+    </aside>
   </div>
+
+  <section class="card stack">
+    <div><h2 class="h3">Recorded activity</h2><p class="small muted">Actions taken in this attempt</p></div>
+    <ol class="cd-bullets small" style="list-style:decimal">
+      {% for action in attempt.actions.all %}<li><strong>{{ action.action_code }}</strong> — {{ action.state_before }} → {{ action.state_after }}</li>{% empty %}<li>No actions recorded yet.</li>{% endfor %}
+    </ol>
+  </section>
+</main>
+</div>
 {% endblock %}

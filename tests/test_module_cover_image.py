@@ -120,7 +120,7 @@ def test_learner_sees_cover_on_module_and_course_overview(client, author):
 
     course_page = client.get(reverse("roadmap"))
     assert course_page.status_code == 200
-    assert b"course-module-thumb" in course_page.content
+    assert b"cd-thumb" in course_page.content
     assert author["programme"].cover_image.url.encode() in course_page.content
     assert static("image/default-course.png").encode() not in course_page.content
 
@@ -134,5 +134,5 @@ def test_learner_without_cover_sees_no_broken_image(client, author):
     assert b'src=""' not in module_page.content
     course_page = client.get(reverse("roadmap"))
     assert static("image/default-course.png").encode() in course_page.content
-    assert b"course-module-thumb" not in course_page.content
-    assert b"course-module-number" in course_page.content
+    assert b"cd-thumb" not in course_page.content
+    assert b'class="num-badge' in course_page.content

@@ -396,7 +396,7 @@
             var journey = root.querySelector("[data-hyb-journey]");
             if (journey && !journey.parentElement.querySelector(".hyb-done-note")) {
               var note = document.createElement("p");
-              note.className = "hyb-done-note";
+              note.className = "form-status hyb-done-note";
               note.textContent = "Lesson complete — every step is verified and the theory is acknowledged.";
               journey.parentElement.appendChild(note);
             }
@@ -440,7 +440,7 @@
     acknowledgeButton.addEventListener("click", function () {
       post("/acknowledge-theory/").then(function (result) {
         if (result.ok && result.data.ok) {
-          acknowledgeButton.outerHTML = '<span class="dash-pill is-ok">Theory acknowledged ✓</span>';
+          acknowledgeButton.outerHTML = '<span class="pill pill--success">Theory acknowledged ✓</span>';
         }
       });
     });

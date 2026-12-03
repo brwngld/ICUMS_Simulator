@@ -5,51 +5,46 @@
 {% block workspace_name %}Notifications{% endblock %}
 
 {% block content %}
-  <div class="dash student-dashboard">
-    <div class="dash-notice">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</div>
-
-    <header class="dash-head account-head">
-      <div>
-        <h1>Notifications</h1>
-        <p>Updates about your programmes, simulator access and training records.</p>
-      </div>
-      {% if unread_notifications %}
-        <form method="post" action="{% url 'account-notifications-read' %}">
-          {% csrf_token %}
-          <button type="submit" class="student-ghost-action">Mark all as read</button>
-        </form>
-      {% endif %}
-    </header>
-
-    {% if notifications %}
-      <ol class="account-notification-list">
+<div class="cd cd-page">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><h1 class="h1">Notifications</h1><p class="muted">Updates about your programmes, simulator access and training records.</p></div>
+    {% if unread_notifications %}
+      <form method="post" action="{% url 'account-notifications-read' %}">{% csrf_token %}<button type="submit" class="btn btn--secondary">Mark all as read</button></form>
+    {% endif %}
+  </header>
+  {% if notifications %}
+    <section class="card card--flush">
+      <ol class="cd-notices">
         {% for notification in notifications %}
           <li class="{% if not notification.is_read %}is-unread{% endif %}">
-            <span class="account-notification-dot" aria-hidden="true"></span>
-            <div class="account-notification-main">
+            <span class="cd-dot" aria-hidden="true"></span>
+            <div class="cd-notices__main">
               <strong>{{ notification.title }}</strong>
-              {% if notification.body %}<p>{{ notification.body }}</p>{% endif %}
-              <small>{{ notification.created_at|date:"j F Y, H:i" }}</small>
+              {% if notification.body %}<p class="small muted">{{ notification.body }}</p>{% endif %}
+              <small class="tiny c-subtle">{{ notification.created_at|date:"j F Y, H:i" }}</small>
             </div>
-            <div class="account-notification-side">
-              {% if notification.url %}<a href="{{ notification.url }}">Open →</a>{% endif %}
+            <div class="cd-notices__side">
+              {% if notification.url %}<a class="small cd-card-link" href="{{ notification.url }}">Open →</a>{% endif %}
               {% if not notification.is_read %}
                 <form method="post" action="{% url 'account-notifications-read' %}">
                   {% csrf_token %}
                   <input type="hidden" name="notification" value="{{ notification.pk }}">
-                  <button type="submit" class="account-link-button">Mark read</button>
+                  <button type="submit" class="btn btn--quiet btn--sm">Mark read</button>
                 </form>
               {% endif %}
             </div>
           </li>
         {% endfor %}
       </ol>
-    {% else %}
-      <section class="dash-panel account-empty">
-        <span class="material-symbols-outlined" aria-hidden="true">notifications_off</span>
-        <h2>No notifications yet</h2>
-        <p>Updates about your programmes, simulator access and training records will appear here.</p>
-      </section>
-    {% endif %}
-  </div>
+    </section>
+  {% else %}
+    <section class="card cd-empty">
+      <span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-bell"></use></svg></span>
+      <h2 class="h3">No notifications yet</h2>
+      <p class="muted">Updates about your programmes, simulator access and training records will appear here.</p>
+    </section>
+  {% endif %}
+</main>
+</div>
 {% endblock %}

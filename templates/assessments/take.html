@@ -4,80 +4,87 @@
 {% block title %}{{ assessment.title }} · ICUMS Simulator{% endblock %}
 {% block workspace_name %}{{ assessment.title }}{% endblock %}
 
-{% block extrastyle %}
-  {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/quiz.css' %}?v=20261015-1">
-{% endblock %}
+{% comment %}
+Theory assessment in the Clear Desk design. quiz.js pages between the question
+cards and builds the review step; it addresses #quiz-form, [data-quiz-card],
+the legend, .quiz-option, [data-mark-review], .quiz-progress and the #quiz-* ids.
+{% endcomment %}
 
 {% block content %}
-  <div class="quiz learning-workspace-page">
-    <header class="quiz-head quiz-hero">
-      <div>
-        <p class="quiz-eyebrow"><span class="quiz-icon" aria-hidden="true">✓</span> Module Assessment</p>
-        <h1>{{ assessment.title }}</h1>
-        <p>{{ assessment_description }}</p>
-        <div class="quiz-facts" aria-label="Assessment information">
-          <span><small>Questions</small><strong>{{ assessment.items.count }}</strong></span>
-          <span><small>Time limit</small><strong>None</strong></span>
-          <span><small>Pass mark</small><strong>{{ assessment.pass_percentage }}%</strong></span>
-          {% if attempts_limited %}<span><small>Attempts remaining</small><strong>{{ remaining_attempts }}</strong></span>{% else %}<span><small>Attempts</small><strong>Unlimited</strong></span>{% endif %}
-        </div>
-      </div>
-      <a class="quiz-back" href="{{ return_to }}">← Back to lessons</a>
-    </header>
+<div class="cd cd-page cd-course cd-quiz">
+<main class="cd-page-body">
+  <section class="card card--pad-lg stack" aria-labelledby="quiz-h">
+    <div class="row row--between row--wrap">
+      <p class="eyebrow eyebrow--brand row" style="gap:6px"><svg class="icon icon--sm"><use href="#i-checksq"></use></svg>Module Assessment</p>
+      <a class="btn btn--quiet" href="{{ return_to }}">← Back to lessons</a>
+    </div>
+    <h1 id="quiz-h" class="h1">{{ assessment.title }}</h1>
+    <p class="muted">{{ assessment_description }}</p>
+    <div class="stats cd-stats-4" aria-label="Assessment information">
+      <div><span class="small muted">Questions</span><strong>{{ assessment.items.count }}</strong></div>
+      <div><span class="small muted">Time limit</span><strong>None</strong></div>
+      <div><span class="small muted">Pass mark</span><strong>{{ assessment.pass_percentage }}%</strong></div>
+      {% if attempts_limited %}<div><span class="small muted">Attempts remaining</span><strong>{{ remaining_attempts }}</strong></div>{% else %}<div><span class="small muted">Attempts</span><strong>Unlimited</strong></div>{% endif %}
+    </div>
+  </section>
 
-    {% if attempt.items.all %}
-    <div class="quiz-layout learning-workspace-grid">
-    <form method="post" id="quiz-form" class="learning-workspace-main">
+  {% if attempt.items.all %}
+  <div class="split split--main-aside cd-quiz-grid">
+    <form method="post" id="quiz-form" class="card card--pad-lg stack">
       {% csrf_token %}
-      <div class="quiz-stage" id="quiz-stage">
+      <div id="quiz-stage">
         {% for item in attempt.items.all %}
-        <fieldset class="quiz-card" data-quiz-card="{{ forloop.counter }}" {% if not forloop.first %}hidden{% endif %}>
-          <div class="quiz-question-top"><span>Question {{ forloop.counter }} of {{ attempt.items.count }}</span><button type="button" class="quiz-mark" data-mark-review>♡ Mark for review</button></div>
-          <legend>{{ item.question_version.prompt }}</legend>
-          <div class="quiz-options">
-            {% for option in item.question_version.options.all %}
-            <label class="quiz-option">
-              <input type="radio" name="{{ item.question_version.pk }}" value="{{ option.pk }}" {% if item.saved_option_id == option.pk %}checked{% endif %}>
-              <span class="quiz-radio" aria-hidden="true"></span>
-              <span class="quiz-option-letter" aria-hidden="true">{% cycle 'A' 'B' 'C' 'D' 'E' 'F' %}</span>
-              <span>{{ option.label }}</span>
-            </label>
-            {% endfor %}
-          </div>
-        </fieldset>
+          <fieldset class="cd-quiz-card stack" data-quiz-card="{{ forloop.counter }}" {% if not forloop.first %}hidden{% endif %}>
+            <div class="row row--between row--wrap"><span class="eyebrow eyebrow--brand">Question {{ forloop.counter }} of {{ attempt.items.count }}</span><button type="button" class="btn btn--quiet btn--sm cd-quiz-mark" data-mark-review>♡ Mark for review</button></div>
+            <legend class="h3">{{ item.question_version.prompt }}</legend>
+            <div class="stack" style="gap:8px">
+              {% for option in item.question_version.options.all %}
+                <label class="cd-option quiz-option">
+                  <input type="radio" name="{{ item.question_version.pk }}" value="{{ option.pk }}" {% if item.saved_option_id == option.pk %}checked{% endif %}>
+                  <span class="num-badge" aria-hidden="true">{% cycle 'A' 'B' 'C' 'D' 'E' 'F' %}</span>
+                  <span>{{ option.label }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          </fieldset>
         {% endfor %}
 
-        <section class="quiz-card" data-quiz-card="review" hidden aria-label="Review your answers">
-          <h2><small>Final step</small>Review your answers</h2>
-          <p class="quiz-review-help">Check your selections, change any you like, then submit. Nothing is final until you press Submit.</p>
-          <ol class="quiz-review" id="quiz-review"></ol>
+        <section class="cd-quiz-card stack" data-quiz-card="review" hidden aria-label="Review your answers">
+          <div><p class="eyebrow eyebrow--brand">Final step</p><h2 class="h2">Review your answers</h2></div>
+          <p class="small muted">Check your selections, change any you like, then submit. Nothing is final until you press Submit.</p>
+          <ol class="list-plain cd-rows cd-quiz-review" id="quiz-review"></ol>
         </section>
       </div>
 
-      <div class="quiz-controls">
-        <button type="button" class="quiz-button is-ghost" id="quiz-prev" hidden>← Previous</button>
-        <button type="button" class="quiz-button is-ghost" id="quiz-next">Next →</button>
-        <button type="button" class="quiz-button is-ghost" id="quiz-review-btn" hidden>Review answers</button>
-        <button type="submit" class="quiz-button" id="quiz-submit" hidden disabled>Submit assessment</button>
+      <div class="cd-lesson-actions">
+        <button type="button" class="btn btn--secondary" id="quiz-prev" hidden>← Previous</button>
+        <span class="row row--wrap" style="margin-left:auto">
+          <button type="button" class="btn btn--secondary" id="quiz-next">Next →</button>
+          <button type="button" class="btn btn--secondary" id="quiz-review-btn" hidden>Review answers</button>
+          <button type="submit" class="btn btn--primary" id="quiz-submit" hidden disabled>Submit assessment</button>
+        </span>
       </div>
-      <p class="quiz-hint" id="quiz-hint" role="status">Take your time. You can review your answers before submitting.</p>
+      <p class="small muted" id="quiz-hint" role="status">Take your time. You can review your answers before submitting.</p>
       <input type="hidden" name="return_to" value="{{ return_to }}">
     </form>
-    <aside class="quiz-aside learning-workspace-aside" aria-label="Assessment progress">
-      <section class="quiz-side-card">
-        <div class="quiz-side-heading"><h2>Assessment progress</h2><span id="quiz-position">1 / {{ attempt.items.count }}</span></div>
-        <div class="quiz-progress" role="progressbar" aria-valuemin="1" aria-valuemax="{{ attempt.items.count }}" aria-valuenow="1" aria-label="Current question position"><div class="quiz-progress-track"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div></div>
-        <p class="quiz-counter" id="quiz-counter" aria-live="polite">Question 1 of {{ attempt.items.count }} · 0 answered</p>
-        <div class="quiz-dots" id="quiz-dots" aria-label="Question navigation"></div>
-      </section>
-      <section class="quiz-side-card quiz-help"><h2>Helpful information</h2><p>There is no time limit. Read each question carefully. You can review your answers before submitting.</p></section>
-    </aside>
-    </div>
-    {% else %}
-    <p class="quiz-empty" role="alert">This assessment has no published questions yet. Ask your instructor to add questions.</p>
-    {% endif %}
-  </div>
 
-  <script src="{% static 'js/quiz.js' %}?v=20261014-1" defer></script>
+    <aside class="stack cd-quiz-aside" aria-label="Assessment progress">
+      <section class="card stack">
+        <div class="row row--between"><h2 class="h3">Assessment progress</h2><span class="small c-brand" style="font-weight:600" id="quiz-position">1 / {{ attempt.items.count }}</span></div>
+        <div class="progress quiz-progress" style="flex:none" role="progressbar" aria-valuemin="1" aria-valuemax="{{ attempt.items.count }}" aria-valuenow="1" aria-label="Current question position"><span id="quiz-progress-fill"></span></div>
+        <p class="small muted" id="quiz-counter" aria-live="polite">Question 1 of {{ attempt.items.count }} · 0 answered</p>
+        <div class="cd-quiz-dots" id="quiz-dots" aria-label="Question navigation"></div>
+      </section>
+      <section class="card stack">
+        <div class="row"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-help"></use></svg></span><h2 class="h3">Helpful information</h2></div>
+        <p class="small muted">There is no time limit. Read each question carefully. You can review your answers before submitting.</p>
+      </section>
+    </aside>
+  </div>
+  {% else %}
+    <p class="form-status is-error" role="alert">This assessment has no published questions yet. Ask your instructor to add questions.</p>
+  {% endif %}
+</main>
+</div>
+<script src="{% static 'js/quiz.js' %}?v=20261203-1" defer></script>
 {% endblock %}

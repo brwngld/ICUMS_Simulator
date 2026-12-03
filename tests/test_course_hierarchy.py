@@ -762,7 +762,7 @@ def test_roadmap_handles_sixty_modules_grouped_into_courses(client, db):
     # programme; only the module listings themselves move onto the ladder.
     assert response.context["module_total"] == 60
     assert len(response.context["visible_modules"]) == 60
-    assert "▤ 60 modules" in html
+    assert "60 modules</span>" in html
     assert "No published theory modules are available." not in html
     assert "No assessments published" not in html
 

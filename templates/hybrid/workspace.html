@@ -2,203 +2,149 @@
 {% load static rich_content %}
 
 {% comment %}
-Theory & Practical workspace: the lesson's reading and practical journey
-beside the real simulator screen the current step points at, framed
-same-origin. Every step's text and screen come from the hybrid curriculum
-rows — nothing about a lesson is hardcoded here. The layout forks the /test
-Practice Desk geometry into hybrid-owned assets; the desk itself is untouched.
+Theory & Practical workspace in the Clear Desk lesson-workspace design
+(design/prototype/lesson-workspace.html): the lesson card (journey as a path,
+the current step, Previous / Hint / Check my work / Next) beside the simulator
+pane, which frames the real simulator screen — the full form — same-origin.
+Every step's text and screen come from the hybrid curriculum rows.
+hybrid-workspace.js addresses the data-hyb-* hooks; the divider keeps the
+learner's resizable split (--hyb-left), and narrow screens show one pane at a
+time from the header switch.
 {% endcomment %}
 
 {% block title %}{{ lesson.title }} · ICUMS Simulator{% endblock %}
 
 {% block workspace_name %}{{ lesson.title }}{% endblock %}
 
-{% block extrastyle %}
-  {{ block.super }}
-  <link rel="stylesheet" href="{% static 'css/hybrid-workspace.css' %}?v=20261023-1">
-{% endblock %}
-
 {% block content %}
-  <div class="dash hyb" data-hyb{% if attempt %} data-attempt-base="/hybrid/attempts/{{ attempt.id }}"{% endif %}>
-    {% if attempt %}{{ attempt|json_script:"hybrid-attempt-data" }}{% endif %}
-    <form id="hyb-csrf" hidden>{% csrf_token %}</form>
-    {% if preview_mode %}<p class="hyb-preview-banner" role="note">Instructor preview — this is draft content. Learners see it only once the edition is published.</p>{% endif %}
-    {% if can_practise_again %}
-      <div class="hyb-done-note" role="note">
-        <strong>Lesson complete ✓</strong> — this attempt stays recorded for your course progression.
-        Practical lessons are training: you can return and practise again with a fresh attempt.
-        <form method="post" action="{% url 'hybrid-practise-again' lesson.pk %}" class="hyb-practise-again">
-          {% csrf_token %}
-          <button class="dash-secondary" type="submit">Practise again</button>
-        </form>
-      </div>
-    {% endif %}
-    <header class="dash-head">
-      <div>
-        <p class="dash-eyebrow">Theory &amp; Practical{% if attempt and attempt.practice %} · <span class="dash-pill is-info">Practice attempt</span>{% endif %}</p>
-        <h1>{{ lesson.title }}</h1>
-        <p class="dash-eyebrow"><a href="{% url 'hybrid-lesson-theory' lesson.pk %}">← Theory</a></p>
-      </div>
-      <div class="hyb-head-actions">
-        <div class="hyb-switch" role="group" aria-label="Panel">
-          <button class="dash-secondary" type="button" data-hyb-pane-button="theory" aria-pressed="true">Theory &amp; Guide</button>
-          <button class="dash-secondary" type="button" data-hyb-pane-button="sim" aria-pressed="false">{% if is_guided %}Materials{% else %}Simulator{% endif %}</button>
-        </div>
-      </div>
-    </header>
+<div class="cd cd-page cd-course cd-hyb" data-hyb{% if attempt %} data-attempt-base="/hybrid/attempts/{{ attempt.id }}"{% endif %}>
+<div class="cd-page-body">
+  {% if attempt %}{{ attempt|json_script:"hybrid-attempt-data" }}{% endif %}
+  <form id="hyb-csrf" hidden>{% csrf_token %}</form>
+  {% if preview_mode %}<p class="form-status" role="note">Instructor preview — this is draft content. Learners see it only once the edition is published.</p>{% endif %}
+  {% if can_practise_again %}
+    <div class="form-status row row--between row--wrap hyb-done-note" role="note">
+      <span><strong>Lesson complete ✓</strong> — this attempt stays recorded for your course progression.
+      Practical lessons are training: you can return and practise again with a fresh attempt.</span>
+      <form method="post" action="{% url 'hybrid-practise-again' lesson.pk %}">
+        {% csrf_token %}
+        <button class="btn btn--secondary btn--sm" type="submit">Practise again</button>
+      </form>
+    </div>
+  {% endif %}
 
-    <div class="hyb-grid" data-hyb-grid>
-      <section class="hyb-pane hyb-theory" data-hyb-pane="theory" aria-label="Theory &amp; Guide">
-        <div class="hyb-scroll">
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">Theory &amp; Practical{% if attempt and attempt.practice %} · <span class="pill pill--brand">Practice attempt</span>{% endif %}</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+      <p class="small"><a class="cd-card-link" href="{% url 'hybrid-lesson-theory' lesson.pk %}">← Theory</a></p>
+    </div>
+    <div class="cd-seg cd-hyb-switch" role="group" aria-label="Panel">
+      <button type="button" data-hyb-pane-button="theory" aria-pressed="true">Theory &amp; Guide</button>
+      <button type="button" data-hyb-pane-button="sim" aria-pressed="false">{% if is_guided %}Materials{% else %}Simulator{% endif %}</button>
+    </div>
+  </header>
 
-          {% if is_guided %}
-            {% if knowledge_checks %}
-              <article class="hyb-card">
-                <p class="hyb-card-label">Knowledge checks</p>
-                {% for check in knowledge_checks %}
-                  <div class="hyb-card-body">
-                    <strong>{{ check.prompt }}</strong>
-                    <ul>
-                      {% for option in check.options %}{% if option %}
-                        <li>{{ option }}{% if preview_mode and forloop.counter0 == check.answer_index %} <span class="dash-pill is-ok">Correct answer</span>{% endif %}</li>
-                      {% endif %}{% endfor %}
-                    </ul>
-                  </div>
-                {% endfor %}
-              </article>
-            {% elif preview_mode %}
-              <article class="hyb-card"><div class="lrn-copy"><p>No knowledge checks for this lesson.</p></div></article>
-            {% endif %}
-          {% endif %}
-
-          {% if step_views %}
-            <article class="hyb-card">
-              <p class="hyb-card-label">Practical journey · <span data-hyb-progress>Step 1 of {{ step_views|length }}</span></p>
-              <ol class="hyb-journey" data-hyb-journey>
-                {% for item in step_views %}
-                  <li data-hyb-journey-item="{{ item.index }}"{% if item.index == 0 %} class="now"{% endif %}>
-                    <span>{{ item.index|add:1 }}</span><small>{{ item.step.title }}</small>
-                  </li>
-                {% endfor %}
-              </ol>
+  <div class="workspace cd-hyb-grid" data-hyb-grid>
+    <section class="card card--flush workspace__lesson cd-hyb-lesson" data-hyb-pane="theory" aria-label="Theory &amp; Guide">
+      <div class="stack cd-hyb-scroll">
+        {% if is_guided %}
+          {% if knowledge_checks %}
+            <article class="stack">
+              <p class="eyebrow">Knowledge checks</p>
+              {% for check in knowledge_checks %}
+                <div class="cd-block stack" style="gap:6px">
+                  <strong>{{ check.prompt }}</strong>
+                  <ul class="cd-bullets small">
+                    {% for option in check.options %}{% if option %}
+                      <li>{{ option }}{% if preview_mode and forloop.counter0 == check.answer_index %} <span class="pill pill--success">Correct answer</span>{% endif %}</li>
+                    {% endif %}{% endfor %}
+                  </ul>
+                </div>
+              {% endfor %}
             </article>
-
-            {% for item in step_views %}
-              <article class="hyb-card hyb-card-step" data-hyb-step-card="{{ item.index }}"{% if item.index != 0 %} hidden{% endif %}>
-                <p class="hyb-card-label">Step {{ item.index|add:1 }} of {{ step_views|length }}{% if item.screen_label %} · {{ item.screen_label }}{% endif %}</p>
-                <h2 class="hyb-card-title">{{ item.step.title }}</h2>
-                {% if item.step.instruction %}
-                  <div class="hyb-card-text"><strong>What to do</strong><div class="lrn-copy">{{ item.step.instruction|rich_content }}</div></div>
-                {% endif %}
-                {% if item.step.outcome %}
-                  <div class="hyb-outcome"><strong>Expected outcome</strong><div class="lrn-copy">{{ item.step.outcome|linebreaks }}</div></div>
-                {% endif %}
-                {% if item.step.hint %}
-                  <div class="hyb-hint" data-hyb-hint="{{ item.index }}" hidden><strong>Hint</strong><div class="lrn-copy">{{ item.step.hint|linebreaks }}</div></div>
-                {% endif %}
-                {% if item.role_rows %}
-                  <section class="hyb-records">
-                    <p class="hyb-card-label">Required records</p>
-                    <ul class="hyb-journey">
-                      {% for role_row in item.role_rows %}
-                        <li class="{% if role_row.step_verified %}done{% elif role_row.association %}now{% endif %}" data-role-row="{{ role_row.role.pk }}">
-                          <span>{% if role_row.step_verified %}✓{% elif role_row.association %}•{% else %}○{% endif %}</span>
-                          <div>
-                            <strong>{{ role_row.role.label }}</strong>
-                            <small>{{ role_row.record_type_label }} · {{ role_row.role.get_creation_mode_display }}</small>
-                            <p class="hyb-feedback" data-role-state>{{ role_row.state_label }}</p>
-                            {% if role_row.association %}
-                              <p class="hyb-feedback">Current record: #{{ role_row.association.record_id }} · {{ role_row.association.get_assignment_source_display }}</p>
-                            {% else %}
-                              <p class="hyb-feedback">{{ role_row.message }}</p>
-                            {% endif %}
-                            {% if role_row.state == "ineligible" %}<p class="hyb-feedback" data-tone="fail">{{ role_row.message }}</p>{% endif %}
-
-                            {% if role_row.can_attribute %}
-                              <button class="dash-secondary" type="button" data-record-select aria-expanded="false" aria-controls="step-{{ item.index }}-record-options-{{ role_row.role.pk }}">
-                                {% if role_row.association %}Replace record{% else %}Select record{% endif %}
-                              </button>
-                              <div id="step-{{ item.index }}-record-options-{{ role_row.role.pk }}" data-record-options hidden>
-                                {% if role_row.eligible %}
-                                  <form data-attribution-form data-endpoint="{% url 'hybrid-journey-role-attribute' item.journey.pk role_row.role.pk %}">
-                                    {% csrf_token %}
-                                    <fieldset>
-                                      <legend>Select an eligible {{ role_row.record_type_label|lower }}</legend>
-                                      {% for record in role_row.eligible %}
-                                        <label>
-                                          <input type="radio" name="record_choice" required
-                                                 data-attribution-key="{% if record.creation_id %}creation_id{% else %}record_id{% endif %}"
-                                                 value="{{ record.creation_id|default:record.record_id }}"
-                                                 {% if record.chosen %}checked{% endif %}>
-                                          {{ record.record_label }} · {{ record.record_status }} · created {{ record.record_created_at|date:"j M Y, H:i" }}
-                                          {% if not record.in_window %}· Changed before this step.{% endif %}
-                                        </label>
-                                      {% endfor %}
-                                    </fieldset>
-                                    <button class="dash-primary" type="submit">Use selected record</button>
-                                    <p class="hyb-feedback" data-attribution-message role="status" aria-live="polite"></p>
-                                  </form>
-                                {% else %}
-                                  <p class="hyb-feedback" role="status">No eligible records are available. Create the required record in the simulator, then return to this page.</p>
-                                {% endif %}
-                              </div>
-                            {% elif review_mode %}
-                              <p class="hyb-feedback">Instructor review is view-only.</p>
-                            {% endif %}
-                          </div>
-                        </li>
-                      {% endfor %}
-                    </ul>
-                  </section>
-                {% endif %}
-                <p class="hyb-feedback" data-hyb-feedback="{{ item.index }}" role="status">Complete the step in the simulator, then check your work.</p>
-              </article>
-            {% endfor %}
-          {% elif not is_guided %}
-            <article class="hyb-card">
-              <p class="hyb-card-label">Practical journey</p>
-              <div class="lrn-copy"><p>This lesson has no practical steps yet.</p></div>
-            </article>
+          {% elif preview_mode %}
+            <p class="small muted">No knowledge checks for this lesson.</p>
           {% endif %}
-        </div>
+        {% endif %}
 
         {% if step_views %}
-          <div class="hyb-actions">
-            <button class="dash-secondary" type="button" data-hyb-prev disabled>← Previous</button>
-            <button class="dash-secondary" type="button" data-hyb-hint>Hint</button>
-            <button class="dash-secondary" type="button" data-hyb-check>Check my work</button>
-            <button class="dash-primary" type="button" data-hyb-next>Next step →</button>
+          <div class="stack" style="gap:6px">
+            <div class="row row--between"><strong data-hyb-progress>Step 1 of {{ step_views|length }}</strong><span class="small muted">Practical journey</span></div>
+            <ol class="path cd-hyb-journey" data-hyb-journey>
+              {% for item in step_views %}
+                <li class="path__item cd-hyb-journey__item{% if item.index == 0 %} now{% endif %}" data-hyb-journey-item="{{ item.index }}">
+                  <span class="path__node">{{ item.index|add:1 }}</span><span class="path__meta"><span>{{ item.step.title }}</span></span>
+                </li>
+              {% endfor %}
+            </ol>
           </div>
+
+          {% for item in step_views %}
+            <article class="path__now cd-hyb-step" data-hyb-step-card="{{ item.index }}"{% if item.index != 0 %} hidden{% endif %} aria-current="step">
+              <b class="tiny c-brand">Step {{ item.index|add:1 }} of {{ step_views|length }}{% if item.screen_label %} · {{ item.screen_label }}{% endif %}</b>
+              <h2 class="h3">{{ item.step.title }}</h2>
+              {% if item.step.instruction %}
+                <div class="stack" style="gap:4px"><strong class="small">What to do</strong><div class="cd-rich small">{{ item.step.instruction|rich_content }}</div></div>
+              {% endif %}
+              {% if item.step.outcome %}
+                <div class="stack" style="gap:4px"><strong class="small">Expected outcome</strong><div class="cd-rich small">{{ item.step.outcome|linebreaks }}</div></div>
+              {% endif %}
+              {% if item.step.hint %}
+                <div class="cd-hyb-hint" data-hyb-hint="{{ item.index }}" hidden><strong class="small">Hint</strong><div class="cd-rich small">{{ item.step.hint|linebreaks }}</div></div>
+              {% endif %}
+              {% if item.role_rows %}
+                <section class="stack" style="gap:8px">
+                  <p class="eyebrow">Required records</p>
+                  {% include "hybrid/_role_rows.html" with journey=item.journey role_rows=item.role_rows step_index=item.index %}
+                </section>
+              {% endif %}
+              <p class="small hyb-feedback" data-hyb-feedback="{{ item.index }}" role="status">Complete the step in the simulator, then check your work.</p>
+            </article>
+          {% endfor %}
+        {% elif not is_guided %}
+          <div class="stack" style="gap:6px"><p class="eyebrow">Practical journey</p><p class="small muted">This lesson has no practical steps yet.</p></div>
         {% endif %}
-      </section>
+      </div>
 
-      <div class="hyb-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize theory and simulator" data-hyb-divider></div>
-
-      {% if is_guided %}
-        <section class="hyb-pane hyb-sim" data-hyb-pane="sim" aria-label="Supporting materials">
-          <div class="hyb-scroll">
-            {% for material in materials %}
-              <article class="hyb-card">
-                <p class="hyb-card-label">📄 {{ material.name }}</p>
-                <div class="lrn-copy"><p>{{ material.size_display }} · <a href="{{ material.file.url }}" target="_blank" rel="noopener">Open the document</a></p></div>
-              </article>
-            {% empty %}
-              <article class="hyb-card"><div class="lrn-copy"><p>No materials attached yet.</p></div></article>
-            {% endfor %}
-          </div>
-        </section>
-      {% else %}
-        <section class="hyb-pane hyb-sim" data-hyb-pane="sim" aria-label="Simulator">
-          <div class="hyb-sim-bar">
-            <a class="dash-secondary" href="{{ frame_url }}" target="_blank" rel="noopener">Open in new tab</a>
-          </div>
-          <div class="hyb-frame-wrap">
-            <iframe class="hyb-frame" data-hyb-frame title="Simulator" src="{{ frame_url }}" loading="lazy"></iframe>
-          </div>
-        </section>
+      {% if step_views %}
+        <div class="row row--between row--wrap cd-hyb-actions">
+          <button class="btn btn--secondary" type="button" data-hyb-prev disabled>← Previous</button>
+          <span class="row row--wrap">
+            <button class="btn btn--quiet" type="button" data-hyb-hint>Hint</button>
+            <button class="btn btn--secondary" type="button" data-hyb-check>Check my work</button>
+            <button class="btn btn--primary" type="button" data-hyb-next>Next step →</button>
+          </span>
+        </div>
       {% endif %}
-    </div>
+    </section>
+
+    <div class="cd-hyb-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize theory and simulator" data-hyb-divider></div>
+
+    {% if is_guided %}
+      <section class="card workspace__sim cd-hyb-sim" data-hyb-pane="sim" aria-label="Supporting materials">
+        <div class="stack">
+          <p class="eyebrow">Supporting materials</p>
+          {% for material in materials %}
+            <article class="cd-block stack" style="gap:4px"><strong class="row" style="gap:8px"><svg class="icon icon--sm c-brand"><use href="#i-file"></use></svg>{{ material.name }}</strong><p class="small muted">{{ material.size_display }} · <a href="{{ material.file.url }}" target="_blank" rel="noopener">Open the document</a></p></article>
+          {% empty %}
+            <p class="small muted">No materials attached yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+    {% else %}
+      <section class="sim-pane workspace__sim cd-hyb-sim" data-hyb-pane="sim" aria-label="Simulator">
+        <div class="sim-pane__bar">
+          <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span>
+          <span style="flex:1"></span>
+          <a class="btn btn--secondary" href="{{ frame_url }}" target="_blank" rel="noopener" style="min-height:36px;padding:0 12px;font-size:13px;color:var(--sim-700);border-color:var(--sim-200)">Open in new tab</a>
+        </div>
+        <iframe class="cd-hyb-frame" data-hyb-frame title="Simulator" src="{{ frame_url }}" loading="lazy"></iframe>
+      </section>
+    {% endif %}
   </div>
-  <script src="{% static 'js/hybrid-workspace.js' %}?v=20261110-2" defer></script>
-  <script src="{% static 'js/hybrid-attribution.js' %}?v=20261029-1" defer></script>
+</div>
+</div>
+<script src="{% static 'js/hybrid-workspace.js' %}?v=20261203-1" defer></script>
+<script src="{% static 'js/hybrid-attribution.js' %}?v=20261029-1" defer></script>
 {% endblock %}

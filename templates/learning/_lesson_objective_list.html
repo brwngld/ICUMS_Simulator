@@ -1,13 +1,13 @@
 {% if objectives %}
-<div class="lrn-objective-list lrn-objective-preview">
-  {% for objective in objectives|slice:":4" %}<div class="lrn-objective"><span class="lrn-objective-icon" aria-hidden="true">○</span><p>{{ objective }}</p></div>{% endfor %}
-</div>
+<ul class="list-plain cd-objectives cd-objective-list cd-objective-preview">
+  {% for objective in objectives|slice:":4" %}<li class="cd-objective"><svg class="icon icon--sm c-brand" aria-hidden="true"><use href="#i-check"></use></svg><p>{{ objective }}</p></li>{% endfor %}
+</ul>
 {% if objectives|length > 4 %}
-<details class="lrn-objective-details">
-  <summary>View all {{ objectives|length }} learning objectives <span aria-hidden="true">⌄</span></summary>
-  <div class="lrn-objective-list lrn-objective-more">
-    {% for objective in objectives|slice:"4:" %}<div class="lrn-objective"><span class="lrn-objective-icon" aria-hidden="true">○</span><p>{{ objective }}</p></div>{% endfor %}
-  </div>
+<details class="cd-module cd-objective-details">
+  <summary><strong style="flex:1">View all {{ objectives|length }} learning objectives</strong><svg class="icon icon--sm c-subtle cd-module__chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></summary>
+  <ul class="list-plain cd-objectives cd-objective-list cd-objective-more" style="padding:12px 14px">
+    {% for objective in objectives|slice:"4:" %}<li class="cd-objective"><svg class="icon icon--sm c-brand" aria-hidden="true"><use href="#i-check"></use></svg><p>{{ objective }}</p></li>{% endfor %}
+  </ul>
 </details>
 {% endif %}
-{% else %}<p class="lrn-empty">Learning objectives for this lesson have not been published yet.</p>{% endif %}
+{% else %}<p class="muted">Learning objectives for this lesson have not been published yet.</p>{% endif %}

@@ -1,102 +1,143 @@
 {% extends "core/base_student.html" %}
 {% load static %}
-{% comment %}Scratch prototype: /practical/ in the roadmap frame, built from the /test desk's own content. Not a project template.{% endcomment %}
+{% comment %}Scratch prototype: /practical/ in the roadmap frame, built from the /test desk's own content. Not a project template.
+Clear Desk markup, same patterns as learning/roadmap.html; course-overview.js drives the tabs.{% endcomment %}
 {% block title %}Practical training · ICUMS Simulator{% endblock %}
 {% block workspace_name %}Practical training{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/course-overview.css' %}?v=20261016-1"><link rel="stylesheet" href="{% static 'css/lesson.css' %}?v=20261017-1">{% endblock %}
 {% block content %}
-<div class="course-overview" data-practical-proto>
-  <div class="course-overview-layout">
-    <main class="course-main">
-      <section class="course-hero">
-        {% include "components/cover_image.html" with css_class="course-hero-image" alt="Practical training illustration" %}
-        <div class="course-hero-copy">
-          <span class="course-badge">◈ Practical Training</span>
-          <h1>{{ proto.title }}</h1>
-          <p>{{ proto.description }}</p>
-          <div class="course-meta" aria-label="Practical information"><span>▤ {{ proto.practicals|length }} guided practical{{ proto.practicals|length|pluralize }}</span><span>◈ {{ proto.step_total }} guided step{{ proto.step_total|pluralize }}</span><span>◇ {{ proto.pages|length }} workspace page{{ proto.pages|length|pluralize }}</span><span>☷ Self-paced</span></div>
-        </div>
-      </section>
-
-      <nav class="course-tabs" aria-label="Practical sections" role="tablist">
-        <button type="button" role="tab" aria-selected="true" aria-controls="course-panel-overview" id="course-tab-overview" data-course-tab="overview">Overview</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="course-panel-roadmap" id="course-tab-roadmap" data-course-tab="roadmap" tabindex="-1">Practical roadmap</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="course-panel-guide" id="course-tab-guide" data-course-tab="guide" tabindex="-1">Step guide</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="course-panel-resources" id="course-tab-resources" data-course-tab="resources" tabindex="-1">Resources</button>
-        <button type="button" role="tab" aria-selected="false" aria-controls="course-panel-next" id="course-tab-next" data-course-tab="next" tabindex="-1">Next steps</button>
-      </nav>
-
-      <section class="course-tab-panel" id="course-panel-overview" role="tabpanel" aria-labelledby="course-tab-overview" data-course-panel="overview">
-        <div class="course-feature-grid">
-          <article class="course-feature"><span class="course-feature-icon blue">◎</span><div><h2>What you’ll do</h2><p>{{ proto.doing }}</p></div></article>
-          <article class="course-feature"><span class="course-feature-icon violet">◈</span><div><h2>Where you work</h2><ul>{% for group in proto.page_groups %}<li>{{ group.title }} — {{ group.pages|length }} page{{ group.pages|length|pluralize }}</li>{% endfor %}</ul></div></article>
-          <article class="course-feature"><span class="course-feature-icon green">▥</span><div><h2>Skills you’ll build</h2><ul>{% for item in proto.skills %}<li>{{ item }}</li>{% endfor %}</ul></div></article>
-          <article class="course-feature"><span class="course-feature-icon amber">↻</span><div><h2>How a step works</h2><ul><li>Read the step beside the workspace.</li><li>Enter it in the live simulator page.</li><li>Check my work unlocks the next step.</li></ul></div></article>
-        </div>
-        <section class="course-compact-modules">
-          <div class="course-section-heading"><div><h2>Guided practicals</h2><p>Complete the steps in their required order.</p></div><button type="button" class="course-outline-button" data-open-tab="roadmap">View full roadmap</button></div>
-          {% for practical in proto.practicals %}<article><span class="course-module-number">{{ forloop.counter }}</span><div><strong>{{ practical.title }}</strong><small>{{ practical.step_count }} step{{ practical.step_count|pluralize }} · {{ practical.area }}</small></div><progress value="{{ practical.done_count }}" max="{{ practical.step_count|default:1 }}"></progress><small>{{ practical.done_count }} of {{ practical.step_count }} steps</small></article>{% empty %}<p class="course-empty">No guided practicals are published yet.</p>{% endfor %}
-        </section>
-      </section>
-
-      <section class="course-tab-panel" id="course-panel-roadmap" role="tabpanel" aria-labelledby="course-tab-roadmap" data-course-panel="roadmap" hidden>
-        <div class="course-section-heading"><div><h2>Your practical roadmap</h2><p>Each step opens in the practice desk with the simulator page beside it.</p></div><button type="button" class="course-outline-button" data-expand-modules>Expand all</button></div>
-        <div class="course-roadmap-summary"><strong>{{ proto.practicals|length }} practical{{ proto.practicals|length|pluralize }}</strong><span>{{ proto.step_total }} steps</span><span>{{ proto.check_total }} values checked</span></div>
-        <section class="course-modules" aria-label="Guided practicals">
-          {% for practical in proto.practicals %}
-          <details class="course-module"{% if forloop.first %} open{% endif %}>
-            <summary>
-              <span class="course-module-number">{{ forloop.counter }}</span>
-              <span class="course-module-title"><strong>{{ practical.title }}</strong><small>{{ practical.objective }}</small></span>
-              <span class="course-module-stat">◈ {{ practical.step_count }} step{{ practical.step_count|pluralize }}</span>
-              <span class="course-module-stat">◇ {{ practical.area }}</span>
-              <span class="course-module-progress"><progress value="{{ practical.done_count }}" max="{{ practical.step_count|default:1 }}"></progress><small>{{ practical.done_count }} of {{ practical.step_count }} steps</small></span>
-              <span class="course-module-chevron">⌄</span>
-            </summary>
-            <div class="course-lessons">
-              <div class="lrn-journey-steps" data-practical-rail>
-                {% for step in practical.steps %}<span class="lrn-journey-step {{ step.state }}" data-rail-index="{{ forloop.counter0 }}"><span>{{ forloop.counter }}</span><small>{{ step.short_label }}</small></span>{% endfor %}
-              </div>
-              {% for step in practical.steps %}
-              {% if step.clickable %}<a class="course-lesson {% if step.state == 'done' %}completed{% elif step.state == 'current' %}active{% endif %}" href="{{ step.url }}">{% else %}<span class="course-lesson locked">{% endif %}<span class="course-lesson-state" aria-hidden="true">{% if step.state == 'done' %}✓{% elif step.state == 'current' %}▶{% elif step.state == 'locked' %}▣{% endif %}</span><span>◈</span><strong>{{ forloop.counter }}. {{ step.title }}</strong><small>{{ step.check_count }} value{{ step.check_count|pluralize }} checked</small><span>›</span>{% if step.clickable %}</a>{% else %}</span>{% endif %}
-              {% endfor %}
-            </div>
-          </details>
-          {% endfor %}
-        </section>
-      </section>
-
-      <section class="course-tab-panel" id="course-panel-guide" role="tabpanel" aria-labelledby="course-tab-guide" data-course-panel="guide" hidden>
-        <header class="course-panel-heading"><span>◈</span><div><h2>Step guide</h2><p>The instruction and the exact values the workspace checks, step by step.</p></div></header>
-        <div class="course-feature-grid">{% for practical in proto.practicals %}{% for step in practical.steps %}<article class="course-feature"><span class="course-feature-icon {% if step.state == 'done' %}green{% elif step.state == 'current' %}blue{% endif %}">{{ forloop.counter }}</span><div><h2>{{ step.title }}</h2><p>{{ step.instruction }}</p><ul>{% for check in step.checks %}<li>{{ check }}</li>{% endfor %}</ul></div></article>{% endfor %}{% endfor %}</div>
-      </section>
-
-      <section class="course-tab-panel" id="course-panel-resources" role="tabpanel" aria-labelledby="course-tab-resources" data-course-panel="resources" hidden>
-        <header class="course-panel-heading"><span>▤</span><div><h2>Practical resources</h2><p>What to have ready, the theory behind the workspace and the record you are copying from.</p></div></header>
-        <label class="course-resource-search"><span class="sr-only">Search resources</span><input type="search" placeholder="Search resources…" data-resource-search></label>
-        <div class="course-resource-categories">
-          <section data-resource-category><div><span>▤</span><h3>Before you start</h3><p>What to have ready before a practical is opened</p></div><div class="course-resource-items">{% for item in proto.howto_items %}<article data-resource-item><strong>{{ item }}</strong></article>{% endfor %}</div></section>
-          <section data-resource-category><div><span>◎</span><h3>Theory in the workspace</h3><p>The same reading the desk shows beside the simulator</p></div><div class="course-resource-items">{% for group in proto.theory_sections %}<article data-resource-item><strong>{{ group.heading }}</strong><p>{{ group.summary }}</p></article>{% endfor %}</div></section>
-          <section data-resource-category><div><span>◈</span><h3>Source record</h3><p>The UCR this practical copies its values from</p></div><div class="course-resource-items">{% for field in proto.source_fields %}<article data-resource-item><strong>{{ field.label }}</strong><p>{{ field.value }}</p></article>{% endfor %}</div></section>
-        </div><p class="course-search-empty" data-search-empty hidden>No resources match your search.</p>
-      </section>
-
-      <section class="course-tab-panel" id="course-panel-next" role="tabpanel" aria-labelledby="course-tab-next" data-course-panel="next" hidden>
-        <header class="course-panel-heading"><span>→</span><div><h2>Your next practical step</h2><p>Pick up where you left off in the desk.</p></div></header>
-        <article class="course-next-card">
-          {% if proto.resume %}<span class="course-state available">Recommended next</span><small>{{ proto.resume.practical }}</small><h3>{{ proto.resume.title }}</h3><p>{{ proto.resume.instruction }}</p><a class="course-primary-button" href="{{ proto.resume.url }}">Continue in the desk →</a>{% else %}<span class="course-state locked">No next activity</span><h3>No guided practical is open</h3><p>{{ proto.lock_note }}</p>{% endif %}
-        </article>
-        <div class="course-next-timeline"><article class="{% if proto.done_count %}complete{% endif %}"><span>◈</span><div><strong>Read the step</strong><p>The instruction sits beside the live page in the desk.</p></div></article><article class="current"><span>●</span><div><strong>Enter it in ICUMS</strong><p>Every value is typed into the real simulator form.</p></div></article><article><span>✓</span><div><strong>Check my work</strong><p>{{ proto.check_total }} values are verified before the next step opens.</p></div></article></div>
-      </section>
-    </main>
-
-    <aside class="course-aside">
-      <section class="course-side-card"><h2>Your progress</h2><div class="course-progress-summary"><div class="course-ring" style="--course-progress:{{ proto.percentage }}"><span>{{ proto.percentage }}%</span></div><div><strong>Guided steps</strong><p>{{ proto.done_count }} of {{ proto.step_total }} steps completed</p></div></div><dl class="course-status-list"><div><dt><i class="done"></i>Completed</dt><dd>{{ proto.done_count }}</dd></div><div><dt><i class="progress"></i>In progress</dt><dd>1</dd></div><div><dt><i></i>Not started</dt><dd>{{ proto.locked_count }}</dd></div></dl>{% if proto.resume %}<a class="course-primary-button" href="{{ proto.resume.url }}">Continue in the desk →</a>{% endif %}</section>
-      <section class="course-side-card"><div class="course-side-title"><span>◇</span><h2>Simulator workspace</h2></div><p>The areas this practical opens, straight from the workspace navigation.</p><div class="course-assessment-list">{% for group in proto.page_groups %}<a href="{{ group.pages.0.desk_url }}"><strong>{{ group.title }}</strong><small>{{ group.pages|length }} page{{ group.pages|length|pluralize }}</small><b>›</b></a>{% endfor %}</div></section>
-      <section class="course-side-card"><div class="course-side-title"><span>▣</span><h2>Practical access</h2></div><dl class="course-status-list"><div><dt><i class="done"></i>Orientation</dt><dd>{% if proto.unlocked %}Complete{% else %}Required{% endif %}</dd></div><div><dt><i class="{% if proto.credential.state == 'active' %}done{% elif proto.credential.state == 'expiring' %}progress{% endif %}"></i>Simulator credential</dt><dd>{{ proto.credential.state_label }}</dd></div><div><dt><i></i>Valid until</dt><dd>{{ proto.credential.expires_label }}</dd></div></dl><p><a href="{{ proto.credential.url }}">Credential management →</a></p></section>
-      <section class="course-side-card course-help"><div class="course-side-title"><span>☼</span><h2>Need help?</h2></div><p>Every step has a hint, and the theory page stays open beside the workspace while you work.</p></section>
-    </aside>
+<div class="cd cd-page cd-course" data-practical-proto>
+<main class="cd-page-body">
+<section class="card card--pad-lg hero" aria-labelledby="practical-h">
+  {% include "components/cover_image.html" with css_class="cd-course__cover" alt="Practical training illustration" %}
+  <div class="hero__body stack">
+    <p class="eyebrow eyebrow--brand">Practical Training</p>
+    <h1 id="practical-h" class="h1">{{ proto.title }}</h1>
+    <p class="muted">{{ proto.description }}</p>
+    <div class="row row--wrap" aria-label="Practical information">
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-layers"></use></svg>{{ proto.practicals|length }} guided practical{{ proto.practicals|length|pluralize }}</span>
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-list"></use></svg>{{ proto.step_total }} guided step{{ proto.step_total|pluralize }}</span>
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>{{ proto.pages|length }} workspace page{{ proto.pages|length|pluralize }}</span>
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>Self-paced</span>
+    </div>
+    {% if proto.resume %}<div><a class="btn btn--sim btn--lg" href="{{ proto.resume.url }}">Continue in the desk</a></div>{% endif %}
   </div>
+  <div class="hero__ring">
+    <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="Guided steps {{ proto.percentage }} percent complete">
+      <circle cx="66" cy="66" r="56" fill="none" stroke="#E2E8F0" stroke-width="12"></circle>
+      <circle cx="66" cy="66" r="56" fill="none" stroke="#4338CA" stroke-width="12" stroke-linecap="round" stroke-dasharray="{% widthratio proto.percentage 100 352 %} 352" transform="rotate(-90 66 66)"></circle>
+      <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0F172A">{{ proto.percentage }}%</text>
+      <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#475569">steps</text>
+    </svg>
+    <span><strong>Guided steps</strong><br><span class="small muted">{{ proto.done_count }} of {{ proto.step_total }} steps completed</span></span>
+  </div>
+</section>
+
+<div class="split split--main-aside">
+<div class="stack">
+  <section class="card card--flush">
+    <nav class="tabs" aria-label="Practical sections" role="tablist">
+      <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="course-panel-overview" id="course-tab-overview" data-course-tab="overview">Overview</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel-roadmap" id="course-tab-roadmap" data-course-tab="roadmap" tabindex="-1">Practical roadmap</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel-guide" id="course-tab-guide" data-course-tab="guide" tabindex="-1">Step guide</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel-resources" id="course-tab-resources" data-course-tab="resources" tabindex="-1">Resources</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel-next" id="course-tab-next" data-course-tab="next" tabindex="-1">Next steps</button>
+    </nav>
+
+    <section class="cd-tab-panel stack" id="course-panel-overview" role="tabpanel" aria-labelledby="course-tab-overview" data-course-panel="overview">
+      <div class="cd-feature-grid">
+        <article class="cd-feature"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-flag"></use></svg></span><div><h2 class="h3">What you’ll do</h2><p class="small muted">{{ proto.doing }}</p></div></article>
+        <article class="cd-feature"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-monitor"></use></svg></span><div><h2 class="h3">Where you work</h2><ul class="cd-bullets small muted">{% for group in proto.page_groups %}<li>{{ group.title }} — {{ group.pages|length }} page{{ group.pages|length|pluralize }}</li>{% endfor %}</ul></div></article>
+        <article class="cd-feature"><span class="tile-icon tile-icon--rose"><svg class="icon"><use href="#i-star"></use></svg></span><div><h2 class="h3">Skills you’ll build</h2><ul class="cd-bullets small muted">{% for item in proto.skills %}<li>{{ item }}</li>{% endfor %}</ul></div></article>
+        <article class="cd-feature"><span class="tile-icon tile-icon--warn"><svg class="icon"><use href="#i-refresh"></use></svg></span><div><h2 class="h3">How a step works</h2><ul class="cd-bullets small muted"><li>Read the step beside the workspace.</li><li>Enter it in the live simulator page.</li><li>Check my work unlocks the next step.</li></ul></div></article>
+      </div>
+      <div class="row row--between row--wrap"><div><h2 class="h2">Guided practicals</h2><p class="small muted">Complete the steps in their required order.</p></div><button type="button" class="btn btn--secondary" data-open-tab="roadmap">View full roadmap</button></div>
+      <ul class="list-plain cd-rows">
+        {% for practical in proto.practicals %}
+          <li><div class="cd-module-row"><span class="num-badge">{{ forloop.counter }}</span><span style="flex:1;min-width:0"><strong class="small">{{ practical.title }}</strong><br><span class="tiny muted">{{ practical.step_count }} step{{ practical.step_count|pluralize }} · {{ practical.area }}</span></span><span class="cd-row-progress"><span class="progress progress--thin"><span style="width:{% widthratio practical.done_count practical.step_count|default:1 100 %}%"></span></span><span class="tiny muted">{{ practical.done_count }} of {{ practical.step_count }} steps</span></span></div></li>
+        {% empty %}<li><p class="cd-module-row muted">No guided practicals are published yet.</p></li>{% endfor %}
+      </ul>
+    </section>
+
+    <section class="cd-tab-panel stack" id="course-panel-roadmap" role="tabpanel" aria-labelledby="course-tab-roadmap" data-course-panel="roadmap" hidden>
+      <div class="row row--between row--wrap"><div><h2 class="h2">Your practical roadmap</h2><p class="small muted">Each step opens in the practice desk with the simulator page beside it.</p></div><button type="button" class="btn btn--secondary" data-expand-modules>Expand all</button></div>
+      <p class="row row--wrap small muted"><strong class="c-brand">{{ proto.practicals|length }} practical{{ proto.practicals|length|pluralize }}</strong><span>· {{ proto.step_total }} steps</span><span>· {{ proto.check_total }} values checked</span></p>
+      <div class="stack" aria-label="Guided practicals">
+        {% for practical in proto.practicals %}
+          <details class="course-module cd-module"{% if forloop.first %} open{% endif %}>
+            <summary>
+              <span class="num-badge num-badge--brand">{{ forloop.counter }}</span>
+              <span class="cd-module__title"><strong>{{ practical.title }}</strong><span class="tiny muted">{{ practical.objective }}</span></span>
+              <span class="tiny muted nowrap">{{ practical.step_count }} step{{ practical.step_count|pluralize }} · {{ practical.area }}</span>
+              <span class="cd-row-progress"><span class="progress progress--thin"><span style="width:{% widthratio practical.done_count practical.step_count|default:1 100 %}%"></span></span><span class="tiny muted">{{ practical.done_count }} of {{ practical.step_count }} steps</span></span>
+              <svg class="icon icon--sm c-subtle cd-module__chev"><use href="#i-chevdown"></use></svg>
+            </summary>
+            <ol class="list-plain cd-steps" data-practical-rail style="padding:14px">
+              {% for step in practical.steps %}<li class="cd-step is-{{ step.state }}" data-rail-index="{{ forloop.counter0 }}"><span class="cd-step__link"><span class="path__node {% if step.state == 'done' %}path__node--done{% elif step.state == 'current' %}path__node--now{% else %}path__node--todo{% endif %}">{% if step.state == 'done' %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif step.state != 'current' %}{{ forloop.counter }}{% endif %}</span><small>{{ step.short_label }}</small></span></li>{% endfor %}
+            </ol>
+            <ul class="list-plain cd-lessons">
+              {% for step in practical.steps %}
+                <li>{% if step.clickable %}<a class="cd-lesson{% if step.state == 'done' %} is-done{% elif step.state == 'current' %} is-now{% endif %}" href="{{ step.url }}">{% else %}<span class="cd-lesson is-locked">{% endif %}<span class="cd-lesson__state" aria-hidden="true">{% if step.state == 'done' %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif step.state == 'locked' %}<svg class="icon icon--sm"><use href="#i-lock"></use></svg>{% endif %}</span><strong>{{ forloop.counter }}. {{ step.title }}</strong><span class="tiny muted">{{ step.check_count }} value{{ step.check_count|pluralize }} checked</span>{% if step.clickable %}<svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a>{% else %}</span>{% endif %}</li>
+              {% endfor %}
+            </ul>
+          </details>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="cd-tab-panel stack" id="course-panel-guide" role="tabpanel" aria-labelledby="course-tab-guide" data-course-panel="guide" hidden>
+      <div><h2 class="h2">Step guide</h2><p class="small muted">The instruction and the exact values the workspace checks, step by step.</p></div>
+      <div class="cd-feature-grid">{% for practical in proto.practicals %}{% for step in practical.steps %}<article class="cd-feature"><span class="num-badge {% if step.state == 'done' or step.state == 'current' %}num-badge--brand{% endif %}">{{ forloop.counter }}</span><div><h3 class="h3">{{ step.title }}</h3><p class="small muted">{{ step.instruction }}</p><ul class="cd-bullets small">{% for check in step.checks %}<li>{{ check }}</li>{% endfor %}</ul></div></article>{% endfor %}{% endfor %}</div>
+    </section>
+
+    <section class="cd-tab-panel stack" id="course-panel-resources" role="tabpanel" aria-labelledby="course-tab-resources" data-course-panel="resources" hidden>
+      <div><h2 class="h2">Practical resources</h2><p class="small muted">What to have ready, the theory behind the workspace and the record you are copying from.</p></div>
+      <div class="input-search" style="max-width:420px"><label class="sr-only" for="practical-resource-search">Search resources</label><input class="input" id="practical-resource-search" type="search" placeholder="Search resources…" data-resource-search><button type="button" tabindex="-1" aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></button></div>
+      <div class="stack">
+        <section class="cd-resource-cat" data-resource-category><div class="row"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-list"></use></svg></span><div><h3 class="h3">Before you start</h3><p class="small muted">What to have ready before a practical is opened</p></div></div><div class="cd-card-grid">{% for item in proto.howto_items %}<article class="card" data-resource-item><strong class="small">{{ item }}</strong></article>{% endfor %}</div></section>
+        <section class="cd-resource-cat" data-resource-category><div class="row"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-book"></use></svg></span><div><h3 class="h3">Theory in the workspace</h3><p class="small muted">The same reading the desk shows beside the simulator</p></div></div><div class="cd-card-grid">{% for group in proto.theory_sections %}<article class="card" data-resource-item><strong>{{ group.heading }}</strong><p class="small muted">{{ group.summary }}</p></article>{% endfor %}</div></section>
+        <section class="cd-resource-cat" data-resource-category><div class="row"><span class="tile-icon tile-icon--warn"><svg class="icon"><use href="#i-file"></use></svg></span><div><h3 class="h3">Source record</h3><p class="small muted">The UCR this practical copies its values from</p></div></div><div class="cd-card-grid">{% for field in proto.source_fields %}<article class="card" data-resource-item><strong>{{ field.label }}</strong><p class="small muted">{{ field.value }}</p></article>{% endfor %}</div></section>
+      </div>
+      <p class="muted" data-search-empty hidden>No resources match your search.</p>
+    </section>
+
+    <section class="cd-tab-panel stack" id="course-panel-next" role="tabpanel" aria-labelledby="course-tab-next" data-course-panel="next" hidden>
+      <div><h2 class="h2">Your next practical step</h2><p class="small muted">Pick up where you left off in the desk.</p></div>
+      <article class="card card--hl stack">
+        {% if proto.resume %}<span class="pill pill--brand" style="align-self:flex-start">Recommended next</span><span class="eyebrow">{{ proto.resume.practical }}</span><h3 class="h3">{{ proto.resume.title }}</h3><p class="small muted">{{ proto.resume.instruction }}</p><div><a class="btn btn--primary" href="{{ proto.resume.url }}">Continue in the desk →</a></div>{% else %}<span class="pill pill--neutral" style="align-self:flex-start">No next activity</span><h3 class="h3">No guided practical is open</h3><p class="small muted">{{ proto.lock_note }}</p>{% endif %}
+      </article>
+      <ol class="path">
+        <li class="path__item"><span class="path__node {% if proto.done_count %}path__node--done{% else %}path__node--todo{% endif %}">{% if proto.done_count %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% else %}1{% endif %}</span><span class="path__meta"><b>Read the step</b><span>The instruction sits beside the live page in the desk.</span></span></li>
+        <li class="path__item"><span class="path__node path__node--now"></span><span class="path__meta" style="color:var(--ink)"><b>Enter it in ICUMS</b><span>Every value is typed into the real simulator form.</span></span></li>
+        <li class="path__item"><span class="path__node path__node--todo">3</span><span class="path__meta"><b>Check my work</b><span>{{ proto.check_total }} values are verified before the next step opens.</span></span></li>
+      </ol>
+    </section>
+  </section>
 </div>
-<script src="{% static 'js/course-overview.js' %}?v=20261014-1"></script>
+
+<aside class="stack">
+  <section class="card stack">
+    <h2 class="h3">Your progress</h2>
+    <dl class="cd-dl small"><dt><span class="cd-key cd-key--done"></span> Completed</dt><dd>{{ proto.done_count }}</dd><dt><span class="cd-key cd-key--now"></span> In progress</dt><dd>1</dd><dt><span class="cd-key"></span> Not started</dt><dd>{{ proto.locked_count }}</dd></dl>
+    {% if proto.resume %}<a class="btn btn--primary btn--block" href="{{ proto.resume.url }}">Continue in the desk →</a>{% endif %}
+  </section>
+  <section class="card card--flush">
+    <div style="padding:16px 18px 10px"><h2 class="h3">Simulator workspace</h2><p class="small muted">The areas this practical opens, straight from the workspace navigation.</p></div>
+    <ul class="list-plain cd-rows cd-aside-list">
+      {% for group in proto.page_groups %}<li><a href="{{ group.pages.0.desk_url }}"><strong class="small" style="flex:1">{{ group.title }}</strong><span class="tiny muted">{{ group.pages|length }} page{{ group.pages|length|pluralize }}</span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>{% endfor %}
+    </ul>
+  </section>
+  <section class="card stack">
+    <h2 class="h3">Practical access</h2>
+    <dl class="cd-dl small"><dt><span class="cd-key cd-key--done"></span> Orientation</dt><dd>{% if proto.unlocked %}Complete{% else %}Required{% endif %}</dd><dt><span class="cd-key {% if proto.credential.state == 'active' %}cd-key--done{% elif proto.credential.state == 'expiring' %}cd-key--now{% endif %}"></span> Simulator credential</dt><dd>{{ proto.credential.state_label }}</dd><dt><span class="cd-key"></span> Valid until</dt><dd>{{ proto.credential.expires_label }}</dd></dl>
+    <a class="small cd-card-link" href="{{ proto.credential.url }}">Credential management →</a>
+  </section>
+  <section class="card stack">
+    <div class="row"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-help"></use></svg></span><h2 class="h3">Need help?</h2></div>
+    <p class="small muted">Every step has a hint, and the theory page stays open beside the workspace while you work.</p>
+  </section>
+</aside>
+</div>
+</main>
+</div>
+<script src="{% static 'js/course-overview.js' %}?v=20261203-1"></script>
 {% endblock %}

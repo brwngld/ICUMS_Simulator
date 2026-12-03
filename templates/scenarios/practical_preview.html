@@ -4,36 +4,38 @@
 {% block workspace_name %}Preview · {{ practical.scenario.title }}{% endblock %}
 
 {% block content %}
-  <div class="dash">
-    {% if preview_mode %}<div class="dash-notice">PREVIEW — read-only guided practical for instructors. No attempt is started and no stage is recorded. <a href="{% url 'practical-edit' practical.pk %}">Back to practical editor →</a></div>{% endif %}
-    <header class="dash-head">
-      <div>
-        <p class="dash-eyebrow">{{ practical.scenario.get_area_display }} · {{ practical.get_purpose_display }} · {{ practical.get_assistance_mode_display }}</p>
-        <h1>{{ practical.scenario.title }}</h1>
-      </div>
-      <span class="dash-status">{{ practical.get_status_display }}</span>
-    </header>
-    <p class="dash-reference"><strong>Training layout:</strong> {{ practical.get_reference_status_display }}. This is not a live ICUMS transaction.</p>
+<div class="cd cd-page">
+<main class="cd-page-body">
+  {% if preview_mode %}<p class="form-status">PREVIEW — read-only guided practical for instructors. No attempt is started and no stage is recorded. <a href="{% url 'practical-edit' practical.pk %}">Back to practical editor →</a></p>{% endif %}
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">{{ practical.scenario.get_area_display }} · {{ practical.get_purpose_display }} · {{ practical.get_assistance_mode_display }}</p>
+      <h1 class="h1">{{ practical.scenario.title }}</h1>
+    </div>
+    <span class="pill pill--neutral">{{ practical.get_status_display }}</span>
+  </header>
+  <p class="small muted"><strong>Training layout:</strong> {{ practical.get_reference_status_display }}. This is not a live ICUMS transaction.</p>
 
-    <section class="dash-panel">
-      <div class="dash-panel-head"><div><h2>Briefing</h2><p>The task and starting situation students receive</p></div></div>
-      <p>{{ practical.briefing }}</p>
-      <p class="dash-muted"><strong>Learning objective:</strong> {{ practical.learning_objective }}</p>
-    </section>
+  <section class="card stack">
+    <div><h2 class="h3">Briefing</h2><p class="small muted">The task and starting situation students receive</p></div>
+    <p>{{ practical.briefing }}</p>
+    <p class="small muted"><strong>Learning objective:</strong> {{ practical.learning_objective }}</p>
+  </section>
 
-    <section class="dash-panel">
-      <div class="dash-panel-head"><div><h2>Workflow</h2><p>Stages students complete in order</p></div></div>
-      <ol class="dash-workflow-list">
-        {% for state in states %}<li>{{ state.label }}{% if state.guidance %} — <span class="dash-muted">{{ state.guidance }}</span>{% endif %}</li>{% endfor %}
-      </ol>
-    </section>
+  <section class="card stack">
+    <div><h2 class="h3">Workflow</h2><p class="small muted">Stages students complete in order</p></div>
+    <ol class="list-plain cd-rows">
+      {% for state in states %}<li><div class="cd-module-row"><span class="num-badge">{{ forloop.counter }}</span><span class="small">{{ state.label }}{% if state.guidance %} — <span class="muted">{{ state.guidance }}</span>{% endif %}</span></div></li>{% endfor %}
+    </ol>
+  </section>
 
-    <section class="dash-panel">
-      <div class="dash-panel-head"><div><h2>Fictitious documents</h2><p>Reference paperwork attached to this practical</p></div></div>
-      {% for bill in bills_of_lading %}<p class="dash-muted">Bill of Lading · {{ bill.title }} · {{ bill.reference }}</p>{% endfor %}
-      {% for document in commercial_documents %}<p class="dash-muted">{{ document.get_document_type_display }} · {{ document.reference }}</p>{% endfor %}
-      {% for document in documents %}<p class="dash-muted">{{ document.document_type }} · {{ document.title }} · {{ document.reference }}</p>{% endfor %}
-      {% if not bills_of_lading and not commercial_documents and not documents %}<p class="dash-empty">No documents are attached.</p>{% endif %}
-    </section>
-  </div>
+  <section class="card stack">
+    <div><h2 class="h3">Fictitious documents</h2><p class="small muted">Reference paperwork attached to this practical</p></div>
+    {% for bill in bills_of_lading %}<p class="small muted">Bill of Lading · {{ bill.title }} · {{ bill.reference }}</p>{% endfor %}
+    {% for document in commercial_documents %}<p class="small muted">{{ document.get_document_type_display }} · {{ document.reference }}</p>{% endfor %}
+    {% for document in documents %}<p class="small muted">{{ document.document_type }} · {{ document.title }} · {{ document.reference }}</p>{% endfor %}
+    {% if not bills_of_lading and not commercial_documents and not documents %}<p class="small muted">No documents are attached.</p>{% endif %}
+  </section>
+</main>
+</div>
 {% endblock %}
