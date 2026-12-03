@@ -434,6 +434,43 @@ def learner_sidebar(request):
     return {"items": items, "instructor": instructor, "admin_link": admin_link}
 
 
+def instructor_sidebar(request):
+    """The instructor sidebar (Clear Desk, design/prototype/instructor-dashboard.html),
+    shown on every /instructor/ page: Student progress, Theory builder, Theory &
+    Practical builder, then Students and Reference Library (app pages the
+    prototype has no entry for, kept so they stay reachable), and Open simulator.
+    The prototype's Demonstration Studio, Assessments, Simulator access and
+    Service providers entries wait until those pages exist as instructor-wide
+    pages."""
+    path = request.path
+    dashboard = reverse("instructor-dashboard")
+    students = reverse("instructor-student-list")
+    hybrid = reverse("hybrid-builder")
+    library = reverse("hybrid-reference-library-page")
+    if path == dashboard:
+        current = "progress"
+    elif path.startswith(students):
+        current = "students"
+    elif path.startswith(library):
+        current = "library"
+    elif path.startswith(hybrid):
+        current = "hybrid"
+    else:
+        current = "theory"
+    items = [
+        {"key": "progress", "title": "Student progress", "link": dashboard},
+        {"key": "theory", "title": "Theory builder", "link": reverse("course-builder") + "?path=theory"},
+        {"key": "hybrid", "title": "Theory & Practical builder", "link": hybrid},
+        {"key": "students", "title": "Students", "link": students},
+        {"key": "library", "title": "Reference Library", "link": library},
+        {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal")},
+    ]
+    for item in items:
+        item["active"] = item["key"] == current
+    admin_link = reverse("admin:index") if request.user.is_superuser else ""
+    return {"items": items, "admin_link": admin_link}
+
+
 def _crumb(title, link=""):
     """One breadcrumb entry. An empty link renders as the current page."""
     return {"title": str(title), "link": link or ""}

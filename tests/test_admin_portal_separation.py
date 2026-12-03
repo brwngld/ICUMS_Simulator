@@ -206,3 +206,19 @@ def test_course_builder_detail_renders_full_shell(client, tutor, student, progra
     assert version.programme.name in html
     assert "Course builder" in html
     assert response.context["breadcrumbs"], "expected a breadcrumb trail"
+
+
+def test_instructor_pages_use_the_instructor_sidebar(client, tutor, programme):
+    """Instructor pages get the sidebar and top bar of
+    design/prototype/instructor-dashboard.html, not the learner sidebar."""
+    client.force_login(tutor)
+    html = client.get(reverse("instructor-dashboard")).content.decode()
+    sidebar = html[html.index('class="cd cd-learner-nav cd-instructor-nav"') :]
+    for label in ("Student progress", "Theory builder", "Theory &amp; Practical builder", "Students", "Reference Library", "Open simulator"):
+        assert f"{label}</a>" in sidebar, label
+    assert f'href="{reverse("instructor-dashboard")}" aria-current="page">Student progress<' in sidebar
+    assert "Practise in simulator" not in html
+    assert "<small>Instructor workspace</small>" in html
+
+    html = client.get(reverse("hybrid-builder")).content.decode()
+    assert f'href="{reverse("hybrid-builder")}" aria-current="page">Theory &amp; Practical builder<' in html

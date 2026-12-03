@@ -56,3 +56,14 @@ def learner_nav(context):
     if request is None or not request.user.is_authenticated:
         return {"items": [], "instructor": [], "admin_link": ""}
     return learner_sidebar(request)
+
+
+@register.simple_tag(takes_context=True)
+def instructor_nav(context):
+    """The instructor sidebar's items (core.admin_dashboard.instructor_sidebar)."""
+    from core.admin_dashboard import instructor_sidebar
+
+    request = context.get("request")
+    if request is None or not request.user.is_authenticated:
+        return {"items": [], "admin_link": ""}
+    return instructor_sidebar(request)

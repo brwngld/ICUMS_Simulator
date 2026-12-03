@@ -7,7 +7,8 @@ Unfold chrome (learner and instructor pages) gets the Clear Desk learner
 sidebar (design/prototype/student-dashboard.html): the brand, Unfold's
 search box (the one vendor piece kept), Home · Learn · Practise in simulator ·
 Assessments · Training record, an Instructor section for instructors, and the
-simulator-access card. The account menu moves to the avatar in the header
+simulator-access card. /instructor/ pages get the instructor sidebar
+(design/prototype/instructor-dashboard.html) instead. The account menu moves to the avatar in the header
 (templates/unfold/helpers/userlinks.html).
 {% endcomment %}
 {% if request.path|slice:":7" == "/admin/" %}
@@ -20,6 +21,23 @@ simulator-access card. The account menu moves to the avatar in the header
         {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
     {% endif %}
     {% include "unfold/helpers/navigation_user.html" %}
+</nav>
+{% elif request.path|slice:":12" == "/instructor/" %}
+{% comment %}Instructor pages: the instructor sidebar of design/prototype/instructor-dashboard.html — plain links, no search.{% endcomment %}
+{% instructor_nav as nav %}
+<nav id="nav-sidebar-inner" class="cd cd-learner-nav cd-instructor-nav" aria-label="Instructor">
+  <div class="row cd-learner-nav__brand">
+    <a class="brand" href="{% url 'instructor-dashboard' %}"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+    <button type="button" class="nav-drawer-close" x-on:click="sidebarOpen = false" aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+  </div>
+  {% for item in nav.items %}
+    <a class="nav-link" href="{{ item.link }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+  {% endfor %}
+  {% if nav.admin_link %}
+    <p class="nav-label">Administration</p>
+    <a class="nav-link" href="{{ nav.admin_link }}">Advanced Admin</a>
+  {% endif %}
+  <div class="nav-spacer"></div>
 </nav>
 {% else %}
 {% learner_nav as nav %}

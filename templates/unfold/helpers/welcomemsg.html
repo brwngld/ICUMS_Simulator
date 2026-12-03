@@ -50,6 +50,9 @@ the page's single primary heading.
             {% endif %}
           </div>
         </div>
+    {% elif hide_chrome_h1 and request.path|slice:":12" == "/instructor/" %}
+        {# Instructor pages: "Instructor workspace" over the page name (design/prototype/instructor-dashboard.html). #}
+        <div class="cd" style="flex:1;min-width:0;background:transparent;padding:0;min-height:0"><div class="topbar__title"><small>Instructor workspace</small><strong>{% header_title %}</strong></div></div>
     {% elif hide_chrome_h1 %}
         <p class="overflow-hidden leading-5 text-important flex items-center whitespace-nowrap xl:text-base m-0">
             {% header_title %}
