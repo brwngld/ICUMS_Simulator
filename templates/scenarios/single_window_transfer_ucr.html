@@ -1,0 +1,75 @@
+{% extends "core/base_simulator.html" %}
+{% comment %}
+Single Window › Registration › Unique Consignment Reference › Transfer UCR —
+the approved design (design/prototype/simulator-ucr-transfer.html), in the same
+pattern as Search UCR. Nothing is transferred between practice accounts yet,
+so the list is always empty.
+{% endcomment %}
+{% block title %}Transfer UCR · ICUMS Simulator{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
+{% block simulator_content %}
+<section class="card form-section" aria-labelledby="h-search">
+  <h2 id="h-search" class="form-title">Search Transfer UCR</h2>
+  <form class="stack" method="get">
+    <div class="kv">
+      <label class="kv__label" for="t-ucr-no">UCR No.</label><div class="kv__field kv__field--left"><input class="input" id="t-ucr-no" name="ucr_no" value="{{ request.GET.ucr_no|default:'' }}"></div>
+      <label class="kv__label" for="t-status">Status</label><div class="kv__field"><select class="select" id="t-status" name="status"><option value="">-- Select One --</option>{% for option in status_options %}<option{% if request.GET.status == option %} selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>
+      <label class="kv__label" for="t-importer">Importer TIN/Name</label><div class="kv__field kv__field--left"><input class="input" id="t-importer" name="importer" value="{{ request.GET.importer|default:'' }}"></div>
+      <label class="kv__label" for="t-exporter">Exporter TIN/Name</label><div class="kv__field"><input class="input" id="t-exporter" name="exporter" value="{{ request.GET.exporter|default:'' }}"></div>
+      <label class="kv__label" for="t-agent-code">Agent Code</label><div class="kv__field kv__field--left"><input class="input" id="t-agent-code" name="agent_code" value="{{ request.GET.agent_code|default:'' }}"></div>
+      <label class="kv__label" for="t-agent-name">Agent Company Name</label><div class="kv__field"><input class="input" id="t-agent-name" name="agent_name" value="{{ request.GET.agent_name|default:'' }}"></div>
+      <span class="kv__label" id="lbl-submitted">Submitted Date</span>
+      <div class="kv__field kv__field--left">
+        <div class="date-range" role="group" aria-labelledby="lbl-submitted">
+          <label class="sr-only" for="submitted-from">From</label><input class="input" id="submitted-from" name="submitted_from" type="date" value="{{ request.GET.submitted_from|default:'' }}">
+          <span aria-hidden="true" class="muted">~</span>
+          <label class="sr-only" for="submitted-to">To</label><input class="input" id="submitted-to" name="submitted_to" type="date" value="{{ request.GET.submitted_to|default:'' }}">
+          <div class="presets" data-press-group role="group" aria-label="Quick date ranges, submitted date">
+            <button type="button" data-press aria-pressed="false" title="Today">1D</button>
+            <button type="button" data-press aria-pressed="false" title="Last week">-1W</button>
+            <button type="button" data-press aria-pressed="false" title="Last month">-1M</button>
+            <button type="button" data-press aria-pressed="false" title="Last three months">-3M</button>
+            <button type="button" data-press aria-pressed="false" title="Last six months">-6M</button>
+          </div>
+        </div>
+      </div>
+      <span class="kv__label" id="lbl-approved">Approval Date</span>
+      <div class="kv__field">
+        <div class="date-range" role="group" aria-labelledby="lbl-approved">
+          <label class="sr-only" for="approved-from">From</label><input class="input" id="approved-from" name="approved_from" type="date" value="{{ request.GET.approved_from|default:'' }}">
+          <span aria-hidden="true" class="muted">~</span>
+          <label class="sr-only" for="approved-to">To</label><input class="input" id="approved-to" name="approved_to" type="date" value="{{ request.GET.approved_to|default:'' }}">
+          <div class="presets" data-press-group role="group" aria-label="Quick date ranges, approval date">
+            <button type="button" data-press aria-pressed="false" title="Today">1D</button>
+            <button type="button" data-press aria-pressed="false" title="Last week">-1W</button>
+            <button type="button" data-press aria-pressed="false" title="Last month">-1M</button>
+            <button type="button" data-press aria-pressed="false" title="Last three months">-3M</button>
+            <button type="button" data-press aria-pressed="false" title="Last six months">-6M</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--secondary" href="{% url 'single-window-transfer-ucr' %}"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</a>
+      <button type="submit" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    </div>
+  </form>
+</section>
+
+<section class="card card--flush" aria-labelledby="h-list">
+  <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px">
+    <h2 id="h-list" class="form-title">Unique Consignment Ref.</h2>
+    <div class="row" style="gap:8px">
+      <button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-file"></use></svg>New</button>
+      <button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-download"></use></svg>Excel Download</button>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="table" style="min-width:1000px">
+      <thead><tr><th scope="col">No.</th><th scope="col">UCR No.</th><th scope="col">Importer</th><th scope="col">Exporter</th><th scope="col">Mandator Company</th><th scope="col">Agent Company</th><th scope="col">Date Submitted</th><th scope="col">Date Approved</th><th scope="col">Status</th></tr></thead>
+      <tbody><tr class="empty-row"><td colspan="9">No data found.</td></tr></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

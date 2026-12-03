@@ -1,24 +1,87 @@
 {% extends "core/base_simulator.html" %}
-{% load static %}
+{% comment %} Cargo › Sea Import › Service Request — approved simulator design. The practice pair BL DEMO-BL-2026 / Manifest DEMO-MAN-001 reveals the fictional record. {% endcomment %}
 {% block title %}Service Request · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261020-6">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-
-<div class="cargo-content"><p class="frontend-note">Frontend practice flow. Use the demo pair <strong>BL: DEMO-BL-2026</strong> and <strong>Manifest: DEMO-MAN-001</strong> to reveal fictional details.</p>
-<section class="cargo-panel"><div class="cargo-panel-title"><h2>Search</h2><span class="required-note">* required</span></div><div class="summary-grid"><label for="sr-bl">BL Number <span>*</span></label><input id="sr-bl" type="text" autocomplete="off"><label for="sr-manifest">Manifest No. <span>*</span></label><input id="sr-manifest" type="text" autocomplete="off"></div><div class="cargo-actions"><button class="secondary-button" type="button" id="service-reset">Reset</button><button class="primary-button" type="button" id="service-search">Search</button><button class="secondary-button" type="button" id="service-list">List</button><button class="primary-button" type="button" id="service-new">New</button></div><p id="service-message" class="frontend-note" role="status" hidden></p></section>
-<section class="cargo-panel"><div class="cargo-panel-title"><h2>List</h2></div><div class="cargo-table-wrap"><table><thead><tr><th>Service Request No.</th><th>BL Number</th><th>Request Date</th><th>Appointment Date</th><th>Agent Id</th><th>BOE No.</th><th>Release Date</th><th>D/O No.</th><th>Status</th></tr></thead><tbody id="service-list-body"><tr><td class="empty-row" colspan="9">No fictional data found.</td></tr></tbody></table></div></section>
-<div id="service-details" hidden><section class="cargo-panel"><div class="cargo-panel-title"><h2>BL Info</h2></div><div class="summary-grid"><label>ETA</label><input value="24/08/2026" readonly><label>Summary Port</label><input value="Tema — Colombo" readonly><label>Manifest No.</label><input value="DEMO-MAN-001" readonly><label>BL Number</label><input value="DEMO-BL-2026" readonly><label>Pkg (PK)</label><input value="2" readonly><label>Weight (KG)</label><input value="5,140.0000" readonly><label>Consignee Name</label><input value="SAMUEL AMISSAH BOX CS 9154 TEMA, GH" readonly><label>Description of Goods</label><input value="2 UNITS FICTIONAL VEHICLE CHASSIS" readonly></div></section>
-<section class="cargo-panel"><div class="cargo-panel-title"><h2>Container List</h2></div><div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>Container No.</th><th>Container Size</th><th>Seal #1</th><th>Container Package</th><th>Container Weight</th></tr></thead><tbody><tr><td>1</td><td>SIMU4282502</td><td>45G1</td><td>SEA45311</td><td>2 PK</td><td>5,140.0000KG</td></tr></tbody></table></div></section>
-<section class="cargo-panel"><div class="cargo-panel-title"><h2>D/O Information</h2></div><div class="summary-grid"><label>D/O No.</label><input value="DO-SIM-0029203" readonly><label>D/O Location</label><input value="FICTIONAL GOLDEN JUBILEE VEHICLE" readonly><label>Type of Release</label><input value="[U] Unstuffing" readonly><label>Release Date</label><input value="26/08/2026" readonly><label>Validity Date</label><input value="07/09/2026" readonly><label>D/O Type</label><input value="[F] Final" readonly><label>Agency Id</label><input value="SIMU001" readonly><label>Agency Name</label><input value="SIMULATOR SHIPPING GHANA" readonly></div></section>
-<section class="cargo-panel"><div class="cargo-panel-title"><h2>Service Request</h2></div><div class="summary-grid"><label>Service Request No.</label><input value="SR-SIM-0002457" readonly><label>Status</label><input value="CONFIRM" readonly><label>Submit Date and Time</label><input value="28/08/2026 12:08" readonly><label>Agent Name</label><input value="TRAINING AGENT" readonly><label>Request Date</label><input value="28/08/2026" readonly><label>Report Comment</label><input value="REQUEST FOR UNSTUFFING" readonly></div></section></div></div>
-</div>
+<p class="small muted">Practice with BL Number <strong>DEMO-BL-2026</strong> and Manifest No. <strong>DEMO-MAN-001</strong>.</p>
+<section class="card form-section">
+  <h2 class="form-title">Search</h2>
+  <div class="kv">
+      <label class="kv__label" for="sr-bl">BL Number&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="sr-bl" type="text" autocomplete="off"></div>
+      <label class="kv__label" for="sr-manifest">Manifest No.&#160;<span class="req">*</span></label><div class="kv__field"><input class="input" id="sr-manifest" type="text" autocomplete="off"></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn--secondary" type="button" id="service-reset"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
+    <button class="btn btn--secondary" type="button" id="service-search"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    <button class="btn btn--secondary" type="button" id="service-list"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</button>
+    <button class="btn btn--secondary" type="button" id="service-new"><svg class="icon icon--sm"><use href="#i-file"></use></svg>New</button>
+  </div>
+  <p id="service-message" class="form-status" role="status" hidden></p>
+</section>
+<section class="card card--flush">
+  <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px"><h2 class="form-title">List</h2></div>
+  <div class="table-wrap"><table class="table" style="min-width:1000px"><thead><tr><th scope="col">Service Request No.</th><th scope="col">BL Number</th><th scope="col">Request Date</th><th scope="col">Appointment Date</th><th scope="col">Agent Id</th><th scope="col">BOE No.</th><th scope="col">Release Date</th><th scope="col">D/O No.</th><th scope="col">Status</th></tr></thead><tbody id="service-list-body"><tr class="empty-row"><td colspan="9">No data found.</td></tr></tbody></table></div>
+</section>
+<div id="service-details" class="stack" hidden>
+<section class="card form-section">
+  <h2 class="form-title">BL Info</h2>
+  <div class="kv">
+      <label class="kv__label" for="f2221">ETA</label><div class="kv__field kv__field--left"><input class="input" id="f2221" value="24/08/2026" readonly></div>
+      <label class="kv__label" for="f14294">Summary Port</label><div class="kv__field"><input class="input" id="f14294" value="Tema — Colombo" readonly></div>
+      <label class="kv__label" for="f96538">Manifest No.</label><div class="kv__field kv__field--left"><input class="input" id="f96538" value="DEMO-MAN-001" readonly></div>
+      <label class="kv__label" for="f51088">BL Number</label><div class="kv__field"><input class="input" id="f51088" value="DEMO-BL-2026" readonly></div>
+      <label class="kv__label" for="f14591">Pkg (PK)</label><div class="kv__field kv__field--left"><input class="input" id="f14591" value="2" readonly></div>
+      <label class="kv__label" for="f36047">Weight (KG)</label><div class="kv__field"><input class="input" id="f36047" value="5,140.0000" readonly></div>
+      <label class="kv__label" for="f65382">Consignee Name</label><div class="kv__field kv__field--wide"><input class="input" id="f65382" value="SAMUEL AMISSAH BOX CS 9154 TEMA, GH" readonly></div>
+      <label class="kv__label" for="f56927">Description of Goods</label><div class="kv__field kv__field--wide"><input class="input" id="f56927" value="2 UNITS FICTIONAL VEHICLE CHASSIS" readonly></div>
+  </div>
+</section>
+<section class="card card--flush">
+  <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px"><h2 class="form-title">Container List</h2></div>
+  <div class="table-wrap"><table class="table" style="min-width:700px"><thead><tr><th scope="col">No.</th><th scope="col">Container No.</th><th scope="col">Container Size</th><th scope="col">Seal #1</th><th scope="col">Container Package</th><th scope="col">Container Weight</th></tr></thead><tbody><tr><td>1</td><td>SIMU4282502</td><td>45G1</td><td>SEA45311</td><td>2 PK</td><td>5,140.0000KG</td></tr></tbody></table></div>
+</section>
+<section class="card form-section">
+  <h2 class="form-title">D/O Information</h2>
+  <div class="kv">
+      <label class="kv__label" for="f84435">D/O No.</label><div class="kv__field kv__field--left"><input class="input" id="f84435" value="DO-SIM-0029203" readonly></div>
+      <label class="kv__label" for="f59306">D/O Location</label><div class="kv__field"><input class="input" id="f59306" value="FICTIONAL GOLDEN JUBILEE VEHICLE" readonly></div>
+      <label class="kv__label" for="f55172">Type of Release</label><div class="kv__field kv__field--left"><input class="input" id="f55172" value="[U] Unstuffing" readonly></div>
+      <label class="kv__label" for="f10603">Release Date</label><div class="kv__field"><input class="input" id="f10603" value="26/08/2026" readonly></div>
+      <label class="kv__label" for="f58839">Validity Date</label><div class="kv__field kv__field--left"><input class="input" id="f58839" value="07/09/2026" readonly></div>
+      <label class="kv__label" for="f28709">D/O Type</label><div class="kv__field"><input class="input" id="f28709" value="[F] Final" readonly></div>
+      <label class="kv__label" for="f4182">Agency Id</label><div class="kv__field kv__field--left"><input class="input" id="f4182" value="SIMU001" readonly></div>
+      <label class="kv__label" for="f27738">Agency Name</label><div class="kv__field"><input class="input" id="f27738" value="SIMULATOR SHIPPING GHANA" readonly></div>
+  </div>
+</section>
+<section class="card form-section">
+  <h2 class="form-title">Service Request</h2>
+  <div class="kv">
+      <label class="kv__label" for="f49959">Service Request No.</label><div class="kv__field kv__field--left"><input class="input" id="f49959" value="SR-SIM-0002457" readonly></div>
+      <label class="kv__label" for="f9951">Status</label><div class="kv__field"><input class="input" id="f9951" value="CONFIRM" readonly></div>
+      <label class="kv__label" for="f83235">Submit Date and Time</label><div class="kv__field kv__field--left"><input class="input" id="f83235" value="28/08/2026 12:08" readonly></div>
+      <label class="kv__label" for="f2976">Agent Name</label><div class="kv__field"><input class="input" id="f2976" value="TRAINING AGENT" readonly></div>
+      <label class="kv__label" for="f55500">Request Date</label><div class="kv__field kv__field--left"><input class="input" id="f55500" value="28/08/2026" readonly></div>
+      <label class="kv__label" for="f66303">Report Comment</label><div class="kv__field"><input class="input" id="f66303" value="REQUEST FOR UNSTUFFING" readonly></div>
+  </div>
+</section>
 </div>
 <script>
-const demoBL='DEMO-BL-2026', demoManifest='DEMO-MAN-001'; const bl=document.querySelector('#sr-bl'), manifest=document.querySelector('#sr-manifest'), details=document.querySelector('#service-details'), msg=document.querySelector('#service-message'), body=document.querySelector('#service-list-body');
-document.querySelector('#service-search').addEventListener('click',()=>{const ok=bl.value.trim().toUpperCase()===demoBL&&manifest.value.trim().toUpperCase()===demoManifest; details.hidden=!ok; msg.hidden=false; msg.textContent=ok?'Demo match found. Fictional BL, container, D/O, and service-request details are shown below.':'No fictional match found. Enter the demo BL and Manifest numbers shown above.'; if(ok) body.innerHTML='<tr><td>SR-SIM-0002457</td><td>DEMO-BL-2026</td><td>28/08/2026</td><td>28/08/2026</td><td>SIMU001</td><td>BOE-SIM-8821</td><td>26/08/2026</td><td>DO-SIM-0029203</td><td>CONFIRM</td></tr>';});
-document.querySelector('#service-reset').addEventListener('click',()=>{bl.value='';manifest.value='';details.hidden=true;msg.hidden=true;body.innerHTML='<tr><td class="empty-row" colspan="9">No fictional data found.</td></tr>';}); document.querySelector('#service-new').addEventListener('click',()=>{bl.focus();msg.hidden=false;msg.textContent='New service request lookup ready. Enter BL Number and Manifest No.';}); document.querySelector('#service-list').addEventListener('click',()=>{document.querySelector('#service-search').click();});
+  (() => {
+    const demoBL = 'DEMO-BL-2026', demoManifest = 'DEMO-MAN-001';
+    const bl = document.querySelector('#sr-bl'), manifest = document.querySelector('#sr-manifest');
+    const details = document.querySelector('#service-details'), msg = document.querySelector('#service-message'), body = document.querySelector('#service-list-body');
+    const empty = '<tr class="empty-row"><td colspan="9">No data found.</td></tr>';
+    const say = (text, error) => { msg.hidden = false; msg.classList.toggle('is-error', Boolean(error)); msg.textContent = text; };
+    document.querySelector('#service-search').addEventListener('click', () => {
+      const ok = bl.value.trim().toUpperCase() === demoBL && manifest.value.trim().toUpperCase() === demoManifest;
+      details.hidden = !ok;
+      say(ok ? 'Record found. The BL, container, D/O and service request details are shown below.' : 'No data found. Use the practice BL and Manifest numbers above.', !ok);
+      body.innerHTML = ok ? '<tr><td class="nowrap">SR-SIM-0002457</td><td class="nowrap">DEMO-BL-2026</td><td>28/08/2026</td><td>28/08/2026</td><td>SIMU001</td><td class="nowrap">BOE-SIM-8821</td><td>26/08/2026</td><td class="nowrap">DO-SIM-0029203</td><td>CONFIRM</td></tr>' : empty;
+    });
+    document.querySelector('#service-reset').addEventListener('click', () => { bl.value = ''; manifest.value = ''; details.hidden = true; msg.hidden = true; body.innerHTML = empty; });
+    document.querySelector('#service-new').addEventListener('click', () => { bl.focus(); say('Enter the BL Number and Manifest No. to start a new service request.'); });
+    document.querySelector('#service-list').addEventListener('click', () => document.querySelector('#service-search').click());
+  })();
 </script>
 {% endblock %}

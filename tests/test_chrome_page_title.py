@@ -57,7 +57,10 @@ def test_the_simulator_pages_all_name_themselves_in_the_chrome():
         if "core/base_simulator.html" not in body or "{% extends" not in body:
             continue
         if path.relative_to(TEMPLATE_ROOT).as_posix() not in _SIMULATOR_PAGE_HEADS:
-            if "{% block sim_title %}" not in body:
+            # A page that replaces the page bar names itself with its own <h1>
+            # (the portal's Cargo Tracking banner).
+            names_itself = "{% block sim_page_bar %}" in body and "<h1" in body
+            if "{% block sim_title %}" not in body and not names_itself:
                 untitled.append(str(path.relative_to(PROJECT_ROOT)))
     assert untitled == [], "Simulator pages that would fall back to the admin greeting:\n" + "\n".join(untitled)
 

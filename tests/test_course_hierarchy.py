@@ -730,7 +730,7 @@ def test_sidebar_offers_one_roadmap_entry_and_no_modules(client, db):
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
     links = _nav_links(response.context["sidebar_navigation"])
-    assert "Learning Roadmap" in html
+    assert "Learn<" in html
     assert reverse("roadmap") in links
     assert not [link for link in links if "/theory/modules/" in link]
     assert not [link for link in links if "/theory/" in link and link != reverse("roadmap")]

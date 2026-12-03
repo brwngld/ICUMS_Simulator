@@ -159,7 +159,10 @@ def _playground_pages(request):
     seen = set()
     for path in ("/practical/portal", *PLAYGROUND_AREAS):
         for group in _simulator_navigation(SimpleNamespace(path=path)):
-            for item in group["items"]:
+            # Sub-groups (Registration › Unique Consignment Reference) hold their
+            # pages one level down; the desk lists the pages under the section.
+            leaves = [child for item in group["items"] for child in item.get("children", [item])]
+            for item in leaves:
                 link = item.get("link") or ""
                 if not link.startswith(FRAMEABLE_PATHS) or link in seen:
                     continue

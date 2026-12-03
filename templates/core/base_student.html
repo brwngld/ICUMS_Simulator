@@ -35,9 +35,9 @@ fallback for the reference pages that only set that.
     h1, h2, h3 { color: inherit; }
     /* Links outside the dash content follow the neutral chrome colours;
        links inside .dash keep the dash accent via their own rules. */
-    a { color: var(--color-font-default-light); }
-    html.dark a { color: var(--color-font-default-dark); }
-    #nav-sidebar a { color: inherit; font-weight: inherit; }
+    a:not(.cd *) { color: var(--color-font-default-light); }
+    html.dark a:not(.cd *) { color: var(--color-font-default-dark); }
+    #nav-sidebar a:not(.cd *) { color: inherit; font-weight: inherit; }
     /* The unfold header title is 14px (16px from xl). app.css's unlayered
        h1 element rule would otherwise size it at clamp(1.65rem…2.25rem)
        and clip it inside the fixed-height header — restate unfold's own
@@ -52,10 +52,6 @@ fallback for the reference pages that only set that.
     }
   </style>
     <link rel="stylesheet" href="{% static 'css/dash.css' %}?v=20261029-1">
-  {# Clear Desk (design/prototype), scoped to .cd so the Unfold chrome is untouched. #}
-  <link rel="stylesheet" href="{% static 'css/clear-desk.css' %}?v=20261203-1">
-  <link rel="stylesheet" href="{% static 'css/clear-desk-app.css' %}?v=20261203-1">
-  <script src="{% static 'js/clear-desk.js' %}?v=20261203-1" defer></script>
 {% endblock %}
 
 {% block content %}{% endblock %}

@@ -210,10 +210,10 @@ def test_instructor_simulator_iframe_loads_real_dashboard_read_only(db):
 
     assert response.status_code == 200
     html = response.content.decode()
-    assert "Cargo tracking dashboard" in html
-    assert "Track fictional cargo" in html
-    assert "Cargo services" in html
-    assert "Training exchange rates" in html
+    assert "Cargo Tracking" in html
+    assert "For your safe and easy import" in html
+    assert "Vessel Arrival" in html
+    assert "Exchange Rates" in html
     assert response["X-Frame-Options"] == "SAMEORIGIN"
     assert response["Content-Security-Policy"] == "frame-ancestors 'self'"
     assert response["Cache-Control"] == "no-store"

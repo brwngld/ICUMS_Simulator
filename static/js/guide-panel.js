@@ -38,6 +38,7 @@
     }
     feedback.textContent = body.getAttribute("data-notice") || "";
     feedback.setAttribute("data-tone", body.getAttribute("data-notice-tone") || "");
+    feedback.hidden = !feedback.textContent;
   }
 
   function refresh(form) {

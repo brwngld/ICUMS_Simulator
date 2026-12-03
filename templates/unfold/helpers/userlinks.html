@@ -1,0 +1,34 @@
+{% load i18n static unfold %}
+{% comment %}
+Project override of unfold/helpers/userlinks.html (the right end of the header).
+/admin/ keeps the vendor version. Elsewhere (learner and instructor pages) the
+Clear Desk header tools: the training-notice chip, the notifications bell and
+the avatar that opens the account menu (design/prototype/student-dashboard.html).
+The menu is toggled by static/js/clear-desk.js ([data-menu-toggle]).
+{% endcomment %}
+{% if not is_popup %}
+  {% if request.path|slice:":7" == "/admin/" %}
+    <div class="flex flex-row gap-3 items-center ml-auto">
+        {% if environment %}{% include "unfold/helpers/label.html" with text=environment.0 type=environment.1 %}{% endif %}
+        {% action_list %}
+        {% if nav_global_side %}{{ nav_global_side }}{% endif %}
+    </div>
+  {% else %}
+    <div class="cd cd-header-tools">
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <a class="icon-btn" href="{% url 'account-notifications' %}" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}">{% include "core/_cd_icon.html" with name="bell" %}{% if unread_notifications %}<span class="count-badge" aria-hidden="true">{{ unread_notifications }}</span>{% endif %}</a>
+      <div class="menu-anchor">
+        <button type="button" class="avatar-btn" data-menu-toggle="account-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for {{ request.user.get_full_name|default:request.user.get_username }}"><span class="avatar">{% firstof request.user.first_name|slice:":1"|upper request.user.get_username|slice:":1"|upper %}{{ request.user.last_name|slice:":1"|upper }}</span></button>
+        <div id="account-menu" class="menu" role="menu" aria-label="Account">
+          <div class="menu__head"><span class="avatar">{% firstof request.user.first_name|slice:":1"|upper request.user.get_username|slice:":1"|upper %}{{ request.user.last_name|slice:":1"|upper }}</span><span><strong>{{ request.user.get_full_name|default:request.user.get_username }}</strong>{% if request.user.email %}<small>{{ request.user.email }}</small>{% endif %}{% if request.user.student_id %}<small>Student · {{ request.user.student_id }}</small>{% endif %}</span></div>
+          <a class="menu__item" role="menuitem" href="{% url 'account-settings' %}">{% include "core/_cd_icon.html" with name="user" %}Profile &amp; settings</a>
+          {% if request.user.has_usable_password %}<a class="menu__item" role="menuitem" href="{% url 'account-settings' %}#change-password">{% include "core/_cd_icon.html" with name="lock" %}Change password</a>{% endif %}
+          <a class="menu__item" role="menuitem" href="{% url 'account-notifications' %}">{% include "core/_cd_icon.html" with name="bell" %}Notifications{% if unread_notifications %}<span class="pill pill--brand" style="margin-left:auto">{{ unread_notifications }}</span>{% endif %}</a>
+          {% if sidebar_access %}<a class="menu__item" role="menuitem" href="{% url 'account-credential' %}">{% include "core/_cd_icon.html" with name="monitor" %}Credential management</a>{% endif %}
+          <div class="menu__sep" role="separator"></div>
+          <form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit" class="menu__item menu__item--danger" role="menuitem" style="width:100%">{% include "core/_cd_icon.html" with name="logout" %}Sign out</button></form>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}

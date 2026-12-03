@@ -22,7 +22,7 @@ function renderMdaBranches() {
   mdaList.innerHTML = filteredBranches.slice((mdaPage - 1) * 10, mdaPage * 10).map((entry) => {
     const originalNumber = mdaBranches.indexOf(entry) + 1;
     return `<tr data-code="${entry[0]}" data-name="${entry[1]}"><td>${originalNumber}</td><td>${entry[0]}</td><td>${entry[1]}</td><td>Customs Office</td></tr>`;
-  }).join("") || `<tr><td class="empty-row" colspan="4">No fictional code found.</td></tr>`;
+  }).join("") || `<tr class="empty-row"><td colspan="4">No data found.</td></tr>`;
   window.drawDialogPager(mdaPagination, { total: filteredBranches.length, page: mdaPage, pageCount, onPage: (page) => { mdaPage = page; renderMdaBranches(); } });
 }
 

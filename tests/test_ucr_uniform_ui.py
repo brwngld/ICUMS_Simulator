@@ -52,7 +52,12 @@ def _ucr_payload(**overrides):
 
 
 def _label_targets(content):
-    return set(re.findall(r'for="(ucr-[a-z0-9-]+)"', content.decode()))
+    """Labels of the UCR form's own fields (the country lookup dialog's filter
+    labels live on the Create page only and are not form fields)."""
+    return {
+        target for target in re.findall(r'for="(ucr-[a-z0-9-]+)"', content.decode())
+        if not target.startswith("ucr-country-filter-")
+    }
 
 
 def _submitted_ucr(client):
@@ -80,7 +85,7 @@ def test_submitted_ucr_renders_the_create_form_read_only(client):
     assert create_targets - {"ucr-show-provider"} == detail_targets
 
     # Read-only state: same controls, readonly inputs, disabled select, no edit actions.
-    assert b'id="ucr-goods" rows="3" readonly' in content
+    assert b'id="ucr-goods" rows="4" readonly' in content
     assert b'id="ucr-temp" value="' in content
     # Per the reference, the submitted view carries no status text or badge and
     # omits the Display-Service-Provider toggle.
@@ -90,7 +95,9 @@ def test_submitted_ucr_renders_the_create_form_read_only(client):
     assert b'id="add-document"' not in content
     assert b'id="ucr-save"' not in content and b'id="ucr-submit"' not in content
     assert b'<option value="EX" selected>' in content
-    assert b">TIN <span>*</span></label>" in content  # EX regime: exporter identified by TIN
+    # EX regime: exporter identified by TIN — the TIN-type dropdown fills the label cell.
+    assert b'<select class="kv__select" data-identity-type="exporter"' in content
+    assert b'<span class="sr-only">TIN</span>' in content
     # TIN parties render merged in view mode ("C0012345678, Fictional Exporter Ltd").
     assert b'value="C0012345678, Fictional Exporter Ltd"' in content
     # Countries render as one merged display value in view mode ("GH, Ghana").
@@ -102,7 +109,7 @@ def test_submitted_ucr_renders_the_create_form_read_only(client):
 
     # The create page itself stays editable and has no view badge.
     create_content = create_page.content
-    assert b'id="ucr-goods" rows="3">' in create_content
+    assert b'id="ucr-goods" rows="4">' in create_content
     assert b"view-mode-badge" not in create_content
 
 
@@ -177,7 +184,7 @@ def test_ucr_amend_rejects_new_document_without_reference(client):
     create_targets = _label_targets(client.get(reverse("single-window-create-ucr")).content)
     assert create_targets - {"ucr-show-provider"} == _label_targets(page.content)
     assert b'id="ucr-regime" required name="regime" form="ucr-amend-form"' in content
-    assert b'id="ucr-goods" rows="3" readonly' in content
+    assert b'id="ucr-goods" rows="4" readonly' in content
     assert b'value="INV-1" readonly' in content
     assert b"data-existing-row" in content
     assert b'id="add-document"' in content

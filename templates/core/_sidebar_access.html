@@ -1,13 +1,9 @@
 {% comment %}
 Simulator access in the learner sidebar (Clear Desk). A full card only when it
 needs attention (not issued, expiring, expired); one quiet line while active.
-The sidebar renders on every learner page, not only those extending
-core/base_student.html, so the card brings its own stylesheets and an inline
-icon instead of relying on the page's Clear Desk sprite.
+The Clear Desk stylesheets load from templates/admin/base.html; the icon is
+inline so the card never depends on the page's sprite.
 {% endcomment %}
-{% load static %}
-<link rel="stylesheet" href="{% static 'css/clear-desk.css' %}?v=20261203-1">
-<link rel="stylesheet" href="{% static 'css/clear-desk-app.css' %}?v=20261203-1">
 <div class="cd cd-sidebar-access">
   {% if access.state == "active" %}
     <a class="access__line" href="{% url 'account-credential' %}"><span class="dot"></span>Simulator access active · until {{ access.credential.expires_at|date:"j M" }}</a>

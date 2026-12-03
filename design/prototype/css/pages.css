@@ -127,7 +127,8 @@
 @media (min-width: 1024px) { .portal-grid { padding: 16px 20px 24px; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); } .portal-grid .span-all { grid-column: 1 / -1; } .portal-grid .row-2 { grid-row: span 2; } }
 .tiles { padding: 18px 12px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 8px; text-align: center; }
 @media (min-width: 768px) { .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 22px 16px; } }
-.tiles a { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink); font-size: var(--fs-13); font-weight: 500; text-decoration: none; }
+.tiles button { border: 0; background: transparent; padding: 0; cursor: pointer; font: inherit; }
+.tiles a, .tiles button { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--ink); font-size: var(--fs-13); font-weight: 500; text-decoration: none; }
 .tiles .tile-big { width: 56px; height: 56px; border-radius: var(--r-16); background: var(--primary-50); color: var(--primary); display: inline-flex; align-items: center; justify-content: center; }
 .tiles .tile-big .icon { width: 30px; height: 30px; stroke-width: 1.6; }
 @media (min-width: 768px) { .tiles .tile-big { width: 64px; height: 64px; } .tiles .tile-big .icon { width: 34px; height: 34px; } }
@@ -177,7 +178,15 @@
 
 /* ---------- Simulator service pages ---------- */
 /* Simulator screens use the full width, as in ICUMS (the learning app keeps .page's cap). */
-.page--sim { max-width: none; }
+/* Simulator pages share the student dashboard's spacing: 16px from the top
+   bar, 24px at the sides, 20px between sections, and no second layer of
+   padding (the portal's card grid lines up with its banner). */
+.page--sim { max-width: none; padding: 16px 24px 24px; gap: 20px; }
+.page--sim .portal-grid { padding: 0; }
+/* The home page's Cargo Tracking banner fills the content area edge to edge,
+   right under the top bar; the cards below keep the page spacing. */
+.page--sim .banner { margin: -16px -24px 0; }
+@media (max-width: 767px) { .page--sim { padding: 12px 12px 20px; gap: 16px; } .page--sim .banner { margin: -12px -12px 0; } }
 
 /* ---------- Create UCR ---------- */
 .form-section { display: flex; flex-direction: column; gap: 14px; }
@@ -262,6 +271,8 @@
    overflow clips the last row's border, whatever the row pattern. */
 .kv__label, .kv__field { border-bottom: 1px solid var(--line-soft); margin-bottom: -1px; display: flex; align-items: center; min-height: 52px; }
 .kv__label { padding: 6px 10px; background: var(--surface-2); border-right: 1px solid var(--line-soft); font-size: var(--fs-12); font-weight: 600; color: var(--text); line-height: 1.3; }
+/* Block layout (centred with align-content) keeps a wrapped label's * right after its text. */
+.kv__label { display: block; align-content: center; }
 .kv__field { padding: 6px 10px; min-width: 0; }
 .kv__field .input, .kv__field .select, .kv__field .textarea { min-height: 40px; font-size: 15px; }
 /* Address, descriptions and lists: tall boxes, as in ICUMS */
@@ -289,3 +300,84 @@
 @media (min-width: 768px) { .swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .swatch { display: flex; gap: 10px; align-items: center; font-size: var(--fs-13); }
 .swatch i { width: 40px; height: 40px; flex: none; border-radius: var(--r-10); border: 1px solid var(--line); }
+
+/* ---------- Lookup dialog (common codes, countries, parties) ----------
+   A modal <dialog class="dialog">: a filter grid (.kv), Search, a pickable
+   result table and the pager drawn by the app's dialog-pagination.js. */
+dialog.dialog { width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 48px); padding: 0; border: 0; border-radius: var(--r-14); background: var(--surface); color: var(--ink); box-shadow: 0 16px 40px rgba(15, 23, 42, .18); }
+dialog.dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.dialog__card { display: flex; flex-direction: column; gap: 14px; padding: 18px; }
+.dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.dialog__head h2 { font-size: var(--fs-16); font-weight: 700; }
+.dialog__help { font-size: var(--fs-13); color: var(--muted); }
+.dialog__actions { display: flex; justify-content: flex-end; gap: 8px; }
+.table tbody tr[data-code], .table tbody tr.is-pickable { cursor: pointer; }
+.table tbody tr[data-code]:hover td, .table tbody tr.is-pickable:hover td { background: var(--primary-50); }
+.dialog-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: var(--fs-13); color: var(--muted); }
+.dialog-pager { display: flex; gap: 4px; }
+.dialog-pager button { min-width: 32px; height: 32px; padding: 0 6px; border: 1px solid var(--line); border-radius: var(--r-8); background: var(--surface); color: var(--text); cursor: pointer; }
+.dialog-pager button[aria-current="page"] { border-color: var(--primary); color: var(--primary-700); font-weight: 700; }
+.dialog-pager button:disabled { opacity: .5; cursor: default; }
+
+/* Form validation states (app scripts toggle these). */
+.input.is-invalid, .select.is-invalid, .textarea.is-invalid, .ucr-field-invalid { border-color: var(--error) !important; box-shadow: 0 0 0 3px var(--error-50); }
+.ucr-label-invalid { color: var(--error); }
+.form-status { padding: 10px 14px; border-radius: var(--r-10); background: var(--success-50); color: var(--success); font-size: var(--fs-14); font-weight: 600; }
+.form-status.ucr-status-error, .form-status.is-error { background: var(--error-50); color: var(--error); }
+.checkbox-input { width: 20px; height: 20px; accent-color: var(--sim); }
+.lookup:has(> .icon-btn[hidden]) > .input:first-child { flex: 1 1 auto; width: auto; border-radius: var(--r-8); }
+.kv__label label { display: inline; }
+.kv__label .kv__select + label { margin-left: 4px; }
+
+/* The login card as a native <dialog> (the app opens it with showModal). */
+dialog.modal-dialog { padding: 0; border: 0; background: transparent; width: min(380px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px); overflow: visible; }
+dialog.modal-dialog::backdrop { background: rgba(15, 23, 42, .5); }
+dialog.modal-dialog .modal__card { max-width: none; }
+/* "Forgot ID/PW" reads as the prototype's plain link: no disclosure arrow. */
+.login__help details summary { font-size: var(--fs-13); font-weight: 600; color: var(--ink); cursor: pointer; list-style: none; }
+.login__help details summary::-webkit-details-marker { display: none; }
+.login__help details summary::marker { content: ""; }
+
+/* The real ICUMS service centre: always labelled as for the real system only. */
+.icums-contact { display: flex; flex-direction: column; gap: 4px; }
+.icums-contact a { color: inherit; font-weight: 600; text-decoration: none; }
+.icums-contact .row { gap: 6px; flex-wrap: wrap; }
+.icums-contact--compact { padding: 12px 8px 0; border-top: 1px solid var(--line-soft); }
+
+/* A lookup whose only field is the (read-only) name: the field takes the width,
+   the search button stays joined to it. */
+.lookup.lookup--name-first .input:first-child { flex: 1 1 auto; width: auto; margin-left: 0; border-radius: var(--r-8) 0 0 var(--r-8); }
+
+/* A row of radio choices inside a form field. */
+.cd-radio-row { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+/* Lookup rows that the app's scripts build are pickable too (focusable rows). */
+.table tbody tr[tabindex] { cursor: pointer; }
+.table tbody tr[tabindex]:hover td, .table tbody tr[tabindex]:focus td { background: var(--primary-50); }
+/* A grid that opens below another inside the same card. */
+.kv + .kv { margin-top: -15px; border-top-left-radius: 0; border-top-right-radius: 0; }
+
+/* Table cells read left to right (tables never inherit another alignment). */
+.table td { text-align: left; }
+
+/* A small button inside a table row. */
+.btn.btn--sm { min-height: 32px; padding: 0 12px; font-size: var(--fs-13); }
+/* Result rows in a lookup dialog are picked by clicking them. */
+.dialog .table tbody tr:not(.empty-row) { cursor: pointer; }
+.dialog .table tbody tr:not(.empty-row):hover td { background: var(--primary-50); }
+/* Two joined controls in one field: a short unit/currency code, then the value. */
+.app-money-field, .app-unit-field { display: flex; gap: 8px; width: 100%; }
+.app-money-field > :first-child, .app-unit-field > :first-child { flex: 0 0 96px; }
+.app-unit-field > :first-child { flex-basis: 200px; }
+/* Section tabs of a long form (Consignment Application, BOE Declaration). */
+.app-tabs, .boe-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+.app-tab, .boe-tab { min-height: 40px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: var(--fs-14); font-weight: 600; cursor: pointer; white-space: nowrap; }
+.app-tab:hover, .boe-tab:hover { color: var(--ink); }
+.app-tab[aria-current="tab"], .boe-tab[aria-current="tab"], .boe-tab[aria-selected="true"], .boe-tab.is-active { color: var(--primary-700); border-bottom-color: var(--primary); }
+.app-general-sections { display: flex; flex-direction: column; gap: 20px; }
+.app-confirm-sections { display: flex; flex-direction: column; gap: 16px; }
+.app-confirm-section { display: flex; flex-direction: column; gap: 8px; }
+.app-party-title { font-size: var(--fs-14); font-weight: 700; color: var(--ink); }
+.view-mode-badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 10px; border-radius: var(--r-pill); background: var(--warn-100); color: var(--warn); font-size: var(--fs-12); font-weight: 700; }
+
+/* A red reminder line. */
+.c-error { color: var(--error); font-weight: 600; }

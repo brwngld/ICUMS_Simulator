@@ -1,0 +1,30 @@
+{% comment %}
+Exporter / Importer section of the UCR form (scenarios/_ucr_form.html). `role` is exporter or importer.
+The identity field is a name or, for regimes that identify the party by TIN, a TIN lookup: the TIN-type
+dropdown in the label cell, the search button and the matched-name field are shown by ucr-create.js
+(updateRegime) only then. Ids follow ucr-{role}-{field}.
+{% endcomment %}
+<section class="card form-section ucr-party" id="ucr-{{ role }}" aria-labelledby="ucr-{{ role }}-h">
+  <div class="row row--between row--wrap"><h2 id="ucr-{{ role }}-h" class="form-title">{{ title }}</h2>{% if ucr_mode == 'create' %}<label class="checkbox"><input type="checkbox" data-same-declarant>Same as Declarant</label>{% endif %}</div>
+  <div class="kv">
+    <div class="kv__label">
+      <select class="kv__select" data-identity-type="{{ role }}" aria-label="{{ title }} identifier type"{% if not party.tin %} hidden{% endif %}{% if ucr_mode != 'create' %} disabled{% endif %}><option>TIN</option></select>
+      <label for="ucr-{{ role }}-identity" id="ucr-{{ role }}-label">{% if party.tin %}<span class="sr-only">TIN</span>{% else %}Name{% endif %}&#160;<span class="req">*</span></label>
+    </div>
+    <div class="kv__field kv__field--left">{% if ucr_mode != 'create' %}<input class="input" id="ucr-{{ role }}-identity" value="{{ value_party }}" readonly>{% else %}<div class="lookup lookup--long ucr-identity"><input class="input" id="ucr-{{ role }}-identity" value="{{ party.identity }}"><button type="button" class="icon-btn ucr-party-search" data-party-search="{{ role }}" aria-label="Search {{ role }} TIN" hidden><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="ucr-{{ role }}-name" aria-label="{{ title }} name" value="{{ party.name }}" readonly{% if not party.tin %} hidden{% endif %}></div>{% endif %}</div>
+    <label class="kv__label" for="ucr-{{ role }}-country">Country&#160;<span class="req">*</span></label>
+    <div class="kv__field">{% if ucr_mode != 'create' %}<input class="input" id="ucr-{{ role }}-country" value="{{ value_country }}" readonly>{% else %}<div class="lookup"><input class="input" id="ucr-{{ role }}-country" maxlength="2" data-country-code value="{{ party_country.code }}"><button class="icon-btn" type="button" data-country-search="ucr-{{ role }}-country" aria-label="Search {{ role }} country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" data-country-name-for="ucr-{{ role }}-country" aria-label="{{ title }} country name" value="{{ party_country.name }}" readonly></div>{% endif %}</div>
+    <label class="kv__label" for="ucr-{{ role }}-address">Address&#160;<span class="req">*</span></label>
+    <div class="kv__field kv__field--wide"><textarea class="textarea" id="ucr-{{ role }}-address" rows="4"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ address }}</textarea></div>
+    <label class="kv__label" for="ucr-{{ role }}-phone">Tel. No.&#160;<span class="req">*</span></label>
+    <div class="kv__field kv__field--left"><input class="input" id="ucr-{{ role }}-phone" type="tel" value="{{ phone }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+    <label class="kv__label" for="ucr-{{ role }}-fax">Fax No.</label>
+    <div class="kv__field"><input class="input" id="ucr-{{ role }}-fax" type="tel" value="{{ fax }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+    <label class="kv__label" for="ucr-{{ role }}-contact">Contact Person&#160;<span class="req">*</span></label>
+    <div class="kv__field kv__field--left"><input class="input" id="ucr-{{ role }}-contact" value="{{ contact }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+    <label class="kv__label" for="ucr-{{ role }}-contact-no">Contact No.&#160;<span class="req">*</span></label>
+    <div class="kv__field"><input class="input" id="ucr-{{ role }}-contact-no" type="tel" value="{{ contact_no }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+    <label class="kv__label" for="ucr-{{ role }}-designation">Contact Designation&#160;<span class="req">*</span></label>
+    <div class="kv__field kv__field--wide"><input class="input" id="ucr-{{ role }}-designation" value="{{ designation }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+  </div>
+</section>

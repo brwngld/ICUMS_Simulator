@@ -85,9 +85,9 @@ def test_top_menu_and_area_sidebar(client, route, own, absent):
         assert section in sidebar, f"own section {section!r} missing on {route}"
     for section in absent:
         assert section not in body, f"other-area section {section!r} leaked onto {route}"
-    # The shared workspace links are always present.
-    assert "Student dashboard" in sidebar
-    assert "Workspace home" in sidebar
+    # The way back to the learning app is always in the sidebar.
+    assert "Back to learning" in sidebar
+    assert f'href="{reverse("dashboard")}"' in sidebar
 
 
 @pytest.mark.django_db
@@ -103,11 +103,11 @@ def test_the_service_menu_lives_inside_the_top_bar(client):
 
 
 @pytest.mark.django_db
-def test_the_portal_sign_in_control_lives_in_the_top_bar(client, db):
+def test_the_portal_sign_in_card_lives_in_the_sidebar(client, db):
+    """Signed out of the simulator, the sidebar leads with the Login card."""
     body = client.get(reverse("simulator-portal")).content.decode()
-    assert "data-open-simulator-login" in _top_bar(body)
-    page = body[body.index('id="main-content"') :]
-    assert "data-open-simulator-login" not in page[: page.index("tracking-search")]
+    assert "data-open-simulator-login" in _sidebar(body)
+    assert "data-open-simulator-login" not in _top_bar(body)
 
 
 @pytest.mark.django_db
@@ -118,14 +118,14 @@ def test_a_signed_in_portal_offers_sign_out_from_the_top_bar(client):
 
 
 @pytest.mark.django_db
-def test_the_page_bar_carries_the_page_identity(client):
-    """The page's own title and eyebrow head the page, once."""
+def test_the_portal_leads_with_the_cargo_tracking_banner(client):
+    """The workspace home is headed by its Cargo Tracking banner, not a page bar."""
     _author_client(client)
     body = client.get(reverse("simulator-portal")).content.decode()
-    page_bar = body[body.index('class="page-bar"') : body.index('id="main-content"')]
-    assert "Cargo tracking dashboard" in page_bar
-    assert "Welcome" not in page_bar
-    assert body.count("Cargo tracking dashboard") == 1
+    main = body[body.index('id="main-content"') :]
+    assert '<h1 id="ct-h">Cargo Tracking</h1>' in main
+    assert 'class="page-bar"' not in body
+    assert body.count("<h1") == 1
 
 
 @pytest.mark.django_db
@@ -138,14 +138,17 @@ def test_a_page_with_a_registered_head_shows_its_breadcrumb(client):
 
 
 @pytest.mark.django_db
-def test_a_visitor_sees_no_sidebar(client):
+def test_a_visitor_sees_the_sign_in_sidebar(client):
+    """A visitor gets the simulator sidebar with the Login card, but no account
+    identity, no way back to a learning account, and none of the admin chrome."""
     body = client.get(reverse("simulator-portal")).content.decode()
-    assert 'id="sim-nav"' not in body
+    sidebar = _sidebar(body)
+    assert "data-open-simulator-login" in sidebar
+    assert 'class="sim-account"' not in sidebar
+    assert "Back to learning" not in sidebar
     assert 'id="nav-sidebar"' not in body
     assert "permission to view or edit anything" not in body
-    # The top bar and the sign-in control still describe the page.
     assert '<header class="sim-top">' in body
-    assert "data-open-simulator-login" in body
 
 
 @pytest.mark.django_db
@@ -156,8 +159,11 @@ def test_the_workspace_home_carries_no_area_menu(client):
     body = client.get(reverse("simulator-portal")).content.decode()
     for section in ("Sea Import", "Petroleum Management", "Create BOE Declaration", "Declaration Report", "Previous Data"):
         assert section not in body, f"area section {section!r} left the Cargo pages"
-    assert "Student dashboard" in body
-    assert "Workspace home" in body
+    # The home carries the prototype's home menus instead.
+    sidebar = _sidebar(body)
+    assert "Guide Navigation" in sidebar
+    assert "Smuggling Report" in sidebar
+    assert "Back to learning" in sidebar
 
 
 @pytest.mark.django_db

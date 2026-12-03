@@ -135,7 +135,7 @@ def dashboard(request):
         # a learner enrolled on two programmes can reach the second one.
         "programmes": programme_rows(request.user),
         "roadmap_url": programme_href(reverse("roadmap"), enrolment),
-        **_clear_desk_dashboard(request, learning, module_completion_percentage),
+        **_clear_desk_dashboard(request, learning, module_completion_percentage, enrolment),
     }
     # Presentation context only: the student/tutor home renders the shared
     # Unfold shell with its role-appropriate navigation. This supplies the
@@ -145,40 +145,96 @@ def dashboard(request):
     return render_student_page(request, "core/dashboard_unfold.html", context)
 
 
-def _clear_desk_dashboard(request, learning, programme_percentage):
-    """Extra context for the Clear Desk dashboard: greeting, programme ring,
-    course cards and the current module's lesson path."""
+def _clear_desk_dashboard(request, learning, programme_percentage, enrolment=None):
+    """Context for the dashboard as designed (design/prototype/student-dashboard.html):
+    the next lesson, the programme ring, the three milestones, the course
+    cards and the current module's lesson path."""
+    from datetime import timedelta
+
+    from assessments.models import AssessmentItem
+    from progress.models import LessonProgress
+
     hour = timezone.localtime().hour
     greeting = "Good morning" if hour < 12 else "Good afternoon" if hour < 17 else "Good evening"
     name = request.user.first_name or request.user.get_full_name() or request.user.username
-    courses = []
-    if learning:
-        for level in learning["levels"]:
-            courses.extend(level["courses"])
-    feature = next((card for card in courses if not card["completed"] and not card["locked"]), None)
-    # roadmap_context falls back to the last module when none is open; the
-    # lesson path only shows a module the learner can actually enter.
-    current_module = learning["current_module"] if learning else None
-    if current_module and not current_module["unlocked"]:
-        current_module = None
-    next_lesson = learning["next_lesson"] if learning else None
-    lesson_path = []
-    if current_module:
-        for card in current_module["lessons"]:
-            card = dict(card)
-            card["is_now"] = next_lesson is not None and card["lesson"].pk == next_lesson.pk
-            lesson_path.append(card)
-    circumference = 351.86  # 2 * pi * r, r = 56 in the ring's 132 viewBox
-    return {
+    context = {
         "greeting": f"{greeting}, {name}.",
-        "ring_dash": f"{circumference * programme_percentage / 100:.1f} {circumference:.1f}",
+        "ring_dash": f"{351.86 * programme_percentage / 100:.1f} 351.86",  # r = 56 in the 132 viewBox
+        "header_switcher": True,
+        # Unfold drops its container cap with is_fullwidth, so the dashboard fills the content area.
+        "is_fullwidth": "1",
+    }
+    if not learning:
+        return context
+
+    def status(card):
+        return "completed" if card["completed"] else "locked" if card["locked"] else "in progress" if card["percentage"] else "not started"
+
+    courses = []
+    for level in learning["levels"]:
+        courses.extend(level["courses"])
+    cards_heading = "Your courses"
+    if courses:
+        for card in courses:
+            card["meta"] = f"{card['module_count']} module{'s' if card['module_count'] != 1 else ''} · {status(card)}"
+            card["feature_meta"] = f"{card['module_count']} module{'s' if card['module_count'] != 1 else ''} · {card['completed_count']} of {card['lesson_count']} lessons done"
+    else:
+        # A programme with no courses: its modules fill the same course design.
+        cards_heading = "Your modules"
+        for item in learning["visible_modules"]:
+            card = {
+                "title": item["module"].title,
+                "url": item["url"],
+                "percentage": 100 if item["assessment_state"] == "passed" else item["percentage"],
+                "completed": item["assessment_state"] == "passed",
+                "locked": not item["unlocked"],
+            }
+            lessons = f"{item['lesson_count']} lesson{'s' if item['lesson_count'] != 1 else ''}"
+            card["meta"] = f"{lessons} · {status(card)}"
+            card["feature_meta"] = f"{item['completed_count']} of {lessons} done"
+            courses.append(card)
+    for number, card in enumerate(courses, start=1):
+        card["number"] = f"{number:02d}"
+    feature = next((card for card in courses if not card["completed"] and not card["locked"]), None)
+
+    module = learning["current_module"]
+    if module and not module["unlocked"]:
+        # roadmap_context falls back to the last module when none is open.
+        module = None
+    next_lesson = learning["next_lesson"]
+    path, now_index, done = [], None, 0
+    if module:
+        for position, card in enumerate(module["lessons"], start=1):
+            card = dict(card, number=f"{module['module'].order}.{position}")
+            if next_lesson is not None and card["lesson"].pk == next_lesson.pk:
+                now_index = len(path)
+            done += card["status"] == "completed"
+            path.append(card)
+        if now_index is not None and now_index + 1 < len(path):
+            path[now_index + 1]["up_next"] = True
+    now = path[now_index] if now_index is not None else None
+    course = getattr(module["module"], "course", None) if module else None
+    question_count = AssessmentItem.objects.filter(assessment=module["assessment"]).count() if module and module["assessment"] else 0
+    week_ago = timezone.now() - timedelta(days=7)
+    finished_this_week = LessonProgress.objects.filter(enrolment=enrolment, completed_at__gte=week_ago).count() if enrolment else 0
+    passed = sum(item["assessment_state"] == "passed" for item in learning["visible_modules"])
+    context.update({
         "course_cards": courses,
+        "cards_heading": cards_heading,
         "course_feature": feature,
         "course_others": [card for card in courses if card is not feature],
-        "current_module_card": current_module,
-        "lesson_path": lesson_path,
-        "lessons_done": sum(card["status"] == "completed" for card in lesson_path),
-    }
+        "current_module_card": module,
+        "current_course": course,
+        "lesson_path": path,
+        "lesson_now": now,
+        "lessons_done": done,
+        "lessons_left": len(path) - done,
+        "done_line_height": done * 48,
+        "question_count": question_count,
+        "finished_this_week": finished_this_week,
+        "assessments_passed": passed,
+    })
+    return context
 
 
 @login_required

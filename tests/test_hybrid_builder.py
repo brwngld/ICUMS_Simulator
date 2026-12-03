@@ -182,7 +182,7 @@ def test_instructor_navigation_offers_only_the_two_builders(client, db):
     client.force_login(instructor)
     html = client.get(reverse("dashboard")).content.decode()
     assert "Theory builder" in html
-    assert "Theory & Practical builder" in html
+    assert "Theory &amp; Practical builder" in html
     assert "Practical/Theory builder" not in html
 
 

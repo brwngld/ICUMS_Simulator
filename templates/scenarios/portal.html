@@ -1,121 +1,248 @@
 {% extends "core/base_simulator.html" %}
-{% load static %}
+{% comment %}
+Simulator portal (workspace home) — Clear Desk (design/prototype/simulator-portal.html).
+Real behaviour kept: the simulator sign-in dialog (student ID + monthly password), the
+password-reset request, staff review mode, ?login=1 / &reset=1 opening the dialog, and
+the cargo and BOE status search dialogs behind their tiles. All data shown is fictional.
+{% endcomment %}
 {% block title %}Practical Workspace · ICUMS Simulator{% endblock %}
-{% block sim_brand_actions %}{% if simulator_access %}{% if user.is_staff %}<button class="dash-secondary" type="button" data-open-review-dialog>Simulator sign out</button>{% else %}<form method="post" action="{% url 'simulator-logout' %}">{% csrf_token %}<button class="dash-secondary" type="submit">Simulator sign out</button></form>{% endif %}{% elif not user.is_authenticated %}{% comment %}A signed-out visitor has no side panel to hold the login block, so this is their only way in; anyone with a learning account gets it in the panel instead.{% endcomment %}<button class="dash-primary" type="button" data-open-simulator-login>Login</button>{% endif %}{% endblock %}
-{% block sim_eyebrow %}Practical training environment{% endblock %}
-{% block sim_title %}Cargo tracking dashboard{% endblock %}
+{% block sim_page_bar %}{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div>
-      <section class="tracking-search" aria-labelledby="tracking-title">
-        <div><h2 id="tracking-title">Track fictional cargo</h2><p>Search practice records without contacting any external system.</p></div>
-        <form class="tracking-form" action="#" onsubmit="return false">
-          <fieldset><legend>Reference type</legend>
-            <label><input type="radio" name="reference_type" checked> Bill of lading</label>
-            <label><input type="radio" name="reference_type"> Container</label>
-            <label><input type="radio" name="reference_type"> BOE</label>
-            <label><input type="radio" name="reference_type"> Declaration</label>
-          </fieldset>
-          <div class="search-row"><label class="sr-only" for="tracking-reference">Fictional reference</label><input id="tracking-reference" placeholder="Enter a fictional reference"><button type="button">Search</button></div>
+<section class="banner" aria-labelledby="ct-h">
+  <div class="row row--wrap" style="justify-content:center;gap:4px 12px;align-items:baseline">
+    <h1 id="ct-h">Cargo Tracking</h1>
+    <span class="small muted">For your safe and easy import &amp; export transaction practice</span>
+  </div>
+  <form class="track-form" role="search" aria-label="Track cargo" onsubmit="return false">
+    <label class="sr-only" for="trk-by">Search by</label>
+    <select class="select" id="trk-by"><option>BL No</option><option>CRN</option><option>Container/Chassis No</option><option>BOE No</option><option>DO/SR No</option></select>
+    <div class="track-form__box">
+      <fieldset class="track-form__types">
+        <legend class="sr-only">Search by</legend>
+        <label><input type="radio" name="reference_type">CRN</label>
+        <label><input type="radio" name="reference_type" checked>BL No</label>
+        <label><input type="radio" name="reference_type">Container/Chassis No</label>
+        <label><input type="radio" name="reference_type">BOE No</label>
+        <label><input type="radio" name="reference_type">DO/SR No</label>
+      </fieldset>
+      <label class="sr-only" for="tracking-reference">Number</label>
+      <input id="tracking-reference" placeholder="Enter a training BL number, e.g. TRN-BL-000184">
+      <button type="button" data-open-cargo-search aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button>
+    </div>
+  </form>
+</section>
+
+<div class="portal-grid">
+  <section class="sim-card card--flush" aria-label="Services">
+    <div class="tabs" role="tablist" aria-label="Service groups">
+      <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="tp-tracking">Tracking</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp-cargo">Cargo</button>
+      {% if simulator_access %}
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp-clear">Clearance</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp-etc">ETC</button>
+      {% endif %}
+    </div>
+    <div id="tp-tracking" role="tabpanel" class="tiles">
+      <button type="button" data-open-cargo-search><span class="tile-big"><svg class="icon"><use href="#i-cargo"></use></svg></span>Cargo Tracking</button>
+      <a href="{% url 'cargo-reference-page' 'vessel-arrival' %}"><span class="tile-big"><svg class="icon"><use href="#i-ship"></use></svg></span>Vessel Arrival</a>
+      <a href="{% url 'cargo-reference-page' 'vessel-schedule' %}"><span class="tile-big"><svg class="icon"><use href="#i-schedule"></use></svg></span>Vessel Schedule</a>
+      <a href="#"><span class="tile-big"><svg class="icon"><use href="#i-manifest"></use></svg></span>Sea Manifest Status</a>
+      <button type="button" data-open-boe-search><span class="tile-big"><svg class="icon"><use href="#i-shield"></use></svg></span>BOE Status</button>
+    </div>
+    <div id="tp-cargo" role="tabpanel" class="tiles" hidden>
+      <a href="{% url 'cargo-direct-delivery' %}"><span class="tile-big"><svg class="icon"><use href="#i-cargo"></use></svg></span>Direct Delivery</a>
+      <a href="{% url 'cargo-service-request' %}"><span class="tile-big"><svg class="icon"><use href="#i-file"></use></svg></span>Service Request</a>
+    </div>
+    {% if simulator_access %}
+      <div id="tp-clear" role="tabpanel" class="tiles" hidden>
+        <a href="{% url 'clearance-workspace' %}"><span class="tile-big"><svg class="icon"><use href="#i-checksq"></use></svg></span>Clearance</a>
+        <a href="{% url 'search-boe-declaration' %}"><span class="tile-big"><svg class="icon"><use href="#i-search"></use></svg></span>Search BOE</a>
+      </div>
+      <div id="tp-etc" role="tabpanel" class="tiles" hidden>
+        <a href="{% url 'single-window-create-ucr' %}"><span class="tile-big"><svg class="icon"><use href="#i-file"></use></svg></span>Create UCR</a>
+        <a href="{% url 'simulator-more-information' %}"><span class="tile-big"><svg class="icon"><use href="#i-help"></use></svg></span>More Information</a>
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="sim-card card--flush row-2" aria-labelledby="fx-h">
+    <div class="card-head"><h2 id="fx-h">Exchange Rates</h2><span class="tiny c-subtle">Training rates · fictional</span></div>
+    <table class="rates">
+      <thead><tr><th scope="col">Currency</th><th scope="col">Selling</th><th scope="col">Buying</th></tr></thead>
+      <tbody>
+        <tr><td>USD</td><td>12.0000</td><td>11.9500</td></tr>
+        <tr><td>GBP</td><td>15.4000</td><td>15.3500</td></tr>
+        <tr><td>EUR</td><td>13.0000</td><td>12.9500</td></tr>
+        <tr><td>CAD</td><td>8.5000</td><td>8.4500</td></tr>
+        <tr><td>ZAR</td><td>0.7000</td><td>0.6950</td></tr>
+        <tr><td>CNY</td><td>1.7000</td><td>1.6950</td></tr>
+        <tr><td>NGN</td><td>0.0080</td><td>0.0079</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="two-up">
+    <section class="sim-card info-card" aria-labelledby="code-h">
+      <span class="tile-big"><svg class="icon icon--lg"><use href="#i-code"></use></svg></span>
+      <div style="flex:1"><h2 id="code-h" class="small" style="font-size:14px;font-weight:600;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)">Code</h2>
+        <ul class="list-plain"><li><a href="#">Simulator Code</a></li><li><a href="#">HS Code</a></li><li><a href="#">CPC</a></li><li><a href="#">Customs Regime Codes</a></li></ul></div>
+    </section>
+    <section class="sim-card info-card" aria-labelledby="info-h">
+      <span class="tile-big"><svg class="icon icon--lg"><use href="#i-calc"></use></svg></span>
+      <div style="flex:1"><h2 id="info-h" class="small" style="font-size:14px;font-weight:600;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--line)">Information</h2>
+        <ul class="list-plain"><li><a href="#">Duty Calculator</a></li><li><a href="#">Used Vehicle Duty Calculator</a></li><li><a href="#">Certificate of Origin / Exporter Registration</a></li><li><a href="#">Attached Docs by HS</a></li>{% if simulator_access %}<li><a href="#">TIN Information Search</a></li>{% endif %}</ul></div>
+    </section>
+  </div>
+
+  <div class="three-up span-all">
+    <section class="sim-card card--flush" aria-label="Notices">
+      <div class="tabs" role="tablist" aria-label="Notices">
+        <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="np-notice">Notice</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="np-qa">Q&amp;A</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="np-faq">FAQ</button>
+      </div>
+      <ul id="np-notice" role="tabpanel" class="list-plain notice-list">
+        <li><a href="#">Training notice: practise Import UCR submission before the Module 5 assessment</a><br><span class="tiny c-subtle">01/12/2026</span></li>
+        <li><a href="#">New exercise: consignment document application with MDA permit</a><br><span class="tiny c-subtle">24/11/2026</span></li>
+        <li><a href="#">Simulator maintenance window: Saturday 06:00–08:00</a><br><span class="tiny c-subtle">18/11/2026</span></li>
+      </ul>
+      <p id="np-qa" role="tabpanel" class="notice-list small muted" hidden>No questions yet.</p>
+      <p id="np-faq" role="tabpanel" class="notice-list small muted" hidden>Frequently asked questions appear here.</p>
+    </section>
+    <section class="sim-card card--flush" aria-labelledby="stat-h">
+      <div class="card-head"><h2 id="stat-h">Statistics</h2><label class="sr-only" for="stat-sel">Statistic</label><select id="stat-sel" class="select" style="min-height:30px;max-width:240px;font-size:12px;padding:0 6px"><option>Monthly training declarations (fictional)</option></select></div>
+      <div style="padding:12px">
+        <svg role="img" aria-label="Line chart of fictional monthly training declarations: imports around 80 thousand, exports around 5 thousand" width="100%" height="160" viewBox="0 0 400 160" preserveAspectRatio="none">
+          <g stroke="#E2E8F0"><path d="M30 20H395M30 50H395M30 80H395M30 110H395M30 140H395"></path></g>
+          <g font-family="Inter, sans-serif" font-size="9" fill="#64748B"><text x="2" y="23">100K</text><text x="6" y="53">75K</text><text x="6" y="83">50K</text><text x="6" y="113">25K</text><text x="18" y="143">0</text></g>
+          <polyline fill="none" stroke="#4338CA" stroke-width="2" points="35,46 65,50 95,56 125,48 155,47 185,49 215,45 245,38 275,42 305,43 335,37 365,44 392,40"></polyline>
+          <polyline fill="none" stroke="#0F766E" stroke-width="2" points="35,134 65,133 95,134 125,132 155,133 185,134 215,131 245,132 275,133 305,131 335,132 365,133 392,132"></polyline>
+        </svg>
+        <div class="row tiny muted" style="gap:16px"><span><span style="display:inline-block;width:10px;height:2px;background:#4338CA;vertical-align:middle"></span> Import</span><span><span style="display:inline-block;width:10px;height:2px;background:#0F766E;vertical-align:middle"></span> Export</span></div>
+      </div>
+    </section>
+    <section class="sim-card card--flush" aria-labelledby="pop-h">
+      <div class="card-head"><h2 id="pop-h">Popup Zone</h2><span class="row" style="gap:0"><button type="button" class="icon-btn" aria-label="Previous" style="width:36px;height:36px"><svg class="icon icon--sm"><use href="#i-chevleft"></use></svg></button><button type="button" class="icon-btn" aria-label="Next" style="width:36px;height:36px"><svg class="icon icon--sm"><use href="#i-chevright"></use></svg></button></span></div>
+      <div class="stack" style="padding:16px;gap:8px">
+        <p style="font-weight:600;line-height:1.45">This week's exercise: submit an Import UCR</p>
+        <span class="tiny c-subtle">02/12/2026 09:00</span>
+        <p class="eyebrow" style="margin-top:4px">Training statement</p>
+        <p class="small" style="color:var(--text)">Record the UCR number the simulator issues in your lesson to complete step 9.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="sim-card strip strip--between span-all" aria-label="Partner agencies">
+    <span>Revenue Authority</span><span>Central Bank</span><span>Ministry of Finance</span><span>Standards Authority</span><span>Registrar-General</span><span class="tiny c-subtle">Placeholders — no official logos</span>
+  </section>
+  <section class="sim-card strip span-all" aria-label="Supported browsers">
+    <span class="pill pill--neutral">Supported browsers</span><span>Chrome</span><span>Firefox</span><span>Microsoft Edge</span>
+  </section>
+</div>
+<footer class="sim-footer">Customs Training Simulator · a training copy for learning purposes · fictional data only</footer>
+
+<dialog class="modal-dialog" id="simulator-login-dialog" aria-labelledby="simulator-login-title">
+  <section class="modal__card">
+    <button type="button" class="modal__close" data-close-simulator-login aria-label="Close login"><svg class="icon"><use href="#i-x"></use></svg></button>
+    <h2 id="simulator-login-title" class="login__title">Login</h2>
+    <p class="small muted">Customs Training Simulator</p>
+    <form method="post" action="{% url 'simulator-login' %}" class="stack" style="gap:12px;margin-top:24px">{% csrf_token %}
+      <label class="sr-only" for="simulator-student-id">ID (your student ID)</label>
+      <input class="input" id="simulator-student-id" name="student_id" value="{{ student_id_hint }}" placeholder="ID" autocomplete="username" required>
+      <label class="sr-only" for="simulator-password">Monthly password</label>
+      <input class="input" id="simulator-password" name="password" type="password" placeholder="PASSWORD" autocomplete="current-password" required>
+      <button class="btn btn--primary login__continue" type="submit">Continue</button>
+    </form>
+    <div class="login__help">
+      <details class="simulator-reset">
+        <summary>Forgot ID/PW</summary>
+        <p class="small" style="color:var(--text);margin:8px 0">Your monthly password is reset by an instructor or administrator. Enter your student ID to notify them.</p>
+        <form method="post" action="{% url 'simulator-reset-request' %}" class="stack" style="gap:8px">{% csrf_token %}
+          <label class="sr-only" for="reset-student-id">Student ID</label>
+          <input class="input" id="reset-student-id" name="student_id" value="{{ student_id_hint }}" placeholder="ID" required>
+          <button class="btn btn--secondary" type="submit">Notify instructor</button>
         </form>
-      </section>
+      </details>
+      <a href="{% if user.is_authenticated %}{% url 'account-credential' %}{% else %}{% url 'login' %}?next={% url 'account-credential' %}{% endif %}">User Status Check</a>
+      {% if not user.is_authenticated %}<p class="small"><a href="{% url 'register' %}">Register as a new student</a> · <a href="{% url 'login' %}">Learning account login</a></p>{% endif %}
+      {% include "scenarios/_icums_service_centre.html" %}
+    </div>
+  </section>
+</dialog>
 
-      <div class="portal-grid">
-        <section class="portal-card shortcut-card wide" id="cargo-services" aria-labelledby="shortcuts-title">
-          <div class="card-heading"><h2 id="shortcuts-title">Cargo services</h2><span>Simulator navigation</span></div>
-          <div class="shortcut-grid">
-            <button class="shortcut-button" type="button" data-open-cargo-search><span class="line-icon" aria-hidden="true">⌖</span><strong>Cargo tracking</strong><small>Find a training consignment</small></button>
-            <a href="{% url 'cargo-reference-page' 'vessel-arrival' %}"><span class="line-icon" aria-hidden="true">≋</span><strong>Vessel arrival</strong><small>Review arrival information</small></a>
-            <a href="{% url 'cargo-reference-page' 'vessel-schedule' %}"><span class="line-icon" aria-hidden="true">◫</span><strong>Vessel schedule</strong><small>View fictional schedules</small></a>
-            <a href="#"><span class="line-icon" aria-hidden="true">▤</span><strong>Manifest status</strong><small>Check a practice manifest</small></a>
-            <button class="shortcut-button" type="button" data-open-boe-search><span class="line-icon" aria-hidden="true">◇</span><strong>BOE status</strong><small>Review simulated status</small></button>
-          </div>
-        </section>
-
-        <section class="portal-card" aria-labelledby="codes-title"><div class="card-heading"><h2 id="codes-title">Codes</h2></div><ul class="link-list"><li><a href="#">Simulator codes</a></li><li><a href="#">HS code practice</a></li><li><a href="#">Customs regime examples</a></li><li><a href="#">Country reference list</a></li></ul></section>
-        <section class="portal-card" aria-labelledby="info-title"><div class="card-heading"><h2 id="info-title">Information</h2></div><ul class="link-list"><li><a href="#">Duty calculator exercise</a></li><li><a href="#">Used vehicle exercise</a></li><li><a href="#">Document checklist</a></li><li><a href="#">How to use this simulator</a></li></ul></section>
-        <section class="portal-card rates-card" aria-labelledby="rates-title">
-          <div class="card-heading"><h2 id="rates-title">Training exchange rates</h2><span>Illustrative only</span></div>
-          <div class="table-scroll"><table><thead><tr><th>Currency</th><th>Selling</th><th>Buying</th></tr></thead><tbody>
-          <tr><td>USD</td><td>12.4100</td><td>12.3500</td></tr><tr><td>GBP</td><td>16.2200</td><td>16.1000</td></tr><tr><td>EUR</td><td>14.0800</td><td>13.9600</td></tr><tr><td>CAD</td><td>9.0200</td><td>8.9100</td></tr><tr><td>ZAR</td><td>0.7100</td><td>0.6900</td></tr>
-          </tbody></table></div>
-        </section>
-
-
-        <section class="portal-card notices-card" aria-labelledby="notice-title"><div class="card-heading"><h2 id="notice-title">Training notices</h2><button type="button">View all</button></div>
-          <article><strong>Import practice module available</strong><time datetime="2026-09-06">6 September 2026</time><p>The simulator workspace is ready for guided workflow mapping.</p></article>
-          <article><strong>Use fictional references only</strong><time datetime="2026-09-01">1 September 2026</time><p>Do not enter real importer, shipment, declaration, or payment information.</p></article>
-        </section>
-
-        <section class="portal-card chart-card" aria-labelledby="statistics-title"><div class="card-heading"><h2 id="statistics-title">Practice activity</h2><span>Monthly scenario attempts</span></div>
-          <div class="chart" role="img" aria-label="Illustrative line chart of monthly practice scenario attempts rising from 18 to 62">
-            <span class="y y3">75</span><span class="y y2">50</span><span class="y y1">25</span>
-            <svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-hidden="true"><polyline points="20,145 90,125 160,135 230,92 300,104 370,67 440,82 510,45 580,58"/><g><circle cx="20" cy="145" r="5"/><circle cx="90" cy="125" r="5"/><circle cx="160" cy="135" r="5"/><circle cx="230" cy="92" r="5"/><circle cx="300" cy="104" r="5"/><circle cx="370" cy="67" r="5"/><circle cx="440" cy="82" r="5"/><circle cx="510" cy="45" r="5"/><circle cx="580" cy="58" r="5"/></g></svg>
-            <div class="x-axis"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span></div>
-          </div>
-        </section>
-      </div>
-      <footer class="portal-footer"><span>ICUMS Simulator practical workspace</span><span>No official transactions · No external system connection</span></footer>
-</div>
-</div>
-  <dialog class="simulator-login-dialog" id="simulator-login-dialog" aria-labelledby="simulator-login-title">
-    <header class="simulator-login-heading"><div><h2 id="simulator-login-title">Login</h2><p>ICUMS training simulator access</p></div><button type="button" data-close-simulator-login aria-label="Close login">×</button></header>
-    <form method="post" action="{% url 'simulator-login' %}" class="simulator-login-form">{% csrf_token %}<label for="simulator-student-id">Student ID</label><input id="simulator-student-id" name="student_id" value="{{ student_id_hint }}" placeholder="BERN00001/26" autocomplete="username" required><label for="simulator-password">Monthly password</label><input id="simulator-password" name="password" type="password" autocomplete="current-password" required><button class="primary-button" type="submit">Continue</button></form>
-    <div class="simulator-login-help"><strong>Forgot ID or password?</strong><p>Your monthly password must be reset by an instructor or administrator after it expires.</p><details><summary>Request password reset</summary><form method="post" action="{% url 'simulator-reset-request' %}">{% csrf_token %}<label for="reset-student-id">Student ID</label><input id="reset-student-id" name="student_id" value="{{ student_id_hint }}" placeholder="BERN00001/26" required><button class="primary-button" type="submit">Notify instructor</button></form></details>{% if not user.is_authenticated %}<p><a href="{% url 'register' %}">Register as a new student</a> · <a href="{% url 'login' %}">Learning account login</a></p>{% endif %}</div>
-  </dialog>
-  <dialog class="simulator-login-dialog" id="simulator-review-dialog" aria-labelledby="simulator-review-title">
-    <header class="simulator-login-heading"><div><h2 id="simulator-review-title">Review student work</h2><p>Staff only · view only</p></div><button type="button" data-close-review-dialog aria-label="Close student review">×</button></header>
-    {% if review_target %}<p class="frontend-note">You are reviewing <strong>{{ review_target.get_full_name|default:review_target.username }}</strong> (<strong>{{ review_target.student_id|default:"no student ID" }}</strong>). You can browse everything the student sees; saving, submitting, and deleting are disabled.</p>
-    <form method="post" action="{% url 'simulator-review-exit' %}">{% csrf_token %}<button class="primary-button" type="submit">Exit student review</button></form>{% endif %}
-    <form method="post" action="{% url 'simulator-review-login' %}" class="simulator-login-form">{% csrf_token %}<label for="review-student">{% if review_target %}Switch to another student{% else %}Student ID or name{% endif %}</label><input id="review-student" name="student" placeholder="e.g. BERN00001/26" autocomplete="off" required><button class="primary-button" type="submit">Open student records</button></form>
-    <div class="simulator-login-help"><strong>View only · no password needed</strong><p>You will browse the student's UCRs, consignment applications, and MDA applications exactly as they see them — read-only. A banner in the sidebar reminds you whose work you are viewing; use Exit review to return to your own workspace.</p></div>
-  </dialog>
-  <dialog class="cargo-dialog" id="cargo-search-dialog" aria-labelledby="cargo-dialog-title">
-    <form class="cargo-dialog-form" method="dialog" id="cargo-search-form">
-      <header class="dialog-header"><div><p class="overline">Frontend training tool</p><h2 id="cargo-dialog-title">Cargo search information</h2></div><button class="dialog-close" type="button" data-close-cargo-search aria-label="Close cargo search">×</button></header>
-      <p class="dialog-notice">Use fictional references only. Search is not connected to an external cargo system.</p>
-      <div class="cargo-search-grid">
-        <label class="cargo-option cargo-reference-option"><span><input type="radio" name="cargo_search_type" value="cargo_reference"> Cargo Reference No.</span><span class="reference-parts"><span>MN</span><input name="manifest_number" aria-label="Manifest number"><span>MSN</span><input name="master_sequence_number" aria-label="Master sequence number"><span>HSN</span><input name="house_sequence_number" aria-label="House sequence number"></span></label>
-        <label class="cargo-option"><span><input type="radio" name="cargo_search_type" value="bl" checked> BL Number</span><input name="bl_number" aria-label="Bill of lading number"></label>
-        <label class="cargo-option"><span><input type="radio" name="cargo_search_type" value="boe"> BOE Number</span><input name="boe_number" aria-label="Bill of entry number"></label>
-        <label class="cargo-option"><span><input type="radio" name="cargo_search_type" value="container"> Container/Chassis No.</span><input name="container_number" aria-label="Container or chassis number"></label>
-        <label class="cargo-option"><span><input type="radio" name="cargo_search_type" value="delivery_order"> DO / SR No.</span><input name="delivery_order_number" aria-label="Delivery order or shipping release number"></label>
-      </div>
-      <p class="dialog-status" id="cargo-search-status" role="status" aria-live="polite"></p>
-      <div class="dialog-actions"><button class="secondary-button" type="reset">Reset</button><button class="primary-button" type="submit">Search fictional cargo</button></div>
+<dialog class="dialog" id="simulator-review-dialog" aria-labelledby="simulator-review-title" style="width:min(480px, calc(100vw - 24px))">
+  <div class="dialog__card">
+    <div class="dialog__head"><h2 id="simulator-review-title" class="form-title">Review student work</h2><button class="icon-btn" type="button" data-close-review-dialog aria-label="Close student review"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <p class="small muted">Staff only · view only</p>
+    {% if review_target %}
+      <p class="small" style="color:var(--text)">You are reviewing <strong>{{ review_target.get_full_name|default:review_target.username }}</strong> (<strong>{{ review_target.student_id|default:"no student ID" }}</strong>). You can browse everything the student sees; saving, submitting, and deleting are disabled.</p>
+      <form method="post" action="{% url 'simulator-review-exit' %}">{% csrf_token %}<button class="btn btn--secondary" type="submit">Exit student review</button></form>
+    {% endif %}
+    <form method="post" action="{% url 'simulator-review-login' %}" class="stack" style="gap:8px">{% csrf_token %}
+      <label class="small" style="font-weight:600" for="review-student">{% if review_target %}Switch to another student{% else %}Student ID or name{% endif %}</label>
+      <input class="input" id="review-student" name="student" placeholder="e.g. BERN00001/26" autocomplete="off" required>
+      <button class="btn btn--primary" type="submit">Open student records</button>
     </form>
-  </dialog>
-  <dialog class="cargo-dialog boe-dialog" id="boe-search-dialog" aria-labelledby="boe-dialog-title">
-    <form class="cargo-dialog-form" method="dialog" id="boe-search-form">
-      <header class="dialog-header"><div><p class="overline">Frontend training tool</p><h2 id="boe-dialog-title">BOE status search</h2></div><button class="dialog-close" type="button" data-close-boe-search aria-label="Close BOE status search">×</button></header>
-      <p class="dialog-notice">Use fictional BOE and trader references only. This search is not connected to an external declaration system.</p>
-      <div class="boe-search-grid">
-        <label for="boe-status-number">BOE Number <span aria-hidden="true">*</span></label><input id="boe-status-number" name="boe_status_number" required autocomplete="off">
-        <label for="boe-trader-code">Importer/Exporter Code <span aria-hidden="true">*</span></label><input id="boe-trader-code" name="trader_code" required autocomplete="off">
-      </div>
-      <p class="dialog-status" id="boe-search-status" role="status" aria-live="polite"></p>
-      <div class="dialog-actions"><button class="secondary-button" type="reset">Reset</button><button class="primary-button" type="submit">Search BOE status</button></div>
-    </form>
-  </dialog>
-  <script>
-    (() => {
-      const simulatorLogin = document.getElementById('simulator-login-dialog');
-      document.querySelectorAll('[data-open-simulator-login]').forEach(button => button.addEventListener('click', () => simulatorLogin.showModal()));
-      document.querySelector('[data-close-simulator-login]').addEventListener('click', () => simulatorLogin.close());
-      const reviewDialog = document.getElementById('simulator-review-dialog');
-      document.querySelectorAll('[data-open-review-dialog]').forEach(button => button.addEventListener('click', () => reviewDialog.showModal()));
-      document.querySelector('[data-close-review-dialog]').addEventListener('click', () => reviewDialog.close());
-      {% if not simulator_access and request.GET.login %}simulatorLogin.showModal();{% if request.GET.reset %}simulatorLogin.querySelector(".simulator-login-help details").open = true;{% endif %}{% endif %}
-      const configureDialog = ({ dialogId, formId, statusId, openSelector, closeSelector, message }) => {
-        const dialog = document.getElementById(dialogId);
-        const form = document.getElementById(formId);
-        const status = document.getElementById(statusId);
-        document.querySelectorAll(openSelector).forEach((button) => button.addEventListener("click", () => dialog.showModal()));
-        document.querySelector(closeSelector).addEventListener("click", () => dialog.close());
-        form.addEventListener("submit", (event) => { event.preventDefault(); status.textContent = message; });
-        form.addEventListener("reset", () => { status.textContent = "Search fields reset."; });
-      };
-      configureDialog({ dialogId: "cargo-search-dialog", formId: "cargo-search-form", statusId: "cargo-search-status", openSelector: "[data-open-cargo-search]", closeSelector: "[data-close-cargo-search]", message: "Frontend prototype only. The fictional search will be connected when the workflow and data rules are supplied." });
-      configureDialog({ dialogId: "boe-search-dialog", formId: "boe-search-form", statusId: "boe-search-status", openSelector: "[data-open-boe-search]", closeSelector: "[data-close-boe-search]", message: "Frontend prototype only. BOE status results will be connected after the declaration workflow and data rules are supplied." });
-    })();
-  </script>
+    <p class="dialog__help">View only · no password needed. You browse the student's UCRs, consignment applications and MDA applications exactly as they see them. A banner in the sidebar reminds you whose work you are viewing; use Exit review to return to your own workspace.</p>
+  </div>
+</dialog>
+
+<dialog class="dialog" id="cargo-search-dialog" aria-labelledby="cargo-dialog-title">
+  <form class="dialog__card" method="dialog" id="cargo-search-form">
+    <div class="dialog__head"><h2 id="cargo-dialog-title" class="form-title">Cargo search information</h2><button class="icon-btn" type="button" data-close-cargo-search aria-label="Close cargo search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <p class="dialog__help">Use fictional references only. Search is not connected to an external cargo system.</p>
+    <div class="kv" role="radiogroup" aria-label="Search by">
+      <label class="kv__label"><input type="radio" name="cargo_search_type" value="cargo_reference"> Cargo Reference No.</label>
+      <div class="kv__field kv__field--wide"><div class="row" style="gap:6px;width:100%"><span class="small muted">MN</span><input class="input" name="manifest_number" aria-label="Manifest number"><span class="small muted">MSN</span><input class="input" name="master_sequence_number" aria-label="Master sequence number"><span class="small muted">HSN</span><input class="input" name="house_sequence_number" aria-label="House sequence number"></div></div>
+      <label class="kv__label"><input type="radio" name="cargo_search_type" value="bl" checked> BL Number</label>
+      <div class="kv__field kv__field--wide"><input class="input" name="bl_number" aria-label="Bill of lading number"></div>
+      <label class="kv__label"><input type="radio" name="cargo_search_type" value="boe"> BOE Number</label>
+      <div class="kv__field kv__field--wide"><input class="input" name="boe_number" aria-label="Bill of entry number"></div>
+      <label class="kv__label"><input type="radio" name="cargo_search_type" value="container"> Container/Chassis No.</label>
+      <div class="kv__field kv__field--wide"><input class="input" name="container_number" aria-label="Container or chassis number"></div>
+      <label class="kv__label"><input type="radio" name="cargo_search_type" value="delivery_order"> DO / SR No.</label>
+      <div class="kv__field kv__field--wide"><input class="input" name="delivery_order_number" aria-label="Delivery order or shipping release number"></div>
+    </div>
+    <p class="form-status" id="cargo-search-status" role="status" aria-live="polite" hidden></p>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="reset"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button><button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+  </form>
+</dialog>
+
+<dialog class="dialog" id="boe-search-dialog" aria-labelledby="boe-dialog-title">
+  <form class="dialog__card" method="dialog" id="boe-search-form">
+    <div class="dialog__head"><h2 id="boe-dialog-title" class="form-title">BOE status search</h2><button class="icon-btn" type="button" data-close-boe-search aria-label="Close BOE status search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <p class="dialog__help">Use fictional BOE and trader references only. This search is not connected to an external declaration system.</p>
+    <div class="kv">
+      <label class="kv__label" for="boe-status-number">BOE Number&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><input class="input" id="boe-status-number" name="boe_status_number" required autocomplete="off"></div>
+      <label class="kv__label" for="boe-trader-code">Importer/Exporter Code&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><input class="input" id="boe-trader-code" name="trader_code" required autocomplete="off"></div>
+    </div>
+    <p class="form-status" id="boe-search-status" role="status" aria-live="polite" hidden></p>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="reset"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button><button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+  </form>
+</dialog>
+
+<script>
+  (() => {
+    const simulatorLogin = document.getElementById('simulator-login-dialog');
+    document.querySelectorAll('[data-open-simulator-login]').forEach((button) => button.addEventListener('click', () => simulatorLogin.showModal()));
+    document.querySelector('[data-close-simulator-login]').addEventListener('click', () => simulatorLogin.close());
+    const reviewDialog = document.getElementById('simulator-review-dialog');
+    document.querySelectorAll('[data-open-review-dialog]').forEach((button) => button.addEventListener('click', () => reviewDialog.showModal()));
+    document.querySelector('[data-close-review-dialog]').addEventListener('click', () => reviewDialog.close());
+    {% if not simulator_access and request.GET.login %}simulatorLogin.showModal();{% if request.GET.reset %}simulatorLogin.querySelector('.simulator-reset').open = true;{% endif %}{% endif %}
+    const configureDialog = ({ dialogId, formId, statusId, openSelector, closeSelector, message }) => {
+      const dialog = document.getElementById(dialogId);
+      const form = document.getElementById(formId);
+      const status = document.getElementById(statusId);
+      document.querySelectorAll(openSelector).forEach((button) => button.addEventListener('click', () => dialog.showModal()));
+      document.querySelector(closeSelector).addEventListener('click', () => dialog.close());
+      form.addEventListener('submit', (event) => { event.preventDefault(); status.hidden = false; status.textContent = message; });
+      form.addEventListener('reset', () => { status.hidden = false; status.textContent = 'Search fields reset.'; });
+    };
+    configureDialog({ dialogId: 'cargo-search-dialog', formId: 'cargo-search-form', statusId: 'cargo-search-status', openSelector: '[data-open-cargo-search]', closeSelector: '[data-close-cargo-search]', message: 'Training search only: cargo results are not connected yet.' });
+    configureDialog({ dialogId: 'boe-search-dialog', formId: 'boe-search-form', statusId: 'boe-search-status', openSelector: '[data-open-boe-search]', closeSelector: '[data-close-boe-search]', message: 'Training search only: BOE status results are not connected yet.' });
+  })();
+</script>
 {% endblock %}

@@ -1,67 +1,78 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %}
+Clearance › Create BOE Declaration — approved simulator design. clearance-boe-create.js handles the
+type / reuse-document choices, the regime, CPC and zone lookups and Create Declaration Form; the ids
+below are what it addresses.
+{% endcomment %}
 {% block title %}Create BOE Declaration · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261020-6">
-  <link rel="stylesheet" href="{% static 'css/ucr-create.css' %}?v=20261021-2">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-
-      
-      <div class="cargo-content">
-        <section class="cargo-panel">
-          <div class="cargo-panel-title"><h2>Create Declaration</h2></div>
-          <div class="summary-grid boe-create-grid">
-            <label>Create BoE Type <span>*</span></label><div class="conditional-field boe-radio-group boe-wide-value"><label><input type="radio" name="boe-type" value="new" checked> New Declaration</label><label><input type="radio" name="boe-type" value="clone"> Clone Declaration</label></div>
-            <label>Regime <span>*</span></label><div class="ucr-lookup-field boe-regime-field"><input id="boe-regime-code" maxlength="2" autocomplete="off" aria-label="Regime code"><button id="boe-regime-search" type="button" aria-label="Search regime">{% include "components/icon.html" with name="search" %}</button><input id="boe-regime-name" readonly aria-label="Regime name"></div>
-            <label for="clearancePlanCd">CL. Plan <span>*</span></label><select name="clearancePlanCd" id="clearancePlanCd" class="text_input" required size="1"><option value="">-- Select One --</option><option value="PMD">PMD, Pre-Manifest Declaration</option><option value="DPM">DPM, Declaration Post-Manifest</option><option value="NBD">NBD, Non BL(AWB) Declaration</option><option value="CGD">CGD, Courier Goods Declaration</option></select>
-            <label>Reuse Document <span>*</span></label><div class="conditional-field boe-radio-group boe-wide-value"><label><input type="radio" name="reuse-document" value="IDF"> IDF</label><label><input type="radio" name="reuse-document" value="EMDA"> eMda Docs.</label><label><input type="radio" name="reuse-document" value="LOC"> LOC</label><label><input type="radio" name="reuse-document" value="CANCELLED"> Canceled BOE</label><label><input type="radio" name="reuse-document" value="NONE" checked> None</label><p id="boe-loc-note" hidden>Note: When using Reuse Document 'LOC', there are restrictions on BOE Edit.</p></div>
-            <div id="boe-reuse-extra" class="boe-reuse-extra" hidden>
-              <label><span id="boe-reuse-label">IDF</span> <span>*</span></label><input id="boe-reuse-number">
-              <label>UCR No.</label><input id="boe-reuse-ucr">
-              <label>CPC Code <span>*</span></label><div class="ucr-lookup-field boe-code-field"><input id="boe-cpc-code"><button id="boe-cpc-search" type="button" aria-label="Search CPC code">{% include "components/icon.html" with name="search" %}</button><input id="boe-cpc-name" readonly></div>
-              <label>Zone <span>*</span></label><div class="ucr-lookup-field boe-code-field"><input id="boe-zone-code" maxlength="3" autocomplete="off"><button id="boe-zone-search" type="button" aria-label="Search zone">{% include "components/icon.html" with name="search" %}</button><input id="boe-zone-name" readonly></div>
-            </div>
-            <div id="boe-cancelled-extra" class="boe-reuse-extra" hidden><label>UCR No. <span>*</span></label><input class="boe-wide-value" id="boe-cancelled-ucr"></div>
-          </div>
-          <div class="cargo-actions"><button class="secondary-button" id="boe-create-form" type="button">Create Declaration Form</button></div>
-          <p id="boe-create-status" class="frontend-note" role="status" hidden></p>
-        </section>
-      </div>
-</div>
-</div>
-  <dialog id="boe-regime-dialog" class="code-dialog" aria-labelledby="boe-regime-title"><div class="code-dialog-card">
-    <header><h2 id="boe-regime-title">Common Code</h2><button id="boe-regime-close" type="button" aria-label="Close regime search">×</button></header>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody><tr><th>Code</th><td><input class="boe-field" id="boe-regime-filter-code" maxlength="2"></td><th>Code Name</th><td><input class="boe-field" id="boe-regime-filter-name"></td></tr></tbody></table>
-    <div class="cargo-actions"><button class="primary-button" id="boe-regime-filter-submit" type="button">{% include "components/icon.html" with name="search" %} Search</button></div>
-    <div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>Code</th><th>Code Name</th><th>Code Description</th></tr></thead><tbody id="boe-regime-results"></tbody></table></div>
-    <div class="code-pagination" id="boe-regime-pagination"></div>
-  </div></dialog>
-  <dialog id="boe-cpc-dialog" class="code-dialog" aria-labelledby="boe-cpc-title"><div class="code-dialog-card">
-    <header><h2 id="boe-cpc-title">CPC</h2><button id="boe-cpc-close" type="button" aria-label="Close CPC search">×</button></header>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody><tr><th>CPC Code &amp; Description</th><td colspan="3"><input class="boe-field" id="boe-cpc-filter"></td></tr></tbody></table>
-    <div class="cargo-actions"><button class="primary-button" id="boe-cpc-filter-submit" type="button">{% include "components/icon.html" with name="search" %} Search</button></div>
-    <div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>CPC</th><th>CPC Description</th></tr></thead><tbody id="boe-cpc-results"></tbody></table></div>
-    <div class="code-pagination" id="boe-cpc-pagination"></div>
-  </div></dialog>
-  <dialog id="boe-zone-dialog" class="code-dialog" aria-labelledby="boe-zone-title"><div class="code-dialog-card">
-    <header><h2 id="boe-zone-title">Common Code</h2><button id="boe-zone-close" type="button" aria-label="Close zone search">×</button></header>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody><tr><th>Code</th><td><input class="boe-field" id="boe-zone-filter-code" maxlength="3"></td><th>Code Name</th><td><input class="boe-field" id="boe-zone-filter-name"></td></tr></tbody></table>
-    <div class="cargo-actions"><button class="primary-button" id="boe-zone-filter-submit" type="button">{% include "components/icon.html" with name="search" %} Search</button></div>
-    <div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>Code</th><th>Code Name</th><th>Code Description</th></tr></thead><tbody id="boe-zone-results"></tbody></table></div>
-    <div class="code-pagination" id="boe-zone-pagination"></div>
-  </div></dialog>
-  {{ boe_regimes|json_script:"boe-regimes" }}
-    {{ boe_zones|json_script:"boe-zones" }}
-  <script>
-    window.boeRegimes = JSON.parse(document.querySelector("#boe-regimes").textContent);
-    window.boeCpcSearchUrl = "{% url 'clearance-cpc-search' %}";
-    window.boeIdfLookupUrl = "{% url 'boe-idf-lookup' %}";
-    window.boeCreateUrl = "{% url 'boe-create' %}";
-    window.boeCsrf = "{{ csrf_token }}";
-    window.boeZones = JSON.parse(document.querySelector("#boe-zones").textContent);
-  </script>
-  <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
-  <script src="{% static 'js/clearance-boe-create.js' %}?v=20261012-2" defer></script>
+<section class="card form-section" aria-labelledby="boe-create-h">
+  <h2 id="boe-create-h" class="form-title">Create Declaration</h2>
+  <div class="kv">
+    <span class="kv__label" id="boe-type-l">Create BoE Type&#160;<span class="req">*</span></span>
+    <div class="kv__field kv__field--wide cd-radio-row" role="radiogroup" aria-labelledby="boe-type-l"><label class="checkbox"><input type="radio" name="boe-type" value="new" checked>New Declaration</label><label class="checkbox"><input type="radio" name="boe-type" value="clone">Clone Declaration</label></div>
+    <label class="kv__label" for="boe-regime-code">Regime&#160;<span class="req">*</span></label>
+    <div class="kv__field kv__field--left"><div class="lookup"><input class="input" id="boe-regime-code" maxlength="2" autocomplete="off" aria-label="Regime code"><button class="icon-btn" id="boe-regime-search" type="button" aria-label="Search regime"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="boe-regime-name" readonly aria-label="Regime name"></div></div>
+    <label class="kv__label" for="clearancePlanCd">CL. Plan&#160;<span class="req">*</span></label>
+    <div class="kv__field"><select class="select" name="clearancePlanCd" id="clearancePlanCd" required><option value="">-- Select One --</option><option value="PMD">PMD, Pre-Manifest Declaration</option><option value="DPM">DPM, Declaration Post-Manifest</option><option value="NBD">NBD, Non BL(AWB) Declaration</option><option value="CGD">CGD, Courier Goods Declaration</option></select></div>
+    {# CPC Code and Zone apply to every declaration, whatever document is reused. #}
+    <label class="kv__label" for="boe-cpc-code">CPC Code&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="lookup lookup--long"><input class="input" id="boe-cpc-code"><button class="icon-btn" id="boe-cpc-search" type="button" aria-label="Search CPC code"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="boe-cpc-name" readonly aria-label="CPC description"></div></div>
+    <label class="kv__label" for="boe-zone-code">Zone&#160;<span class="req">*</span></label><div class="kv__field"><div class="lookup"><input class="input" id="boe-zone-code" maxlength="3" autocomplete="off"><button class="icon-btn" id="boe-zone-search" type="button" aria-label="Search zone"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="boe-zone-name" readonly aria-label="Zone name"></div></div>
+    <span class="kv__label" id="boe-reuse-l">Reuse Document&#160;<span class="req">*</span></span>
+    <div class="kv__field kv__field--wide kv__field--stack"><div class="cd-radio-row" role="radiogroup" aria-labelledby="boe-reuse-l"><label class="checkbox"><input type="radio" name="reuse-document" value="IDF">IDF</label><label class="checkbox"><input type="radio" name="reuse-document" value="EMDA">eMda Docs.</label><label class="checkbox"><input type="radio" name="reuse-document" value="LOC">LOC</label><label class="checkbox"><input type="radio" name="reuse-document" value="CANCELLED">Canceled BOE</label><label class="checkbox"><input type="radio" name="reuse-document" value="NONE" checked>None</label></div><p id="boe-loc-note" class="small c-warn" hidden>Note: When using Reuse Document 'LOC', there are restrictions on BOE Edit.</p></div>
+  </div>
+  <div id="boe-reuse-extra" class="kv" hidden>
+    <label class="kv__label" for="boe-reuse-number"><span id="boe-reuse-label">IDF</span>&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="boe-reuse-number"></div>
+    <label class="kv__label" for="boe-reuse-ucr">UCR No.</label><div class="kv__field"><input class="input" id="boe-reuse-ucr"></div>
+  </div>
+  <div id="boe-cancelled-extra" class="kv" hidden>
+    <label class="kv__label" for="boe-cancelled-ucr">UCR No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><input class="input" id="boe-cancelled-ucr"></div>
+  </div>
+  <div class="btn-row"><button class="btn btn--secondary" id="boe-create-form" type="button"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Create Declaration Form</button></div>
+  <p id="boe-create-status" class="form-status" role="status" hidden></p>
+</section>
+<dialog id="boe-regime-dialog" class="dialog" aria-labelledby="boe-regime-title"><div class="dialog__card">
+  <div class="dialog__head"><h2 id="boe-regime-title" class="form-title">Common Code</h2><button class="icon-btn" id="boe-regime-close" type="button" aria-label="Close regime search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="kv">
+    <label class="kv__label" for="boe-regime-filter-code">Code</label><div class="kv__field kv__field--left"><input class="input" id="boe-regime-filter-code" maxlength="2"></div>
+    <label class="kv__label" for="boe-regime-filter-name">Code Name</label><div class="kv__field"><input class="input" id="boe-regime-filter-name"></div>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--secondary" id="boe-regime-filter-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+  <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">No.</th><th scope="col">Code</th><th scope="col">Code Name</th><th scope="col">Code Description</th></tr></thead><tbody id="boe-regime-results"></tbody></table></div>
+  <div class="dialog-footer" id="boe-regime-pagination"></div>
+</div></dialog>
+<dialog id="boe-cpc-dialog" class="dialog" aria-labelledby="boe-cpc-title"><div class="dialog__card">
+  <div class="dialog__head"><h2 id="boe-cpc-title" class="form-title">CPC</h2><button class="icon-btn" id="boe-cpc-close" type="button" aria-label="Close cpc search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="kv">
+    <label class="kv__label" for="boe-cpc-filter">CPC Code &amp; Description</label><div class="kv__field kv__field--wide"><input class="input" id="boe-cpc-filter"></div>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--secondary" id="boe-cpc-filter-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+  <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">No.</th><th scope="col">CPC</th><th scope="col">CPC Description</th></tr></thead><tbody id="boe-cpc-results"></tbody></table></div>
+  <div class="dialog-footer" id="boe-cpc-pagination"></div>
+</div></dialog>
+<dialog id="boe-zone-dialog" class="dialog" aria-labelledby="boe-zone-title"><div class="dialog__card">
+  <div class="dialog__head"><h2 id="boe-zone-title" class="form-title">Common Code</h2><button class="icon-btn" id="boe-zone-close" type="button" aria-label="Close zone search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="kv">
+    <label class="kv__label" for="boe-zone-filter-code">Code</label><div class="kv__field kv__field--left"><input class="input" id="boe-zone-filter-code" maxlength="3"></div>
+    <label class="kv__label" for="boe-zone-filter-name">Code Name</label><div class="kv__field"><input class="input" id="boe-zone-filter-name"></div>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--secondary" id="boe-zone-filter-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+  <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">No.</th><th scope="col">Code</th><th scope="col">Code Name</th><th scope="col">Code Description</th></tr></thead><tbody id="boe-zone-results"></tbody></table></div>
+  <div class="dialog-footer" id="boe-zone-pagination"></div>
+</div></dialog>
+{{ boe_regimes|json_script:"boe-regimes" }}
+{{ boe_zones|json_script:"boe-zones" }}
+<script>
+  window.boeRegimes = JSON.parse(document.querySelector("#boe-regimes").textContent);
+  window.boeCpcSearchUrl = "{% url 'clearance-cpc-search' %}";
+  window.boeIdfLookupUrl = "{% url 'boe-idf-lookup' %}";
+  window.boeCreateUrl = "{% url 'boe-create' %}";
+  window.boeCsrf = "{{ csrf_token }}";
+  window.boeZones = JSON.parse(document.querySelector("#boe-zones").textContent);
+</script>
+<script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
+<script src="{% static 'js/clearance-boe-create.js' %}?v=20261203-1" defer></script>
 {% endblock %}

@@ -74,8 +74,9 @@
   });
 
   // --- Required General fields and cargo-type-specific transport fields ---
-  const generalRequired = [...document.querySelectorAll("#app-tab-general .summary-grid label")]
-    .filter((label) => label.querySelector("span")?.textContent.trim() === "*")
+  // Required fields: the label carries <span class="req">*</span>; its field sits in the next grid cell.
+  const generalRequired = [...document.querySelectorAll("#app-tab-general .kv label.kv__label")]
+    .filter((label) => label.querySelector(".req"))
     .map((label) => ({ label, field: label.nextElementSibling?.matches("input, select, textarea") ? label.nextElementSibling : label.nextElementSibling?.querySelector("[data-app-field]") }))
     .filter(({ field }) => field?.matches("input, select, textarea"));
   function markRequired({ label, field }, invalid) {
@@ -470,7 +471,7 @@
     actionCell.className = "cell-center";
     const createButton = document.createElement("button");
     createButton.type = "button";
-    createButton.className = "ucr-row-action";
+    createButton.className = "btn btn--secondary btn--sm ucr-row-action";
     createButton.dataset.mdaCreate = mdaCode;
     createButton.textContent = "Create";
     actionCell.append(createButton);
@@ -799,10 +800,10 @@
     line.hidden = false;
     if (!items.length && !invoiceFob) { line.hidden = true; return; }
     if (Math.abs(itemsFob - invoiceFob) < 0.005) {
-      line.className = "dialog-help app-fob-ok";
+      line.className = "form-status app-fob-ok";
       line.textContent = `Items FOB total ${itemsFob.toFixed(2)} matches Invoice FOB FCY ${invoiceFob.toFixed(2)}.`;
     } else {
-      line.className = "dialog-help app-fob-mismatch";
+      line.className = "form-status is-error app-fob-mismatch";
       line.textContent = `Items FOB total ${itemsFob.toFixed(2)} does not match Invoice FOB FCY ${invoiceFob.toFixed(2)} — check the Invoice tab.`;
     }
   }
@@ -997,7 +998,7 @@
     const heading = document.createElement("h3");
     heading.textContent = title;
     const table = document.createElement("table");
-    table.className = "app-confirm-detail-table";
+    table.className = "table app-confirm-detail-table";
     const body = document.createElement("tbody");
     entries.forEach(([label, value]) => {
       const row = document.createElement("tr");

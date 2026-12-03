@@ -1,16 +1,16 @@
 {% comment %}
-The guided-practice step that travels with the student into the simulator.
-Rendered only when the student's own in-progress attempt points at this page:
-the workspace keeps its own, fuller layout and ordinary sandbox use shows
-nothing at all.
+The guided-practice step that travels with the student into the simulator —
+approved design (a collapsible card above the screen). Rendered only when the
+student's own in-progress attempt points at this page. guide-panel.js uses the
+data-guide-* hooks and .guide-shell.
 {% endcomment %}
-<aside class="dash guide" aria-labelledby="guide-panel-title">
+<aside class="card cd-guide" aria-labelledby="guide-panel-title">
   <details class="guide-shell" open>
-    <summary class="guide-bar">
-      <span class="guide-bar-label" id="guide-panel-title">Theory &amp; Guide</span>
-      <span class="guide-bar-step">{{ panel.collapsed_summary }}</span>
+    <summary class="cd-guide__bar">
+      <span class="eyebrow eyebrow--brand" id="guide-panel-title">Theory &amp; Guide</span>
+      <span class="small muted">{{ panel.collapsed_summary }}</span>
     </summary>
-    <p class="guide-feedback" data-guide-feedback role="status" data-tone="{{ panel.notice.tone }}">{{ panel.notice.message }}</p>
+    <p class="form-status cd-guide__feedback" data-guide-feedback role="status" data-tone="{{ panel.notice.tone }}"{% if not panel.notice.message %} hidden{% endif %}>{{ panel.notice.message }}</p>
     {% include "scenarios/_guide_panel_body.html" with panel=panel %}
   </details>
 </aside>

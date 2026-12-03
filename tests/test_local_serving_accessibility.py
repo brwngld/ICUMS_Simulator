@@ -69,8 +69,8 @@ def test_frontend_simulator_portal_uses_main_account_but_not_practical_gate(clie
     response = client.get(reverse("simulator-portal"))
     assert response.status_code == 200
     assert b"TRAINING SIMULATOR" in response.content
-    assert b"Cargo tracking dashboard" in response.content
-    assert b"Illustrative only" in response.content
+    assert b"Cargo Tracking" in response.content
+    assert "Training rates · fictional".encode() in response.content
     assert b"Use fictional references only" in response.content
     assert b'id="cargo-search-dialog"' in response.content
     assert b"Cargo search information" in response.content
@@ -79,14 +79,16 @@ def test_frontend_simulator_portal_uses_main_account_but_not_practical_gate(clie
     assert b'id="boe-search-dialog"' in response.content
     assert b"BOE status search" in response.content
     assert b"Importer/Exporter Code" in response.content
-    assert b'Student dashboard' in response.content
+    assert b"Back to learning" in response.content
     assert reverse("dashboard").encode() in response.content
-    # The canonical navigation is the Unfold sidebar. Without simulator access
-    # the home panel leads with the way in and names no service area.
-    for item in (b"Login", b"Forgot Password?", b"Request Account", b"Workspace home"):
+    # Without simulator access the sidebar leads with the way in, and the top
+    # bar's service-area menu names no area (only More Information).
+    for item in (b"Login", b"Forgot Password?", b"Request Account", b"How-to"):
         assert item in response.content
-    for item in (b">Cargo<", b">Clearance<", b">Single Window<"):
-        assert item not in response.content
+    html = response.content.decode()
+    top_bar = html[html.index('<header class="sim-top">') : html.index("</header>")]
+    for item in (">Cargo<", ">Clearance<", ">Single Window<"):
+        assert item not in top_bar
 
 
 @pytest.mark.django_db
@@ -106,7 +108,7 @@ def test_cargo_direct_delivery_frontend_preview(client):
     assert_page_landmarks(response)
     for item in (b"Direct Delivery", b"Manifest No.", b"BOE Summary Information", b"Container / Chassis List", b"No data found."):
         assert item in response.content
-    assert b'Student dashboard' in response.content
+    assert b"Back to learning" in response.content
     assert reverse("dashboard").encode() in response.content
     assert b"cargo/service-request" in response.content
 

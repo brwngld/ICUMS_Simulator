@@ -1,6 +1,6 @@
 (() => {
   const regime = document.querySelector('#ucr-regime');
-  const content = document.querySelector('.cargo-content');
+  const content = document.querySelector('.ucr-form');
   // Text inputs that carry readonly from the server (Temp. No., Declarant Code, lookups) never leave read-only.
   const lockedInputs = new WeakSet([...content.querySelectorAll('input[readonly]')].filter((field) => field.type !== 'checkbox' && field.type !== 'radio' && field.type !== 'file'));
   let selectedProvider = null;
@@ -12,7 +12,9 @@
   function updateRegime() {
     const [exporter, importer] = rules[regime.value] || ['name', 'name'];
     [['exporter', exporter], ['importer', importer]].forEach(([role, kind]) => {
-      document.querySelector(`#ucr-${role}-label`).innerHTML = `${kind === 'tin' ? 'TIN' : role[0].toUpperCase() + role.slice(1) + ' Name'} <span>*</span>`;
+      // ICUMS labels the party by Name, or by the TIN-type dropdown in the label cell.
+      document.querySelector(`#ucr-${role}-label`).innerHTML = `${kind === 'tin' ? '<span class="sr-only">TIN</span>' : 'Name'}&#160;<span class="req">*</span>`;
+      document.querySelector(`[data-identity-type="${role}"]`).hidden = kind !== 'tin';
       document.querySelector(`[data-party-search="${role}"]`).hidden = kind !== 'tin';
       document.querySelector(`#ucr-${role}-identity`).placeholder = kind === 'tin' ? 'Enter TIN / NID, then search' : '';
       const matchedName = document.querySelector(`#ucr-${role}-name`);
@@ -65,6 +67,7 @@
         const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
       });
       row.tabIndex = 0;
+      row.className = 'is-pickable';
       const choose = () => { setCountry(activeCountry, code); countryDialog.close(); };
       row.addEventListener('click', choose);
       row.addEventListener('keydown', (event) => { if (event.key === 'Enter') choose(); });
@@ -110,6 +113,7 @@
     results.replaceChildren();
     matches.forEach((record, index) => {
       const row = document.createElement('tr');
+      row.className = 'is-pickable';
       const select = document.createElement('td');
       const radio = document.createElement('input'); radio.type = 'radio'; radio.name = 'ucr-party-choice'; radio.value = String(index);
       if (index === 0) radio.checked = true;
@@ -202,9 +206,9 @@
   }
   document.querySelectorAll('[data-same-declarant]').forEach((checkbox) => checkbox.addEventListener('change', () => populateFromDeclarant(checkbox)));
 
-  // Required-field labels live inside the bordered boe-box-grid tables of the UCR form panel.
-  const requiredFields = [...document.querySelectorAll('#main-content .boe-box-grid label[for]')]
-    .filter((label) => label.querySelector('span')?.textContent.trim() === '*')
+  // Required fields: their label carries the <span class="req">*</span> marker.
+  const requiredFields = [...document.querySelectorAll('#main-content .ucr-form .kv label[for]')]
+    .filter((label) => label.querySelector('.req'))
     .map((label) => ({label, field: document.getElementById(label.htmlFor)}))
     .filter(({field}) => field);
   const status = document.querySelector('#ucr-status');
@@ -239,7 +243,7 @@
   }
   function addDocument(data = null) {
     const row = document.createElement('tr');
-    row.innerHTML = '<td data-row-number></td><td><div class="document-type-field"><input type="text" data-document-code aria-label="Document code" autocomplete="off"><button class="document-type-search" type="button" aria-label="Search document type">⌕</button><input type="text" data-document-name aria-label="Document name" readonly></div></td><td><input type="text" aria-label="Reference number"></td><td class="document-file-cell"><input type="file" aria-label="Attached file"></td><td><button class="document-delete-button document-row-delete" type="button">Del</button></td>';
+    row.innerHTML = '<td data-row-number></td><td><div class="lookup document-type-field"><input class="input" type="text" data-document-code aria-label="Document code" autocomplete="off"><button class="icon-btn document-type-search" type="button" aria-label="Search document type"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" type="text" data-document-name aria-label="Document name" readonly></div></td><td><input class="input" type="text" aria-label="Reference number"></td><td class="document-file-cell"><input type="file" aria-label="Attached file"></td><td><button class="btn btn--secondary document-row-delete" type="button">Delete</button></td>';
     lockedInputs.add(row.querySelector('[data-document-name]'));
     row.querySelector('.document-row-delete').addEventListener('click', () => { row.remove(); renumber(); });
     rows.append(row);

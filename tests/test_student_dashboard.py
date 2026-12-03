@@ -91,26 +91,38 @@ def test_the_dashboard_matches_the_approved_layout(dashboard_setup):
     assert response.context["modules_left"] == 2
     assert response.context["journey_stage"] == "learn"
     html = response.content.decode()
-
-    assert "3 of 5 modules completed" in html
-    assert "2 modules left" in html
-    assert 'aria-valuenow="60"' in html
-    assert "5 modules" in html  # the roadmap's count pill
-    # Module four is the highlighted next step; module five is locked behind it.
-    assert "Up next" in html
-    assert "Locked until module 4 is passed" in html
-    assert html.count("Completed") >= 3
     up_next = dashboard_setup["modules"][3]
     locked = dashboard_setup["modules"][4]
-    # Links carry the programme qualifier, so match the path inside the href.
+
+    # Hero: the next lesson, its module, and the programme ring.
+    assert f"Lesson 4.1 — {up_next.title} lesson" in html
+    assert "Start lesson" in html
+    assert "View Module 4" in html
+    assert "60 percent complete" in html
+    assert "3 of 5 modules · 3 assessments passed" in html
+    # Milestones.
+    assert "3 lessons finished this week" in html
+    assert "Module 4 assessment" in html
+    assert "1 lesson away · 1 question" in html
+    assert "Programme complete" in html
+    assert "2 modules to go" in html
+    # A programme without courses lists its modules in the course design:
+    # module four featured, module five shown but locked (never linked).
+    assert "Your modules" in html
     assert reverse("module-overview", args=[up_next.code]) in html
     assert locked.title in html
+    assert reverse("module-overview", args=[locked.code]) not in html
+    assert "locked" in html
+    # Lesson path of the current module.
+    assert "Module 4 · lesson path" in html
+    assert "4.1 · Next" in html
+    assert "Assessment · 1 question" in html
 
-    # Clear Desk: an active credential is one quiet line in the sidebar.
+    # An active credential is one quiet line in the sidebar.
     assert "Simulator access active" in html
-    # The programme switcher lists every enrolment with its state.
+    # The programme switcher in the header lists every enrolment with its state.
+    assert "1 of 3 programmes" in html
     assert "My programmes" in html
-    assert "3 programmes" in html
     assert "In progress" in html
     assert "Not started" in html
     assert "Training journey" in html

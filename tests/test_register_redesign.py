@@ -77,5 +77,6 @@ def test_sidebar_drawer_scrolls_so_account_chip_stays_reachable(client):
     body = response.content.decode()
     assert 'id="nav-sidebar"' in body
     assert "overflow-y-auto" in body
-    # The account chip with theme and sign-out lives at the sidebar bottom.
-    assert "Log out" in body
+    # Sign-out lives in the account menu behind the header avatar (Clear Desk).
+    assert 'id="account-menu"' in body
+    assert "Sign out" in body

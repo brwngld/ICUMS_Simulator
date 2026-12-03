@@ -92,15 +92,17 @@
       <a class="sim-link sim-link--chev" href="#">Passenger Clearance</a>
       <a class="sim-link sim-link--chev" href="simulator-ucr.html">Single Window</a>
       <div class="nav-spacer"></div>
-      <div style="padding:12px 8px 0;border-top:1px solid var(--line-soft);display:flex;flex-direction:column;gap:2px">
-        <span class="tiny" style="font-weight:600">Training helpdesk</span>
-        <span class="tiny muted">[Helpdesk phone]</span>
-        <span class="tiny muted">[Helpdesk email]</span>
+      <div class="icums-contact icums-contact--compact" aria-label="Real ICUMS service centre">
+        <span class="tiny" style="font-weight:600">ICUMS Service Centre</span>
+        <span class="tiny c-warn" style="font-weight:600">For the real ICUMS system only — not for this training simulator.</span>
+        <span class="tiny row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-phone"></use></svg><a href="tel:+233302750140">030-275-0140</a> · <a href="tel:+233596921182">059-692-1182</a></span>
+        <span class="tiny row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-mail"></use></svg><a href="mailto:info@icums.gov.gh">info@icums.gov.gh</a></span>
+        <span class="tiny muted">For help with this simulator, ask your instructor.</span>
       </div>
     </aside>
     <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
 
-    <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <main class="page page--sim" style="flex:1;min-width:0">
       <section class="banner" aria-labelledby="ct-h">
         <div class="row row--wrap" style="justify-content:center;gap:4px 12px;align-items:baseline">
           <h1 id="ct-h">Cargo Tracking</h1>
@@ -240,9 +242,13 @@
     <div class="login__help">
       <a href="#">Forgot ID/PW</a>
       <a href="#">User Status Check</a>
-      <p class="small" style="color:var(--text)">Please contact the Administrator by email or telephone number below.</p>
-      <p class="small row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-phone"></use></svg>[Helpdesk phone]</p>
-      <p class="small row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-mail"></use></svg>[Helpdesk email]</p>
+      <div class="icums-contact" aria-label="Real ICUMS service centre">
+        <span class="small" style="font-weight:600">ICUMS Service Centre</span>
+        <span class="tiny c-warn" style="font-weight:600">For the real ICUMS system only — not for this training simulator.</span>
+        <span class="small row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-phone"></use></svg><a href="tel:+233302750140">030-275-0140</a> · <a href="tel:+233596921182">059-692-1182</a></span>
+        <span class="small row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-mail"></use></svg><a href="mailto:info@icums.gov.gh">info@icums.gov.gh</a></span>
+        <span class="tiny muted">For help with this simulator, ask your instructor.</span>
+      </div>
     </div>
   </section>
 </div>

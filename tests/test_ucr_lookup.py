@@ -916,7 +916,7 @@ def test_consignment_create_application_mirrors_preparation_create(client):
     page = client.get(reverse("single-window-create-consignment-application"))
     assert page.status_code == 200
     assert b"Consignment Application" in page.content
-    assert b"NEW CONSIGNMENT REQUEST" in page.content
+    assert b"New Consignment Request" in page.content
     assert b'id="consignment-type"' in page.content
     assert b'id="consignment-mdas"' in page.content
     assert b'id="consignment-copy"' in page.content

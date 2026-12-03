@@ -25,13 +25,17 @@ def sim_shell(context):
         return {"links": [], "sections": [], "area": "", "provider": None}
     path = request.path
     links, sections = [], []
+    def mark(item):
+        """An item with "children" is a sub-group: open when one of its pages is current."""
+        if "children" in item:
+            children = [mark(child) for child in item["children"]]
+            return {**item, "children": children, "current": False, "open": any(c["current"] for c in children)}
+        return {**item, "current": item.get("link", "") == path}
+
     for group in _simulator_navigation(request):
-        items = [
-            {**item, "current": item.get("link", "") == path}
-            for item in group.get("items", [])
-        ]
+        items = [mark(item) for item in group.get("items", [])]
         if group.get("collapsible"):
-            sections.append({"title": group["title"], "items": items, "open": any(i["current"] for i in items)})
+            sections.append({"title": group["title"], "items": items, "open": any(i["current"] or i.get("open") for i in items)})
         else:
             links.extend(items)
     if sections and not any(s["open"] for s in sections):
@@ -41,3 +45,14 @@ def sim_shell(context):
 
     provider = TrainingServiceProvider.objects.filter(owner=request.user).order_by("pk").first()
     return {"links": links, "sections": sections, "area": area, "provider": provider}
+
+
+@register.simple_tag(takes_context=True)
+def learner_nav(context):
+    """The learner sidebar's items (core.admin_dashboard.learner_sidebar)."""
+    from core.admin_dashboard import learner_sidebar
+
+    request = context.get("request")
+    if request is None or not request.user.is_authenticated:
+        return {"items": [], "instructor": [], "admin_link": ""}
+    return learner_sidebar(request)

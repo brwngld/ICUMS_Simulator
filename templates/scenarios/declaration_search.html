@@ -1,13 +1,50 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %}
+Clearance › Declaration › Search BOE / Simple Amendment / Post Entry — approved simulator design.
+Search BOE (boe_search) lists the learner's real declarations with Submit / Print / Delete for the
+selected row; the other two searches are not connected yet and always list nothing.
+{% endcomment %}
 {% block title %}{{ page_title }} · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261020-6">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-<div class="cargo-content">{% if not boe_search %}<p class="frontend-note">Frontend-only search preview. These fields do not query real customs data.</p>{% endif %}<section class="cargo-panel"><div class="cargo-panel-title"><h2>{{ page_title }}</h2></div>{% if boe_search %}<form method="get"><div class="declaration-search-grid"><label>Job No.</label><input name="job" value="{{ filters.job }}"><label>BL/AWB No.</label><input name="bl_awb" value="{{ filters.bl_awb }}"><label>BoE No.</label><input name="boe" value="{{ filters.boe }}"><label>UCR No.</label><input name="ucr" value="{{ filters.ucr }}"><label>Chassis No.</label><input name="chassis"><label>Regime</label><input name="regime" value="{{ filters.regime }}"><label>Importer Code or Name</label><input name="importer" value="{{ filters.importer }}"><label>Exporter Code or Name</label><input name="exporter" value="{{ filters.exporter }}"><label>CL. Plan</label><select name="cl_plan"><option value="">-- Select One --</option><option {% if filters.cl_plan == 'PMD' %}selected{% endif %}>PMD</option></select><label>User Reference No.</label><input name="user_reference" value="{{ filters.user_reference }}"><label>Declaration Form Type</label><select name="form_type"><option value="">-- Select One --</option><option {% if filters.form_type == 'G' %}selected{% endif %}>G</option></select><label>Status</label><select name="status"><option value="">-- Select One --</option>{% for value, label in status_options %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><label>Submission Date</label><div class="date-range"><input type="date" name="date_from" value="{{ filters.date_from }}"><span>~</span><input type="date" name="date_to" value="{{ filters.date_to }}"><button type="button" data-date-range="reset">R</button><button type="button" data-date-range="month">-1M</button><button type="button" data-date-range="week">-1W</button><button type="button" data-date-range="today">Today</button><button type="button" data-date-range="next-week">+1W</button></div></div><div class="cargo-actions"><a class="secondary-button" href="{% url 'search-boe-declaration' %}">Reset</a><button class="primary-button" type="submit">Search</button></div></form>{% else %}<div class="declaration-search-grid"><label>Job No.</label><input><label>BL/AWB No.</label><input><label>BoE No.</label><input><label>UCR No.</label><input><label>Chassis No.</label><input><label>Regime</label><input><label>Importer Code or Name</label><input><label>Exporter Code or Name</label><input><label>CL. Plan</label><select><option>-- Select One --</option></select><label>User Reference No.</label><input><label>Declaration Form Type</label><select><option>-- Select One --</option></select><label>Status</label><select><option>-- Select One --</option></select><label>Submission Date</label><div class="date-range"><input type="date" value="2026-08-30"><span>~</span><input type="date" value="2026-09-06"><button type="button">R</button><button type="button">-1M</button><button type="button">-1W</button><button type="button">Today</button><button type="button">+1W</button></div></div><div class="cargo-actions"><button class="secondary-button" type="button" id="reset-search">Reset</button><button class="primary-button" type="button" id="run-search">Search</button></div><p id="search-message" class="frontend-note" role="status" hidden>No fictional declaration records found.</p>{% endif %}</section>{% if boe_search %}<section class="cargo-panel"><div class="cargo-panel-title"><h2>{{ page_title }} Records</h2><span class="boe-list-actions"><button class="primary-button" id="boe-list-submit" type="button" disabled>Submit</button><button class="secondary-button" id="boe-list-print" type="button" disabled>Print</button><button class="document-delete-button" id="boe-list-delete" type="button" disabled>✖ Delete</button></span></div><div class="cargo-table-wrap"><table><thead><tr><th>#</th><th>Job No.</th><th>BoE No.</th><th>BL/AWB No.</th><th>IMP. CODE/EXP. CODE</th><th>Regime</th><th>CL. Plan</th><th>Status</th><th>User Ref. No.</th><th>Submission Date</th><th>Created By</th></tr></thead><tbody>{% for record in records %}<tr><td class="cell-center"><input type="radio" name="boe-select" class="boe-select" value="{{ record.pk }}" data-status="{{ record.status }}" data-job="{{ record.job_no }}" aria-label="Select {{ record.job_no }}"></td><td class="cell-center"><a class="ucr-result-link" href="{% url 'boe-declaration' record.pk %}">{{ record.job_no }}</a></td><td class="cell-center">{{ record.declaration_no|default:"—" }}</td><td class="cell-center">{{ record.form_data.bl_awb_no|default:"—" }}</td><td class="cell-left">{{ record.form_data.importer.code|default:"—" }}</td><td class="cell-center">{{ record.regime }}</td><td class="cell-center">PMD</td><td class="cell-center">{{ record.status_code_display }}</td><td class="cell-center">{{ record.ucr.user_reference|default:"—" }}</td><td class="cell-center">{{ record.submitted_at|date:'Y-m-d H:i:s'|default:"—" }}</td><td class="cell-left">{{ record.owner.get_full_name|default:record.owner.username }}</td></tr>{% empty %}<tr><td class="empty-row" colspan="11">No data found.</td></tr>{% endfor %}</tbody></table></div><div class="table-footer"><span>Total: {{ records|length }}</span><span>Page: 1/1</span></div></section>{% else %}<section class="cargo-panel"><div class="cargo-panel-title"><h2>{{ page_title }} Records</h2></div><div class="cargo-table-wrap"><table><thead><tr><th>#</th><th>Job No.</th><th>BoE No.</th><th>BL/AWB No.</th><th>IMP. CODE/EXP. CODE</th><th>Regime</th><th>CL. Plan</th><th>Status</th><th>User Ref. No.</th><th>Submission Date</th><th>Created By</th></tr></thead><tbody><tr><td class="empty-row" colspan="11">No fictional data found.</td></tr></tbody></table></div></section>{% endif %}</div>
-</div>
+<section class="card form-section" aria-labelledby="ds-h">
+  <h2 id="ds-h" class="form-title">{{ page_title }}</h2>
+  <form method="get" class="stack">
+    <div class="kv">
+      <label class="kv__label" for="ds-job">Job No.</label><div class="kv__field kv__field--left"><input class="input" id="ds-job" name="job" value="{{ filters.job }}"></div>
+      <label class="kv__label" for="ds-bl">BL/AWB No.</label><div class="kv__field"><input class="input" id="ds-bl" name="bl_awb" value="{{ filters.bl_awb }}"></div>
+      <label class="kv__label" for="ds-boe">BoE No.</label><div class="kv__field kv__field--left"><input class="input" id="ds-boe" name="boe" value="{{ filters.boe }}"></div>
+      <label class="kv__label" for="ds-ucr">UCR No.</label><div class="kv__field"><input class="input" id="ds-ucr" name="ucr" value="{{ filters.ucr }}"></div>
+      <label class="kv__label" for="ds-chassis">Chassis No.</label><div class="kv__field kv__field--left"><input class="input" id="ds-chassis" name="chassis"></div>
+      <label class="kv__label" for="ds-regime">Regime</label><div class="kv__field"><input class="input" id="ds-regime" name="regime" value="{{ filters.regime }}"></div>
+      <label class="kv__label" for="ds-importer">Importer Code or Name</label><div class="kv__field kv__field--left"><input class="input" id="ds-importer" name="importer" value="{{ filters.importer }}"></div>
+      <label class="kv__label" for="ds-exporter">Exporter Code or Name</label><div class="kv__field"><input class="input" id="ds-exporter" name="exporter" value="{{ filters.exporter }}"></div>
+      <label class="kv__label" for="ds-cl-plan">CL. Plan</label><div class="kv__field kv__field--left"><select class="select" id="ds-cl-plan" name="cl_plan"><option value="">-- Select One --</option><option {% if filters.cl_plan == 'PMD' %}selected{% endif %}>PMD</option></select></div>
+      <label class="kv__label" for="ds-user-ref">User Reference No.</label><div class="kv__field"><input class="input" id="ds-user-ref" name="user_reference" value="{{ filters.user_reference }}"></div>
+      <label class="kv__label" for="ds-form-type">Declaration Form Type</label><div class="kv__field kv__field--left"><select class="select" id="ds-form-type" name="form_type"><option value="">-- Select One --</option><option {% if filters.form_type == 'G' %}selected{% endif %}>G</option></select></div>
+      <label class="kv__label" for="ds-status">Status</label><div class="kv__field"><select class="select" id="ds-status" name="status"><option value="">-- Select One --</option>{% for value, label in status_options %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <span class="kv__label" id="ds-date-l">Submission Date</span>
+      <div class="kv__field kv__field--wide"><div class="date-range" role="group" aria-labelledby="ds-date-l"><label class="sr-only" for="ds-from">From</label><input class="input" id="ds-from" type="date" name="date_from" value="{{ filters.date_from }}"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="ds-to">To</label><input class="input" id="ds-to" type="date" name="date_to" value="{{ filters.date_to }}"><div class="presets" role="group" aria-label="Quick date ranges"><button type="button" data-date-range="reset">R</button><button type="button" data-date-range="month">-1M</button><button type="button" data-date-range="week">-1W</button><button type="button" data-date-range="today">Today</button><button type="button" data-date-range="next-week">+1W</button></div></div></div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--secondary" href="{{ request.path }}"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</a>
+      <button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    </div>
+  </form>
+</section>
+<section class="card card--flush" aria-labelledby="ds-list-h">
+  <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px">
+    <h2 id="ds-list-h" class="form-title">{{ page_title }} Records</h2>
+    {% if boe_search %}<div class="row" style="gap:8px"><button class="btn btn--secondary" id="boe-list-submit" type="button" disabled><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button><button class="btn btn--secondary" id="boe-list-print" type="button" disabled><svg class="icon icon--sm"><use href="#i-file"></use></svg>Print</button><button class="btn btn--secondary" id="boe-list-delete" type="button" disabled><svg class="icon icon--sm"><use href="#i-x"></use></svg>Delete</button></div>{% endif %}
+  </div>
+  <div class="table-wrap"><table class="table" style="min-width:1200px">
+    <thead><tr><th scope="col">#</th><th scope="col">Job No.</th><th scope="col">BoE No.</th><th scope="col">BL/AWB No.</th><th scope="col">IMP. CODE/EXP. CODE</th><th scope="col">Regime</th><th scope="col">CL. Plan</th><th scope="col">Status</th><th scope="col">User Ref. No.</th><th scope="col">Submission Date</th><th scope="col">Created By</th></tr></thead>
+    <tbody>{% if boe_search %}{% for record in records %}<tr><td><input type="radio" name="boe-select" class="boe-select" value="{{ record.pk }}" data-status="{{ record.status }}" data-job="{{ record.job_no }}" aria-label="Select {{ record.job_no }}"></td><td class="nowrap"><a class="ucr-result-link" href="{% url 'boe-declaration' record.pk %}">{{ record.job_no }}</a></td><td class="nowrap">{{ record.declaration_no|default:"—" }}</td><td class="nowrap">{{ record.form_data.bl_awb_no|default:"—" }}</td><td>{{ record.form_data.importer.code|default:"—" }}</td><td>{{ record.regime }}</td><td>PMD</td><td>{{ record.status_code_display }}</td><td>{{ record.ucr.user_reference|default:"—" }}</td><td class="nowrap">{{ record.submitted_at|date:'Y-m-d H:i:s'|default:"—" }}</td><td>{{ record.owner.get_full_name|default:record.owner.username }}</td></tr>{% empty %}<tr class="empty-row"><td colspan="11">No data found.</td></tr>{% endfor %}{% else %}<tr class="empty-row"><td colspan="11">No data found.</td></tr>{% endif %}</tbody>
+  </table></div>
+  <div class="pager"><span>Total: <strong style="color:var(--ink)">{% if boe_search %}{{ records|length }}{% else %}0{% endif %}</strong></span><span>Page 1 / 1</span></div>
+</section>
 {% if boe_search %}<script>
 (() => {
   const submit = document.querySelector('#boe-list-submit');
@@ -56,11 +93,6 @@
     if (row && window.confirm(`Delete draft declaration ${row.dataset.job}? This cannot be undone.`)) post(deleteUrl, { declaration_id: row.value });
   });
 })();
-</script>{% endif %}<script>{(() => {
-  const run = document.querySelector('#run-search');
-  const reset = document.querySelector('#reset-search');
-  if (!run || !reset) return;
-  run.addEventListener('click',()=>{const m=document.querySelector('#search-message');m.hidden=false;m.textContent='No fictional declaration records found. Search is frontend-only.'});
-  reset.addEventListener('click',()=>{document.querySelectorAll('input').forEach(i=>{if(i.type!=='date')i.value=''});document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);document.querySelector('#search-message').hidden=true});
-})();}</script><script src="{% static 'js/ucr-search.js' %}?v=20260918-2"></script>
+</script>{% endif %}
+<script src="{% static 'js/ucr-search.js' %}?v=20260918-2"></script>
 {% endblock %}

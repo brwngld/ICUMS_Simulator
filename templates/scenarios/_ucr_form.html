@@ -1,126 +1,98 @@
 {% comment %}
-Shared Create/View/Amend UCR form panels. `ucr_mode` (passed via {% include ... with %}) picks the state:
+Shared Create/View/Amend UCR form — Clear Desk markup (design/prototype/simulator-ucr.html).
+`ucr_mode` (passed via {% include ... with %}) picks the state:
   create — everything editable, values filled client-side by ucr-create.js from the initial draft JSON;
   view   — the same form rendered read-only (inputs readonly, selects/buttons/checkboxes disabled);
   amend  — read-only like view, except the Regime Type select and the eDocuments rows stay editable.
-Layout: ICUMS reference bordered grids in the BOE declaration design language — red-dot section titles
-(.boe-section-title) over `ucr-view-table boe-box-grid` tables, two label/control pairs per row and
-full-width controls via colspan=3. Functional hooks (field ids, label[for] pairs, data-* attributes,
-.ucr-party section scoping) are unchanged for ucr-create.js / ucr-amend.js / ucr-document-codes.js.
+Each section is a .kv label-beside-field grid. Field ids, label[for] pairs (required ones carry
+<span class="req">*</span>), data-* hooks and the .ucr-party sections are what ucr-create.js,
+ucr-amend.js and ucr-document-codes.js address, and what the demonstration recorder records.
 {% endcomment %}
-<section class="cargo-panel ucr-form-panel{% if ucr_mode != 'create' %} view-mode{% endif %}">
-  <div class="ucr-form-head"><h2 class="ucr-form-title">UCR Details</h2>{% if ucr_mode == 'create' %}<span class="required-note">* required</span>{% endif %}</div>
-  <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col style="width:28%"></colgroup><tbody>
-    <tr>
-      <th><label for="ucr-temp">{% if ucr_mode == 'create' %}Temp. No.{% else %}UCR No.{% endif %}</label></th>
-      <td><input class="boe-field" id="ucr-temp" value="{% if ucr_mode == 'create' %}Generated after save{% else %}{{ values.ucr_no }}{% endif %}" readonly></td>
-      <th><label for="ucr-regime">Regime Type <span>*</span></label></th>
-      <td><select class="boe-field" id="ucr-regime" required{% if ucr_mode == 'amend' %} name="regime" form="ucr-amend-form"{% endif %}{% if ucr_mode == 'view' %} disabled{% endif %}>{% if ucr_mode == 'create' %}<option value="">-- Select One --</option>{% endif %}{% for code, label in regime_options %}<option value="{{ code }}"{% if record.regime == code %} selected{% endif %}>{{ code }}, {{ label }}</option>{% endfor %}</select></td>
-    </tr>
-    {% if ucr_mode == 'create' %}    <tr><th><label for="ucr-show-provider">Display Service Provider</label></th><td colspan="3"><input id="ucr-show-provider" type="checkbox" {% if ucr_mode == 'create' %}checked{% else %}{% if record.show_provider %}checked {% endif %}disabled{% endif %}></td></tr>{% endif %}
-  </tbody></table>
+<div class="ucr-form stack{% if ucr_mode != 'create' %} view-mode{% endif %}" data-ucr-mode="{{ ucr_mode }}">
+  <section class="card form-section" aria-labelledby="ucr-details-h">
+    <h2 id="ucr-details-h" class="form-title">UCR Details</h2>
+    <div class="kv">
+      <label class="kv__label" for="ucr-temp">{% if ucr_mode == 'create' %}Temp. No.{% else %}UCR No.{% endif %}</label>
+      <div class="kv__field kv__field--left"><input class="input" id="ucr-temp" value="{% if ucr_mode != 'create' %}{{ values.ucr_no }}{% endif %}" readonly></div>
+      <label class="kv__label" for="ucr-regime">Regime Type&#160;<span class="req">*</span></label>
+      <div class="kv__field"><select class="select" id="ucr-regime" required{% if ucr_mode == 'amend' %} name="regime" form="ucr-amend-form"{% endif %}{% if ucr_mode == 'view' %} disabled{% endif %}>{% if ucr_mode == 'create' %}<option value="">-- Select One --</option>{% endif %}{% for code, label in regime_options %}<option value="{{ code }}"{% if record.regime == code %} selected{% endif %}>{{ code }}, {{ label }}</option>{% endfor %}</select></div>
+      {% if ucr_mode == 'create' %}
+        <label class="kv__label" for="ucr-show-provider">Display Service Provider</label>
+        <div class="kv__field kv__field--wide"><input class="checkbox-input" id="ucr-show-provider" type="checkbox" checked></div>
+      {% endif %}
+    </div>
+  </section>
 
-  <div class="boe-section" id="ucr-provider"{% if ucr_mode != 'create' and not record.show_provider %} hidden{% endif %}>
-    <h2 class="boe-section-title">Service Provider</h2>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col style="width:28%"></colgroup><tbody>
-      <tr>
-        <th><label for="ucr-declarant">Declarant Code</label></th>
-        <td><input class="boe-field" id="ucr-declarant"{% if ucr_mode != 'create' %} value="{{ values.declarant_code }}"{% endif %} readonly></td>
-        <th><label for="ucr-provider-country">Country <span>*</span></label></th>
-        <td>{% if ucr_mode != 'create' %}<input class="boe-field" id="ucr-provider-country" value="{{ values.provider_country }}" readonly>{% else %}<span class="boe-compound"><input class="boe-field boe-code-box" id="ucr-provider-country" maxlength="2" data-country-code value="{{ form.provider_country.code }}"{% if ucr_mode != 'create' %} readonly{% endif %}>{% if ucr_mode == 'create' %}<button class="boe-lookup-btn" type="button" data-country-search="ucr-provider-country" aria-label="Search service provider country">{% include "components/icon.html" with name="search" %}</button>{% endif %}<input class="boe-field boe-name-box" data-country-name-for="ucr-provider-country" aria-label="Service provider country name" value="{{ form.provider_country.name }}" readonly></span>{% endif %}</td>
-      </tr>
-      <tr><th><label for="ucr-provider-code">Code</label></th><td colspan="3"><input class="boe-field" id="ucr-provider-code" aria-label="Service provider TIN and name" value="{{ values.provider_code }}" readonly></td></tr>
-      <tr><th><label for="ucr-provider-address">Address <span>*</span></label></th><td colspan="3"><textarea class="boe-field" id="ucr-provider-address" rows="2"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.provider_address }}</textarea></td></tr>
-      <tr>
-        <th><label for="ucr-provider-contact">Contact Name <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-provider-contact" value="{{ record.provider_contact }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-        <th><label for="ucr-provider-phone">Tel. No. <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-provider-phone" value="{{ record.provider_phone }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-      </tr>
-      <tr>
-        <th><label for="ucr-provider-email">Approved Email Address 1 <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-provider-email" type="email" value="{{ record.provider_email }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-        <th><label for="ucr-provider-email-2">Approved Email Address 2</label></th>
-        <td><input class="boe-field" id="ucr-provider-email-2" type="email" value="{{ record.provider_email_2 }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-      </tr>
-    </tbody></table>
-  </div>
+  <section class="card form-section" id="ucr-provider" aria-labelledby="ucr-provider-h"{% if ucr_mode != 'create' and not record.show_provider %} hidden{% endif %}>
+    <h2 id="ucr-provider-h" class="form-title">Service Provider</h2>
+    <div class="kv">
+      <label class="kv__label" for="ucr-declarant">Declarant Code</label>
+      <div class="kv__field kv__field--left"><input class="input" id="ucr-declarant"{% if ucr_mode != 'create' %} value="{{ values.declarant_code }}"{% endif %} readonly></div>
+      <label class="kv__label" for="ucr-provider-country">Country&#160;<span class="req">*</span></label>
+      <div class="kv__field">{% if ucr_mode != 'create' %}<input class="input" id="ucr-provider-country" value="{{ values.provider_country }}" readonly>{% else %}<div class="lookup"><input class="input" id="ucr-provider-country" maxlength="2" data-country-code value="{{ form.provider_country.code }}"><button class="icon-btn" type="button" data-country-search="ucr-provider-country" aria-label="Search service provider country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" data-country-name-for="ucr-provider-country" aria-label="Service provider country name" value="{{ form.provider_country.name }}" readonly></div>{% endif %}</div>
+      <label class="kv__label" for="ucr-provider-code">Code</label>
+      <div class="kv__field kv__field--wide"><input class="input" id="ucr-provider-code" aria-label="Service provider TIN and name" value="{{ values.provider_code }}" readonly></div>
+      <label class="kv__label" for="ucr-provider-address">Address&#160;<span class="req">*</span></label>
+      <div class="kv__field kv__field--wide"><textarea class="textarea" id="ucr-provider-address" rows="4"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.provider_address }}</textarea></div>
+      <label class="kv__label" for="ucr-provider-contact">Contact Name&#160;<span class="req">*</span></label>
+      <div class="kv__field kv__field--left"><input class="input" id="ucr-provider-contact" value="{{ record.provider_contact }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+      <label class="kv__label" for="ucr-provider-phone">Tel. No.&#160;<span class="req">*</span></label>
+      <div class="kv__field"><input class="input" id="ucr-provider-phone" type="tel" value="{{ record.provider_phone }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+      <label class="kv__label" for="ucr-provider-email">Approved Email Address 1&#160;<span class="req">*</span></label>
+      <div class="kv__field kv__field--left"><input class="input" id="ucr-provider-email" type="email" value="{{ record.provider_email }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+      <label class="kv__label" for="ucr-provider-email-2">Approved Email Address 2</label>
+      <div class="kv__field"><input class="input" id="ucr-provider-email-2" type="email" value="{{ record.provider_email_2 }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+    </div>
+  </section>
 
-  <div class="boe-section ucr-party" id="ucr-exporter">
-    <div class="ucr-section-head"><h2 class="boe-section-title">Exporter</h2>{% if ucr_mode == 'create' %}<label class="ucr-same-check"><input type="checkbox" data-same-declarant> Same as Declarant</label>{% endif %}</div>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col style="width:28%"></colgroup><tbody>
-      <tr>
-        <th><label for="ucr-exporter-identity" id="ucr-exporter-label">{% if form.exporter.tin %}TIN{% else %}Exporter Name{% endif %} <span>*</span></label></th>
-        <td>{% if ucr_mode != 'create' %}<input class="boe-field" id="ucr-exporter-identity" value="{{ values.exporter_party }}" readonly>{% else %}<span class="ucr-identity"><input class="boe-field" id="ucr-exporter-identity" value="{{ form.exporter.identity }}"{% if ucr_mode != 'create' %} readonly{% endif %}><button type="button" class="ucr-party-search" data-party-search="exporter" aria-label="Search exporter TIN" hidden>{% include "components/icon.html" with name="search" %}</button><input class="boe-field" id="ucr-exporter-name" aria-label="Exporter name" value="{{ form.exporter.name }}" readonly{% if not form.exporter.tin %} hidden{% endif %}></span>{% endif %}</td>
-        <th><label for="ucr-exporter-country">Country <span>*</span></label></th>
-        <td>{% if ucr_mode != 'create' %}<input class="boe-field" id="ucr-exporter-country" value="{{ values.exporter_country }}" readonly>{% else %}<span class="boe-compound"><input class="boe-field boe-code-box" id="ucr-exporter-country" maxlength="2" data-country-code value="{{ form.exporter_country.code }}"{% if ucr_mode != 'create' %} readonly{% endif %}>{% if ucr_mode == 'create' %}<button class="boe-lookup-btn" type="button" data-country-search="ucr-exporter-country" aria-label="Search exporter country">{% include "components/icon.html" with name="search" %}</button>{% endif %}<input class="boe-field boe-name-box" data-country-name-for="ucr-exporter-country" aria-label="Exporter country name" value="{{ form.exporter_country.name }}" readonly></span>{% endif %}</td>
-      </tr>
-      <tr><th><label for="ucr-exporter-address">Address <span>*</span></label></th><td colspan="3"><textarea class="boe-field" id="ucr-exporter-address" rows="2"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.exporter_address }}</textarea></td></tr>
-      <tr>
-        <th><label for="ucr-exporter-phone">Tel. No. <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-exporter-phone" value="{{ record.exporter_phone }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-        <th><label for="ucr-exporter-fax">Fax No.</label></th>
-        <td><input class="boe-field" id="ucr-exporter-fax" value="{{ record.exporter_fax }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-      </tr>
-      <tr>
-        <th><label for="ucr-exporter-contact">Contact Person <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-exporter-contact" value="{{ record.exporter_contact }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-        <th><label for="ucr-exporter-contact-no">Contact No. <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-exporter-contact-no" value="{{ record.exporter_contact_no }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-      </tr>
-      <tr><th><label for="ucr-exporter-designation">Contact Designation <span>*</span></label></th><td colspan="3"><input class="boe-field" id="ucr-exporter-designation" value="{{ record.exporter_designation }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td></tr>
-    </tbody></table>
-  </div>
+  {% include "scenarios/_ucr_party.html" with role="exporter" title="Exporter" party=form.exporter party_country=form.exporter_country value_party=values.exporter_party value_country=values.exporter_country address=record.exporter_address phone=record.exporter_phone fax=record.exporter_fax contact=record.exporter_contact contact_no=record.exporter_contact_no designation=record.exporter_designation %}
+  {% include "scenarios/_ucr_party.html" with role="importer" title="Importer" party=form.importer party_country=form.importer_country value_party=values.importer_party value_country=values.importer_country address=record.importer_address phone=record.importer_phone fax=record.importer_fax contact=record.importer_contact contact_no=record.importer_contact_no designation=record.importer_designation %}
 
-  <div class="boe-section ucr-party" id="ucr-importer">
-    <div class="ucr-section-head"><h2 class="boe-section-title">Importer</h2>{% if ucr_mode == 'create' %}<label class="ucr-same-check"><input type="checkbox" data-same-declarant> Same as Declarant</label>{% endif %}</div>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col style="width:28%"></colgroup><tbody>
-      <tr>
-        <th><label for="ucr-importer-identity" id="ucr-importer-label">{% if form.importer.tin %}TIN{% else %}Importer Name{% endif %} <span>*</span></label></th>
-        <td>{% if ucr_mode != 'create' %}<input class="boe-field" id="ucr-importer-identity" value="{{ values.importer_party }}" readonly>{% else %}<span class="ucr-identity"><input class="boe-field" id="ucr-importer-identity" value="{{ form.importer.identity }}"{% if ucr_mode != 'create' %} readonly{% endif %}><button type="button" class="ucr-party-search" data-party-search="importer" aria-label="Search importer TIN" hidden>{% include "components/icon.html" with name="search" %}</button><input class="boe-field" id="ucr-importer-name" aria-label="Importer name" value="{{ form.importer.name }}" readonly{% if not form.importer.tin %} hidden{% endif %}></span>{% endif %}</td>
-        <th><label for="ucr-importer-country">Country <span>*</span></label></th>
-        <td>{% if ucr_mode != 'create' %}<input class="boe-field" id="ucr-importer-country" value="{{ values.importer_country }}" readonly>{% else %}<span class="boe-compound"><input class="boe-field boe-code-box" id="ucr-importer-country" maxlength="2" data-country-code value="{{ form.importer_country.code }}"{% if ucr_mode != 'create' %} readonly{% endif %}>{% if ucr_mode == 'create' %}<button class="boe-lookup-btn" type="button" data-country-search="ucr-importer-country" aria-label="Search importer country">{% include "components/icon.html" with name="search" %}</button>{% endif %}<input class="boe-field boe-name-box" data-country-name-for="ucr-importer-country" aria-label="Importer country name" value="{{ form.importer_country.name }}" readonly></span>{% endif %}</td>
-      </tr>
-      <tr><th><label for="ucr-importer-address">Address <span>*</span></label></th><td colspan="3"><textarea class="boe-field" id="ucr-importer-address" rows="2"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.importer_address }}</textarea></td></tr>
-      <tr>
-        <th><label for="ucr-importer-phone">Tel. No. <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-importer-phone" value="{{ record.importer_phone }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-        <th><label for="ucr-importer-fax">Fax No.</label></th>
-        <td><input class="boe-field" id="ucr-importer-fax" value="{{ record.importer_fax }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-      </tr>
-      <tr>
-        <th><label for="ucr-importer-contact">Contact Person <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-importer-contact" value="{{ record.importer_contact }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-        <th><label for="ucr-importer-contact-no">Contact No. <span>*</span></label></th>
-        <td><input class="boe-field" id="ucr-importer-contact-no" value="{{ record.importer_contact_no }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-      </tr>
-      <tr><th><label for="ucr-importer-designation">Contact Designation <span>*</span></label></th><td colspan="3"><input class="boe-field" id="ucr-importer-designation" value="{{ record.importer_designation }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td></tr>
-    </tbody></table>
-  </div>
+  <section class="card form-section" aria-labelledby="ucr-consignment-h">
+    <h2 id="ucr-consignment-h" class="form-title">Consignment Details</h2>
+    <div class="kv">
+      <label class="kv__label" for="ucr-goods">General Goods Description&#160;<span class="req">*</span></label>
+      <div class="kv__field kv__field--wide"><textarea class="textarea" id="ucr-goods" rows="4"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.goods_description }}</textarea></div>
+      <label class="kv__label" for="ucr-origin">Country of Origin&#160;<span class="req">*</span></label>
+      <div class="kv__field kv__field--left">{% if ucr_mode != 'create' %}<input class="input" id="ucr-origin" value="{{ values.origin_country }}" readonly>{% else %}<div class="lookup"><input class="input" id="ucr-origin" maxlength="2" data-country-code value="{{ form.origin.code }}"><button class="icon-btn" type="button" data-country-search="ucr-origin" aria-label="Search country of origin"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" data-country-name-for="ucr-origin" aria-label="Country of origin name" value="{{ form.origin.name }}" readonly></div>{% endif %}</div>
+      <label class="kv__label" for="ucr-destination">Country of Destination&#160;<span class="req">*</span></label>
+      <div class="kv__field">{% if ucr_mode != 'create' %}<input class="input" id="ucr-destination" value="{{ values.destination_country }}" readonly>{% else %}<div class="lookup"><input class="input" id="ucr-destination" maxlength="2" data-country-code value="{{ form.destination.code }}"><button class="icon-btn" type="button" data-country-search="ucr-destination" aria-label="Search country of destination"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" data-country-name-for="ucr-destination" aria-label="Country of destination name" value="{{ form.destination.name }}" readonly></div>{% endif %}</div>
+      <label class="kv__label" for="ucr-mode">Transport Mode&#160;<span class="req">*</span></label>
+      <div class="kv__field kv__field--left"><select class="select" id="ucr-mode"{% if ucr_mode != 'create' %} disabled{% endif %}>{% if ucr_mode == 'create' %}<option value="">-- Select One --</option>{% endif %}<option{% if record.transport_mode == "10, Sea Transport" %} selected{% endif %}>10, Sea Transport</option><option{% if record.transport_mode == "30, Road Transport" %} selected{% endif %}>30, Road Transport</option><option{% if record.transport_mode == "40, Air Transport" %} selected{% endif %}>40, Air Transport</option></select></div>
+      <label class="kv__label" for="ucr-reference">User Reference No.</label>
+      <div class="kv__field"><input class="input" id="ucr-reference" value="{{ record.user_reference }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
+      <label class="kv__label" for="ucr-email">UCR Email Distribution</label>
+      <div class="kv__field kv__field--wide"><textarea class="textarea" id="ucr-email" rows="4"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.ucr_email }}</textarea></div>
+    </div>
+  </section>
 
-  <div class="boe-section">
-    <h2 class="boe-section-title">Consignment Details</h2>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col style="width:28%"></colgroup><tbody>
-      <tr><th><label for="ucr-goods">General Goods Description <span>*</span></label></th><td colspan="3"><textarea class="boe-field" id="ucr-goods" rows="3"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.goods_description }}</textarea></td></tr>
-      <tr>
-        <th><label for="ucr-origin">Country of Origin <span>*</span></label></th>
-        <td>{% if ucr_mode != 'create' %}<input class="boe-field" id="ucr-origin" value="{{ values.origin_country }}" readonly>{% else %}<span class="boe-compound"><input class="boe-field boe-code-box" id="ucr-origin" maxlength="2" data-country-code value="{{ form.origin.code }}"{% if ucr_mode != 'create' %} readonly{% endif %}>{% if ucr_mode == 'create' %}<button class="boe-lookup-btn" type="button" data-country-search="ucr-origin" aria-label="Search country of origin">{% include "components/icon.html" with name="search" %}</button>{% endif %}<input class="boe-field boe-name-box" data-country-name-for="ucr-origin" aria-label="Country of origin name" value="{{ form.origin.name }}" readonly></span>{% endif %}</td>
-        <th><label for="ucr-destination">Country of Destination <span>*</span></label></th>
-        <td>{% if ucr_mode != 'create' %}<input class="boe-field" id="ucr-destination" value="{{ values.destination_country }}" readonly>{% else %}<span class="boe-compound"><input class="boe-field boe-code-box" id="ucr-destination" maxlength="2" data-country-code value="{{ form.destination.code }}"{% if ucr_mode != 'create' %} readonly{% endif %}>{% if ucr_mode == 'create' %}<button class="boe-lookup-btn" type="button" data-country-search="ucr-destination" aria-label="Search country of destination">{% include "components/icon.html" with name="search" %}</button>{% endif %}<input class="boe-field boe-name-box" data-country-name-for="ucr-destination" aria-label="Country of destination name" value="{{ form.destination.name }}" readonly></span>{% endif %}</td>
-      </tr>
-      <tr>
-        <th><label for="ucr-mode">Transport Mode <span>*</span></label></th>
-        <td><select class="boe-field" id="ucr-mode"{% if ucr_mode != 'create' %} disabled{% endif %}>{% if ucr_mode == 'create' %}<option value="">-- Select One --</option>{% endif %}<option{% if record.transport_mode == "10, Sea Transport" %} selected{% endif %}>10, Sea Transport</option><option{% if record.transport_mode == "30, Road Transport" %} selected{% endif %}>30, Road Transport</option><option{% if record.transport_mode == "40, Air Transport" %} selected{% endif %}>40, Air Transport</option></select></td>
-        <th><label for="ucr-reference">User Reference No.</label></th>
-        <td><input class="boe-field" id="ucr-reference" value="{{ record.user_reference }}"{% if ucr_mode != 'create' %} readonly{% endif %}></td>
-      </tr>
-      <tr><th><label for="ucr-email">UCR Email Distribution</label></th><td colspan="3"><textarea class="boe-field" id="ucr-email" rows="2"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.ucr_email }}</textarea></td></tr>
-    </tbody></table>
-  </div>
-
-  <div class="boe-section">
-    <h2 class="boe-section-title">eDocuments Details</h2>
-    <div class="cargo-table-wrap"><table class="ucr-documents"><thead><tr><th>No.</th><th>Document Type</th><th>Reference No.</th><th>Attached File</th>{% if ucr_mode == 'view' %}<th>Registration Date</th>{% endif %}<th>{% if ucr_mode != 'view' %}<button id="add-document" class="document-add-button" type="button">Add</button>{% endif %}</th></tr></thead><tbody id="document-rows">{% if ucr_mode != 'create' %}{% if document_rows or ucr_mode == 'view' and mda_rows %}{% for row in document_rows %}<tr data-existing-row><td data-row-number>{{ row.number }}</td><td><div class="document-type-field"><input data-document-code value="{{ row.document.code }}" readonly><input data-document-name value="{{ row.document.name }}" readonly></div></td><td><input value="{{ row.document.reference }}" readonly></td><td>{% for attachment in row.attachments %}<a href="{% url 'ucr-attachment' attachment.pk %}">{{ attachment.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>{% if ucr_mode == 'view' %}<td class="cell-center">{% for attachment in row.attachments %}{{ attachment.uploaded_at|date:"d/m/Y H:i:s" }}{% empty %}—{% endfor %}</td>{% endif %}<td class="cell-center">{% if row.attachments %}<a class="ucr-row-action" href="{% url 'ucr-attachment' row.attachments.0.pk %}" target="_blank" rel="noopener">View</a>{% else %}—{% endif %}</td></tr>{% endfor %}{% if ucr_mode == 'view' %}{% for mda in mda_rows %}<tr data-existing-row><td class="cell-center">{{ document_rows|length|add:forloop.counter }}</td><td class="cell-left">{{ mda.type }}</td><td class="cell-left">{{ mda.reference }}</td><td class="cell-center">—</td><td class="cell-center">{{ mda.registered|default:"—" }}</td><td class="cell-center">—</td></tr>{% endfor %}{% endif %}{% elif ucr_mode == 'view' %}<tr><td colspan="6" class="empty-row">No data found.</td></tr>{% endif %}{% endif %}</tbody></table></div>
-    {% if ucr_mode == 'amend' %}<p class="dialog-help">Only the Regime Type and eDocuments Details can be changed in an amendment.</p>{% endif %}
-  </div>
-</section>
+  <section class="card card--flush" aria-labelledby="ucr-documents-h">
+    <div style="padding:16px 18px 10px"><h2 id="ucr-documents-h" class="form-title">eDocuments Details</h2></div>
+    <div class="table-wrap">
+      <table class="table ucr-documents" style="min-width:760px">
+        <thead><tr><th scope="col">No.</th><th scope="col">Document Type</th><th scope="col">Reference No.</th><th scope="col">Attached File</th>{% if ucr_mode == 'view' %}<th scope="col">Registration Date</th>{% endif %}<th scope="col" class="table-add">{% if ucr_mode != 'view' %}<button id="add-document" class="btn btn--secondary" type="button">Add</button>{% else %}<span class="sr-only">Actions</span>{% endif %}</th></tr></thead>
+        <tbody id="document-rows">
+          {% if ucr_mode != 'create' %}
+            {% for row in document_rows %}
+              <tr data-existing-row>
+                <td data-row-number>{{ row.number }}</td>
+                <td><div class="lookup document-type-field"><input class="input" aria-label="Document code" data-document-code value="{{ row.document.code }}" readonly><input class="input" aria-label="Document name" data-document-name value="{{ row.document.name }}" readonly></div></td>
+                <td><input class="input" aria-label="Reference number" value="{{ row.document.reference }}" readonly></td>
+                <td>{% for attachment in row.attachments %}<a href="{% url 'ucr-attachment' attachment.pk %}">{{ attachment.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+                {% if ucr_mode == 'view' %}<td class="nowrap">{% for attachment in row.attachments %}{{ attachment.uploaded_at|date:"d/m/Y H:i:s" }}{% empty %}—{% endfor %}</td>{% endif %}
+                <td>{% if row.attachments %}<a class="btn btn--secondary ucr-row-action" href="{% url 'ucr-attachment' row.attachments.0.pk %}" target="_blank" rel="noopener">View</a>{% else %}—{% endif %}</td>
+              </tr>
+            {% endfor %}
+            {% if ucr_mode == 'view' %}
+              {% for mda in mda_rows %}
+                <tr data-existing-row><td>{{ document_rows|length|add:forloop.counter }}</td><td>{{ mda.type }}</td><td>{{ mda.reference }}</td><td>—</td><td>{{ mda.registered|default:"—" }}</td><td>—</td></tr>
+              {% endfor %}
+              {% if not document_rows and not mda_rows %}<tr class="empty-row"><td colspan="6">No data found.</td></tr>{% endif %}
+            {% endif %}
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+    {% if ucr_mode == 'amend' %}<p class="small muted" style="padding:10px 18px 14px">Only the Regime Type and eDocuments Details can be changed in an amendment.</p>{% endif %}
+  </section>
+</div>

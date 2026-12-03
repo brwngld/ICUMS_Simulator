@@ -32,6 +32,24 @@ the page's single primary heading.
             </nav>
             <h1 class="overflow-hidden leading-5 text-important flex items-center whitespace-nowrap xl:text-base m-0">{{ simulator_page.title }}</h1>
         </div>
+    {% elif header_switcher and enrolment %}
+        {# The learner dashboard: the programme switcher takes the title's place (design/prototype/student-dashboard.html). #}
+        <div class="cd cd-switcher menu-anchor">
+          <button type="button" class="switcher" data-menu-toggle="programme-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Switch programme. Current: {{ enrolment.programme_version.programme.name }}">
+            <span class="switcher__mark">{{ enrolment.programme_version.programme.name|slice:":2"|upper }}</span>
+            <span class="switcher__text"><strong>{{ enrolment.programme_version.programme.name }}</strong><small>{{ enrolment.programme_version.programme.get_learning_track_display }}{% if programmes|length > 1 %} · {% for row in programmes %}{% if row.enrolment.pk == enrolment.pk %}{{ forloop.counter }}{% endif %}{% endfor %} of {{ programmes|length }} programmes{% endif %}</small></span>
+            <svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted)"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div id="programme-menu" class="menu" role="menu" aria-label="Programmes">
+            {% for row in programmes %}
+              <a class="menu__item" role="menuitem" href="{{ row.url }}"{% if row.enrolment.pk == enrolment.pk %} aria-current="true"{% endif %}><span class="switcher__mark">{{ row.programme.name|slice:":2"|upper }}</span><span style="flex:1;min-width:0">{{ row.programme.name }}<br><small class="tiny muted">{{ row.completed_count }} of {{ row.module_count }} modules · {% if row.percentage %}In progress{% else %}Not started{% endif %}</small></span></a>
+            {% endfor %}
+            {% if programmes|length > 1 %}
+              <div class="menu__sep" role="separator"></div>
+              <a class="menu__item" role="menuitem" href="{% url 'my-programmes' %}">My programmes</a>
+            {% endif %}
+          </div>
+        </div>
     {% elif hide_chrome_h1 %}
         <p class="overflow-hidden leading-5 text-important flex items-center whitespace-nowrap xl:text-base m-0">
             {% header_title %}

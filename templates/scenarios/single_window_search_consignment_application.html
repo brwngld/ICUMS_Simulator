@@ -1,18 +1,44 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %} Single Window › Application › Consignment Application › Search Application — approved simulator design (the Search UCR pattern) on the real MDA application records. {% endcomment %}
 {% block title %}Search Application · Consignment Application · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261020-6">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-
-<div class="cargo-content">
-<section class="cargo-panel" aria-labelledby="consignment-search-title"><div class="cargo-panel-title"><h2 id="consignment-search-title">Application List</h2></div><form method="get"><div class="declaration-search-grid"><label for="consignment-ucr">UCR No.</label><input id="consignment-ucr" name="ucr" value="{{ filters.ucr }}"><label for="consignment-number">Application No.</label><input id="consignment-number" name="number" value="{{ filters.number }}"><label for="consignment-exporter">Exporter Code or Name</label><input id="consignment-exporter" name="exporter" value="{{ filters.exporter }}"><label for="consignment-importer">Importer Code or Name</label><input id="consignment-importer" name="importer" value="{{ filters.importer }}"><label for="consignment-mda">MDA</label><select id="consignment-mda" name="mda"><option value="">-- Select One --</option>{% for mda in mdas %}<option value="{{ mda.code }}" {% if filters.mda == mda.code %}selected{% endif %}>{{ mda.code }}, {{ mda.name }}</option>{% endfor %}</select><label for="consignment-application">Application</label><select id="consignment-application" name="application"><option value="">-- Select One --</option>{% for application in mda_applications %}<option value="{{ application.pk }}" {% if filters.application == application.pk|stringformat:'s' %}selected{% endif %}>{{ application.code }}, {{ application.name }} ({{ application.mda.code }})</option>{% endfor %}</select><label for="consignment-date-from">Submitted Date</label><div class="date-range"><input id="consignment-date-from" name="date_from" type="date" value="{{ filters.date_from }}"><span>~</span><input id="consignment-date-to" name="date_to" type="date" value="{{ filters.date_to }}"><button type="button" data-date-range="reset">R</button><button type="button" data-date-range="month">-1M</button><button type="button" data-date-range="week">-1W</button><button type="button" data-date-range="today">Today</button><button type="button" data-date-range="next-week">+1W</button></div><label for="consignment-status">Status</label><select id="consignment-status" name="status"><option value="">-- Select One --</option>{% for value, label in status_options %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="cargo-actions"><a class="secondary-button" href="{% url 'single-window-search-consignment-application' %}">Reset</a><button class="primary-button" type="submit">Search</button></div></form></section>
-<section class="cargo-panel" aria-labelledby="consignment-results-title"><div class="cargo-panel-title"><h2 id="consignment-results-title">Search Application Records</h2><div class="panel-actions">{% if not review_mode %}<form method="post" action="{% url 'mda-request-delete' %}" id="mda-delete-form">{% csrf_token %}<input type="hidden" name="mda_request_id" id="mda-delete-id" value=""><button class="document-delete-button" id="mda-delete" type="submit" disabled>✖ Delete</button></form>{% endif %}<button class="secondary-button" type="button" disabled title="Excel download is not part of this training step">Excel Download</button></div></div><div class="cargo-table-wrap"><table class="ucr-search-table"><thead><tr><th>#</th><th>Application No.</th><th>UCR No.</th><th>Exporter</th><th>Importer</th><th>MDA</th><th>Application</th><th>Status</th><th>Submitted Date</th><th>Amend</th></tr></thead><tbody>{% for record in records %}<tr><td class="cell-center">{% if record.status == 'DR' %}<input type="radio" name="mda-request-select" class="mda-request-select" value="{{ record.pk }}" aria-label="Select MDA application {{ record.application_no }}">{% else %}—{% endif %}</td><td class="cell-center"><a class="ucr-result-link" href="{% url 'mda-consignment-application' record.pk %}">{{ record.application_no }}</a><br><small>{{ record.get_status_display }}</small></td><td class="cell-center">{{ record.consignment_application.ucr.ucr_no }}</td><td class="cell-left">{{ record.consignment_application.exporter_name|default:record.consignment_application.ucr.exporter_name|default:record.consignment_application.ucr.exporter_identity }}</td><td class="cell-left">{% if record.consignment_application.ucr.importer_identity and record.consignment_application.ucr.importer_name and record.consignment_application.ucr.importer_identity != record.consignment_application.ucr.importer_name %}{{ record.consignment_application.ucr.importer_identity }}, {{ record.consignment_application.ucr.importer_name }}{% else %}{{ record.consignment_application.importer_code|default:record.consignment_application.ucr.importer_name|default:record.consignment_application.ucr.importer_identity }}{% endif %}</td><td class="cell-center">{{ record.mda.code }}</td><td class="cell-left">{{ record.application.code }}, {{ record.application.name }}</td><td class="cell-center">{{ record.get_status_display }}</td><td class="cell-center">{{ record.submitted_at|default:record.created_at|date:'Y-m-d H:i:s' }}</td><td class="cell-center">{% if record.status == 'AP' %}<a class="ucr-row-action" href="{% url 'mda-consignment-application' record.pk %}?amend=1">Amend</a>{% else %}—{% endif %}</td></tr>{% empty %}<tr><td class="empty-row" colspan="10">No data found.</td></tr>{% endfor %}</tbody></table></div><div class="table-footer"><span>Total: {{ records|length }}</span><span>Page: 1/1</span></div></section>
-</div>
-</div>
-</div>
+<section class="card form-section" aria-labelledby="consignment-search-title">
+  <h2 id="consignment-search-title" class="form-title">Application List</h2>
+  <form method="get" class="stack">
+    <div class="kv">
+      <label class="kv__label" for="consignment-ucr">UCR No.</label><div class="kv__field kv__field--left"><input class="input" id="consignment-ucr" name="ucr" value="{{ filters.ucr }}"></div>
+      <label class="kv__label" for="consignment-number">Application No.</label><div class="kv__field"><input class="input" id="consignment-number" name="number" value="{{ filters.number }}"></div>
+      <label class="kv__label" for="consignment-exporter">Exporter Code or Name</label><div class="kv__field kv__field--left"><input class="input" id="consignment-exporter" name="exporter" value="{{ filters.exporter }}"></div>
+      <label class="kv__label" for="consignment-importer">Importer Code or Name</label><div class="kv__field"><input class="input" id="consignment-importer" name="importer" value="{{ filters.importer }}"></div>
+      <label class="kv__label" for="consignment-mda">MDA</label><div class="kv__field kv__field--left"><select class="select" id="consignment-mda" name="mda"><option value="">-- Select One --</option>{% for mda in mdas %}<option value="{{ mda.code }}" {% if filters.mda == mda.code %}selected{% endif %}>{{ mda.code }}, {{ mda.name }}</option>{% endfor %}</select></div>
+      <label class="kv__label" for="consignment-application">Application</label><div class="kv__field"><select class="select" id="consignment-application" name="application"><option value="">-- Select One --</option>{% for application in mda_applications %}<option value="{{ application.pk }}" {% if filters.application == application.pk|stringformat:'s' %}selected{% endif %}>{{ application.code }}, {{ application.name }} ({{ application.mda.code }})</option>{% endfor %}</select></div>
+      <span class="kv__label" id="consignment-date-l">Submitted Date</span>
+      <div class="kv__field kv__field--left"><div class="date-range" role="group" aria-labelledby="consignment-date-l"><label class="sr-only" for="consignment-date-from">From</label><input class="input" id="consignment-date-from" name="date_from" type="date" value="{{ filters.date_from }}"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="consignment-date-to">To</label><input class="input" id="consignment-date-to" name="date_to" type="date" value="{{ filters.date_to }}"><div class="presets" role="group" aria-label="Quick date ranges"><button type="button" data-date-range="reset">R</button><button type="button" data-date-range="month">-1M</button><button type="button" data-date-range="week">-1W</button><button type="button" data-date-range="today">Today</button><button type="button" data-date-range="next-week">+1W</button></div></div></div>
+      <label class="kv__label" for="consignment-status">Status</label><div class="kv__field"><select class="select" id="consignment-status" name="status"><option value="">-- Select One --</option>{% for value, label in status_options %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--secondary" href="{% url 'single-window-search-consignment-application' %}"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</a>
+      <button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    </div>
+  </form>
+</section>
+<section class="card card--flush" aria-labelledby="consignment-results-title">
+  <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px">
+    <h2 id="consignment-results-title" class="form-title">Search Application Records</h2>
+    <div class="row" style="gap:8px">
+      {% if not review_mode %}<form method="post" action="{% url 'mda-request-delete' %}" id="mda-delete-form">{% csrf_token %}<input type="hidden" name="mda_request_id" id="mda-delete-id" value=""><button class="btn btn--secondary" id="mda-delete" type="submit" disabled><svg class="icon icon--sm"><use href="#i-x"></use></svg>Delete</button></form>{% endif %}
+      <button class="btn btn--secondary" type="button" disabled title="Excel download is not part of this training step"><svg class="icon icon--sm"><use href="#i-download"></use></svg>Excel Download</button>
+    </div>
+  </div>
+  <div class="table-wrap"><table class="table ucr-search-table" style="min-width:1200px">
+    <thead><tr><th scope="col">#</th><th scope="col">Application No.</th><th scope="col">UCR No.</th><th scope="col">Exporter</th><th scope="col">Importer</th><th scope="col">MDA</th><th scope="col">Application</th><th scope="col">Status</th><th scope="col">Submitted Date</th><th scope="col">Amend</th></tr></thead>
+    <tbody>{% for record in records %}<tr><td>{% if record.status == 'DR' %}<input type="radio" name="mda-request-select" class="mda-request-select" value="{{ record.pk }}" aria-label="Select MDA application {{ record.application_no }}">{% else %}—{% endif %}</td><td class="nowrap"><a class="ucr-result-link" href="{% url 'mda-consignment-application' record.pk %}">{{ record.application_no }}</a><br><small class="tiny muted">{{ record.get_status_display }}</small></td><td class="nowrap">{{ record.consignment_application.ucr.ucr_no }}</td><td>{{ record.consignment_application.exporter_name|default:record.consignment_application.ucr.exporter_name|default:record.consignment_application.ucr.exporter_identity }}</td><td>{% if record.consignment_application.ucr.importer_identity and record.consignment_application.ucr.importer_name and record.consignment_application.ucr.importer_identity != record.consignment_application.ucr.importer_name %}{{ record.consignment_application.ucr.importer_identity }}, {{ record.consignment_application.ucr.importer_name }}{% else %}{{ record.consignment_application.importer_code|default:record.consignment_application.ucr.importer_name|default:record.consignment_application.ucr.importer_identity }}{% endif %}</td><td>{{ record.mda.code }}</td><td>{{ record.application.code }}, {{ record.application.name }}</td><td>{{ record.get_status_display }}</td><td class="nowrap">{{ record.submitted_at|default:record.created_at|date:'Y-m-d H:i:s' }}</td><td>{% if record.status == 'AP' %}<a class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" href="{% url 'mda-consignment-application' record.pk %}?amend=1">Amend</a>{% else %}—{% endif %}</td></tr>{% empty %}<tr class="empty-row"><td colspan="10">No data found.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="pager"><span>Total: <strong style="color:var(--ink)">{{ records|length }}</strong></span><span>Page 1 / 1</span></div>
+</section>
 <script src="{% static 'js/ucr-search.js' %}?v=20260918-2"></script>
 <script>(() => {
   const form = document.querySelector("#mda-delete-form");
@@ -20,13 +46,8 @@
   const hidden = document.querySelector("#mda-delete-id");
   if (!form || !button) return;
   document.querySelectorAll(".mda-request-select").forEach((radio) => {
-    radio.addEventListener("change", () => {
-      hidden.value = radio.value;
-      button.disabled = false;
-    });
+    radio.addEventListener("change", () => { hidden.value = radio.value; button.disabled = false; });
   });
-  form.addEventListener("submit", (event) => {
-    if (!hidden.value) event.preventDefault();
-  });
+  form.addEventListener("submit", (event) => { if (!hidden.value) event.preventDefault(); });
 })();</script>
 {% endblock %}

@@ -29,10 +29,10 @@ document.querySelector("#add-product-group").addEventListener("click", () => {
   productRows.querySelector(".product-empty")?.remove();
   productCount += 1;
   const row = document.createElement("tr");
-  row.innerHTML = `<td>${productCount}</td><td><div class="document-type-field"><input aria-label="Product group code ${productCount}"><button type="button" aria-label="Search product group ${productCount}">⌕</button></div></td><td><input aria-label="Product group fee ${productCount}" type="number" min="0" step="0.01"></td><td><input aria-label="Currency ${productCount}" value="GHS" readonly></td><td><button class="document-delete-button" type="button">Delete</button></td>`;
+  row.innerHTML = `<td>${productCount}</td><td><div class="lookup document-type-field"><input class="input" aria-label="Product group code ${productCount}"><button class="icon-btn" type="button" aria-label="Search product group ${productCount}"><svg class="icon"><use href="#i-search"></use></svg></button></div></td><td><input class="input" aria-label="Product group fee ${productCount}" type="number" min="0" step="0.01"></td><td><input class="input" aria-label="Currency ${productCount}" value="GHS" readonly></td><td><button class="btn btn--secondary document-delete-button" style="min-height:32px;padding:0 12px;font-size:13px" type="button">Delete</button></td>`;
   row.querySelector(".document-delete-button").addEventListener("click", () => {
     row.remove();
-    if (!productRows.children.length) productRows.innerHTML = `<tr class="product-empty"><td class="empty-row" colspan="5">No fictional data found.</td></tr>`;
+    if (!productRows.children.length) productRows.innerHTML = `<tr class="product-empty empty-row"><td colspan="5">No data found.</td></tr>`;
   });
   productRows.appendChild(row);
 });

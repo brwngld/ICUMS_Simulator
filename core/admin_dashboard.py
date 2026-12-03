@@ -355,6 +355,85 @@ def _student_navigation(request):
     return groups
 
 
+def learner_sidebar(request):
+    """The learner sidebar (Clear Desk, design/prototype/student-dashboard.html):
+    Home, Learn, Practise in simulator, Assessments, Training record, then an
+    Instructor section for users with instructor access. Destinations the old
+    Unfold groups carried map in as sub-links: Learn holds the theory roadmap
+    and, when the learner has one, the Theory & Practical roadmap; Practise
+    holds the simulator and the practical scenarios; Assessments lists the
+    module assessments the learner can open. My programmes lives in the
+    dashboard's programme switcher."""
+    from accounts.context_processors import role_context
+    from reports.models import CompletionRecord
+
+    path = request.path
+    roles = role_context(request)
+    groups = _student_navigation(request)
+    by_title = {item["title"]: item for group in groups for item in group.get("items", [])}
+    enrolment = getattr(request, "page_enrolment", None) or requested_enrolment(request)
+    hybrid = requested_enrolment(request, track=Programme.Track.HYBRID)
+
+    def link(title, href, icon, active, children=()):
+        children = [dict(child, current=child["link"].split("?")[0] == path) for child in children if child.get("link")]
+        children = children if len(children) > 1 else []
+        # Collapsed like the prototype; open only when the learner is on one of its pages.
+        return {"title": title, "link": href, "icon": icon, "active": active, "children": children, "open": any(c["current"] for c in children)}
+
+    learn_children = []
+    if enrolment:
+        learn_children.append({"title": "Theoretical Training", "link": by_title["Theoretical Training"]["link"]})
+    if hybrid:
+        learn_children.append({"title": "Theory & Practical", "link": reverse("hybrid-roadmap")})
+    record = CompletionRecord.objects.filter(enrolment__student=request.user).order_by("-pk").first() if request.user.is_authenticated else None
+    items = [
+        link("Home", reverse("dashboard"), "home", path == reverse("dashboard")),
+        link(
+            "Learn",
+            learn_children[0]["link"] if learn_children else by_title["Theoretical Training"]["link"],
+            "book",
+            path.startswith(("/theory/", "/hybrid/", "/programmes/")),
+            learn_children,
+        ),
+        link(
+            "Practise in simulator",
+            reverse("simulator-portal"),
+            "monitor",
+            path.startswith("/practical/"),
+            [
+                {"title": "Simulator", "link": reverse("simulator-portal")},
+                {"title": "Practical Scenarios", "link": by_title["Practical"]["link"]},
+            ],
+        ),
+        link(
+            "Assessments",
+            by_title["Assessments"]["link"],
+            "checksq",
+            path.startswith("/assessments/"),
+            by_title["Assessments"].get("items", []),
+        ),
+        link(
+            "Training record",
+            reverse("completion-detail", args=[record.pk]) if record else "",
+            "award",
+            path.startswith("/records/"),
+        ),
+    ]
+    instructor = []
+    if roles["can_access_instructor_portal"]:
+        instructor = [
+            {"title": "Instructor", "link": reverse("instructor-dashboard"), "icon": "grid"},
+            {"title": "Students", "link": reverse("instructor-student-list"), "icon": "user"},
+            {"title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
+            {"title": "Theory & Practical builder", "link": reverse("hybrid-builder"), "icon": "layers"},
+            {"title": "Reference Library", "link": reverse("hybrid-reference-library-page"), "icon": "book"},
+        ]
+        for item in instructor:
+            item["active"] = item["link"].split("?")[0] == path
+    admin_link = reverse("admin:index") if request.user.is_superuser else ""
+    return {"items": items, "instructor": instructor, "admin_link": admin_link}
+
+
 def _crumb(title, link=""):
     """One breadcrumb entry. An empty link renders as the current page."""
     return {"title": str(title), "link": link or ""}
@@ -525,6 +604,11 @@ def _page_title(ctx):
     return ctx["page_title"]
 
 
+def _reference_crumbs(area, area_url, section, title):
+    """Crumbs for a data-driven reference page: area, its section parts, the page."""
+    return [(area, area_url), *[(part, None) for part in section.split(" · ")], (title, None)]
+
+
 # Simulator page heads: the title and breadcrumb trail each playground
 # page shows in the chrome header. Extracted from the pages' former
 # in-content heads; labels are the originals, verbatim. A title or crumb
@@ -537,20 +621,24 @@ _SIMULATOR_PAGE_HEADS = {key.removeprefix("templates/"): value for key, value in
     "templates/scenarios/clearance_workspace.html": {"title": 'Create BOE Declaration', "crumbs": [('Clearance', 'clearance-workspace'), ('Declaration', None), ('Register Declaration', None), ('Create BOE Declaration', None)]},
     "templates/scenarios/consignment_application.html": {"title": 'Search Application', "crumbs": [('Workspace', 'simulator-portal'), ('Application', None), ('Preparation Application', None), ('Consignment Document', None)]},
     "templates/scenarios/declaration_create.html": {"title": _page_title, "crumbs": [('Clearance', 'clearance-workspace'), ('Declaration', None), ('Register Declaration', None), (_page_title, None)]},
+    "templates/scenarios/cargo_reference_page.html": {"title": lambda ctx: ctx["title"], "crumbs": lambda ctx: _reference_crumbs("Cargo", "cargo-direct-delivery", ctx["section"].removeprefix("Cargo · "), ctx["title"])},
+    "templates/scenarios/single_window_reference_page.html": {"title": lambda ctx: ctx["page"]["title"], "crumbs": lambda ctx: _reference_crumbs("Single Window", "single-window-workspace", ctx["page"]["section"], ctx["page"]["title"])},
+    "templates/scenarios/clearance_reference_page.html": {"title": lambda ctx: ctx["title"], "crumbs": lambda ctx: [("Clearance", "clearance-workspace"), ("Declaration", None), (ctx["title"], None)]},
     "templates/scenarios/declaration_search.html": {"title": _page_title, "crumbs": [('Clearance', 'clearance-workspace'), ('Declaration', None), ('Register Declaration', None), (_page_title, None)]},
     "templates/scenarios/single_window_create_consignment_application.html": {"title": 'Create Application', "crumbs": [('Single Window', 'single-window-workspace'), ('Application', None), ('Create Application', 'single-window-create-consignment-application'), ('Search Application', 'single-window-search-consignment-application'), ('Create Application', None)]},
     "templates/scenarios/single_window_create_master_application.html": {"title": 'Create Application', "crumbs": [('Single Window', 'single-window-workspace'), ('Application', None), ('Create Application', 'single-window-create-master-application'), ('Search Application', 'single-window-search-master-application'), ('Create Application', None)]},
     "templates/scenarios/single_window_create_opt_in_out.html": {"title": 'Create Opt In/Out', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Opt In/Out Request', None), ('Create Opt In/Out', None)]},
-    "templates/scenarios/single_window_create_ucr.html": {"title": 'Create UCR', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Unique Consignment Reference', None), ('Create UCR', None)]},
     "templates/scenarios/single_window_exporter_registration.html": {"title": _page_title, "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Exporter Registration', None), (_page_title, None)]},
     "templates/scenarios/single_window_opt_in_out_detail.html": {"title": 'Submitted Opt In/Out', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Opt In/Out Request', None), ('Submitted Opt In/Out', None)]},
     "templates/scenarios/single_window_preparation_application.html": {"title": _page_title, "crumbs": [('Single Window', 'single-window-workspace'), ('Application', None), ('Create Application', 'single-window-create-preparation-application'), ('Search Application', 'single-window-search-preparation-application'), (_page_title, None)]},
     "templates/scenarios/single_window_search_consignment_application.html": {"title": 'Search Application', "crumbs": [('Single Window', 'single-window-workspace'), ('Application', None), ('Create Application', 'single-window-create-consignment-application'), ('Search Application', 'single-window-search-consignment-application'), ('Search Application', None)]},
     "templates/scenarios/single_window_search_opt_in_out.html": {"title": 'Search Opt In/Out', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Search Opt In/Out', None)]},
     "templates/scenarios/single_window_search_ucr.html": {"title": 'Search UCR', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Unique Consignment Reference', None), ('Search UCR', None)]},
-    "templates/scenarios/single_window_workspace.html": {"title": 'Unique Consignment Reference', "crumbs": [('Single Window', 'simulator-portal'), ('Registration', None), ('Unique Consignment Reference', None)]},
+    "templates/scenarios/single_window_transfer_ucr.html": {"title": 'Transfer UCR', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Unique Consignment Reference', None), ('Transfer UCR', None)]},
+    "templates/scenarios/single_window_received_ucr.html": {"title": 'Received UCR', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Unique Consignment Reference', None), ('Received UCR', None)]},
+    "templates/scenarios/single_window_workspace.html": {"title": 'Single Window', "crumbs": [('Home', 'simulator-portal'), ('Single Window', None)]},
     "templates/scenarios/ucr_amend.html": {"title": 'Amend UCR', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Unique Consignment Reference', None), ('Amend UCR', None)]},
-    "templates/scenarios/ucr_create.html": {"title": 'Create UCR', "crumbs": [('Workspace', 'simulator-portal'), ('Registration', None), ('Create UCR', None)]},
+    "templates/scenarios/ucr_create.html": {"title": 'Create UCR', "crumbs": [('Single Window', 'single-window-workspace'), ('Registration', None), ('Unique Consignment Reference', None), ('Create UCR', None)]},
     "templates/scenarios/ucr_detail.html": {"title": 'Create UCR', "crumbs": [('Workspace', 'simulator-portal'), ('Create UCR', None)]},
     "templates/scenarios/boe_declaration.html": {"title": lambda ctx: f"BOE Declaration {ctx['declaration'].job_no}", "crumbs": [('Clearance', 'clearance-workspace'), ('Declaration', None), ('Register Declaration', None), (lambda ctx: f"BOE Declaration {ctx['declaration'].job_no}", None)]},
     "templates/assessment/detail.html": {"title": 'Duty Assessment', "crumbs": [('Workspace', 'simulator-portal'), ('Clearance', None), ('Duty Assessment', None)]},
@@ -576,7 +664,8 @@ def _simulator_page_head(template, context):
 
     try:
         title = resolve(head["title"])
-        crumbs = [{"title": resolve(label), "link": link(url_name)} for label, url_name in head["crumbs"]]
+        trail = head["crumbs"](context) if callable(head["crumbs"]) else head["crumbs"]
+        crumbs = [{"title": resolve(label), "link": link(url_name)} for label, url_name in trail]
     except (KeyError, AttributeError, TypeError):
         # A dynamic head references context this render does not carry;
         # leave the chrome to its own fallback rather than half-rendering.
@@ -607,7 +696,12 @@ def render_student_page(request, template, context=None, status=200):
     from django.contrib.auth import get_user_model
 
     context = dict(context or {})
+    page_fullwidth = context.get("is_fullwidth")
     context.update(admin_site.site.each_context(request))
+    if page_fullwidth:
+        # A page that asks to fill the content area (the Clear Desk dashboard)
+        # keeps that over Unfold's own setting.
+        context["is_fullwidth"] = page_fullwidth
     # The chrome title stays empty on these pages (the page carries the
     # primary heading); the welcomemsg override renders it without an <h1>
     # so pages keep exactly one primary heading.
@@ -631,6 +725,9 @@ def render_student_page(request, template, context=None, status=200):
         # The brand bar's service areas are only navigable with simulator
         # access, so the shell needs to know whether to offer them.
         context.setdefault("simulator_access", _has_simulator_access(request))
+        from scenarios.simulator_session import seconds_left
+
+        context["simulator_seconds_left"] = seconds_left(request)
         context["simulator_page"] = _simulator_page_head(template, context)
         # Stage A: the universal recorder is served only when this browser's
         # own server-side binding resolves to a recording session in the
@@ -681,6 +778,11 @@ def _simulator_navigation(request):
 
     def section(title, items):
         return {"title": title, "collapsible": True, "items": items}
+
+    def group(title, children):
+        """A sub-group inside a section (Registration › Unique Consignment Reference).
+        Its pages sit under "children" (not "items": templates read dict.items)."""
+        return {"title": title, "children": children}
 
     cargo = [
         section("Sea Import", [
@@ -778,38 +880,59 @@ def _simulator_navigation(request):
         ]),
     ]
     single_window = [
+        # Registration nests its four groups, as ICUMS does (design/prototype/simulator-ucr.html).
         section("Registration", [
-            leaf("Create UCR", reverse("single-window-create-ucr"), "add"),
-            leaf("Search UCR", reverse("single-window-search-ucr"), "search"),
-            leaf("Transfer UCR", reverse("single-window-transfer-ucr"), "swap_horiz"),
-            leaf("Received UCR", reverse("single-window-received-ucr"), "inbox"),
-            leaf("Create Exporter Registration", reverse("single-window-create-exporter"), "how_to_reg"),
-            leaf("Search Exporter Registration", reverse("single-window-search-exporter"), "search"),
-            leaf("Create Opt In/Out", reverse("single-window-create-opt-in-out"), "add"),
-            leaf("Search Opt In/Out", reverse("single-window-search-opt-in-out"), "search"),
-            leaf("Create FCIE Registration", reverse("single-window-create-fcie"), "how_to_reg"),
-            leaf("Search FCIE Registration", reverse("single-window-search-fcie"), "search"),
+            group("Unique Consignment Reference", [
+                leaf("Create UCR", reverse("single-window-create-ucr"), "add"),
+                leaf("Search UCR", reverse("single-window-search-ucr"), "search"),
+                leaf("Transfer UCR", reverse("single-window-transfer-ucr"), "swap_horiz"),
+                leaf("Received UCR", reverse("single-window-received-ucr"), "inbox"),
+            ]),
+            group("Exporter Registration", [
+                leaf("Create Exporter Registration", reverse("single-window-create-exporter"), "how_to_reg"),
+                leaf("Search Exporter Registration", reverse("single-window-search-exporter"), "search"),
+            ]),
+            group("Opt In/Out Request", [
+                leaf("Create Opt In/Out", reverse("single-window-create-opt-in-out"), "add"),
+                leaf("Search Opt In/Out", reverse("single-window-search-opt-in-out"), "search"),
+            ]),
+            group("FCIE Registration", [
+                leaf("Create Registration", reverse("single-window-create-fcie"), "how_to_reg"),
+                leaf("Search Registration", reverse("single-window-search-fcie"), "search"),
+            ]),
         ]),
+        # Application, Letter of Commitment and Previous Data follow the ICUMS
+        # menu: each section holds named sub-groups.
         section("Application", [
-            leaf("Create Application", reverse("single-window-create-preparation-application"), "add"),
-            leaf("Search Application", reverse("single-window-search-preparation-application"), "search"),
-            leaf("Create Master Application", reverse("single-window-create-master-application"), "add"),
-            leaf("Search Master Application", reverse("single-window-search-master-application"), "search"),
-            leaf("Create Consignment Application", reverse("single-window-create-consignment-application"), "add"),
-            leaf("Search Consignment Application", reverse("single-window-search-consignment-application"), "search"),
+            group("Preparation Application", [
+                leaf("Create Application", reverse("single-window-create-preparation-application"), "add"),
+                leaf("Search Application", reverse("single-window-search-preparation-application"), "search"),
+            ]),
+            group("Master Application", [
+                leaf("Create Application", reverse("single-window-create-master-application"), "add"),
+                leaf("Search Application", reverse("single-window-search-master-application"), "search"),
+            ]),
+            group("Consignment Application", [
+                leaf("Create Application", reverse("single-window-create-consignment-application"), "add"),
+                leaf("Search Application", reverse("single-window-search-consignment-application"), "search"),
+            ]),
         ]),
         section("Letter of Commitment", [
-            leaf("Create Bank Pre-Registration", reverse("single-window-create-bank-registration"), "add"),
-            leaf("Search Bank Pre-Registration", reverse("single-window-search-bank-registration"), "search"),
-            leaf("Create Letter of Commitment", reverse("single-window-create-letter-commitment"), "add"),
-            leaf("Search Letter of Commitment", reverse("single-window-search-letter-commitment"), "search"),
+            group("Bank Pre-Registration", [
+                leaf("Create Bank Pre-Registration", reverse("single-window-create-bank-registration"), "add"),
+                leaf("Search Bank Pre-Registration", reverse("single-window-search-bank-registration"), "search"),
+            ]),
+            group("Letter of Commitment", [
+                leaf("Create Letter of Commitment", reverse("single-window-create-letter-commitment"), "add"),
+                leaf("Search Letter of Commitment", reverse("single-window-search-letter-commitment"), "search"),
+            ]),
         ]),
         section("Previous Data", [
-            leaf("Search Application", previous("application"), "history"),
-            leaf("Search Exporter Registration", previous("exporter"), "history"),
-            leaf("Search Letter of Commitment", previous("letter"), "history"),
-            leaf("Search Pre Bank Registration", previous("bank"), "history"),
-            leaf("Search Opt In", previous("opt-in"), "history"),
+            group("Application Data", [leaf("Search Application", previous("application"), "history")]),
+            group("Exporter Registration Data", [leaf("Search Exporter Registration", previous("exporter"), "history")]),
+            group("Letter of Commitment Data", [leaf("Search Letter of Commitment", previous("letter"), "history")]),
+            group("Pre Bank Registration Data", [leaf("Search Pre Bank Registration", previous("bank"), "history")]),
+            group("Opt In Data", [leaf("Search Opt In", previous("opt-in"), "history")]),
         ]),
     ]
 

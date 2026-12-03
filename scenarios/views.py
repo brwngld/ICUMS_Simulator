@@ -30,6 +30,7 @@ import os
 from onboarding.services import active_enrolments, enrolment_for_request, needs_disclaimer_acceptance, programme_param
 
 from .country_codes import COUNTRY_CODES, COUNTRY_CODE_SET
+from . import simulator_session
 
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
 from .models import CUSTOMS_ZONES
@@ -222,11 +223,26 @@ def simulator_login(request):
     throttle.clear("sim-login:id", student_id)
     auth_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     request.session["simulator_user_id"] = str(user.pk)
+    simulator_session.touch(request)
     messages.success(request, "Simulator access granted.")
     next_path = _safe_simulator_next(request)
     if next_path:
         return redirect(next_path)
     return redirect("simulator-portal")
+
+
+@require_POST
+def simulator_keepalive(request):
+    """The top bar's Reset: restart the 30-minute simulator countdown.
+
+    The idle-timeout middleware has already counted this request as activity
+    (it is under /practical/); the answer is the fresh time left, or 0 when
+    the sign-in had already ended.
+    """
+    from django.http import JsonResponse
+
+    left = simulator_session.seconds_left(request)
+    return JsonResponse({"seconds_left": left or 0})
 
 
 @require_POST
@@ -358,7 +374,12 @@ def clearance_cpc_search(request):
 @simulator_access_required
 def clearance_reference_page(request, page_key):
     title = page_key.replace("-", " ").title()
-    return render_student_page(request, "scenarios/clearance_reference_page.html", {"title": title})
+    return render_student_page(request, "scenarios/clearance_reference_page.html", {
+        "title": title,
+        "clearance_fields": ["Reference No.", "Status", "Importer Code or Name", "Register Date"],
+        "clearance_statuses": ["Draft", "Submitted", "Approved"],
+        "clearance_columns": ["No.", "Reference No.", "Importer", "Status", "Register Date"],
+    })
 
 
 @simulator_access_required
@@ -907,6 +928,20 @@ def _ucr_search_queryset(request, include_demonstration=False):
         except ValueError:
             pass
     return records, searched
+
+
+@simulator_access_required
+def single_window_transfer_ucr(request):
+    """Transfer UCR: search form and list (no transfers exist between practice accounts yet)."""
+    return render_student_page(request, "scenarios/single_window_transfer_ucr.html", {
+        "status_options": SINGLE_WINDOW_REFERENCE_PAGES["transfer-ucr"]["status_options"],
+    })
+
+
+@simulator_access_required
+def single_window_received_ucr(request):
+    """Received UCR: search form and list (no transfers exist between practice accounts yet)."""
+    return render_student_page(request, "scenarios/single_window_received_ucr.html")
 
 
 @simulator_access_required

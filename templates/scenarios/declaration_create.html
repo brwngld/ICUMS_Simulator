@@ -1,12 +1,45 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %} Register Declaration: search BoE declarations and create a new one (no declaration is created yet). {% endcomment %}
 {% block title %}{{ page_title }} · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261020-6">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-<div class="cargo-content"><p class="frontend-note">Frontend-only form preview. No declaration is created or submitted.</p><section class="cargo-panel"><div class="cargo-panel-title"><h2>{{ page_title }}</h2><span class="required-note">* required</span></div><div class="summary-grid"><label>Job No.</label><input><label>BL/AWB No.</label><input><label>BoE No.</label><input><label>UCR No.</label><input><label>Importer Code</label><input><label>Exporter Code</label><input><label>Regime <span>*</span></label><input><label>User Reference No.</label><input><label>Suspending Y/N</label><div><label><input type="radio" name="suspending" checked> ALL</label> <label><input type="radio" name="suspending"> Y</label> <label><input type="radio" name="suspending"> N</label></div><label>Submission Date</label><div class="date-range"><input type="date" value="2026-08-30"><span>~</span><input type="date" value="2026-09-06"><button type="button">-1M</button><button type="button">-1W</button><button type="button">Today</button><button type="button">+1W</button></div></div><div class="cargo-actions"><button class="secondary-button" type="button">Reset</button><button class="primary-button" type="button" onclick="document.querySelector('#create-message').hidden=false">Create</button></div><p id="create-message" class="frontend-note" role="status" hidden>This is a frontend placeholder. No declaration has been created.</p><section class="cargo-panel"><div class="cargo-panel-title"><h2>Search BoE Declaration Records</h2></div><div class="cargo-table-wrap"><table><thead><tr><th>#</th><th>Job No.</th><th>BoE No.</th><th>BL/AWB No.</th><th>IMP. CODE/EXP. CODE</th><th>Regime</th><th>Status</th><th>BoE Status [CMS]</th><th>User Ref. No.</th><th>Simple Amendment</th><th>Suspending Y/N</th><th>Submission Date</th></tr></thead><tbody><tr><td class="empty-row" colspan="12">No fictional data found.</td></tr></tbody></table></div></section></div>
-</div>
-</div>
+<section class="card form-section" aria-labelledby="dc-h">
+  <h2 id="dc-h" class="form-title">{{ page_title }}</h2>
+  <form class="stack" onsubmit="return false">
+    <div class="kv">
+      <label class="kv__label" for="dc-job">Job No.</label><div class="kv__field kv__field--left"><input class="input" id="dc-job"></div>
+      <label class="kv__label" for="dc-bl">BL/AWB No.</label><div class="kv__field"><input class="input" id="dc-bl"></div>
+      <label class="kv__label" for="dc-boe">BoE No.</label><div class="kv__field kv__field--left"><input class="input" id="dc-boe"></div>
+      <label class="kv__label" for="dc-ucr">UCR No.</label><div class="kv__field"><input class="input" id="dc-ucr"></div>
+      <label class="kv__label" for="dc-imp">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="dc-imp"></div>
+      <label class="kv__label" for="dc-exp">Exporter Code</label><div class="kv__field"><input class="input" id="dc-exp"></div>
+      <label class="kv__label" for="dc-regime">Regime&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="dc-regime"></div>
+      <label class="kv__label" for="dc-ref">User Reference No.</label><div class="kv__field"><input class="input" id="dc-ref"></div>
+      <span class="kv__label" id="dc-susp-l">Suspending Y/N</span><div class="kv__field kv__field--left" role="radiogroup" aria-labelledby="dc-susp-l"><label class="checkbox"><input type="radio" name="suspending" checked>ALL</label>&#160;&#160;<label class="checkbox"><input type="radio" name="suspending">Y</label>&#160;&#160;<label class="checkbox"><input type="radio" name="suspending">N</label></div>
+      <span class="kv__label" id="dc-date-l">Submission Date</span>
+      <div class="kv__field"><div class="date-range" role="group" aria-labelledby="dc-date-l"><label class="sr-only" for="dc-from">From</label><input class="input" id="dc-from" type="date" value="2026-08-30"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="dc-to">To</label><input class="input" id="dc-to" type="date" value="2026-09-06"><div class="presets" data-press-group role="group" aria-label="Quick date ranges"><button type="button" data-press aria-pressed="false">-1M</button><button type="button" data-press aria-pressed="false">-1W</button><button type="button" data-press aria-pressed="false">Today</button><button type="button" data-press aria-pressed="false">+1W</button></div></div></div>
+    </div>
+    <div class="btn-row">
+      <button type="reset" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
+      <button type="button" class="btn btn--secondary" onclick="document.querySelector('#create-message').hidden=false"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Create</button>
+    </div>
+    <p id="create-message" class="form-status" role="status" hidden>No declaration has been created: this screen is not connected yet.</p>
+  </form>
+</section>
+<section class="card card--flush" aria-labelledby="dc-list-h">
+  <div style="padding:16px 18px 10px"><h2 id="dc-list-h" class="form-title">Search BoE Declaration Records</h2></div>
+  <div class="table-wrap"><table class="table" style="min-width:1200px"><thead><tr><th scope="col">#</th><th scope="col">Job No.</th><th scope="col">BoE No.</th><th scope="col">BL/AWB No.</th><th scope="col">IMP. CODE/EXP. CODE</th><th scope="col">Regime</th><th scope="col">Status</th><th scope="col">BoE Status [CMS]</th><th scope="col">User Ref. No.</th><th scope="col">Simple Amendment</th><th scope="col">Suspending Y/N</th><th scope="col">Submission Date</th></tr></thead><tbody><tr class="empty-row"><td colspan="12">No data found.</td></tr></tbody></table></div>
+  <div class="pager">
+    <span>Total: <strong style="color:var(--ink)" data-total>0</strong></span>
+    <div class="pager__nav" aria-label="Pages">
+      <button type="button" disabled aria-label="First page">«</button>
+      <button type="button" disabled aria-label="Previous page"><svg class="icon icon--sm"><use href="#i-chevleft"></use></svg></button>
+      <button type="button" disabled aria-label="Next page"><svg class="icon icon--sm"><use href="#i-chevright"></use></svg></button>
+      <button type="button" disabled aria-label="Last page">»</button>
+    </div>
+    <span class="row" style="gap:8px">Page 1 / 1 <select aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select></span>
+  </div>
+</section>
 {% endblock %}

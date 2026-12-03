@@ -84,7 +84,7 @@ def test_admin_portal_sidebar_shows_student_navigation_and_advanced_admin(client
     assert response.status_code == 200
     content = response.content.decode()
     assert "Advanced Admin" in content
-    assert "Simulator Sandbox" in content
+    assert "Practise in simulator" in content
     # The admin changelist navigation must not leak into the portal.
     assert "Simulator credentials" not in content
 
@@ -132,16 +132,15 @@ def test_student_sees_full_header(client, student, programme):
 
 
 def test_student_sidebar_uses_my_learning_hierarchy(client, student, programme):
-    """Student learning destinations use the agreed My Learning hierarchy."""
+    """Student learning destinations use the Clear Desk learner sidebar."""
     client.force_login(student)
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
-    assert "My Learning" in html
-    assert "Theoretical Training" in html
-    assert "Learning Roadmap" in html
-    assert "Simulator Sandbox" in html
-    assert "Theory & Practical" in html
-    assert "Assessments" in html
+    sidebar = html[html.index('class="cd cd-learner-nav"') :]
+    for label in ("Home", "Learn", "Practise in simulator", "Assessments", "Training record"):
+        assert f"{label}<" in sidebar, label
+    assert reverse("roadmap") in sidebar
+    assert reverse("simulator-portal") in sidebar
     assert "Theory builder" not in html
     assert "Practical/Theory builder" not in html
     assert "Instructor<" not in html
@@ -151,9 +150,11 @@ def test_tutor_sidebar_lists_learning_hierarchy(client, tutor, programme):
     client.force_login(tutor)
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
-    assert "My Learning" in html
-    assert "Theoretical Training" in html
-    assert "Theory & Practical" in html
+    sidebar = html[html.index('class="cd cd-learner-nav"') :]
+    assert "Learn<" in sidebar
+    assert "Practise in simulator<" in sidebar
+    # Tutors have instructor access, so their tools follow the learner items.
+    assert "Theory &amp; Practical builder" in sidebar
 
 
 def test_student_cannot_reach_admin_changelist(client, student):

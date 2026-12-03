@@ -3,6 +3,8 @@
    Breakpoints: 768px (tablet), 1024px (desktop, sidebar becomes static). */
 
 *, *::before, *::after { box-sizing: border-box; }
+/* `hidden` always hides, even on components that set their own display (.kv, .lookup, .btn). */
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;

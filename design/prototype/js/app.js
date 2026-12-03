@@ -9,6 +9,9 @@
    - [data-demo-min]: minimises the demo panel. */
 (function () {
   "use strict";
+  // One copy per page: a second include would bind every toggle twice.
+  if (window.__clearDesk) return;
+  window.__clearDesk = true;
 
   var ICONS = {
     home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',

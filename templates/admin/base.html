@@ -11,6 +11,13 @@ neutral font colours, with unfold's own hover/active backgrounds.
 
 {% block extrastyle %}
   {{ block.super }}
+  {% load static %}
+  {% if request.path|slice:":7" != "/admin/" %}
+  {# Clear Desk (design/prototype): the learner/instructor sidebar, header tools and page content. #}
+  <link rel="stylesheet" href="{% static 'css/clear-desk.css' %}?v=20261203-2">
+  <link rel="stylesheet" href="{% static 'css/clear-desk-app.css' %}?v=20261203-2">
+  <script src="{% static 'js/clear-desk.js' %}?v=20261203-2" defer></script>
+  {% endif %}
   <style>
     #nav-sidebar :is(h2, h3) {
       font-size: var(--text-sm);
@@ -18,17 +25,17 @@ neutral font colours, with unfold's own hover/active backgrounds.
       letter-spacing: normal;
       color: var(--color-font-default-light);
     }
-    #nav-sidebar a,
-    #nav-sidebar a:hover,
-    #nav-sidebar a.active {
+    #nav-sidebar a:not(.cd *),
+    #nav-sidebar a:not(.cd *):hover,
+    #nav-sidebar a.active:not(.cd *) {
       color: var(--color-font-default-light);
     }
     html.dark #nav-sidebar :is(h2, h3) {
       color: var(--color-font-default-dark);
     }
-    html.dark #nav-sidebar a,
-    html.dark #nav-sidebar a:hover,
-    html.dark #nav-sidebar a.active {
+    html.dark #nav-sidebar a:not(.cd *),
+    html.dark #nav-sidebar a:not(.cd *):hover,
+    html.dark #nav-sidebar a.active:not(.cd *) {
       color: var(--color-font-default-dark);
     }
     /* The brand square's gear is white by design (unfold's text-white on

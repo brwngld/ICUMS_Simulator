@@ -1,30 +1,54 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %}
+Single Window › Create UCR — Clear Desk (design/prototype/simulator-ucr.html).
+The form is scenarios/_ucr_form.html; ucr-create.js saves, submits and fills the lookups.
+{% endcomment %}
 {% block title %}Create UCR · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261020-6">
-  <link rel="stylesheet" href="{% static 'css/ucr-create.css' %}?v=20261021-2">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
+{% include 'scenarios/_ucr_form.html' with ucr_mode='create' %}
+<p id="ucr-status" role="status" class="form-status" hidden></p>
+<div class="form-actions">
+  <a class="btn btn--secondary" href="{% url 'single-window-search-ucr' %}"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</a>
+  <button class="btn btn--secondary" id="ucr-save" type="button"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Save</button>
+  <button class="btn btn--secondary" id="ucr-submit" type="button" disabled><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button>
+</div>
 
-      
-      <div class="cargo-content">
-        {% include 'scenarios/_ucr_form.html' with ucr_mode='create' %}
-        <div class="cargo-actions"><a class="secondary-button" href="{% url 'single-window-search-ucr' %}"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</a><button class="primary-button" id="ucr-save" type="button"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Save</button><button class="primary-button" id="ucr-submit" type="button" disabled><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button></div>
-        <p id="ucr-status" role="status" class="dialog-help" hidden></p>
-      </div>
-</div>
-</div>
-  {% include 'scenarios/_document_code_dialog.html' %}
-  <dialog id="ucr-party-dialog" class="code-dialog" aria-labelledby="ucr-party-title"><div class="code-dialog-card"><header><h2 id="ucr-party-title">ICUMS training directory</h2><button id="ucr-party-close" type="button" aria-label="Close party search">×</button></header><div class="cargo-table-wrap"><table><thead><tr><th>Select</th><th>TIN</th><th>Description</th><th>Name</th></tr></thead><tbody id="ucr-party-results"></tbody></table></div><div class="dialog-actions"><button class="primary-button" id="ucr-party-choose" type="button">Choose</button></div></div></dialog>
-  <dialog id="ucr-lookup-error" class="code-dialog" aria-labelledby="ucr-lookup-error-title"><div class="code-dialog-card"><header><h2 id="ucr-lookup-error-title">TIN / NID search</h2><button id="ucr-error-close" type="button" aria-label="Close error">×</button></header><p id="ucr-error-message" class="ucr-error-message"></p><div class="dialog-actions"><button class="primary-button" id="ucr-error-ok" type="button">OK</button></div></div></dialog>
-  <dialog id="ucr-country-dialog" class="code-dialog" aria-labelledby="ucr-country-title"><div class="code-dialog-card"><header><h2 id="ucr-country-title">Common Code · Country</h2><button id="ucr-country-close" type="button" aria-label="Close country search">×</button></header><p class="code-dialog-help">Click a row to select the country code and populate the form.</p><table class="ucr-view-table boe-box-grid"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody><tr><th>Code</th><td><input class="boe-field" id="ucr-country-filter-code" maxlength="2"></td><th>Code Name</th><td><input class="boe-field" id="ucr-country-filter-name"></td></tr></tbody></table><div class="cargo-actions"><button class="primary-button" id="ucr-country-filter-submit" type="button">{% include "components/icon.html" with name="search" %} Search</button></div><div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>Code</th><th>Code Name</th><th>Code Description</th></tr></thead><tbody id="ucr-country-results"></tbody></table></div><div class="code-pagination ucr-country-footer" id="ucr-country-pagination"></div></div></dialog>
-  <script>window.ucrStakeholderLookupUrl = "{% url 'ucr-stakeholder-lookup' %}"; window.ucrProviderLookupUrl = "{% url 'ucr-service-provider-lookup' %}"; window.ucrSaveUrl = "{% url 'ucr-save' %}"; window.ucrSubmitUrl = "{% url 'ucr-submit' %}"; window.ucrCsrfToken = "{{ csrf_token }}";</script>
-  <script src="{% static 'js/ucr-country-codes.js' %}?v=20260918-2" defer></script>
-  <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
-  {{ initial_ucr|json_script:"ucr-initial-draft" }}
-  <script>window.ucrInitialDraft = JSON.parse(document.querySelector('#ucr-initial-draft').textContent);</script>
-  <script src="{% static 'js/ucr-create.js' %}?v=20261010-1" defer></script>
-  <script src="{% static 'js/ucr-document-codes.js' %}?v=20261010-1" defer></script>
+{% include 'scenarios/_document_code_dialog.html' %}
+<dialog id="ucr-party-dialog" class="dialog" aria-labelledby="ucr-party-title">
+  <div class="dialog__card">
+    <div class="dialog__head"><h2 id="ucr-party-title" class="form-title">ICUMS training directory</h2><button class="icon-btn" id="ucr-party-close" type="button" aria-label="Close party search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">Select</th><th scope="col">TIN</th><th scope="col">Description</th><th scope="col">Name</th></tr></thead><tbody id="ucr-party-results"></tbody></table></div>
+    <div class="dialog__actions"><button class="btn btn--primary" id="ucr-party-choose" type="button">Choose</button></div>
+  </div>
+</dialog>
+<dialog id="ucr-lookup-error" class="dialog" aria-labelledby="ucr-lookup-error-title" style="width:min(440px, calc(100vw - 24px))">
+  <div class="dialog__card">
+    <div class="dialog__head"><h2 id="ucr-lookup-error-title" class="form-title">TIN / NID search</h2><button class="icon-btn" id="ucr-error-close" type="button" aria-label="Close error"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <p id="ucr-error-message" class="small"></p>
+    <div class="dialog__actions"><button class="btn btn--primary" id="ucr-error-ok" type="button">OK</button></div>
+  </div>
+</dialog>
+<dialog id="ucr-country-dialog" class="dialog" aria-labelledby="ucr-country-title">
+  <div class="dialog__card">
+    <div class="dialog__head"><h2 id="ucr-country-title" class="form-title">Common Code · Country</h2><button class="icon-btn" id="ucr-country-close" type="button" aria-label="Close country search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <p class="dialog__help">Click a row to select the country code and fill the form.</p>
+    <div class="kv">
+      <label class="kv__label" for="ucr-country-filter-code">Code</label><div class="kv__field kv__field--left"><input class="input" id="ucr-country-filter-code" maxlength="2"></div>
+      <label class="kv__label" for="ucr-country-filter-name">Code Name</label><div class="kv__field"><input class="input" id="ucr-country-filter-name"></div>
+    </div>
+    <div class="dialog__actions"><button class="btn btn--secondary" id="ucr-country-filter-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+    <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">No.</th><th scope="col">Code</th><th scope="col">Code Name</th><th scope="col">Code Description</th></tr></thead><tbody id="ucr-country-results"></tbody></table></div>
+    <div class="dialog-footer" id="ucr-country-pagination"></div>
+  </div>
+</dialog>
+<script>window.ucrStakeholderLookupUrl = "{% url 'ucr-stakeholder-lookup' %}"; window.ucrProviderLookupUrl = "{% url 'ucr-service-provider-lookup' %}"; window.ucrSaveUrl = "{% url 'ucr-save' %}"; window.ucrSubmitUrl = "{% url 'ucr-submit' %}"; window.ucrCsrfToken = "{{ csrf_token }}";</script>
+<script src="{% static 'js/ucr-country-codes.js' %}?v=20260918-2" defer></script>
+<script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
+{{ initial_ucr|json_script:"ucr-initial-draft" }}
+<script>window.ucrInitialDraft = JSON.parse(document.querySelector('#ucr-initial-draft').textContent);</script>
+<script src="{% static 'js/ucr-create.js' %}?v=20261203-1" defer></script>
+<script src="{% static 'js/ucr-document-codes.js' %}?v=20261203-1" defer></script>
 {% endblock %}
