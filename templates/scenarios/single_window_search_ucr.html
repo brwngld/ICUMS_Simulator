@@ -1,34 +1,54 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %}
+Single Window › Search UCR — Clear Desk markup (design/prototype/simulator-ucr-search.html).
+The form, field names and ids, and row actions are unchanged.
+{% endcomment %}
 {% block title %}Search UCR · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261010-3">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-
-    
-    <div class="cargo-content">
-      <section class="cargo-panel" aria-labelledby="ucr-search-title">
-        <div class="cargo-panel-title"><h2 id="ucr-search-title">Search Unique Consignment Ref.</h2></div>
-        <form id="ucr-search-form" method="get">
-        <div class="declaration-search-grid">
-          <label for="ucr-number">UCR No. or Temp. No.</label><input id="ucr-number" name="number" value="{{ filters.number|default:'' }}">
-          <label for="ucr-regime">Regime Type</label><select id="ucr-regime" name="regime"><option value="">-- Select One --</option><option value="EX" {% if filters.regime == 'EX' %}selected{% endif %}>EX, Export</option><option value="FI" {% if filters.regime == 'FI' %}selected{% endif %}>FI, Free Zones - Inbound</option><option value="FO" {% if filters.regime == 'FO' %}selected{% endif %}>FO, Free Zones - Outbound</option><option value="IM" {% if filters.regime == 'IM' %}selected{% endif %}>IM, Import</option><option value="TN" {% if filters.regime == 'TN' %}selected{% endif %}>TN, Transhipment</option><option value="TR" {% if filters.regime == 'TR' %}selected{% endif %}>TR, Transit</option></select>
-          <label for="ucr-exporter">Exporter Code or Name</label><input id="ucr-exporter" name="exporter" value="{{ filters.exporter|default:'' }}">
-          <label for="ucr-importer">Importer Code or Name</label><input id="ucr-importer" name="importer" value="{{ filters.importer|default:'' }}">
-          <label for="ucr-reference">User Reference No.</label><input id="ucr-reference" name="reference" value="{{ filters.reference|default:'' }}">
-          <label for="ucr-status">Status</label><select id="ucr-status" name="status"><option value="">-- Select One --</option><option value="submitted" {% if filters.status == 'submitted' %}selected{% endif %}>AP, Approval</option><option value="draft" {% if filters.status == 'draft' %}selected{% endif %}>DR, Draft</option></select>
-          <label for="ucr-date-from">Creation Date</label><div class="date-range"><input id="ucr-date-from" name="date_from" type="date" value="{{ filters.date_from|default:'' }}"><span>~</span><input id="ucr-date-to" name="date_to" type="date" value="{{ filters.date_to|default:'' }}"><button type="button" data-date-range="reset">R</button><button type="button" data-date-range="month">-1M</button><button type="button" data-date-range="week">-1W</button><button type="button" data-date-range="today">Today</button><button type="button" data-date-range="next-week">+1W</button></div>
+<section class="card form-section" aria-labelledby="ucr-search-title">
+  <h2 id="ucr-search-title" class="form-title">Search Unique Consignment Ref.</h2>
+  <form id="ucr-search-form" class="stack" method="get">
+    <div class="kv">
+      <label class="kv__label" for="ucr-number">UCR No. or Temp. No.</label><div class="kv__field kv__field--left"><input class="input" id="ucr-number" name="number" value="{{ filters.number|default:'' }}"></div>
+      <label class="kv__label" for="ucr-regime">Regime Type</label><div class="kv__field"><select class="select" id="ucr-regime" name="regime"><option value="">-- Select One --</option><option value="EX" {% if filters.regime == 'EX' %}selected{% endif %}>EX, Export</option><option value="FI" {% if filters.regime == 'FI' %}selected{% endif %}>FI, Free Zones - Inbound</option><option value="FO" {% if filters.regime == 'FO' %}selected{% endif %}>FO, Free Zones - Outbound</option><option value="IM" {% if filters.regime == 'IM' %}selected{% endif %}>IM, Import</option><option value="TN" {% if filters.regime == 'TN' %}selected{% endif %}>TN, Transhipment</option><option value="TR" {% if filters.regime == 'TR' %}selected{% endif %}>TR, Transit</option></select></div>
+      <label class="kv__label" for="ucr-exporter">Exporter Code or Name</label><div class="kv__field kv__field--left"><input class="input" id="ucr-exporter" name="exporter" value="{{ filters.exporter|default:'' }}"></div>
+      <label class="kv__label" for="ucr-importer">Importer Code or Name</label><div class="kv__field"><input class="input" id="ucr-importer" name="importer" value="{{ filters.importer|default:'' }}"></div>
+      <label class="kv__label" for="ucr-reference">User Reference No.</label><div class="kv__field kv__field--left"><input class="input" id="ucr-reference" name="reference" value="{{ filters.reference|default:'' }}"></div>
+      <label class="kv__label" for="ucr-status">Status</label><div class="kv__field"><select class="select" id="ucr-status" name="status"><option value="">-- Select One --</option><option value="submitted" {% if filters.status == 'submitted' %}selected{% endif %}>AP, Approval</option><option value="draft" {% if filters.status == 'draft' %}selected{% endif %}>DR, Draft</option></select></div>
+      <span class="kv__label" id="lbl-creation-date">Creation Date</span>
+      <div class="kv__field kv__field--wide">
+        <div class="date-range" role="group" aria-labelledby="lbl-creation-date">
+          <label class="sr-only" for="ucr-date-from">From</label><input class="input" id="ucr-date-from" name="date_from" type="date" value="{{ filters.date_from|default:'' }}">
+          <span aria-hidden="true" class="muted">~</span>
+          <label class="sr-only" for="ucr-date-to">To</label><input class="input" id="ucr-date-to" name="date_to" type="date" value="{{ filters.date_to|default:'' }}">
+          <div class="presets" role="group" aria-label="Quick date ranges">
+            <button type="button" data-date-range="reset" title="Reset dates">R</button>
+            <button type="button" data-date-range="month" title="Last month">-1M</button>
+            <button type="button" data-date-range="week" title="Last week">-1W</button>
+            <button type="button" data-date-range="today" title="Today">Today</button>
+            <button type="button" data-date-range="next-week" title="Next week">+1W</button>
+          </div>
         </div>
-        <div class="cargo-actions"><a class="secondary-button" id="ucr-reset" href="{% url 'single-window-search-ucr' %}">Reset</a><button class="primary-button" id="ucr-search" type="submit">Search</button></div></form>
-      </section>
-      <section class="cargo-panel" aria-labelledby="ucr-results-title">
-        <div class="cargo-panel-title"><h2 id="ucr-results-title">Unique Consignment Ref.</h2></div>
-        <div class="cargo-table-wrap"><table class="ucr-search-table"><thead><tr><th>UCR No. / Temp. No.</th><th>Regime Type</th><th>Exporter</th><th>Importer</th><th>User Reference No.</th><th>Creation Date</th><th>Status</th><th>Clone UCR</th><th>Amend</th></tr></thead><tbody id="ucr-results">{% for record in records %}<tr><td class="cell-center"><a class="ucr-result-link" {% if record.status == 'draft' %}href="{% url 'single-window-create-ucr' %}?draft={{ record.pk }}"{% else %}href="{% url 'ucr-detail' record.pk %}"{% endif %}>{{ record.ucr_no|default:record.temp_no }}</a></td><td class="cell-center">{% if record.regime == 'EX' %}Export{% elif record.regime == 'IM' %}Import{% elif record.regime == 'TN' %}Transhipment{% elif record.regime == 'TR' %}Transit{% elif record.regime == 'FI' %}Free Zones - Inbound{% else %}Free Zones - Outbound{% endif %}</td><td class="cell-left">{% if record.exporter_identity and record.exporter_name and record.exporter_identity != record.exporter_name %}{{ record.exporter_identity }}, {{ record.exporter_name }}{% else %}{{ record.exporter_name|default:record.exporter_identity }}{% endif %}</td><td class="cell-left">{% if record.importer_identity and record.importer_name and record.importer_identity != record.importer_name %}{{ record.importer_identity }}, {{ record.importer_name }}{% else %}{{ record.importer_name|default:record.importer_identity }}{% endif %}</td><td class="cell-left">{{ record.user_reference }}</td><td class="cell-center">{{ record.created_at|date:'Y-m-d' }}</td><td class="cell-center">{{ record.get_status_display }}{% if record.derivation == 'amend' %} · Amendment{% endif %}</td><td>{% if not review_mode %}<form method="post" action="{% url 'ucr-clone' record.pk %}">{% csrf_token %}<button class="ucr-row-action" type="submit">Clone</button></form>{% else %}—{% endif %}</td><td>{% if record.status == 'submitted' %}{% if not review_mode %}<a class="ucr-row-action ucr-row-action-amend" href="{% url 'ucr-amend' record.pk %}">Amend</a>{% else %}—{% endif %}{% else %}<a class="ucr-row-action" href="{% url 'single-window-create-ucr' %}?draft={{ record.pk }}">Edit</a>{% endif %}</td></tr>{% empty %}<tr class="ucr-empty"><td class="empty-row" colspan="9">No data found.</td></tr>{% endfor %}</tbody></table></div>
-      </section>
+      </div>
     </div>
-</div>
-</div>
+    <div class="btn-row">
+      <a class="btn btn--secondary" id="ucr-reset" href="{% url 'single-window-search-ucr' %}"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</a>
+      <button class="btn btn--secondary" id="ucr-search" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    </div>
+  </form>
+</section>
+
+<section class="card card--flush" aria-labelledby="ucr-results-title">
+  <div style="padding:16px 18px 10px"><h2 id="ucr-results-title" class="form-title">Unique Consignment Ref.</h2></div>
+  <div class="table-wrap">
+    <table class="table ucr-search-table" style="min-width:980px">
+      <thead><tr><th scope="col">UCR No. / Temp. No.</th><th scope="col">Regime Type</th><th scope="col">Exporter</th><th scope="col">Importer</th><th scope="col">User Reference No.</th><th scope="col">Creation Date</th><th scope="col">Status</th><th scope="col">Clone UCR</th><th scope="col">Amend</th></tr></thead>
+      <tbody id="ucr-results">{% for record in records %}<tr><td class="nowrap"><a class="ucr-result-link" {% if record.status == 'draft' %}href="{% url 'single-window-create-ucr' %}?draft={{ record.pk }}"{% else %}href="{% url 'ucr-detail' record.pk %}"{% endif %}>{{ record.ucr_no|default:record.temp_no }}</a></td><td>{% if record.regime == 'EX' %}Export{% elif record.regime == 'IM' %}Import{% elif record.regime == 'TN' %}Transhipment{% elif record.regime == 'TR' %}Transit{% elif record.regime == 'FI' %}Free Zones - Inbound{% else %}Free Zones - Outbound{% endif %}</td><td>{% if record.exporter_identity and record.exporter_name and record.exporter_identity != record.exporter_name %}{{ record.exporter_identity }}, {{ record.exporter_name }}{% else %}{{ record.exporter_name|default:record.exporter_identity }}{% endif %}</td><td>{% if record.importer_identity and record.importer_name and record.importer_identity != record.importer_name %}{{ record.importer_identity }}, {{ record.importer_name }}{% else %}{{ record.importer_name|default:record.importer_identity }}{% endif %}</td><td>{{ record.user_reference }}</td><td class="nowrap">{{ record.created_at|date:'Y-m-d' }}</td><td>{{ record.get_status_display }}{% if record.derivation == 'amend' %} · Amendment{% endif %}</td><td>{% if not review_mode %}<form method="post" action="{% url 'ucr-clone' record.pk %}">{% csrf_token %}<button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" type="submit">Clone</button></form>{% else %}—{% endif %}</td><td>{% if record.status == 'submitted' %}{% if not review_mode %}<a class="btn btn--secondary ucr-row-action ucr-row-action-amend" style="min-height:32px;padding:0 12px;font-size:13px" href="{% url 'ucr-amend' record.pk %}">Amend</a>{% else %}—{% endif %}{% else %}<a class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" href="{% url 'single-window-create-ucr' %}?draft={{ record.pk }}">Edit</a>{% endif %}</td></tr>{% empty %}<tr class="ucr-empty empty-row"><td colspan="9">No data found.</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
 <script src="{% static 'js/ucr-search.js' %}?v=20260918-2"></script>
 {% endblock %}

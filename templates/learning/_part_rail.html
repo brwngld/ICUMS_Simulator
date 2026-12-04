@@ -1,0 +1,6 @@
+{% if parts.paged %}
+<nav class="cd-parts" aria-label="{{ unit }} navigation">
+  <div class="cd-parts__count"><span class="small" style="font-weight:600">{{ unit }} {{ parts.index }} of {{ parts.total }}</span><span class="progress progress--thin" aria-hidden="true"><span style="width: {{ parts.percentage }}%"></span></span></div>
+  <span class="row">{% if prev_part_url %}<a class="btn btn--quiet btn--sm" href="{{ prev_part_url }}">← Previous</a>{% endif %}{% if next_part_url %}<a class="btn btn--secondary btn--sm" href="{{ next_part_url }}">Next →</a>{% endif %}</span>
+</nav>
+{% endif %}

@@ -1,0 +1,40 @@
+# Clear Desk prototype
+
+Working HTML/CSS/JS for the UI redesign, converted from the two design canvases
+(app screens and simulator screens). It is **not** part of the Django app:
+nothing in `templates/` or `static/` uses it, and the theme/copy lock in
+`AGENTS.md` still applies until each screen is approved and moved over.
+
+## Open it
+
+Double-click `index.html` — no server, no build. (Fonts load from Google Fonts
+when online; offline it falls back to the system font.)
+
+## Layout
+
+| Path | What |
+|---|---|
+| `css/tokens.css` | Every colour, radius and type size. Change a token, every screen follows. |
+| `css/app.css` | Shell (Unfold-style sidebar + header) and shared components. |
+| `css/pages.css` | Per-screen arrangement only. |
+| `js/app.js` | Icon sprite, sidebar collapse/drawer, account menu, tabs, prototype state switches. |
+| `*.html` | One responsive page per screen. |
+
+Breakpoints: base = phone, `768px` = tablet, `1024px` = desktop (sidebar
+becomes static and collapsible; below it the same sidebar is a drawer).
+
+## Screen status (2026-12-02)
+
+| Screen | Status |
+|---|---|
+| Student dashboard | Approved |
+| Lesson workspace | Partly approved — simulator pane needs the full UCR form |
+| Simulator portal | In review |
+| Instructor dashboard, Create UCR, Foundations | Draft |
+
+## States
+
+Pages with states have a small "Prototype" panel bottom-right:
+simulator access (not issued / expiring / expired / active) on the dashboard;
+simulator sign-in (signed out / signing in / signed in) and service provider
+(assigned / not assigned) on the portal. These panels are prototype-only.

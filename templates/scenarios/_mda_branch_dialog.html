@@ -1,9 +1,14 @@
-<dialog id="mda-branch-dialog" class="code-dialog" aria-labelledby="mda-branch-title">
-  <form method="dialog" class="code-dialog-card">
-    <header><h2 id="mda-branch-title">Common Code</h2><button type="submit" aria-label="Close MDA Branch popup">×</button></header>
-    <div class="code-search"><label>Code <input id="mda-code-filter"></label><label>Code Name <input id="mda-name-filter"></label><button id="filter-mda-codes" type="button">Search</button></div>
-    <div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>Code</th><th>Code Name</th><th>Code Description</th></tr></thead><tbody id="mda-code-list"></tbody></table></div>
-    <div class="code-pagination" id="mda-code-pagination" aria-label="MDA Branch pages"></div>
-    <p class="dialog-help">Select a row to place its office code and name in MDA Branch.</p>
+{% comment %} MDA Branch (GFZA terminal / company) lookup — approved dialog design; opt-in-out-branches.js fills and pages it. {% endcomment %}
+<dialog id="mda-branch-dialog" class="dialog" aria-labelledby="mda-branch-title">
+  <form method="dialog" class="dialog__card">
+    <div class="dialog__head"><h2 id="mda-branch-title" class="form-title">Common Code</h2><button class="icon-btn" type="submit" aria-label="Close MDA Branch popup"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv">
+      <label class="kv__label" for="mda-code-filter">Code</label><div class="kv__field kv__field--left"><input class="input" id="mda-code-filter"></div>
+      <label class="kv__label" for="mda-name-filter">Code Name</label><div class="kv__field"><input class="input" id="mda-name-filter"></div>
+    </div>
+    <div class="dialog__actions"><button class="btn btn--secondary" id="filter-mda-codes" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+    <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">No.</th><th scope="col">Code</th><th scope="col">Code Name</th><th scope="col">Code Description</th></tr></thead><tbody id="mda-code-list"></tbody></table></div>
+    <div class="dialog-footer" id="mda-code-pagination" aria-label="MDA Branch pages"></div>
+    <p class="dialog__help">Select a row to place its office code and name in MDA Branch.</p>
   </form>
 </dialog>

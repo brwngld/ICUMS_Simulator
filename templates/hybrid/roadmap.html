@@ -1,0 +1,199 @@
+{% extends "core/base_student.html" %}
+{% load static %}
+{% comment %}
+The Theory & Practical student learning portal, rendering the approved
+Course Overview design (the theory roadmap's own template and stylesheet)
+over the hybrid curriculum: Programme → Course → Module → Lesson, with the
+learner's real attempt states for progress, completion and availability.
+No alternative or simplified design is introduced here — the components,
+classes and behaviour are the approved ones; only the data and the lesson
+links are hybrid's.
+{% endcomment %}
+{% block title %}Course Overview · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Course Overview{% endblock %}
+{% block content %}
+<div class="cd cd-page cd-course">
+<main class="cd-page-body">
+{% for item in course_updates %}
+<section class="card stack tp-update" role="status" aria-labelledby="update-{{ item.notice.pk }}-h">
+  <div class="tp-update__head">
+    <div class="stack" style="gap:2px">
+      <h2 class="h3" id="update-{{ item.notice.pk }}-h">{{ item.course.title }} was updated</h2>
+      <p class="small muted" style="margin:0">Your instructor changed the course on {{ item.published_at|date:"j M Y" }}. Your progress and marks are kept.</p>
+    </div>
+    <form method="post" action="{% url 'hybrid-update-seen' item.notice.pk %}">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">Got it</button></form>
+  </div>
+  <ul class="tp-change-list">
+    {% for change in item.changes %}
+      <li>
+        <span class="tp-type{% if change.kind == 'final' %} tp-type--assess{% endif %}" aria-hidden="true"><svg class="icon"><use href="{% if change.kind == 'final' %}#i-award{% else %}#i-book{% endif %}"></use></svg></span>
+        <span class="tp-course__body">
+          {% if change.kind == "final" %}<a class="tp-course__link" href="{% url 'hybrid-final' change.id %}">{{ change.title }}</a>{% else %}<a class="tp-course__link" href="{% url 'hybrid-workspace' change.id %}">{{ change.title }}</a>{% endif %}
+          <small>{{ change.where }}</small>
+        </span>
+        <span class="pill {% if change.change == 'new' %}pill--brand{% else %}pill--warn{% endif %}">{% if change.change == "new" %}New{% elif change.redo %}Updated · you can redo it{% else %}Updated{% endif %}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+<section class="card card--pad-lg hero" aria-labelledby="hyb-course-h">
+  {% include "components/cover_image.html" with cover=programme.cover_image css_class="cd-course__cover" alt=programme.name|add:" course illustration" %}
+  <div class="hero__body stack">
+    <p class="eyebrow eyebrow--brand">Theory &amp; Practical</p>
+    <h1 id="hyb-course-h" class="h1">{{ programme.name }}</h1>
+    <p class="muted">{{ programme.description|default:"Learn the procedure in the reading pane, then perform it in the live ICUMS simulator — your own records are what count." }}</p>
+    <div class="row row--wrap" aria-label="Programme information">
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-layers"></use></svg>{{ module_total }} module{{ module_total|pluralize }}</span>
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-book"></use></svg>{{ lesson_total }} lesson{{ lesson_total|pluralize }}</span>
+      <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>Self-paced</span>
+    </div>
+    {% if next_final %}<div><a class="btn btn--primary btn--lg" href="{% url 'hybrid-final' next_final.final.pk %}">Take the {{ next_final.label|lower }}</a></div>{% elif next_state %}<div><a class="btn btn--primary btn--lg" href="{% url 'hybrid-workspace' next_state.lesson.pk %}">Continue learning</a></div>{% endif %}
+  </div>
+  <div class="hero__ring">
+    <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="Programme progress {{ course_percentage }} percent">
+      <circle cx="66" cy="66" r="56" fill="none" stroke="#E2E8F0" stroke-width="12"></circle>
+      <circle cx="66" cy="66" r="56" fill="none" stroke="#4338CA" stroke-width="12" stroke-linecap="round" stroke-dasharray="{% widthratio course_percentage 100 352 %} 352" transform="rotate(-90 66 66)"></circle>
+      <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0F172A">{{ course_percentage }}%</text>
+      <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#475569">programme</text>
+    </svg>
+    <span><strong>Programme progress</strong><br><span class="small muted">{{ lesson_counts.completed }} of {{ total }} lessons completed</span></span>
+  </div>
+</section>
+
+<div class="split split--main-aside">
+<div class="stack">
+  <section class="card card--flush">
+    <nav class="tabs" aria-label="Programme sections" role="tablist">
+      <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="course-panel-overview" id="course-tab-overview" data-course-tab="overview">Overview</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel-structure" id="course-tab-structure" data-course-tab="structure" tabindex="-1">Course structure</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel-workflows" id="course-tab-workflows" data-course-tab="workflows" tabindex="-1">Practical workflows</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="course-panel-next" id="course-tab-next" data-course-tab="next" tabindex="-1">Next steps</button>
+    </nav>
+
+    <section class="cd-tab-panel stack" id="course-panel-overview" role="tabpanel" aria-labelledby="course-tab-overview" data-course-panel="overview">
+      <div class="cd-feature-grid">
+        <article class="cd-feature"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-flag"></use></svg></span><div><h2 class="h3">What you&rsquo;ll learn</h2><p class="small muted">{{ programme.overview_summary|default:"Register and clear import consignments by performing the real procedure in the ICUMS training simulator." }}</p></div></article>
+        <article class="cd-feature"><span class="tile-icon tile-icon--rose"><svg class="icon"><use href="#i-user"></use></svg></span><div><h2 class="h3">Who is this for?</h2><p class="small muted">{{ programme.target_audience|default:"Customs practitioners, clearing agents, importers, exporters and learners preparing for simulator practice." }}</p></div></article>
+        <article class="cd-feature"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-star"></use></svg></span><div><h2 class="h3">Skills you&rsquo;ll build</h2><ul class="cd-bullets small muted"><li>Follow a guided procedure in the live simulator</li><li>Create and submit real training records</li><li>Verify your own work against the procedure</li></ul></div></article>
+        <article class="cd-feature"><span class="tile-icon tile-icon--warn"><svg class="icon"><use href="#i-list"></use></svg></span><div><h2 class="h3">How you&rsquo;ll learn</h2><ul class="cd-bullets small muted"><li>Read each lesson&rsquo;s short theory panel</li><li>Follow the steps beside the live simulator</li><li>Check your work against your own records</li><li>Repeat any practical lesson to practise again</li></ul></div></article>
+      </div>
+      {% if courses %}
+        <div class="row row--between row--wrap"><div><h2 class="h2">Your courses</h2><p class="small muted">Complete the courses in their required learning order.</p></div><button type="button" class="btn btn--secondary" data-open-tab="structure">View full roadmap</button></div>
+        <ul class="list-plain cd-rows">
+          {% for row in courses %}<li><div class="cd-module-row"><span class="num-badge">{{ forloop.counter }}</span><span style="flex:1;min-width:0"><strong class="small">{{ row.course.title }}</strong><br><span class="tiny muted">{{ row.modules|length }} module{{ row.modules|length|pluralize }} · {{ row.lesson_count }} lesson{{ row.lesson_count|pluralize }}</span></span><span class="cd-row-progress"><span class="progress progress--thin"><span style="width:{% widthratio row.completed_count row.lesson_count|default:1 100 %}%"></span></span><span class="tiny muted">{{ row.completed_count }} of {{ row.lesson_count }} completed</span></span></div></li>{% endfor %}
+        </ul>
+      {% endif %}
+    </section>
+
+    <section class="cd-tab-panel stack" id="course-panel-structure" role="tabpanel" aria-labelledby="course-tab-structure" data-course-panel="structure" hidden>
+      <div class="row row--between row--wrap"><div><h2 class="h2">Your learning roadmap</h2><p class="small muted">Follow the courses, modules and lessons in their required order.</p></div><button type="button" class="btn btn--secondary" data-expand-modules>Expand all</button></div>
+      <p class="row row--wrap small muted"><strong class="c-brand">{{ module_total }} module{{ module_total|pluralize }}</strong><span>· {{ lesson_total }} lesson{{ lesson_total|pluralize }}</span></p>
+      <div class="stack" aria-label="Courses and modules">
+        {% for row in courses %}
+          <details class="course-module cd-module"{% if next_state and next_state.course.pk == row.course.pk %} open{% endif %}>
+            <summary>
+              <span class="num-badge num-badge--brand">{{ forloop.counter }}</span>
+              <span class="cd-module__title"><strong>{{ row.course.title }}</strong><span class="tiny muted">{{ row.course.description|default:"Practical training in the ICUMS simulator." }}</span></span>
+              <span class="tiny muted nowrap">{{ row.modules|length }} module{{ row.modules|length|pluralize }}</span>
+              <span class="cd-row-progress"><span class="progress progress--thin"><span style="width:{% widthratio row.completed_count row.lesson_count|default:1 100 %}%"></span></span><span class="tiny muted">{{ row.completed_count }} of {{ row.lesson_count }} lessons</span></span>
+              <svg class="icon icon--sm c-subtle cd-module__chev"><use href="#i-chevdown"></use></svg>
+            </summary>
+            <div class="stack" style="padding:12px 14px;gap:10px">
+              {% for module_row in row.modules %}
+                <details class="course-module cd-module"{% if next_state and next_state.module.pk == module_row.module.pk %} open{% endif %}>
+                  <summary>
+                    <span class="num-badge">{{ forloop.parentloop.counter }}.{{ forloop.counter }}</span>
+                    <span class="cd-module__title"><strong>{{ module_row.module.title }}</strong><span class="tiny muted">{{ module_row.module.description|default:"Guided practical training." }}</span></span>
+                    <span class="tiny muted nowrap">{{ module_row.lesson_count }} lesson{{ module_row.lesson_count|pluralize }}</span>
+                    <span class="cd-row-progress"><span class="progress progress--thin"><span style="width:{% widthratio module_row.completed_count module_row.lesson_count|default:1 100 %}%"></span></span><span class="tiny muted">{{ module_row.completed_count }} of {{ module_row.lesson_count }} completed</span></span>
+                    <svg class="icon icon--sm c-subtle cd-module__chev"><use href="#i-chevdown"></use></svg>
+                  </summary>
+                  <ul class="list-plain cd-lessons">
+                    {% for state in module_row.lessons %}
+                      {% if state.unlocked %}
+                        <li><a class="cd-lesson{% if state.complete %} is-done{% elif next_state and next_state.lesson.pk == state.lesson.pk %} is-now{% endif %}" href="{% url 'hybrid-workspace' state.lesson.pk %}"><span class="cd-lesson__state" aria-hidden="true">{% if state.complete %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><strong>{{ forloop.counter }}. {{ state.lesson.title }}</strong><span class="tiny muted">{{ state.lesson.summary }}</span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>
+                      {% else %}
+                        <li><span class="cd-lesson is-locked"><span class="cd-lesson__state" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-lock"></use></svg></span><strong>{{ forloop.counter }}. {{ state.lesson.title }}</strong><span class="tiny muted">{% if forloop.first %}Pass the previous module's final to open this one.{% else %}Finish the previous lesson to open this one.{% endif %}</span></span></li>
+                      {% endif %}
+                    {% empty %}
+                      <li><p class="cd-lesson muted">No published lessons are available in this module.</p></li>
+                    {% endfor %}
+                    {% if module_row.final %}{% with item=module_row.final %}
+                      <li>{% if item.available or item.passed or item.tries %}<a class="cd-lesson cd-final{% if item.passed %} is-done{% elif next_final and next_final.final.pk == item.final.pk %} is-now{% endif %}" href="{% url 'hybrid-final' item.final.pk %}">{% else %}<span class="cd-lesson cd-final is-locked">{% endif %}<span class="cd-lesson__state" aria-hidden="true">{% if item.passed %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif not item.available %}<svg class="icon icon--sm"><use href="#i-lock"></use></svg>{% else %}<svg class="icon icon--sm"><use href="#i-award"></use></svg>{% endif %}</span><strong>{{ item.label }}</strong><span class="tiny muted">{% if item.passed %}Passed · {{ item.best }}%{% elif item.locked %}Waiting for your instructor{% elif not item.available %}Finish every lesson in this module to open it.{% elif item.latest %}Not passed yet · {{ item.latest.score }}%{% else %}{{ item.final.time_limit_minutes }} minutes · pass mark {{ item.final.pass_mark }}%{% endif %}</span>{% if item.available or item.passed or item.tries %}<svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a>{% else %}</span>{% endif %}</li>
+                    {% endwith %}{% endif %}
+                  </ul>
+                </details>
+              {% empty %}
+                <p class="small muted">No published modules are available in this course.</p>
+              {% endfor %}
+              {% if row.final %}<ul class="list-plain cd-lessons">
+                    {% if row.final %}{% with item=row.final %}
+                      <li>{% if item.available or item.passed or item.tries %}<a class="cd-lesson cd-final{% if item.passed %} is-done{% elif next_final and next_final.final.pk == item.final.pk %} is-now{% endif %}" href="{% url 'hybrid-final' item.final.pk %}">{% else %}<span class="cd-lesson cd-final is-locked">{% endif %}<span class="cd-lesson__state" aria-hidden="true">{% if item.passed %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif not item.available %}<svg class="icon icon--sm"><use href="#i-lock"></use></svg>{% else %}<svg class="icon icon--sm"><use href="#i-award"></use></svg>{% endif %}</span><strong>{{ item.label }}</strong><span class="tiny muted">{% if item.passed %}Passed · {{ item.best }}%{% elif item.locked %}Waiting for your instructor{% elif not item.available %}Finish every module and its final to open it.{% elif item.latest %}Not passed yet · {{ item.latest.score }}%{% else %}{{ item.final.time_limit_minutes }} minutes · pass mark {{ item.final.pass_mark }}%{% endif %}</span>{% if item.available or item.passed or item.tries %}<svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a>{% else %}</span>{% endif %}</li>
+                    {% endwith %}{% endif %}
+              </ul>{% endif %}
+            </div>
+          </details>
+        {% empty %}
+          <p class="muted">No published courses are available yet.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="cd-tab-panel stack" id="course-panel-workflows" role="tabpanel" aria-labelledby="course-tab-workflows" data-course-panel="workflows" hidden>
+      <div><h2 class="h2">Practical workflows</h2><p class="small muted">Multi-lesson procedures that connect steps, records and checkpoints across the simulator.</p></div>
+      <div class="cd-card-grid">
+        {% for item in journeys %}
+          <article class="card">
+            <span class="pill {% if item.complete %}pill--success{% else %}pill--brand{% endif %}" style="align-self:flex-start">{% if item.complete %}Complete{% elif item.attempt_exists %}In progress{% else %}Not started{% endif %}</span>
+            <h3 class="h3">{{ item.journey.title }}</h3>
+            <p class="small muted">{{ item.journey.description|default:"A connected practical workflow across several lessons." }}</p>
+            <dl class="cd-dl small"><dt>Steps</dt><dd>{{ item.position_total }}</dd><dt>Position</dt><dd>Step {{ item.current_position }} of {{ item.position_total }}</dd></dl>
+            <a class="btn btn--secondary" href="{% url 'hybrid-journey-student' item.journey.pk %}">{% if item.complete %}Review workflow{% elif item.attempt_exists %}Continue workflow{% else %}Open workflow{% endif %} →</a>
+          </article>
+        {% empty %}
+          <div class="cd-empty"><h3 class="h3">No practical workflows published</h3><p class="muted">Workflow information will appear here when your instructor publishes one.</p></div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="cd-tab-panel stack" id="course-panel-next" role="tabpanel" aria-labelledby="course-tab-next" data-course-panel="next" hidden>
+      <div><h2 class="h2">Your next learning step</h2><p class="small muted">Pick up where you left off and continue your training.</p></div>
+      <article class="card card--hl stack">
+        {% if total and completed >= total and not finals_pending %}<span class="pill pill--success" style="align-self:flex-start">Programme complete</span><h3 class="h3">Every required lesson is complete</h3><p class="small muted">Your completion stays recorded. Reopen any practical lesson and practise again whenever you want to sharpen the procedure.</p>
+        {% elif next_final %}<span class="pill pill--brand" style="align-self:flex-start">Recommended next</span><span class="eyebrow">{{ next_final.final.owner_course.title }}</span><h3 class="h3">{{ next_final.label }}</h3><p class="small muted">You have finished everything before it. Pass the final to move on.</p><div><a class="btn btn--primary" href="{% url 'hybrid-final' next_final.final.pk %}">Take the {{ next_final.label|lower }} →</a></div>
+        {% elif locked_final %}<span class="pill pill--neutral" style="align-self:flex-start">Waiting for your instructor</span><h3 class="h3">{{ locked_final.label }}</h3><p class="small muted">You have used every try. Your instructor will review your work and can give you another try.</p>
+        {% elif next_state %}<span class="pill pill--brand" style="align-self:flex-start">Recommended next</span><span class="eyebrow">{{ next_state.course.title }} · {{ next_state.module.title }}</span><h3 class="h3">{{ next_state.lesson.title }}</h3><p class="small muted">Continue from your current stage and complete the next lesson in the roadmap.</p><div><a class="btn btn--primary" href="{% url 'hybrid-workspace' next_state.lesson.pk %}">Continue learning →</a></div>
+        {% else %}<span class="pill pill--neutral" style="align-self:flex-start">No next activity</span><h3 class="h3">Your roadmap is not available yet</h3><p class="small muted">Your instructor will publish the next learning activity here.</p>{% endif %}
+      </article>
+      <ol class="path">
+        <li class="path__item"><span class="path__node path__node--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="path__meta"><b>Completed lessons</b><span>{{ lesson_counts.completed }} of {{ total }} lessons completed</span></span></li>
+        <li class="path__item"><span class="path__node path__node--now"></span><span class="path__meta" style="color:var(--ink)"><b>Current stage</b><span>{% if next_state %}{{ next_state.module.title }}{% else %}Course Overview{% endif %}</span></span></li>
+        <li class="path__item"><span class="path__node path__node--todo"></span><span class="path__meta"><b>Remaining lessons</b><span>{{ lesson_counts.not_started }} lesson{{ lesson_counts.not_started|pluralize }} not started yet.</span></span></li>
+      </ol>
+    </section>
+  </section>
+</div>
+
+<aside class="stack">
+  <section class="card stack">
+    <h2 class="h3">Your progress</h2>
+    <dl class="cd-dl small"><dt><span class="cd-key cd-key--done"></span> Completed</dt><dd>{{ lesson_counts.completed }}</dd><dt><span class="cd-key cd-key--now"></span> In progress</dt><dd>{{ lesson_counts.in_progress }}</dd><dt><span class="cd-key"></span> Not started</dt><dd>{{ lesson_counts.not_started }}</dd></dl>
+    {% if next_state %}<a class="btn btn--primary btn--block" href="{% url 'hybrid-workspace' next_state.lesson.pk %}">Continue learning →</a>{% endif %}
+  </section>
+  <section class="card card--flush">
+    <div style="padding:16px 18px 10px"><h2 class="h3">Practical workflows</h2><p class="small muted">Connected procedures that span several lessons and records.</p></div>
+    <ul class="list-plain cd-rows cd-aside-list">
+      {% for item in journeys %}<li><a href="{% url 'hybrid-journey-student' item.journey.pk %}"><strong class="small" style="flex:1">{{ item.journey.title }}</strong><span class="tiny {% if item.complete %}c-success{% else %}c-brand{% endif %}">{% if item.complete %}✓ Complete{% else %}Step {{ item.current_position }} of {{ item.position_total }}{% endif %}</span><svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a></li>{% empty %}<li><p class="cd-module-row small muted">No workflows have been published.</p></li>{% endfor %}
+    </ul>
+  </section>
+  <section class="card stack">
+    <div class="row"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-help"></use></svg></span><h2 class="h3">Need help?</h2></div>
+    <p class="small muted">If you have questions about this programme, contact your instructor for guidance.</p>
+  </section>
+</aside>
+</div>
+</main>
+</div>
+<script src="{% static 'js/course-overview.js' %}?v=20261203-1"></script>
+{% endblock %}

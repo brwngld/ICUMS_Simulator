@@ -1,0 +1,9 @@
+{# The six theory-course build steps, shown on the course editor pages. #}
+<ol class="cd-build-steps" aria-label="Build steps">
+  <li><span class="pill pill--success">1 Create course</span></li>
+  <li><span class="pill {% if version.modules.exists %}pill--success{% else %}pill--brand{% endif %}">2 Add modules</span></li>
+  <li><span class="pill {% if version.modules.first.lessons.exists %}pill--success{% else %}pill--neutral{% endif %}">3 Create lessons</span></li>
+  <li><span class="pill pill--neutral">4 Add sections</span></li>
+  <li><span class="pill pill--neutral">5 Configure assessment</span></li>
+  <li><span class="pill pill--neutral">6 Review and publish</span></li>
+</ol>

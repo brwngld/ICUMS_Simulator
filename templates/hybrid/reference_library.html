@@ -1,0 +1,74 @@
+{% extends "core/base_student.html" %}
+{% load static %}
+
+{% block title %}Reference Library · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Reference Library{% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body" id="refLibrary"
+     data-csrf-token="{{ csrf_token }}"
+     data-urls='{"list": "{% url 'hybrid-reference-library' %}", "detail": "{% url 'hybrid-reference-detail' 0 %}", "promote": "{% url 'hybrid-reference-promote' 0 %}", "approve": "{% url 'hybrid-reference-approve' 0 %}", "retire": "{% url 'hybrid-reference-retire' 0 %}"}'
+     aria-labelledby="ref-library-title">
+
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">Instructor workspace</p>
+      <h1 class="h1" id="ref-library-title">Reference Library</h1>
+      <p class="muted">Manage instructor UCR references across the reference lifecycle: Working → Approved → Retired.</p>
+    </div>
+    <div role="search">
+      <label for="ref-search" class="sr-only">Search references</label>
+      <input class="input" type="search" id="ref-search" placeholder="Search by number, exporter, regime…"
+             aria-label="Search references" autocomplete="off" style="min-width:260px">
+    </div>
+  </header>
+
+  <section class="stats cd-stats-3" id="ref-stats" role="status" aria-live="polite" aria-label="Reference counts">
+    <div><span class="small muted">Working</span><strong id="ref-count-working">—</strong></div>
+    <div><span class="small muted">Approved</span><strong id="ref-count-approved">—</strong></div>
+    <div><span class="small muted">Retired</span><strong id="ref-count-retired">—</strong></div>
+  </section>
+
+  <section class="card stack" id="ref-library-body">
+    <div id="ref-loading" role="status" aria-live="polite">
+      <p class="small muted">Loading references…</p>
+    </div>
+    <div class="access access--error" id="ref-error" role="alert" style="margin:0" hidden>
+      <p class="small" id="ref-error-text"></p>
+      <div><button type="button" id="ref-retry" class="btn btn--secondary btn--sm">Retry</button></div>
+    </div>
+    <div class="cd-empty" id="ref-empty" hidden>
+      <p>No reference UCRs yet. Promote a saved demonstration UCR from the Demonstration Studio to add one here.</p>
+    </div>
+    <div id="ref-list" hidden>
+      <div class="stack" id="ref-cards" role="list" style="gap:10px"></div>
+    </div>
+  </section>
+
+  <dialog id="ref-detail-dialog" class="dialog" aria-labelledby="ref-detail-title">
+    <div class="dialog__card">
+      <header class="dialog__head">
+        <h2 id="ref-detail-title">Reference detail</h2>
+        <button type="button" id="ref-detail-close" class="icon-btn" aria-label="Close detail"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </header>
+      <div id="ref-detail-body" class="stack"></div>
+    </div>
+  </dialog>
+
+  <p id="ref-toast" class="form-status cd-toast" role="status" aria-live="polite" hidden></p>
+</main>
+</div>
+
+<script>
+window.REF_LIBRARY_CSRF = "{{ csrf_token }}";
+window.REF_LIBRARY_URLS = {
+  list: "{% url 'hybrid-reference-library' %}",
+  detail: function(id) { return "{% url 'hybrid-reference-detail' 0 %}".replace("/0/", "/" + id + "/"); },
+  promote: function(id) { return "{% url 'hybrid-reference-promote' 0 %}".replace("/0/", "/" + id + "/"); },
+  approve: function(id) { return "{% url 'hybrid-reference-approve' 0 %}".replace("/0/", "/" + id + "/"); },
+  retire: function(id) { return "{% url 'hybrid-reference-retire' 0 %}".replace("/0/", "/" + id + "/"); },
+};
+</script>
+<script src="{% static 'js/reference-library.js' %}?v=20261203-1" defer></script>
+{% endblock %}

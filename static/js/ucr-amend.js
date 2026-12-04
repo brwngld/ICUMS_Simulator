@@ -17,7 +17,7 @@
   }
   function addDocument() {
     const row = document.createElement('tr');
-    row.innerHTML = '<td data-row-number></td><td><div class="document-type-field"><input type="text" data-document-code aria-label="Document code" autocomplete="off"><button class="document-type-search" type="button" aria-label="Search document type">⌕</button><input type="text" data-document-name aria-label="Document name" readonly></div></td><td><input type="text" aria-label="Reference number"></td><td class="document-file-cell"><input type="file" aria-label="Attached file" form="ucr-amend-form"></td><td><button class="document-delete-button document-row-delete" type="button">Del</button></td>';
+    row.innerHTML = '<td data-row-number></td><td><div class="lookup document-type-field"><input class="input" type="text" data-document-code aria-label="Document code" autocomplete="off"><button class="icon-btn document-type-search" type="button" aria-label="Search document type"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" type="text" data-document-name aria-label="Document name" readonly></div></td><td><input class="input" type="text" aria-label="Reference number"></td><td class="document-file-cell"><input type="file" aria-label="Attached file" form="ucr-amend-form"></td><td><button class="btn btn--secondary document-row-delete" type="button">Delete</button></td>';
     row.querySelector('.document-row-delete').addEventListener('click', () => { row.remove(); renumber(); });
     rows.append(row);
     renumber();

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargo · Direct Delivery · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="sim-shell">
+
+  <header class="sim-top">
+    <a class="sim-logo" href="simulator-portal.html" aria-label="Customs Training Simulator home">
+      <span class="sim-logo__mark">CTS</span>
+      <span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:14px">Customs</strong><small style="font-size:11px;color:var(--muted)">Training Simulator</small></span>
+    </a>
+    <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="sim-nav" aria-expanded="true" aria-label="Collapse sidebar" style="margin-left:6px">
+      <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+    </button>
+    <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
+    <nav class="sim-menu" aria-label="Service areas">
+      <a href="cargo-direct-delivery.html" aria-current="page">Cargo</a>
+      <a href="#">Clearance</a>
+      <a href="simulator-ucr.html">Single Window</a>
+      <a href="#" class="is-unbuilt">Agent Management</a>
+      <a href="#" class="is-unbuilt">e-Docs</a>
+      <a href="#" class="is-unbuilt">Post Clearance Audit</a>
+      <a href="#" class="is-unbuilt">AEO</a>
+      <a href="#">More Information</a>
+      <a href="#" class="is-unbuilt">DW Service</a>
+    </nav>
+    <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+    <div class="sim-tools">
+      <span class="session hide-sm"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>29:54<button type="button">Reset</button></span>
+      <button type="button" class="icon-btn" aria-label="Simulator alerts, 10 unread"><svg class="icon"><use href="#i-bell"></use></svg><span class="count-badge" aria-hidden="true">10</span></button>
+      <button type="button" class="icon-btn hide-sm" aria-label="Share"><svg class="icon"><use href="#i-share"></use></svg></button>
+      <a class="sim-logout" href="simulator-portal.html"><svg class="icon icon--sm"><use href="#i-logout"></use></svg><span class="hide-sm">Logout</span></a>
+    </div>
+  </header>
+  <p class="sim-notice-row">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</p>
+
+  <div class="sim-body">
+    <aside id="sim-nav" class="sidebar" aria-label="Cargo">
+      <div class="row" style="justify-content:flex-end"><button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <section class="sim-account" aria-label="Simulator account">
+        <div class="row row--between"><strong style="font-size:14px">Ama Mensah</strong><a class="icon-btn" href="simulator-portal.html" aria-label="Simulator account settings" style="width:32px;height:32px;color:var(--muted)"><svg class="icon"><use href="#i-cog"></use></svg></a></div>
+        <span class="tiny muted">Volta Clearing &amp; Forwarding Ltd</span>
+      </section>
+      <div class="sim-viewtabs" role="tablist" aria-label="Menu view">
+        <button type="button" role="tab" aria-selected="true" aria-label="All menus"><svg class="icon icon--sm"><use href="#i-grid"></use></svg></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Favourites"><svg class="icon icon--sm"><use href="#i-star"></use></svg></button>
+      </div>
+
+      <p class="tree-head">Main Navigation · Cargo</p>
+      <nav class="tree" aria-label="Cargo menu">
+        <details open>
+          <summary>Sea Import</summary>
+          <details open>
+            <summary>Discharge</summary>
+            <a href="cargo-direct-delivery.html" aria-current="page">Direct Delivery</a>
+          </details>
+          <a href="#">Service Request</a>
+        </details>
+        <details><summary>Sea Export</summary><a href="#">Export Sea Manifest BOE Matching</a></details>
+        <details><summary>Air Import</summary><a href="#">Service Request</a></details>
+        <details><summary>Road Manifest</summary><a href="#">Road Consignment List</a><a href="#">Road Consignment Amend List</a><a href="#">Vehicle List</a><a href="#">Vehicle Amend</a></details>
+        <details><summary>Transportation</summary><a href="#">BT Declaration</a><a href="#">BT Amendment Declaration</a><a href="#">Holding Area Transfer</a><a href="#">List of non-exited BT</a><a href="#">SIGMAT Route Amend</a><a href="#">WeighBridge List</a></details>
+        <details><summary>Customs Area</summary><a href="#">Dummy BL List</a><a href="#">Dummy BL Restoration List</a><a href="#">Merge BL List</a><a href="#">Merge BL Restoration List</a><a href="#">UCL Release</a><a href="#">Temporary Importation</a><a href="#">Temporary Importation Closure</a><a href="#">Release of Blocking</a></details>
+        <details><summary>Tracking</summary><a href="simulator-portal.html">Cargo Tracking</a></details>
+      </nav>
+      <div class="nav-spacer"></div>
+      <div class="icums-contact icums-contact--compact" aria-label="Real ICUMS service centre">
+        <span class="tiny" style="font-weight:600">ICUMS Service Centre</span>
+        <span class="tiny c-warn" style="font-weight:600">For the real ICUMS system only — not for this training simulator.</span>
+        <span class="tiny row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-phone"></use></svg><a href="tel:+233302750140">030-275-0140</a> · <a href="tel:+233596921182">059-692-1182</a></span>
+        <span class="tiny row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-mail"></use></svg><a href="mailto:info@icums.gov.gh">info@icums.gov.gh</a></span>
+        <span class="tiny muted">For help with this simulator, ask your instructor.</span>
+      </div>
+    </aside>
+    <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+    <main class="page page--sim">
+      <div class="page-bar">
+        <div class="page-bar__title">
+          <h1 class="h1" style="font-size:24px">Direct Delivery</h1>
+          <button type="button" class="fav-btn" data-press aria-pressed="true" aria-label="Favourite"><svg class="icon"><use href="#i-star"></use></svg></button>
+        </div>
+        <ol class="crumbs" aria-label="Breadcrumb">
+          <li><a href="simulator-portal.html">Home</a></li>
+          <li><a href="#">Cargo</a></li>
+          <li>Sea Import</li>
+          <li>Discharge</li>
+          <li aria-current="page">Direct Delivery</li>
+        </ol>
+      </div>
+
+      <section class="card form-section" aria-labelledby="h-search">
+        <h2 id="h-search" class="form-title">Search</h2>
+        <form class="stack" onsubmit="return false">
+          <div class="kv">
+            <span class="kv__label" id="lbl-date">Submit Date&#160;<span class="req">*</span></span>
+            <div class="kv__field kv__field--wide">
+              <div class="date-range" role="group" aria-labelledby="lbl-date">
+                <label class="sr-only" for="d-from">From</label><input class="input" id="d-from" type="date" value="2026-11-26">
+                <span aria-hidden="true" class="muted">–</span>
+                <label class="sr-only" for="d-to">To</label><input class="input" id="d-to" type="date" value="2026-12-02">
+                <div class="presets" data-press-group role="group" aria-label="Quick date ranges">
+                  <button type="button" data-press aria-pressed="false" title="Reset dates">R</button>
+                  <button type="button" data-press aria-pressed="false" title="Today">1D</button>
+                  <button type="button" data-press aria-pressed="true" title="Last week">-1W</button>
+                  <button type="button" data-press aria-pressed="false" title="Last month">-1M</button>
+                  <button type="button" data-press aria-pressed="false" title="Last three months">-3M</button>
+                </div>
+              </div>
+            </div>
+            <label class="kv__label" for="s-man">Manifest No.</label><div class="kv__field kv__field--left"><input class="input" id="s-man"></div>
+            <label class="kv__label" for="s-bl">BL Number</label><div class="kv__field"><input class="input" id="s-bl"></div>
+            <label class="kv__label" for="s-boe">BOE No.</label><div class="kv__field kv__field--left"><input class="input" id="s-boe"></div>
+            <label class="kv__label" for="s-dec">Declaration No.</label><div class="kv__field"><input class="input" id="s-dec"></div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-file"></use></svg>New</button>
+            <button type="reset" class="btn btn--secondary">Reset</button>
+            <button type="submit" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card card--flush" aria-labelledby="h-list">
+        <div style="padding:16px 18px 10px"><h2 id="h-list" class="form-title">List</h2></div>
+        <div class="table-wrap">
+          <table class="table" style="min-width:680px">
+            <thead><tr><th scope="col">Declaration No.</th><th scope="col">BOE No.</th><th scope="col">BL Number</th><th scope="col">Delivery Place</th><th scope="col">Status</th></tr></thead>
+            <tbody><tr class="empty-row"><td colspan="5">No data found. Search by date or number above.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span>Total: <strong style="color:var(--ink)">0</strong></span>
+          <div class="pager__nav" aria-label="Pages">
+            <button type="button" disabled aria-label="First page">«</button>
+            <button type="button" disabled aria-label="Previous page"><svg class="icon icon--sm"><use href="#i-chevleft"></use></svg></button>
+            <button type="button" disabled aria-label="Next page"><svg class="icon icon--sm"><use href="#i-chevright"></use></svg></button>
+            <button type="button" disabled aria-label="Last page">»</button>
+          </div>
+          <span class="row" style="gap:8px">Page 1 / 0 <label class="sr-only" for="pg-size">Rows per page</label><select id="pg-size"><option>10</option><option>25</option><option>50</option></select></span>
+        </div>
+      </section>
+
+      <section class="card form-section" aria-labelledby="h-boe">
+        <div class="row row--between row--wrap"><h2 id="h-boe" class="form-title">BOE Summary Information</h2><span class="tiny muted">Filled from the BOE you look up</span></div>
+        <div class="kv">
+          <label class="kv__label" for="b-no">BOE No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="b-no" placeholder="Enter or search a BOE number"><button type="button" aria-label="Search BOE number"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
+          <label class="kv__label" for="b-bl">BL Number</label><div class="kv__field"><input class="input" id="b-bl" readonly></div>
+          <label class="kv__label" for="b-ves">Vessel Name (Voyage)</label><div class="kv__field kv__field--left"><input class="input" id="b-ves" readonly></div>
+          <label class="kv__label" for="b-loc">Location of Goods</label><div class="kv__field"><input class="input" id="b-loc" readonly></div>
+          <label class="kv__label" for="b-pol">Port of Loading</label><div class="kv__field kv__field--left"><input class="input" id="b-pol" readonly></div>
+          <label class="kv__label" for="b-pod">Port of Discharge</label><div class="kv__field"><input class="input" id="b-pod" readonly></div>
+          <label class="kv__label" for="b-pkg">Package</label><div class="kv__field kv__field--left"><input class="input" id="b-pkg" readonly></div>
+          <label class="kv__label" for="b-cc">Container Count</label><div class="kv__field"><input class="input" id="b-cc" readonly></div>
+          <label class="kv__label" for="b-gw">Gross Weight</label><div class="kv__field kv__field--left"><input class="input" id="b-gw" readonly></div>
+          <label class="kv__label" for="b-nw">Net Weight</label><div class="kv__field"><input class="input" id="b-nw" readonly></div>
+          <label class="kv__label" for="b-ec">Exporter Country</label><div class="kv__field kv__field--left"><input class="input" id="b-ec" readonly></div>
+          <label class="kv__label" for="b-en">Exporter Name</label><div class="kv__field"><input class="input" id="b-en" readonly></div>
+          <label class="kv__label" for="b-ic">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="b-ic" readonly></div>
+          <label class="kv__label" for="b-in">Importer Name</label><div class="kv__field"><input class="input" id="b-in" readonly></div>
+          <label class="kv__label" for="b-cnc">Consignee Code</label><div class="kv__field kv__field--left"><input class="input" id="b-cnc" readonly></div>
+          <label class="kv__label" for="b-cnn">Consignee Name</label><div class="kv__field"><input class="input" id="b-cnn" readonly></div>
+          <label class="kv__label" for="b-rem">Remarks</label><div class="kv__field kv__field--wide"><textarea class="textarea" id="b-rem" rows="2" style="min-height:44px"></textarea></div>
+        </div>
+      </section>
+
+      <section class="card card--flush" aria-labelledby="h-cont">
+        <div style="padding:16px 18px 10px"><h2 id="h-cont" class="form-title">Container / Chassis List</h2></div>
+        <div class="table-wrap">
+          <table class="table" style="min-width:620px">
+            <thead><tr><th scope="col">Packing Type</th><th scope="col">Container No. / Chassis No.</th><th scope="col">Container Size</th><th scope="col">Seal No.</th></tr></thead>
+            <tbody><tr class="empty-row"><td colspan="4">No data found. Containers appear once a BOE is loaded.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="btn-row"><button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Save</button></div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

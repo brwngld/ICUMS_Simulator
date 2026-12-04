@@ -55,7 +55,7 @@ def test_new_consignment_request_page_renders(client):
     client.force_login(owner)
     page = client.get(reverse("single-window-create-consignment-application"))
     assert page.status_code == 200
-    assert b"NEW CONSIGNMENT REQUEST" in page.content
+    assert b"New Consignment Request" in page.content
     assert b'id="consignment-type"' in page.content
     assert b'id="consignment-mdas"' in page.content
     assert b'id="consignment-copy"' in page.content

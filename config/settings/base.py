@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
 from django.templatetags.static import static
 from django.urls import reverse_lazy
 
@@ -13,6 +14,8 @@ def _model_perm(app_label, model_name):
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 LOCAL_DATA_DIR = BASE_DIR / "local_data"
+
+load_dotenv(BASE_DIR / ".env")
 
 SECRET_KEY = os.environ.get(
     "DJANGO_SECRET_KEY",
@@ -41,6 +44,7 @@ INSTALLED_APPS = [
     "evaluations.apps.EvaluationsConfig",
     "reports.apps.ReportsConfig",
     "assessment.apps.AssessmentConfig",
+    "hybrid.apps.HybridConfig",
 ]
 
 MIDDLEWARE = [
@@ -49,9 +53,12 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "scenarios.simulator_session.SimulatorIdleTimeoutMiddleware",
     "core.middleware.AdminSuperuserGateMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "scenarios.middleware.GuidedStepOpenMiddleware",
+    "scenarios.middleware.DemonstrationFrameSafetyMiddleware",
 ]
 
 ROOT_URLCONF = "config.urls"
@@ -66,7 +73,9 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "accounts.context_processors.role_context",
+                "accounts.context_processors.account_menu",
                 "accounts.context_processors.simulator_review",
+                "scenarios.context_processors.guided_practical",
             ],
         },
     },
@@ -105,6 +114,13 @@ CSRF_COOKIE_HTTPONLY = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
+# Instructor demonstration recording (UI 4 Stage 1A). Off by default: the
+# lifecycle endpoints refuse until an operator turns it on deliberately. This is
+# an entry gate only — identity, lesson scope, lifecycle state and the route
+# manifest are re-checked server-side after it, so enabling it widens no
+# permission and no record scope. No simulator write is enabled by this flag.
+DEMONSTRATION_RECORDING_ENABLED = False
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
@@ -124,7 +140,7 @@ UNFOLD = {
         {"rel": "icon", "type": "image/svg+xml", "href": lambda request: static("image/favicon.svg")},
         {"rel": "icon", "sizes": "96x96", "type": "image/png", "href": lambda request: static("image/favicon-96x96.png")},
     ],
-    "ENVIRONMENT": lambda request: ["Training environment", "warning"],
+    "ENVIRONMENT": lambda request: ["TRAINING SIMULATOR — NOT OFFICIAL ICUMS", "warning"],
     "DASHBOARD_CALLBACK": "core.admin_dashboard.dashboard_callback",
     "COLORS": {
         "base": {
@@ -140,7 +156,8 @@ UNFOLD = {
     },
     "ACCOUNT": {
         "navigation": [
-            {"title": "Change password", "link": "/accounts/password-change/"},
+            # Lands on the Settings page with the change-password dialog open.
+            {"title": "Change password", "link": "/accounts/settings/#change-password"},
         ],
     },
     "SIDEBAR": {

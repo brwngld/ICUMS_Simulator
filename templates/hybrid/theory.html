@@ -1,0 +1,53 @@
+{% extends "core/base_student.html" %}
+{% load static rich_content %}
+
+{% comment %}
+Standalone theory page: the student reads the lesson's theory, acknowledges
+it, then starts the practical. The practical guide (journey + steps +
+simulator) lives on its own page at the workspace URL.
+{% endcomment %}
+
+{% block title %}{{ lesson.title }} · Theory · ICUMS Simulator{% endblock %}
+{% block workspace_name %}{{ lesson.title }} · Theory{% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-course cd-hyb" data-hyb{% if attempt %} data-attempt-base="/hybrid/attempts/{{ attempt.id }}"{% endif %}>
+<main class="cd-page-body">
+  <form id="hyb-csrf" hidden>{% csrf_token %}</form>
+  {% if preview_mode %}<p class="form-status" role="note">Instructor preview — this is draft content. Learners see it only once the edition is published.</p>{% endif %}
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">Theory &amp; Practical{% if attempt and attempt.practice %} · <span class="pill pill--brand">Practice attempt</span>{% endif %}</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+    </div>
+  </header>
+
+  <div class="stack" style="max-width:860px">
+    {% if lesson.summary %}
+      <article class="card card--pad-lg"><div class="cd-rich"><p>{{ lesson.summary }}</p></div></article>
+    {% endif %}
+
+    {% if theory %}
+      <article class="card card--pad-lg stack">
+        <p class="eyebrow eyebrow--brand">Theory</p>
+        <div class="cd-rich">{{ theory|rich_content }}</div>
+        {% if attempt %}
+          <div class="cd-lesson-actions">
+            {% if attempt.theory_acknowledged %}
+              <span class="pill pill--success">Theory acknowledged ✓</span>
+            {% else %}
+              <button class="btn btn--secondary" type="button" data-hyb-acknowledge>I have read the theory</button>
+            {% endif %}
+          </div>
+        {% endif %}
+      </article>
+    {% endif %}
+
+    {% if attempt and attempt.theory_acknowledged %}
+      <div><a class="btn btn--primary btn--lg" href="{% url 'hybrid-workspace' lesson.pk %}">Start the practical →</a></div>
+    {% endif %}
+  </div>
+</main>
+</div>
+<script src="{% static 'js/hybrid-workspace.js' %}?v=20261203-1" defer></script>
+{% endblock %}

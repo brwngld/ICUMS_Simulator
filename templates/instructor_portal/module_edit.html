@@ -1,17 +1,113 @@
-{% extends "core/base_student.html" %}
-
-{% block title %}Edit {{ module.title }} · ICUMS Simulator{% endblock %}
-{% block workspace_name %}Edit module{% endblock %}
+{% extends "core/base_student.html" %}{% load static %}
+{% block title %}Edit {{ module.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Edit module{% endblock %}
 {% block content %}
-<div class="dash">
-<header class="dash-head"><div><p class="dash-eyebrow">{{ module.programme_version.programme.name }}</p><h1>Edit module</h1><p>Changes apply to the draft course and become visible to students when it is published.</p></div></header>
-<section class="dash-panel">
-  <form method="post" class="dash-form">{% csrf_token %}
-    {{ form.title.as_field_group }}
-    {{ form.description.as_field_group }}
-    {{ form.prerequisite.as_field_group }}
-    <div class="dash-actions"><button class="dash-primary" type="submit">Save module</button><a class="dash-secondary" href="{% url 'course-builder-detail' module.programme_version_id %}">Cancel</a></div>
-  </form>
-</section>
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">{{ module.programme_version.programme.name }} · Module {{ module.order }}</p><h1 class="h1">{{ module.title }}</h1><p class="muted">Manage the module summary, prerequisites, ordered lessons and assessment configuration.</p></div>
+    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-builder-detail' module.programme_version_id %}">Back to course</a><button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button></div>
+  </header>
+
+  <ol class="cd-build-steps" aria-label="Build steps">
+    <li><span class="pill pill--success">1 Create course</span></li>
+    <li><span class="pill pill--brand">2 Add modules</span></li>
+    <li><span class="pill {% if module.lessons.exists %}pill--success{% else %}pill--neutral{% endif %}">3 Create lessons</span></li>
+    <li><span class="pill pill--neutral">4 Add sections</span></li>
+    <li><span class="pill pill--neutral">5 Configure assessment</span></li>
+    <li><span class="pill pill--neutral">6 Review and publish</span></li>
+  </ol>
+
+  <section class="card card--flush">
+    <nav class="tabs" role="tablist" aria-label="Module editor" data-authoring-tabs>
+      <button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="summary">Summary</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="lessons" tabindex="-1">Lessons <span class="num-badge">{{ module.lessons.count }}</span></button>
+      {% for assessment in module.assessments.all %}<a class="tab" href="{% url 'assessment-edit' assessment.pk %}">Assessment</a>{% endfor %}
+    </nav>
+  </section>
+
+  <section data-authoring-panel="summary">
+    <div class="split split--main-aside">
+      <form method="post" enctype="multipart/form-data" class="card stack cd-fields">
+        {% csrf_token %}
+        <div class="cd-card-head"><div><h2 class="h2">Module information</h2><p class="small muted">These fields feed the learner's Module Overview and access rules.</p></div><span class="pill pill--neutral">Draft</span></div>
+        {{ form.title.as_field_group }}
+        {{ form.description.as_field_group }}
+        <div>
+          <span class="label">Cover image</span>
+          {% if module.cover_image %}
+          <div class="cd-image-preview" data-image-preview>
+            <img src="{{ module.cover_image.url }}" alt="Current module cover image">
+            <div class="row row--wrap" style="gap:10px" data-image-actions>
+              <label class="btn btn--secondary btn--sm cd-upload-label">Change image <input type="file" name="cover_image" accept="image/*" hidden></label>
+              <label class="row small" style="gap:6px;font-weight:500"><input type="checkbox" name="clear_cover_image"> Remove</label>
+            </div>
+          </div>
+          {% else %}
+          <div class="cd-image-upload" data-image-upload>
+            <span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <p class="small muted">No cover image yet</p>
+            <label class="btn btn--secondary btn--sm cd-upload-label">Choose image <input type="file" name="cover_image" accept="image/*" hidden></label>
+            <span class="tiny c-subtle">Recommended: 1200 × 400 px. JPG or PNG.</span>
+          </div>
+          {% endif %}
+          <p class="helptext">Optional. Shown on the learner module overview and as a thumbnail on the course overview. Leave empty to keep the current image.</p>
+        </div>
+        {{ form.difficulty.as_field_group }}
+        {{ form.course.as_field_group }}
+        {{ form.prerequisite.as_field_group }}
+        <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'course-builder-detail' module.programme_version_id %}">Cancel</a><button class="btn btn--primary" type="submit">Save module</button></div>
+      </form>
+      <aside class="stack">
+        <section class="card stack">
+          <h2 class="h3">Module content</h2>
+          <dl class="cd-dl small"><dt>Order</dt><dd>{{ module.order }}</dd><dt>Lessons</dt><dd>{{ module.lessons.count }}</dd><dt>Assessment</dt><dd>{% if module.assessments.exists %}<span class="pill pill--success">Configured</span>{% else %}<span class="pill pill--error">Missing</span>{% endif %}</dd><dt>Visibility</dt><dd>Draft</dd></dl>
+          <button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button>
+        </section>
+        {% if not module.assessments.exists %}
+        <section class="card stack"><h2 class="h3">Assessment</h2><p class="small muted">Students complete this module by passing its assessment.</p><a class="btn btn--secondary" href="{% url 'module-assessment-create' module.pk %}">Add module assessment</a></section>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+
+  <section data-authoring-panel="lessons" hidden>
+    <div class="split split--main-aside">
+      <div class="stack">
+        <div class="row row--between row--wrap" style="gap:10px"><div class="stack" style="gap:2px"><h2 class="h2">Module lessons</h2><p class="small muted">Lessons are presented to learners in the order shown. Use the arrows to reorder.</p></div><button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button></div>
+        {% for lesson in module.lessons.all %}
+        <article class="card row row--between row--wrap" style="gap:12px;align-items:flex-start">
+          <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:2px;min-width:0"><h3 class="h3">{{ lesson.title }}</h3><p class="small muted">{{ lesson.summary|default:"No summary yet." }} · {{ lesson.blocks.count }} content section{{ lesson.blocks.count|pluralize }}</p></div></div>
+          <div class="cd-row-actions">
+            <a class="btn btn--secondary btn--sm" href="{% url 'lesson-preview' lesson.pk %}">Preview</a>
+            <a class="btn btn--secondary btn--sm" href="{% url 'lesson-edit' lesson.pk %}">Edit</a>
+            <form method="post" action="{% url 'lesson-delete' lesson.pk %}" onsubmit="return confirm('Delete this lesson and all of its draft sections and practice questions? This cannot be undone.');">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Delete</button></form>
+            <form method="post" action="{% url 'lesson-move' lesson.pk %}">{% csrf_token %}<input type="hidden" name="direction" value="up"><button class="btn btn--quiet btn--sm" type="submit" aria-label="Move {{ lesson.title }} up">↑</button></form>
+            <form method="post" action="{% url 'lesson-move' lesson.pk %}">{% csrf_token %}<input type="hidden" name="direction" value="down"><button class="btn btn--quiet btn--sm" type="submit" aria-label="Move {{ lesson.title }} down">↓</button></form>
+          </div>
+        </article>
+        {% empty %}
+        <section class="card cd-empty"><p class="muted">No lessons yet. Add the first lesson to this module.</p></section>
+        {% endfor %}
+        <dialog id="add-lesson" class="dialog" aria-labelledby="add-lesson-title">
+          <form method="post" action="{% url 'lesson-create' module.pk %}" class="dialog__card cd-fields">
+            {% csrf_token %}
+            <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="add-lesson-title">Add lesson</h2><p class="dialog__help">Create the lesson here, then open it from the list to add sections and practice questions.</p></div><button type="button" class="icon-btn" data-close-lesson-modal aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+            {{ lesson_form.title.as_field_group }}
+            {{ lesson_form.summary.as_field_group }}
+            {{ lesson_form.objectives.as_field_group }}
+            {{ lesson_form.key_terms.as_field_group }}
+            <div class="dialog__actions"><button class="btn btn--primary" type="submit">Create lesson</button></div>
+          </form>
+        </dialog>
+      </div>
+      <aside class="card stack">
+        <h2 class="h3">Lesson requirements</h2>
+        <dl class="cd-dl small"><dt>Published lessons</dt><dd>{{ module.lessons.count }}</dd><dt>Sections per lesson</dt><dd>5 (fixed)</dd><dt>Knowledge check</dt><dd>Required</dd></dl>
+        <p class="small muted">Each lesson must have five sections and at least one knowledge-check question before the course can be published.</p>
+      </aside>
+    </div>
+  </section>
+</main>
 </div>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
 {% endblock %}

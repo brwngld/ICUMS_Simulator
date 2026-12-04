@@ -5,8 +5,11 @@ their questions in draft courses only. Student scoring and progression are
 unchanged: passing a module assessment completes the module, passing the
 final exam unlocks orientation and practicals.
 """
+import re
+
 import pytest
 from django.contrib.auth.models import Group
+from django.test import Client
 from django.urls import reverse
 
 from accounts.models import User
@@ -63,6 +66,27 @@ def _question_payload(prompt="What is a Bill of Lading?", correct="A receipt for
     }
     payload.update(overrides)
     return payload
+
+
+@pytest.mark.django_db
+def test_add_question_form_posts_with_csrf_enforcement(instructor, draft_course):
+    assessment = Assessment.objects.create(
+        programme_version=draft_course["version"], module=draft_course["module"],
+        title="CSRF Assessment", assessment_type=Assessment.Type.MODULE,
+    )
+    csrf_client = Client(enforce_csrf_checks=True)
+    csrf_client.force_login(instructor)
+    url = reverse("assessment-question-add", args=[assessment.pk])
+    page = csrf_client.get(url)
+    match = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', page.content.decode())
+    assert match is not None
+    payload = _question_payload(prompt="CSRF protected question?")
+    payload["csrfmiddlewaretoken"] = match.group(1)
+
+    response = csrf_client.post(url, payload)
+
+    assert response.status_code == 302
+    assert assessment.items.filter(question_version__prompt="CSRF protected question?").exists()
 
 
 @pytest.mark.django_db
@@ -124,6 +148,30 @@ def test_edit_assessment_settings(client, instructor, draft_course):
     assert assessment.title == "Renamed assessment"
     assert str(assessment.pass_percentage) == "85.00"
     assert assessment.maximum_attempts == 2
+
+
+@pytest.mark.django_db
+def test_assessment_editor_renders_structured_question_navigation(client, instructor, draft_course):
+    assessment = Assessment.objects.create(
+        programme_version=draft_course["version"], module=draft_course["module"],
+        title="Structured assessment", assessment_type=Assessment.Type.MODULE,
+    )
+    client.force_login(instructor)
+    client.post(
+        reverse("assessment-question-add", args=[assessment.pk]),
+        _question_payload(prompt="Which document records the shipment?"),
+    )
+
+    response = client.get(reverse("assessment-edit", args=[assessment.pk]))
+    content = response.content.decode()
+
+    assert response.status_code == 200
+    assert 'class="tabs cd-assessment-tabs"' in content
+    assert 'class="pill pill--neutral cd-tab-count">1</span>' in content
+    assert 'class="card stack cd-assessment-question"' in content
+    assert "Which document records the shipment?" in content
+    assert "Correct answer" in content
+    assert "Feedback included" in content
 
 
 @pytest.mark.django_db
@@ -229,6 +277,27 @@ def test_publish_validation_detects_invalid_question_configurations(client, inst
 
 
 @pytest.mark.django_db
+def test_publish_validation_detects_an_unready_practice_question(client, instructor, draft_course):
+    """A knowledge check answers to the same rules as an assessment question."""
+    module = draft_course["module"]
+    lesson = module.lessons.get()
+    block = lesson.blocks.get()
+    question = Question.objects.create(code="thin-practice-question")
+    version = QuestionVersion.objects.create(question=question, version=1, prompt="Only one answer?", points=1)
+    AnswerOption.objects.create(question_version=version, label="Only", is_correct=True, order=1)
+    LessonCheck.objects.create(lesson=lesson, after_block=block, question_version=version, order=2)
+
+    issues = _course_issues(module.programme_version)
+    assert any("knowledge check" in issue and "needs at least two answer options" in issue for issue in issues)
+
+    version.options.update(is_correct=False)
+    AnswerOption.objects.create(question_version=version, label="Second", is_correct=False, order=2)
+    issues = _course_issues(module.programme_version)
+    assert any("knowledge check" in issue and "exactly one correct answer" in issue for issue in issues)
+    assert not any("needs at least two answer options" in issue for issue in issues)
+
+
+@pytest.mark.django_db
 def test_publish_publishes_assessment_question_versions(client, instructor, draft_course):
     version = draft_course["version"]
     module = draft_course["module"]
@@ -240,6 +309,8 @@ def test_publish_publishes_assessment_question_versions(client, instructor, draf
     AnswerOption.objects.create(question_version=lesson_question_version, label="No", is_correct=False, order=2)
     LessonCheck.objects.create(lesson=lesson, after_block=block, question_version=lesson_question_version, order=1)
     client.force_login(instructor)
+    # is_published is what the publish sweep writes, never a precondition for it.
+    assert lesson_question_version.is_published is False
 
     client.post(reverse("module-assessment-create", args=[module.pk]), {"title": "Module assessment", "pass_percentage": "70"})
     assessment = Assessment.objects.get(title="Module assessment")
@@ -257,6 +328,8 @@ def test_publish_publishes_assessment_question_versions(client, instructor, draf
     for item in AssessmentItem.objects.all():
         assert item.question_version.is_published is True
         assert item.assessment.is_published is True
+    lesson_question_version.refresh_from_db()
+    assert lesson_question_version.is_published is True, "the practice question a learner needs is swept too"
 
 
 @pytest.mark.django_db
@@ -318,3 +391,53 @@ def test_cross_course_assessment_access_is_isolated(client, instructor, draft_co
         reverse("module-assessment-create", args=[draft_course["module"].pk]), {"title": "Mine"}
     )
     assert Assessment.objects.filter(module=other_module, title="Other assessment").exists()
+
+
+# --- Removing assessment questions that are shared with lesson practice -------
+
+
+def _module_assessment(module):
+    return Assessment.objects.create(
+        programme_version=module.programme_version, module=module,
+        title="Module assessment", assessment_type=Assessment.Type.MODULE, pass_percentage=70,
+    )
+
+
+@pytest.mark.django_db
+def test_removing_a_shared_practice_question_keeps_the_lesson_practice(client, instructor, draft_course):
+    """The practice tick box shares one question version between lesson
+    practice and the module assessment. Removing the assessment entry must
+    unlink the question, not destroy the lesson's own practice material."""
+    module = draft_course["module"]
+    lesson = Lesson.objects.get(module=module)
+    check = lesson.knowledge_checks.get()
+    assessment = _module_assessment(module)
+    AssessmentItem.objects.create(assessment=assessment, question_version=check.question_version, order=1)
+    client.force_login(instructor)
+
+    response = client.post(reverse("assessment-question-delete", args=[assessment.pk, check.question_version_id]))
+
+    assert response.status_code == 302
+    assert not AssessmentItem.objects.filter(assessment=assessment).exists()
+    assert QuestionVersion.objects.filter(pk=check.question_version_id).exists()
+    assert LessonCheck.objects.filter(pk=check.pk).exists()
+    followed = client.get(response.url)
+    assert "lesson practice" in " ".join(str(m) for m in followed.context["messages"])
+
+
+@pytest.mark.django_db
+def test_removing_a_standalone_assessment_question_deletes_it(client, instructor, draft_course):
+    module = draft_course["module"]
+    assessment = _module_assessment(module)
+    question = Question.objects.create(code="standalone-question")
+    question_version = QuestionVersion.objects.create(question=question, version=1, prompt="Standalone?", points=1)
+    AnswerOption.objects.create(question_version=question_version, label="Yes", is_correct=True, order=1)
+    AnswerOption.objects.create(question_version=question_version, label="No", is_correct=False, order=2)
+    AssessmentItem.objects.create(assessment=assessment, question_version=question_version, order=1)
+    client.force_login(instructor)
+
+    response = client.post(reverse("assessment-question-delete", args=[assessment.pk, question_version.pk]))
+
+    assert response.status_code == 302
+    assert not QuestionVersion.objects.filter(pk=question_version.pk).exists()
+    assert not AssessmentItem.objects.filter(assessment=assessment).exists()

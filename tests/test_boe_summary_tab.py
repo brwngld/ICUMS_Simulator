@@ -213,9 +213,11 @@ def test_summary_panel_renders_contract_values():
 
 def test_summary_panel_view_tables_use_two_pairs_per_row():
     html = render()
-    # 4-column label/value pairs in the Summary header block
-    assert '<th>Job No.</th><td>2610020010GCH001156</td><th>Regime</th>' in html
-    assert '<th>Manifest No.</th><td>26MAE000229</td><th>BL/AWB No.</th>' in html
+    # Two label/value pairs per row (the design-system grid): label, value, then the next pair.
+    import re
+
+    assert re.search(r'<div class="kv__label">Job No\.</div><div class="kv__field kv__field--left">2610020010GCH001156</div>\s*<div class="kv__label">Regime</div>', html)
+    assert re.search(r'<div class="kv__label">Manifest No\.</div><div class="kv__field kv__field--left">26MAE000229</div>\s*<div class="kv__label">BL/AWB No\.</div>', html)
 
 
 def test_summary_panel_taxpayer_label_variants():
@@ -237,14 +239,14 @@ def test_summary_panel_draft_shows_action_bars_and_add_button():
         'id="summary-submit-bottom"',
     ):
         assert button_id in html, f"missing draft action button: {button_id}"
-    assert "secondary-button" in html
+    assert "btn btn--secondary" in html
     assert "Save as Draft" in html
     assert "Submit" in html
     # Add placeholder in the tax table header + red reminder note
-    assert '<button class="ucr-row-action" type="button" disabled' in html
+    assert '<button class="btn btn--secondary ucr-row-action"' in html
     assert ">Add</button>" in html
     assert "*Please ensure User Defined Taxes(if required) are inserted before submission" in html
-    assert 'class="required-note"' in html
+    assert 'class="small c-error"' in html  # the red reminder
 
 
 def test_summary_panel_non_draft_hides_draft_only_controls():

@@ -11,6 +11,13 @@ neutral font colours, with unfold's own hover/active backgrounds.
 
 {% block extrastyle %}
   {{ block.super }}
+  {% load static %}
+  {% if request.path|slice:":7" != "/admin/" %}
+  {# Clear Desk (design/prototype): the learner/instructor sidebar, header tools and page content. #}
+  <link rel="stylesheet" href="{% static 'css/clear-desk.css' %}?v=20261203-10">
+  <link rel="stylesheet" href="{% static 'css/clear-desk-app.css' %}?v=20261203-33">
+  <script src="{% static 'js/clear-desk.js' %}?v=20261203-10" defer></script>
+  {% endif %}
   <style>
     #nav-sidebar :is(h2, h3) {
       font-size: var(--text-sm);
@@ -18,17 +25,17 @@ neutral font colours, with unfold's own hover/active backgrounds.
       letter-spacing: normal;
       color: var(--color-font-default-light);
     }
-    #nav-sidebar a,
-    #nav-sidebar a:hover,
-    #nav-sidebar a.active {
+    #nav-sidebar a:not(.cd *),
+    #nav-sidebar a:not(.cd *):hover,
+    #nav-sidebar a.active:not(.cd *) {
       color: var(--color-font-default-light);
     }
     html.dark #nav-sidebar :is(h2, h3) {
       color: var(--color-font-default-dark);
     }
-    html.dark #nav-sidebar a,
-    html.dark #nav-sidebar a:hover,
-    html.dark #nav-sidebar a.active {
+    html.dark #nav-sidebar a:not(.cd *),
+    html.dark #nav-sidebar a:not(.cd *):hover,
+    html.dark #nav-sidebar a.active:not(.cd *) {
       color: var(--color-font-default-dark);
     }
     /* The brand square's gear is white by design (unfold's text-white on
@@ -42,6 +49,7 @@ neutral font colours, with unfold's own hover/active backgrounds.
 {% endblock %}
 
 {% block base %}
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-default focus:bg-white focus:px-4 focus:py-3 focus:text-primary-600 focus:shadow-lg dark:focus:bg-base-800 dark:focus:text-primary-400">Skip to main content</a>
     <div id="page" class="flex max-w-full min-h-screen {% element_classes 'page' %}">
         {% if not is_popup and is_nav_sidebar_enabled %}
             {% block nav-sidebar %}

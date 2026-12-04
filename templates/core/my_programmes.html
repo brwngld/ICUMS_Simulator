@@ -1,0 +1,22 @@
+{% extends "core/base_student.html" %}
+
+{% block title %}My programmes · ICUMS Simulator{% endblock %}
+{% block workspace_name %}My programmes{% endblock %}
+
+{% block content %}
+<div class="cd cd-page">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><h1 class="h1">My programmes</h1><p class="muted">Every programme you are enrolled in, with where you left off.</p></div></header>
+  <div class="cd-card-grid">
+    {% for row in programmes %}
+      <article class="card">
+        <div class="row row--between"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-book"></use></svg></span><span class="pill pill--brand">{{ row.completed_count }} of {{ row.module_count }} modules complete</span></div>
+        <h2 class="h3">{{ row.programme.name }}</h2>
+        <span class="small muted">{{ row.version }}</span>
+        <a class="btn btn--secondary" href="{{ row.url }}">Open roadmap<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a>
+      </article>
+    {% empty %}<section class="card cd-empty"><p class="muted">You are not enrolled in a programme yet.</p></section>{% endfor %}
+  </div>
+</main>
+</div>
+{% endblock %}

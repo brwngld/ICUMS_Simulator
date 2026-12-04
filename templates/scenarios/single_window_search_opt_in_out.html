@@ -1,12 +1,45 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %} Search Opt In/Out: the Search UCR pattern. Search shows the learner's last submitted opt request (kept in this browser). {% endcomment %}
 {% block title %}Search Opt In/Out · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261010-3">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-<div class="cargo-content"><section class="cargo-panel"><div class="cargo-panel-title"><h2>Opt In/Out Reporting Search</h2></div><div class="declaration-search-grid"><label>Opt No.</label><input id="search-opt-no"><label>MDA</label><select><option>-- Select One --</option><option>GSA, Ghana Standards Authority</option><option>GFZA, Ghana Free Zone Authority</option></select><label>Importer Code</label><input><label>Importer Name</label><input><label>Processing Status</label><select><option>-- Select One --</option><option>AP, Approval</option><option>DR, Draft</option><option>RJ, Reject</option><option>SU, Submit</option><option>VF, First Verification</option></select><label>Register Date</label><div class="date-range"><input type="date"><span>~</span><input type="date"><button type="button">1D</button><button type="button">-1W</button><button type="button">-1M</button><button type="button">-3M</button><button type="button">-6M</button></div></div><div class="cargo-actions"><button class="primary-button" id="search-opt" type="button">Search</button><button class="secondary-button" id="reset-opt" type="button">Reset</button></div></section><section class="cargo-panel"><div class="cargo-panel-title"><h2>Search Opt In/Out Records</h2></div><div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>MDA</th><th>MDA Branch</th><th>Opt No.</th><th>Importer Code</th><th>Importer Name</th><th>Processing Status</th><th>Register Date</th><th>Amend</th></tr></thead><tbody id="opt-search-results"><tr><td class="empty-row" colspan="9">No fictional data found.</td></tr></tbody></table></div></section></div>
-</div>
-</div><script>const result=document.querySelector('#opt-search-results');document.querySelector('#search-opt').addEventListener('click',()=>{const saved=JSON.parse(localStorage.getItem('icumsSimulatorOptRecord')||'null');const number=saved?.optNo||'OPTGSA-SIM-00028158';result.innerHTML=`<tr><td>1</td><td>GSA</td><td>TEMA</td><td><a class="ucr-result-link" href="{% url 'single-window-opt-in-out-detail' %}">${number}</a></td><td>SIM-IMP-001</td><td>FICTIONAL IMPORTER LTD</td><td>SU</td><td>07/09/2026</td><td><button type="button">Amend</button></td></tr>`});document.querySelector('#reset-opt').addEventListener('click',()=>{document.querySelectorAll('#main-content input').forEach(i=>i.value='');result.innerHTML='<tr><td class="empty-row" colspan="9">No fictional data found.</td></tr>'});</script>
+<section class="card form-section" aria-labelledby="opt-search-h">
+  <h2 id="opt-search-h" class="form-title">Opt In/Out Reporting Search</h2>
+  <form class="stack" onsubmit="return false">
+    <div class="kv">
+      <label class="kv__label" for="search-opt-no">Opt No.</label><div class="kv__field kv__field--left"><input class="input" id="search-opt-no"></div>
+      <label class="kv__label" for="opt-mda">MDA</label><div class="kv__field"><select class="select" id="opt-mda"><option>-- Select One --</option><option>GSA, Ghana Standards Authority</option><option>GFZA, Ghana Free Zone Authority</option></select></div>
+      <label class="kv__label" for="opt-imp-code">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="opt-imp-code"></div>
+      <label class="kv__label" for="opt-imp-name">Importer Name</label><div class="kv__field"><input class="input" id="opt-imp-name"></div>
+      <label class="kv__label" for="opt-status">Processing Status</label><div class="kv__field kv__field--left"><select class="select" id="opt-status"><option>-- Select One --</option><option>AP, Approval</option><option>DR, Draft</option><option>RJ, Reject</option><option>SU, Submit</option><option>VF, First Verification</option></select></div>
+      <span class="kv__label" id="opt-date-l">Register Date</span>
+      <div class="kv__field"><div class="date-range" role="group" aria-labelledby="opt-date-l"><label class="sr-only" for="opt-from">From</label><input class="input" id="opt-from" type="date"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="opt-to">To</label><input class="input" id="opt-to" type="date"><div class="presets" data-press-group role="group" aria-label="Quick date ranges"><button type="button" data-press aria-pressed="false">1D</button><button type="button" data-press aria-pressed="false">-1W</button><button type="button" data-press aria-pressed="false">-1M</button><button type="button" data-press aria-pressed="false">-3M</button><button type="button" data-press aria-pressed="false">-6M</button></div></div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn--secondary" id="reset-opt" type="button"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
+      <button class="btn btn--secondary" id="search-opt" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    </div>
+  </form>
+</section>
+<section class="card card--flush" aria-labelledby="opt-list-h">
+  <div style="padding:16px 18px 10px"><h2 id="opt-list-h" class="form-title">Search Opt In/Out Records</h2></div>
+  <div class="table-wrap"><table class="table" style="min-width:900px"><thead><tr><th scope="col">No.</th><th scope="col">MDA</th><th scope="col">MDA Branch</th><th scope="col">Opt No.</th><th scope="col">Importer Code</th><th scope="col">Importer Name</th><th scope="col">Processing Status</th><th scope="col">Register Date</th><th scope="col">Amend</th></tr></thead><tbody id="opt-search-results"><tr class="empty-row"><td colspan="9">No data found.</td></tr></tbody></table></div>
+</section>
+<script>
+  (() => {
+    const result = document.querySelector('#opt-search-results');
+    const empty = '<tr class="empty-row"><td colspan="9">No data found.</td></tr>';
+    document.querySelector('#search-opt').addEventListener('click', () => {
+      const saved = JSON.parse(localStorage.getItem('icumsSimulatorOptRecord') || 'null');
+      const number = saved?.optNo || 'OPTGSA-SIM-00028158';
+      result.innerHTML = `<tr><td>1</td><td>GSA</td><td>TEMA</td><td class="nowrap"><a class="ucr-result-link" href="{% url 'single-window-opt-in-out-detail' %}">${number}</a></td><td>SIM-IMP-001</td><td>FICTIONAL IMPORTER LTD</td><td>SU</td><td>07/09/2026</td><td><button type="button" class="btn btn--secondary" style="min-height:32px;padding:0 12px;font-size:13px">Amend</button></td></tr>`;
+    });
+    document.querySelector('#reset-opt').addEventListener('click', () => {
+      document.querySelectorAll('#main-content input').forEach((input) => { input.value = ''; });
+      result.innerHTML = empty;
+    });
+  })();
+</script>
 {% endblock %}

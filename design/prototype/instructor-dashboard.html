@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructor dashboard · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html" aria-current="page">Student progress</a>
+    <a class="nav-link" href="#">Theory builder</a>
+    <a class="nav-link" href="#">Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#">Demonstration Studio</a>
+    <a class="nav-link" href="#">Assessments</a>
+    <a class="nav-link" href="#">Simulator access</a>
+    <a class="nav-link" href="#">Service providers</a>
+    <a class="nav-link" href="simulator-portal.html">Open simulator</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Student progress</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page">
+      <div class="row row--between row--wrap" style="gap:12px">
+        <p class="muted">Monitor learning, review assessment evidence, and manage simulator access.</p>
+        <div class="row row--wrap"><a class="btn btn--secondary" href="#">Theory builder</a><a class="btn btn--primary" href="#">Theory &amp; Practical builder</a></div>
+      </div>
+
+      <section class="stats" aria-label="Summary">
+        <div><span class="small muted">Total enrolments</span><strong>24</strong></div>
+        <div><span class="small muted">Active enrolments</span><strong>19</strong></div>
+        <div><span class="small muted">Lessons completed</span><strong>212</strong></div>
+        <div><span class="small muted">Assessment attempts</span><strong>47</strong></div>
+      </section>
+
+      <section class="card card--flush" aria-labelledby="students-h">
+        <div class="row row--wrap" style="padding:16px 20px;gap:10px;border-bottom:1px solid var(--line)">
+          <h2 id="students-h" class="h2" style="flex:1;min-width:140px">Students</h2>
+          <label class="sr-only" for="s-q">Search students</label>
+          <input class="input" id="s-q" type="search" placeholder="Search student, ID or programme" style="flex:1 1 220px;max-width:320px">
+          <label class="sr-only" for="s-p">Programme</label>
+          <select class="select" id="s-p" style="width:auto"><option>All programmes</option></select>
+          <label class="sr-only" for="s-s">Status</label>
+          <select class="select" id="s-s" style="width:auto"><option>All statuses</option></select>
+        </div>
+        <div class="table-wrap table-wrap--cards-on-phone">
+          <table class="table">
+            <thead><tr><th scope="col">Student</th><th scope="col">Programme</th><th scope="col">Training activity</th><th scope="col">Simulator access</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ama Mensah</strong><br><span class="small c-subtle">STU-0412</span></td><td>Customs Clearance — Hybrid<br><span class="small c-success" style="font-weight:600">Active</span></td><td>Module 2 · Lesson 2.3<br><span class="small c-subtle">Today, 09:14</span></td><td><span class="pill pill--warn">Not issued</span></td><td style="text-align:right"><a href="#" style="font-weight:600;text-decoration:none">Issue access</a></td></tr>
+              <tr><td><strong>Kwame Boateng</strong><br><span class="small c-subtle">STU-0388</span></td><td>Customs Clearance — Hybrid<br><span class="small c-success" style="font-weight:600">Active</span></td><td>Practical · Create UCR<br><span class="small c-subtle">Yesterday, 16:40</span></td><td><span class="pill pill--success">Active</span></td><td style="text-align:right"><a href="#" style="font-weight:600;text-decoration:none">View work</a></td></tr>
+              <tr><td><strong>Efua Owusu</strong><br><span class="small c-subtle">STU-0351</span></td><td>Customs Clearance — Theory<br><span class="small c-success" style="font-weight:600">Active</span></td><td>Assessment · Module 4<br><span class="small c-subtle">28 Nov, 11:02</span></td><td><span class="pill pill--neutral">Not needed</span></td><td style="text-align:right"><a href="#" style="font-weight:600;text-decoration:none">View</a></td></tr>
+              <tr><td><strong>Yaw Asante</strong><br><span class="small c-subtle">STU-0297</span></td><td>Customs Clearance — Hybrid<br><span class="small muted" style="font-weight:600">Paused</span></td><td>Module 1 · Lesson 1.4<br><span class="small c-subtle">12 Nov, 14:25</span></td><td><span class="pill pill--error">Expired</span></td><td style="text-align:right"><a href="#" style="font-weight:600;text-decoration:none">Renew</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list-plain student-cards" style="padding:12px">
+          <li class="card stack" style="gap:8px"><div class="row row--between" style="align-items:flex-start"><span><strong>Ama Mensah</strong><br><span class="small c-subtle">STU-0412 · Hybrid</span></span><span class="pill pill--warn">Access not issued</span></div><p class="small">Module 2 · Lesson 2.3 · today 09:14</p><a class="btn btn--secondary btn--block" href="#">Issue simulator access</a></li>
+          <li class="card stack" style="gap:8px"><div class="row row--between" style="align-items:flex-start"><span><strong>Kwame Boateng</strong><br><span class="small c-subtle">STU-0388 · Hybrid</span></span><span class="pill pill--success">Access active</span></div><p class="small">Practical · Create UCR · yesterday 16:40</p><a class="btn btn--secondary btn--block" href="#">View work</a></li>
+          <li class="card stack" style="gap:8px"><div class="row row--between" style="align-items:flex-start"><span><strong>Efua Owusu</strong><br><span class="small c-subtle">STU-0351 · Theory</span></span><span class="pill pill--neutral">Not needed</span></div><p class="small">Assessment · Module 4 · 28 Nov</p><a class="btn btn--secondary btn--block" href="#">View</a></li>
+          <li class="card stack" style="gap:8px"><div class="row row--between" style="align-items:flex-start"><span><strong>Yaw Asante</strong><br><span class="small c-subtle">STU-0297 · Hybrid · paused</span></span><span class="pill pill--error">Access expired</span></div><p class="small">Module 1 · Lesson 1.4 · 12 Nov</p><a class="btn btn--secondary btn--block" href="#">Renew access</a></li>
+        </ul>
+        <div class="row row--between small muted" style="padding:14px 20px;border-top:1px solid var(--line-soft)"><span>Showing 4 of 24 students</span><a href="#" style="font-weight:600;text-decoration:none">Next page</a></div>
+      </section>
+    </main>
+  </div>
+</div>
+</body>
+</html>

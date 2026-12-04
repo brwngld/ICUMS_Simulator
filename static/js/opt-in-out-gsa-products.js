@@ -20,8 +20,8 @@ function renderGsaProducts() {
   gsaPage = Math.min(gsaPage, pageCount);
   gsaList.innerHTML = filteredGsaProducts.slice((gsaPage - 1) * 10, gsaPage * 10).map((entry) => {
     const number = gsaProducts.indexOf(entry) + 1;
-    return `<tr data-name="${entry[0]}" data-fee="${entry[1]}"><td>${number}</td><td>${entry[0]}</td><td>${entry[1]}</td><td>GHS</td><td></td></tr>`;
-  }).join("") || `<tr><td class="empty-row" colspan="5">No fictional product found.</td></tr>`;
+    return `<tr class="is-pickable" data-name="${entry[0]}" data-fee="${entry[1]}"><td>${number}</td><td>${entry[0]}</td><td>${entry[1]}</td><td>GHS</td><td></td></tr>`;
+  }).join("") || `<tr class="empty-row"><td colspan="5">No data found.</td></tr>`;
   window.drawDialogPager(gsaPagination, { total: filteredGsaProducts.length, page: gsaPage, pageCount, onPage: (page) => { gsaPage = page; renderGsaProducts(); } });
 }
 
@@ -30,7 +30,7 @@ function addGsaProductRow() {
   const number = productRows.children.length + 1;
   const row = document.createElement("tr");
   row.className = "gsa-product-row";
-  row.innerHTML = `<td>${number}</td><td><div class="document-type-field"><input class="gsa-product-name" readonly aria-label="GSA Product Group ${number}"><button class="gsa-product-search" type="button" aria-label="Search GSA Product Group ${number}">⌕</button></div></td><td><input class="gsa-product-fee" readonly aria-label="Product Group Fee ${number}"></td><td><input value="GHS" readonly aria-label="Currency ${number}"></td><td><button class="document-delete-button" type="button">Delete</button></td>`;
+  row.innerHTML = `<td>${number}</td><td><div class="lookup lookup--name-first document-type-field"><input class="input gsa-product-name" readonly aria-label="GSA Product Group ${number}"><button class="icon-btn gsa-product-search" type="button" aria-label="Search GSA Product Group ${number}"><svg class="icon"><use href="#i-search"></use></svg></button></div></td><td><input class="input gsa-product-fee" readonly aria-label="Product Group Fee ${number}"></td><td><input class="input" value="GHS" readonly aria-label="Currency ${number}"></td><td><button class="btn btn--secondary document-delete-button" style="min-height:32px;padding:0 12px;font-size:13px" type="button">Delete</button></td>`;
   row.querySelector(".document-delete-button").addEventListener("click", () => { row.remove(); if (!productRows.children.length) addGsaProductRow(); });
   productRows.appendChild(row);
 }
@@ -44,7 +44,7 @@ mda.addEventListener("change", () => {
   }
   else {
     addProductButton.hidden = false;
-    productRows.innerHTML = `<tr class="product-empty"><td class="empty-row" colspan="5">No fictional data found.</td></tr>`;
+    productRows.innerHTML = `<tr class="product-empty empty-row"><td colspan="5">No data found.</td></tr>`;
   }
 });
 

@@ -1,0 +1,93 @@
+{% extends "core/base_student.html" %}
+{% block title %}Review · {{ learner }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+One learner's tries at one final, for the instructor (2026-12-03): each try
+with every marked value (what they entered and what was expected) and every
+question (their choice and the right answer). A learner who used every try
+can be given another, with an optional note they are sent.
+{% endcomment %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{{ results_url }}">← Learner results</a></nav>
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">{{ course.title }} · {{ label }}</p>
+      <h1 class="h1">{{ learner }}</h1>
+      <p class="tp-meta"><span>{{ username }}</span><span>{{ tries|length }} tr{{ tries|length|pluralize:"y,ies" }}</span>
+        <span class="pill {% if passed %}pill--success{% elif locked %}pill--warn{% else %}pill--neutral{% endif %}">{% if passed %}Passed{% elif locked %}Waiting for your review{% elif tries_left is None %}Can try again{% else %}{{ tries_left }} tr{{ tries_left|pluralize:"y,ies" }} left{% endif %}</span></p>
+    </div>
+  </header>
+
+  <div class="tp-editor">
+    <div class="tp-editor__main">
+      {% for item in tries %}{% with attempt=item.attempt %}
+        <details class="card tp-review-try"{% if forloop.first %} open{% endif %}>
+          <summary>
+            <span class="stack" style="gap:2px"><strong>Try {{ forloop.revcounter }}</strong><small class="muted">{{ attempt.submitted_at|date:"j M Y, H:i" }}{% if attempt.timed_out %} · time ran out{% endif %}</small></span>
+            <span class="pill {% if attempt.passed %}pill--success{% else %}pill--error{% endif %}">{% if attempt.passed %}Passed{% else %}Not passed{% endif %} · {{ attempt.score }}%</span>
+          </summary>
+          <div class="stack" style="gap:14px">
+            {% if attempt.task_score is not None and attempt.question_score is not None %}<p class="small muted" style="margin:0">Task {{ attempt.task_score }}% and questions {{ attempt.question_score }}%, averaged. Pass mark {{ final.pass_mark }}%.</p>{% endif %}
+            {% if item.lines %}
+              <section class="stack" style="gap:6px">
+                <h2 class="h3">Simulator task</h2>
+                {% if attempt.version %}<p class="small muted" style="margin:0">{{ attempt.version.task }}</p>{% endif %}
+                <table class="tp-review-table">
+                  <thead><tr><th scope="col">Marked</th><th scope="col">Learner entered</th><th scope="col">Expected</th><th scope="col"><span class="sr-only">Result</span></th></tr></thead>
+                  <tbody>
+                    {% for line in item.lines %}
+                      <tr class="{% if line.ok %}is-right{% else %}is-wrong{% endif %}"><td>{{ line.label }}</td><td>{{ line.entered|default:"—" }}</td><td>{{ line.expected|default:"—" }}</td><td>{% if line.ok %}✓{% else %}✕{% endif %}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </section>
+            {% endif %}
+            {% if item.questions %}
+              <section class="stack" style="gap:6px">
+                <h2 class="h3">Questions</h2>
+                <table class="tp-review-table">
+                  <thead><tr><th scope="col">Question</th><th scope="col">Learner chose</th><th scope="col">Right answer</th><th scope="col"><span class="sr-only">Result</span></th></tr></thead>
+                  <tbody>
+                    {% for q in item.questions %}
+                      <tr class="{% if q.ok %}is-right{% else %}is-wrong{% endif %}"><td>{{ q.number }}. {{ q.prompt }}</td><td>{{ q.chosen|default:"Not answered" }}</td><td>{{ q.answer }}</td><td>{% if q.ok %}✓{% else %}✕{% endif %}</td></tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </section>
+            {% endif %}
+          </div>
+        </details>
+      {% endwith %}{% endfor %}
+    </div>
+
+    <aside class="tp-editor__aside">
+      <section class="card stack" aria-labelledby="grant-h">
+        <h2 class="h3" id="grant-h">Another try</h2>
+        {% if locked %}
+          <p class="small muted" style="margin:0">{{ learner }} has used every try. When you have reviewed their work, give them one more. They are told straight away.</p>
+          <form method="post" class="stack cd-fields" style="gap:10px">{% csrf_token %}<input type="hidden" name="action" value="grant">
+            <div><label for="grant-note">Note to the learner <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="textarea" id="grant-note" name="note" rows="4" maxlength="1000" placeholder="For example: Check the exporter details against the invoice before you save."></textarea></div>
+            <button class="btn btn--primary" type="submit">Give another try</button>
+          </form>
+        {% elif passed %}
+          <p class="small muted" style="margin:0">{{ learner }} has passed this final.</p>
+        {% else %}
+          <p class="small muted" style="margin:0">{% if tries_left is None %}Learners can retake this final as often as they need.{% else %}{{ learner }} still has {{ tries_left }} tr{{ tries_left|pluralize:"y,ies" }} left.{% endif %}</p>
+        {% endif %}
+        {% if grants %}
+          <div class="stack" style="gap:6px">
+            <p class="eyebrow">Tries you've given</p>
+            <ul class="tp-grant-list small">
+              {% for item in grants %}<li><strong>{{ item.granted_at|date:"j M Y, H:i" }}</strong>{% if item.granted_by %} · {{ item.granted_by.get_full_name|default:item.granted_by.username }}{% endif %}{% if item.note %}<span class="muted">“{{ item.note }}”</span>{% endif %}</li>{% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </section>
+    </aside>
+  </div>
+</main>
+</div>
+{% endblock %}

@@ -1,67 +1,60 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
 {% block title %}{{ page_title }} · Consignment Application · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261012-3">
-  <link rel="stylesheet" href="{% static 'css/ucr-create.css' %}?v=20261012-2">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-<header class="dash-head"><div><p class="dash-eyebrow">Single Window · Application · {{ breadcrumb_section }}</p><h1>{{ page_title }}</h1></div></header><div class="cargo-breadcrumb"><a href="{% url 'single-window-workspace' %}">Single Window</a><span>›</span><span>Application</span><span>›</span><details><summary>{{ breadcrumb_section }}</summary><a href="{{ breadcrumb_create_path }}">Create Application</a><a href="{{ breadcrumb_search_path }}">Search Application</a></details><span>›</span><strong>{{ page_title }}</strong></div>
-<div class="cargo-content">
-  <section class="cargo-panel ucr-form-panel">
-    <div class="ucr-form-head"><h2 class="ucr-form-title">NEW CONSIGNMENT REQUEST</h2><span class="required-note">* required</span></div>
-    <table class="ucr-view-table boe-box-grid"><colgroup><col style="width:15%"><col style="width:35%"><col style="width:15%"><col style="width:35%"></colgroup><tbody>
-      <tr>
-        <th><label for="consignment-type">Type <span class="boe-req">*</span></label></th>
-        <td><select class="boe-field" id="consignment-type" required>
-          <option value="">-- Select One --</option>
-          <option value="SG">SG, Single Consignment</option>
-          <option value="SB">SB, Sub Consignment</option>
-          <option value="NB">NB, Non B/L</option>
-        </select></td>
-        <th><label for="consignment-master">Master No.</label></th>
-        <td><input class="boe-field" id="consignment-master" maxlength="30" disabled></td>
-      </tr>
-      <tr>
-        <th><label for="consignment-ucr">UCR No. <span class="boe-req">*</span></label></th>
-        <td><span class="boe-compound"><input class="boe-field" id="consignment-ucr" maxlength="20" style="flex:1 1 auto;"><button class="boe-lookup-btn" type="button" id="consignment-ucr-search" aria-label="Search UCR">{% include "components/icon.html" with name="search" %}</button></span></td>
-        <th><label for="consignment-mdas">MDA <span class="boe-req">*</span></label></th>
-        <td><select class="boe-field" id="consignment-mdas" required><option value="">-- Select One --</option></select></td>
-      </tr>
-      <tr>
-        <th><label for="consignment-applications">Application <span class="boe-req">*</span></label></th>
-        <td><select class="boe-field" id="consignment-applications" required><option value="">-- Select One --</option></select></td>
-        <th><label for="consignment-processes">Process <span class="boe-req">*</span></label></th>
-        <td><select class="boe-field" id="consignment-processes" required><option value="">-- Select One --</option></select></td>
-      </tr>
-    </tbody></table>
-    <p class="dialog-help" id="consignment-status" role="status" hidden></p>
-    <div class="cargo-actions">
-      <button class="secondary-button" id="consignment-copy" type="button">⧉ Copy Application</button>
-      <button class="primary-button" id="consignment-create" type="button">Create Application Form</button>
+{% comment %} Single Window › Application › Consignment Application › Create Application — approved simulator design. The script below drives the MDA cascade, the UCR and copy lookups and creation. {% endcomment %}
+<section class="card form-section" aria-labelledby="consignment-h">
+  <h2 id="consignment-h" class="form-title">New Consignment Request</h2>
+  <div class="kv">
+    <label class="kv__label" for="consignment-type">Type&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><select class="select" id="consignment-type" required><option value="">-- Select One --</option><option value="SG">SG, Single Consignment</option><option value="SB">SB, Sub Consignment</option><option value="NB">NB, Non B/L</option></select></div>
+    <label class="kv__label" for="consignment-master">Master No.</label><div class="kv__field"><input class="input" id="consignment-master" maxlength="30" disabled></div>
+    <label class="kv__label" for="consignment-ucr">UCR No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="consignment-ucr" maxlength="20"><button type="button" id="consignment-ucr-search" aria-label="Search UCR"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
+    <label class="kv__label" for="consignment-mdas">MDA&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="consignment-mdas" required><option value="">-- Select One --</option></select></div>
+    <label class="kv__label" for="consignment-applications">Application&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><select class="select" id="consignment-applications" required><option value="">-- Select One --</option></select></div>
+    <label class="kv__label" for="consignment-processes">Process&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="consignment-processes" required><option value="">-- Select One --</option></select></div>
+  </div>
+  <p class="form-status" id="consignment-status" role="status" hidden></p>
+  <div class="btn-row">
+    <button class="btn btn--secondary" id="consignment-copy" type="button"><svg class="icon icon--sm"><use href="#i-copy"></use></svg>Copy Application</button>
+    <button class="btn btn--secondary" id="consignment-create" type="button"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Create Application Form</button>
+  </div>
+</section>
+
+<dialog id="consignment-ucr-dialog" class="dialog" aria-labelledby="consignment-ucr-title">
+  <form class="dialog__card" onsubmit="return false">
+    <div class="dialog__head"><h2 id="consignment-ucr-title" class="form-title">Search Unique Consignment Ref.</h2><button class="icon-btn" id="consignment-ucr-close" type="button" aria-label="Close UCR search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv">
+      <label class="kv__label" for="consignment-ucr-filter">UCR No.</label><div class="kv__field kv__field--left"><input class="input" id="consignment-ucr-filter"></div>
+      <label class="kv__label" for="consignment-ucr-regime">Regime Type</label><div class="kv__field"><select class="select" id="consignment-ucr-regime"><option value="">-- Select One --</option><option value="EX">EX, Export</option><option value="IM">IM, Import</option><option value="TN">TN, Transhipment</option><option value="TR">TR, Transit</option><option value="FI">FI, Free Zones - Inbound</option><option value="FO">FO, Free Zones - Outbound</option></select></div>
+      <label class="kv__label" for="consignment-ucr-exporter">Exporter Code or Name</label><div class="kv__field kv__field--left"><input class="input" id="consignment-ucr-exporter"></div>
+      <label class="kv__label" for="consignment-ucr-importer">Importer Code or Name</label><div class="kv__field"><input class="input" id="consignment-ucr-importer"></div>
     </div>
-  </section>
-</div>
-</div>
-</div>
+    <div class="dialog__actions"><button class="btn btn--secondary" id="consignment-ucr-reset" type="reset"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button><button class="btn btn--secondary" id="consignment-ucr-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+    <h3 class="form-title">Search Unique Consignment Reference Records</h3>
+    <div class="table-wrap"><table class="table" style="min-width:560px"><thead><tr><th scope="col">UCR No.</th><th scope="col">Regime Type</th><th scope="col">Exporter</th><th scope="col">Importer</th></tr></thead><tbody id="consignment-ucr-results"><tr class="empty-row"><td colspan="4">No data found.</td></tr></tbody></table></div>
+    <div class="dialog-footer" id="consignment-ucr-pagination"></div>
+  </form>
+</dialog>
 
-<dialog id="consignment-ucr-dialog" class="code-dialog" aria-labelledby="consignment-ucr-title"><form class="code-dialog-card" onsubmit="return false"><header><h2 id="consignment-ucr-title">Search Unique Consignment Ref.</h2><button id="consignment-ucr-close" type="button" aria-label="Close UCR search">×</button></header><div class="code-search"><label>UCR No. <input id="consignment-ucr-filter"></label><label>Regime Type <select id="consignment-ucr-regime"><option value="">-- Select One --</option><option value="EX">EX, Export</option><option value="IM">IM, Import</option><option value="TN">TN, Transhipment</option><option value="TR">TR, Transit</option><option value="FI">FI, Free Zones - Inbound</option><option value="FO">FO, Free Zones - Outbound</option></select></label><label>Exporter Code or Name <input id="consignment-ucr-exporter"></label><label>Importer Code or Name <input id="consignment-ucr-importer"></label><button class="primary-button" id="consignment-ucr-submit" type="button">{% include "components/icon.html" with name="search" %} Search</button></div><div class="cargo-actions"><button class="secondary-button" id="consignment-ucr-reset" type="button">Reset Search</button></div><div class="cargo-panel-title"><h2>Search Unique Consignment Reference Records</h2></div><div class="cargo-table-wrap"><table class="ucr-search-table"><thead><tr><th>UCR No.</th><th>Regime Type</th><th>Exporter</th><th>Importer</th></tr></thead><tbody id="consignment-ucr-results"><tr><td class="empty-row" colspan="4">No data found.</td></tr></tbody></table></div><div class="dialog-pagination" id="consignment-ucr-pagination"><span class="dialog-page-indicator"></span></div></form></dialog>
-
-<dialog id="consignment-copy-dialog" class="code-dialog" aria-labelledby="consignment-copy-title">
-  <form class="code-dialog-card" onsubmit="return false">
-    <header><h2 id="consignment-copy-title">Copy Application Data</h2><button type="button" id="consignment-copy-close" aria-label="Close copy application">×</button></header>
-    <div class="code-search"><label>Application No. <input id="consignment-copy-number" maxlength="25" placeholder="e.g. {{ example_number|default:'PCD202610MOTIIDF00001' }}"></label><button class="primary-button" id="consignment-copy-search" type="button">{% include "components/icon.html" with name="search" %} Search</button></div>
-    <div class="cargo-panel-title"><h2>Application Found</h2></div>
-    <div class="cargo-table-wrap"><table class="ucr-view-table"><tbody>
-      <tr><th>MDA</th><td id="consignment-copy-mda">—</td></tr>
-      <tr><th>Application</th><td id="consignment-copy-application">—</td></tr>
-      <tr><th>Process</th><td id="consignment-copy-process">—</td></tr>
-      <tr><th>Status</th><td id="consignment-copy-status">—</td></tr>
-      <tr><th>UCR No.</th><td id="consignment-copy-ucr">—</td></tr>
-    </tbody></table></div>
-    <p class="dialog-help">Copying replaces this request's form data with the found application's data for the MDA selected on the page.</p>
-    <div class="cargo-actions"><button class="primary-button" id="consignment-copy-apply" type="button" disabled>Copy Data</button></div>
+<dialog id="consignment-copy-dialog" class="dialog" aria-labelledby="consignment-copy-title" style="width:min(560px, calc(100vw - 24px))">
+  <form class="dialog__card" onsubmit="return false">
+    <div class="dialog__head"><h2 id="consignment-copy-title" class="form-title">Copy Application Data</h2><button class="icon-btn" type="button" id="consignment-copy-close" aria-label="Close copy application"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv">
+      <label class="kv__label" for="consignment-copy-number">Application No.</label><div class="kv__field kv__field--wide"><input class="input" id="consignment-copy-number" maxlength="25" placeholder="e.g. {{ example_number|default:'PCD202610MOTIIDF00001' }}"></div>
+    </div>
+    <div class="dialog__actions"><button class="btn btn--secondary" id="consignment-copy-search" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+    <h3 class="form-title">Application Found</h3>
+    <div class="kv">
+      <span class="kv__label">MDA</span><div class="kv__field kv__field--wide" id="consignment-copy-mda">—</div>
+      <span class="kv__label">Application</span><div class="kv__field kv__field--wide" id="consignment-copy-application">—</div>
+      <span class="kv__label">Process</span><div class="kv__field kv__field--wide" id="consignment-copy-process">—</div>
+      <span class="kv__label">Status</span><div class="kv__field kv__field--left" id="consignment-copy-status">—</div>
+      <span class="kv__label">UCR No.</span><div class="kv__field" id="consignment-copy-ucr">—</div>
+    </div>
+    <p class="dialog__help">Copying replaces this request's form data with the found application's data for the MDA selected on the page.</p>
+    <div class="dialog__actions"><button class="btn btn--primary" id="consignment-copy-apply" type="button" disabled>Copy Data</button></div>
   </form>
 </dialog>
 
@@ -70,7 +63,7 @@
     const status = document.querySelector("#consignment-status");
     const report = (message, isError) => {
       status.hidden = false;
-      status.classList.toggle("ucr-status-error", Boolean(isError));
+      status.classList.toggle("is-error", Boolean(isError));
       status.textContent = message;
     };
     const clear = () => { status.hidden = true; status.textContent = ""; };
@@ -127,7 +120,7 @@
           ucrResults.replaceChildren();
           (data.results || []).forEach((row) => {
             const tr = document.createElement("tr");
-            tr.style.cursor = "pointer";
+            tr.className = "is-pickable";
             [row.ucr_no, row.regime, row.exporter, row.importer].forEach((text) => {
               const td = document.createElement("td"); td.textContent = text; tr.append(td);
             });
@@ -140,7 +133,8 @@
           });
           if (!(data.results || []).length) {
             const tr = document.createElement("tr");
-            const td = document.createElement("td"); td.colSpan = 4; td.className = "empty-row"; td.textContent = "No data found.";
+            tr.className = "empty-row";
+            const td = document.createElement("td"); td.colSpan = 4; td.textContent = "No data found.";
             tr.append(td); ucrResults.append(tr);
           }
           if (window.drawDialogPager) {
@@ -171,8 +165,10 @@
           document.querySelector("#consignment-copy-status").textContent = data.status;
           document.querySelector("#consignment-copy-ucr").textContent = data.ucr_no;
           copiedSource = data.application_no;
+          // A found source can now be copied.
+          document.querySelector("#consignment-copy-apply").disabled = false;
         })
-        .catch((error) => { copiedSource = null; window.alert(`Copy search failed. ${error.message}`); });
+        .catch((error) => { copiedSource = null; document.querySelector("#consignment-copy-apply").disabled = true; window.alert(`Copy search failed. ${error.message}`); });
     });
 
     // --- Create / Copy submit ---

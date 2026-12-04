@@ -1,21 +1,24 @@
 {% extends "core/base_student.html" %}
 
 {% block title %}Training completion record · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Training completion record{% endblock %}
 
 {% block content %}
-<div class="dash">
-<header class="dash-head"><div><p class="dash-eyebrow">Simulator training record</p><h1>{{ completion.enrolment.student }}</h1><p class="reference-label">This records completion within a training simulator. It is not a government-issued professional qualification.</p></div></header>
-<section class="dash-panel">
-  <div class="dash-panel-head"><h2>{{ completion.enrolment.programme_version.programme.name }}</h2></div>
-  <dl class="record-details">
+<div class="cd cd-page">
+<main class="cd-page-body">
+<header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Simulator training record</p><h1 class="h1">{{ completion.enrolment.student }}</h1><p class="small muted">This records completion within a training simulator. It is not a government-issued professional qualification.</p></div></header>
+<section class="card card--pad-lg stack">
+  <h2 class="h2">{{ completion.enrolment.programme_version.programme.name }}</h2>
+  <dl class="cd-dl">
     <dt>Status</dt><dd>{{ completion.get_status_display }}</dd>
     <dt>Created</dt><dd>{{ completion.created_at }}</dd>
     <dt>Completed</dt><dd>{{ completion.completed_at|default:"Pending approval" }}</dd>
     <dt>Qualifying scenario</dt><dd>{{ completion.qualifying_evaluation.attempt.scenario_version.scenario.title }}</dd>
     <dt>Practical result</dt><dd>{{ completion.qualifying_evaluation.effective_outcome|title }} · {{ completion.qualifying_evaluation.system_percentage }}% system score</dd>
   </dl>
-  {% if certificate %}<p><a class="primary-link" href="{% url 'certificate-detail' certificate.pk %}">Open certificate</a></p>{% endif %}
+  {% if certificate %}<div><a class="btn btn--secondary" href="{% url 'certificate-detail' certificate.pk %}">Open certificate</a></div>{% endif %}
 </section>
-{% if completion.status == "pending_approval" and instructor_view %}<form method="post" action="{% url 'completion-approve' completion.pk %}">{% csrf_token %}<button class="dash-primary" type="submit">Approve completion and issue certificate</button></form>{% endif %}
+{% if completion.status == "pending_approval" and instructor_view %}<form method="post" action="{% url 'completion-approve' completion.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Approve completion and issue certificate</button></form>{% endif %}
+</main>
 </div>
 {% endblock %}

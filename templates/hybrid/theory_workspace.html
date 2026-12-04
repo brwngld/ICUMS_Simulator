@@ -1,0 +1,143 @@
+{% extends "core/base_student.html" %}
+{% load static rich_content %}
+
+{% comment %}
+The Theory lesson page (approved style 2026-12-03): the reading on the left,
+and beside it either the lesson's attachment (PDF or image shown in the
+panel, with Open in a new tab) or the simulator. The lesson ends with Mark as
+read, or with a graded knowledge check (pass mark 70%, any number of tries)
+when the instructor added questions. Reuses the workspace grid, divider and
+narrow-screen pane switch from hybrid-workspace.js.
+{% endcomment %}
+
+{% block title %}{{ lesson.title }} · ICUMS Simulator{% endblock %}
+{% block workspace_name %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-course cd-hyb tp-learn" data-hyb>
+<div class="cd-page-body">
+  {% if preview_mode %}<p class="form-status" role="note">Instructor preview — learners see this once the course is published. Nothing you do here is saved.</p>{% endif %}
+
+  <header class="cd-page-head">
+    <div class="stack" style="gap:4px">
+      {% if not preview_mode %}<a class="cd-card-link small" href="{{ roadmap_url }}">← Course overview</a>{% endif %}
+      <p class="eyebrow eyebrow--brand">{% if module_number %}Module {{ module_number }} · {% endif %}Theory lesson</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+      {% if lesson.summary %}<p class="muted" style="margin:0">{{ lesson.summary }}</p>{% endif %}
+    </div>
+    <div class="row row--wrap" style="gap:10px;align-items:center">
+      {% if complete %}<span class="pill pill--success">Lesson complete ✓</span>{% endif %}
+      <div class="cd-seg cd-hyb-switch" role="group" aria-label="Panel">
+        <button type="button" data-hyb-pane-button="theory" aria-pressed="true">Reading</button>
+        <button type="button" data-hyb-pane-button="sim" aria-pressed="false">{% if show_simulator %}Simulator{% else %}Attachment{% endif %}</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace cd-hyb-grid" data-hyb-grid>
+    <section class="card card--flush workspace__lesson cd-hyb-lesson" data-hyb-pane="theory" aria-label="Reading">
+      <div class="stack cd-hyb-scroll tp-reading">
+        {% if theory %}<div class="cd-rich tp-reading__body" data-reading>{{ theory|rich_content }}</div>{% else %}<p class="muted">The reading for this lesson is not written yet.</p>{% endif %}
+
+        <section class="tp-finish" id="finish" aria-labelledby="finish-h">
+          {% if questions %}
+            <div class="stack" style="gap:2px">
+              <h2 class="h3" id="finish-h">Knowledge check</h2>
+              <p class="small muted" style="margin:0">Score {{ pass_mark }}% or more to open the next lesson. You can try as many times as you need.</p>
+            </div>
+            {% if result %}
+              {% if passed %}
+                <div class="tp-result tp-result--pass" role="status"><strong>You scored {{ result.score }}%. Passed ✓</strong>{% if result.score < 100 %}<span class="small">The question{{ result.wrong|length|pluralize }} marked below {{ result.wrong|length|pluralize:"is,are" }} worth another look.</span>{% endif %}</div>
+              {% else %}
+                <div class="tp-result tp-result--fail" role="status"><strong>You scored {{ result.score }}%. You need {{ pass_mark }}%.</strong><span class="small">{{ result.wrong|length }} question{{ result.wrong|length|pluralize }} marked below {{ result.wrong|length|pluralize:"needs,need" }} another look. Read that part of the lesson again, then try again.</span></div>
+              {% endif %}
+            {% endif %}
+            <form method="post" action="{% if not preview_mode %}{% url 'hybrid-theory-submit' lesson.pk %}{% endif %}" class="stack" style="gap:12px">
+              {% csrf_token %}
+              {% for q in questions %}
+                <fieldset class="tp-q{% if q.state %} tp-q--{{ q.state }}{% endif %}">
+                  <legend><span class="tp-q__num">{{ q.number }}</span>{{ q.check.prompt }}</legend>
+                  {% if q.state == "wrong" %}<p class="tp-q__mark">Not quite. Check this part of the reading again.</p>{% elif q.state == "right" %}<p class="tp-q__mark">Correct</p>{% endif %}
+                  {% for index, text in q.options %}
+                    <label class="tp-q__opt"><input type="radio" name="q-{{ q.check.pk }}" value="{{ index }}" required {% if q.chosen == index %}checked{% endif %}{% if preview_mode or review_mode %} disabled{% endif %}><span>{{ text }}</span>{% if preview_mode and index == q.check.answer_index %}<span class="pill pill--success">Correct answer</span>{% endif %}</label>
+                  {% endfor %}
+                </fieldset>
+              {% endfor %}
+              {% if not preview_mode and not review_mode %}
+                <div><button class="btn btn--primary" type="submit">{% if result %}{% if passed %}Check my answers again{% else %}Try again{% endif %}{% else %}Check my answers{% endif %}</button></div>
+              {% endif %}
+            </form>
+          {% elif complete %}
+            <div class="tp-result tp-result--pass" role="status"><strong id="finish-h">Lesson complete ✓</strong><span class="small">You have finished this lesson.</span></div>
+          {% else %}
+            <div class="stack" style="gap:2px"><h2 class="h3" id="finish-h">Finished reading?</h2><p class="small muted" style="margin:0">Mark the lesson as read to open the next one.</p></div>
+            {% if not preview_mode and not review_mode %}
+              <form method="post" action="{% url 'hybrid-theory-submit' lesson.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Mark as read</button></form>
+            {% endif %}
+          {% endif %}
+          {% if complete and next_url %}<div><a class="btn btn--primary" href="{{ next_url }}">Next lesson →</a></div>{% elif complete and not preview_mode %}<div><a class="btn btn--secondary" href="{{ roadmap_url }}">Back to the course overview</a></div>{% endif %}
+        </section>
+      </div>
+    </section>
+
+    <div class="cd-hyb-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize the reading and the panel" data-hyb-divider></div>
+
+    {% if show_simulator %}
+      <section class="sim-pane workspace__sim cd-hyb-sim" data-hyb-pane="sim" aria-label="Simulator">
+        <div class="sim-pane__bar">
+          <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span>
+          <span style="flex:1"></span>
+          <a class="btn btn--secondary" href="{{ frame_url }}" target="_blank" rel="noopener" style="min-height:36px;padding:0 12px;font-size:13px;color:var(--sim-700);border-color:var(--sim-200)">Open in new tab</a>
+        </div>
+        <iframe class="cd-hyb-frame" data-hyb-frame title="Simulator" src="{{ frame_url }}" loading="lazy"></iframe>
+      </section>
+    {% else %}
+      <section class="card card--flush workspace__sim cd-hyb-sim tp-viewer" data-hyb-pane="sim" aria-label="Attachment">
+        {% if attachments %}
+          <div class="tp-viewer__bar">
+            {% if attachments|length > 1 %}
+              <div class="tp-viewer__tabs" role="tablist" aria-label="Attachments">
+                {% for item in attachments %}<button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-viewer-tab="{{ forloop.counter0 }}"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"></use></svg>{{ item.name }}</button>{% endfor %}
+              </div>
+            {% else %}
+              <strong class="tp-viewer__name"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"></use></svg>{{ attachments.0.name }}</strong>
+            {% endif %}
+          </div>
+          {% for item in attachments %}
+            <div class="tp-viewer__doc" data-viewer-doc="{{ forloop.counter0 }}"{% if not forloop.first %} hidden{% endif %}>
+              <div class="tp-viewer__tools"><span class="small muted">{{ item.material.size_display }}</span><a class="btn btn--secondary btn--sm" href="{{ item.url }}" target="_blank" rel="noopener">Open in a new tab</a></div>
+              {% if item.kind == "pdf" %}
+                <p class="tp-viewer__phone-note small">Your phone may not show PDFs here. Tap Open in a new tab to read it.</p>
+                <iframe class="tp-viewer__frame" src="{{ item.url }}" title="{{ item.name }}" loading="lazy"></iframe>
+              {% elif item.kind == "image" %}
+                <div class="tp-viewer__image"><img src="{{ item.url }}" alt="{{ item.name }}"></div>
+              {% else %}
+                <div class="tp-viewer__other"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><p class="small muted">This file can't be shown here. Open it in a new tab to read it.</p></div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="tp-viewer__other"><p class="small muted">There is no attachment for this lesson.</p></div>
+        {% endif %}
+      </section>
+    {% endif %}
+  </div>
+</div>
+</div>
+<script>
+(() => {
+  // Links in the reading open in a new tab, so the lesson stays open.
+  document.querySelectorAll("[data-reading] a[href]").forEach((link) => {
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+  // More than one attachment: tabs switch the document in the panel.
+  const tabs = document.querySelectorAll("[data-viewer-tab]");
+  tabs.forEach((tab) => tab.addEventListener("click", () => {
+    tabs.forEach((other) => other.setAttribute("aria-selected", String(other === tab)));
+    document.querySelectorAll("[data-viewer-doc]").forEach((doc) => { doc.hidden = doc.dataset.viewerDoc !== tab.dataset.viewerTab; });
+  }));
+})();
+</script>
+<script src="{% static 'js/hybrid-workspace.js' %}?v=20261203-1" defer></script>
+{% endblock %}

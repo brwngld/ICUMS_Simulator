@@ -1,6 +1,7 @@
 from html.parser import HTMLParser
 
 import pytest
+from django.templatetags.static import static
 from django.urls import reverse
 
 from accounts.models import User
@@ -68,8 +69,8 @@ def test_frontend_simulator_portal_uses_main_account_but_not_practical_gate(clie
     response = client.get(reverse("simulator-portal"))
     assert response.status_code == 200
     assert b"TRAINING SIMULATOR" in response.content
-    assert b"Cargo tracking dashboard" in response.content
-    assert b"Illustrative only" in response.content
+    assert b"Cargo Tracking" in response.content
+    assert "Training rates · fictional".encode() in response.content
     assert b"Use fictional references only" in response.content
     assert b'id="cargo-search-dialog"' in response.content
     assert b"Cargo search information" in response.content
@@ -78,12 +79,16 @@ def test_frontend_simulator_portal_uses_main_account_but_not_practical_gate(clie
     assert b'id="boe-search-dialog"' in response.content
     assert b"BOE status search" in response.content
     assert b"Importer/Exporter Code" in response.content
-    assert b'Student dashboard' in response.content
+    assert b"Back to learning" in response.content
     assert reverse("dashboard").encode() in response.content
-    # The canonical navigation is now the Unfold sidebar: the three area
-    # groups plus the way back to the learning portal.
-    for item in (b"Cargo", b"Clearance", b"Single Window", b"Workspace home"):
+    # Without simulator access the sidebar leads with the way in, and the top
+    # bar's service-area menu names no area (only More Information).
+    for item in (b"Login", b"Forgot Password?", b"Request Account", b"How-to"):
         assert item in response.content
+    html = response.content.decode()
+    top_bar = html[html.index('<header class="sim-top">') : html.index("</header>")]
+    for item in (">Cargo<", ">Clearance<", ">Single Window<"):
+        assert item not in top_bar
 
 
 @pytest.mark.django_db
@@ -101,9 +106,9 @@ def test_cargo_direct_delivery_frontend_preview(client):
     response = client.get(reverse("cargo-direct-delivery"))
     assert response.status_code == 200
     assert_page_landmarks(response)
-    for item in (b"Direct Delivery", b"Manifest No.", b"BOE Summary Information", b"Container / Chassis List", b"No fictional data found."):
+    for item in (b"Direct Delivery", b"Manifest No.", b"BOE Summary Information", b"Container / Chassis List", b"No data found."):
         assert item in response.content
-    assert b'Student dashboard' in response.content
+    assert b"Back to learning" in response.content
     assert reverse("dashboard").encode() in response.content
     assert b"cargo/service-request" in response.content
 
@@ -172,11 +177,11 @@ def test_clearance_workspace_opens_create_boe_with_regime_lookup(client):
         args=(CustomsRegime.objects.get(code="40").pk,),
     ))
     assert regime_admin.status_code == 200
-    assert b"admin/css/customs-procedure-code.css" in regime_admin.content
+    assert static("admin/css/customs-procedure-code.css").encode() in regime_admin.content
     assert b'rows="2"' in regime_admin.content
     cpc_admin = client.get(reverse("admin:scenarios_customsprocedurecode_add"))
     assert cpc_admin.status_code == 200
-    assert b"admin/css/customs-procedure-code.css" in cpc_admin.content
+    assert static("admin/css/customs-procedure-code.css").encode() in cpc_admin.content
     assert b'rows="2"' in cpc_admin.content
 
 
@@ -243,9 +248,9 @@ def test_create_opt_in_out_frontend_preview(client):
     for item in (b"GFZA, Ghana Free Zone Authority", b"GSA, Ghana Standards Authority", b'id="opt-branch"', b"Product Group Fee", b"Importer Address"):
         assert item in response.content
     assert b'id="mda-branch-dialog"' in response.content
-    assert b"opt-in-out-branches.js" in response.content
+    assert static("js/opt-in-out-branches.js").encode() in response.content
     assert b'id="gsa-product-dialog"' in response.content
-    assert b"opt-in-out-gsa-products.js" in response.content
+    assert static("js/opt-in-out-gsa-products.js").encode() in response.content
     assert b'id="submit-opt"' in response.content
     assert b"FOR PERSONAL EFFECTS" in response.content
 

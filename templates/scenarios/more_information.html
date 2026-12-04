@@ -1,0 +1,14 @@
+{% extends "core/base_simulator.html" %}
+{% load static %}
+{% comment %} More Information: the current training disclaimer, readable before anyone signs in. {% endcomment %}
+{% block title %}More information · ICUMS Simulator{% endblock %}
+{% block sim_title %}More information{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
+{% block simulator_content %}
+<section class="card stack" aria-labelledby="mi-h">
+  <h2 id="mi-h" class="form-title">{{ disclaimer.title }}</h2>
+  <div class="small" style="color:var(--text);line-height:1.6">{{ disclaimer.body|linebreaks }}</div>
+  <p class="small">{% if user.is_authenticated %}<a href="{% url 'simulator-portal' %}">Return to the simulator home</a>{% else %}<a href="{% url 'register' %}">Register as a new student</a> · <a href="{% url 'login' %}">Learning account login</a>{% endif %}</p>
+</section>
+{% endblock %}

@@ -1,28 +1,24 @@
 {% extends "core/base_student.html" %}
 
 {% block title %}Practical training · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Practical training{% endblock %}
 
 {% block content %}
-  <div class="dash">
-    <header class="dash-head">
-      <div>
-        <p class="dash-eyebrow">Practical training</p>
-        <h1>Customs training scenarios</h1>
-        <p>All transactions are fictitious. Scenario screens may be conceptual until validated against permitted reference material.</p>
-      </div>
-    </header>
-
-    <div class="dash-module-grid">
-      {% for version in scenario_versions %}
-        <article class="dash-panel dash-module">
-          <div class="dash-module-top"><span class="dash-module-icon" aria-hidden="true">{% include "components/icon.html" with name="box" %}</span><span class="dash-pill is-ok">{{ version.get_assistance_mode_display }}</span></div>
-          <p class="dash-eyebrow">{{ version.scenario.get_area_display }} · {{ version.get_purpose_display }}</p>
-          <strong>{{ version.scenario.title }}</strong>
-          <small>{{ version.learning_objective }}</small>
-          <small class="dash-muted">Structure: {{ version.get_reference_status_display }}</small>
-          <a class="dash-module-link" href="{% url 'scenario-detail' version.pk %}">View scenario →</a>
-        </article>
-      {% empty %}<section class="dash-panel"><p class="dash-empty">No practical scenarios are published yet.</p></section>{% endfor %}
-    </div>
+<div class="cd cd-page">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Practical training</p><h1 class="h1">Customs training scenarios</h1><p class="muted">All transactions are fictitious. Scenario screens may be conceptual until validated against permitted reference material.</p></div></header>
+  <div class="cd-card-grid">
+    {% for version in scenario_versions %}
+      <article class="card">
+        <div class="row row--between"><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-cargo"></use></svg></span><span class="pill pill--success">{{ version.get_assistance_mode_display }}</span></div>
+        <p class="eyebrow">{{ version.scenario.get_area_display }} · {{ version.get_purpose_display }}</p>
+        <h2 class="h3">{{ version.scenario.title }}</h2>
+        <span class="small muted">{{ version.learning_objective }}</span>
+        <span class="tiny c-subtle">Structure: {{ version.get_reference_status_display }}</span>
+        <a class="btn btn--secondary" href="{% url 'scenario-detail' version.pk %}{{ programme_param }}">View scenario<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a>
+      </article>
+    {% empty %}<section class="card cd-empty"><p class="muted">No practical scenarios are published yet.</p></section>{% endfor %}
   </div>
+</main>
+</div>
 {% endblock %}

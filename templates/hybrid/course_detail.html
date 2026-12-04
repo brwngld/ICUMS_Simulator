@@ -1,0 +1,282 @@
+{% extends "core/base_student.html" %}{% load static %}
+
+{% block title %}{{ course.title }} · Theory &amp; Practical builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+The course outline (approved style 2026-12-03: next-step guide with quiet
+path cards). Modules fold open like a checklist and hold their lessons; every
+change posts to course_edit. A published course renders read-only with a
+"Make changes" button.
+{% endcomment %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-builder' %}">← Your courses</a></nav>
+
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">Course</p>
+      <h1 class="h1">{{ course.title }}</h1>
+      <p class="tp-meta">
+        <span>{{ summary.module_count }} module{{ summary.module_count|pluralize }} · {{ summary.lesson_count }} lesson{{ summary.lesson_count|pluralize }}</span>
+        <span>{{ summary.learner_count }} learner{{ summary.learner_count|pluralize }}</span>
+        <span class="pill {% if summary.status == "published" %}pill--success{% elif summary.status == "changes" %}pill--warn{% else %}pill--neutral{% endif %}">{{ summary.status_label }}</span>
+      </p>
+    </div>
+    <div class="row row--wrap" style="gap:8px">
+      {% if has_published %}<a class="btn btn--secondary" href="{% url 'hybrid-course-results' course.pk %}">Learner results{% if summary.waiting %} <span class="pill pill--warn">{{ summary.waiting }} waiting</span>{% endif %}</a>{% endif %}
+      {% if editable %}
+        <a class="btn btn--secondary" href="?edit=details" data-open-dialog="details-dialog">Edit details</a>
+        {% if has_published and not blockers %}
+          <a class="btn btn--primary" href="{% url 'hybrid-course-publish' course.pk %}">Publish changes</a>
+        {% else %}
+        <form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="publish">
+          <button class="btn btn--primary" type="submit" {% if blockers %}disabled title="Finish the parts below first"{% endif %}>{% if has_published %}Publish changes{% else %}Publish{% endif %}</button>
+        </form>
+        {% endif %}
+      {% else %}
+        <form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="start_changes">
+          <button class="btn btn--primary" type="submit">Make changes</button>
+        </form>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if not editable %}
+    <section class="card tp-live" aria-label="This course is live">
+      <span class="tile-icon tile-icon--sim" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+      <span class="stack" style="gap:2px"><strong>This course is live</strong><span class="small muted">Learners are using this version. Choose Make changes to edit it. Learners keep this version until you publish your changes; then they move across with their progress kept.</span></span>
+    </section>
+  {% elif next_action %}
+    <section class="tp-next" aria-label="Your next step">
+      <small>Your next step</small>
+      <strong>{% if next_action.kind == "publish" %}{% if has_published %}Everything is ready. Check what changed, then publish it to your learners.{% else %}Everything is ready. Publish the course so learners can see it.{% endif %}{% else %}{{ summary.next_step }}.{% endif %}</strong>
+      {% if next_action.kind == "publish" and has_published %}
+        <a class="btn" href="{% url 'hybrid-course-publish' course.pk %}">{{ next_action.label }} →</a>
+      {% elif next_action.kind == "publish" %}
+        <form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="publish"><button class="btn" type="submit">{{ next_action.label }} →</button></form>
+      {% elif next_action.kind == "link" %}
+        <a class="btn" href="{{ next_action.href }}">{{ next_action.label }} →</a>
+      {% else %}
+        <a class="btn" href="{{ next_action.href }}" data-open-dialog="{{ next_action.dialog }}"{% if next_action.module %} data-module="{{ next_action.module }}"{% endif %}>{{ next_action.label }} →</a>
+      {% endif %}
+    </section>
+  {% endif %}
+
+  {% if editable and summary.parts %}
+    <div class="tp-progress">
+      <div class="row row--between small"><strong>Course ready to publish</strong><span class="muted">{{ summary.done }} of {{ summary.parts }} parts ready</span></div>
+      <div class="progress progress--success" role="progressbar" aria-label="Parts ready" aria-valuenow="{{ summary.done }}" aria-valuemin="0" aria-valuemax="{{ summary.parts }}"><span style="width:{{ summary.percent }}%"></span></div>
+    </div>
+  {% endif %}
+
+  {% if modules %}
+    {% for row in modules %}
+      <details class="tp-module" open>
+        <summary>
+          <span class="tp-ring" style="--p:{{ row.percent }}%" data-label="{{ row.ready }}/{{ row.lessons|length }}" aria-hidden="true"></span>
+          <span class="tp-module__body">
+            <strong>{{ row.module.title }}</strong>
+            <span class="small muted">Module {{ row.number }} · {% if not row.lessons %}No lessons yet{% elif row.to_finish %}{{ row.to_finish }} lesson{{ row.to_finish|pluralize }} to finish{% else %}All lessons ready{% endif %}</span>
+          </span>
+          <svg class="icon c-subtle tp-module__chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+        </summary>
+        <div class="tp-module__lessons">
+          {% for item in row.lessons %}
+            <div class="tp-lesson">
+              <span class="tp-type {% if item.is_practical %}tp-type--practical{% endif %}" aria-hidden="true"><svg class="icon"><use href="#i-{% if item.is_practical %}monitor{% else %}book{% endif %}"></use></svg></span>
+              <span class="tp-course__body">
+                {% if editable %}<a class="tp-course__link" href="{% url 'hybrid-lesson-edit' item.lesson.pk %}">{{ item.lesson.title }}</a>{% else %}<strong class="tp-course__link">{{ item.lesson.title }}</strong>{% endif %}
+                <small>{{ item.meta }}</small>
+              </span>
+              <span class="tp-course__side">
+                {% if item.ready %}
+                  <span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                {% elif editable %}
+                  <span class="tp-todo" title="{{ item.issues|first }}">Finish it</span>
+                {% endif %}
+                {% if editable %}
+                  <details class="tp-menu">
+                    <summary class="icon-btn" aria-label="More for {{ item.lesson.title }}">⋯</summary>
+                    <div class="menu is-open">
+                      <form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_lesson"><input type="hidden" name="lesson_id" value="{{ item.lesson.pk }}"><input type="hidden" name="direction" value="up"><button class="menu__item" type="submit" {% if forloop.first %}disabled{% endif %}>Move up</button></form>
+                      <form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_lesson"><input type="hidden" name="lesson_id" value="{{ item.lesson.pk }}"><input type="hidden" name="direction" value="down"><button class="menu__item" type="submit" {% if forloop.last %}disabled{% endif %}>Move down</button></form>
+                      <div class="menu__sep"></div>
+                      <form method="post" action="{% url 'hybrid-course-edit' course.pk %}" data-confirm-submit="Remove the lesson “{{ item.lesson.title }}”? Its reading, steps and attachments are removed too.">{% csrf_token %}<input type="hidden" name="action" value="delete_lesson"><input type="hidden" name="lesson_id" value="{{ item.lesson.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove lesson</button></form>
+                    </div>
+                  </details>
+                {% endif %}
+              </span>
+            </div>
+          {% empty %}
+            <p class="small muted tp-module__empty">No lessons in this module yet.</p>
+          {% endfor %}
+          {% if row.final %}
+            <div class="tp-lesson tp-final-row">
+              <span class="tp-type tp-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
+              <span class="tp-course__body">
+                {% if editable %}<a class="tp-course__link" href="{% url 'hybrid-final-edit' row.final.final.pk %}">{{ row.final.label }}</a>{% else %}<strong class="tp-course__link">{{ row.final.label }}</strong>{% endif %}
+                <small>{{ row.final.meta }}</small>
+              </span>
+              <span class="tp-course__side">
+                {% if row.final.ready %}<span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>{% elif editable %}<span class="tp-todo" title="{{ row.final.issues|first }}">Finish it</span>{% endif %}
+              </span>
+            </div>
+          {% endif %}
+        </div>
+        {% if editable %}
+          <div class="tp-module__foot">
+            <a class="btn btn--quiet" href="?new=lesson&amp;module={{ row.module.pk }}" data-open-dialog="lesson-dialog" data-module="{{ row.module.pk }}">+ Add a lesson</a>
+            {% if not row.final %}<form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="add_module_final"><input type="hidden" name="module_id" value="{{ row.module.pk }}"><button class="btn btn--quiet" type="submit">+ Add a module final</button></form>{% endif %}
+            <details class="tp-menu">
+              <summary class="btn btn--quiet btn--sm" aria-label="More for module {{ row.module.title }}">Module options</summary>
+              <div class="menu is-open">
+                <a class="menu__item" href="?rename=module-{{ row.module.pk }}" data-open-dialog="rename-module-{{ row.module.pk }}"><svg class="icon"><use href="#i-pencil"></use></svg>Rename</a>
+                <form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_module"><input type="hidden" name="module_id" value="{{ row.module.pk }}"><input type="hidden" name="direction" value="up"><button class="menu__item" type="submit" {% if forloop.first %}disabled{% endif %}>Move up</button></form>
+                <form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="move_module"><input type="hidden" name="module_id" value="{{ row.module.pk }}"><input type="hidden" name="direction" value="down"><button class="menu__item" type="submit" {% if forloop.last %}disabled{% endif %}>Move down</button></form>
+                <div class="menu__sep"></div>
+                {% if row.lessons %}
+                  <span class="menu__item tp-menu__note">Remove its lessons before removing the module</span>
+                {% else %}
+                  <a class="menu__item menu__item--danger" href="?confirm=module-{{ row.module.pk }}" data-open-dialog="confirm-module-{{ row.module.pk }}">Remove module</a>
+                {% endif %}
+              </div>
+            </details>
+          </div>
+        {% endif %}
+      </details>
+    {% endfor %}
+    {% if course_final %}
+      <div class="tp-module tp-final-course">
+        <div class="tp-module__lessons">
+          {% if course_final %}
+            <div class="tp-lesson tp-final-row">
+              <span class="tp-type tp-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
+              <span class="tp-course__body">
+                {% if editable %}<a class="tp-course__link" href="{% url 'hybrid-final-edit' course_final.final.pk %}">{{ course_final.label }}</a>{% else %}<strong class="tp-course__link">{{ course_final.label }}</strong>{% endif %}
+                <small>{{ course_final.meta }}</small>
+              </span>
+              <span class="tp-course__side">
+                {% if course_final.ready %}<span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>{% elif editable %}<span class="tp-todo" title="{{ course_final.issues|first }}">Finish it</span>{% endif %}
+              </span>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+    {% if editable %}<div class="row row--wrap" style="gap:8px">
+      <a class="btn btn--secondary" href="?new=module" data-open-dialog="module-dialog">+ Add a module</a>
+      {% if not course_final %}<form method="post" action="{% url 'hybrid-course-edit' course.pk %}">{% csrf_token %}<input type="hidden" name="action" value="add_course_final"><button class="btn btn--secondary" type="submit">+ Add a course final</button></form>{% endif %}
+    </div>{% endif %}
+  {% elif editable %}
+    <section class="card tp-welcome" aria-labelledby="tp-first-module">
+      <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+      <h2 class="h2" id="tp-first-module">Add the first module</h2>
+      <p class="muted">Modules split the course into parts. Learners take them in order, and each module holds its lessons.</p>
+      <a class="btn btn--primary" href="?new=module" data-open-dialog="module-dialog">+ Add a module</a>
+    </section>
+  {% endif %}
+
+  {% if editable %}
+    <dialog id="module-dialog" class="dialog tp-dialog" aria-labelledby="module-dialog-title" {% if module_form.errors %}open data-has-errors{% elif request.GET.new == "module" %}open{% endif %}>
+      <form method="post" action="{% url 'hybrid-course-edit' course.pk %}" class="dialog__card cd-fields">
+        {% csrf_token %}<input type="hidden" name="action" value="create_module">
+        <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="module-dialog-title">Add a module</h2><p class="dialog__help">For example “Getting started with Single Window”.</p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+        {{ module_form.title.as_field_group }}
+        {{ module_form.description.as_field_group }}
+        <div class="dialog__actions"><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Add module</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="lesson-dialog" class="dialog tp-dialog" aria-labelledby="lesson-dialog-title" {% if lesson_form.errors %}open data-has-errors{% elif lesson_module %}open{% endif %}>
+      <form method="post" action="{% url 'hybrid-course-edit' course.pk %}" class="dialog__card cd-fields">
+        {% csrf_token %}<input type="hidden" name="action" value="create_lesson">
+        <input type="hidden" name="module_id" value="{{ lesson_module|default:'' }}" data-module-field>
+        <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="lesson-dialog-title">Add a lesson</h2><p class="dialog__help">Choose what kind of lesson it is. You write the content next.</p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+        {{ lesson_form.title.as_field_group }}
+        <fieldset class="tp-kinds">
+          <legend>Lesson type</legend>
+          {% for radio in lesson_form.kind %}
+            <label class="tp-kind">
+              <input type="radio" name="{{ radio.data.name }}" value="{{ radio.data.value }}" {% if radio.data.selected %}checked{% endif %} required>
+              <span class="tp-type {% if radio.data.value == "interactive_practical" %}tp-type--practical{% endif %}" aria-hidden="true"><svg class="icon"><use href="#i-{% if radio.data.value == "interactive_practical" %}monitor{% else %}book{% endif %}"></use></svg></span>
+              <span class="stack" style="gap:2px"><strong>{{ radio.choice_label }}</strong><small>{% if radio.data.value == "interactive_practical" %}A reading, then steps learners follow in the simulator. You record the steps in the Demonstration Studio.{% else %}A reading, with an attachment or the simulator beside it.{% endif %}</small></span>
+            </label>
+          {% endfor %}
+          {% if lesson_form.kind.errors %}<p class="errorlist">Choose a lesson type.</p>{% endif %}
+        </fieldset>
+        <div class="dialog__actions"><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Add lesson</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="details-dialog" class="dialog tp-dialog" aria-labelledby="details-dialog-title" {% if details_form.errors %}open data-has-errors{% elif request.GET.edit == "details" %}open{% endif %}>
+      <form method="post" action="{% url 'hybrid-course-edit' course.pk %}" class="dialog__card cd-fields">
+        {% csrf_token %}<input type="hidden" name="action" value="update_course">
+        <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="details-dialog-title">Course details</h2></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+        {{ details_form.title.as_field_group }}
+        {{ details_form.description.as_field_group }}
+        <div class="dialog__actions"><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Save</button></div>
+      </form>
+    </dialog>
+
+    {% for row in modules %}
+      <dialog id="rename-module-{{ row.module.pk }}" class="dialog tp-dialog" aria-labelledby="rename-title-{{ row.module.pk }}" {% if rename_target == row.module %}open data-has-errors{% elif rename_module == row.module %}open{% endif %}>
+        <form method="post" action="{% url 'hybrid-course-edit' course.pk %}" class="dialog__card cd-fields">
+          {% csrf_token %}<input type="hidden" name="action" value="rename_module"><input type="hidden" name="module_id" value="{{ row.module.pk }}">
+          <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="rename-title-{{ row.module.pk }}">Rename module</h2></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+          {% if rename_target == row.module %}{{ rename_form.title.as_field_group }}{{ rename_form.description.as_field_group }}{% else %}
+            <div><label for="rename-name-{{ row.module.pk }}">Module name</label><input class="input" id="rename-name-{{ row.module.pk }}" name="title" value="{{ row.module.title }}" maxlength="180" required></div>
+            <div><label for="rename-desc-{{ row.module.pk }}">Short description</label><textarea class="textarea" id="rename-desc-{{ row.module.pk }}" name="description" rows="2">{{ row.module.description }}</textarea></div>
+          {% endif %}
+          <div class="dialog__actions"><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Save</button></div>
+        </form>
+      </dialog>
+      {% if not row.lessons %}
+        <dialog id="confirm-module-{{ row.module.pk }}" class="dialog tp-dialog" aria-labelledby="confirm-title-{{ row.module.pk }}" {% if confirm_module == row.module %}open{% endif %}>
+          <form method="post" action="{% url 'hybrid-course-edit' course.pk %}" class="dialog__card">
+            {% csrf_token %}<input type="hidden" name="action" value="delete_module"><input type="hidden" name="module_id" value="{{ row.module.pk }}">
+            <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="confirm-title-{{ row.module.pk }}">Remove module?</h2><p class="dialog__help">“{{ row.module.title }}” will be removed from this course.</p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+            <div class="dialog__actions"><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Cancel</a><button class="btn cd-btn-danger" type="submit">Remove module</button></div>
+          </form>
+        </dialog>
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+</main>
+</div>
+
+<script>
+(() => {
+  const open = (dialog) => {
+    if (dialog.open) dialog.close();
+    dialog.showModal();
+    const invalid = dialog.querySelector('[aria-invalid="true"]');
+    const first = invalid || dialog.querySelector("input:not([type=hidden]), textarea");
+    if (first) first.focus();
+  };
+  document.querySelectorAll("[data-open-dialog]").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      const dialog = document.getElementById(el.dataset.openDialog);
+      if (!dialog) return;
+      event.preventDefault();
+      el.closest("details.tp-menu")?.removeAttribute("open");
+      const field = dialog.querySelector("[data-module-field]");
+      if (field && el.dataset.module) field.value = el.dataset.module;
+      open(dialog);
+    });
+  });
+  document.querySelectorAll("dialog.tp-dialog").forEach((dialog) => {
+    dialog.querySelectorAll("[data-close-dialog]").forEach((b) => b.addEventListener("click", () => dialog.close()));
+    dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
+    if (dialog.hasAttribute("open")) open(dialog);
+  });
+  document.querySelectorAll("form[data-confirm-submit]").forEach((form) => {
+    form.addEventListener("submit", (event) => { if (!window.confirm(form.dataset.confirmSubmit)) event.preventDefault(); });
+  });
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll("details.tp-menu[open]").forEach((menu) => { if (!menu.contains(event.target)) menu.removeAttribute("open"); });
+  });
+})();
+</script>
+{% endblock %}

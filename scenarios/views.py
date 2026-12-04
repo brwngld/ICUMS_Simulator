@@ -2,15 +2,16 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model, login as auth_login
 from django.contrib.auth.decorators import login_required
 from django.core.validators import validate_email
-from django.http import HttpResponse, JsonResponse, FileResponse
+from django.http import Http404, HttpResponse, JsonResponse, FileResponse
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Q, Max
 from django.db.models.functions import Coalesce
 from django.db.models import Case, IntegerField, Value, When
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 
+from core import throttle
 from core.admin_dashboard import render_student_page
 from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
@@ -24,10 +25,12 @@ def _q2(value):
     return Decimal(str(value or 0)).quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
 from datetime import date, timedelta
 import json
+import os
 
-from onboarding.services import active_enrolment_for, needs_disclaimer_acceptance
+from onboarding.services import active_enrolments, enrolment_for_request, needs_disclaimer_acceptance, programme_param
 
 from .country_codes import COUNTRY_CODES, COUNTRY_CODE_SET
+from . import simulator_session
 
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
 from .models import CUSTOMS_ZONES
@@ -41,7 +44,8 @@ from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build
 from assessment.service import compute_tax_preview
 from .services import available_actions, perform_action, practical_is_unlocked, record_hint, start_or_resume_attempt
 from .bindings import SIMULATOR_BINDING_ROUTES
-from .verification import record_step_open, verify_step
+from . import guides
+from .verification import mark_step_verified, record_step_open, verify_step
 from accounts.models import SimulatorCredential
 from django.utils.http import url_has_allowed_host_and_scheme
 
@@ -107,6 +111,26 @@ def _safe_simulator_next(request):
     return candidate
 
 
+def _frame_for_practice_desk(request, response):
+    """Let this origin frame a simulator page inside a guided-practice pane.
+
+    The permission is granted per response, only when the browser itself reports
+    that this document is being loaded as a frame (``Sec-Fetch-Dest: iframe``),
+    so it survives the simulator's own POST-then-redirect navigation (save a
+    draft, land on its detail page) that a query-string marker could not.
+    ``DENY`` stays the default for every other request and for the rest of the
+    site; Django's clickjacking middleware leaves a header that the view has
+    already set alone, so no settings change is involved.
+
+    The name still points at the /test desk spike that introduced it, but the
+    shipped Theory & Practical workspace (``hybrid-workspace``) depends on the
+    same behaviour, so removing the desk does not make this dead code.
+    """
+    if request.method == "GET" and request.headers.get("Sec-Fetch-Dest", "") == "iframe":
+        response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    return response
+
+
 def simulator_access_required(view):
     @wraps(view)
     def wrapped(request, *args, **kwargs):
@@ -116,13 +140,28 @@ def simulator_access_required(view):
             if requested.startswith("/practical/") and not requested.startswith("//"):
                 request.session["simulator_login_next"] = requested
             return redirect(f"{reverse('simulator-portal')}?login=1")
-        return view(request, *args, **kwargs)
+        return _frame_for_practice_desk(request, view(request, *args, **kwargs))
     return wrapped
 
 
 def simulator_portal(request):
     student_id_hint = request.user.student_id if request.user.is_authenticated else ""
-    return render_student_page(request, "scenarios/portal.html", {"simulator_access": _has_simulator_access(request), "student_id_hint": student_id_hint})
+    response = render_student_page(request, "scenarios/portal.html", {"simulator_access": _has_simulator_access(request), "student_id_hint": student_id_hint})
+    return _frame_for_practice_desk(request, response)
+
+
+def simulator_more_information(request):
+    """Public explainer shown where the service-area menu would otherwise be.
+
+    Reachable without an account: it is the answer to "is this the real
+    ICUMS?", so it has to be readable before anyone can sign in.
+    """
+    from onboarding.services import current_disclaimer
+
+    return render_student_page(request, "scenarios/more_information.html", {
+        "disclaimer": current_disclaimer(),
+        "simulator_access": _has_simulator_access(request),
+    })
 
 
 @require_POST
@@ -165,21 +204,45 @@ def simulator_review_exit(request):
 def simulator_login(request):
     student_id = request.POST.get("student_id", "").strip().upper()
     password = request.POST.get("password", "")
+    address = throttle.client_address(request)
+    if throttle.exhausted("sim-login:id", student_id, throttle.SIMULATOR_ID_LIMIT, throttle.SIMULATOR_WINDOW_SECONDS) or throttle.exhausted(
+        "sim-login:address", address, throttle.SIMULATOR_ADDRESS_LIMIT, throttle.SIMULATOR_WINDOW_SECONDS
+    ):
+        messages.error(request, "Too many failed simulator sign-in attempts. Please wait a few minutes and try again.")
+        return redirect("simulator-portal")
     credential = SimulatorCredential.objects.select_related("user").filter(user__student_id=student_id).first()
     if not credential or not credential.matches(password):
+        throttle.record("sim-login:id", student_id, throttle.SIMULATOR_WINDOW_SECONDS)
+        throttle.record("sim-login:address", address, throttle.SIMULATOR_WINDOW_SECONDS)
         messages.error(request, "The Student ID or simulator password is invalid or expired.")
         return redirect("simulator-portal")
     user = credential.user
     if not user.is_active:
         messages.error(request, "This student account is inactive.")
         return redirect("simulator-portal")
+    throttle.clear("sim-login:id", student_id)
     auth_login(request, user, backend="django.contrib.auth.backends.ModelBackend")
     request.session["simulator_user_id"] = str(user.pk)
+    simulator_session.touch(request)
     messages.success(request, "Simulator access granted.")
     next_path = _safe_simulator_next(request)
     if next_path:
         return redirect(next_path)
     return redirect("simulator-portal")
+
+
+@require_POST
+def simulator_keepalive(request):
+    """The top bar's Reset: restart the 30-minute simulator countdown.
+
+    The idle-timeout middleware has already counted this request as activity
+    (it is under /practical/); the answer is the fresh time left, or 0 when
+    the sign-in had already ended.
+    """
+    from django.http import JsonResponse
+
+    left = simulator_session.seconds_left(request)
+    return JsonResponse({"seconds_left": left or 0})
 
 
 @require_POST
@@ -311,7 +374,12 @@ def clearance_cpc_search(request):
 @simulator_access_required
 def clearance_reference_page(request, page_key):
     title = page_key.replace("-", " ").title()
-    return render_student_page(request, "scenarios/clearance_reference_page.html", {"title": title})
+    return render_student_page(request, "scenarios/clearance_reference_page.html", {
+        "title": title,
+        "clearance_fields": ["Reference No.", "Status", "Importer Code or Name", "Register Date"],
+        "clearance_statuses": ["Draft", "Submitted", "Approved"],
+        "clearance_columns": ["No.", "Reference No.", "Importer", "Status", "Register Date"],
+    })
 
 
 @simulator_access_required
@@ -393,7 +461,26 @@ def single_window_overview(request):
 def single_window_create_ucr(request):
     draft = None
     draft_id = request.GET.get("draft")
-    if draft_id and draft_id.isdigit():
+    from .demonstration_ucr import demonstration_create_draft, demonstration_save_applies
+    from .practice_ucr import practice_create_draft, practice_ucr_applies
+
+    if demonstration_save_applies(request):
+        # A bound demonstration browser resolves this screen through its session
+        # scope only — the ordinary manager can never see or confirm a row here,
+        # and an ordinary draft is not loaded into a recording either (Stage 1B.1).
+        draft = demonstration_create_draft(request, draft_id)
+    elif practice_ucr_applies(request):
+        # A practising browser resolves its own scratch draft through the bound
+        # attempt's scope; a submitted scratch id redirects to its detail page,
+        # which resolves practice records read-only for their owner.
+        draft = practice_create_draft(request, draft_id)
+        if draft is None and draft_id and draft_id.isdigit():
+            submitted = UcrDeclaration.all_objects.filter(
+                pk=int(draft_id), owner=_effective_owner(request), practice_attempt__isnull=False,
+            ).first()
+            if submitted:
+                return redirect("ucr-detail", record_id=submitted.pk)
+    elif draft_id and draft_id.isdigit():
         candidate = UcrDeclaration.objects.filter(pk=draft_id, owner=_effective_owner(request), status=UcrDeclaration.Status.DRAFT).first()
         if candidate:
             draft = candidate
@@ -624,13 +711,41 @@ def _open_ucr_draft(user):
     return UcrDeclaration.objects.filter(owner=user, status=UcrDeclaration.Status.DRAFT).order_by("-updated_at").first()
 
 
+#: Magic bytes expected for each accepted attachment extension, so a file
+#: renamed to .png cannot carry script or HTML content into the simulator
+#: (audit SEC-07). .doc is the OLE2 compound-document header, .docx a zip.
+UPLOAD_CONTENT_SIGNATURES = {
+    ".pdf": (b"%PDF-",),
+    ".png": (b"\x89PNG\r\n\x1a\n",),
+    ".jpg": (b"\xff\xd8\xff",),
+    ".jpeg": (b"\xff\xd8\xff",),
+    ".doc": (b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1",),
+    ".docx": (b"PK\x03\x04",),
+}
+
+
+def _content_matches_extension(uploaded):
+    """True when the uploaded file's leading bytes fit its own extension."""
+    signatures = UPLOAD_CONTENT_SIGNATURES.get(os.path.splitext(uploaded.name.lower())[1])
+    if signatures is None:
+        return False
+    head = uploaded.read(len(max(signatures, key=len)))
+    uploaded.seek(0)
+    return any(head.startswith(signature) for signature in signatures)
+
+
 def _validate_ucr_attachments(documents, request):
     allowed = {".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx"}
     for key, uploaded in request.FILES.items():
         if not key.startswith("file_") or not key[5:].isdigit():
             continue
         index = int(key[5:])
-        if index >= len(documents) or uploaded.size > 10 * 1024 * 1024 or not any(uploaded.name.lower().endswith(ext) for ext in allowed):
+        if (
+            index >= len(documents)
+            or uploaded.size > 10 * 1024 * 1024
+            or not any(uploaded.name.lower().endswith(ext) for ext in allowed)
+            or not _content_matches_extension(uploaded)
+        ):
             raise ValidationError("Each attachment needs a document row and must be a PDF, image, or Word file under 10 MB.")
 
 
@@ -648,18 +763,61 @@ def _requested_ucr_draft(request, payload):
     if draft_id is None or not str(draft_id).isdigit():
         return None, None
     record = UcrDeclaration.objects.filter(pk=draft_id, owner=request.user).first()
+    if record is None and _addressed_demonstration_draft(request, draft_id):
+        # The address names a record the ordinary surface must never write. Refused
+        # rather than ignored: falling through would answer a demonstration id by
+        # creating an ordinary draft, which is exactly the substitution the
+        # demonstration scope exists to prevent.
+        return None, JsonResponse(
+            {"error": "This declaration is not available for this operation.", "code": "record_out_of_scope"},
+            status=403,
+        )
+    if record and record.reference_state in UcrDeclaration.IMMUTABLE_REFERENCE_STATES:
+        # Stage R4-A: an approved or retired instructor reference is frozen for
+        # every supported write, including its own owner's.
+        return None, JsonResponse(
+            {"error": "This UCR is an approved or retired instructor reference and cannot be modified.", "code": "reference_immutable"},
+            status=403,
+        )
     if record and record.status != UcrDeclaration.Status.DRAFT:
         return None, JsonResponse({"error": "This UCR has already been submitted."}, status=400)
     return record, None
 
 
+def _addressed_demonstration_draft(request, draft_id):
+    """Whether ``draft_id`` names a demonstration record this request owns.
+
+    Ownership is part of the question: a demonstration record belonging to someone
+    else is answered exactly like an unknown id, so the refusal can never confirm
+    that another user's row exists.
+    """
+    return UcrDeclaration.all_objects.filter(
+        pk=draft_id, owner=request.user, demonstration_session__isnull=False
+    ).exists()
+
+
 @simulator_access_required
 @require_POST
 def ucr_save_declaration(request):
-    """Save creates or updates the addressed draft and shows its TEMPUCR reference."""
+    """Save creates or updates the addressed draft and shows its TEMPUCR reference.
+
+    A browser holding a server-side demonstration binding saves into that
+    demonstration instead — the scoped service re-derives every authorization
+    itself and never falls back to an ordinary write (Stage 1B)."""
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_ucr import demonstration_save_applies, save_demonstration_ucr
+
+    if demonstration_save_applies(request):
+        return save_demonstration_ucr(request)
+    from .practice_ucr import practice_ucr_applies, save_practice_ucr
+
+    if practice_ucr_applies(request):
+        # A practising browser saves into its lesson's scratch scope — the
+        # record is verified against the practice attempt and discarded when
+        # the run completes; it never becomes an ordinary learner record.
+        return save_practice_ucr(request)
     payload, errors = _parse_ucr_payload(request)
     if errors:
         return JsonResponse({"errors": errors}, status=400)
@@ -683,10 +841,22 @@ def ucr_save_declaration(request):
 @simulator_access_required
 @require_POST
 def ucr_submit_declaration(request):
-    """Submit closes the addressed draft and issues the final KGHTESTUCR… number."""
+    """Submit closes the addressed draft and issues the final KGHTESTUCR… number.
+
+    A browser holding a server-side demonstration binding submits into that
+    demonstration instead — the scoped service re-derives every authorization
+    itself and never falls back to an ordinary write (Import-UCR foundation)."""
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_ucr import demonstration_submit_applies, submit_demonstration_ucr
+
+    if demonstration_submit_applies(request):
+        return submit_demonstration_ucr(request)
+    from .practice_ucr import practice_ucr_applies, submit_practice_ucr
+
+    if practice_ucr_applies(request):
+        return submit_practice_ucr(request)
     payload, errors = _parse_ucr_payload(request)
     if errors:
         return JsonResponse({"errors": errors}, status=400)
@@ -710,12 +880,24 @@ def ucr_submit_declaration(request):
                          "attachments": _ucr_attachment_payload(record)})
 
 
-@simulator_access_required
-def _ucr_search_queryset(request):
-    """Owner's UCRs filtered by the Search UCR criteria; text fields match exactly, not partially."""
+def _ucr_search_queryset(request, include_demonstration=False):
+    """Owner's UCRs filtered by the Search UCR criteria; text fields match exactly, not partially.
+
+    ``include_demonstration`` extends the pool with the owner's own
+    demonstration-scoped rows: a recording's UCR is invisible to the ordinary
+    manager, but a picker that continues the procedure must reach it.
+    Listing surfaces keep the ordinary pool only, so a demonstration record
+    never appears as a search result.
+    """
     purge_expired_ucr_drafts()
     query = request.GET
-    records = UcrDeclaration.objects.filter(owner=_effective_owner(request)).order_by("-created_at")
+    owner = _effective_owner(request)
+    records = UcrDeclaration.objects.filter(owner=owner)
+    if include_demonstration:
+        records = records | UcrDeclaration.all_objects.filter(
+            owner=owner, demonstration_session__isnull=False,
+        )
+    records = records.order_by("-created_at")
     searched = False
     if query.get("number", "").strip():
         number = query["number"].strip()
@@ -748,6 +930,21 @@ def _ucr_search_queryset(request):
     return records, searched
 
 
+@simulator_access_required
+def single_window_transfer_ucr(request):
+    """Transfer UCR: search form and list (no transfers exist between practice accounts yet)."""
+    return render_student_page(request, "scenarios/single_window_transfer_ucr.html", {
+        "status_options": SINGLE_WINDOW_REFERENCE_PAGES["transfer-ucr"]["status_options"],
+    })
+
+
+@simulator_access_required
+def single_window_received_ucr(request):
+    """Received UCR: search form and list (no transfers exist between practice accounts yet)."""
+    return render_student_page(request, "scenarios/single_window_received_ucr.html")
+
+
+@simulator_access_required
 def single_window_search_ucr(request):
     records, searched = _ucr_search_queryset(request)
     # Nothing is listed until the learner enters at least one search criterion.
@@ -767,7 +964,7 @@ def ucr_reference_search(request):
     for key in ("status", "date_from", "date_to", "reference"):
         query.pop(key, None)
     request.GET = query
-    records, searched = _ucr_search_queryset(request)
+    records, searched = _ucr_search_queryset(request, include_demonstration=True)
 
     def party_display(identity, name):
         if identity and name and identity != name:
@@ -919,7 +1116,24 @@ def _ucr_form_context(record):
 @simulator_access_required
 @require_GET
 def ucr_detail(request, record_id):
-    record = get_object_or_404(UcrDeclaration.objects.select_related("source_ucr"), pk=record_id, owner=_effective_owner(request))
+    owner = _effective_owner(request)
+    record = UcrDeclaration.objects.select_related("source_ucr").filter(pk=record_id, owner=owner).first()
+    if record is None:
+        # Read-only fallbacks: an instructor's own demonstration record — including
+        # a submitted one, which is where a demonstration submit redirects — is
+        # invisible to the ordinary manager. The same is true of a learner's own
+        # practice-run scratch record, which is where a practice submit redirects.
+        # Both scopes are owner-checked and never writable from here; another
+        # user's or an unknown id still 404s exactly as before.
+        record = UcrDeclaration.all_objects.select_related("source_ucr").filter(
+            pk=record_id, owner=owner, demonstration_session__isnull=False
+        ).first()
+    if record is None:
+        record = UcrDeclaration.all_objects.select_related("source_ucr").filter(
+            pk=record_id, owner=owner, practice_attempt__isnull=False
+        ).first()
+    if record is None:
+        raise Http404("No UCR declaration found.")
     context = _ucr_form_context(record)
     context["regime_options"] = UCR_REGIME_OPTIONS
     context["review_mode"] = _review_target(request) is not None
@@ -929,7 +1143,15 @@ def ucr_detail(request, record_id):
 @simulator_access_required
 @require_GET
 def ucr_attachment(request, attachment_id):
-    attachment = get_object_or_404(UcrDocumentAttachment.objects.select_related("ucr"), pk=attachment_id, ucr__owner=_effective_owner(request))
+    # The join to ``ucr`` is where an ordinary surface would otherwise reach a
+    # demonstration record's file: the manager filters the starting model, not a
+    # related path, so the scope is named here.
+    attachment = get_object_or_404(
+        UcrDocumentAttachment.objects.select_related("ucr"),
+        pk=attachment_id,
+        ucr__owner=_effective_owner(request),
+        ucr__demonstration_session__isnull=True,
+    )
     return FileResponse(attachment.file.open("rb"), filename=attachment.original_name)
 
 
@@ -973,6 +1195,11 @@ def ucr_amend(request, record_id):
     if blocked:
         return blocked
     source = get_object_or_404(UcrDeclaration.objects.select_related("source_ucr"), pk=record_id, owner=request.user)
+    if source.reference_state in UcrDeclaration.IMMUTABLE_REFERENCE_STATES:
+        # Stage R4-A: an amendment back-writes the source's regime and
+        # documents, which an approved or retired reference forbids.
+        messages.error(request, "This UCR is an approved or retired instructor reference and cannot be amended.")
+        return redirect("ucr-detail", record_id=record_id)
     if source.status != UcrDeclaration.Status.SUBMITTED:
         messages.error(request, "Submit the original UCR before creating an amendment.")
         return redirect("ucr-detail", record_id=record_id)
@@ -1009,7 +1236,11 @@ def ucr_amend(request, record_id):
     allowed_extensions = {".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx"}
     uploads = [(key, file) for key, file in request.FILES.items() if key.startswith("file_") and key[5:].isdigit()]
     for key, uploaded in uploads:
-        if uploaded.size > 10 * 1024 * 1024 or not any(uploaded.name.lower().endswith(ext) for ext in allowed_extensions):
+        if (
+            uploaded.size > 10 * 1024 * 1024
+            or not any(uploaded.name.lower().endswith(ext) for ext in allowed_extensions)
+            or not _content_matches_extension(uploaded)
+        ):
             messages.error(request, "Attachments must be PDF, image, or Word files under 10 MB.")
             return redirect("ucr-amend", record_id=record_id)
 
@@ -1096,19 +1327,40 @@ def _application_record_payload(record):
 @simulator_access_required
 def consignment_application_create(request):
     """Create or resume the Consignment Document application built on an issued UCR."""
+    owner = _effective_owner(request)
     application = None
     app_id = request.GET.get("app", "")
     if app_id.isdigit():
-        application = ConsignmentApplication.objects.filter(pk=app_id, owner=_effective_owner(request)).first()
+        application = ConsignmentApplication.objects.filter(pk=app_id, owner=owner).first()
+        if application is None:
+            # Read-only fallback: an instructor's own demonstration-scoped
+            # application is invisible to the ordinary manager, and a recording
+            # resumes it by id after a save. Owner-checked, so nobody else's
+            # demonstration record can be reached here.
+            application = ConsignmentApplication.all_objects.filter(
+                pk=app_id, owner=owner, demonstration_session__isnull=False,
+            ).first()
     ucr = application.ucr if application else None
     if ucr is None:
         ucr_no = request.GET.get("ucr", "").strip()
-        ucr = UcrDeclaration.objects.filter(owner=_effective_owner(request), ucr_no__iexact=ucr_no, status=UcrDeclaration.Status.SUBMITTED).first() if ucr_no else None
+        ucr = UcrDeclaration.objects.filter(owner=owner, ucr_no__iexact=ucr_no, status=UcrDeclaration.Status.SUBMITTED).first() if ucr_no else None
+        if ucr is None and ucr_no:
+            # Demonstration scope: the UCR a recording submitted carries a
+            # demonstration_session, so the ordinary manager cannot see it.
+            ucr = UcrDeclaration.all_objects.filter(
+                owner=owner, ucr_no__iexact=ucr_no,
+                status=UcrDeclaration.Status.SUBMITTED, demonstration_session__isnull=False,
+            ).first()
         if ucr is None:
             messages.error(request, "Choose an issued UCR number before creating an application form.")
             return redirect("single-window-create-preparation-application")
         if application is None:
-            application = ConsignmentApplication.objects.filter(owner=_effective_owner(request), ucr=ucr, status=ConsignmentApplication.Status.DRAFT).first()
+            application = ConsignmentApplication.objects.filter(owner=owner, ucr=ucr, status=ConsignmentApplication.Status.DRAFT).first()
+            if application is None:
+                application = ConsignmentApplication.all_objects.filter(
+                    owner=owner, ucr=ucr, status=ConsignmentApplication.Status.DRAFT,
+                    demonstration_session__isnull=False,
+                ).first()
     initial = _application_record_payload(application) if application else _application_initial_from_ucr(ucr)
     if initial.get("shipment_date"):
         initial["shipment_date"] = initial["shipment_date"].isoformat()
@@ -1222,6 +1474,10 @@ def mda_consignment_application_save(request, request_id):
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_mda_boe import demonstration_mda_boe_applies, save_demonstration_mda
+
+    if demonstration_mda_boe_applies(request):
+        return save_demonstration_mda(request)
     record = get_object_or_404(MdaConsignmentRequest, pk=request_id, consignment_application__owner=_effective_owner(request))
     try:
         payload = json.loads(request.body.decode("utf-8"))
@@ -1240,7 +1496,7 @@ def mda_consignment_application_save(request, request_id):
     parties = payload.pop("additional_parties", [])
     record.additional_parties = parties if isinstance(parties, list) else []
     record.form_data = payload
-    record.save(update_fields=("approval_terms", "approval_purpose", "approval_remarks", "additional_parties", "form_data"))
+    record.save(update_fields=("approval_terms", "approval_purpose", "approval_remarks", "additional_parties", "form_data", "updated_at"))
     return JsonResponse({"id": record.pk, "application_no": record.application_no, "status": record.get_status_display()})
 
 
@@ -1279,6 +1535,10 @@ def mda_consignment_application_submit(request, request_id):
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_mda_boe import demonstration_mda_boe_applies, submit_demonstration_mda
+
+    if demonstration_mda_boe_applies(request):
+        return submit_demonstration_mda(request)
     record = get_object_or_404(MdaConsignmentRequest, pk=request_id, consignment_application__owner=request.user)
     application_code = (record.application.code or "").upper()
     mda_code = (record.mda.code or "").upper()
@@ -1288,7 +1548,7 @@ def mda_consignment_application_submit(request, request_id):
     # system then generates their document and attaches it to the UCR's eDocuments.
     if application_code.startswith("IDF") or mda_code == "GSA":
         record.status = MdaStatus.APPROVED
-    record.save(update_fields=("status", "submitted_at"))
+    record.save(update_fields=("status", "submitted_at", "updated_at"))
     if record.status == MdaStatus.APPROVED:
         _attach_generated_mda_document(record)
     return JsonResponse({
@@ -1412,6 +1672,33 @@ def application_mda_options(request):
     return JsonResponse({"results": results})
 
 
+#: A concurrent creation can read the same highest month sequence before either
+#: insert lands; the unique constraint refuses the loser, and re-running the
+#: whole allocation picks up the winner's row.
+MDA_SEQUENCE_RETRY_ATTEMPTS = 3
+
+
+def _is_monthly_sequence_collision(exc):
+    """Did this insert lose the per-month allocation race, and nothing else?
+
+    PostgreSQL names the violated constraint on the driver exception (which
+    Django keeps on ``__cause__``); SQLite reports the table and columns in the
+    message. Any other integrity failure must propagate.
+    """
+    diag = getattr(getattr(exc, "__cause__", None), "diag", None)
+    constraint_name = getattr(diag, "constraint_name", None)
+    if constraint_name:
+        return constraint_name in {
+            "unique_mda_monthly_sequence",
+            "scenarios_mdaconsignmentrequest_application_no_key",
+        }
+    message = str(exc).lower()
+    return "unique constraint failed" in message and (
+        "mdaconsignmentrequest.sequence_month" in message
+        or "mdaconsignmentrequest.application_no" in message
+    )
+
+
 def _allocate_mda_application_number(mda_code, application_code):
     """Generate a fictional 21-character number using one sequence per month."""
     cleaned_mda = "".join(character for character in mda_code.upper() if character.isalnum())
@@ -1434,6 +1721,9 @@ def _allocate_mda_application_number(mda_code, application_code):
 @simulator_access_required
 @require_POST
 def application_mda_request_create(request):
+    from .demonstration_mda_boe import create_demonstration_mda, demonstration_mda_boe_applies
+    if demonstration_mda_boe_applies(request):
+        return create_demonstration_mda(request)
     try:
         payload = json.loads(request.body.decode("utf-8"))
         consignment_application = get_object_or_404(ConsignmentApplication, pk=payload.get("consignment_application_id"))
@@ -1446,22 +1736,35 @@ def application_mda_request_create(request):
         snapshot["ucr_no"] = consignment_application.ucr.ucr_no
         snapshot = json.loads(json.dumps(snapshot, cls=DjangoJSONEncoder))
         with transaction.atomic():
-            number, sequence_month, monthly_sequence = _allocate_mda_application_number(mda.code, application.code)
-            record = MdaConsignmentRequest(
-                consignment_application=consignment_application,
-                owner=consignment_application.owner,
-                mda=mda,
-                application=application,
-                process=process,
-                consignment_type=payload.get("consignment_type", ""),
-                master_no=str(payload.get("master_no", "")).strip(),
-                application_no=number,
-                sequence_month=sequence_month,
-                monthly_sequence=monthly_sequence,
-                form_data=snapshot,
-            )
-            record.full_clean()
-            record.save()
+            for allocation_attempt in range(MDA_SEQUENCE_RETRY_ATTEMPTS):
+                number, sequence_month, monthly_sequence = _allocate_mda_application_number(
+                    mda.code, application.code,
+                )
+                record = MdaConsignmentRequest(
+                    consignment_application=consignment_application,
+                    owner=consignment_application.owner,
+                    mda=mda,
+                    application=application,
+                    process=process,
+                    consignment_type=payload.get("consignment_type", ""),
+                    master_no=str(payload.get("master_no", "")).strip(),
+                    application_no=number,
+                    sequence_month=sequence_month,
+                    monthly_sequence=monthly_sequence,
+                    form_data=snapshot,
+                )
+                # The three generated numbers are checked by the database: a
+                # duplicate here is a lost allocation race to retry, not user
+                # input to reject.
+                record.full_clean(exclude=("application_no", "sequence_month", "monthly_sequence"))
+                try:
+                    with transaction.atomic():
+                        record.save()
+                except IntegrityError as exc:
+                    if not _is_monthly_sequence_collision(exc) or allocation_attempt + 1 == MDA_SEQUENCE_RETRY_ATTEMPTS:
+                        raise
+                    continue
+                break
     except (json.JSONDecodeError, UnicodeDecodeError):
         return JsonResponse({"error": "The request body is not valid JSON."}, status=400)
     except ValidationError as exc:
@@ -1621,6 +1924,10 @@ def application_save_declaration(request):
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_consignment import demonstration_consignment_applies, save_demonstration_consignment
+
+    if demonstration_consignment_applies(request):
+        return save_demonstration_consignment(request)
     data, error_response = _parse_application_payload(request)
     if error_response:
         return error_response
@@ -1645,6 +1952,10 @@ def application_submit_declaration(request):
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_consignment import demonstration_consignment_applies, submit_demonstration_consignment
+
+    if demonstration_consignment_applies(request):
+        return submit_demonstration_consignment(request)
     data, error_response = _parse_application_payload(request)
     if error_response:
         return error_response
@@ -1821,6 +2132,10 @@ def consignment_application_mda_create(request):
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_consignment import create_demonstration_consignment_mda, demonstration_consignment_applies
+
+    if demonstration_consignment_applies(request):
+        return create_demonstration_consignment_mda(request)
     try:
         payload = json.loads(request.body.decode("utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError):
@@ -2167,6 +2482,10 @@ def _boe_annexed_documents(declaration):
 @require_POST
 def boe_create(request):
     """Create a BOE declaration from a reuse document; a UCR can only be declared once."""
+    from .demonstration_mda_boe import create_demonstration_boe, demonstration_mda_boe_applies
+
+    if demonstration_mda_boe_applies(request):
+        return create_demonstration_boe(request)
     payload = json.loads(request.body.decode("utf-8") or "{}") if request.body else {}
     reuse = str(payload.get("reuse", "")).strip().upper()
     if reuse != "IDF":
@@ -2589,17 +2908,13 @@ def _boe_target_item(data, payload):
     return items, index, None
 
 
-@simulator_access_required
-@require_POST
-def boe_save_general_draft(request, declaration_id):
-    """Save the editable fields of a BOE draft tab (general, BL/AWB, invoice, documents, item)."""
-    declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
-    if declaration.status != BoeDeclaration.Status.DRAFT:
-        return JsonResponse({"error": "Only drafts can be saved."}, status=400)
-    try:
-        payload = json.loads(request.body.decode("utf-8") or "{}")
-    except json.JSONDecodeError:
-        return JsonResponse({"error": "The request body is not valid JSON."}, status=400)
+def _apply_boe_section(declaration, payload):
+    """Apply one saved BOE tab (general, BL/AWB, invoice, documents, item)
+    to the declaration's form data. Returns ``(section, None)`` on success
+    or ``(None, error_response)`` on a refusal; the caller persists and
+    answers. Shared by the ordinary draft save and the demonstration-scoped
+    save so both flows behave identically.
+    """
     data = declaration.form_data or {}
     section = str(payload.get("section", "general")).strip().lower()
     if section == "bl_awb":
@@ -2638,7 +2953,7 @@ def boe_save_general_draft(request, declaration_id):
     elif section == "item":
         items, index, error = _boe_target_item(data, payload)
         if error:
-            return error
+            return None, error
         item = items[index]
         fields = payload.get("fields") or {}
         for key, limit in BOE_ITEM_FIELD_LIMITS.items():
@@ -2665,7 +2980,7 @@ def boe_save_general_draft(request, declaration_id):
     elif section == "item_taxes":
         items, index, error = _boe_target_item(data, payload)
         if error:
-            return error
+            return None, error
         raw_taxes = payload.get("taxes")
         taxes = []
         for row in (raw_taxes if isinstance(raw_taxes, list) else [])[:50]:
@@ -2680,7 +2995,7 @@ def boe_save_general_draft(request, declaration_id):
     elif section == "item_annexed":
         items, index, error = _boe_target_item(data, payload)
         if error:
-            return error
+            return None, error
         raw_rows = payload.get("rows")
         rows = []
         for row in (raw_rows if isinstance(raw_rows, list) else [])[:50]:
@@ -2709,30 +3024,30 @@ def boe_save_general_draft(request, declaration_id):
 
         if action == "add":
             if len(items) >= BOE_MAX_ITEMS:
-                return JsonResponse({"error": f"A declaration is limited to {BOE_MAX_ITEMS} items."}, status=400)
+                return None, JsonResponse({"error": f"A declaration is limited to {BOE_MAX_ITEMS} items."}, status=400)
             items.append({"hs_code": "", "description": ""})
         elif action == "duplicate":
             index = payload.get("index")
             if not isinstance(index, int) or index < 0 or index >= len(items):
-                return JsonResponse({"error": "Select the item row to duplicate."}, status=400)
+                return None, JsonResponse({"error": "Select the item row to duplicate."}, status=400)
             if len(items) >= BOE_MAX_ITEMS:
-                return JsonResponse({"error": f"A declaration is limited to {BOE_MAX_ITEMS} items."}, status=400)
+                return None, JsonResponse({"error": f"A declaration is limited to {BOE_MAX_ITEMS} items."}, status=400)
             items.append(json.loads(json.dumps(items[index])))
         elif action == "delete":
             indices = sorted(_valid_indices(payload.get("indices")), reverse=True)
             if not indices:
-                return JsonResponse({"error": "Select at least one item row to delete."}, status=400)
+                return None, JsonResponse({"error": "Select at least one item row to delete."}, status=400)
             for index in indices:
                 items.pop(index)
         elif action == "valuation":
             method = str(payload.get("valuation_method", "")).strip()[:60]
             indices = _valid_indices(payload.get("indices"))
             if not method or not indices:
-                return JsonResponse({"error": "Select item rows and a valuation method."}, status=400)
+                return None, JsonResponse({"error": "Select item rows and a valuation method."}, status=400)
             for index in indices:
                 items[index]["valuation_method"] = method
         else:
-            return JsonResponse({"error": "Unknown item action."}, status=400)
+            return None, JsonResponse({"error": "Unknown item action."}, status=400)
         _boe_renumber_items(items)
         data["items"] = items
     else:
@@ -2741,6 +3056,26 @@ def boe_save_general_draft(request, declaration_id):
         data["taxpayer"] = taxpayer if taxpayer in ("importer", "consignee", "declarant") else "importer"
         data["consignee_same"] = bool(payload.get("consignee_same"))
     declaration.form_data = data
+    return section, None
+
+
+@simulator_access_required
+@require_POST
+def boe_save_general_draft(request, declaration_id):
+    from .demonstration_mda_boe import demonstration_mda_boe_applies, save_demonstration_boe
+    if demonstration_mda_boe_applies(request):
+        return save_demonstration_boe(request)
+    """Save the editable fields of a BOE draft tab (general, BL/AWB, invoice, documents, item)."""
+    declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
+    if declaration.status != BoeDeclaration.Status.DRAFT:
+        return JsonResponse({"error": "Only drafts can be saved."}, status=400)
+    try:
+        payload = json.loads(request.body.decode("utf-8") or "{}")
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "The request body is not valid JSON."}, status=400)
+    section, error = _apply_boe_section(declaration, payload)
+    if error:
+        return error
     declaration.save(update_fields=("form_data", "updated_at"))
     return JsonResponse({"saved": True, "section": section})
 
@@ -2759,6 +3094,9 @@ def required_mda_agencies(hs_codes):
 @simulator_access_required
 @require_POST
 def boe_submit(request, declaration_id):
+    from .demonstration_mda_boe import demonstration_mda_boe_applies, submit_demonstration_boe
+    if demonstration_mda_boe_applies(request):
+        return submit_demonstration_boe(request)
     """Submit a draft BOE; the declaration enters the customs response stages.
 
     Blocked while an HS-called MDA has not been approved and attached to the UCR:
@@ -2793,6 +3131,27 @@ def boe_submit(request, declaration_id):
     BoeStageEvent.objects.create(declaration=declaration, name="BOE Received", created_by=request.user)
     messages.success(request, f"Declaration {declaration.declaration_no} was submitted.")
     return redirect("boe-declaration", declaration_id=declaration.pk)
+
+
+@simulator_access_required
+@require_POST
+def boe_delete(request):
+    """Only draft BOE declarations can be deleted from the Search BOE list."""
+    blocked = _review_form_guard(request)
+    if blocked:
+        return blocked
+    declaration_id = str(request.POST.get("declaration_id", "")).strip()
+    record = (BoeDeclaration.objects.filter(pk=declaration_id, owner=request.user).first()
+              if declaration_id.isdigit() else None)
+    if record is None:
+        messages.error(request, "Select a declaration record to delete.")
+    elif record.status != BoeDeclaration.Status.DRAFT:
+        messages.error(request, "Only draft declarations can be deleted.")
+    else:
+        job_no = record.job_no
+        record.delete()
+        messages.success(request, f"Draft declaration {job_no} was deleted.")
+    return redirect("search-boe-declaration")
 
 
 SINGLE_WINDOW_REFERENCE_PAGES = {
@@ -2830,16 +3189,43 @@ def single_window_reference_page(request, page_key):
     page = SINGLE_WINDOW_REFERENCE_PAGES.get(page_key)
     if page is None:
         raise PermissionDenied("Unknown Single Window reference page.")
-    return render_student_page(request, "scenarios/single_window_reference_page.html", {"page": page, "page_key": page_key})
+    return render_student_page(request, "scenarios/single_window_reference_page.html", {
+        "page": page,
+        "page_key": page_key,
+        "title": page["title"],
+    })
 
 
-def _enrolment_with_access(request):
+def _enrolment_with_access(request, version=None):
+    """The enrolment a practical page runs on, and whether it is allowed to.
+
+    A scenario belongs to one programme version, so opening it uses that
+    programme's enrolment rather than whichever one the request happens to
+    resolve: a bookmarked or stale link has no programme parameter to lose, and
+    an attempt must never land on the learner's other programme. The page then
+    records the choice on the request so the navigation built around it agrees
+    with what is actually rendering.
+    """
     if needs_disclaimer_acceptance(request.user):
         return None, redirect("disclaimer")
-    enrolment = active_enrolment_for(request.user)
+    enrolment = _owning_enrolment(request, version) if version is not None else None
+    if enrolment is None:
+        enrolment = enrolment_for_request(request)
     if not practical_is_unlocked(enrolment):
         raise PermissionDenied("Complete simulator orientation before beginning practical training.")
+    request.page_enrolment = enrolment
     return enrolment, None
+
+
+def _owning_enrolment(request, version):
+    """The learner's active enrolment on the programme that owns ``version``.
+
+    Scenarios with no module belong to no programme, so they keep following the
+    request.
+    """
+    if version.module_id is None:
+        return None
+    return active_enrolments(request.user).filter(programme_version_id=version.module.programme_version_id).first()
 
 
 @login_required
@@ -2852,28 +3238,28 @@ def scenario_list(request):
         Q(module__programme_version=enrolment.programme_version) | Q(module__isnull=True)
     ).select_related("scenario", "module")
     attempts = {attempt.scenario_version_id: attempt for attempt in ScenarioAttempt.objects.filter(enrolment=enrolment, status=ScenarioAttempt.Status.IN_PROGRESS)}
-    return render_student_page(request, "scenarios/list.html", {"scenario_versions": versions, "attempts": attempts})
+    return render_student_page(request, "scenarios/list.html", {"scenario_versions": versions, "attempts": attempts, "programme_param": programme_param(enrolment)})
 
 
 @login_required
 @simulator_access_required
 def scenario_detail(request, version_id):
-    enrolment, response = _enrolment_with_access(request)
+    version = get_object_or_404(ScenarioVersion.objects.select_related("scenario", "module"), pk=version_id, status=ScenarioVersion.Status.PUBLISHED)
+    enrolment, response = _enrolment_with_access(request, version)
     if response:
         return response
-    version = get_object_or_404(ScenarioVersion.objects.select_related("scenario"), pk=version_id, status=ScenarioVersion.Status.PUBLISHED)
     active_attempt = ScenarioAttempt.objects.filter(enrolment=enrolment, scenario_version=version, status=ScenarioAttempt.Status.IN_PROGRESS).first()
-    return render_student_page(request, "scenarios/detail.html", {"scenario_version": version, "active_attempt": active_attempt})
+    return render_student_page(request, "scenarios/detail.html", {"scenario_version": version, "active_attempt": active_attempt, "programme_param": programme_param(enrolment)})
 
 
 @login_required
 @simulator_access_required
 @require_POST
 def scenario_start(request, version_id):
-    enrolment, response = _enrolment_with_access(request)
+    version = get_object_or_404(ScenarioVersion.objects.select_related("module"), pk=version_id, status=ScenarioVersion.Status.PUBLISHED)
+    enrolment, response = _enrolment_with_access(request, version)
     if response:
         return response
-    version = get_object_or_404(ScenarioVersion, pk=version_id, status=ScenarioVersion.Status.PUBLISHED)
     attempt, created = start_or_resume_attempt(enrolment, version)
     messages.success(request, "Scenario started." if created else "Your saved scenario has been resumed.")
     return redirect("scenario-workspace", attempt_id=attempt.pk)
@@ -2883,10 +3269,14 @@ def scenario_start(request, version_id):
 @simulator_access_required
 def scenario_workspace(request, attempt_id):
     attempt = get_object_or_404(
-        ScenarioAttempt.objects.select_related("enrolment", "scenario_version__scenario", "current_state").prefetch_related("scenario_version__documents", "scenario_version__bills_of_lading__cargo_items", "scenario_version__commercial_documents__line_items", "actions"),
+        ScenarioAttempt.objects.select_related("enrolment__programme_version__programme", "scenario_version__scenario", "current_state").prefetch_related("scenario_version__documents", "scenario_version__bills_of_lading__cargo_items", "scenario_version__commercial_documents__line_items", "actions"),
         pk=attempt_id,
         enrolment__student=request.user,
     )
+    # The attempt says which programme this learner is working through, and its
+    # url carries no parameter of its own, so the navigation around the page has
+    # to be told rather than guessed.
+    request.page_enrolment = attempt.enrolment
     return render_student_page(request, "scenarios/workspace.html", {
         "attempt": attempt,
         "available_actions": available_actions(attempt),
@@ -2925,6 +3315,16 @@ def scenario_check_step(request, attempt_id):
         return redirect("scenario-workspace", attempt_id=attempt.pk)
     result = verify_step(attempt, attempt.current_state)
     if result.passed:
+        # A pass is remembered against the step, and the step holds its actions
+        # until this record says it was earned.
+        mark_step_verified(attempt, attempt.current_state)
+    notice = guides.GuideNotice(kind="check", message=result.message, passed=result.passed)
+    if guides.wants_fragment(request):
+        return guides.fragment_response(request, attempt, notice)
+    if guides.came_from_panel(request):
+        guides.store_notice(request, attempt, kind=notice.kind, message=notice.message, passed=notice.passed)
+        return redirect(guides.return_url(attempt))
+    if result.passed:
         messages.success(request, result.message)
     else:
         messages.error(request, result.message)
@@ -2935,8 +3335,17 @@ def scenario_check_step(request, attempt_id):
 @simulator_access_required
 @require_POST
 def scenario_action(request, attempt_id, action_id):
-    attempt = get_object_or_404(ScenarioAttempt, pk=attempt_id, enrolment__student=request.user)
+    attempt = get_object_or_404(ScenarioAttempt.objects.select_related("current_state"), pk=attempt_id, enrolment__student=request.user)
     action = get_object_or_404(ScenarioActionDefinition, pk=action_id)
+    from_panel = guides.came_from_panel(request)
+    if guides.verification_outstanding(attempt):
+        # Asked of every request, not only the panel's: hiding a button is not
+        # enforcement, and the workspace posts to this same endpoint.
+        if from_panel:
+            guides.store_notice(request, attempt, kind="locked", message=guides.VERIFICATION_PENDING, passed=False)
+            return redirect(guides.return_url(attempt))
+        messages.error(request, guides.VERIFICATION_PENDING)
+        return redirect("scenario-workspace", attempt_id=attempt.pk)
     try:
         updated = perform_action(attempt, action)
     except ValidationError as exc:
@@ -2946,6 +3355,10 @@ def scenario_action(request, attempt_id, action_id):
         messages.success(request, action.success_feedback)
     if updated.status == ScenarioAttempt.Status.COMPLETED and hasattr(updated, "evaluation"):
         return redirect("practical-evaluation", evaluation_id=updated.evaluation.pk)
+    if from_panel:
+        # Keep the student on the simulator: the step they have just completed
+        # hands them the page for the next one, and the panel follows.
+        return redirect(guides.return_url(updated))
     return redirect("scenario-workspace", attempt_id=updated.pk)
 
 
@@ -2955,6 +3368,11 @@ def scenario_action(request, attempt_id, action_id):
 def scenario_hint(request, attempt_id):
     attempt = get_object_or_404(ScenarioAttempt.objects.select_related("current_state", "scenario_version"), pk=attempt_id, enrolment__student=request.user)
     hint = record_hint(attempt)
+    if guides.wants_fragment(request):
+        return guides.fragment_response(request, attempt, guides.GuideNotice(kind="hint", message=hint))
+    if guides.came_from_panel(request):
+        guides.store_notice(request, attempt, kind="hint", message=hint)
+        return redirect(guides.return_url(attempt))
     messages.info(request, hint)
     return redirect("scenario-workspace", attempt_id=attempt.pk)
 

@@ -1,0 +1,66 @@
+{% extends "core/base_student.html" %}
+{% load static %}
+
+{% comment %}
+The learner's view of one published practical journey: canonical step order
+with per-step status resolved from durable verification evidence, required
+record roles with live satisfaction, and resume into the existing two-pane
+workspace. All progression runs through POST endpoints; this page only
+displays and links.
+{% endcomment %}
+
+{% block title %}{{ journey.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Journey{% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-course">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">{{ journey.course.title }} · Theory &amp; Practical</p>
+      <h1 class="h1">{{ journey.title }}</h1>
+      <p class="eyebrow">{{ journey.get_start_mode_display }}</p>
+    </div>
+  </header>
+
+  {% if complete %}
+    <p class="form-status hyb-done-note" role="status">Journey complete — every step is verified and all required records are in place.</p>
+  {% endif %}
+
+  <div class="split split--main-aside">
+    <section class="card card--pad-lg stack">
+      <h2 class="h2">Journey steps</h2>
+      <ol class="path">
+        {% for row in rows %}
+          <li class="path__item">
+            <span class="path__node {% if row.satisfied %}path__node--done{% elif row.is_current %}path__node--now{% else %}path__node--todo{% endif %}">{% if row.satisfied %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% elif not row.is_current %}{{ row.position }}{% endif %}</span>
+            <span class="path__meta"{% if row.is_current %} style="color:var(--ink)"{% endif %}>
+              <span>{{ row.step.title }}{% if row.is_current %} <strong class="pill pill--brand">Resume here</strong>{% endif %}</span>
+              {% if row.requirement %}<span class="tiny muted">{{ row.requirement }}</span>{% endif %}
+            </span>
+          </li>
+        {% endfor %}
+      </ol>
+      <div class="row row--wrap">
+        {% if current_step %}
+          <a class="btn btn--primary" href="{% url 'hybrid-workspace' current_step.lesson.pk %}">Continue in the workspace</a>
+        {% endif %}
+        {% if not complete and rows %}
+          <form method="post" action="{% url 'hybrid-journey-advance' journey.pk %}">
+            {% csrf_token %}
+            <button class="btn btn--secondary" type="submit">I have completed this step — continue</button>
+          </form>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if role_rows %}
+      <section class="card stack">
+        <h2 class="h3">Required records</h2>
+        {% include "hybrid/_role_rows.html" %}
+      </section>
+    {% endif %}
+  </div>
+</main>
+</div>
+<script src="{% static 'js/hybrid-attribution.js' %}?v=20261029-1" defer></script>
+{% endblock %}

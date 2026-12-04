@@ -114,15 +114,18 @@
     };
     if (!payload.cpc) {
       createStatus.hidden = false;
+      createStatus.classList.add("is-error");
       createStatus.textContent = "Select the CPC code before creating the declaration.";
       return;
     }
     if (!payload.zone) {
       createStatus.hidden = false;
+      createStatus.classList.add("is-error");
       createStatus.textContent = "Select the zone before creating the declaration.";
       return;
     }
     createStatus.hidden = false;
+    createStatus.classList.remove("is-error");
     createStatus.textContent = "Creating declaration form…";
     try {
       const response = await fetch(window.boeCreateUrl, {
@@ -135,8 +138,10 @@
         window.location.href = data.url;
         return;
       }
+      createStatus.classList.add("is-error");
       createStatus.textContent = data.error || "The declaration could not be created.";
     } catch (_error) {
+      createStatus.classList.add("is-error");
       createStatus.textContent = "The declaration could not be created. Please try again.";
     }
   });

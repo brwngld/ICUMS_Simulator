@@ -84,7 +84,7 @@ def test_admin_portal_sidebar_shows_student_navigation_and_advanced_admin(client
     assert response.status_code == 200
     content = response.content.decode()
     assert "Advanced Admin" in content
-    assert "Simulator sandbox" in content
+    assert "Practise in simulator" in content
     # The admin changelist navigation must not leak into the portal.
     assert "Simulator credentials" not in content
 
@@ -119,8 +119,8 @@ def test_non_staff_tutor_sees_full_header(client, tutor, programme):
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
     assert "sidebarToggle" in html          # hide/show control
-    assert "Welcome" in html                # header title
-    assert "Training environment" in html   # environment badge
+    assert "Dashboard" in html              # header title
+    assert "TRAINING SIMULATOR — NOT OFFICIAL ICUMS" in html   # environment badge
 
 
 def test_student_sees_full_header(client, student, programme):
@@ -128,28 +128,33 @@ def test_student_sees_full_header(client, student, programme):
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
     assert "sidebarToggle" in html
-    assert "Welcome" in html
+    assert "Dashboard" in html
 
 
-def test_student_sidebar_always_lists_theory_and_practical(client, student, programme):
-    """Theory and Practical are listed for every student; access itself is
-    still enforced by the pages, and instructor tools stay hidden."""
+def test_student_sidebar_uses_my_learning_hierarchy(client, student, programme):
+    """Student learning destinations use the Clear Desk learner sidebar."""
     client.force_login(student)
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
-    assert ">Theory<" in html
-    assert "Practical/Theory" in html
+    sidebar = html[html.index('class="cd cd-learner-nav"') :]
+    for label in ("Home", "Learn", "Practise in simulator", "Assessments", "Training record"):
+        assert f"{label}<" in sidebar, label
+    assert reverse("roadmap") in sidebar
+    assert reverse("simulator-portal") in sidebar
     assert "Theory builder" not in html
     assert "Practical/Theory builder" not in html
     assert "Instructor<" not in html
 
 
-def test_tutor_sidebar_lists_theory_and_practical(client, tutor, programme):
+def test_tutor_sidebar_lists_learning_hierarchy(client, tutor, programme):
     client.force_login(tutor)
     response = client.get(reverse("dashboard"))
     html = response.content.decode()
-    assert ">Theory<" in html
-    assert "Practical/Theory" in html
+    sidebar = html[html.index('class="cd cd-learner-nav"') :]
+    assert "Learn<" in sidebar
+    assert "Practise in simulator<" in sidebar
+    # Tutors have instructor access, so their tools follow the learner items.
+    assert "Theory &amp; Practical builder" in sidebar
 
 
 def test_student_cannot_reach_admin_changelist(client, student):
@@ -161,7 +166,8 @@ def test_student_cannot_reach_admin_changelist(client, student):
 def test_instructor_student_detail_breadcrumb(client, tutor, student, programme):
     from onboarding.models import Enrolment
 
-    enrolment = Enrolment.objects.create(student=student, programme_version=ProgrammeVersion.objects.first())
+    # The roster only shows the enrolments this instructor created.
+    enrolment = Enrolment.objects.create(student=student, programme_version=ProgrammeVersion.objects.first(), enrolled_by=tutor)
     tutor.groups.add(Group.objects.get(name="Instructor"))
     client.force_login(tutor)
     response = client.get(reverse("instructor-student-detail", args=[enrolment.pk]))
@@ -200,3 +206,19 @@ def test_course_builder_detail_renders_full_shell(client, tutor, student, progra
     assert version.programme.name in html
     assert "Course builder" in html
     assert response.context["breadcrumbs"], "expected a breadcrumb trail"
+
+
+def test_instructor_pages_use_the_instructor_sidebar(client, tutor, programme):
+    """Instructor pages get the sidebar and top bar of
+    design/prototype/instructor-dashboard.html, not the learner sidebar."""
+    client.force_login(tutor)
+    html = client.get(reverse("instructor-dashboard")).content.decode()
+    sidebar = html[html.index('class="cd cd-learner-nav cd-instructor-nav"') :]
+    for label in ("Student progress", "Theory builder", "Theory &amp; Practical builder", "Students", "Reference Library", "Open simulator"):
+        assert f"{label}</a>" in sidebar, label
+    assert f'href="{reverse("instructor-dashboard")}" aria-current="page">Student progress<' in sidebar
+    assert "Practise in simulator" not in html
+    assert "<small>Instructor workspace</small>" in html
+
+    html = client.get(reverse("hybrid-builder")).content.decode()
+    assert f'href="{reverse("hybrid-builder")}" aria-current="page">Theory &amp; Practical builder<' in html

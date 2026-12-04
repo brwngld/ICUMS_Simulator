@@ -1,45 +1,54 @@
 {% extends "core/base_student.html" %}
 
 {% block title %}Practical result · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Practical result{% endblock %}
 
 {% block content %}
-<div class="dash">
-<header class="dash-head"><div><p class="dash-eyebrow">Practical result · Attempt {{ evaluation.attempt.attempt_number }}</p><h1>{{ evaluation.attempt.scenario_version.scenario.title }}</h1></div></header>
-{% if evaluation.rubric_version.is_demonstration %}<p class="reference-label"><strong>Demonstration evaluation:</strong> this rubric is fictional and is not an approved customs competency standard.</p>{% endif %}
-<section class="result-summary result-{{ evaluation.effective_outcome }}">
-  <h2>Effective result: {{ evaluation.effective_outcome|title }}</h2>
-  <p class="result-score">{{ evaluation.system_percentage }}%</p>
-  <p>System evaluation: {{ evaluation.get_system_outcome_display }} · {{ evaluation.system_score }}/{{ evaluation.maximum_score }} points</p>
-  <p>Elapsed time: {{ evaluation.elapsed_seconds }} seconds. Time is informational and is not part of the score.</p>
+<div class="cd cd-page">
+<main class="cd-page-body">
+<header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Practical result · Attempt {{ evaluation.attempt.attempt_number }}</p><h1 class="h1">{{ evaluation.attempt.scenario_version.scenario.title }}</h1></div></header>
+{% if evaluation.rubric_version.is_demonstration %}<p class="form-status"><strong>Demonstration evaluation:</strong> this rubric is fictional and is not an approved customs competency standard.</p>{% endif %}
+<section class="card card--pad-lg cd-result{% if evaluation.effective_outcome == 'pass' %} is-pass{% endif %}">
+  <h2 class="h2">Effective result: {{ evaluation.effective_outcome|title }}</h2>
+  <div class="cd-result__score">{{ evaluation.system_percentage }}%</div>
+  <p class="small muted">System evaluation: {{ evaluation.get_system_outcome_display }} · {{ evaluation.system_score }}/{{ evaluation.maximum_score }} points</p>
+  <p class="small muted">Elapsed time: {{ evaluation.elapsed_seconds }} seconds. Time is informational and is not part of the score.</p>
 </section>
 
-<h2>Competency evidence</h2>
-<div class="response-list">
+<h2 class="h2">Competency evidence</h2>
+<div class="cd-card-grid">
   {% for result in evaluation.criterion_results.all %}
-    <article class="dash-panel">
-      <p class="dash-eyebrow">{{ result.criterion.get_dimension_display }}</p>
-      <h3>{{ result.criterion.title }}</h3>
-      <p><strong>{% if result.passed %}Criterion met{% else %}Needs further work{% endif %}</strong> · {{ result.awarded_points }}/{{ result.criterion.maximum_points }} points{% if result.criterion.mandatory %} · Mandatory{% endif %}</p>
-      <p>{{ result.feedback }}</p>
+    <article class="card">
+      <p class="eyebrow">{{ result.criterion.get_dimension_display }}</p>
+      <h3 class="h3">{{ result.criterion.title }}</h3>
+      <p class="small"><span class="pill {% if result.passed %}pill--success{% else %}pill--warn{% endif %}">{% if result.passed %}Criterion met{% else %}Needs further work{% endif %}</span> {{ result.awarded_points }}/{{ result.criterion.maximum_points }} points{% if result.criterion.mandatory %} · Mandatory{% endif %}</p>
+      <p class="small muted">{{ result.feedback }}</p>
     </article>
   {% endfor %}
 </div>
 
-{% if evaluation.remediation_recommendations.exists %}<section class="dash-panel"><div class="dash-panel-head"><h2>Recommended remediation</h2></div><ul>{% for item in evaluation.remediation_recommendations.all %}<li>{{ item.reason }}{% if item.resource %} Resource: {{ item.resource.title }}.{% endif %}{% if item.scenario_version %} Practice: {{ item.scenario_version.scenario.title }}.{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+{% if evaluation.remediation_recommendations.exists %}<section class="card stack"><h2 class="h3">Recommended remediation</h2><ul class="cd-bullets small">{% for item in evaluation.remediation_recommendations.all %}<li>{{ item.reason }}{% if item.resource %} Resource: {{ item.resource.title }}.{% endif %}{% if item.scenario_version %} Practice: {{ item.scenario_version.scenario.title }}.{% endif %}</li>{% endfor %}</ul></section>{% endif %}
 
-{% if feedback %}<section class="dash-panel"><div class="dash-panel-head"><h2>Instructor feedback</h2></div>{% for item in feedback %}<article><p>{{ item.body }}</p><p class="dash-muted">{{ item.instructor }} · {{ item.created_at }}</p></article>{% endfor %}</section>{% endif %}
+{% if feedback %}<section class="card stack"><h2 class="h3">Instructor feedback</h2>{% for item in feedback %}<article class="cd-block"><p>{{ item.body }}</p><p class="tiny muted">{{ item.instructor }} · {{ item.created_at }}</p></article>{% endfor %}</section>{% endif %}
 
-{% if evaluation.revisions.exists %}<section class="dash-panel"><div class="dash-panel-head"><h2>Evaluation revisions</h2></div><ol>{% for revision in evaluation.revisions.all %}<li>{{ revision.original_outcome|title }} → {{ revision.revised_outcome|title }} by {{ revision.instructor }}: {{ revision.reason }}</li>{% endfor %}</ol></section>{% endif %}
+{% if evaluation.revisions.exists %}<section class="card stack"><h2 class="h3">Evaluation revisions</h2><ol class="cd-bullets small" style="list-style:decimal">{% for revision in evaluation.revisions.all %}<li>{{ revision.original_outcome|title }} → {{ revision.revised_outcome|title }} by {{ revision.instructor }}: {{ revision.reason }}</li>{% endfor %}</ol></section>{% endif %}
 
 {% if instructor_view %}
-  <div class="instructor-evaluation-tools">
-    <form method="post" action="{% url 'practical-evaluation-feedback' evaluation.pk %}" class="dash-panel stacked-form">
-      {% csrf_token %}<h2>Add feedback</h2><label for="feedback-body">Feedback</label><textarea id="feedback-body" name="body" required></textarea><label><input type="checkbox" name="visible_to_student" value="yes" checked> Visible to student</label><button class="dash-primary" type="submit">Record feedback</button>
+  <div class="split split--tablet-2 cd-two">
+    <form method="post" action="{% url 'practical-evaluation-feedback' evaluation.pk %}" class="card stack">
+      {% csrf_token %}<h2 class="h3">Add feedback</h2>
+      <div class="cd-field"><label class="label" for="feedback-body">Feedback</label><textarea class="textarea" id="feedback-body" name="body" required></textarea></div>
+      <label class="cd-check"><input class="checkbox-input" type="checkbox" name="visible_to_student" value="yes" checked> Visible to student</label>
+      <div><button class="btn btn--primary" type="submit">Record feedback</button></div>
     </form>
-    <form method="post" action="{% url 'practical-evaluation-override' evaluation.pk %}" class="dash-panel stacked-form">
-      {% csrf_token %}<h2>Revise outcome</h2><p>The original system result is preserved.</p><label for="revised-outcome">Revised outcome</label><select id="revised-outcome" name="outcome"><option value="pass">Pass</option><option value="fail">Fail</option></select><label for="revision-reason">Reason</label><textarea id="revision-reason" name="reason" required minlength="10"></textarea><button class="dash-primary" type="submit">Record revision</button>
+    <form method="post" action="{% url 'practical-evaluation-override' evaluation.pk %}" class="card stack">
+      {% csrf_token %}<h2 class="h3">Revise outcome</h2><p class="small muted">The original system result is preserved.</p>
+      <div class="cd-field"><label class="label" for="revised-outcome">Revised outcome</label><select class="select" id="revised-outcome" name="outcome"><option value="pass">Pass</option><option value="fail">Fail</option></select></div>
+      <div class="cd-field"><label class="label" for="revision-reason">Reason</label><textarea class="textarea" id="revision-reason" name="reason" required minlength="10"></textarea></div>
+      <div><button class="btn btn--primary" type="submit">Record revision</button></div>
     </form>
   </div>
 {% endif %}
+</main>
 </div>
 {% endblock %}

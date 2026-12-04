@@ -9,11 +9,11 @@
   const regimeInput = dialog.querySelector('#ucr-reference-regime');
   const exporterInput = dialog.querySelector('#ucr-reference-exporter');
   const importerInput = dialog.querySelector('#ucr-reference-importer');
-  const emptyRow = '<tr><td class="empty-row" colspan="4">No data found.</td></tr>';
+  const emptyRow = '<tr class="empty-row"><td colspan="4">No data found.</td></tr>';
 
   function draw(resultsList) {
     results.innerHTML = resultsList.length
-      ? resultsList.map((row) => `<tr><td class="cell-center ucr-pick-cell" data-ucr="${row.ucr_no}">${row.ucr_no}</td><td class="cell-center">${row.regime}</td><td class="cell-left">${row.exporter}</td><td class="cell-left">${row.importer}</td></tr>`).join("")
+      ? resultsList.map((row) => `<tr class="is-pickable"><td class="nowrap ucr-pick-cell" data-ucr="${row.ucr_no}">${row.ucr_no}</td><td>${row.regime}</td><td>${row.exporter}</td><td>${row.importer}</td></tr>`).join("")
       : emptyRow;
   }
 

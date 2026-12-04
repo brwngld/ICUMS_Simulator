@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · Search UCR · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-portal="signed-in" data-provider="assigned">
+<div class="sim-shell">
+
+  <header class="sim-top">
+    <a class="sim-logo" href="simulator-portal.html">
+      <span class="sim-logo__mark">CTS</span>
+      <span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:14px">Customs</strong><small style="font-size:11px;color:var(--muted)">Training Simulator</small></span>
+    </a>
+    <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="sim-nav" aria-expanded="true" aria-label="Collapse sidebar" style="margin-left:6px">
+      <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+    </button>
+    <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
+    <nav class="sim-menu" aria-label="Service areas">
+      <a href="cargo-direct-delivery.html">Cargo</a>
+      <a href="#">Clearance</a>
+      <a href="simulator-ucr.html" aria-current="page">Single Window</a>
+      <a href="#" class="is-unbuilt">Agent Management</a>
+      <a href="#" class="is-unbuilt">e-Docs</a>
+      <a href="#" class="is-unbuilt">Post Clearance Audit</a>
+      <a href="#" class="is-unbuilt">AEO</a>
+      <a href="#">More Information</a>
+      <a href="#" class="is-unbuilt">DW Service</a>
+    </nav>
+    <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+    <div class="sim-tools">
+      <span class="session hide-sm"><svg class="icon icon--sm"><use href="#i-clock"></use></svg>29:52<button type="button">Reset</button></span>
+      <button type="button" class="icon-btn" aria-label="Simulator alerts, 10 unread"><svg class="icon"><use href="#i-bell"></use></svg><span class="count-badge" aria-hidden="true">10</span></button>
+      <a class="sim-logout" href="simulator-portal.html"><svg class="icon icon--sm"><use href="#i-logout"></use></svg><span class="hide-sm">Logout</span></a>
+    </div>
+  </header>
+  <p class="sim-notice-row">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</p>
+
+  <div class="sim-body">
+    <aside id="sim-nav" class="sidebar" aria-label="Single Window">
+      <div class="row" style="justify-content:flex-end"><button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <section class="sim-account" aria-label="Simulator account">
+        <div class="row row--between"><strong style="font-size:14px">Ama Mensah</strong><a class="icon-btn" href="simulator-portal.html" aria-label="Simulator account settings" style="width:32px;height:32px;color:var(--muted)"><svg class="icon"><use href="#i-cog"></use></svg></a></div>
+        <span class="tiny muted">Volta Clearing &amp; Forwarding Ltd</span>
+      </section>
+      <div class="sim-viewtabs" role="tablist" aria-label="Menu view">
+        <button type="button" role="tab" aria-selected="true" aria-label="All menus"><svg class="icon icon--sm"><use href="#i-grid"></use></svg></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Favourites"><svg class="icon icon--sm"><use href="#i-star"></use></svg></button>
+      </div>
+      <p class="tree-head">Main Navigation · Single Window</p>
+      <nav class="tree" aria-label="Single Window menu">
+        <details open>
+          <summary>Registration</summary>
+          <details open>
+            <summary>Unique Consignment Reference</summary>
+              <a href="simulator-ucr.html">Create UCR</a>
+              <a href="simulator-ucr-search.html" aria-current="page">Search UCR</a>
+              <a href="simulator-ucr-transfer.html">Transfer UCR</a>
+              <a href="simulator-ucr-received.html">Received UCR</a>
+          </details>
+          <details><summary>Exporter Registration</summary></details>
+          <details><summary>Opt In/Out Request</summary></details>
+          <details><summary>FCIE Registration</summary></details>
+        </details>
+        <details><summary>Application</summary><a href="#">Preparation application</a><a href="#">Consignment application</a><a href="#">Master application</a></details>
+        <details><summary>Previous Data</summary><a href="#">Application</a><a href="#">Exporter</a></details>
+      </nav>
+      <div class="nav-spacer"></div>
+      <div class="icums-contact icums-contact--compact" aria-label="Real ICUMS service centre">
+        <span class="tiny" style="font-weight:600">ICUMS Service Centre</span>
+        <span class="tiny c-warn" style="font-weight:600">For the real ICUMS system only — not for this training simulator.</span>
+        <span class="tiny row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-phone"></use></svg><a href="tel:+233302750140">030-275-0140</a> · <a href="tel:+233596921182">059-692-1182</a></span>
+        <span class="tiny row" style="color:var(--text)"><svg class="icon icon--sm"><use href="#i-mail"></use></svg><a href="mailto:info@icums.gov.gh">info@icums.gov.gh</a></span>
+        <span class="tiny muted">For help with this simulator, ask your instructor.</span>
+      </div>
+    </aside>
+    <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <main class="page page--sim">
+        <div class="page-bar">
+          <div class="page-bar__title">
+            <h1 class="h1" style="font-size:24px">Search UCR</h1>
+            <button type="button" class="fav-btn" data-press aria-pressed="true" aria-label="Favourite"><svg class="icon"><use href="#i-star"></use></svg></button>
+          </div>
+          <ol class="crumbs" aria-label="Breadcrumb">
+            <li><a href="simulator-portal.html">Home</a></li>
+            <li>Single Window</li>
+            <li>Registration</li>
+            <li>Unique Consignment Reference</li>
+            <li aria-current="page">Search UCR</li>
+          </ol>
+        </div>
+
+        <section class="card form-section" aria-labelledby="h-search">
+          <h2 id="h-search" class="form-title">Search Unique Consignment Ref.</h2>
+          <form class="stack" onsubmit="return false">
+            <div class="kv">
+              <label class="kv__label" for="q-no">UCR No. or Temp. No.</label><div class="kv__field kv__field--left"><input class="input" id="q-no"></div>
+              <label class="kv__label" for="q-regime">Regime Type</label><div class="kv__field"><select class="select" id="q-regime"><option>-- Select One --</option><option>IM, Import</option><option>EX, Export</option></select></div>
+              <label class="kv__label" for="q-exp">Exporter Code or Name</label><div class="kv__field kv__field--left"><input class="input" id="q-exp"></div>
+              <label class="kv__label" for="q-imp">Importer Code or Name</label><div class="kv__field"><input class="input" id="q-imp"></div>
+              <label class="kv__label" for="q-ref">User Reference No.</label><div class="kv__field kv__field--left"><input class="input" id="q-ref"></div>
+              <label class="kv__label" for="q-status">Status</label><div class="kv__field"><select class="select" id="q-status"><option>-- Select One --</option></select></div>
+              <span class="kv__label" id="lbl-date">Creation Date</span>
+              <div class="kv__field kv__field--wide">
+                <div class="date-range" role="group" aria-labelledby="lbl-date">
+                  <label class="sr-only" for="d-from">From</label><input class="input" id="d-from" type="date">
+                  <span aria-hidden="true" class="muted">~</span>
+                  <label class="sr-only" for="d-to">To</label><input class="input" id="d-to" type="date">
+                  <div class="presets" data-press-group role="group" aria-label="Quick date ranges">
+                    <button type="button" data-press aria-pressed="false" title="Reset dates">R</button>
+                    <button type="button" data-press aria-pressed="false" title="Last month">-1M</button>
+                    <button type="button" data-press aria-pressed="false" title="Last week">-1W</button>
+                    <button type="button" data-press aria-pressed="false" title="Today">Today</button>
+                    <button type="button" data-press aria-pressed="false" title="Next week">+1W</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="reset" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
+              <button type="submit" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card card--flush" aria-labelledby="h-list">
+          <div style="padding:16px 18px 10px"><h2 id="h-list" class="form-title">Unique Consignment Ref.</h2></div>
+          <div class="table-wrap">
+            <table class="table" style="min-width:900px">
+              <thead><tr><th scope="col">UCR No. / Temp. No.</th><th scope="col">Regime Type</th><th scope="col">Exporter</th><th scope="col">Importer</th><th scope="col">User Reference No.</th><th scope="col">Status</th><th scope="col">Clone UCR</th><th scope="col">Amend</th></tr></thead>
+              <tbody><tr class="empty-row"><td colspan="8">No data found.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+</body>
+</html>

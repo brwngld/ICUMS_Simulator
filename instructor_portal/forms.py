@@ -3,13 +3,19 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 from assessments.models import AnswerOption, AssessmentItem, Question, QuestionVersion
-from learning.models import ContentBlock, Module
-from scenarios.models import ScenarioState
-from onboarding.models import ProgrammeVersion
+from learning.models import ContentBlock, Course, Module
+from scenarios.models import ScenarioDocument, ScenarioState, ScenarioVersion
+from onboarding.models import Programme, ProgrammeVersion
 
 
 class CourseCreateForm(forms.Form):
     name = forms.CharField(max_length=150, label="Course name")
+    description = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        label="Short description",
+        help_text="Briefly describe what learners will gain from this course.",
+    )
 
 
 class ModuleCreateForm(forms.Form):
@@ -19,41 +25,50 @@ class ModuleCreateForm(forms.Form):
         widget=forms.Textarea(attrs={"rows": 3}),
         help_text="Briefly describe what learners will be able to do after this module.",
     )
+    course = forms.ModelChoiceField(
+        queryset=Course.objects.none(),
+        required=False,
+        label="Course",
+        help_text="Add this module to a course on the learner roadmap.",
+    )
+
+    def __init__(self, version=None, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if version is not None:
+            self.fields["course"].queryset = Course.objects.filter(
+                programme_version=version
+            ).order_by("order", "title")
 
 
-class LessonCreateForm(forms.Form):
-    title = forms.CharField(max_length=180, label="Lesson title")
-    summary = forms.CharField(widget=forms.Textarea(attrs={"rows": 3}))
-    objectives = forms.CharField(
-        required=False, widget=forms.Textarea(attrs={"rows": 3}),
-        label="Learning objectives (one per line)",
-        help_text="Shown at the top of the lesson as the orientation box.",
-    )
-    key_terms = forms.CharField(
-        required=False, widget=forms.Textarea(attrs={"rows": 3}),
-        label="Key terms (one per line: Term :: definition)",
-        help_text="Shown in the lesson sidebar.",
-    )
-    concept_heading = forms.CharField(max_length=180, initial="Key concept")
-    concept_body = forms.CharField(widget=forms.Textarea(attrs={"rows": 7}), label="Teaching content")
-    example_heading = forms.CharField(max_length=180, required=False)
-    example_body = forms.CharField(required=False, widget=forms.Textarea(attrs={"rows": 5}))
-    notice_heading = forms.CharField(max_length=180, required=False, label="Important note heading")
-    notice_body = forms.CharField(required=False, widget=forms.Textarea(attrs={"rows": 4}), label="Important note")
-    question_prompt = forms.CharField(widget=forms.Textarea(attrs={"rows": 3}), label="Knowledge-check question")
-    correct_answer = forms.CharField(max_length=300)
-    incorrect_answer_1 = forms.CharField(max_length=300)
-    incorrect_answer_2 = forms.CharField(max_length=300)
-    incorrect_answer_3 = forms.CharField(max_length=300, required=False)
-    explanation = forms.CharField(
+class ProgrammeCourseForm(forms.Form):
+    """One course on the learner roadmap: a subject area at one difficulty level."""
+
+    title = forms.CharField(max_length=180, label="Course title")
+    description = forms.CharField(
+        required=False,
         widget=forms.Textarea(attrs={"rows": 3}),
-        help_text="Shown after the learner answers, so explain why the correct answer is right.",
+        help_text="Shown on the learner roadmap under the course title.",
     )
-    add_to_assessment = forms.BooleanField(
+    difficulty = forms.ChoiceField(
+        required=False,
+        choices=[("", "— Select difficulty —")] + list(Programme.Difficulty.ladder_choices()),
+        label="Difficulty level",
+        help_text="Places the course on the roadmap ladder. Learners reach it once the level below is finished; a course with no level stays open straight away.",
+    )
+    is_required = forms.BooleanField(
         required=False,
         initial=True,
-        label="Also add this question to the module assessment",
+        label="Required for progression",
+        help_text="Learners finish every required course at a level before the next level unlocks.",
     )
+
+    def __init__(self, *args, course=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        if course is not None:
+            self.fields["title"].initial = course.title
+            self.fields["description"].initial = course.description
+            self.fields["difficulty"].initial = course.difficulty
+            self.fields["is_required"].initial = course.is_required
 
 
 class PracticalCreateForm(forms.Form):
@@ -92,6 +107,58 @@ class PublishCourseForm(forms.Form):
 
 class CourseEditForm(forms.Form):
     name = forms.CharField(max_length=150, label="Course name")
+    description = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 4}),
+        label="Short description",
+        help_text="Shown on the learner Course Overview page below the course title.",
+    )
+    overview_summary = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        label="What you’ll learn",
+        help_text="Give learners a concise summary of the knowledge they will gain from this course.",
+    )
+    target_audience = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 3}),
+        label="Target audience",
+        help_text="Describe who this course is designed for. This fills the Who is this for? overview card.",
+    )
+    learning_approach = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 5}),
+        label="Learning approach (one method per line)",
+        help_text="Each line becomes an item in the How you’ll learn overview card.",
+    )
+    cover_image = forms.ImageField(
+        required=False,
+        label="Cover image",
+        help_text="Displayed in the course overview hero. Recommended: 1200 × 600 px. Leave empty to keep the current image.",
+    )
+    clear_cover_image = forms.BooleanField(
+        required=False,
+        label="Remove current cover image",
+    )
+    learning_outcomes = forms.CharField(
+        required=False,
+        widget=forms.Textarea(attrs={"rows": 8, "placeholder": "Explain the purpose of a conformity certificate\nIdentify GSA-regulated product categories\nDescribe the opt-in/out procedure for applicable goods"}),
+        label="Skills you’ll build (one per line)",
+        help_text="Each line becomes one skill in the Skills you’ll build overview card and Learning outcomes tab.",
+    )
+    difficulty = forms.ChoiceField(
+        required=False,
+        choices=[("", "— Select difficulty —")] + list(Programme.Difficulty.choices),
+        label="Difficulty level",
+        help_text="Shown as a badge on the learner course overview.",
+    )
+    estimated_weeks = forms.IntegerField(
+        required=False,
+        min_value=1,
+        max_value=52,
+        label="Estimated weeks to complete",
+        help_text="Leave empty if self-paced with no fixed duration.",
+    )
 
 
 class ModuleEditForm(forms.Form):
@@ -100,6 +167,27 @@ class ModuleEditForm(forms.Form):
         required=False,
         widget=forms.Textarea(attrs={"rows": 3}),
         help_text="Briefly describe what learners will be able to do after this module.",
+    )
+    course = forms.ModelChoiceField(
+        queryset=Course.objects.none(),
+        required=False,
+        label="Course",
+        help_text="The course this module belongs to on the learner roadmap.",
+    )
+    cover_image = forms.ImageField(
+        required=False,
+        label="Cover image",
+        help_text="Shown on the learner module overview and as a thumbnail on the course overview. Recommended: 1200 × 400 px. Leave empty to keep the current image.",
+    )
+    clear_cover_image = forms.BooleanField(
+        required=False,
+        label="Remove current cover image",
+    )
+    difficulty = forms.ChoiceField(
+        required=False,
+        choices=[("", "— Select difficulty —")] + list(Programme.Difficulty.ladder_choices()),
+        label="Difficulty level",
+        help_text="Optional badge shown on the learner module overview and course overview.",
     )
     prerequisite = forms.ModelChoiceField(
         queryset=Module.objects.none(),
@@ -114,8 +202,13 @@ class ModuleEditForm(forms.Form):
         self.fields["prerequisite"].queryset = Module.objects.filter(
             programme_version=module.programme_version
         ).exclude(pk=module.pk).order_by("order")
+        self.fields["course"].queryset = Course.objects.filter(
+            programme_version=module.programme_version
+        ).order_by("order", "title")
         self.fields["title"].initial = module.title
         self.fields["description"].initial = module.description
+        self.fields["course"].initial = module.course_id
+        self.fields["difficulty"].initial = module.difficulty
         self.fields["prerequisite"].initial = module.prerequisite_id
 
     def clean_prerequisite(self):
@@ -147,20 +240,28 @@ class LessonEditForm(forms.Form):
     key_terms = forms.CharField(
         required=False, widget=forms.Textarea(attrs={"rows": 3}),
         label="Key terms (one per line: Term :: definition)",
-        help_text="Shown in the lesson sidebar.",
+        help_text="Shown within the lesson content.",
     )
 
 
-BlockFormSet = forms.modelformset_factory(
-    ContentBlock,
-    fields=("heading", "body"),
-    extra=0,
-    widgets={"body": forms.Textarea(attrs={"rows": 5})},
-)
+class ContentBlockSectionForm(forms.ModelForm):
+    class Meta:
+        model = ContentBlock
+        fields = ("heading", "body")
+        widgets = {"body": forms.Textarea(attrs={"rows": 5})}
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # A section that is not written yet stays savable; the review checklist is
+        # what refuses to publish a lesson with empty teaching content.
+        self.fields["body"].required = False
+
+
+BlockFormSet = forms.modelformset_factory(ContentBlock, form=ContentBlockSectionForm, extra=0)
 
 
 class LessonCheckEditForm(forms.Form):
-    """Edits the single knowledge check attached to a lesson: its prompt,
+    """Edits one knowledge check attached to a lesson: its prompt,
     explanation, answer labels, and which answer is correct."""
 
     def __init__(self, question_version, *args, **kwargs):
@@ -200,12 +301,16 @@ class LessonCheckEditForm(forms.Form):
 
 
 class PracticalEditForm(forms.Form):
+    title = forms.CharField(required=False, max_length=180, label="Practical title")
+    area = forms.ChoiceField(required=False, choices=(("import", "Import"), ("export", "Export"), ("transit", "Transit"), ("warehouse", "Warehouse")))
     briefing = forms.CharField(widget=forms.Textarea(attrs={"rows": 4}), help_text="Describe the fictional task and starting situation.")
     learning_objective = forms.CharField(widget=forms.Textarea(attrs={"rows": 3}))
     assistance_mode = forms.ChoiceField(
         choices=(("beginner", "Beginner with guidance"), ("intermediate", "Intermediate with limited guidance"), ("advanced", "Advanced without hints"))
     )
     maximum_attempts = forms.IntegerField(required=False, min_value=1, initial=3)
+    purpose = forms.ChoiceField(required=False, choices=ScenarioVersion.Purpose.choices, label="Training mode")
+    reference_status = forms.ChoiceField(required=False, choices=ScenarioVersion.ReferenceStatus.choices, label="Reference confidence")
 
 
 class ScenarioStateForm(forms.ModelForm):
@@ -224,6 +329,12 @@ class ScenarioStateForm(forms.ModelForm):
         required=False,
         label="Verified record and status",
         help_text="What “Check my work” looks for in the student's simulator records.",
+    )
+    binding_expected_fields = forms.JSONField(
+        required=False,
+        label="Expected saved values",
+        help_text='Optional JSON object of model fields and required values, for example {"regime": "IM", "goods_description": "HOUSEHOLD GOODS"}.',
+        widget=forms.Textarea(attrs={"rows": 4, "placeholder": '{"field_name": "expected value"}'}),
     )
 
     class Meta:
@@ -244,6 +355,7 @@ class ScenarioStateForm(forms.ModelForm):
             verify = binding.get("verify") or {}
             if verify.get("record") and verify.get("status"):
                 self.fields["binding_verify"].initial = f"{verify['record']}:{verify['status']}"
+                self.fields["binding_expected_fields"].initial = verify.get("fields", {})
 
     def clean(self):
         cleaned = super().clean()
@@ -252,6 +364,7 @@ class ScenarioStateForm(forms.ModelForm):
         route = cleaned.get("binding_route") or ""
         task = (cleaned.get("binding_task") or "").strip()
         verify_value = cleaned.get("binding_verify") or ""
+        expected_fields = cleaned.get("binding_expected_fields") or {}
         if not route and not task and not verify_value:
             self._binding = {}
             return cleaned
@@ -259,6 +372,8 @@ class ScenarioStateForm(forms.ModelForm):
         if verify_value and ":" in verify_value:
             record, status = verify_value.split(":", 1)
             binding["verify"] = {"record": record, "status": status}
+            if expected_fields:
+                binding["verify"]["fields"] = expected_fields
         try:
             self._binding = validate_binding(binding)
         except ValidationError as exc:
@@ -278,7 +393,31 @@ class ScenarioStateForm(forms.ModelForm):
 ScenarioStateFormSet = forms.modelformset_factory(
     ScenarioState,
     form=ScenarioStateForm,
-    extra=0,
+    extra=1,
+    can_delete=True,
+    can_order=True,
+)
+
+
+class ScenarioDocumentForm(forms.ModelForm):
+    class Meta:
+        model = ScenarioDocument
+        fields = ("title", "document_type", "reference", "pdf_layout", "learner_data", "evaluator_data")
+        widgets = {
+            "learner_data": forms.Textarea(attrs={"rows": 5}),
+            "evaluator_data": forms.Textarea(attrs={"rows": 5}),
+        }
+        help_texts = {
+            "learner_data": "JSON data visible to the student in the generated training document.",
+            "evaluator_data": "JSON answer-key data reserved for validation and instructor review.",
+        }
+
+
+ScenarioDocumentFormSet = forms.modelformset_factory(
+    ScenarioDocument,
+    form=ScenarioDocumentForm,
+    extra=1,
+    can_delete=True,
 )
 
 
@@ -358,3 +497,13 @@ class AssessmentQuestionForm(forms.Form):
                 is_correct=str(position) == data["correct_position"], order=order,
             )
         return question_version
+
+
+class LessonPracticeQuestionForm(AssessmentQuestionForm):
+    """Adds the lesson editor's option to also file the question on the module assessment."""
+
+    add_to_assessment = forms.BooleanField(
+        required=False,
+        initial=False,
+        label="Also add this question to the module assessment",
+    )

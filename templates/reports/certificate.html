@@ -1,20 +1,23 @@
 {% extends "core/base_student.html" %}
 
 {% block title %}Certificate {{ certificate.certificate_number }}{% endblock %}
+{% block workspace_name %}Certificate {{ certificate.certificate_number }}{% endblock %}
 
 {% block content %}
-<div class="dash">
-<article class="certificate-sheet">
-  <p class="certificate-kicker">ICUMS Simulator</p>
-  <h1>Certificate of Simulator Training Completion</h1>
+<div class="cd cd-page">
+<main class="cd-page-body">
+<article class="card cd-certificate">
+  <p class="eyebrow eyebrow--brand">ICUMS Simulator</p>
+  <h1 class="h1">Certificate of Simulator Training Completion</h1>
   <p>This certifies that</p>
-  <p class="certificate-name">{{ certificate.completion_record.enrolment.student.get_full_name|default:certificate.completion_record.enrolment.student.username }}</p>
+  <p class="cd-certificate__name">{{ certificate.completion_record.enrolment.student.get_full_name|default:certificate.completion_record.enrolment.student.username }}</p>
   <p>completed the simulated training programme</p>
-  <h2>{{ certificate.completion_record.enrolment.programme_version.programme.name }}</h2>
+  <h2 class="h2">{{ certificate.completion_record.enrolment.programme_version.programme.name }}</h2>
   <p>on {{ certificate.completion_record.completed_at|date:"j F Y" }}</p>
-  <dl class="certificate-meta"><dt>Certificate number</dt><dd>{{ certificate.certificate_number }}</dd><dt>Status</dt><dd>{{ certificate.get_status_display }}</dd></dl>
-  <p class="certificate-disclaimer">TRAINING SIMULATOR — NOT OFFICIAL ICUMS. This certificate records simulator training only and is not a government-issued professional qualification.</p>
-  <button class="dash-secondary no-print" type="button" onclick="window.print()">Print certificate</button>
+  <dl class="cd-dl"><dt>Certificate number</dt><dd>{{ certificate.certificate_number }}</dd><dt>Status</dt><dd>{{ certificate.get_status_display }}</dd></dl>
+  <p class="small muted">TRAINING SIMULATOR — NOT OFFICIAL ICUMS. This certificate records simulator training only and is not a government-issued professional qualification.</p>
+  <button class="btn btn--secondary no-print" type="button" onclick="window.print()">Print certificate</button>
 </article>
+</main>
 </div>
 {% endblock %}

@@ -1,8 +1,19 @@
+from django.db import transaction
 from django.urls import path
 
-from . import views
+from . import desk, views
+
+
+def _creation_transaction(view):
+    """Creation routes run inside one transaction so the simulator record and
+    its Stage 3 creation-evidence ledger row (hybrid.SimulatorRecordCreation,
+    written by the post_save capture receiver) commit or roll back together."""
+    return transaction.atomic(view)
 
 urlpatterns = [
+    # Integrated Practice Desk spike: discardable in one revert.
+    path("practice-desk/", desk.practice_desk, name="practice-desk"),
+    path("roadmap/", desk.practical_roadmap, name="practical-roadmap"),
     path("cargo/direct-delivery/", views.cargo_direct_delivery, name="cargo-direct-delivery"),
     path("cargo/service-request/", views.cargo_service_request, name="cargo-service-request"),
     path("cargo/reference/<slug:page_key>/", views.cargo_reference_page, name="cargo-reference-page"),
@@ -10,11 +21,12 @@ urlpatterns = [
     path("clearance/cpcs/", views.clearance_cpc_search, name="clearance-cpc-search"),
     path("clearance/reference/<slug:page_key>/", views.clearance_reference_page, name="clearance-reference-page"),
     path("clearance/boe/idf-lookup/", views.boe_idf_lookup, name="boe-idf-lookup"),
-    path("clearance/boe/create/", views.boe_create, name="boe-create"),
+    path("clearance/boe/create/", _creation_transaction(views.boe_create), name="boe-create"),
     path("clearance/boe/<int:declaration_id>/", views.boe_declaration, name="boe-declaration"),
     path("clearance/boe/<int:declaration_id>/save-draft/", views.boe_save_general_draft, name="boe-save-draft"),
     path("clearance/boe/<int:declaration_id>/submit/", views.boe_submit, name="boe-submit"),
     path("clearance/boe/<int:declaration_id>/compute-tax/", views.boe_compute_tax, name="boe-compute-tax"),
+    path("clearance/boe/delete/", views.boe_delete, name="boe-delete"),
     path("clearance/search/boe/", views.declaration_search, {"search_kind": "boe"}, name="search-boe-declaration"),
     path("clearance/search/simple-amendment/", views.declaration_search, {"search_kind": "simple-amendment"}, name="search-simple-amendment"),
     path("clearance/search/post-entry/", views.declaration_search, {"search_kind": "post-entry"}, name="search-post-entry-declaration"),
@@ -26,16 +38,16 @@ urlpatterns = [
     path("single-window/stakeholders/service-providers/", views.training_service_providers, name="training-service-providers"),
     path("single-window/ucr/service-provider/", views.ucr_service_provider_lookup, name="ucr-service-provider-lookup"),
     path("single-window/ucr/stakeholders/", views.ucr_stakeholder_lookup, name="ucr-stakeholder-lookup"),
-    path("single-window/ucr/save/", views.ucr_save_declaration, name="ucr-save"),
+    path("single-window/ucr/save/", _creation_transaction(views.ucr_save_declaration), name="ucr-save"),
     path("single-window/ucr/submit/", views.ucr_submit_declaration, name="ucr-submit"),
     path("single-window/ucr/search/", views.single_window_search_ucr, name="single-window-search-ucr"),
     path("single-window/ucr/reference-search/", views.ucr_reference_search, name="ucr-reference-search"),
     path("single-window/ucr/<int:record_id>/", views.ucr_detail, name="ucr-detail"),
-    path("single-window/ucr/<int:record_id>/clone/", views.ucr_clone, name="ucr-clone"),
+    path("single-window/ucr/<int:record_id>/clone/", _creation_transaction(views.ucr_clone), name="ucr-clone"),
     path("single-window/ucr/<int:record_id>/amend/", views.ucr_amend, name="ucr-amend"),
     path("single-window/ucr/attachments/<int:attachment_id>/", views.ucr_attachment, name="ucr-attachment"),
-    path("single-window/ucr/transfer/", views.single_window_reference_page, {"page_key": "transfer-ucr"}, name="single-window-transfer-ucr"),
-    path("single-window/ucr/received/", views.single_window_reference_page, {"page_key": "received-ucr"}, name="single-window-received-ucr"),
+    path("single-window/ucr/transfer/", views.single_window_transfer_ucr, name="single-window-transfer-ucr"),
+    path("single-window/ucr/received/", views.single_window_received_ucr, name="single-window-received-ucr"),
     path("single-window/exporter-registration/create/", views.single_window_exporter_registration, {"mode": "create"}, name="single-window-create-exporter"),
     path("single-window/exporter-registration/search/", views.single_window_exporter_registration, {"mode": "search"}, name="single-window-search-exporter"),
     path("single-window/opt-in-out/create/", views.single_window_create_opt_in_out, name="single-window-create-opt-in-out"),
@@ -55,7 +67,7 @@ urlpatterns = [
     path("single-window/application/mda/<int:request_id>/save/", views.mda_consignment_application_save, name="mda-consignment-application-save"),
     path("single-window/application/mda/<int:request_id>/submit/", views.mda_consignment_application_submit, name="mda-consignment-application-submit"),
     path("single-window/application/mda/delete/", views.mda_request_delete, name="mda-request-delete"),
-    path("single-window/application/consignment-document/save/", views.application_save_declaration, name="application-save"),
+    path("single-window/application/consignment-document/save/", _creation_transaction(views.application_save_declaration), name="application-save"),
     path("single-window/application/consignment-document/submit/", views.application_submit_declaration, name="application-submit"),
     path("single-window/application/master/create/", views.single_window_create_master_application, name="single-window-create-master-application"),
     path("single-window/application/master/search/", views.single_window_reference_page, {"page_key": "master-search"}, name="single-window-search-master-application"),
@@ -72,10 +84,12 @@ urlpatterns = [
     path("single-window/commitment/letter/search/", views.single_window_reference_page, {"page_key": "letter-search"}, name="single-window-search-letter-commitment"),
     path("single-window/previous/<slug:page_key>/", views.single_window_reference_page, name="single-window-previous-data"),
     path("portal/", views.simulator_portal, name="simulator-portal"),
+    path("more-information/", views.simulator_more_information, name="simulator-more-information"),
     path("access/login/", views.simulator_login, name="simulator-login"),
     path("access/review/login/", views.simulator_review_login, name="simulator-review-login"),
     path("access/review/exit/", views.simulator_review_exit, name="simulator-review-exit"),
     path("access/logout/", views.simulator_logout, name="simulator-logout"),
+    path("access/keepalive/", views.simulator_keepalive, name="simulator-keepalive"),
     path("access/request-reset/", views.simulator_reset_request, name="simulator-reset-request"),
     path("", views.scenario_list, name="scenario-list"),
     path("<uuid:version_id>/", views.scenario_detail, name="scenario-detail"),

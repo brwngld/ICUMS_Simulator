@@ -1,75 +1,228 @@
 {% extends "admin/base_site.html" %}
-{% load static %}
+{% load static unfold clear_desk %}
 
 {% comment %}
-Shared Unfold shell for the simulator (playground) pages — the same chrome
-as the admin, tutor and student portals: the Unfold sidebar (navigation
-supplied by core.admin_dashboard.sidebar_navigation, which dispatches the
-simulator area menus for /practical/ playground paths), header, theme and
-user chip. Pages extend this and keep their own content markup, styled by
-the simulator stylesheets loaded below; the legacy simulator shell
-(purple gradient header, fixed sidebar, top-nav) is gone.
+Simulator shell — the approved design (design/prototype/simulator-portal.html,
+cargo-direct-delivery.html, simulator-ucr*.html). It replaces the whole Unfold
+body (block base); Unfold still supplies the <head>.
+
+- Top bar: CTS logo (simulator home), sidebar toggle, the service areas when
+  signed in to the simulator (only More Information otherwise), the training
+  notice, and — signed in — notifications and simulator sign-out.
+- Sidebar: the simulator login card while signed out of the simulator, the
+  identity block (name, settings, assigned service provider) once signed in,
+  the menu-view tabs, then either the home menus (Smuggling, Videos, Info,
+  Guide Navigation) or, on an area's pages, that area's tree. Learners also get
+  one "Back to learning" link. Shown to visitors too, as in the prototype.
+- Page: the page bar (title, favourite star, breadcrumb) from simulator_page or
+  sim_title, then the screen (simulator_content).
 {% endcomment %}
 
 {% block extrastyle %}
   {{ block.super }}
-  <script src="{% static 'js/theme.js' %}?v=20261010-3"></script>
-  <link rel="stylesheet" href="{% static 'css/dash.css' %}?v=20261010-3">
-  <link rel="stylesheet" href="{% static 'css/simulator-portal.css' %}?v=20261010-7">
   {% block page_css %}{% endblock %}
-  <style>
-    /* Keep the Unfold chrome's own colours and metrics where app.css and
-       simulator-portal.css element rules would otherwise leak into it
-       (same guards as the student shell). */
-    body { color: var(--color-font-default-light); background-color: var(--color-base-50); font-size: var(--text-sm); }
-    html.dark body { color: var(--color-font-default-dark); background-color: var(--color-base-900); }
-    h1, h2, h3 { color: inherit; }
-    a { color: var(--color-font-default-light); }
-    html.dark a { color: var(--color-font-default-dark); }
-    #nav-sidebar a { color: inherit; font-weight: inherit; }
-    html:not(.dark) #nav-sidebar a.bg-primary-600,
-    html:not(.dark) #nav-sidebar a.bg-primary-600:hover { color: #fff; }
-    /* Simulator pages render inside the chrome's content column. */
-    .sim-page { display: flex; flex-direction: column; gap: 1rem; max-width: 100rem; margin: 0 auto; width: 100%; }
-    .sim-page .portal-header, .sim-page .portal-top-nav { display: none; }
-    .sim-skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .7rem 1.1rem; border-radius: .5rem; background: #fff; color: var(--color-base-900, #0f172a); font-weight: 600; box-shadow: 0 4px 12px rgba(15, 23, 42, .18); }
-    html.dark .sim-skip-link { background: var(--color-base-800, #1e293b); color: var(--color-font-default-dark, #cbd5e1); }
-    .sim-skip-link:focus { top: 1rem; }
-    /* Logged-in simulator top menu (reference 004): a single-line menu
-       bar — items share the row evenly and never wrap into sentences;
-       narrow screens scroll the row instead. */
-    .sim-top-nav { display: flex; flex-wrap: nowrap; align-items: stretch; justify-content: space-between; gap: .15rem; max-width: 100rem; margin: 0 auto; width: 100%; padding: .3rem; background: #fff; border: 1px solid #e2e8f0; border-radius: .75rem; overflow-x: auto; scrollbar-width: thin; }
-    html.dark .sim-top-nav { background: #172033; border-color: #2b3950; }
-    .sim-top-nav a { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; padding: .42rem .5rem; border-radius: .5rem; font-size: .76rem; font-weight: 650; color: #475569; text-decoration: none; white-space: nowrap; }
-    html.dark .sim-top-nav a { color: #aab4ca; }
-    .sim-top-nav a:hover { color: #4236b6; background: #eef0fd; }
-    html.dark .sim-top-nav a:hover { color: #bdb3ff; background: #1b1940; }
-    .sim-top-nav a[aria-current="page"] { color: #4236b6; background: #eef0fd; box-shadow: inset 0 -2px 0 #4236b6; }
-    html.dark .sim-top-nav a[aria-current="page"] { color: #bdb3ff; background: #262254; box-shadow: inset 0 -2px 0 #8a86de; }
-    @media (max-width: 60rem) { .sim-top-nav { justify-content: flex-start; } .sim-top-nav a { flex: 0 0 auto; padding: .42rem .8rem; } }
-  </style>
   {% block simulator_style %}{% endblock %}
 {% endblock %}
 
-{% block content %}
+{% block base %}
+{% sim_shell as shell %}
+<div class="cd cd-sim">
+<div class="sim-shell">
   <a class="sim-skip-link" href="#main-content">Skip to main content</a>
-  <nav class="sim-top-nav" aria-label="Logged-in simulator navigation">
-    <a href="{% url 'cargo-direct-delivery' %}"{% if '/practical/cargo' in request.path %} aria-current="page"{% endif %}>Cargo</a>
-    <a href="{% url 'clearance-workspace' %}"{% if '/practical/clearance' in request.path %} aria-current="page"{% endif %}>Clearance</a>
-    <a href="#">Collection</a>
-    <a href="{% url 'single-window-create-ucr' %}"{% if '/practical/single-window' in request.path %} aria-current="page"{% endif %}>Single Window</a>
-    <a href="#">Agent Management</a>
-    <a href="#">e-Docs</a>
-    <a href="#">Post Clearance Audit</a>
-    <a href="#">AEO</a>
-    <a href="#">More Information</a>
-    <a href="#">DW Service</a>
-  </nav>
-  <div class="dash sim-page">
-    <p class="dash-notice">TRAINING SIMULATOR — NOT OFFICIAL ICUMS · FICTIONAL DATA ONLY</p>
-    {% if messages %}<div class="portal-messages" aria-live="polite">{% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
-    <main id="main-content" class="portal-main" tabindex="-1">
-      {% block simulator_content %}{% endblock %}
-    </main>
+  <header class="sim-top">
+    <a class="sim-logo" href="{% url 'simulator-portal' %}" aria-label="Customs Training Simulator home">
+      <span class="sim-logo__mark">CTS</span>
+      <span style="display:flex;flex-direction:column;line-height:1.2"><strong style="font-size:14px">Customs</strong><small style="font-size:11px;color:var(--muted)">Training Simulator</small></span>
+    </a>
+    <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="sim-nav" aria-expanded="true" aria-label="Collapse sidebar" style="margin-left:6px">
+      <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+    </button>
+    <span class="sim-top__divider hide-sm" aria-hidden="true"></span>
+    {% if simulator_access %}
+      <nav class="sim-menu" aria-label="Service areas">
+        <a href="{% url 'cargo-direct-delivery' %}"{% if '/practical/cargo' in request.path %} aria-current="page"{% endif %}>Cargo</a>
+        <a href="{% url 'clearance-workspace' %}"{% if '/practical/clearance' in request.path %} aria-current="page"{% endif %}>Clearance</a>
+        <a href="{% url 'single-window-create-ucr' %}"{% if '/practical/single-window' in request.path %} aria-current="page"{% endif %}>Single Window</a>
+        <a href="#" class="is-unbuilt">Agent Management</a>
+        <a href="#" class="is-unbuilt">e-Docs</a>
+        <a href="#" class="is-unbuilt">Post Clearance Audit</a>
+        <a href="#" class="is-unbuilt">AEO</a>
+        <a href="{% url 'simulator-more-information' %}"{% if '/practical/more-information' in request.path %} aria-current="page"{% endif %}>More Information</a>
+        <a href="#" class="is-unbuilt">DW Service</a>
+      </nav>
+    {% else %}
+      {% comment %} Every service area needs simulator access, so signed out the bar offers only More Information. {% endcomment %}
+      <nav class="sim-menu" aria-label="Public">
+        <a href="{% url 'simulator-more-information' %}"{% if '/practical/more-information' in request.path %} aria-current="page"{% endif %}>More Information</a>
+      </nav>
+    {% endif %}
+    <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+    {% if simulator_access %}
+      <div class="sim-tools">
+        {% if simulator_seconds_left is not None %}
+          <span class="session hide-sm" data-session-seconds="{{ simulator_seconds_left }}" data-session-reset-url="{% url 'simulator-keepalive' %}" title="Your simulator session ends after 30 minutes without activity"><svg class="icon icon--sm"><use href="#i-clock"></use></svg><span data-session-left aria-label="Time left in your simulator session">{% widthratio simulator_seconds_left 60 1 %}:00</span><button type="button" data-session-reset>Reset</button></span>
+        {% endif %}
+        <a class="icon-btn" href="{% url 'account-notifications' %}" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}"><svg class="icon"><use href="#i-bell"></use></svg>{% if unread_notifications %}<span class="count-badge" aria-hidden="true">{{ unread_notifications }}</span>{% endif %}</a>
+        <button type="button" class="icon-btn hide-sm" data-share aria-label="Share this page"><svg class="icon"><use href="#i-share"></use></svg></button>
+        {% if user.is_staff %}
+          {# Staff end a student review from the portal's review dialog. #}
+          {% if request.resolver_match.url_name == "simulator-portal" %}<button type="button" class="sim-logout" data-open-review-dialog><svg class="icon icon--sm"><use href="#i-logout"></use></svg><span class="hide-sm">Logout</span></button>{% else %}<a class="sim-logout" href="{% url 'simulator-portal' %}"><svg class="icon icon--sm"><use href="#i-logout"></use></svg><span class="hide-sm">Logout</span></a>{% endif %}
+        {% else %}
+          <form method="post" action="{% url 'simulator-logout' %}">{% csrf_token %}<button type="submit" class="sim-logout"><svg class="icon icon--sm"><use href="#i-logout"></use></svg><span class="hide-sm">Logout</span></button></form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </header>
+  <p class="sim-notice-row">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</p>
+
+  <div class="sim-body">
+    <aside id="sim-nav" class="sidebar" aria-label="Simulator">
+      <div class="row" style="justify-content:flex-end"><button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+
+      {% if simulator_access %}
+        <section class="sim-account" aria-label="Simulator account">
+          <div class="row row--between">
+            <strong class="small" style="font-size:14px">{% if user.is_authenticated %}{{ user.get_full_name|default:user.username }}{% endif %}</strong>
+            <a class="icon-btn" href="{% url 'account-settings' %}" aria-label="Account settings" style="width:32px;height:32px;color:var(--muted)"><svg class="icon"><use href="#i-cog"></use></svg></a>
+          </div>
+          {% if shell.provider %}<span class="tiny muted">{{ shell.provider.name }}</span>{% else %}<span class="tiny c-warn">No service provider assigned yet</span>{% endif %}
+        </section>
+      {% else %}
+        <section class="sim-login" aria-label="Simulator sign in">
+          {% if request.resolver_match.url_name == "simulator-portal" %}
+            <button type="button" class="btn btn--primary btn--block" data-open-simulator-login aria-haspopup="dialog">Login</button>
+            <a href="{% url 'simulator-portal' %}?login=1&amp;reset=1" class="small muted" style="text-decoration:none;min-height:32px;display:inline-flex;align-items:center">Forgot Password?</a>
+          {% else %}
+            <a class="btn btn--primary btn--block" href="{% url 'simulator-portal' %}?login=1">Login</a>
+            <a href="{% url 'simulator-portal' %}?login=1&amp;reset=1" class="small muted" style="text-decoration:none;min-height:32px;display:inline-flex;align-items:center">Forgot Password?</a>
+          {% endif %}
+          <div class="row"><a href="{% url 'register' %}" class="tiny" style="font-weight:600;text-decoration:none">Request Account</a><a href="{% url 'simulator-more-information' %}" class="tiny" style="font-weight:600;text-decoration:none">How-to</a></div>
+        </section>
+      {% endif %}
+
+      <div class="sim-viewtabs" role="tablist" aria-label="Menu view">
+        <button type="button" role="tab" aria-selected="true" aria-label="All menus"><svg class="icon icon--sm"><use href="#i-grid"></use></svg></button>
+        <button type="button" role="tab" aria-selected="false" aria-label="Favourites"><svg class="icon icon--sm"><use href="#i-star"></use></svg></button>
+      </div>
+
+      {% if shell.sections %}
+        <p class="tree-head">Main Navigation · {{ shell.area }}</p>
+        <nav class="tree" aria-label="{{ shell.area }} menu">
+          {% for section in shell.sections %}
+            <details{% if section.open %} open{% endif %}>
+              <summary>{{ section.title }}</summary>
+              {% for item in section.items %}
+                {% if item.children %}
+                  <details{% if item.open %} open{% endif %}>
+                    <summary>{{ item.title }}</summary>
+                    {% for child in item.children %}<a href="{{ child.link }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a>{% endfor %}
+                  </details>
+                {% else %}
+                  <a href="{{ item.link }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.title }}</a>
+                {% endif %}
+              {% endfor %}
+            </details>
+          {% endfor %}
+        </nav>
+      {% else %}
+        <p class="nav-label">Smuggling</p>
+        <a class="sim-link" href="#"><svg class="icon"><use href="#i-flag"></use></svg>Smuggling Report</a>
+        <p class="nav-label">Videos</p>
+        <a class="sim-link" href="#"><svg class="icon"><use href="#i-video"></use></svg>Training Videos</a>
+        <p class="nav-label">Info</p>
+        <a class="sim-link" href="#"><svg class="icon"><use href="#i-book"></use></svg>Law Information</a>
+        <a class="sim-link" href="#"><svg class="icon"><use href="#i-globe"></use></svg>AfCFTA Information</a>
+        <a class="sim-link" href="#"><svg class="icon"><use href="#i-globe"></use></svg>EU-EPA Information</a>
+        <a class="sim-link" href="#"><svg class="icon"><use href="#i-globe"></use></svg>UK-TPA Information</a>
+        <p class="guide-head">Guide Navigation</p>
+        <a class="sim-link sim-link--chev" href="#">AEO</a>
+        <a class="sim-link sim-link--chev" href="{% url 'cargo-direct-delivery' %}">Cargo</a>
+        <a class="sim-link sim-link--chev" href="{% url 'clearance-workspace' %}">Clearance</a>
+        <a class="sim-link sim-link--chev" href="#">Dispute</a>
+        <a class="sim-link sim-link--chev" href="#">Post Clearance Audit</a>
+        <a class="sim-link sim-link--chev" href="#">Passenger Clearance</a>
+        <a class="sim-link sim-link--chev" href="{% url 'single-window-create-ucr' %}">Single Window</a>
+      {% endif %}
+
+      <div class="nav-spacer"></div>
+      {% if user.is_authenticated %}<a class="sim-link" href="{% url 'dashboard' %}"><svg class="icon"><use href="#i-chevleft"></use></svg>Back to learning</a>{% endif %}
+      {% include "scenarios/_icums_service_centre.html" with compact=True %}
+    </aside>
+    <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div class="page page--sim">
+        {% block sim_page_bar %}
+        {% if simulator_page %}
+          <div class="page-bar">
+            <div class="page-bar__title">
+              <h1 class="h1" style="font-size:24px">{{ simulator_page.title }}</h1>
+              <button type="button" class="fav-btn" data-press aria-pressed="false" aria-label="Favourite"><svg class="icon"><use href="#i-star"></use></svg></button>
+            </div>
+            <ol class="crumbs" aria-label="Breadcrumb">
+              {% for crumb in simulator_page.crumbs %}<li{% if forloop.last %} aria-current="page"{% endif %}>{% if crumb.link and not forloop.last %}<a href="{{ crumb.link }}">{{ crumb.title }}</a>{% else %}{{ crumb.title }}{% endif %}</li>{% endfor %}
+            </ol>
+          </div>
+        {% else %}
+          {% capture as sim_header_title silent %}{% block sim_title %}{% endblock %}{% endcapture %}
+          {% if sim_header_title %}<div class="page-bar"><div class="page-bar__title"><h1 class="h1" style="font-size:24px">{{ sim_header_title }}</h1></div><p class="crumbs">{% block sim_eyebrow %}{% endblock %}</p></div>{% endif %}
+        {% endif %}
+        {% endblock sim_page_bar %}
+        {% comment %} Screens rebuilt in Clear Desk clear these two blocks so the legacy
+        form rules (.dash, .portal-main) do not outrank the Clear Desk ones. {% endcomment %}
+        <div class="{% block sim_wrap_class %}dash sim-page{% endblock %}">
+          {% if guide_panel %}{% include "scenarios/_guide_panel.html" with panel=guide_panel %}{% endif %}
+          {% if messages %}<div class="stack" style="gap:8px" aria-live="polite">{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' or message.level_tag == 'warning' %} is-error{% endif %} {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+          <main id="main-content" class="{% block sim_main_class %}portal-main{% endblock %}" tabindex="-1">
+            {% block simulator_content %}{% endblock %}
+          </main>
+        </div>
+      </div>
+    </div>
   </div>
+</div>
+</div>
+<script>
+  (() => {
+    // Simulator session countdown (30 minutes idle). At zero the page reloads
+    // and the server shows the signed-out state; Reset restarts the clock.
+    const chip = document.querySelector('[data-session-seconds]');
+    if (chip) {
+      const label = chip.querySelector('[data-session-left]');
+      let left = Number(chip.dataset.sessionSeconds);
+      let deadline = Date.now() + left * 1000;
+      const draw = () => {
+        left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+        label.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+        if (left === 0) { clearInterval(timer); window.location.reload(); }
+      };
+      const timer = setInterval(draw, 1000);
+      draw();
+      chip.querySelector('[data-session-reset]').addEventListener('click', async () => {
+        const csrf = document.cookie.split('; ').find((c) => c.startsWith('csrftoken='))?.split('=')[1] || '';
+        const response = await fetch(chip.dataset.sessionResetUrl, { method: 'POST', headers: { 'X-CSRFToken': csrf, 'Accept': 'application/json' } });
+        const data = await response.json().catch(() => ({ seconds_left: 0 }));
+        deadline = Date.now() + (data.seconds_left || 0) * 1000;
+        draw();
+      });
+    }
+    // Share: the system share sheet where there is one, else copy the link.
+    document.querySelectorAll('[data-share]').forEach((button) => button.addEventListener('click', async () => {
+      const data = { title: document.title, url: window.location.href };
+      if (navigator.share) { try { await navigator.share(data); } catch (error) { /* dismissed */ } return; }
+      await navigator.clipboard?.writeText(data.url);
+      button.setAttribute('aria-label', 'Link copied');
+      setTimeout(() => button.setAttribute('aria-label', 'Share this page'), 2000);
+    }));
+  })();
+</script>
+{% if guide_panel %}<script defer src="{% static 'js/guide-panel.js' %}?v=20261203-1"></script>{% endif %}
+{% if demonstration_recording %}
+{# Served only when the server resolved this browser's binding to a live recording; the recorder never reads the CSRF cookie. #}
+<script id="demonstration-recorder" defer
+        src="{% static 'js/demonstration-recorder.js' %}?v=20261202-1"
+        data-endpoint="{% url 'hybrid-demonstration-interactions' %}"
+        data-csrf="{{ csrf_token }}"
+        data-route="{{ request.resolver_match.url_name }}"></script>
+{% endif %}
 {% endblock %}

@@ -1,0 +1,172 @@
+{% extends "core/base_student.html" %}{% load static %}
+
+{% block title %}Programme workspace · {{ programme.name }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Programme workspace{% endblock %}
+
+{% comment %}
+The instructor Programme Workspace (UI 2), reached from the Curriculum
+Builder landing's Manage programme action. Edition selection is read-only
+navigation (?edition=<version>); course creation reuses CourseCreateForm and
+the shared create_course path; publish / new-draft reuse the builder's exact
+POST actions pinned to this programme. Without JavaScript the Add course
+dialog renders open (it also reopens on validation errors).
+{% endcomment %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <nav class="small row row--wrap" style="gap:6px" aria-label="Breadcrumb">
+    <a class="cd-card-link" href="{% url 'hybrid-builder' %}">← Curriculum Builder</a>
+    <span class="muted" aria-hidden="true">→</span>
+    <span class="muted">{{ programme.name }}</span>
+  </nav>
+
+  <header class="cd-page-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">Theory &amp; Practical · Programme</p>
+      <h1 class="h1">{{ programme.name }}</h1>
+      <p class="muted">Programme code · <strong>{{ programme.code }}</strong> — {% if selected %}managing {{ selected.status }} edition v{{ selected.version_number }}.{% else %}no editions yet.{% endif %} Published editions stay read-only; retired editions are kept for the record.</p>
+    </div>
+    <div class="row row--wrap">
+      {% if selected %}<span class="pill pill--brand">Managing v{{ selected.version_number }} · {{ selected.status|title }}</span>{% endif %}
+      {% for edition in editions %}<span class="pill {% if edition.status == "published" %}pill--success{% elif edition.status == "draft" %}pill--neutral{% else %}pill--warn{% endif %}">v{{ edition.version_number }} · {{ edition.status|title }}</span>{% endfor %}
+    </div>
+  </header>
+
+  {% if selected %}
+    <section class="stats" aria-label="Programme overview">
+      <div><span class="small muted">Courses · edition v{{ selected.version_number }}</span><strong>{{ selected.courses }}</strong></div>
+      <div><span class="small muted">Modules · edition v{{ selected.version_number }}</span><strong>{{ selected.modules }}</strong></div>
+      <div><span class="small muted">Lessons · edition v{{ selected.version_number }}</span><strong>{{ selected.lessons }}</strong></div>
+      <div><span class="small muted">Editions kept</span><strong>{{ editions|length }}</strong></div>
+    </section>
+
+    <section class="card stack" aria-label="Editions and publishing">
+      <div class="cd-card-head"><div><h2 class="h2">Editions &amp; publishing</h2><p class="small muted">Publishing is all-or-nothing per edition. Select an edition to view its courses below.</p></div><span class="pill pill--neutral">{{ editions|length }} edition{{ editions|length|pluralize }}</span></div>
+      {% for edition in editions %}
+        <div class="cd-block row row--between row--wrap{% if edition == selected %} card--hl{% endif %}" style="gap:12px">
+          <div class="row" style="gap:12px;align-items:flex-start;flex:1 1 260px;min-width:0">
+            <span class="num-badge{% if edition == selected %} num-badge--brand{% endif %}">v{{ edition.version_number }}</span>
+            <div class="stack" style="gap:2px;min-width:0"><strong>{{ edition.status|title }} edition{% if edition.status == "draft" %} — current{% endif %}</strong><p class="small muted">{{ edition.courses }} course{{ edition.courses|pluralize }} · {{ edition.modules }} module{{ edition.modules|pluralize }} · {{ edition.lessons }} lesson{{ edition.lessons|pluralize }}{% if edition.status == "published" and edition.published_at %} · published {{ edition.published_at|date:"j M Y" }}{% endif %}</p></div>
+          </div>
+          <div class="cd-row-actions">
+            {% if edition.status == "draft" %}
+              <form method="post" action="{% url 'hybrid-programme-detail' programme.pk %}">{% csrf_token %}<input type="hidden" name="action" value="publish_edition"><input type="hidden" name="version_id" value="{{ edition.version.pk }}"><button class="btn btn--primary btn--sm" type="submit">Publish edition</button></form>
+            {% elif edition.status == "published" %}
+              <span class="pill pill--neutral"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>Read-only</span>
+              {% if not has_open_draft %}
+                <form method="post" action="{% url 'hybrid-programme-detail' programme.pk %}">{% csrf_token %}<input type="hidden" name="action" value="new_draft"><input type="hidden" name="version_id" value="{{ edition.version.pk }}"><button class="btn btn--primary btn--sm" type="submit">New draft from this edition</button></form>
+              {% endif %}
+            {% endif %}
+            <a class="btn btn--secondary btn--sm" href="?edition={{ edition.version_number }}" aria-pressed="{% if edition == selected %}true{% else %}false{% endif %}">{% if edition == selected %}Viewing courses{% else %}View courses{% endif %}</a>
+          </div>
+        </div>
+        {% if edition == selected and selected.status == "draft" %}
+          <div class="access {% if selected.blockers %}access--warn{% else %}access--success{% endif %}" style="margin:0">
+            <strong class="small row" style="gap:8px"><span class="path__node {% if selected.blockers %}path__node--test{% else %}path__node--done{% endif %}" style="width:22px;height:22px;box-shadow:none" aria-hidden="true">{% if selected.blockers %}!{% else %}✓{% endif %}</span>{% if selected.blockers %}Not ready to publish — resolve {{ selected.blockers|length }} item{{ selected.blockers|length|pluralize }} below{% if selected.courses %} ({{ selected.courses }} course{{ selected.courses|pluralize }} in the edition){% endif %}{% else %}Ready to publish — every course in this edition is ready{% endif %}</strong>
+            {% if selected.blockers %}
+              <details class="small"><summary class="cd-card-link" style="cursor:pointer;font-weight:600">Show details</summary><ul class="cd-bullets" style="margin-top:6px">{% for blocker in selected.blockers %}<li>{{ blocker }}</li>{% endfor %}</ul></details>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </section>
+
+    <section class="card stack" aria-label="Courses">
+      <div class="cd-card-head">
+        <div><h2 class="h2">Courses</h2><p class="small muted">{% if selected.status == "draft" %}Courses in draft edition v{{ selected.version_number }} — editable until the edition publishes.{% elif selected.status == "published" %}Courses in published edition v{{ selected.version_number }} — read-only.{% else %}Courses in retired edition v{{ selected.version_number }} — kept for the record.{% endif %}</p></div>
+        {% if selected.status == "draft" %}<a class="btn btn--primary" href="?edition={{ selected.version_number }}&amp;new=course" data-open-course-dialog>+ Add course</a>{% endif %}
+      </div>
+
+      {% if selected.status != "draft" %}
+        <div class="access access--warn row row--between row--wrap" style="margin:0;flex-direction:row;align-items:center">
+          <span class="small">{% if selected.status == "published" %}<b>Viewing published edition v{{ selected.version_number }}.</b> Its courses are read-only — publishing made this edition the learners' copy.{% else %}<b>Viewing retired edition v{{ selected.version_number }}.</b> Retired editions are kept for the record and cannot be edited.{% endif %}</span>
+          <a class="btn btn--secondary btn--sm" href="{% url 'hybrid-programme-detail' programme.pk %}">Back to the current edition</a>
+        </div>
+      {% endif %}
+
+      {% if courses %}
+        <div class="cd-card-grid">
+          {% for row in courses %}
+            <article class="card stack">
+              <div class="row row--between" style="gap:10px;align-items:flex-start">
+                <div class="stack" style="gap:2px;min-width:0"><h3 class="h3">{{ row.course.title }}</h3><p class="tiny c-subtle">Course code · <code>{{ row.course.code }}</code></p></div>
+                <span class="pill {% if row.course.is_published %}pill--success{% else %}pill--neutral{% endif %}">{% if row.course.is_published %}Published{% else %}Draft{% endif %}</span>
+              </div>
+              <p class="small"><strong>{{ row.modules }}</strong> module{{ row.modules|pluralize }} · <strong>{{ row.lessons }}</strong> lesson{{ row.lessons|pluralize }}{% if selected_is_draft and row.blockers %} · <span class="pill pill--warn">Not publish-ready</span>{% endif %}</p>
+              <div style="margin-top:auto">
+                {% if selected.status == "draft" %}
+                  <a class="btn btn--primary btn--sm" href="{% url 'hybrid-course-edit' row.course.pk %}">Manage course<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a>
+                {% else %}
+                  <span class="btn btn--secondary btn--sm" aria-disabled="true" title="Published editions are read-only">Manage course</span>
+                {% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      {% elif selected.status == "draft" %}
+        <div class="cd-empty">
+          <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+          <h2 class="h3">No courses in this edition yet</h2>
+          <p class="small muted">The draft edition is empty. Add the first course to begin building this programme's curriculum.</p>
+          <a class="btn btn--primary" href="?edition={{ selected.version_number }}&amp;new=course" data-open-course-dialog>Add course</a>
+        </div>
+      {% else %}
+        <p class="small muted">This edition holds no courses.</p>
+      {% endif %}
+    </section>
+  {% else %}
+    <section class="card cd-empty">
+      <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+      <h2 class="h2">No editions yet</h2>
+      <p class="small muted">This programme has no editions. Create one from the Theory &amp; Practical builder.</p>
+      <a class="btn btn--secondary" href="{% url 'hybrid-builder' %}">Back to Curriculum Builder</a>
+    </section>
+  {% endif %}
+
+  <dialog id="course-dialog" class="dialog" aria-labelledby="course-dialog-title" {% if form.errors %}open data-has-errors{% elif request.GET.new == "course" %}open{% endif %}>
+    <form method="post" action="{% url 'hybrid-programme-detail' programme.pk %}{% if selected %}?edition={{ selected.version_number }}{% endif %}" class="dialog__card cd-fields">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="create_course">
+      {{ form.programme.as_hidden }}
+      <div class="dialog__head">
+        <div class="stack" style="gap:2px"><h2 id="course-dialog-title">Add course</h2><p class="dialog__help">{% if selected %}The course is created inside draft edition v{{ selected.version_number }}.{% else %}The course is created inside the programme's draft edition.{% endif %}</p></div>
+        <button class="icon-btn" type="button" data-close-course-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      {{ form.title.as_field_group }}
+      <p class="helptext">Shown to instructors and learners across the programme.</p>
+      {{ form.description.as_field_group }}
+      <div class="dialog__actions">
+        <a class="btn btn--secondary" href="{% url 'hybrid-programme-detail' programme.pk %}{% if selected %}?edition={{ selected.version_number }}{% endif %}">Cancel</a>
+        <button class="btn btn--primary" type="submit">Create course</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+</div>
+  <script>
+  (() => {
+    const dialog = document.getElementById("course-dialog");
+    if (!dialog) return;
+    document.querySelectorAll("[data-open-course-dialog]").forEach((el) => {
+      el.addEventListener("click", (event) => {
+        event.preventDefault();
+        if (!dialog.open) dialog.showModal();
+      });
+    });
+    document.querySelectorAll("[data-close-course-dialog]").forEach((el) => {
+      el.addEventListener("click", () => dialog.close());
+    });
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    if (dialog.open) {
+      // Promote a server-rendered open dialog (no-JS fallback or validation
+      // errors) to a modal one, and land focus on the first invalid field.
+      dialog.close();
+      dialog.showModal();
+      const invalid = dialog.querySelector('[aria-invalid="true"]');
+      (invalid || dialog.querySelector("input:not([type=hidden]), textarea")).focus();
+    }
+  })();
+  </script>
+{% endblock %}

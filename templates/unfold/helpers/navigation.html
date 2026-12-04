@@ -1,0 +1,86 @@
+{% load i18n unfold clear_desk %}
+{% comment %}
+Project override of unfold/helpers/navigation.html.
+
+/admin/ keeps the vendor sidebar unchanged. Every other page that uses the
+Unfold chrome (learner and instructor pages) gets the Clear Desk learner
+sidebar (design/prototype/student-dashboard.html): the brand, Unfold's
+search box (the one vendor piece kept), Home · Learn · Practise in simulator ·
+Assessments · Training record, an Instructor section for instructors, and the
+simulator-access card. /instructor/ pages get the instructor sidebar
+(design/prototype/instructor-dashboard.html) instead. The account menu moves to the avatar in the header
+(templates/unfold/helpers/userlinks.html).
+{% endcomment %}
+{% if request.path|slice:":7" == "/admin/" %}
+<nav id="nav-sidebar-inner" class="bg-base-50 flex flex-col min-h-screen dark:text-font-default-dark dark:bg-base-950/20 {% element_classes 'navigation_inner' %}">
+    {% include "unfold/helpers/navigation_header.html" %}
+    {% include "unfold/helpers/search.html" %}
+    {% if sidebar_navigation|length > 0 %}
+        {% include "unfold/helpers/app_list.html" with app_list=available_apps %}
+    {% else %}
+        {% include "admin/app_list.html" with app_list=available_apps show_changelinks=False %}
+    {% endif %}
+    {% include "unfold/helpers/navigation_user.html" %}
+</nav>
+{% elif request.path|slice:":12" == "/instructor/" %}
+{% comment %}Instructor pages: the instructor sidebar of design/prototype/instructor-dashboard.html — plain links, no search.{% endcomment %}
+{% instructor_nav as nav %}
+<nav id="nav-sidebar-inner" class="cd cd-learner-nav cd-instructor-nav" aria-label="Instructor">
+  <div class="row cd-learner-nav__brand">
+    <a class="brand" href="{% url 'instructor-dashboard' %}"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+    <button type="button" class="nav-drawer-close" x-on:click="sidebarOpen = false" aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+  </div>
+  {% for item in nav.items %}
+    <a class="nav-link" href="{{ item.link }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+  {% endfor %}
+  {% if nav.admin_link %}
+    <p class="nav-label">Administration</p>
+    <a class="nav-link" href="{{ nav.admin_link }}">Advanced Admin</a>
+  {% endif %}
+  <div class="nav-spacer"></div>
+</nav>
+{% else %}
+{% learner_nav as nav %}
+<nav id="nav-sidebar-inner" class="cd cd-learner-nav" aria-label="Main">
+  <div class="row cd-learner-nav__brand">
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span>ICUMS Simulator</a>
+    <button type="button" class="nav-drawer-close" x-on:click="sidebarOpen = false" aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+  </div>
+  <div class="cd-learner-nav__search">{% include "unfold/helpers/search.html" %}</div>
+  {% for item in nav.items %}
+    {% if item.link %}
+      <div class="nav-item">
+        <a class="nav-link" href="{{ item.link }}"{% if item.active %} aria-current="page"{% endif %}>{% include "core/_cd_icon.html" with name=item.icon %}{{ item.title }}</a>
+        {% if item.children %}<button type="button" class="nav-expand" data-nav-expand aria-expanded="{{ item.open|yesno:'true,false' }}" aria-controls="nav-sub-{{ forloop.counter }}" aria-label="Show {{ item.title }} pages"><svg class="icon icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>{% endif %}
+      </div>
+      {% if item.children %}
+        <div class="nav-sub" id="nav-sub-{{ forloop.counter }}"{% if not item.open %} hidden{% endif %}>
+          {% for child in item.children %}<a href="{{ child.link }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a>{% endfor %}
+        </div>
+      {% endif %}
+    {% else %}
+      <span class="nav-link is-pending" title="Available once you complete your programme">{% include "core/_cd_icon.html" with name=item.icon %}{{ item.title }}<small class="tiny c-subtle" style="margin-left:auto">Not yet</small></span>
+    {% endif %}
+  {% endfor %}
+  {% if nav.instructor %}
+    <p class="nav-label">Instructor</p>
+    {% for item in nav.instructor %}
+      <a class="nav-link" href="{{ item.link }}"{% if item.active %} aria-current="page"{% endif %}>{% include "core/_cd_icon.html" with name=item.icon %}{{ item.title }}</a>
+    {% endfor %}
+  {% endif %}
+  {% if nav.admin_link %}
+    <p class="nav-label">Administration</p>
+    <a class="nav-link" href="{{ nav.admin_link }}">{% include "core/_cd_icon.html" with name="cog" %}Advanced Admin</a>
+  {% endif %}
+  <div class="nav-spacer"></div>
+  {% if sidebar_access %}{% include "core/_sidebar_access.html" with access=sidebar_access %}{% endif %}
+</nav>
+<script>
+  // Sub-pages stay collapsed (as in the prototype) until their chevron is pressed.
+  document.querySelectorAll('.cd-learner-nav [data-nav-expand]').forEach((button) => button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+  }));
+</script>
+{% endif %}

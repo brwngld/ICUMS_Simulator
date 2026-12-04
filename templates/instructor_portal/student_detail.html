@@ -1,15 +1,156 @@
 {% extends "core/base_student.html" %}
-{% load static %}
 
-{% block title %}{{ enrolment.student }} · Instructor{% endblock %}
+{% block title %}{{ enrolment.student }} · Training record · Instructor{% endblock %}
+{% block workspace_name %}{{ enrolment.student }}{% endblock %}
 
 {% block content %}
-<link rel="stylesheet" href="{% static 'css/instructor-portal.css' %}?v=20261011-1">
-<div class="dash portal-main">
-<header class="dash-head"><div><p class="dash-eyebrow">{{ enrolment.programme_version.programme.name }}</p><h1>{{ enrolment.student }}</h1><p>Submitted progress and assessment evidence, shown read-only.</p></div><span class="view-mode-badge">View mode</span></header>
-<section class="dash-panel"><div class="dash-panel-head"><h2>Lesson progress</h2></div><ul>{% for item in enrolment.lesson_progress.all %}<li>{{ item.lesson.module.title }} — {{ item.lesson.title }}: {% if item.completed_at %}Completed{% else %}Section {{ item.last_position|add:1 }}{% endif %}</li>{% empty %}<li>No lesson activity.</li>{% endfor %}</ul></section>
-<section class="dash-panel"><div class="dash-panel-head"><h2>Module progress</h2></div><ul>{% for item in enrolment.module_progress.all %}<li>{{ item.module.title }} — {{ item.get_status_display }}</li>{% empty %}<li>No module activity.</li>{% endfor %}</ul></section>
-<section class="dash-panel"><div class="dash-panel-head"><h2>Assessment attempts</h2></div><table class="dash-table"><thead><tr><th>Assessment</th><th>Attempt</th><th>Result</th><th>Score</th><th>Elapsed time</th></tr></thead><tbody>{% for attempt in enrolment.theory_attempts.all %}<tr><td>{{ attempt.assessment.title }}</td><td>{{ attempt.attempt_number }}</td><td>{{ attempt.get_outcome_display|default:"In progress" }}</td><td>{{ attempt.percentage }}%</td><td>{{ attempt.duration_seconds|default:"—" }} seconds</td></tr>{% empty %}<tr><td colspan="5">No attempts.</td></tr>{% endfor %}</tbody></table></section>
-<section class="dash-panel"><div class="dash-panel-head"><h2>Practical attempts</h2></div><table class="dash-table"><thead><tr><th>Scenario</th><th>Attempt</th><th>Mode</th><th>Status</th><th>Last saved</th><th></th></tr></thead><tbody>{% for attempt in enrolment.scenario_attempts.all %}<tr><td>{{ attempt.scenario_version.scenario.title }}</td><td>{{ attempt.attempt_number }}</td><td>{{ attempt.get_assistance_mode_display }}</td><td>{{ attempt.get_status_display }}</td><td>{{ attempt.last_saved_at }}</td><td>{% if attempt.evaluation %}<a href="{% url 'practical-evaluation' attempt.evaluation.pk %}">Evaluation</a>{% endif %}</td></tr>{% empty %}<tr><td colspan="6">No practical attempts.</td></tr>{% endfor %}</tbody></table></section>
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div class="row" style="gap:14px;align-items:center;flex-direction:row">
+      <span class="tile-icon tile-icon--brand" aria-hidden="true" style="font-weight:700">{{ enrolment.student.get_full_name|default:enrolment.student.username|slice:":1"|upper }}</span>
+      <div class="stack" style="gap:2px"><h1 class="h1">{{ enrolment.student }}</h1><p class="small muted">Training record · {{ enrolment.programme_version.programme.name }}</p></div>
+    </div>
+    <span class="pill pill--neutral">View mode</span>
+  </header>
+  <p class="muted">Submitted progress and assessment evidence, shown read-only.</p>
+
+  {% if programmes %}
+    <section class="card stack" aria-labelledby="programmes-h">
+      <div class="row row--between row--wrap" style="gap:10px"><h2 id="programmes-h" class="h3">Programmes <span class="pill pill--neutral">{{ programmes|length }} enrolled</span></h2><input type="search" class="input" style="max-width:260px" placeholder="Search programmes" aria-label="Search programmes" data-record-filter></div>
+      <div class="cd-card-grid">
+        {% for programme in programmes %}
+          <a href="{{ programme.url }}" class="card stack cd-card-link{% if programme.current %} card--hl{% endif %}" style="gap:6px" data-record-programme data-name="{{ programme.name|lower }}"{% if programme.current %} aria-current="page"{% endif %}>
+            <strong>{{ programme.name }}</strong>
+            <span class="small muted">{{ programme.completed }} of {{ programme.total }} modules · {{ programme.percentage }}%</span>
+            <div class="progress progress--thin"><span style="width:{{ programme.percentage }}%"></span></div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <div class="stack" style="gap:2px"><p class="eyebrow">Programme</p><h2 class="h2">{{ enrolment.programme_version.programme.name }}</h2></div>
+
+  <section class="stats" aria-label="Summary">
+    {% for stat in stats %}
+      <div><span class="small muted">{{ stat.label }}</span><strong>{{ stat.value }}</strong><div class="progress progress--thin" style="margin-top:6px"><span style="width:{{ stat.percentage }}%"></span></div></div>
+    {% endfor %}
+  </section>
+
+  <section class="card stack" aria-labelledby="modules-h">
+    <div class="stack" style="gap:2px"><h2 id="modules-h" class="h2">Modules &amp; lessons</h2><p class="small muted">Expand a module to see its lessons.</p></div>
+    {% for module in module_rows %}
+      <details class="cd-module">
+        <summary class="cd-module__title row" style="gap:12px">
+          <span class="path__node {% if module.status == 'passed' %}path__node--done{% elif module.status == 'in_progress' %}path__node--now{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if module.status == 'passed' %}✓{% elif module.status != 'in_progress' %}{{ module.number }}{% endif %}</span>
+          <span class="stack" style="gap:0;flex:1;min-width:0"><strong>{{ module.title }}</strong><span class="small muted">{{ module.lessons_total }} lesson{{ module.lessons_total|pluralize }} recorded</span></span>
+          <span class="pill {% if module.status == 'passed' %}pill--success{% elif module.status == 'in_progress' %}pill--brand{% else %}pill--neutral{% endif %}">{{ module.label }}</span>
+          <svg class="icon icon--sm cd-module__chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+        </summary>
+        <ul class="list-plain cd-author-lessons" style="margin-top:10px">
+          {% for lesson in module.lessons %}
+            <li class="row row--between" style="gap:8px"><span class="small">{{ lesson.title }}</span><span class="pill {% if lesson.state == 'completed' %}pill--success{% elif lesson.state == 'in_progress' %}pill--brand{% else %}pill--neutral{% endif %}">{% if lesson.state == 'completed' %}Completed{% elif lesson.state == 'in_progress' %}In progress{% else %}Not started{% endif %}</span></li>
+          {% empty %}
+            <li class="small muted">No published lessons recorded.</li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% empty %}
+      <p class="small muted">No published modules in this programme yet.</p>
+    {% endfor %}
+  </section>
+
+  <section class="card card--flush" aria-labelledby="attempts-h">
+    <div class="cd-card-bar" style="justify-content:space-between">
+      <div class="stack" style="gap:2px"><h2 id="attempts-h" class="h2">Assessment attempts</h2><p class="small muted">{% if attempt_rows %}{{ attempt_rows|length }} attempt{{ attempt_rows|length|pluralize }} across {{ best_attempts|length }} assessment{{ best_attempts|length|pluralize }}.{% else %}Quizzes and exams taken in this programme.{% endif %}</p></div>
+      {% if attempt_rows %}
+        <div class="cd-seg" role="group" aria-label="Filter attempts" data-record-outcomes>
+          <button type="button" aria-pressed="true" data-outcome="">All</button>
+          <button type="button" aria-pressed="false" data-outcome="pass">Pass</button>
+          <button type="button" aria-pressed="false" data-outcome="fail">Fail</button>
+          <button type="button" aria-pressed="false" data-outcome="in_progress">In progress</button>
+        </div>
+      {% endif %}
+    </div>
+    {% if best_attempts %}
+      <div class="row row--wrap" style="gap:8px;padding:14px 20px 0">
+        {% for row in best_attempts %}
+          <span class="pill {% if row.outcome == 'pass' %}pill--success{% elif row.outcome == 'fail' %}pill--error{% else %}pill--neutral{% endif %}"><strong>{{ row.assessment }}</strong>&nbsp;· Best: {{ row.percentage_display }}% · {{ row.label }} (attempt {{ row.number }})</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if attempt_rows %}
+      <div class="table-wrap">
+        <table class="table" data-record-attempts>
+          <thead><tr><th scope="col">Assessment</th><th scope="col">Attempt</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Time taken</th></tr></thead>
+          <tbody>
+            {% for row in attempt_rows %}
+              <tr data-outcome="{{ row.outcome }}">
+                <td>{{ row.assessment }}</td>
+                <td>#{{ row.number }}</td>
+                <td><span class="pill {% if row.outcome == 'pass' %}pill--success{% elif row.outcome == 'fail' %}pill--error{% else %}pill--brand{% endif %}">{{ row.label }}</span></td>
+                <td><span class="small" style="font-weight:600">{{ row.percentage_display }}%</span><div class="progress progress--thin{% if row.outcome == 'fail' %} cd-progress--error{% endif %}" style="max-width:140px;margin-top:4px"><span style="width:{{ row.percentage }}%"></span></div></td>
+                <td>{{ row.duration }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="cd-empty"><span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-checksq"></use></svg></span><strong>No assessment attempts yet</strong><span class="small muted">Attempts show up here after the student takes a quiz or exam.</span></div>
+    {% endif %}
+  </section>
+
+  <section class="card card--flush" aria-labelledby="practicals-h">
+    <div class="cd-card-bar"><div class="stack" style="gap:2px"><h2 id="practicals-h" class="h2">Practical attempts</h2><p class="small muted">Simulator scenarios attempted in this programme.</p></div></div>
+    {% if practicals %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Attempt</th><th scope="col">Mode</th><th scope="col">Status</th><th scope="col">Last saved</th><th scope="col"><span class="sr-only">Evaluation</span></th></tr></thead>
+          <tbody>
+            {% for attempt in practicals %}
+              <tr>
+                <td>{{ attempt.scenario_version.scenario.title }}</td>
+                <td>#{{ attempt.attempt_number }}</td>
+                <td>{{ attempt.get_assistance_mode_display }}</td>
+                <td>{{ attempt.get_status_display }}</td>
+                <td>{{ attempt.last_saved_at|date:"j M Y, H:i" }}</td>
+                <td style="text-align:right">{% if attempt.evaluation %}<a class="cd-card-link" style="font-weight:600" href="{% url 'practical-evaluation' attempt.evaluation.pk %}">Evaluation</a>{% endif %}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="cd-empty"><span class="tile-icon tile-icon--sim" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span><strong>No practical attempts yet</strong><span class="small muted">Scenarios appear here once the student starts guided simulator practice.</span></div>
+    {% endif %}
+  </section>
+</main>
 </div>
+
+<script>
+  (function () {
+    var search = document.querySelector("[data-record-filter]");
+    if (search) {
+      search.addEventListener("input", function () {
+        var query = search.value.trim().toLowerCase();
+        document.querySelectorAll("[data-record-programme]").forEach(function (item) {
+          item.hidden = Boolean(query) && item.getAttribute("data-name").indexOf(query) === -1;
+        });
+      });
+    }
+    var filter = document.querySelector("[data-record-outcomes]");
+    if (filter) {
+      var rows = document.querySelectorAll("[data-record-attempts] tbody tr[data-outcome]");
+      filter.addEventListener("click", function (event) {
+        var button = event.target.closest("button");
+        if (!button) return;
+        filter.querySelectorAll("button").forEach(function (candidate) { candidate.setAttribute("aria-pressed", String(candidate === button)); });
+        var outcome = button.getAttribute("data-outcome");
+        rows.forEach(function (row) { row.hidden = Boolean(outcome) && row.getAttribute("data-outcome") !== outcome; });
+      });
+    }
+  })();
+</script>
 {% endblock %}

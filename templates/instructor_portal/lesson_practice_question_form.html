@@ -1,0 +1,14 @@
+{% extends "core/base_student.html" %}
+{% block title %}{{ heading }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Practice question{% endblock %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ lesson.module.title }} · {{ lesson.title }}</p><h1 class="h1">{{ heading }}</h1><p class="muted">Configure one question, its answer options and the feedback learners receive.</p></div></header>
+  <form method="post" class="card stack cd-fields" style="max-width:820px">{% csrf_token %}
+    {% for field in form.visible_fields %}{{ field.as_field_group }}{% endfor %}
+    {% for error in form.non_field_errors %}<p class="form-status is-error" role="alert">{{ error }}</p>{% endfor %}
+    <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'lesson-edit' lesson.pk %}?tab=practice">Cancel</a><button class="btn btn--primary" type="submit">Save question</button></div>
+  </form>
+</main>
+</div>
+{% endblock %}

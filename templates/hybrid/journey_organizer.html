@@ -1,0 +1,37 @@
+{% extends "core/base_student.html" %}
+
+{% block title %}Practical Workflows (Journeys) · {{ course.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Practical Workflows (Journeys){% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ course.title }} · draft edition v{{ course.programme_version.version }}</p><h1 class="h1">Practical Workflows (Journeys)</h1><p class="muted">Connect practical lessons and simulator actions into a complete workflow, with record roles, dependencies and completion checkpoints. Workflow order follows the curriculum; the organizer's steps come from the lessons' practical tabs.</p></div><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Back to course</a></header>
+
+  <div class="split split--main-aside">
+    <div class="stack">
+      {% for row in journeys %}
+      <section class="card stack">
+        <div class="cd-card-head"><div><h2 class="h2"><a class="cd-card-link" href="{% url 'hybrid-journey-detail' row.journey.pk %}">{{ row.journey.title }}</a></h2><p class="small muted">{{ row.journey.get_start_mode_display }}</p></div><a class="btn btn--primary btn--sm" href="{% url 'hybrid-journey-detail' row.journey.pk %}">Open organizer</a></div>
+        {% if row.issues %}
+          <ul class="cd-readiness">{% for issue in row.issues %}<li><span class="path__node path__node--todo" aria-hidden="true"></span><span class="small muted">{{ issue }}</span></li>{% endfor %}</ul>
+        {% else %}
+          <p class="small"><span class="pill pill--success">Structurally ready.</span></p>
+        {% endif %}
+      </section>
+      {% empty %}
+      <section class="card cd-empty"><p class="muted">No practical journeys yet.</p></section>
+      {% endfor %}
+    </div>
+    <section class="card stack">
+      <div class="stack" style="gap:2px"><h2 class="h3">New Practical Workflow (Journey)</h2><p class="small muted">Created inside this draft edition.</p></div>
+      <form method="post" class="stack cd-fields">{% csrf_token %}
+        {{ form.title.as_field_group }}
+        {{ form.description.as_field_group }}
+        {{ form.start_mode.as_field_group }}
+        <div><button class="btn btn--primary" type="submit">Create workflow</button></div>
+      </form>
+    </section>
+  </div>
+</main>
+</div>
+{% endblock %}

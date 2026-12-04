@@ -1,0 +1,119 @@
+{% extends "core/base_student.html" %}{% load static %}
+
+{% block title %}Theory &amp; Practical builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body tp-home">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">Instructor · Theory &amp; Practical</p><h1 class="h1">Your courses</h1><p class="muted">Build a course in three steps: add modules, add lessons, then publish.</p></div>
+    <a class="btn btn--primary" href="?new=course" data-open-course-dialog>+ New course</a>
+  </header>
+
+  {% if not course_rows %}
+    <section class="card tp-welcome" aria-labelledby="tp-welcome-title">
+      <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+      <h2 class="h2" id="tp-welcome-title">Create your first course</h2>
+      <p class="muted">A course is made of modules, and each module holds its lessons.</p>
+      <ol class="tp-welcome__steps">
+        <li><span class="tp-step-num">1</span><span><strong>Add modules</strong><small>Group the course into parts, such as “Getting started with Single Window”.</small></span></li>
+        <li><span class="tp-step-num">2</span><span><strong>Add lessons</strong><small>A theory lesson, or theory with a guided practical you record in the studio.</small></span></li>
+        <li><span class="tp-step-num">3</span><span><strong>Publish</strong><small>Learners see the course once you publish it.</small></span></li>
+      </ol>
+      <a class="btn btn--primary" href="?new=course" data-open-course-dialog>+ New course</a>
+    </section>
+  {% else %}
+    {% if next_course %}
+      <section class="tp-next" aria-label="Your next step">
+        <small>Your next step</small>
+        <strong>{{ next_course.course.title }}: {{ next_course.next_step }}</strong>
+        <a class="btn" href="{% url 'hybrid-course-edit' next_course.course.pk %}">Open the course →</a>
+      </section>
+    {% endif %}
+
+    <ul class="tp-courses" aria-label="Courses">
+      {% for row in course_rows %}
+        <li class="tp-course">
+          <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+          <span class="tp-course__body">
+            <a class="tp-course__link" href="{% url 'hybrid-course-edit' row.course.pk %}">{{ row.course.title }}</a>
+            <small>{{ row.module_count }} module{{ row.module_count|pluralize }} · {{ row.lesson_count }} lesson{{ row.lesson_count|pluralize }} · {{ row.learner_count }} learner{{ row.learner_count|pluralize }}</small>
+            {% if row.parts %}
+              <span class="tp-ready"><span class="progress progress--thin progress--success" role="progressbar" aria-label="Parts ready" aria-valuenow="{{ row.done }}" aria-valuemin="0" aria-valuemax="{{ row.parts }}"><span style="width:{{ row.percent }}%"></span></span><span class="tiny muted">{{ row.done }} of {{ row.parts }} parts ready</span></span>
+            {% endif %}
+            {% if row.next_step %}<span class="tp-course__next">Next: {{ row.next_step }}</span>{% endif %}
+            {% if row.waiting %}<a class="tp-course__next tp-course__waiting" href="{% url 'hybrid-course-results' row.course.pk %}">{{ row.waiting }} learner{{ row.waiting|pluralize }} waiting for your review →</a>{% endif %}
+          </span>
+          <span class="tp-course__side">
+            <span class="pill {% if row.status == "published" %}pill--success{% elif row.status == "changes" %}pill--warn{% else %}pill--neutral{% endif %}">{{ row.status_label }}</span>
+            {% if row.can_delete %}<button type="button" class="btn btn--quiet btn--sm tp-course__delete" data-delete-course="{{ row.course.pk }}" data-delete-name="{{ row.course.title }}" aria-label="Delete course {{ row.course.title }}">Delete</button>{% endif %}
+            <svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg>
+          </span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <dialog id="course-dialog" class="dialog" aria-labelledby="course-dialog-title" {% if new_course_form.errors %}open data-has-errors{% elif request.GET.new == "course" %}open{% endif %}>
+    <form method="post" action="{% url 'hybrid-builder' %}" class="dialog__card cd-fields">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="new_course">
+      <div class="dialog__head">
+        <div class="stack" style="gap:2px"><h2 id="course-dialog-title">New course</h2><p class="dialog__help">You can change the name and description later.</p></div>
+        <button class="icon-btn" type="button" data-close-course-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button>
+      </div>
+      {{ new_course_form.title.as_field_group }}
+      {{ new_course_form.description.as_field_group }}
+      <p class="helptext">Optional. One or two sentences on what learners will be able to do.</p>
+      <div class="dialog__actions">
+        <a class="btn btn--secondary" href="{% url 'hybrid-builder' %}">Cancel</a>
+        <button class="btn btn--primary" type="submit">Create course</button>
+      </div>
+    </form>
+  </dialog>
+</main>
+</div>
+
+<script>
+(() => {
+  const dialog = document.getElementById("course-dialog");
+  if (!dialog) return;
+  document.querySelectorAll("[data-open-course-dialog]").forEach((el) => {
+    el.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (!dialog.open) dialog.showModal();
+      dialog.querySelector("input:not([type=hidden])").focus();
+    });
+  });
+  document.querySelectorAll("[data-close-course-dialog]").forEach((el) => {
+    el.addEventListener("click", () => dialog.close());
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  if (dialog.open) {
+    dialog.close();
+    dialog.showModal();
+    const invalid = dialog.querySelector('[aria-invalid="true"]');
+    (invalid || dialog.querySelector("input:not([type=hidden])")).focus();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-delete-course]");
+    if (!button) return;
+    if (!window.confirm('Delete the course "' + button.dataset.deleteName + '"? Its modules and lessons are removed too. This cannot be undone.')) return;
+    var form = document.createElement("form");
+    form.method = "post";
+    form.action = "{% url 'hybrid-builder' %}";
+    form.innerHTML = '{% csrf_token %}' +
+      '<input type="hidden" name="action" value="delete_course">' +
+      '<input type="hidden" name="course_id" value="' + button.dataset.deleteCourse + '">';
+    document.body.append(form);
+    form.submit();
+  });
+})();
+</script>
+{% endblock %}

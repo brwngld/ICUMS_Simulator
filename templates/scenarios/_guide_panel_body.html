@@ -1,0 +1,45 @@
+{% comment %}
+The guide panel body: what the step asks for, and the engine's own answer to it.
+Replaced wholesale by the fetch in guide-panel.js, so it carries the result of
+the last check for that script to announce.
+{% endcomment %}
+<div class="stack cd-guide__body" data-guide-body data-notice="{{ panel.notice.message }}" data-notice-tone="{{ panel.notice.tone }}">
+  <p class="eyebrow">{{ panel.area }} · Guided practical</p>
+  <h2 class="h3" style="font-weight:700">{{ panel.scenario_title }}</h2>
+  <p class="small" style="font-weight:600;color:var(--primary-700)">Step {{ panel.step_number }} of {{ panel.step_total }} · {{ panel.state.label }}</p>
+  {% if panel.guidance %}<p class="small" style="color:var(--text)">{{ panel.guidance }}</p>{% endif %}
+  {% if panel.task %}
+    <h3 class="small" style="font-weight:700">Your task</h3>
+    <p class="small" style="color:var(--text)">{{ panel.task }}</p>
+  {% endif %}
+  <div class="row row--wrap">
+    <form method="post" action="{{ panel.check_url }}" data-guide-fetch>{% csrf_token %}
+      <input type="hidden" name="guide" value="1">
+      <button class="btn btn--primary" type="submit">Check my work</button>
+    </form>
+    {% if panel.shows_hint %}
+      <form method="post" action="{{ panel.hint_url }}" data-guide-fetch>{% csrf_token %}
+        <input type="hidden" name="guide" value="1">
+        <button class="btn btn--secondary" type="submit">Hint</button>
+      </form>
+    {% endif %}
+  </div>
+  {% if panel.verification_pending %}
+    <p class="small muted">The next step unlocks after a successful check.</p>
+  {% elif panel.actions %}
+    <h3 class="small" style="font-weight:700">Available actions</h3>
+    <div class="row row--wrap">
+      {% for action in panel.actions %}
+        <form method="post" action="{% url 'scenario-action' panel.attempt.pk action.pk %}">{% csrf_token %}
+          <input type="hidden" name="guide" value="1">
+          <button class="btn btn--secondary" type="submit">{{ action.label }}</button>
+        </form>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <h3 class="small" style="font-weight:700">Workflow</h3>
+  <ol class="cd-guide__stages">
+    {% for stage in panel.stages %}<li{% if stage.is_current %} aria-current="step"{% endif %}>{{ stage.label }}</li>{% endfor %}
+  </ol>
+  <p class="small"><a href="{{ panel.workspace_url }}">Open the scenario workspace</a></p>
+</div>

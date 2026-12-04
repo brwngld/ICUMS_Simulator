@@ -1,16 +1,62 @@
-{% extends "core/base_student.html" %}
-{% block title %}{{ version.programme.name }} · Course builder{% endblock %}
-{% block workspace_name %}{{ version.programme.name }}{% endblock %}
+{% extends "core/base_student.html" %}{% load static %}
+{% block title %}{{ version.programme.name }} · Course builder{% endblock %}{% block workspace_name %}{{ version.programme.name }}{% endblock %}
 {% block content %}
-<div class="dash">
-<header class="dash-head"><div><p class="dash-eyebrow">Draft course · Version {{ version.version }}</p><h1>{{ version.programme.name }}</h1><p>Add modules and lessons here. Publishing is intentionally kept separate from drafting.</p></div><div class="form-actions"><a class="dash-secondary" href="{% url 'course-builder' %}">All draft courses</a><a class="dash-secondary" href="{% url 'course-edit' version.pk %}">Edit name</a>{% if final_exam %}<a class="dash-secondary" href="{% url 'assessment-preview' final_exam.pk %}">Preview exam</a><a class="dash-secondary" href="{% url 'assessment-edit' final_exam.pk %}">Final exam</a>{% else %}<a class="dash-secondary" href="{% url 'final-exam-create' version.pk %}">Add final exam</a>{% endif %}<a class="dash-primary" href="{% url 'course-review' version.pk %}">Review course</a></div></header>
-<ol class="builder-progress" aria-label="Course creation steps"><li class="complete">Course created</li><li class="{% if version.modules.exists %}complete{% endif %}">Add modules</li><li class="{% if version.modules.first.lessons.exists %}complete{% endif %}">Build lessons</li><li><a href="{% url 'course-review' version.pk %}">Review and publish</a></li></ol>
-<div class="builder-layout">
-  <section class="dash-panel builder-card"><span class="step-number">2</span><h2>Add a module</h2><form method="post" action="{% url 'course-builder-module-create' version.pk %}" class="stacked-form">{% csrf_token %}{{ module_form.as_div }}<button class="dash-primary" type="submit">Add module</button></form></section>
-  <section><div class="section-heading"><div><h2>Course outline</h2><p>Choose Theory for reading and questions, or Practical/Theory for supporting reading plus a simulated workflow.</p></div></div><div class="builder-outline">
-    {% for module in version.modules.all %}<article class="dash-panel outline-module"><div><span class="dash-pill is-info">Module {{ module.order }}</span><h2>{{ module.title }}</h2><p class="dash-muted">{{ module.description|default:"No description yet." }}</p></div><div class="outline-actions"><a class="dash-primary" href="{% url 'lesson-builder' module.pk %}">Add Theory</a><a class="dash-secondary" href="{% url 'practical-builder' module.pk %}">Add Practical/Theory</a><a class="dash-secondary" href="{% url 'module-edit' module.pk %}">Edit module</a>{% if module.assessments.all %}{% for module_assessment in module.assessments.all %}{% if module_assessment.assessment_type == "module" %}<a class="dash-secondary" href="{% url 'assessment-preview' module_assessment.pk %}">Preview assessment</a><a class="dash-secondary" href="{% url 'assessment-edit' module_assessment.pk %}">Edit assessment</a>{% endif %}{% endfor %}{% else %}<a class="dash-secondary" href="{% url 'module-assessment-create' module.pk %}">Add assessment</a>{% endif %}<form method="post" action="{% url 'module-move' module.pk %}" class="move-controls">{% csrf_token %}<input type="hidden" name="direction" value="up"><button class="dash-secondary" type="submit" aria-label="Move {{ module.title }} up">↑</button><button class="dash-secondary" type="submit" aria-label="Move {{ module.title }} down">↓</button></form></div><ol>{% for lesson in module.lessons.all %}<li><span><span class="dash-pill is-info">Theory</span><strong>{{ lesson.title }}</strong></span><span><a href="{% url 'lesson-preview' lesson.pk %}">Preview</a> · <a href="{% url 'lesson-edit' lesson.pk %}">Edit</a> · {{ lesson.blocks.count }} reading sections · {{ lesson.knowledge_checks.count }} question{{ lesson.knowledge_checks.count|pluralize }} · <form method="post" action="{% url 'lesson-move' lesson.pk %}" class="move-controls">{% csrf_token %}<input type="hidden" name="direction" value="up"><button class="dash-secondary" type="submit" aria-label="Move {{ lesson.title }} up">↑</button><button class="dash-secondary" type="submit" aria-label="Move {{ lesson.title }} down">↓</button></form></span></li>{% endfor %}{% for practical in module.guided_practicals.all %}<li><span><span class="dash-pill is-ok">Practical/Theory</span><strong>{{ practical.scenario.title }}</strong></span><span><a href="{% url 'practical-preview' practical.pk %}">Preview</a> · <a href="{% url 'practical-edit' practical.pk %}">Edit</a> · {{ practical.states.count }} simulated stages · {{ practical.get_assistance_mode_display }}</span></li>{% endfor %}{% if not module.lessons.exists and not module.guided_practicals.exists %}<li class="dash-muted">No learning activities yet.</li>{% endif %}</ol></article>
-    {% empty %}<div class="dash-panel"><p>Add the first module to begin the course outline.</p></div>{% endfor %}
-  </div></section>
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Draft course · Version {{ version.version }}</p><h1 class="h1">{{ version.programme.name }}</h1><p class="muted">Manage the course structure, lesson content and assessment readiness before publishing.</p></div><div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-builder' %}">All courses</a><a class="btn btn--secondary" href="{% url 'course-edit' version.pk %}">Edit course</a>{% if final_exam %}<a class="btn btn--secondary" href="{% url 'assessment-edit' final_exam.pk %}">Final exam</a>{% else %}<a class="btn btn--secondary" href="{% url 'final-exam-create' version.pk %}">Add final exam</a>{% endif %}<a class="btn btn--primary" href="{% url 'course-review' version.pk %}">Review course</a></div></header>
+  {% include "instructor_portal/_build_steps.html" %}
+  <section class="card card--flush">
+    <nav class="tabs" aria-label="Course editor"><a class="tab" href="{% url 'course-edit' version.pk %}"><span class="num-badge">1</span>Basic information</a><a class="tab" href="{% url 'course-edit' version.pk %}?tab=overview"><span class="num-badge">2</span>Course overview</a><a class="tab" href="{% url 'course-edit' version.pk %}?tab=settings"><span class="num-badge">3</span>Course settings</a><a class="tab" aria-current="page" href="#modules"><span class="num-badge num-badge--brand">4</span>Structure</a><a class="tab" href="{% url 'course-review' version.pk %}"><span class="num-badge">5</span>Review</a></nav>
+  </section>
+  <div class="split split--main-aside" id="modules">
+    <div class="stack">
+      <div class="stack" style="gap:2px"><h2 class="h2">Course modules</h2><p class="small muted">Organise modules and their lessons in the required learning order.</p></div>
+      {% for group in course_groups %}
+      <article class="card stack" style="gap:12px">
+        <div class="row row--between row--wrap" style="gap:12px;align-items:flex-start">
+          <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px">
+            <span class="num-badge num-badge--brand">{{ forloop.counter }}</span>
+            <div class="stack" style="gap:4px;min-width:0">
+              <h3 class="h3">{{ group.course.title }}</h3>
+              <p class="small muted">{{ group.course.description|default:"No course description yet." }} · {{ group.modules|length }} module{{ group.modules|length|pluralize }}</p>
+              {% if group.course.difficulty %}<span><span class="pill pill--brand">{{ group.course.get_difficulty_display }}</span></span>{% endif %}
+            </div>
+          </div>
+          <div class="cd-row-actions">
+            <a class="btn btn--primary btn--sm" href="{% url 'programme-course-edit' group.course.pk %}">Edit course</a>
+            <a class="btn btn--secondary btn--sm" href="{% url 'course-content-preview' group.course.pk %}">Student view</a>
+            <form method="post" action="{% url 'programme-course-move' group.course.pk %}">{% csrf_token %}<button class="btn btn--quiet btn--sm" type="submit" name="direction" value="up" aria-label="Move {{ group.course.title }} up">↑</button><button class="btn btn--quiet btn--sm" type="submit" name="direction" value="down" aria-label="Move {{ group.course.title }} down">↓</button></form>
+            <form method="post" action="{% url 'programme-course-delete' group.course.pk %}">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Remove</button></form>
+          </div>
+        </div>
+        <ul class="list-plain cd-author-lessons">
+          {% for module in group.modules %}
+          <li class="row row--between row--wrap" style="gap:8px">
+            <span class="small"><strong>{{ forloop.counter }}. {{ module.title }}</strong> <span class="muted">· {{ module.lessons.count }} lesson{{ module.lessons.count|pluralize }}</span></span>
+            <span class="row" style="gap:4px"><a class="btn btn--quiet btn--sm" href="{% url 'module-edit' module.pk %}">Edit module</a><a class="btn btn--quiet btn--sm" href="{% url 'module-edit' module.pk %}?tab=lessons&amp;add=lesson">+ Add lesson</a><a class="btn btn--quiet btn--sm" href="{% url 'course-content-preview' group.course.pk %}">Preview</a></span>
+          </li>
+          {% empty %}
+          <li class="small muted">No modules in this course yet. Move one in from the list below.</li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+      {% if loose_modules %}
+        <p class="eyebrow">Modules without a course</p>
+        {% for module in loose_modules %}{% include "instructor_portal/module_row.html" %}{% endfor %}
+      {% endif %}
+      {% if not course_groups and not loose_modules %}<section class="card cd-empty"><p class="muted">Add the first module to begin the course structure.</p></section>{% endif %}
+      {% for module in version.modules.all %}{% if module.guided_practicals.exists %}
+        <section class="card stack"><h2 class="h3">{{ module.title }} · Practical/Theory activities</h2><div class="row row--wrap" style="gap:6px">{% for practical in module.guided_practicals.all %}<a class="btn btn--secondary btn--sm" href="{% url 'practical-preview' practical.pk %}">Preview {{ practical.scenario.title }}</a><a class="btn btn--secondary btn--sm" href="{% url 'practical-edit' practical.pk %}">Edit</a>{% endfor %}</div></section>
+      {% endif %}{% endfor %}
+    </div>
+    <aside class="stack">
+      <section class="card stack"><div class="stack" style="gap:2px"><h2 class="h3">Add a course</h2><p class="small muted">Create the next subject area on the learner roadmap.</p></div><form method="post" action="{% url 'programme-course-create' version.pk %}" class="cd-fields">{% csrf_token %}{{ course_form.as_div }}<button class="btn btn--primary" type="submit">+ Add course</button></form></section>
+      <section class="card stack"><div class="stack" style="gap:2px"><h2 class="h3">Add a module</h2><p class="small muted">Create the next module in the course sequence.</p></div><form method="post" action="{% url 'course-builder-module-create' version.pk %}" class="cd-fields">{% csrf_token %}{{ module_form.as_div }}<button class="btn btn--primary" type="submit">+ Add module</button></form></section>
+      <section class="card stack"><h2 class="h3">Course readiness</h2><dl class="cd-dl small"><dt>Courses</dt><dd>{{ version.courses.count }}</dd><dt>Modules</dt><dd>{{ version.modules.count }}</dd><dt>Final exam</dt><dd>{% if final_exam %}Configured{% else %}Missing{% endif %}</dd><dt>Publication</dt><dd>Draft</dd></dl><a class="btn btn--secondary" href="{% url 'course-review' version.pk %}">Open validation review</a></section>
+    </aside>
+  </div>
+</main>
 </div>
-</div>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
 {% endblock %}

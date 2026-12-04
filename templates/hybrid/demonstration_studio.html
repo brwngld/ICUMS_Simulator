@@ -1,0 +1,274 @@
+{% extends "core/base_student.html" %}{% load static %}
+{% block title %}Studio · {{ lesson.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+The Demonstration Studio (approved style 2026-12-03): Record → Review → Done
+on one page. Record drives the recording lifecycle endpoints while the
+instructor works in the simulator; Review adds a stopped recording's proposed
+steps to the lesson and edits every saved step in place; Done lists what the
+lesson still needs. The stage shows server-side from ?stage= and the stepper
+switches it in the page without a reload.
+With ?version= the same page records one assessment version: the task is
+recorded once with the values learners must enter; Review sets the task
+wording, the learner documents and which saved values are marked.
+{% endcomment %}
+
+
+{% block content %}
+<div class="cd cd-page cd-instructor cd-studio">
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb">{% if version %}<a class="cd-card-link" href="{{ version_back_url }}">← {{ version_back_label }}</a>{% else %}<a class="cd-card-link" href="{% url 'hybrid-lesson-edit' lesson.pk %}">← {{ lesson.title }}</a>{% endif %}</nav>
+
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      {% if version %}
+      <p class="eyebrow eyebrow--brand">{{ version_eyebrow }}</p>
+      <h1 class="h1">{{ version_heading }}</h1>
+      {% else %}
+      <p class="eyebrow eyebrow--brand">Studio · Module {{ module_number }}: {{ lesson.module.title }}</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+      {% endif %}
+    </div>
+    {% if not version.final_id %}<a class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}" target="_blank" rel="noopener">Preview as learner</a>{% endif %}
+  </header>
+
+  <nav class="tp-stepper" aria-label="Studio stages" data-stepper>
+    <a class="tp-stepper__item" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=record" data-stage-link="record" {% if stage == "record" %}aria-current="step"{% endif %}><span class="tp-step-num">1</span>Record</a>
+    <span class="tp-stepper__line" aria-hidden="true"></span>
+    <a class="tp-stepper__item" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=review" data-stage-link="review" {% if stage == "review" %}aria-current="step"{% endif %}><span class="tp-step-num">2</span>Review</a>
+    <span class="tp-stepper__line" aria-hidden="true"></span>
+    <a class="tp-stepper__item" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=done" data-stage-link="done" {% if stage == "done" %}aria-current="step"{% endif %}><span class="tp-step-num">3</span>Done</a>
+  </nav>
+
+  {# ---- 1 · Record ------------------------------------------------------- #}
+  <section data-stage="record" aria-label="Record" {% if stage != "record" %}hidden{% endif %}>
+    <div class="cd-studio-grid" data-studio-grid>
+      <div class="sim-pane cd-studio-sim">
+        <div class="sim-pane__bar">
+          <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span>
+          <span style="flex:1"></span>
+          <button type="button" id="studioExpand" class="btn btn--secondary btn--sm">Wider simulator</button>
+        </div>
+        {% if simulator_frame_url %}<iframe class="cd-studio-frame" id="simulatorFrame" src="{{ simulator_frame_url }}" title="Simulator"></iframe>
+        {% else %}<div class="cd-empty empty">The simulator can't be shown in the studio on this site.</div>{% endif %}
+      </div>
+
+      <aside class="card stack cd-studio-timeline" aria-labelledby="rec-h">
+        <div class="row row--between" style="gap:8px"><h2 class="h3" id="rec-h">Recording</h2><span id="count" class="pill pill--neutral">0 actions</span></div>
+        {% if demonstration_recording %}
+          <p class="small muted" style="margin:0">{% if version %}Start recording, then do the task once with this version's values, exactly as learners must. Save the record, then stop.{% else %}Start recording, then do the task in the simulator exactly as learners should. Stop when you're done.{% endif %}</p>
+          <div class="row row--wrap" style="gap:6px">
+            <button id="start" type="button" class="btn btn--primary btn--sm">● Start recording</button>
+            <button id="pause" type="button" class="btn btn--secondary btn--sm" disabled>Pause</button>
+            <button id="resume" type="button" class="btn btn--secondary btn--sm" hidden>Resume</button>
+            <button id="stop" type="button" class="btn btn--secondary btn--sm" disabled>■ Stop</button>
+          </div>
+          <div id="recStatus" class="status" role="status" aria-live="polite">Not recording yet.</div>
+          <div id="referenceBlock" class="tp-reference" hidden>
+            <strong class="small">Start from</strong>
+            <div id="referenceChoice" class="row row--wrap" style="gap:6px">
+              <button id="referenceNew" type="button" class="btn btn--secondary btn--sm">A new UCR</button>
+              <button id="referencePick" type="button" class="btn btn--secondary btn--sm">A UCR I made before</button>
+            </div>
+            <div id="referenceList" class="stack" style="gap:6px" hidden></div>
+            <p id="referenceSelected" class="small" style="margin:0" hidden></p>
+            <p id="referenceStatus" class="status" role="status" aria-live="polite" hidden></p>
+          </div>
+          <ol id="events" class="tp-events" aria-label="Recorded actions"></ol>
+          <p class="tiny muted" style="margin:0">What you save while recording stays in this demonstration. Learners never see it in their lists.</p>
+          <div class="row row--wrap" style="gap:8px">
+            <button id="goReview" type="button" class="btn btn--primary" disabled>{% if version %}Choose what's marked →{% else %}Review the steps →{% endif %}</button>
+            <button id="reset" type="button" class="btn btn--quiet cd-btn-danger" disabled>Discard recording</button>
+          </div>
+        {% else %}
+          <p class="status" role="status">Recording isn't switched on for this site, so nothing you do in the simulator is recorded.</p>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+
+  {# ---- 2 · Review ------------------------------------------------------- #}
+  <section class="stack" data-stage="review" aria-label="Review" style="gap:16px" {% if stage != "review" %}hidden{% endif %}>
+    {% if version %}
+      <section class="card stack" aria-labelledby="task-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="task-h">What learners must do</h2><p class="small muted" style="margin:0">Shown at the start of the assessment. Name the documents to use; don't give the values.</p></div>
+        <form method="post" action="?version={{ version.pk }}" class="stack cd-fields" style="gap:10px">{% csrf_token %}
+          <input type="hidden" name="action" value="save_task">
+          <div><label for="version-task" class="sr-only">Task</label><textarea class="textarea" id="version-task" name="task" rows="4" placeholder="For example: Using the invoice and bill of lading, create and save a UCR for this shipment.">{{ version.task }}</textarea></div>
+          <div><button class="btn btn--secondary btn--sm" type="submit">Save task</button></div>
+        </form>
+      </section>
+
+      <section class="card stack" aria-labelledby="docs-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="docs-h">Documents <span class="muted" style="font-weight:400">(optional)</span></h2><p class="small muted" style="margin:0">The documents learners take the values from, such as an invoice or a bill of lading.</p></div>
+        {% for document in documents %}
+          <div class="tp-lesson">
+            <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span>
+            <span class="tp-course__body"><strong style="font-size:var(--fs-14)">{{ document.name }}</strong><small>{{ document.size_display }} · <a class="cd-card-link" href="{{ document.file.url }}" target="_blank" rel="noopener">Open in a new tab</a></small></span>
+            <form method="post" action="?version={{ version.pk }}" data-confirm-submit="Remove “{{ document.name }}”?">{% csrf_token %}<input type="hidden" name="action" value="delete_document"><input type="hidden" name="document_id" value="{{ document.pk }}"><button class="btn btn--quiet btn--sm cd-btn-danger" type="submit">Remove</button></form>
+          </div>
+        {% endfor %}
+        <form method="post" action="?version={{ version.pk }}" enctype="multipart/form-data" class="tp-upload">{% csrf_token %}
+          <input type="hidden" name="action" value="add_document">
+          <label class="tp-upload__drop" for="document-file">
+            <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>
+            <span><strong>Choose a PDF or image</strong><small>PDF, PNG, JPG, GIF or WebP, up to 25 MB</small></span>
+            <input id="document-file" type="file" name="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp" required data-upload-input>
+          </label>
+          <span class="small muted" data-upload-name></span>
+          <button class="btn btn--secondary" type="submit">Add</button>
+        </form>
+        {% if upload_form.errors %}<p class="errorlist">{{ upload_form.file.errors|first }}</p>{% endif %}
+      </section>
+
+      {% if demonstration_recording %}
+        <section class="card stack" id="fromRecording" aria-labelledby="fresh-h" hidden>
+          <div class="stack" style="gap:2px"><h2 class="h3" id="fresh-h">From your recording</h2><p class="small muted" style="margin:0">Tick the values learners must get right. Their score is the share they match.</p></div>
+          <form method="post" action="?version={{ version.pk }}" class="stack" style="gap:12px" id="capturedForm">{% csrf_token %}
+            <input type="hidden" name="action" value="save_checks"><input type="hidden" name="session_id" id="capturedSession">
+            <div id="capturedValues" class="stack" style="gap:12px"></div>
+            <p id="reviewStatus" class="status" role="status" aria-live="polite" hidden></p>
+            <div><button class="btn btn--primary" type="submit">Mark these values</button></div>
+          </form>
+        </section>
+      {% endif %}
+
+      <section class="card stack" aria-labelledby="marked-h">
+        <div class="row row--between" style="gap:10px;align-items:flex-start">
+          <div class="stack" style="gap:2px"><h2 class="h3" id="marked-h">What's marked</h2><p class="small muted" style="margin:0">Learners pass with 70% or more of these right. Record again to change them.</p></div>
+          <span class="pill {% if version.checks %}pill--success{% else %}pill--neutral{% endif %}">{{ version.checks|length }} value{{ version.checks|length|pluralize }}</span>
+        </div>
+        {% if version.checks %}
+          <table class="tp-marked">
+            <thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead>
+            <tbody>{% for check in marked %}<tr><td>{{ check.label }}</td><td>{{ check.value }}</td></tr>{% endfor %}</tbody>
+          </table>
+        {% else %}
+          <div class="tp-empty-steps"><p class="small muted" style="margin:0">Nothing is marked yet. Record the task and choose the values here.</p><a class="btn btn--primary btn--sm" href="?version={{ version.pk }}&amp;stage=record" data-stage-link="record">Record the task</a></div>
+        {% endif %}
+      </section>
+      {% if version.checks %}<div class="row" style="justify-content:flex-end"><a class="btn btn--primary" href="?version={{ version.pk }}&amp;stage=done" data-stage-link="done">Next: check the version →</a></div>{% endif %}
+    {% else %}
+    {% if demonstration_recording %}
+      <section class="card stack" id="fromRecording" aria-labelledby="fresh-h" hidden>
+        <div class="row row--between" style="gap:10px;align-items:flex-start">
+          <div class="stack" style="gap:2px"><h2 class="h3" id="fresh-h">From your recording</h2><p class="small muted" style="margin:0">One step for each thing you did, grouped by screen and section. Untick any step you don't want. You can change the wording after adding them.</p></div>
+          <span class="pill pill--neutral"><span id="proposedCount">0</span>&nbsp;steps</span>
+        </div>
+        <div id="captureWarnings" class="note small" hidden></div>
+        <div id="proposalList" class="tp-proposals"></div>
+        {% if step_cards %}<label class="tp-replace"><input type="checkbox" id="replaceSteps" checked> Replace the {{ step_cards|length }} step{{ step_cards|length|pluralize }} already in this lesson</label>{% endif %}
+        <p id="reviewStatus" class="status" role="status" aria-live="polite" hidden></p>
+        <div><button id="applyProposals" type="button" class="btn btn--primary">Add these steps to the lesson</button></div>
+      </section>
+    {% endif %}
+
+    <section class="card stack" aria-labelledby="steps-h">
+      <div class="row row--between" style="gap:10px;align-items:flex-start">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="steps-h">Lesson steps</h2><p class="small muted" style="margin:0">Learners follow these one at a time in the simulator. Say exactly what to click or type, and where.</p></div>
+        <span class="pill {% if step_cards %}pill--success{% else %}pill--neutral{% endif %}">{{ step_cards|length }} step{{ step_cards|length|pluralize }}</span>
+      </div>
+      {% if step_cards %}
+        {% for group in step_groups %}
+        <details class="tp-step-group" open>
+          <summary><span class="tp-step-group__name">{{ group.label }}</span><small class="muted">{{ group.cards|length }} step{{ group.cards|length|pluralize }}</small></summary>
+        <ol class="tp-steps tp-steps--edit">
+          {% for card in group.cards %}{% with step=card.step form=card.form %}
+            <li class="tp-step-card" id="step-{{ step.pk }}">
+              <details {% if card.open %}open{% endif %}>
+                <summary>
+                  <span class="tp-step-num">{{ card.number }}</span>
+                  <span class="tp-course__body"><strong style="font-size:var(--fs-14)">{{ step.title }}</strong><small>{% if step.instruction %}{{ step.instruction|truncatechars:120 }}{% else %}<span class="tp-course__next">Write what the learner does.</span>{% endif %}</small></span>
+                  <span class="tp-step-card__edit small">Edit</span>
+                </summary>
+                <form method="post" class="stack cd-fields tp-step-card__form">{% csrf_token %}
+                  <input type="hidden" name="action" value="save_step"><input type="hidden" name="step_id" value="{{ step.pk }}">
+                  {{ form.title.as_field_group }}
+                  {{ form.instruction.as_field_group }}
+                  {{ form.outcome.as_field_group }}
+                  <div><label for="{{ form.hint.id_for_label }}">Hint <span class="muted" style="font-weight:400">(optional)</span></label>{{ form.hint }}<p class="helptext">Shown when a learner asks for help on this step.</p></div>
+                  <p class="small muted" style="margin:0">{% if card.screen %}Screen: {{ card.screen }}{% endif %}{% if card.checks %}{% if card.screen %} · {% endif %}Checked when: {{ card.checks|join:"; " }}{% endif %}</p>
+                  <div><button class="btn btn--secondary btn--sm" type="submit">Save step</button></div>
+                </form>
+              </details>
+              <details class="tp-menu">
+                <summary class="icon-btn" aria-label="More for step {{ card.number }}">⋯</summary>
+                <div class="menu is-open">
+                  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="direction" value="up"><button class="menu__item" type="submit" {% if card.first %}disabled{% endif %}>Move up</button></form>
+                  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><input type="hidden" name="direction" value="down"><button class="menu__item" type="submit" {% if card.last %}disabled{% endif %}>Move down</button></form>
+                  <div class="menu__sep"></div>
+                  <form method="post" data-confirm-submit="Remove step {{ card.number }}?">{% csrf_token %}<input type="hidden" name="action" value="delete_step"><input type="hidden" name="step_id" value="{{ step.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove step</button></form>
+                </div>
+              </details>
+            </li>
+          {% endwith %}{% endfor %}
+        </ol>
+        </details>
+        {% endfor %}
+      {% else %}
+        <div class="tp-empty-steps"><p class="small muted" style="margin:0">No steps yet. Record the task and the steps appear here.</p><a class="btn btn--primary btn--sm" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=record" data-stage-link="record">Record the practical</a></div>
+      {% endif %}
+    </section>
+    {% if step_cards %}<div class="row" style="justify-content:flex-end"><a class="btn btn--primary" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=done" data-stage-link="done">Next: check the lesson →</a></div>{% endif %}
+    {% endif %}
+  </section>
+
+  {# ---- 3 · Done --------------------------------------------------------- #}
+  <section data-stage="done" aria-label="Done" {% if stage != "done" %}hidden{% endif %}>
+    {% if version %}
+    <section class="card stack tp-done" aria-labelledby="done-h">
+      <div class="stack" style="gap:2px"><h2 class="h3" id="done-h">{% if version_issues %}Almost there{% else %}This version is ready{% endif %}</h2><p class="small muted" style="margin:0">{% if version_issues %}Finish these, then add more versions if you like. Learners get one at random.{% else %}Add more versions so a retake gets different values.{% endif %}</p></div>
+      <ul class="tp-checklist">
+        <li><span class="tp-check {% if version.task %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if version.task %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Task</strong><small>{% if version.task %}Written{% else %}<a class="cd-card-link" href="?version={{ version.pk }}&amp;stage=review" data-stage-link="review">Write the task</a>{% endif %}</small></span></li>
+        <li><span class="tp-check {% if documents %}tp-check--done{% endif %}" aria-hidden="true">{% if documents %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Documents</strong><small>{% if documents %}{{ documents|length }} document{{ documents|length|pluralize }}{% else %}Optional{% endif %}</small></span></li>
+        <li><span class="tp-check {% if version.checks %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if version.checks %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>What's marked</strong><small>{% if version.checks %}{{ version.checks|length }} value{{ version.checks|length|pluralize }}{% else %}<a class="cd-card-link" href="?version={{ version.pk }}&amp;stage=record" data-stage-link="record">Record the task</a>{% endif %}</small></span></li>
+      </ul>
+      <div class="row row--wrap" style="gap:8px">
+        <a class="btn btn--primary" href="{{ version_back_url }}">{% if version.final_id %}Back to the final{% else %}Back to the lesson{% endif %}</a>
+      </div>
+    </section>
+    {% else %}
+    <section class="card stack tp-done" aria-labelledby="done-h">
+      <div class="stack" style="gap:2px"><h2 class="h3" id="done-h">{% if issues %}Almost there{% else %}This lesson is ready{% endif %}</h2><p class="small muted" style="margin:0">{% if issues %}Finish these, then publish the course from its page.{% else %}Publish the course from its page when the rest of it is ready.{% endif %}</p></div>
+      <ul class="tp-checklist">
+        <li><span class="tp-check {% if has_summary %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if has_summary %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Summary</strong><small>{% if has_summary %}Written{% else %}<a class="cd-card-link" href="{% url 'hybrid-lesson-edit' lesson.pk %}">Write a short summary</a>{% endif %}</small></span></li>
+        <li><span class="tp-check {% if has_theory %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if has_theory %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Reading</strong><small>{% if has_theory %}Written{% else %}<a class="cd-card-link" href="{% url 'hybrid-lesson-edit' lesson.pk %}">Write the reading</a>{% endif %}</small></span></li>
+        <li><span class="tp-check {% if step_cards and not step_issues %}tp-check--done{% else %}tp-check--todo{% endif %}" aria-hidden="true">{% if step_cards and not step_issues %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Guided practical</strong><small>{% if not step_cards %}<a class="cd-card-link" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=record" data-stage-link="record">Record the practical</a>{% elif step_issues %}<a class="cd-card-link" href="?{% if version %}version={{ version.pk }}&amp;{% endif %}stage=review" data-stage-link="review">Some steps need wording</a>{% else %}{{ step_cards|length }} step{{ step_cards|length|pluralize }}{% endif %}</small></span></li>
+      </ul>
+      {% if issues %}<ul class="tp-issues small">{% for issue in issues %}<li>{{ issue }}</li>{% endfor %}</ul>{% endif %}
+      <div class="row row--wrap" style="gap:8px">
+        <a class="btn btn--primary" href="{% url 'hybrid-course-edit' lesson.module.course.pk %}">Back to the course</a>
+        <a class="btn btn--secondary" href="{% url 'hybrid-lesson-preview' lesson.pk %}" target="_blank" rel="noopener">Preview as learner</a>
+      </div>
+    </section>
+    {% endif %}
+  </section>
+</main>
+</div>
+
+{% if demonstration_recording %}<script>
+  // The conversion URLs carry a sentinel in place of the session id; the page
+  // swaps in the stopped session's id.
+  window.demonstrationRecording = {
+    csrfToken: "{{ csrf_token }}",
+    sentinel: "00000000-0000-0000-0000-000000000000",
+    reviewUrl: "?{% if version %}version={{ version.pk }}&{% endif %}stage=review",
+    mode: "{% if version %}version{% else %}steps{% endif %}",
+    urls: {
+      start: "{% url 'hybrid-demonstration-start' lesson.pk %}",
+      pause: "{% url 'hybrid-demonstration-pause' %}",
+      resume: "{% url 'hybrid-demonstration-resume' %}",
+      stop: "{% url 'hybrid-demonstration-stop' %}",
+      discard: "{% url 'hybrid-demonstration-discard' %}",
+      session: "{% url 'hybrid-demonstration-session' %}",
+      proposals: "{% url 'hybrid-demonstration-proposals' lesson.pk '00000000-0000-0000-0000-000000000000' %}",
+      convert: "{% url 'hybrid-demonstration-convert' lesson.pk '00000000-0000-0000-0000-000000000000' %}",
+      captured: "{% url 'hybrid-demonstration-captured' lesson.pk '00000000-0000-0000-0000-000000000000' %}",
+      reference: "{% url 'hybrid-demonstration-reference' lesson.pk %}",
+      referenceSelect: "{% url 'hybrid-demonstration-reference-select' lesson.pk %}",
+      referenceClear: "{% url 'hybrid-demonstration-reference-clear' lesson.pk %}"
+    }
+  };
+</script>{% endif %}
+<script src="{% static 'js/demonstration-studio.js' %}?v=20261203-5"></script>
+{% endblock %}

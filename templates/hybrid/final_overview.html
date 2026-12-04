@@ -1,0 +1,65 @@
+{% extends "core/base_student.html" %}
+{% comment %}
+A module or course final for the learner (2026-12-03): what it holds, the
+time limit, pass mark and tries, their past tries, and Start / Continue /
+Try again — or why it is not open yet, or that they are waiting for their
+instructor after using every try of the course final.
+{% endcomment %}
+{% block title %}{{ row.label }} · {{ course.title }} · ICUMS Simulator{% endblock %}
+{% block workspace_name %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-course tp-learn">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div class="stack" style="gap:4px">
+      <a class="cd-card-link small" href="{{ roadmap_url }}">← Course overview</a>
+      <p class="eyebrow eyebrow--brand">{{ course.title }}{% if final.module %} · {{ final.module.title }}{% endif %}</p>
+      <h1 class="h1">{{ row.label }}</h1>
+    </div>
+    {% if row.passed %}<span class="pill pill--success">Passed · {{ row.best }}%</span>{% endif %}
+  </header>
+
+  <section class="card stack tp-assess-result" aria-labelledby="final-h">
+    <h2 class="h3" id="final-h">{% if final.kind == "course" %}The course final decides whether you have understood the whole course.{% else %}This final checks what you learned in the module before the next one opens.{% endif %}</h2>
+    <ul class="tp-final-facts">
+      {% if row.has_task %}<li><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg><span><strong>A task in the simulator</strong><small>Do it on your own, as the task describes.</small></span></li>{% endif %}
+      {% if row.question_count %}<li><svg class="icon" aria-hidden="true"><use href="#i-checksq"></use></svg><span><strong>{{ row.question_count }} question{{ row.question_count|pluralize }}</strong><small>Choose one answer for each.</small></span></li>{% endif %}
+      <li><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span><strong>{{ final.time_limit_minutes }} minutes</strong><small>The clock keeps running if you leave. When time runs out, your work is marked as it stands.</small></span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg><span><strong>Pass mark {{ final.pass_mark }}%</strong><small>{% if row.has_task and row.question_count %}Your score is the average of the task and the questions.{% else %}Your score is the share you get right.{% endif %}</small></span></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span><strong>{% if row.tries_left is None %}Unlimited tries{% else %}{{ final.max_attempts }} tr{{ final.max_attempts|pluralize:"y,ies" }}{% endif %}</strong><small>{% if row.tries_left is None %}If you don't pass, you can try again with a different version.{% else %}{{ row.tries_left }} left. After that, your instructor reviews your work before you can try again.{% endif %}</small></span></li>
+    </ul>
+
+    {% if row.passed %}
+      <div class="tp-result tp-result--pass" role="status"><strong>Passed ✓</strong><span class="small">Your best score is {{ row.best }}%.</span></div>
+      <div><a class="btn btn--primary" href="{{ roadmap_url }}">Back to the course overview</a></div>
+    {% elif row.locked %}
+      <div class="tp-result tp-result--fail" role="status"><strong>Waiting for your instructor</strong><span class="small">You have used all {{ final.max_attempts }} tries. Your instructor will review your work and can give you another try.</span></div>
+    {% elif row.open %}
+      {% if row.grant and row.grant.note %}<div class="form-status" role="note"><strong>Your instructor's note</strong> {{ row.grant.note }}</div>{% endif %}
+      <div><a class="btn btn--primary" href="{% url 'hybrid-final-run' row.open.pk %}">Continue the final →</a></div>
+    {% elif not row.available %}
+      <p class="form-status" role="note">{% if final.kind == "course" %}The course final opens once you finish every module and pass its final.{% else %}This final opens once you finish every lesson in the module.{% endif %}</p>
+    {% else %}
+      {% if row.grant %}<div class="tp-result tp-result--pass" role="status"><strong>Your instructor gave you another try</strong>{% if row.grant.note %}<span class="small">Their note: {{ row.grant.note }}</span>{% endif %}</div>{% endif %}
+      <form method="post" action="{% url 'hybrid-final-start' final.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">{% if row.tries %}Try again{% else %}Start the final{% endif %}</button></form>
+    {% endif %}
+
+    {% if attempts %}
+      <section class="stack" style="gap:8px" aria-labelledby="tries-h">
+        <h2 class="h3" id="tries-h">Your tries</h2>
+        <ul class="tp-assess__list">
+          {% for item in attempts %}
+            <li class="tp-assess__row">
+              <span class="stack" style="gap:2px;flex:1"><strong class="small">{{ item.submitted_at|date:"j M Y, H:i" }}</strong>{% if item.timed_out %}<span class="tiny muted">Time ran out</span>{% endif %}</span>
+              <span class="pill {% if item.passed %}pill--success{% else %}pill--error{% endif %}">{% if item.passed %}Passed{% else %}Not passed{% endif %} · {{ item.score }}%</span>
+              <a class="btn btn--secondary btn--sm" href="{% url 'hybrid-final-run' item.pk %}">See result</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+  </section>
+</main>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "core/base_student.html" %}
+{% block title %}{{ label }} · {{ course.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+The final editor (2026-12-03), built like the lesson editor: one page for a
+module or course final. Its settings; the simulator task, a pool of
+versions recorded in the studio (each learner gets one at random); and the
+question bank, a random set of which each learner gets in random order.
+Either part may be left out. Each card posts its own small form.
+{% endcomment %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-course-edit' course.pk %}">← {{ course.title }}</a></nav>
+
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">{% if final.module %}Module final · {{ final.module.title }}{% else %}Course final · {{ course.title }}{% endif %}</p>
+      <h1 class="h1">{{ label }}</h1>
+      <p class="muted" style="margin:0">{% if final.module %}Learners take it once they finish every lesson in the module. The next module opens when they pass.{% else %}Learners take it once they finish every module. It decides whether they have understood the whole course.{% endif %}</p>
+    </div>
+  </header>
+
+  <div class="tp-editor">
+    <div class="tp-editor__main">
+      <section class="card stack cd-fields" aria-labelledby="tp-settings-h">
+        <h2 class="h3" id="tp-settings-h">Settings</h2>
+        <form method="post" class="tp-final-settings">{% csrf_token %}<input type="hidden" name="action" value="save_settings">
+          <div>{{ settings_form.time_limit_minutes.as_field_group }}</div>
+          <div>{{ settings_form.pass_mark.as_field_group }}</div>
+          <div>{{ settings_form.question_count.as_field_group }}</div>
+          {% if final.kind == "course" %}<div>{{ settings_form.max_attempts.label_tag }}{{ settings_form.max_attempts }}<p class="helptext">After this many fails, the learner waits until you review their work and give another try.</p>{{ settings_form.max_attempts.errors }}</div>{% else %}<p class="small muted" style="margin:0;align-self:end">Learners can retake a module final as often as they need.</p>{% endif %}
+          <div><button class="btn btn--secondary btn--sm" type="submit">Save settings</button></div>
+        </form>
+      </section>
+
+      <section class="card stack" id="task" aria-labelledby="tp-task-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="tp-task-h">Simulator task <span class="muted" style="font-weight:400">(optional)</span></h2><p class="small muted" style="margin:0">Record the task once per version with the values learners must enter. Each learner gets one version at random; a retake gets a different one when there is one.</p></div>
+        {% if versions %}
+          <ul class="tp-versions">
+            {% for item in versions %}
+              <li class="tp-lesson">
+                <span class="tp-course__body">
+                  <a class="tp-course__link" style="font-size:var(--fs-14)" href="{% url 'hybrid-final-studio' final.pk %}?version={{ item.version.pk }}">Version {{ item.number }}</a>
+                  <small>{{ item.checks }} value{{ item.checks|pluralize }} marked · {{ item.documents }} document{{ item.documents|pluralize }}{% if item.issues %} · <span class="tp-course__next">{{ item.issues|join:" and "|capfirst }}</span>{% endif %}</small>
+                </span>
+                <span class="tp-course__side">
+                  <span class="pill {% if item.issues %}pill--neutral{% else %}pill--success{% endif %}">{% if item.issues %}Not finished{% else %}Ready{% endif %}</span>
+                  <details class="tp-menu">
+                    <summary class="icon-btn" aria-label="More for version {{ item.number }}">⋯</summary>
+                    <div class="menu is-open">
+                      <a class="menu__item" href="{% url 'hybrid-final-studio' final.pk %}?version={{ item.version.pk }}">Open in the studio</a>
+                      <div class="menu__sep"></div>
+                      <form method="post" data-confirm-submit="Remove version {{ item.number }}?">{% csrf_token %}<input type="hidden" name="action" value="delete_version"><input type="hidden" name="version_id" value="{{ item.version.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove version</button></form>
+                    </div>
+                  </details>
+                </span>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="small muted" style="margin:0">No simulator task. {% if host_lesson %}Add a version to record one.{% else %}Add a lesson first: the task is recorded through one of the {% if final.module %}module's{% else %}course's{% endif %} lessons.{% endif %}</p>
+        {% endif %}
+        {% if host_lesson %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="add_version"><button class="btn btn--quiet" type="submit" style="padding:0">+ Add a version</button></form>{% endif %}
+      </section>
+
+      <section class="card stack" id="questions" aria-labelledby="tp-questions-h">
+        <div class="stack" style="gap:2px"><h2 class="h3" id="tp-questions-h">Questions <span class="muted" style="font-weight:400">(optional)</span></h2><p class="small muted" style="margin:0">Each learner gets {{ final.question_count }} of these at random, in random order.{% if answerable and answerable < final.question_count %} You have {{ answerable }} so far, so learners get all {{ answerable }}.{% endif %} With a task too, the score is the average of the task and the questions.</p></div>
+        {% for card in question_cards %}{% with question=card.question question_form=card.form %}
+          <article class="tp-question" id="question-{{ question.pk }}">
+            <div class="row row--between" style="gap:10px"><strong class="small">Question {{ forloop.counter }}</strong>
+              <details class="tp-menu">
+                <summary class="icon-btn" aria-label="More for question {{ forloop.counter }}">⋯</summary>
+                <div class="menu is-open">
+                  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move_question"><input type="hidden" name="question_id" value="{{ question.pk }}"><input type="hidden" name="direction" value="up"><button class="menu__item" type="submit" {% if forloop.first %}disabled{% endif %}>Move up</button></form>
+                  <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move_question"><input type="hidden" name="question_id" value="{{ question.pk }}"><input type="hidden" name="direction" value="down"><button class="menu__item" type="submit" {% if forloop.last %}disabled{% endif %}>Move down</button></form>
+                  <div class="menu__sep"></div>
+                  <form method="post" data-confirm-submit="Remove question {{ forloop.counter }}?">{% csrf_token %}<input type="hidden" name="action" value="delete_question"><input type="hidden" name="question_id" value="{{ question.pk }}"><button class="menu__item menu__item--danger" type="submit">Remove question</button></form>
+                </div>
+              </details>
+            </div>
+            <form method="post" class="cd-fields">{% csrf_token %}
+              <input type="hidden" name="action" value="save_question"><input type="hidden" name="question_id" value="{{ question.pk }}">
+              {{ question_form.prompt.as_field_group }}
+              <fieldset class="tp-options">
+                <legend>Answers · tick the correct one</legend>
+                {% for slot in question_form.answer %}
+                  <div class="tp-option">
+                    <input type="radio" name="{{ slot.data.name }}" value="{{ slot.data.value }}" id="{{ slot.id_for_label }}" {% if slot.data.selected %}checked{% endif %} aria-label="Option {{ forloop.counter }} is correct">
+                    {% if forloop.counter0 == 0 %}{{ question_form.option_0 }}{% elif forloop.counter0 == 1 %}{{ question_form.option_1 }}{% elif forloop.counter0 == 2 %}{{ question_form.option_2 }}{% else %}{{ question_form.option_3 }}{% endif %}
+                  </div>
+                {% endfor %}
+                {% for field in question_form %}{% if field.errors and field.name != "prompt" %}<p class="errorlist">{{ field.errors|first }}</p>{% endif %}{% endfor %}
+              </fieldset>
+              <div><button class="btn btn--secondary btn--sm" type="submit">Save question</button></div>
+            </form>
+          </article>
+        {% endwith %}{% empty %}
+          <p class="small muted" style="margin:0">No questions.</p>
+        {% endfor %}
+        <form method="post">{% csrf_token %}<input type="hidden" name="action" value="add_question"><button class="btn btn--quiet" type="submit" style="padding:0">+ Add a question</button></form>
+      </section>
+    </div>
+
+    <aside class="tp-editor__aside">
+      <section class="card stack" aria-labelledby="tp-check-h">
+        <h2 class="h3" id="tp-check-h">Final checklist</h2>
+        <ul class="tp-checklist">
+          <li><span class="tp-check {% if versions %}tp-check--done{% endif %}" aria-hidden="true">{% if versions %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Simulator task</strong><small>{% if versions %}{{ versions|length }} version{{ versions|length|pluralize }}{% else %}Optional{% endif %}</small></span></li>
+          <li><span class="tp-check {% if answerable %}tp-check--done{% endif %}" aria-hidden="true">{% if answerable %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span><span><strong>Questions</strong><small>{% if answerable %}{{ answerable }} written · {{ per_learner }} per learner{% else %}Optional{% endif %}</small></span></li>
+          <li><span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>Settings</strong><small>{{ final.time_limit_minutes }} min · pass {{ final.pass_mark }}%{% if final.max_attempts %} · {{ final.max_attempts }} tries{% endif %}</small></span></li>
+        </ul>
+        {% if issues %}<p class="small tp-course__next" style="margin:0">{{ issues|first }}</p>{% else %}<p class="small c-success" style="margin:0;font-weight:600">This final is ready.</p>{% endif %}
+        <a class="btn btn--primary" href="{% url 'hybrid-course-edit' course.pk %}">Back to the course</a>
+        <form method="post" data-confirm-submit="Remove the {{ label|lower }}? Its task versions and questions are removed too.">{% csrf_token %}<input type="hidden" name="action" value="delete_final"><button class="btn btn--quiet btn--sm cd-btn-danger" type="submit">Remove the final</button></form>
+      </section>
+    </aside>
+  </div>
+</main>
+</div>
+<script>
+(() => {
+  document.querySelectorAll("form[data-confirm-submit]").forEach((form) => {
+    form.addEventListener("submit", (event) => { if (!window.confirm(form.dataset.confirmSubmit)) event.preventDefault(); });
+  });
+  document.addEventListener("click", (event) => {
+    document.querySelectorAll("details.tp-menu[open]").forEach((menu) => { if (!menu.contains(event.target)) menu.removeAttribute("open"); });
+  });
+})();
+</script>
+{% endblock %}

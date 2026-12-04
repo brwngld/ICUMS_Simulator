@@ -1,0 +1,55 @@
+{% comment %}
+Required-record rows of a practical journey step, shared by the hybrid workspace
+and the learner's journey page. hybrid-attribution.js drives [data-record-select],
+[data-record-options], [data-attribution-form] and [data-attribution-message].
+`step_index` (workspace only) keeps the options ids unique per step.
+{% endcomment %}
+<ul class="list-plain stack cd-role-rows" style="gap:10px">
+  {% for role_row in role_rows %}
+    <li class="cd-role-row{% if role_row.step_verified %} is-done{% elif role_row.association %} is-now{% endif %}" data-role-row="{{ role_row.role.pk }}">
+      <span class="path__node {% if role_row.step_verified %}path__node--done{% elif role_row.association %}path__node--now{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if role_row.step_verified %}<svg class="icon icon--sm"><use href="#i-check"></use></svg>{% endif %}</span>
+      <div class="stack" style="gap:4px;min-width:0;flex:1">
+        <strong>{{ role_row.role.label }}</strong>
+        <span class="tiny muted">{{ role_row.record_type_label }} · {{ role_row.role.get_creation_mode_display }}</span>
+        <p class="small hyb-feedback" data-role-state>{{ role_row.state_label }}</p>
+        {% if role_row.association %}
+          <p class="small muted hyb-feedback">Current record: #{{ role_row.association.record_id }} · {{ role_row.association.get_assignment_source_display }}</p>
+        {% else %}
+          <p class="small muted hyb-feedback">{{ role_row.message }}</p>
+        {% endif %}
+        {% if role_row.state == "ineligible" %}<p class="small hyb-feedback" data-tone="fail">{{ role_row.message }}</p>{% endif %}
+
+        {% if role_row.can_attribute %}
+          <div><button class="btn btn--secondary btn--sm" type="button" data-record-select aria-expanded="false" aria-controls="{% if step_index is not None %}step-{{ step_index }}-{% endif %}record-options-{{ role_row.role.pk }}">
+            {% if role_row.association %}Replace record{% else %}Select record{% endif %}
+          </button></div>
+          <div id="{% if step_index is not None %}step-{{ step_index }}-{% endif %}record-options-{{ role_row.role.pk }}" data-record-options hidden>
+            {% if role_row.eligible %}
+              <form class="stack" style="gap:8px" data-attribution-form data-endpoint="{% url 'hybrid-journey-role-attribute' journey.pk role_row.role.pk %}">
+                {% csrf_token %}
+                <fieldset class="stack" style="gap:6px;border:0;margin:0;padding:0">
+                  <legend class="small" style="font-weight:600;margin-bottom:4px">Select an eligible {{ role_row.record_type_label|lower }}</legend>
+                  {% for record in role_row.eligible %}
+                    <label class="cd-option small">
+                      <input type="radio" name="record_choice" required
+                             data-attribution-key="{% if record.creation_id %}creation_id{% else %}record_id{% endif %}"
+                             value="{{ record.creation_id|default:record.record_id }}"
+                             {% if record.chosen %}checked{% endif %}>
+                      <span>{{ record.record_label }} · {{ record.record_status }} · created {{ record.record_created_at|date:"j M Y, H:i" }}{% if not record.in_window %} · Changed before this step.{% endif %}</span>
+                    </label>
+                  {% endfor %}
+                </fieldset>
+                <div><button class="btn btn--primary btn--sm" type="submit">Use selected record</button></div>
+                <p class="small hyb-feedback" data-attribution-message role="status" aria-live="polite"></p>
+              </form>
+            {% else %}
+              <p class="small muted hyb-feedback" role="status">No eligible records are available. Create the required record in the simulator, then return to this page.</p>
+            {% endif %}
+          </div>
+        {% elif review_mode %}
+          <p class="small muted hyb-feedback">Instructor review is view-only.</p>
+        {% endif %}
+      </div>
+    </li>
+  {% endfor %}
+</ul>

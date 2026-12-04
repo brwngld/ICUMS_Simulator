@@ -1,0 +1,195 @@
+{% extends "core/base_student.html" %}
+{% load static rich_content %}
+
+{% comment %}
+The Theory + guided practical lesson page (2026-12-03). The lesson panel has
+two tabs: the reading, and the guided practical, one step at a time, grouped
+by screen and form section. Beside it the simulator shows its whole page; the
+guide (guided-practical.js) highlights the field each step is about, checks
+it in the learner's own browser as they work, and sends saves to the server's
+Check my work. The learner's place is kept, so the lesson resumes where they
+stopped. The practical needs a large screen; phones and small tablets keep
+the reading. Reuses the workspace grid, divider and pane switch from
+hybrid-workspace.js.
+{% endcomment %}
+
+{% block title %}{{ lesson.title }} · ICUMS Simulator{% endblock %}
+{% block workspace_name %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-course cd-hyb tp-learn tp-guided" data-hyb data-guide{% if assessments and not complete %} data-guide-assessments{% endif %}{% if practical_done %} data-practical-done{% endif %}{% if attempt %} data-attempt-base="/hybrid/attempts/{{ attempt.id }}"{% endif %}>
+<div class="cd-page-body">
+  {% if attempt %}{{ attempt|json_script:"hybrid-attempt-data" }}{% endif %}
+  {{ guide_steps|json_script:"guide-steps" }}
+  <form id="hyb-csrf" hidden>{% csrf_token %}</form>
+  {% if preview_mode %}<p class="form-status" role="note">Instructor preview — learners see this once the course is published. Nothing you do here is saved, and saves are not checked.</p>{% endif %}
+  {% if can_practise_again %}
+    <div class="form-status row row--between row--wrap" role="note">
+      <span><strong>Lesson complete ✓</strong> You can go through the practical again with a fresh start. Your result stays recorded.</span>
+      <form method="post" action="{% url 'hybrid-practise-again' lesson.pk %}">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">Practise again</button></form>
+    </div>
+  {% endif %}
+
+  <header class="cd-page-head">
+    <div class="stack" style="gap:4px">
+      {% if not preview_mode %}<a class="cd-card-link small" href="{{ roadmap_url }}">← Course overview</a>{% endif %}
+      <p class="eyebrow eyebrow--brand">{% if module_number %}Module {{ module_number }} · {% endif %}Theory + guided practical{% if attempt.practice %} · <span class="pill pill--brand">Practice</span>{% endif %}</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+      {% if lesson.summary %}<p class="muted" style="margin:0">{{ lesson.summary }}</p>{% endif %}
+    </div>
+    <div class="row row--wrap" style="gap:10px;align-items:center">
+      {% if complete %}<span class="pill pill--success">Lesson complete ✓</span>{% endif %}
+      <div class="cd-seg cd-hyb-switch" role="group" aria-label="Panel">
+        <button type="button" data-hyb-pane-button="theory" aria-pressed="true">Lesson</button>
+        <button type="button" data-hyb-pane-button="sim" aria-pressed="false">Simulator</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace cd-hyb-grid" data-hyb-grid>
+    <section class="card card--flush workspace__lesson cd-hyb-lesson" data-hyb-pane="theory" aria-label="Lesson">
+      <div class="tp-guide-tabs" role="tablist" aria-label="Lesson">
+        <button type="button" role="tab" id="tab-reading" aria-controls="panel-reading" aria-selected="false" data-guide-tab="reading">Reading</button>
+        <button type="button" role="tab" id="tab-practical" aria-controls="panel-practical" aria-selected="true" data-guide-tab="practical">Guided practical{% if step_views %} <span class="tp-guide-tabs__count" data-guide-count>0 of {{ step_views|length }}</span>{% endif %}</button>
+        {% if assessments %}<button type="button" role="tab" id="tab-assessments" aria-controls="panel-assessments" aria-selected="false" data-guide-tab="assessments">Assessments <span class="tp-guide-tabs__count">{{ assessments|length }}</span></button>{% endif %}
+      </div>
+
+      <div class="stack cd-hyb-scroll tp-reading" id="panel-reading" role="tabpanel" aria-labelledby="tab-reading" data-guide-panel="reading" hidden>
+        {% if theory %}<div class="cd-rich tp-reading__body" data-reading>{{ theory|rich_content }}</div>{% else %}<p class="muted">The reading for this lesson is not written yet.</p>{% endif %}
+        <section class="tp-finish" aria-label="Next">
+          <div class="stack" style="gap:2px"><h2 class="h3">Ready to practise?</h2><p class="small muted" style="margin:0">The guided practical walks you through the task in the simulator, one step at a time.</p></div>
+          <div><button class="btn btn--primary" type="button" data-guide-start>Start the practical →</button></div>
+        </section>
+      </div>
+
+      <div class="cd-hyb-scroll tp-guide" id="panel-practical" role="tabpanel" aria-labelledby="tab-practical" data-guide-panel="practical">
+        <div class="tp-guide-small" role="note">
+          <strong>Use a larger screen for the practical</strong>
+          <p class="small" style="margin:0">The guided practical shows the whole simulator page, so it needs a laptop or desktop. You can still read the lesson here.</p>
+        </div>
+
+        {% if step_views %}
+          <div class="tp-guide-body">
+            <div class="tp-guide-progress">
+              <div class="row row--between small"><strong data-guide-progress>Step 1 of {{ step_views|length }}</strong><span class="muted" data-guide-group>{{ step_views.0.group }}</span></div>
+              <div class="progress" aria-hidden="true"><span data-guide-bar style="width:0%"></span></div>
+            </div>
+
+            {% for item in step_views %}
+              <article class="tp-guide-step" data-guide-step="{{ item.index }}"{% if item.index != 0 %} hidden{% endif %} aria-labelledby="guide-step-{{ item.index }}">
+                <p class="tp-guide-step__where small">{{ item.group }}</p>
+                <h2 class="h3" id="guide-step-{{ item.index }}">{{ item.step.title }}</h2>
+                {% if item.step.instruction %}<div class="cd-rich tp-guide-step__do">{{ item.step.instruction|rich_content }}</div>{% endif %}
+                {% if item.step.outcome %}<p class="tp-guide-step__see small"><span>You'll see</span>{{ item.step.outcome }}</p>{% endif %}
+                {% if item.step.hint %}<details class="tp-guide-hint"><summary>Need a hint?</summary><div class="cd-rich small">{{ item.step.hint|linebreaks }}</div></details>{% endif %}
+                {% if item.role_rows %}
+                  <section class="stack" style="gap:8px">
+                    <p class="eyebrow">Required records</p>
+                    {% include "hybrid/_role_rows.html" with journey=item.journey role_rows=item.role_rows step_index=item.index %}
+                  </section>
+                {% endif %}
+              </article>
+            {% endfor %}
+
+            <p class="tp-guide-status small" data-guide-status role="status" aria-live="polite"></p>
+            <div class="row row--wrap tp-guide-help" data-guide-help hidden>
+              <button class="btn btn--secondary btn--sm" type="button" data-guide-goto hidden>Take me there</button>
+              <button class="btn btn--secondary btn--sm" type="button" data-guide-check hidden>Check my work</button>
+              <button class="btn btn--quiet btn--sm" type="button" data-guide-manual hidden>I've done it</button>
+            </div>
+
+            <div class="row row--between tp-guide-actions">
+              <button class="btn btn--secondary" type="button" data-guide-back disabled>← Back</button>
+              <button class="btn btn--primary" type="button" data-guide-next disabled>Next →</button>
+            </div>
+
+            <section class="tp-result tp-result--pass tp-guide-finish" data-guide-finish hidden role="status">
+              <strong data-guide-finish-title>Practical complete ✓</strong>
+              <span class="small" data-guide-finish-text>You have finished every step of this lesson.</span>
+              <span class="row row--wrap" style="gap:8px;margin-top:6px">
+                {% if assessments and not complete %}<button class="btn btn--primary btn--sm" type="button" data-guide-to-assessments hidden>Go to the assessments →</button>{% endif %}
+                {% if next_url %}<a class="btn btn--primary btn--sm" href="{{ next_url }}">Next lesson →</a>{% elif not preview_mode %}<a class="btn btn--secondary btn--sm" href="{{ roadmap_url }}">Back to the course overview</a>{% endif %}
+              </span>
+            </section>
+
+            <details class="tp-guide-all">
+              <summary>All steps</summary>
+              {% for item in step_views %}
+                {% if item.new_group %}{% if not forloop.first %}</ol>{% endif %}<p class="tp-guide-all__group small">{{ item.group }}</p><ol class="tp-guide-all__list">{% endif %}
+                <li><button type="button" data-guide-jump="{{ item.index }}" disabled><span class="tp-guide-all__num" aria-hidden="true">{{ item.number }}</span><span>{{ item.step.title }}</span></button></li>
+                {% if forloop.last %}</ol>{% endif %}
+              {% endfor %}
+            </details>
+          </div>
+        {% else %}
+          <p class="small muted">This lesson has no practical steps yet.</p>
+        {% endif %}
+      </div>
+
+      {% if assessments %}
+        <div class="stack cd-hyb-scroll tp-assess" id="panel-assessments" role="tabpanel" aria-labelledby="tab-assessments" data-guide-panel="assessments" hidden>
+          <div class="stack" style="gap:2px">
+            <h2 class="h3">Assessments</h2>
+            <p class="small muted" style="margin:0">Do the task on your own in the simulator, then press Check my work. Pass each assessment with {{ pass_mark }}% or more to finish the lesson. If you don't pass, you can try again with a different version.</p>
+          </div>
+          {% if preview_mode %}
+            <p class="form-status" role="note">Learners take the assessments here once they finish the guided practical. They can't be taken in the preview.</p>
+          {% elif not practical_done %}
+            <p class="form-status" role="note" data-assess-locked>Finish the guided practical first. The assessments open when every step is done.</p>
+          {% endif %}
+          <ol class="tp-assess__list">
+            {% for row in assessments %}
+              <li class="tp-assess__row">
+                <span class="tp-assess__num" aria-hidden="true">{{ row.number }}</span>
+                <div class="stack" style="gap:2px;flex:1;min-width:0">
+                  <strong>Assessment {{ row.number }}</strong>
+                  <span class="small muted">{{ row.assessment.time_limit_minutes }} minutes{% if row.tries %} · {{ row.tries }} tr{{ row.tries|pluralize:"y,ies" }}{% endif %}</span>
+                </div>
+                {% if row.passed %}<span class="pill pill--success">Passed · {{ row.best }}%</span>
+                {% elif row.open %}<span class="pill pill--warn">In progress</span>
+                {% elif row.latest %}<span class="pill pill--error">Not passed · {{ row.latest.score }}%</span>{% endif %}
+                {% if not preview_mode %}
+                  {% if row.open %}
+                    <a class="btn btn--primary btn--sm" href="{% url 'hybrid-assessment-run' row.open.pk %}">Continue</a>
+                  {% elif row.latest and not row.passed %}
+                    <form method="post" action="{% url 'hybrid-assessment-start' row.assessment.pk %}">{% csrf_token %}<button class="btn btn--primary btn--sm" type="submit"{% if not practical_done %} disabled{% endif %}>Try again</button></form>
+                  {% elif row.latest %}
+                    <a class="btn btn--secondary btn--sm" href="{% url 'hybrid-assessment-run' row.latest.pk %}">See result</a>
+                  {% else %}
+                    <form method="post" action="{% url 'hybrid-assessment-start' row.assessment.pk %}">{% csrf_token %}<button class="btn btn--primary btn--sm" type="submit"{% if not practical_done %} disabled{% endif %}>Start</button></form>
+                  {% endif %}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ol>
+          <p class="small muted" style="margin:0">The clock starts when you press Start and keeps running if you leave the page. When time runs out, your work is marked as it stands.</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <div class="cd-hyb-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize the lesson and the simulator" data-hyb-divider></div>
+
+    <section class="sim-pane workspace__sim cd-hyb-sim" data-hyb-pane="sim" aria-label="Simulator">
+      <div class="sim-pane__bar">
+        <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span>
+        <span style="flex:1"></span>
+        <button class="btn btn--secondary btn--sm" type="button" data-guide-show hidden>Show me where</button>
+      </div>
+      <iframe class="cd-hyb-frame" data-hyb-frame title="Simulator" src="{{ frame_url }}"></iframe>
+    </section>
+  </div>
+</div>
+</div>
+<script>
+(() => {
+  // Links in the reading open in a new tab, so the lesson stays open.
+  document.querySelectorAll("[data-reading] a[href]").forEach((link) => {
+    link.target = "_blank";
+    link.rel = "noopener";
+  });
+})();
+</script>
+<script src="{% static 'js/hybrid-workspace.js' %}?v=20261203-1" defer></script>
+<script src="{% static 'js/guided-practical.js' %}?v=20261203-5" defer></script>
+<script src="{% static 'js/hybrid-attribution.js' %}?v=20261029-1" defer></script>
+{% endblock %}

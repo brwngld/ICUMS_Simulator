@@ -1,12 +1,16 @@
-<dialog id="document-code-dialog" class="code-dialog" aria-labelledby="document-code-title">
-  <form method="dialog" class="code-dialog-card">
-    <header><h2 id="document-code-title">Common Code</h2><button type="submit" aria-label="Close document code popup">×</button></header>
-    <div class="code-search">
-      <label>Code <input id="document-code-filter"></label>
-      <label>Code Name <input id="document-name-filter"></label>
-      <button id="filter-document-codes" type="button">Search</button>
+{% comment %}
+Common Code lookup for eDocument types — Clear Desk dialog (design/prototype/css/pages.css, .dialog).
+ucr-document-codes.js filters the rows, pages them and fills the active Document Type on a row click.
+{% endcomment %}
+<dialog id="document-code-dialog" class="dialog" aria-labelledby="document-code-title">
+  <form method="dialog" class="dialog__card">
+    <div class="dialog__head"><h2 id="document-code-title" class="form-title">Common Code</h2><button class="icon-btn" type="submit" aria-label="Close document code popup"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv">
+      <label class="kv__label" for="document-code-filter">Code</label><div class="kv__field kv__field--left"><input class="input" id="document-code-filter"></div>
+      <label class="kv__label" for="document-name-filter">Code Name</label><div class="kv__field"><input class="input" id="document-name-filter"></div>
     </div>
-    <div class="cargo-table-wrap"><table><thead><tr><th>No.</th><th>Code</th><th>Code Name</th><th>Code Description</th></tr></thead>
+    <div class="dialog__actions"><button class="btn btn--secondary" id="filter-document-codes" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+    <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">No.</th><th scope="col">Code</th><th scope="col">Code Name</th><th scope="col">Code Description</th></tr></thead>
       <tbody id="document-code-list">
         <tr data-code="CCC" data-name="Copy of Commissioner Correspondence (CC)"><td>1</td><td>CCC</td><td>Copy of Commissioner Correspondence (CC)</td><td>Attached document code</td></tr>
         <tr data-code="001" data-name="Letter from Office of Head of State"><td>2</td><td>001</td><td>Letter from Office of Head of State</td><td>Attached document code</td></tr>
@@ -110,7 +114,7 @@
         <tr data-page="10" data-code="102" data-name="Note Verbale (MFA Use Only)" hidden><td>100</td><td>102</td><td>Note Verbale (MFA Use Only)</td><td>Attached document code</td></tr>
       </tbody>
     </table></div>
-    <div class="code-pagination" id="document-code-pagination"></div>
-    <p class="dialog-help">Select a row to place its code and name in the Document Type field.</p>
+    <div class="dialog-footer" id="document-code-pagination"></div>
+    <p class="dialog__help">Select a row to place its code and name in the Document Type field.</p>
   </form>
 </dialog>

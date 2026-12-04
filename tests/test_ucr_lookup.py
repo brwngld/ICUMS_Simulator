@@ -8,6 +8,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import override_settings
 from django.db import IntegrityError, transaction
 from django.forms.models import inlineformset_factory
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import timezone
 
@@ -136,7 +137,7 @@ def test_training_stakeholder_admin_shows_name_roles_and_generation_choice(clien
     assert b"Generate code automatically" in response.content
     assert b"Primary name (required)" in response.content
     assert b"Additional names" in response.content
-    assert b"admin/js/training-stakeholder.js" in response.content
+    assert static("admin/js/training-stakeholder.js").encode() in response.content
 
 
 @pytest.mark.django_db
@@ -376,7 +377,7 @@ def test_ucr_page_wires_save_submit_and_csrf(client):
     assert b"ucrCsrfToken" in response.content
     assert reverse("ucr-save").encode() in response.content
     assert reverse("ucr-submit").encode() in response.content
-    assert b"dialog-pagination.js" in response.content
+    assert static("js/dialog-pagination.js").encode() in response.content
 
 
 @pytest.mark.django_db
@@ -646,8 +647,10 @@ def test_preparation_ucr_picker_lists_issued_ucrs_only(client):
 def test_consignment_application_lifecycle(client):
     from scenarios.models import ConsignmentApplication, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, PortCode
 
-    assert GhanaHSCode.objects.count() == 4854
+    assert GhanaHSCode.objects.count() == 6137
     assert GhanaHSCode.objects.filter(code="0101210000", description__icontains="horses").exists()
+    assert GhanaHSCode.objects.filter(code="8476890000", description__icontains="other").exists()
+    assert GhanaHSCode.objects.filter(code="9801200000", import_duty__isnull=False).exists()
     PortCode.objects.create(code="ghtem", name="Tema", country_code="gh", country_name="Ghana")
     PortCode.objects.create(code="CAMTR", name="Montreal", country_code="CA", country_name="Canada")
     PortCode.objects.create(code="OLDPT", name="Inactive Port", country_code="GH", country_name="Ghana", is_active=False)
@@ -913,7 +916,7 @@ def test_consignment_create_application_mirrors_preparation_create(client):
     page = client.get(reverse("single-window-create-consignment-application"))
     assert page.status_code == 200
     assert b"Consignment Application" in page.content
-    assert b"NEW CONSIGNMENT REQUEST" in page.content
+    assert b"New Consignment Request" in page.content
     assert b'id="consignment-type"' in page.content
     assert b'id="consignment-mdas"' in page.content
     assert b'id="consignment-copy"' in page.content

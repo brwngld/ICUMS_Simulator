@@ -1,20 +1,53 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
+{% comment %} Single Window overview: every Single Window screen, grouped as in the menu. {% endcomment %}
 {% block title %}Single Window · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261010-3">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-
-      
-      <div class="cargo-content">
-        <p class="frontend-note">Single Window navigation is available for frontend practice. Actions are placeholders until their screen flows are supplied.</p>
-        <section class="cargo-panel"><div class="cargo-panel-title"><h2>Registration</h2></div><div class="clearance-menu-grid"><a href="{% url 'single-window-create-ucr' %}">Create UCR</a><a href="{% url 'single-window-search-ucr' %}">Search UCR</a><a href="{% url 'single-window-transfer-ucr' %}">Transfer UCR</a><a href="{% url 'single-window-received-ucr' %}">Received UCR</a><a href="{% url 'single-window-create-exporter' %}">Create Exporter Registration</a><a href="{% url 'single-window-search-exporter' %}">Search Exporter Registration</a><a href="{% url 'single-window-create-opt-in-out' %}">Create Opt In/Out</a><a href="{% url 'single-window-search-opt-in-out' %}">Search Opt In/Out</a><a href="{% url 'single-window-create-fcie' %}">Create FCIE Registration</a><a href="{% url 'single-window-search-fcie' %}">Search FCIE Registration</a></div></section>
-        <section class="cargo-panel"><div class="cargo-panel-title"><h2>Application</h2></div><div class="clearance-menu-grid"><a href="{% url 'single-window-create-preparation-application' %}">Create Preparation Application</a><a href="{% url 'single-window-search-preparation-application' %}">Search Preparation Application</a><a href="{% url 'single-window-create-master-application' %}">Create Master Application</a><a href="{% url 'single-window-search-master-application' %}">Search Master Application</a><a href="{% url 'single-window-create-consignment-application' %}">Create Consignment Application</a><a href="{% url 'single-window-search-consignment-application' %}">Search Consignment Application</a></div></section>
-        <section class="cargo-panel"><div class="cargo-panel-title"><h2>Letter of Commitment</h2></div><div class="clearance-menu-grid"><a href="{% url 'single-window-create-bank-registration' %}">Create Bank Pre-Registration</a><a href="{% url 'single-window-search-bank-registration' %}">Search Bank Pre-Registration</a><a href="{% url 'single-window-create-letter-commitment' %}">Create Letter of Commitment</a><a href="{% url 'single-window-search-letter-commitment' %}">Search Letter of Commitment</a></div></section>
-        <section class="cargo-panel"><div class="cargo-panel-title"><h2>Previous Data</h2></div><div class="clearance-menu-grid"><a href="{% url 'single-window-previous-data' 'application' %}">Search Application</a><a href="{% url 'single-window-previous-data' 'exporter' %}">Search Exporter Registration</a><a href="{% url 'single-window-previous-data' 'letter' %}">Search Letter of Commitment</a><a href="{% url 'single-window-previous-data' 'bank' %}">Search Pre Bank Registration</a><a href="{% url 'single-window-previous-data' 'opt-in' %}">Search Opt In</a></div></section>
-      </div>
-</div>
-</div>
+<section class="card stack" aria-labelledby="sw-0">
+  <h2 id="sw-0" class="form-title">Registration</h2>
+  <ul class="list-plain cd-link-grid">
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-ucr' %}">Create UCR<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-ucr' %}">Search UCR<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-transfer-ucr' %}">Transfer UCR<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-received-ucr' %}">Received UCR<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-exporter' %}">Create Exporter Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-exporter' %}">Search Exporter Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-opt-in-out' %}">Create Opt In/Out<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-opt-in-out' %}">Search Opt In/Out<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-fcie' %}">Create Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-fcie' %}">Search Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+  </ul>
+</section>
+<section class="card stack" aria-labelledby="sw-1">
+  <h2 id="sw-1" class="form-title">Application</h2>
+  <ul class="list-plain cd-link-grid">
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-preparation-application' %}">Create Preparation Application<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-preparation-application' %}">Search Preparation Application<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-master-application' %}">Create Master Application<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-master-application' %}">Search Master Application<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-consignment-application' %}">Create Consignment Application<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-consignment-application' %}">Search Consignment Application<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+  </ul>
+</section>
+<section class="card stack" aria-labelledby="sw-2">
+  <h2 id="sw-2" class="form-title">Letter of Commitment</h2>
+  <ul class="list-plain cd-link-grid">
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-bank-registration' %}">Create Bank Pre-Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-bank-registration' %}">Search Bank Pre-Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-create-letter-commitment' %}">Create Letter of Commitment<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-search-letter-commitment' %}">Search Letter of Commitment<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+  </ul>
+</section>
+<section class="card stack" aria-labelledby="sw-prev">
+  <h2 id="sw-prev" class="form-title">Previous Data</h2>
+  <ul class="list-plain cd-link-grid">
+    <li><a class="btn btn--secondary" href="{% url 'single-window-previous-data' 'application' %}">Search Application<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-previous-data' 'exporter' %}">Search Exporter Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-previous-data' 'letter' %}">Search Letter of Commitment<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-previous-data' 'bank' %}">Search Pre Bank Registration<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+    <li><a class="btn btn--secondary" href="{% url 'single-window-previous-data' 'opt-in' %}">Search Opt In<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a></li>
+  </ul>
+</section>
 {% endblock %}

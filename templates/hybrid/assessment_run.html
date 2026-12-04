@@ -1,0 +1,223 @@
+{% extends "core/base_student.html" %}
+{% load static %}
+
+{% comment %}
+One run of a Theory + guided practical lesson assessment (2026-12-03). While
+the run is open: the task and its documents on the left, the clock in the
+header, and the whole simulator on the right; the learner works on their own
+and presses Check my work, which marks their saved records. Once marked: the
+score, where they went wrong, and what to do next. Large screens only, like
+the guided practical.
+{% endcomment %}
+
+{% block title %}Assessment {{ number }} · {{ lesson.title }} · ICUMS Simulator{% endblock %}
+{% block workspace_name %}{{ lesson.title }}{% endblock %}
+
+{% block content %}
+{% if attempt.submitted_at %}
+<div class="cd cd-page cd-course tp-learn">
+<div class="cd-page-body">
+  <header class="cd-page-head">
+    <div class="stack" style="gap:4px">
+      <a class="cd-card-link small" href="{{ lesson_url }}#assessments">← Back to the lesson</a>
+      <p class="eyebrow eyebrow--brand">{{ lesson.title }}</p>
+      <h1 class="h1">Assessment {{ number }} result</h1>
+    </div>
+  </header>
+
+  <section class="card stack tp-assess-result" aria-labelledby="result-h">
+    <div class="tp-result {% if attempt.passed %}tp-result--pass{% else %}tp-result--fail{% endif %}" role="status">
+      <strong id="result-h">{% if attempt.passed %}Passed ✓ · {{ attempt.score }}%{% else %}Not passed · {{ attempt.score }}%{% endif %}</strong>
+      <span class="small">{% if attempt.passed %}You reached the pass mark of {{ pass_mark }}%.{% else %}The pass mark is {{ pass_mark }}%. Look at what went wrong below, then try again with a different version.{% endif %}{% if attempt.timed_out %} Time ran out, so your work was marked as it stood.{% endif %}</span>
+    </div>
+
+    {% if wrong %}
+      <section class="stack" style="gap:8px" aria-labelledby="wrong-h">
+        <h2 class="h3" id="wrong-h">Where you went wrong</h2>
+        <ul class="tp-mark-list">
+          {% for line in wrong %}
+            <li class="tp-mark tp-mark--wrong">
+              <span class="tp-mark__icon" aria-hidden="true">✕</span>
+              <div class="stack" style="gap:2px">
+                <strong>{{ line.label }}</strong>
+                <span class="small muted">{% if line.entered %}You entered: {{ line.entered }}{% else %}Left empty{% endif %} — check this against the documents.</span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    {% if right %}
+      <details class="tp-guide-all"{% if not wrong %} open{% endif %}>
+        <summary>What you got right ({{ right|length }})</summary>
+        <ul class="tp-mark-list">
+          {% for line in right %}
+            <li class="tp-mark tp-mark--right"><span class="tp-mark__icon" aria-hidden="true">✓</span><span>{{ line.label }}</span></li>
+          {% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+
+    <div class="row row--wrap" style="gap:8px">
+      {% if not attempt.passed %}
+        <form method="post" action="{% url 'hybrid-assessment-start' assessment.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Try again</button></form>
+      {% elif following %}
+        <form method="post" action="{% url 'hybrid-assessment-start' following.assessment.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Start assessment {{ following.number }} →</button></form>
+      {% elif next_url %}
+        <a class="btn btn--primary" href="{{ next_url }}">Next lesson →</a>
+      {% endif %}
+      <a class="btn btn--secondary" href="{{ lesson_url }}#assessments">Back to the lesson</a>
+    </div>
+    {% if attempt.passed and lesson_complete %}<p class="small muted" style="margin:0">Lesson complete ✓ You have passed every assessment of this lesson.</p>{% endif %}
+  </section>
+</div>
+</div>
+{% else %}
+<div class="cd cd-page cd-course cd-hyb tp-learn tp-guided tp-run" data-hyb data-run>
+<div class="cd-page-body">
+  <header class="cd-page-head">
+    <div class="stack" style="gap:4px">
+      <a class="cd-card-link small" href="{{ lesson_url }}#assessments">← Back to the lesson</a>
+      <p class="eyebrow eyebrow--brand">{{ lesson.title }} · Assessment</p>
+      <h1 class="h1">Assessment {{ number }}</h1>
+    </div>
+    <div class="row row--wrap" style="gap:10px;align-items:center">
+      <span class="tp-clock" data-run-clock data-remaining="{{ remaining }}" role="timer" aria-label="Time left"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-clock"></use></svg><span data-run-clock-text>{{ remaining_text }}</span></span>
+      <div class="cd-seg cd-hyb-switch" role="group" aria-label="Panel">
+        <button type="button" data-hyb-pane-button="theory" aria-pressed="true">Task</button>
+        <button type="button" data-hyb-pane-button="sim" aria-pressed="false">Simulator</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace cd-hyb-grid" data-hyb-grid>
+    <section class="card card--flush workspace__lesson cd-hyb-lesson" data-hyb-pane="theory" aria-label="Task">
+      <div class="tp-guide-tabs" role="tablist" aria-label="Assessment">
+        <button type="button" role="tab" id="tab-task" aria-controls="panel-task" aria-selected="true" data-run-tab="task">Task</button>
+        {% if documents %}<button type="button" role="tab" id="tab-docs" aria-controls="panel-docs" aria-selected="false" data-run-tab="docs">Documents <span class="tp-guide-tabs__count">{{ documents|length }}</span></button>{% endif %}
+      </div>
+
+      <div class="stack cd-hyb-scroll tp-run__task" id="panel-task" role="tabpanel" aria-labelledby="tab-task" data-run-panel="task">
+        <div class="tp-guide-small" role="note">
+          <strong>Use a larger screen for the assessment</strong>
+          <p class="small" style="margin:0">The assessment uses the whole simulator page, so it needs a laptop or desktop.</p>
+        </div>
+        <div class="stack tp-guide-body" style="gap:16px">
+          <section class="stack" style="gap:6px" aria-labelledby="task-h">
+            <h2 class="h3" id="task-h">Your task</h2>
+            <div class="cd-rich">{{ attempt.version.task|linebreaks }}</div>
+            {% if documents %}<p class="small muted" style="margin:0">Work from the documents in the Documents tab.</p>{% endif %}
+          </section>
+          <ul class="tp-run__rules small">
+            <li>Work on your own in the simulator. There are no hints in an assessment.</li>
+            <li>Save your work, then press Check my work. You need {{ pass_mark }}% to pass.</li>
+            <li>The clock keeps running if you leave. When time runs out, your work is marked as it stands.</li>
+          </ul>
+          <form class="tp-finish" method="post" action="{% url 'hybrid-assessment-submit' attempt.pk %}" data-run-submit>
+            {% csrf_token %}
+            <div class="stack" style="gap:2px" data-run-ask><h2 class="h3">Finished?</h2><p class="small muted" style="margin:0">Your saved work is marked as it stands. You can't change it after.</p></div>
+            <div class="row row--wrap" style="gap:8px">
+              <button class="btn btn--primary" type="submit" data-run-check>Check my work</button>
+              <button class="btn btn--quiet" type="button" data-run-cancel hidden>Not yet</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      {% if documents %}
+        <div class="cd-hyb-scroll tp-viewer tp-run__docs" id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" data-run-panel="docs" hidden>
+          {% if documents|length > 1 %}
+            <div class="tp-viewer__bar">
+              <div class="tp-viewer__tabs" role="tablist" aria-label="Documents">
+                {% for item in documents %}<button type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-viewer-tab="{{ forloop.counter0 }}"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-file"></use></svg>{{ item.name }}</button>{% endfor %}
+              </div>
+            </div>
+          {% endif %}
+          {% for item in documents %}
+            <div class="tp-viewer__doc" data-viewer-doc="{{ forloop.counter0 }}"{% if not forloop.first %} hidden{% endif %}>
+              <div class="tp-viewer__tools"><span class="small muted">{{ item.name }} · {{ item.material.size_display }}</span><a class="btn btn--secondary btn--sm" href="{{ item.url }}" target="_blank" rel="noopener">Open in a new tab</a></div>
+              {% if item.kind == "pdf" %}
+                <iframe class="tp-viewer__frame" src="{{ item.url }}" title="{{ item.name }}"></iframe>
+              {% elif item.kind == "image" %}
+                <div class="tp-viewer__image"><img src="{{ item.url }}" alt="{{ item.name }}"></div>
+              {% else %}
+                <div class="tp-viewer__other"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><p class="small muted">This file can't be shown here. Open it in a new tab to read it.</p></div>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </section>
+
+    <div class="cd-hyb-divider" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Drag to resize the task and the simulator" data-hyb-divider></div>
+
+    <section class="sim-pane workspace__sim cd-hyb-sim" data-hyb-pane="sim" aria-label="Simulator">
+      <div class="sim-pane__bar">
+        <span class="sim-badge"><svg class="icon icon--sm"><use href="#i-monitor"></use></svg>Simulator</span>
+      </div>
+      <iframe class="cd-hyb-frame" data-hyb-frame title="Simulator" src="{{ frame_url }}"></iframe>
+    </section>
+  </div>
+</div>
+</div>
+<script>
+(() => {
+  const all = (selector) => document.querySelectorAll(selector);
+  // Task / Documents tabs, and the documents' own tabs.
+  all("[data-run-tab]").forEach((button) => button.addEventListener("click", () => {
+    all("[data-run-tab]").forEach((other) => other.setAttribute("aria-selected", String(other === button)));
+    all("[data-run-panel]").forEach((panel) => { panel.hidden = panel.dataset.runPanel !== button.dataset.runTab; });
+  }));
+  all("[data-viewer-tab]").forEach((tab) => tab.addEventListener("click", () => {
+    all("[data-viewer-tab]").forEach((other) => other.setAttribute("aria-selected", String(other === tab)));
+    all("[data-viewer-doc]").forEach((doc) => { doc.hidden = doc.dataset.viewerDoc !== tab.dataset.viewerTab; });
+  }));
+
+  // Check my work asks once before marking: the run can't be changed after.
+  const form = document.querySelector("[data-run-submit]");
+  const check = document.querySelector("[data-run-check]");
+  const cancel = document.querySelector("[data-run-cancel]");
+  const ask = document.querySelector("[data-run-ask]");
+  const askText = ask.innerHTML;
+  let confirmed = false;
+  form.addEventListener("submit", (event) => {
+    if (confirmed) return;
+    event.preventDefault();
+    confirmed = true;
+    ask.innerHTML = '<h2 class="h3">Mark your work now?</h2><p class="small muted" style="margin:0">Make sure your work is saved in the simulator first.</p>';
+    check.textContent = "Yes, mark my work";
+    cancel.hidden = false;
+  });
+  cancel.addEventListener("click", () => {
+    confirmed = false;
+    ask.innerHTML = askText;
+    check.textContent = "Check my work";
+    cancel.hidden = true;
+  });
+
+  // The clock: the server's time left, counted down here. At zero the work
+  // is marked as it stands.
+  const clock = document.querySelector("[data-run-clock]");
+  const text = document.querySelector("[data-run-clock-text]");
+  const end = Date.now() + Number(clock.dataset.remaining) * 1000;
+  const pad = (value) => String(value).padStart(2, "0");
+  function tick() {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    const hours = Math.floor(left / 3600);
+    const minutes = Math.floor((left % 3600) / 60);
+    text.textContent = (hours ? hours + ":" + pad(minutes) : minutes) + ":" + pad(left % 60) + " left";
+    clock.classList.toggle("tp-clock--low", left <= 300);
+    if (left === 0) {
+      confirmed = true;
+      form.requestSubmit ? form.requestSubmit() : form.submit();
+      return;
+    }
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
+</script>
+<script src="{% static 'js/hybrid-workspace.js' %}?v=20261203-1" defer></script>
+{% endif %}
+{% endblock %}

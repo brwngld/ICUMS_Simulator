@@ -1,16 +1,64 @@
-{% extends "core/base_student.html" %}
-{% block title %}Course builder · ICUMS Simulator{% endblock %}
-{% block workspace_name %}Course builder{% endblock %}
+{% extends "core/base_student.html" %}{% load static %}
+{% block title %}Course builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Course builder{% endblock %}
 {% block content %}
-<div class="dash">
-<header class="dash-head"><div><p class="dash-eyebrow">Instructor workspace</p><h1>{% if learning_path == 'theory' %}Theory builder{% elif learning_path == 'combined' %}Practical/Theory builder{% else %}Course builder{% endif %}</h1><p>{% if learning_path == 'theory' %}Build reading lessons, questions, quizzes, and theory assessments. No simulator workflow is required.{% elif learning_path == 'combined' %}Build supporting theory together with a guided simulator workflow, fictitious documents, and practical assessment.{% else %}Choose the learning path, then keep all related modules and assessments in one course outline.{% endif %} Everything remains a draft until it is deliberately published.</p></div></header>
-<nav class="builder-path-tabs" aria-label="Course builder learning paths"><a class="dash-secondary{% if learning_path == 'theory' %} active{% endif %}" href="{% url 'course-builder' %}?path=theory">Theory</a><a class="dash-secondary{% if learning_path == 'combined' %} active{% endif %}" href="{% url 'course-builder' %}?path=combined">Practical/Theory</a></nav>
-<div class="builder-layout">
-  <section class="dash-panel builder-card"><span class="step-number">1</span><h2>Start a course</h2><p class="dash-muted">Codes, slugs and version one are generated automatically.</p><form method="post" action="{% url 'course-create' %}" class="stacked-form">{% csrf_token %}{{ form.as_div }}<button class="dash-primary" type="submit">Create draft course</button></form></section>
-  <section><div class="section-heading"><div><h2>Your draft courses</h2><p>Continue from where you stopped.</p></div></div><div class="module-grid">
-    {% for version in drafts %}<article class="dash-panel module-card"><div class="module-card-top"><span class="dash-pill is-info">Draft v{{ version.version }}</span><span class="dash-muted">{{ version.modules.count }} module{{ version.modules.count|pluralize }}</span></div><h2>{{ version.programme.name }}</h2><p>{{ version.modules.all|length }} modules ready for review.</p><div class="module-card-footer"><a href="{% url 'course-builder-detail' version.pk %}">Continue building →</a></div></article>
-    {% empty %}<div class="dash-panel"><p>No draft courses yet. Create one using the form.</p></div>{% endfor %}
-  </div></section>
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Instructor · Theory content</p><h1 class="h1">Manage Courses</h1><p class="muted">Create and configure theory courses, then organise their modules, lessons, sections and assessments.</p></div><button class="btn btn--primary" type="button" data-open-course-modal>+ Create Course</button></header>
+  <section class="card card--flush" aria-label="Courses">
+    <div class="cd-card-bar">
+      <label class="sr-only" for="course-search">Search courses</label>
+      <input class="input" id="course-search" type="search" placeholder="Search courses…" style="flex:1 1 220px;max-width:320px" data-course-search>
+      <label class="sr-only" for="course-status">Filter by status</label>
+      <select class="select" id="course-status" style="width:auto" data-course-status>
+        <option value="all"{% if status_filter == 'all' %} selected{% endif %}>All statuses</option>
+        <option value="draft"{% if status_filter == 'draft' %} selected{% endif %}>Draft</option>
+        <option value="published"{% if status_filter == 'published' %} selected{% endif %}>Published</option>
+        <option value="retired"{% if status_filter == 'retired' %} selected{% endif %}>Retired</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Course</th><th scope="col">Difficulty</th><th scope="col">Modules</th><th scope="col">Lessons</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          {% for version in versions %}
+          <tr data-course-row data-status="{{ version.status }}">
+            <td><strong>{{ version.programme.name }}</strong><br><span class="small c-subtle">{{ version.programme.description|default:"No description yet." }}</span></td>
+            <td>{% if version.programme.difficulty %}<span class="pill pill--brand">{{ version.programme.get_difficulty_display }}</span>{% else %}<span class="pill pill--neutral">Not set</span>{% endif %}</td>
+            <td>{{ version.modules.count }}</td>
+            <td>{% with first=version.modules.first %}{% if first %}{{ first.lessons.count }}+{% else %}0{% endif %}{% endwith %}</td>
+            <td>{% if version.status == 'draft' %}<span class="pill pill--neutral">Draft</span>{% elif version.status == 'published' %}<span class="pill pill--success">Published</span>{% else %}<span class="pill pill--warn">Retired</span>{% endif %}</td>
+            <td>
+              <div class="cd-row-actions">
+                {% if version.status == 'draft' %}
+                  <a class="btn btn--primary btn--sm" href="{% url 'course-builder-detail' version.pk %}">Edit</a>
+                  <a class="btn btn--secondary btn--sm" href="{% url 'course-builder-detail' version.pk %}#modules">Modules</a>
+                  <a class="btn btn--secondary btn--sm" href="{% url 'course-review' version.pk %}">Review</a>
+                  <form method="post" action="{% url 'course-delete' version.pk %}" data-delete-course-form data-course-name="{{ version.programme.name }}">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Delete</button></form>
+                {% else %}
+                  <a class="btn btn--secondary btn--sm" href="{% url 'course-view-published' version.pk %}">View</a>
+                  <form method="post" action="{% url 'course-new-draft' version.pk %}">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">New draft</button></form>
+                  {% if version.status == 'published' %}<form method="post" action="{% url 'course-retire' version.pk %}">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Retire</button></form>{% endif %}
+                {% endif %}
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="muted">No courses found. Create your first theory course below.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <dialog class="dialog" id="create-course"{% if form.errors %} open{% endif %} aria-labelledby="create-course-title">
+    <form method="post" action="{% url 'course-create' %}" class="dialog__card cd-fields">
+      {% csrf_token %}
+      <div class="dialog__head"><h2 id="create-course-title">Create a new draft course</h2><button type="button" class="icon-btn" data-close-course-modal aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      {{ form.name.as_field_group }}
+      {{ form.description.as_field_group }}
+      <div class="dialog__actions"><button class="btn btn--primary" type="submit">Create draft course</button></div>
+    </form>
+  </dialog>
+</main>
 </div>
-</div>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
 {% endblock %}

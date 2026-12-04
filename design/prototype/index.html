@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Desk prototype · ICUMS Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<main class="page" style="margin:0 auto;max-width:960px">
+  <div class="stack" style="gap:8px">
+    <p class="eyebrow eyebrow--brand">ICUMS Simulator · UI redesign</p>
+    <h1 class="h1">Clear Desk prototype</h1>
+    <p class="muted">Working HTML, CSS and JS for every screen designed so far. Resize the browser to see phone, tablet and desktop. This folder is separate from the Django app; nothing here is live.</p>
+    <span class="notice-chip" style="align-self:flex-start">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+  </div>
+
+  <section class="stack" aria-labelledby="learn-h">
+    <h2 id="learn-h" class="h2">Learning app</h2>
+    <a class="card row row--between" href="student-dashboard.html" style="text-decoration:none;color:var(--ink)"><span><strong>Student dashboard</strong><br><span class="small muted">Programme switcher, next step, lesson path, simulator access states, account menu</span></span><span class="pill pill--success">Approved</span></a>
+    <a class="card row row--between" href="lesson-workspace.html" style="text-decoration:none;color:var(--ink)"><span><strong>Lesson workspace</strong><br><span class="small muted">Theory, steps and the simulator side by side; bottom sheet on phone</span></span><span class="pill pill--warn">Partly approved</span></a>
+    <a class="card row row--between" href="instructor-dashboard.html" style="text-decoration:none;color:var(--ink)"><span><strong>Instructor dashboard</strong><br><span class="small muted">Summary, student table; cards on phone</span></span><span class="pill pill--neutral">Draft</span></a>
+  </section>
+
+  <section class="stack" aria-labelledby="sim-h">
+    <h2 id="sim-h" class="h2">Simulator</h2>
+    <a class="card row row--between" href="simulator-portal.html" style="text-decoration:none;color:var(--ink)"><span><strong>Simulator portal</strong><br><span class="small muted">Signed out, signing in, signed in; identity block with service provider</span></span><span class="pill pill--brand">In review</span></a>
+    <a class="card row row--between" href="cargo-direct-delivery.html" style="text-decoration:none;color:var(--ink)"><span><strong>Cargo › Sea Import › Discharge › Direct Delivery</strong><br><span class="small muted">Cargo area tree, favourite star, breadcrumb, search with date presets, list, BOE summary, containers</span></span><span class="pill pill--brand">In review</span></a>
+    <a class="card row row--between" href="simulator-ucr.html" style="text-decoration:none;color:var(--ink)"><span><strong>Single Window › Create UCR</strong><br><span class="small muted">Full form: all six sections, sticky Save / Submit</span></span><span class="pill pill--neutral">Draft</span></a>
+    <a class="card row row--between" href="simulator-ucr-search.html" style="text-decoration:none;color:var(--ink)"><span><strong>Single Window › Search UCR</strong><br><span class="small muted">Search with date presets, Reset / Search, UCR list</span></span><span class="pill pill--brand">In review</span></a>
+    <a class="card row row--between" href="simulator-ucr-transfer.html" style="text-decoration:none;color:var(--ink)"><span><strong>Single Window › Transfer UCR</strong><br><span class="small muted">Search with two date ranges, New / Excel Download, transfer list</span></span><span class="pill pill--brand">In review</span></a>
+    <a class="card row row--between" href="simulator-ucr-received.html" style="text-decoration:none;color:var(--ink)"><span><strong>Single Window › Received UCR</strong><br><span class="small muted">Search with two date ranges, Excel Download, received list with pager</span></span><span class="pill pill--brand">In review</span></a>
+  </section>
+
+  <section class="stack" aria-labelledby="ref-h">
+    <h2 id="ref-h" class="h2">Reference</h2>
+    <a class="card row row--between" href="foundations.html" style="text-decoration:none;color:var(--ink)"><span><strong>Foundations</strong><br><span class="small muted">Colour, type, parts and rules</span></span><svg class="icon c-subtle"><use href="#i-chevright"></use></svg></a>
+  </section>
+  <p class="tiny c-subtle">All names, numbers and records are fictional sample data. Each page has a small “Prototype” panel (bottom right) where it has states to switch.</p>
+</main>
+</body>
+</html>

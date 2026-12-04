@@ -1,17 +1,17 @@
 :root {
   color-scheme: light;
-  --ink: #0f172a;
-  --muted: #64748b;
-  --canvas: #f8fafc;
+  --ink: var(--color-font-default-light, #0f172a);
+  --muted: var(--color-font-subtle-light, #64748b);
+  --canvas: var(--color-base-50, #f8fafc);
   --panel: #ffffff;
-  --line: #e2e8f0;
-  --nav: #0f172a;
-  --nav-soft: #172033;
-  --primary: #4236b6;
-  --primary-dark: #383093;
-  --teal: #4236b6;
+  --line: var(--color-base-200, #e2e8f0);
+  --nav: var(--color-base-900, #0f172a);
+  --nav-soft: var(--color-base-800, #1e293b);
+  --primary: var(--color-primary-600, #4236b6);
+  --primary-dark: var(--color-primary-700, #383093);
+  --teal: var(--color-primary-600, #4236b6);
   --warning: #fffaeb;
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-sans, Inter, "Segoe UI", system-ui, sans-serif);
 }
 * { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); background: var(--canvas); }
@@ -110,7 +110,7 @@ th { color: var(--muted); white-space: normal; overflow-wrap: anywhere; word-bre
 .x-axis { display: flex; justify-content: space-between; padding-left: .4rem; color: var(--muted); font-size: .65rem; }
 .portal-footer { display: flex; justify-content: space-between; gap: 1rem; padding: .8rem 1.2rem; color: var(--muted); font-size: .7rem; }
 .cargo-dialog { width: min(58rem, calc(100% - 2rem)); padding: 0; color: var(--ink); border: 0; border-radius: .65rem; background: var(--panel); box-shadow: 0 1.5rem 5rem rgba(15,23,42,.35); }
-.simulator-login-dialog{width:min(31rem,calc(100% - 2rem));padding:0;border:1px solid #e2e8f0;background:#fff;color:#0f172a;box-shadow:0 1.5rem 5rem rgba(15,23,42,.48)}.simulator-login-dialog::backdrop{background:rgba(8,12,22,.76)}.simulator-login-heading{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid #e2e8f0}.simulator-login-heading h2{margin:0;color:#0f172a;font-size:1.55rem}.simulator-login-heading p{margin:.25rem 0 0;color:#64748b;font-size:.78rem}.simulator-login-heading button{align-self:flex-start;width:2.4rem;height:2.4rem;border:0;background:#64748b;color:#fff;font-size:1.6rem}.simulator-login-form{display:grid;gap:.45rem;padding:1.25rem 1.8rem}.simulator-login-form label,.simulator-login-help label{font-size:.76rem;font-weight:700}.simulator-login-form input,.simulator-login-help input{width:100%;padding:.7rem;border:1px solid #cbd5e1}.simulator-login-form button,.simulator-login-help button{justify-self:end;margin-top:.65rem;padding:.65rem 1.5rem;border:0;border-radius:999px;background:#4236b6;color:#fff;font-weight:800}.simulator-login-help{margin:0 1.8rem 1.4rem;padding:1rem;border:1px solid #cbd5e1;font-size:.78rem}.simulator-login-help p{color:#64748b}.simulator-login-help summary{cursor:pointer;color:#dc2626;font-weight:700}.simulator-login-help form{display:grid;gap:.4rem;margin-top:.8rem}
+.simulator-login-dialog{width:min(31rem,calc(100% - 2rem));padding:0;border:1px solid #e2e8f0;background:#fff;color:#0f172a;box-shadow:0 1.5rem 5rem rgba(15,23,42,.48)}.simulator-login-dialog::backdrop{background:rgba(8,12,22,.76)}.simulator-login-heading{display:flex;justify-content:space-between;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid #e2e8f0}.simulator-login-heading h2{margin:0;color:#0f172a;font-size:1.55rem}.simulator-login-heading p{margin:.25rem 0 0;color:#64748b;font-size:.78rem}.simulator-login-heading button{align-self:flex-start;width:2.4rem;height:2.4rem;border:0;background:#64748b;color:#fff;font-size:1.6rem}.simulator-login-form{display:grid;gap:.45rem;padding:1.25rem 1.8rem}.simulator-login-form label,.simulator-login-help label{font-size:.76rem;font-weight:700}.simulator-login-form input,.simulator-login-help input{width:100%;padding:.7rem;border:1px solid #cbd5e1}.simulator-login-form button,.simulator-login-help button{justify-self:end;margin-top:.65rem;padding:.65rem 1.5rem;border:0;border-radius:999px;background:#4236b6;color:#fff}.simulator-login-help{margin:0 1.8rem 1.4rem;padding:1rem;border:1px solid #cbd5e1;font-size:.78rem}.simulator-login-help p{color:#64748b}.simulator-login-help summary{cursor:pointer;color:#dc2626;font-weight:700}.simulator-login-help form{display:grid;gap:.4rem;margin-top:.8rem}
 .cargo-dialog::backdrop { background: rgba(15,23,42,.72); backdrop-filter: blur(2px); }
 .cargo-dialog-form { margin: 0; }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; color: #fff; background: linear-gradient(115deg, var(--primary-dark), var(--primary), var(--teal)); }
@@ -125,7 +125,7 @@ th { color: var(--muted); white-space: normal; overflow-wrap: anywhere; word-bre
 .reference-parts { display: grid; grid-template-columns: auto minmax(6rem,2fr) auto minmax(3.5rem,1fr) auto minmax(3.5rem,1fr); gap: .4rem; align-items: center; color: var(--muted); }
 .dialog-status { min-height: 1.4rem; margin: 0; padding: 0 1.25rem; color: var(--primary-dark); font-size: .82rem; }
 .dialog-actions { display: flex; justify-content: flex-end; gap: .65rem; padding: 1rem 1.25rem; border-top: 1px solid var(--line); background: #f8fafc; }
-.dialog-actions button { padding: .65rem 1rem; border-radius: .35rem; font-weight: 700; }
+.dialog-actions button { padding: .65rem 1rem; border-radius: .35rem; }
 .reset-button { color: var(--ink); border: 1px solid #cbd5e1; background: #fff; }
 .search-button { color: #fff; border: 1px solid var(--primary); background: var(--primary); }
 .boe-dialog { width: min(52rem, calc(100% - 2rem)); }
@@ -151,6 +151,7 @@ th { color: var(--muted); white-space: normal; overflow-wrap: anywhere; word-bre
   .cargo-option, .cargo-reference-option { grid-column: 1; grid-template-columns: 1fr; border: 1px solid var(--line); border-bottom: 0; }
   .cargo-option:last-child { border-bottom: 1px solid var(--line); }
   .boe-search-grid { grid-template-columns: 1fr; }
+  .reference-parts { grid-template-columns: auto minmax(0, 1fr); }
 }
 @media (max-width: 34rem) {
   .portal-header, .portal-header-actions, .portal-footer { align-items: stretch; flex-direction: column; }
@@ -184,7 +185,7 @@ th { color: var(--muted); white-space: normal; overflow-wrap: anywhere; word-bre
 .portal-main textarea:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(90, 63, 192, .14), inset 0 1px 2px rgba(25, 34, 62, .03);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 14%, transparent), inset 0 1px 2px rgba(25, 34, 62, .03);
 }
 .portal-main input[readonly],
 .portal-main textarea[readonly] { color: #64748b; border-color: #cbd5e1; background: #f8fafc; box-shadow: none; }
@@ -262,6 +263,8 @@ a, button, summary { transition: background-color .18s, color .18s, border-color
 th, td { padding: .75rem .4rem; font-size: .75rem; }
 th { font-size: .65rem; font-weight: 600; color: var(--muted); background: #f8fafc; }
 tbody tr:last-child td { border-bottom: 0; }
+/* Rows that contain form fields keep the full grid border on every edge. */
+tbody tr:last-child:has(input, select, textarea) td { border-bottom: 1px solid var(--line); }
 .link-list { padding: 0; list-style: none; }
 .link-list li { padding: .4rem 0; font-size: .78rem; }
 .link-list a { text-decoration: none; display: flex; justify-content: space-between; }
@@ -310,13 +313,28 @@ tbody tr:last-child td { border-bottom: 0; }
   .navigation-open .navigation-scrim { display: block; position: fixed; inset: 0; z-index: 30; border: 0; background: #17213a66; backdrop-filter: blur(2px); }
   .portal-header-actions { align-self: start; }
   .portal-top-nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .5rem; }
-  .shortcut-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .shortcut-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* One readable control scale across simulator pages. Keep headings and captions distinct. */
-.portal-main :is(input, select, textarea, button), .portal-main :is(label, td, th, p, a),
+/* ── Simulator type scale ─────────────────────────────────────────────────────
+   One measure per role on every simulator surface, matched to the UCR
+   bordered-grid reference (approved 2026-10-20). Roles are named by their job —
+   grid label, field text, data cell, tab, action — never by the element alone,
+   so a search result and a form field on different pages cannot drift apart
+   again. Lookup dialogs and the guest login panel render outside
+   <main class="portal-main">, so they are listed alongside it. A page sheet may
+   refine a role it owns; nothing else may set a measure. */
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) { font-size: .85rem; }
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) :is(input, select, textarea) { font-size: .85rem; line-height: 1.45; }
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) table { font-size: .8rem; }
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) table td { font-size: .8rem; }
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) table th { font-size: .68rem; font-weight: 700; }
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) .ucr-view-table td { font-size: .85rem; }
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) .ucr-view-table :is(th, th label) { font-size: .76rem; font-weight: 650; color: #475569; }
+html[data-theme="dark"] :is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) .ucr-view-table th { color: #94a3b8; }
+html[data-theme="dark"] :is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) .ucr-view-table th label { color: #cbd5e1; }
+:is(.portal-main, .cargo-dialog, .code-dialog, .simulator-login-dialog) :is(.boe-tab, .app-tab, .primary-button, .secondary-button, .search-button, .reset-button, .save-button, .ucr-row-action, .document-add-button, .document-delete-button, .boe-list-actions button, .item-panel-actions :is(button, a), .date-range button, .simulator-login-form button, .simulator-login-help button, .dialog-actions button, .cargo-actions :is(button, a)) { font-size: .78rem; font-weight: 600; }
 .portal-sidebar :is(a, button, summary) { font-size: .875rem; }
-.portal-main :is(input, select, textarea) { line-height: 1.45; }
 .portal-main .overline { font-size: .75rem; }
 @media (max-width: 40rem) {
   .portal-header { grid-template-columns: 1fr; }
@@ -357,16 +375,16 @@ tbody tr:last-child td { border-bottom: 0; }
 .theme-switch[aria-pressed="true"] .icon-moon { display: block; }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --ink: #e6ebf5;
-  --muted: #aab4ca;
-  --canvas: #0f172a;
-  --panel: #172033;
-  --line: #2b3950;
-  --nav: #0f172a;
-  --nav-soft: #1b1940;
-  --primary: #9b8cff;
-  --primary-dark: #8373ed;
-  --teal: #bdb3ff;
+  --ink: var(--color-font-default-dark, #e2e8f0);
+  --muted: var(--color-font-subtle-dark, #94a3b8);
+  --canvas: var(--color-base-950, #0a0f1e);
+  --panel: var(--color-base-900, #0f172a);
+  --line: var(--color-base-700, #334155);
+  --nav: var(--color-base-900, #0f172a);
+  --nav-soft: var(--color-primary-950, #1b1940);
+  --primary: var(--color-primary-400, #8a86de);
+  --primary-dark: var(--color-primary-500, var(--color-primary-600, #4236b6));
+  --teal: var(--color-primary-300, #a8aded);
   --warning: #3c321c;
 }
 html[data-theme="dark"] .portal-sidebar { color: #aab4ca; background: #0f172a; border-color: #2b3950; }
@@ -374,11 +392,11 @@ html[data-theme="dark"] .portal-brand { color: #e6ebf5; border-bottom-color: #2b
 html[data-theme="dark"] .portal-brand small { color: #aab4ca; }
 html[data-theme="dark"] .portal-user { border-color: #2b3950; }
 html[data-theme="dark"] .portal-user strong { color: #e6ebf5; }
-html[data-theme="dark"] .portal-user .avatar { color: #bdb3ff; background: #2b2860; }
+html[data-theme="dark"] .portal-user .avatar { color: var(--color-primary-300, #a8aded); background: var(--color-primary-900, #2b2860); }
 html[data-theme="dark"] .portal-user span:last-child { color: #aab4ca; }
 html[data-theme="dark"] .portal-home { color: #aab4ca; }
-html[data-theme="dark"] .portal-home:hover { color: #bdb3ff; background: #1b1940; }
-html[data-theme="dark"] .portal-home.active { color: #bdb3ff; background: #262254; border-left-color: #8a86de; }
+html[data-theme="dark"] .portal-home:hover { color: var(--color-primary-300, #a8aded); background: var(--color-primary-950, #1b1940); }
+html[data-theme="dark"] .portal-home.active { color: var(--color-primary-300, #a8aded); background: var(--color-primary-900, #2b2860); border-left-color: var(--color-primary-400, #8a86de); }
 html[data-theme="dark"] .portal-menu details { border-top-color: #2b3950; }
 html[data-theme="dark"] .portal-menu summary { color: #cbd5e1; }
 html[data-theme="dark"] .portal-menu > details > summary { color: #aab4ca; }
@@ -391,9 +409,9 @@ html[data-theme="dark"] .portal-menu details button { color: #aab4ca; }
 html[data-theme="dark"] .portal-menu a:hover,
 html[data-theme="dark"] .portal-menu details button:hover { color: #e6ebf5; background: #1b1940; }
 html[data-theme="dark"] .portal-menu .sub-active,
-html[data-theme="dark"] .portal-menu .nested-active { color: #bdb3ff !important; background: #262254; box-shadow: inset 3px 0 0 #8a86de; }
+html[data-theme="dark"] .portal-menu .nested-active { color: var(--color-primary-300, #a8aded) !important; background: var(--color-primary-900, #2b2860); box-shadow: inset 3px 0 0 var(--color-primary-400, #8a86de); }
 html[data-theme="dark"] .return-link { color: #aab4ca; background: transparent; border-color: #2b3950; }
-html[data-theme="dark"] .return-link:hover { color: #bdb3ff; border-color: #3d3a7a; background: #1b1940; }
+html[data-theme="dark"] .return-link:hover { color: var(--color-primary-300, #a8aded); border-color: var(--color-primary-800, #302b76); background: var(--color-primary-950, #1b1940); }
 html[data-theme="dark"] .portal-review-note { border-color: #4a3f1d; background: #2a2313; color: #e5c86e; }
 html[data-theme="dark"] .portal-review-note button { background: #2a2313; border-color: #5c4f26; color: #e5c86e; }
 html[data-theme="dark"] .portal-header { color: var(--ink); background: #172033; border-color: var(--line); }
@@ -402,7 +420,7 @@ html[data-theme="dark"] .navigation-enhanced .portal-heading .navigation-toggle 
 html[data-theme="dark"] .portal-top-nav { border-color: var(--line); }
 html[data-theme="dark"] .portal-top-nav a { color: #aab4ca; }
 html[data-theme="dark"] .portal-top-nav a:hover,
-html[data-theme="dark"] .portal-top-nav a[aria-current="page"] { color: #bdb3ff; background: #262254; }
+html[data-theme="dark"] .portal-top-nav a[aria-current="page"] { color: var(--color-primary-300, #a8aded); background: var(--color-primary-900, #2b2860); }
 html[data-theme="dark"] .portal-header-actions button,
 html[data-theme="dark"] .portal-header-actions a { color: #cbd5e1; background: #172033; border-color: #2b3950; }
 html[data-theme="dark"] .tracking-search { color: #cbd5e1; background: #0f172a; border-color: #2b3950; }
@@ -412,12 +430,12 @@ html[data-theme="dark"] .card-heading { border-color: var(--line); }
 html[data-theme="dark"] .shortcut-grid a,
 html[data-theme="dark"] .shortcut-button { color: var(--ink); }
 html[data-theme="dark"] .shortcut-grid a:hover,
-html[data-theme="dark"] .shortcut-button:hover { background: #1b1940; border-color: #3d3a7a; }
-html[data-theme="dark"] .line-icon { color: #bdb3ff; background: #262254; }
+html[data-theme="dark"] .shortcut-button:hover { background: var(--color-primary-950, #1b1940); border-color: var(--color-primary-800, #302b76); }
+html[data-theme="dark"] .line-icon { color: var(--color-primary-300, #a8aded); background: var(--color-primary-900, #2b2860); }
 html[data-theme="dark"] th { background: #172033; }
 html[data-theme="dark"] td { border-color: var(--line); }
 html[data-theme="dark"] .dialog-header { color: var(--ink); background: #172033; border-color: var(--line); }
-html[data-theme="dark"] .dialog-close { color: #bdb3ff; background: #172033; border-color: #475569; }
+html[data-theme="dark"] .dialog-close { color: var(--color-primary-300, #a8aded); background: var(--color-base-900, #0f172a); border-color: var(--color-base-600, #475569); }
 html[data-theme="dark"] .dialog-notice { color: #f2d889; background: #2a2313; }
 html[data-theme="dark"] .theme-switch { background: #2b3950; }
 html[data-theme="dark"] .theme-switch[aria-pressed="true"] { background: var(--primary); }
@@ -440,17 +458,17 @@ html[data-theme="dark"] .portal-main :is(input:not([type="checkbox"]):not([type=
 }
 .portal-main :is(button, input[type="submit"])[disabled] { opacity: .45; cursor: not-allowed; }
 .view-mode-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .22rem .6rem; border: 1px solid #aab4ca; border-radius: 999px; background: #eef0fd; color: var(--primary-dark); font-size: .72rem; font-weight: 750; }
-html[data-theme="dark"] .view-mode-badge { border-color: #64748b; background: #2b3950; color: #bdb3ff; }
+html[data-theme="dark"] .view-mode-badge { border-color: var(--color-base-500, #64748b); background: var(--color-base-700, #334155); color: var(--color-primary-300, #a8aded); }
 
 /* --- Uniform dark-theme form controls across every portal page ----------------
    Editable inputs, selects, and textareas render dark (matching the readonly
    state and the UCR form palette); placeholders stay dimmed. The submitted
    view-mode panels keep their pure-text values. */
 html[data-theme="dark"] .portal-main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="submit"]):not([type="button"]), select, textarea) {
-  background: #262254;
-  color: #eef0fd;
-  border-color: #475569;
-  -webkit-text-fill-color: #eef0fd;
+  background: var(--color-primary-900, #2b2860);
+  color: var(--color-primary-50, #eef0fd);
+  border-color: var(--color-base-600, #475569);
+  -webkit-text-fill-color: var(--color-primary-50, #eef0fd);
 }
 html[data-theme="dark"] .portal-main :is(input, textarea)::placeholder { color: #64748b; opacity: 1; -webkit-text-fill-color: #64748b; }
 html[data-theme="dark"] .portal-main :is(button, input[type="submit"])[disabled] { opacity: .45; }
@@ -496,13 +514,13 @@ html[data-theme="dark"] .cargo-form-grid > input:focus { border-color: #8a86de; 
 .date-range button { border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; font-weight: 600; }
 .date-range button:hover { border-color: #c7cdf7; background: #eef0fd; color: #4236b6; }
 html[data-theme="dark"] .date-range button { border-color: #2b3950; background: #172033; color: #aab4ca; }
-html[data-theme="dark"] .date-range button:hover { border-color: #3d3a7a; background: #1b1940; color: #bdb3ff; }
+html[data-theme="dark"] .date-range button:hover { border-color: var(--color-primary-800, #302b76); background: var(--color-primary-950, #1b1940); color: var(--color-primary-300, #a8aded); }
 .cargo-dialog::backdrop, .code-dialog::backdrop { background: rgba(15, 23, 42, .55); backdrop-filter: blur(2px); }
 .simulator-login-dialog::backdrop { background: rgba(15, 23, 42, .66); }
 .simulator-login-heading button { border-radius: .5rem; background: #f8fafc; color: #475569; font-size: 1.1rem; border: 1px solid #e2e8f0; }
 .simulator-login-form button { border-radius: .5rem; }
 .cargo-panel th { text-transform: uppercase; letter-spacing: .04em; }
-.primary-button, .search-button, .save-button, .ucr-row-action { font-weight: 650; border-radius: .5rem; }
+.primary-button, .search-button, .save-button, .ucr-row-action { border-radius: .5rem; }
 .secondary-button, .reset-button, .document-add-button, .document-delete-button { font-weight: 600; border-radius: .5rem; border-color: #cbd5e1; }
 .secondary-button:hover, .reset-button:hover, .document-delete-button:hover { border-color: #c7cdf7; color: #4236b6; background: #eef0fd; }
 html[data-theme="dark"] .secondary-button, html[data-theme="dark"] .reset-button,
@@ -510,6 +528,5 @@ html[data-theme="dark"] .document-add-button, html[data-theme="dark"] .document-
 
 /* Lookup buttons carry the platform's inline SVG search icon; centre it
    inside the reference grid's compact square buttons. */
-.boe-lookup-btn, .ucr-party-search, .code-search button[type="button"] { display: inline-grid; place-items: center; }
+.boe-lookup-btn, .ucr-party-search { display: inline-grid; place-items: center; }
 .boe-lookup-btn .ui-icon, .ucr-party-search .ui-icon { width: 14px; height: 14px; }
-.code-search button .ui-icon { width: 14px; height: 14px; vertical-align: -2px; }

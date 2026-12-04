@@ -1,0 +1,303 @@
+{% extends "core/base_student.html" %}
+{% load static %}
+
+{% block title %}Settings · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Settings{% endblock %}
+
+{% block content %}
+<div class="cd cd-page cd-settings" role="main" aria-labelledby="account-settings-title">
+<div class="cd-page-body">
+  <header class="cd-page-head">
+    <div>
+      <h1 id="account-settings-title" class="h1">Settings</h1>
+      <p class="muted">Manage your profile, security and preferences. Your name and email appear to instructors and on certificates.</p>
+    </div>
+  </header>
+
+  <section class="card row row--wrap cd-account-id">
+    <span class="avatar cd-account-id__avatar" aria-hidden="true">{{ user.get_full_name|default:user.username|slice:":1"|upper }}</span>
+    <div class="stack" style="gap:8px;min-width:0">
+      <h2 class="h2">{{ user.get_full_name|default:user.username }}</h2>
+      <div class="row row--wrap" style="gap:6px">
+        <span class="pill pill--neutral">Student ID <b>{{ user.student_id|default:"—" }}</b></span>
+        <span class="pill pill--neutral">Username <b>{{ user.get_username }}</b></span>
+        <span class="pill pill--neutral">Role <b>{{ groups|join:", "|default:"Student" }}</b></span>
+        <span class="pill pill--neutral">Member since <b>{{ user.date_joined|date:"j F Y" }}</b></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="cd-settings-layout">
+    <nav class="card card--flush cd-settings-nav" aria-label="Settings sections">
+      <a href="#profile"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-user"></use></svg>Profile</a>
+      <a href="#security"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"></use></svg>Security</a>
+      <a href="#simulator"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-monitor"></use></svg>Simulator access</a>
+      <a href="#certificate"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-award"></use></svg>Certificate</a>
+      <a href="#notifications"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-bell"></use></svg>Notifications</a>
+      <a href="#preferences"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-cog"></use></svg>Preferences</a>
+      <a href="#privacy"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shield"></use></svg>Privacy &amp; data</a>
+    </nav>
+
+    <div class="stack">
+      <section class="card card--pad-lg stack cd-settings-section" id="profile">
+        <div><h2 class="h2">Profile</h2><p class="small muted">Your account details, as your instructors and certificates see them.</p></div>
+        <form method="post" class="cd-field-grid">
+          {% csrf_token %}
+          <div class="cd-field">
+            <label class="label" for="{{ form.first_name.id_for_label }}">First name</label>
+            {{ form.first_name }}
+            {% for error in form.first_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="cd-field">
+            <label class="label" for="{{ form.last_name.id_for_label }}">Last name</label>
+            {{ form.last_name }}
+            {% for error in form.last_name.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="cd-field cd-field--full">
+            <label class="label" for="{{ form.email.id_for_label }}">Email address</label>
+            {{ form.email }}
+            <p class="tiny muted">Used for sign-in alerts, results and certificate delivery.</p>
+            {% for error in form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="cd-field">
+            <label class="label" for="{{ form.phone.id_for_label }}">Phone number</label>
+            {{ form.phone }}
+            {% for error in form.phone.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="cd-field">
+            <label class="label" for="{{ form.organisation.id_for_label }}">Organisation / employer</label>
+            {{ form.organisation }}
+            {% for error in form.organisation.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="cd-field cd-field--full">
+            <label class="label" for="{{ form.certificate_name.id_for_label }}">Name on certificates</label>
+            {{ form.certificate_name }}
+            <p class="tiny muted">Check the spelling: it prints exactly as typed.</p>
+          </div>
+          <div class="cd-field">
+            <label class="label" for="{{ form.country.id_for_label }}">Country</label>
+            {{ form.country }}
+            {% for error in form.country.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="cd-field--full row row--wrap">
+            <button type="submit" class="btn btn--primary">Save changes</button>
+            <button type="reset" class="btn btn--secondary">Discard</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card card--pad-lg stack cd-settings-section" id="security">
+        <div><h2 class="h2">Security</h2><p class="small muted">Your account password opens the learning portal. The training simulator uses a separate credential.</p></div>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div><b>Password</b><small>Changed from the dialog; you stay signed in on this device.</small></div>
+            <button type="button" class="btn btn--secondary" data-open-password-dialog>Change password</button>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Two-step verification</b><small>Ask for a code from your phone when you sign in.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Sign-in alerts</b><small>Email me when a new device signs in.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+        </div>
+        <p class="eyebrow">Active sessions</p>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div><b>This device</b><small>Active now</small></div>
+            <span class="pill pill--success">Current</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--pad-lg stack cd-settings-section" id="simulator">
+        <div><h2 class="h2">Simulator access</h2><p class="small muted">The credential your instructor issued for the practice simulator.</p></div>
+        <div class="stats cd-stats-3">
+          <div><span class="small muted">Status</span><b>{% if credential and credential.is_current %}<span class="pill pill--success">● Active</span>{% elif credential %}<span class="pill pill--warn">● Expired</span>{% else %}<span class="pill pill--neutral">Not issued</span>{% endif %}</b></div>
+          <div><span class="small muted">Valid until</span><b>{% if credential and credential.expires_at %}{{ credential.expires_at|date:"j F Y, H:i" }}{% else %}—{% endif %}</b></div>
+          <div><span class="small muted">Issued by</span><b>{{ issued_by|default:"Your instructor" }}</b></div>
+        </div>
+        <form method="post" action="{% url 'account-settings' %}" data-autosave class="cd-setting-rows">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="save-preferences">
+          <div class="cd-setting-row">
+            <div><b>Expiry reminder</b><small>Warn me before the credential expires.</small></div>
+            {{ preferences_form.expiry_reminder_days }}
+          </div>
+        </form>
+        <div class="row row--wrap">
+          <a class="btn btn--secondary" href="{% url 'account-credential' %}">Credential management →</a>
+          <button type="button" class="btn btn--secondary" disabled>Request extension</button>
+        </div>
+      </section>
+
+      <section class="card card--pad-lg stack cd-settings-section" id="certificate">
+        <div><h2 class="h2">Certificate</h2><p class="small muted">Your completion record and certificate for this programme.</p></div>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div>
+              <b>Status</b>
+              <small>{% if completion and completion.certificate and completion.certificate.status == "issued" %}Issued {{ completion.certificate.issued_at|date:"j F Y" }}{% elif completion %}{{ completion.get_status_display }}{% else %}Complete your practical training to receive your certificate.{% endif %}</small>
+            </div>
+            {% if completion and completion.certificate and completion.certificate.status == "issued" %}
+              <a class="btn btn--primary" href="{% url 'certificate-detail' completion.certificate.pk %}">View certificate</a>
+            {% else %}
+              <span class="pill pill--neutral">{% if completion %}In progress{% else %}Not yet available{% endif %}</span>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--pad-lg stack cd-settings-section" id="notifications">
+        <div><h2 class="h2">Notifications</h2><p class="small muted">Choose what we email you about.</p></div>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div><b>Module reminders</b><small>A nudge when you haven't studied for a while.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Assessment results</b><small>When a module quiz or the final exam is marked.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Instructor messages</b><small>Feedback and announcements from your instructor.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Credential expiry</b><small>Warnings about your simulator access running out.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>New programmes &amp; updates</b><small>Occasional news about new training content.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--pad-lg stack cd-settings-section" id="preferences">
+        <div><h2 class="h2">Preferences</h2><p class="small muted">Make the portal comfortable for you.</p></div>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div><b>Appearance</b><small>Light, dark, or follow your device.</small></div>
+            <div class="cd-seg" role="group" aria-label="Appearance">
+              <button type="button" data-theme-choice="light">Light</button>
+              <button type="button" data-theme-choice="dark">Dark</button>
+              <button type="button" data-theme-choice="system">System</button>
+            </div>
+          </div>
+        </div>
+        <form method="post" action="{% url 'account-settings' %}" data-autosave class="cd-setting-rows">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="save-preferences">
+          <div class="cd-setting-row">
+            <div><b>Language</b></div>
+            {{ preferences_form.language }}
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Time zone</b></div>
+            {{ preferences_form.timezone }}
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Date format</b></div>
+            {{ preferences_form.date_format }}
+          </div>
+        </form>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div><b>Reduce motion</b><small>Turn off animations and transitions.</small></div>
+            <label class="cd-switch"><input type="checkbox" id="reduce-motion"><i></i></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--pad-lg stack cd-settings-section" id="privacy">
+        <div><h2 class="h2">Privacy &amp; data</h2><p class="small muted">Control what instructors see and what we keep.</p></div>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div><b>Show my progress to instructors</b><small>Needed for assessment and certification.</small></div>
+            <label class="cd-switch"><input type="checkbox" checked disabled><i></i></label>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Appear on class leaderboards</b><small>Show your first name and score to classmates.</small></div>
+            <label class="cd-switch"><input type="checkbox" disabled><i></i></label>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Download my data</b><small>A copy of your profile, progress and results.</small></div>
+            <button type="button" class="btn btn--secondary" disabled>Request export</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--pad-lg stack cd-settings-section cd-danger" id="danger">
+        <div><h2 class="h2">Danger zone</h2><p class="small muted">These actions can't be undone.</p></div>
+        <div class="cd-setting-rows">
+          <div class="cd-setting-row">
+            <div><b>Sign out everywhere</b><small>Ends every session except this one.</small></div>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="action" value="sign-out-everywhere">
+              <button type="submit" class="btn cd-btn-danger">Sign out all</button>
+            </form>
+          </div>
+          <div class="cd-setting-row">
+            <div><b>Request account deletion</b><small>Your instructor and the admin team must approve this.</small></div>
+            <button type="button" class="btn cd-btn-danger" disabled>Request deletion</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  {% include "accounts/_password_change_dialog.html" %}
+</div>
+</div>
+
+<script>
+  (function () {
+    var links = [].slice.call(document.querySelectorAll(".cd-settings-nav a"));
+    var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+    if (links.length && sections.length) {
+      var spy = function () {
+        var current = 0;
+        sections.forEach(function (section, index) {
+          if (section.getBoundingClientRect().top <= 160) current = index;
+        });
+        var atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atEnd && window.scrollY > 0) current = sections.length - 1;
+        links.forEach(function (a, index) {
+          a.classList.toggle("is-active", index === current);
+          if (index === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      };
+      window.addEventListener("scroll", spy, { passive: true });
+      window.addEventListener("resize", spy);
+      // Measure once layout has settled; before it, every section reads as at the top.
+      window.addEventListener("load", spy);
+      requestAnimationFrame(spy);
+    }
+    document.querySelectorAll("form[data-autosave]").forEach(function (form) {
+      form.addEventListener("change", function () { form.submit(); });
+    });
+    var motion = document.getElementById("reduce-motion");
+    var motionStyle = null;
+    var applyMotion = function () {
+      if (motion.checked) {
+        motionStyle = motionStyle || document.createElement("style");
+        motionStyle.textContent = "*{transition:none!important;animation:none!important;scroll-behavior:auto!important}";
+        document.head.appendChild(motionStyle);
+      } else if (motionStyle) {
+        motionStyle.remove();
+        motionStyle = null;
+      }
+    };
+    if (motion) {
+      if (localStorage.getItem("icums-reduce-motion") === "1") { motion.checked = true; applyMotion(); }
+      motion.addEventListener("change", function () {
+        localStorage.setItem("icums-reduce-motion", motion.checked ? "1" : "0");
+        applyMotion();
+      });
+    }
+  })();
+</script>
+{% endblock %}

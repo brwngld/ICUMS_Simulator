@@ -1,18 +1,8 @@
 {% extends "core/base_simulator.html" %}
-{% load static %}
+{% comment %} Single Window reference screens (SINGLE_WINDOW_REFERENCE_PAGES) in the approved search-and-list design. {% endcomment %}
 {% block title %}{{ page.title }} · ICUMS Simulator{% endblock %}
-{% block page_css %}
-  <link rel="stylesheet" href="{% static 'css/cargo-page.css' %}?v=20261010-3">
-{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
-<div class="cargo-main">
-<header class="dash-head"><div><p class="dash-eyebrow">Single Window · {{ page.section }}</p><h1>{{ page.title }}</h1></div></header>
-      <div class="cargo-breadcrumb"><a href="{% url 'single-window-workspace' %}">Single Window</a><span>›</span><span>{{ page.section }}</span><span>›</span><strong>{{ page.title }}</strong></div>
-      <div class="cargo-content">
-        <p class="frontend-note">Frontend training screen based on the authorised read-only reference. All displayed records are fictional.</p>
-        <section class="cargo-panel"><div class="cargo-panel-title"><h2>{{ page.panel }}</h2></div><div class="summary-grid">{% for field in page.fields %}<label for="field-{{ forloop.counter }}">{{ field }}</label>{% if field == 'Status' and page.status_options %}<select id="field-{{ forloop.counter }}"><option>-- Select One --</option>{% for option in page.status_options %}<option>{{ option }}</option>{% endfor %}</select>{% elif 'Date' in field %}<div class="date-range"><input id="field-{{ forloop.counter }}" type="date"><span>to</span><input type="date"></div>{% elif field == 'Remarks' %}<textarea id="field-{{ forloop.counter }}" rows="3"></textarea>{% else %}<input id="field-{{ forloop.counter }}" type="text">{% endif %}{% endfor %}</div><div class="cargo-actions"><button class="secondary-button" type="reset">Reset</button><button class="primary-button" type="button">Search</button>{% if page.show_new %}<button class="primary-button" type="button">New</button>{% endif %}</div></section>
-        {% if page.columns %}<section class="cargo-panel"><div class="cargo-panel-title"><h2>{{ page.title }} Records</h2><button class="secondary-button" type="button">Export practice list</button></div><div class="table-scroll"><table class="cargo-table"><thead><tr>{% for column in page.columns %}<th>{{ column }}</th>{% endfor %}</tr></thead><tbody><tr><td colspan="{{ page.columns|length }}">No fictional practice records yet.</td></tr></tbody></table></div><div class="pagination-row"><span>Total: 0</span><span>Page 1 / 1 · 10 per page</span></div></section>{% endif %}
-      </div>
-</div>
-</div>
+{% include "scenarios/_cd_search_list.html" with search_title=page.panel fields=page.fields status_options=page.status_options show_new=page.show_new list_title=page.title columns=page.columns %}
 {% endblock %}

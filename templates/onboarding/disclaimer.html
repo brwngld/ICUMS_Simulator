@@ -1,18 +1,21 @@
 {% extends "core/base_student.html" %}
 
 {% block title %}Simulator notice · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Simulator notice{% endblock %}
 
 {% block content %}
-  <div class="dash">
-    <section class="dash-panel">
-      <p class="dash-eyebrow">Required acknowledgement</p>
-      <h1 id="notice-heading" style="margin: 0 0 .75rem; font-size: 1.3rem; font-weight: 700;">{{ disclaimer.title }}</h1>
-      <div class="dash-copy" style="line-height: 1.6; font-size: .85rem;">{{ disclaimer.body|linebreaks }}</div>
-      <form method="post" class="dash-form">
-        {% csrf_token %}
-        <label><input type="checkbox" name="accept" value="yes" required> I understand that this is a training simulator and not the official ICUMS system.</label>
-        <button class="primary-button" type="submit">Accept and continue</button>
-      </form>
-    </section>
-  </div>
+<div class="cd cd-page">
+<main class="cd-page-body">
+  <section class="card card--pad-lg stack" style="max-width:760px" aria-labelledby="notice-heading">
+    <p class="eyebrow eyebrow--brand">Required acknowledgement</p>
+    <h1 id="notice-heading" class="h1">{{ disclaimer.title }}</h1>
+    <div class="cd-prose muted">{{ disclaimer.body|linebreaks }}</div>
+    <form method="post" class="stack">
+      {% csrf_token %}
+      <label class="cd-check"><input class="checkbox-input" type="checkbox" name="accept" value="yes" required> I understand that this is a training simulator and not the official ICUMS system.</label>
+      <div><button class="btn btn--primary" type="submit">Accept and continue</button></div>
+    </form>
+  </section>
+</main>
+</div>
 {% endblock %}

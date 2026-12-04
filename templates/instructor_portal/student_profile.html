@@ -1,0 +1,22 @@
+{% extends "core/base_student.html" %}
+{% block title %}{{ student }} · Students{% endblock %}
+{% block workspace_name %}{{ student }}{% endblock %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Student record</p><h1 class="h1">{{ student }}</h1><p class="muted">{{ student.email }} · {{ student.student_id|default:"Student ID not assigned" }}</p></div><a class="btn btn--secondary" href="{% url 'instructor-student-list' %}">Back to students</a></header>
+  <section class="card card--flush" aria-labelledby="enrolments-h">
+    <div class="stack" style="gap:2px;padding:16px 20px;border-bottom:1px solid var(--line)"><h2 id="enrolments-h" class="h2">Programme enrolments</h2><p class="small muted">Unenrolling preserves the student's training history.</p></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th scope="col">Programme</th><th scope="col">Version</th><th scope="col">Status</th><th scope="col">Enrolled</th><th scope="col">Progress</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+        <tbody>
+          {% for enrolment in enrolments %}<tr><td><strong>{{ enrolment.programme_version.programme.name }}</strong></td><td>v{{ enrolment.programme_version.version }}</td><td><span class="pill {% if enrolment.status == 'active' %}pill--success{% elif enrolment.status == 'withdrawn' %}pill--warn{% else %}pill--neutral{% endif %}">{{ enrolment.get_status_display }}</span></td><td>{{ enrolment.enrolled_at|date:"j M Y, H:i" }}</td><td class="small">{{ enrolment.lesson_progress.count }} lessons<br>{{ enrolment.theory_attempts.count }} assessment attempts<br>{{ enrolment.scenario_attempts.count }} practical attempts</td><td style="text-align:right"><div class="stack" style="gap:6px;align-items:flex-end"><a class="cd-card-link" style="font-weight:600" href="{% url 'instructor-student-detail' enrolment.pk %}">Training details</a>{% if enrolment.status == 'active' %}<form method="post" action="{% url 'instructor-enrolment-withdraw' enrolment.pk %}" onsubmit="return confirm('Unenrol this student from this programme? Their training history will be preserved.');">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">Unenrol</button></form>{% endif %}</div></td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</div>
+{% endblock %}

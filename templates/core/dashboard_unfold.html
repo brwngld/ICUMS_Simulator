@@ -1,103 +1,137 @@
 {% extends "core/base_student.html" %}
-{% load static %}
+
+{% comment %}
+Student dashboard — the approved design, design/prototype/student-dashboard.html,
+on real data. The programme switcher sits in the header
+(templates/unfold/helpers/welcomemsg.html, header_switcher).
+{% endcomment %}
 
 {% block title %}Dashboard · ICUMS Simulator{% endblock %}
+{% block workspace_name %}Dashboard{% endblock %}
 
 {% block content %}
-  <div class="dash">
-    <div class="dash-notice">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</div>
-
-    <header class="dash-head">
-      <div>
-        <h1>Welcome, {{ user.get_full_name|default:user.username }}.</h1>
-        <p>Your learning workspace, at a glance.</p>
-      </div>
-    </header>
-
-    {% if enrolment %}
-      <div class="dash-cards">
-        <section class="dash-card">
-          <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="menu_book" %}</span>
-          <span class="dash-card-label">Published modules</span>
-          <strong class="dash-card-value">{{ module_summaries|length }}</strong>
-          <small class="dash-card-sub">{{ enrolment.programme_version.programme.name }}</small>
-        </section>
-        <section class="dash-card">
-          <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="layers" %}</span>
-          <span class="dash-card-label">Practical training</span>
-          <strong class="dash-card-value">{% if programme_progress.orientation_completed_at %}Unlocked{% else %}Preparing{% endif %}</strong>
-          <small class="dash-card-sub">Simulator orientation</small>
-        </section>
-        <section class="dash-card">
-          <span class="dash-card-icon" aria-hidden="true">{% include "components/icon.html" with name="award" %}</span>
-          <span class="dash-card-label">Training record</span>
-          <strong class="dash-card-value">{% if completion_record %}{{ completion_record.get_status_display }}{% else %}In progress{% endif %}</strong>
-          <small class="dash-card-sub">Competency record</small>
-        </section>
-      </div>
-
-      <section class="dash-panel">
-        <div class="dash-panel-head">
-          <div><h2>Your learning modules</h2><p>A clear path from fundamentals to practice.</p></div>
-          <a href="{% url 'roadmap' %}">View roadmap →</a>
-        </div>
-        <ul class="dash-bars">
-          {% for item in module_summaries %}
-            <li>
-              <span class="dash-bar-label">{{ item.module.title }}</span>
-              <span class="dash-bar-track"><span class="dash-bar-fill" style="width: {{ item.percentage }}%"></span></span>
-              <strong class="dash-bar-value">{{ item.percentage }}%</strong>
-            </li>
-          {% empty %}
-            <li class="dash-empty">Your programme has no published modules yet.</li>
-          {% endfor %}
-        </ul>
-      </section>
-    {% endif %}
-
-    <section class="dash-panel">
-      <div class="dash-panel-head">
-        <div><h2>Your path to confidence</h2><p>Training stages</p></div>
-      </div>
-      <ol class="dash-steps">
-        <li><strong>Learn the essentials</strong><small>Work through lessons and knowledge checks.</small></li>
-        <li><strong>Practise the workflow</strong><small>Explore fictional scenarios in the simulator.</small></li>
-        <li><strong>Demonstrate your skills</strong><small>Complete assessments and earn your training record.</small></li>
-      </ol>
-    </section>
-
-    <section class="dash-panel">
-      <div class="dash-panel-head">
-        <div><h2>Account access</h2><p>Roles and simulator access</p></div>
-      </div>
-      {% if role_names %}
-        <ul class="dash-legend">
-          {% for role_name in role_names %}<li><i class="dash-dot" aria-hidden="true"></i>{{ role_name }}</li>{% endfor %}
-        </ul>
+<div class="cd cd-page cd-dashboard">
+<main class="page" style="max-width:none;margin:0;padding:0">
+{% if enrolment %}
+  <section class="card card--pad-lg hero" aria-labelledby="next-h">
+    <div class="hero__body stack">
+      <p class="muted">{{ greeting }}{% if primary_action %} Here's your next step.{% endif %}</p>
+      {% if lesson_now %}
+        <h1 id="next-h" class="h1">Lesson {{ lesson_now.number }} — {{ lesson_now.lesson.title }}</h1>
+        <p class="small muted">{% if current_course %}{{ current_course.title }} · {% endif %}Module {{ current_module_card.module.order }}: {{ current_module_card.module.title }}{% if lesson_now.minutes %} · about {{ lesson_now.minutes }} min left{% endif %}</p>
+      {% elif primary_action %}
+        <h1 id="next-h" class="h1">{{ primary_action.title }}</h1>
+        <p class="small muted">{{ primary_action.eyebrow }}</p>
       {% else %}
-        <p class="dash-empty">No training role has been assigned yet. Contact an administrator.</p>
+        <h1 id="next-h" class="h1">{{ enrolment.programme_version.programme.name }}</h1>
       {% endif %}
-      {% if user.is_staff %}<p class="dash-empty"><a href="{% url 'admin:index' %}">Open administration</a></p>{% endif %}
+      {% if current_module_card %}
+        <div class="progress-row" style="max-width:520px"><div class="progress" role="progressbar" aria-label="Module progress" aria-valuenow="{{ current_module_card.percentage }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ current_module_card.percentage }}%"></span></div><span class="val">{{ current_module_card.percentage }}%</span></div>
+      {% endif %}
+      <div class="row row--wrap">
+        {% if primary_action %}<a class="btn btn--primary btn--lg" href="{{ primary_action.url }}">{% if lesson_now.status == "in_progress" %}Resume lesson{% elif lesson_now %}Start lesson{% else %}{{ primary_action.label }}{% endif %}</a>{% endif %}
+        {% if current_module_card %}<a class="btn btn--quiet" href="{{ current_module_card.url }}">View Module {{ current_module_card.module.order }}</a>{% endif %}
+      </div>
+    </div>
+    <div class="hero__ring">
+      <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="{{ enrolment.programme_version.programme.name }} programme {{ module_completion_percentage }} percent complete">
+        <circle cx="66" cy="66" r="56" fill="none" stroke="#E2E8F0" stroke-width="12"></circle>
+        <circle cx="66" cy="66" r="56" fill="none" stroke="#4338CA" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ ring_dash }}" transform="rotate(-90 66 66)"></circle>
+        <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0F172A">{{ module_completion_percentage }}%</text>
+        <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#475569">programme</text>
+      </svg>
+      <span><strong>{{ enrolment.programme_version.programme.name }}</strong><br><span class="small muted">{{ completed_modules }} of {{ total_modules }} modules · {{ assessments_passed }} assessment{{ assessments_passed|pluralize }} passed</span></span>
+    </div>
+  </section>
+
+  <section class="milestones" aria-label="Milestones">
+    <div class="milestone"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-check"></use></svg></span><span><strong>{{ finished_this_week }} lesson{{ finished_this_week|pluralize }} finished this week</strong><br><span class="small muted">{% if current_module_card %}Keep going — Module {{ current_module_card.module.order }} is {{ current_module_card.percentage }}% done.{% else %}Keep going.{% endif %}</span></span></div>
+    {% if current_module_card.assessment %}
+      <div class="milestone"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-checksq"></use></svg></span><span><strong>Module {{ current_module_card.module.order }} assessment</strong><br><span class="small muted">{% if lessons_left %}{{ lessons_left }} lesson{{ lessons_left|pluralize }} away · {% endif %}{{ question_count }} question{{ question_count|pluralize }}</span></span></div>
+    {% endif %}
+    <div class="milestone"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-award"></use></svg></span><span><strong>{% if course_feature and cards_heading == "Your courses" %}{{ course_feature.title }} complete{% else %}Programme complete{% endif %}</strong><br><span class="small muted">{% if modules_left %}{{ modules_left }} module{{ modules_left|pluralize }} to go{% else %}Every module passed{% endif %}</span></span></div>
+  </section>
+
+  <div class="split split--main-aside">
+    <section class="stack" aria-labelledby="courses-h">
+      {% if course_cards %}
+        <div class="row row--between"><h2 id="courses-h" class="h2">{{ cards_heading }}</h2><a class="small" style="font-weight:600;text-decoration:none" href="{{ roadmap_url }}">Full roadmap</a></div>
+        {% if course_feature %}
+          <article class="card card--hl course-feature">
+            <span class="num-badge num-badge--brand">{{ course_feature.number }}</span>
+            <div class="course-feature__body stack" style="gap:6px">
+              <h3 class="h3">{{ course_feature.title }}</h3>
+              <span class="small muted">{{ course_feature.feature_meta }}</span>
+              <div class="progress-row"><div class="progress" role="progressbar" aria-label="{{ course_feature.title }} progress" aria-valuenow="{{ course_feature.percentage }}" aria-valuemin="0" aria-valuemax="100"><span style="width:{{ course_feature.percentage }}%"></span></div><span class="val">{{ course_feature.percentage }}%</span></div>
+            </div>
+            <a class="btn btn--primary" href="{{ course_feature.url }}">Continue<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a>
+          </article>
+        {% endif %}
+        {% if course_others %}
+          <div class="courses-grid">
+            {% for card in course_others %}
+              <article class="card course-card"><span class="num-badge">{{ card.number }}</span><h3 class="h3">{{ card.title }}</h3><span class="small muted">{{ card.meta }}</span><div class="progress-row"><div class="progress progress--thin"><span style="width:{{ card.percentage }}%"></span></div><span class="small muted">{{ card.percentage }}%</span></div>{% if not card.locked %}<a class="btn btn--secondary" href="{{ card.url }}">{% if card.completed %}Review{% elif card.percentage %}Continue{% elif cards_heading == "Your courses" %}Start course{% else %}Start module{% endif %}<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></a>{% endif %}</article>
+            {% endfor %}
+          </div>
+          <ul class="list-plain course-list">
+            {% for card in course_others %}
+              <li>{% if card.locked %}<span class="cd-module-row">{% else %}<a href="{{ card.url }}">{% endif %}<span class="num-badge">{{ card.number }}</span><span style="flex:1;min-width:0"><strong class="small">{{ card.title }}</strong><br><span class="tiny muted">{{ card.meta }}</span></span>{% if card.locked %}</span>{% else %}<svg class="icon icon--sm c-subtle"><use href="#i-chevright"></use></svg></a>{% endif %}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endif %}
     </section>
 
-    {% if user.student_id %}
-      <section class="dash-panel">
-        <div class="dash-panel-head">
-          <div><h2>Simulator access</h2><p>ICUMS user details</p></div>
-        </div>
-        <table class="dash-table">
-          <tbody>
-            <tr><th>Student ID</th><td><strong>{{ user.student_id }}</strong></td></tr>
-            {% if simulator_credential and simulator_credential.issued_at %}
-              <tr><th>Expires</th><td>{{ simulator_credential.expires_at|date:"j F Y, H:i" }}</td></tr>
-              <tr><th>Status</th><td>{% if simulator_credential.is_current %}<span class="dash-pill is-ok">Active</span>{% else %}<span class="dash-pill is-warn">Expired — request a reset</span>{% endif %}</td></tr>
-            {% else %}
-              <tr><th>Status</th><td>Waiting for an instructor or administrator to issue simulator access.</td></tr>
+    <aside class="split split--tablet-2" aria-label="This module and your journey">
+      {% if current_module_card and lesson_path %}
+        <section class="card stack" aria-labelledby="module-h">
+          <div class="stack" style="gap:4px">
+            <p class="eyebrow eyebrow--brand">Module {{ current_module_card.module.order }} · lesson path</p>
+            <h2 id="module-h" class="h3" style="font-weight:700">{{ current_module_card.module.title }}</h2>
+            <div class="progress-row"><div class="progress progress--thin progress--success" role="progressbar" aria-label="Module {{ current_module_card.module.order }} progress" aria-valuenow="{{ lessons_done }}" aria-valuemin="0" aria-valuemax="{{ lesson_path|length }}"><span style="width:{{ current_module_card.percentage }}%"></span></div><span class="tiny muted" style="font-weight:600">{{ lessons_done }} of {{ lesson_path|length }} done</span></div>
+          </div>
+          <ol class="path">
+            {% if done_line_height %}<span class="path__done-line" style="height:{{ done_line_height }}px" aria-hidden="true"></span>{% endif %}
+            {% for card in lesson_path %}
+              {% if card.lesson.pk == lesson_now.lesson.pk %}
+                <li class="path__item" style="align-items:flex-start;margin:4px 0">
+                  <span class="path__node path__node--now" aria-hidden="true"></span>
+                  <div class="path__now" aria-current="step">
+                    <b class="tiny c-brand">{{ card.number }} · {% if card.status == "in_progress" %}In progress{% else %}Next{% endif %}</b>
+                    <span class="h3" style="font-size:14px">{{ card.lesson.title }}</span>
+                    <a class="btn btn--primary" style="align-self:flex-start;min-height:36px;padding:0 14px;font-size:13px" href="{{ card.url }}">{% if card.status == "in_progress" %}Resume{% else %}Start{% endif %}</a>
+                  </div>
+                </li>
+              {% elif card.status == "completed" %}
+                <li><a class="path__item" href="{{ card.url }}"><span class="path__node path__node--done"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span class="path__meta"><b class="c-success">{{ card.number }} · Done</b><span>{{ card.lesson.title }}</span></span></a></li>
+              {% else %}
+                <li><a class="path__item" href="{{ card.url }}"><span class="path__node path__node--todo">{{ card.number }}</span><span class="path__meta">{% if card.up_next %}<b class="c-subtle">Up next</b>{% endif %}<span>{{ card.lesson.title }}</span></span></a></li>
+              {% endif %}
+            {% endfor %}
+            {% if current_module_card.assessment %}
+              <li>{% if current_module_card.assessment_state != "locked" %}<a class="path__item" href="{{ current_module_card.assessment_url }}">{% else %}<span class="path__item">{% endif %}<span class="path__node path__node--test"><svg class="icon icon--sm"><use href="#i-checksq"></use></svg></span><span class="path__meta"><b class="c-warn">Assessment · {{ question_count }} question{{ question_count|pluralize }}</b><span style="font-weight:600;color:var(--ink)">{{ current_module_card.assessment.title }}</span></span>{% if current_module_card.assessment_state != "locked" %}</a>{% else %}</span>{% endif %}</li>
             {% endif %}
-          </tbody>
-        </table>
-        <p style="margin: .75rem 0 0;"><a href="{% url 'simulator-portal' %}">Open simulator login →</a></p>
+          </ol>
+        </section>
+      {% endif %}
+
+      <section class="card stack" aria-labelledby="journey-h">
+        <h2 id="journey-h" class="eyebrow">Training journey</h2>
+        <ol class="list-plain journey">
+          <li><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-book"></use></svg></span><span><strong class="small c-brand">Learn</strong><br><span class="tiny muted">Theory and assessments</span></span></li>
+          <li><span class="tile-icon tile-icon--sim"><svg class="icon"><use href="#i-monitor"></use></svg></span><span><strong class="small" style="color:var(--sim-700)">Practise</strong><br><span class="tiny muted">Guided simulator training</span></span></li>
+          <li><span class="tile-icon tile-icon--rose"><svg class="icon"><use href="#i-award"></use></svg></span><span><strong class="small" style="color:var(--rose-700)">Demonstrate</strong><br><span class="tiny muted">Competency evaluation</span></span></li>
+        </ol>
       </section>
-    {% endif %}
+    </aside>
   </div>
+{% else %}
+  <section class="card card--pad-lg stack" aria-labelledby="next-h">
+    <p class="muted">{{ greeting }}</p>
+    <h1 id="next-h" class="h1">You're not enrolled on a programme yet</h1>
+    <p class="small muted">Your instructor will enrol you. Your programmes appear here as soon as they do.</p>
+  </section>
+{% endif %}
+</main>
+</div>
 {% endblock %}

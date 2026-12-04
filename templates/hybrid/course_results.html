@@ -1,0 +1,66 @@
+{% extends "core/base_student.html" %}
+{% block title %}Learner results · {{ course.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory &amp; Practical builder{% endblock %}
+
+{% comment %}
+Learner results for a course's module and course finals (2026-12-03).
+Learners who used every try of a final wait at the top for review; the
+rest follow, most recent first. Each row opens the learner's review page.
+{% endcomment %}
+
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-course-edit' course.pk %}">← {{ course.title }}</a></nav>
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">Course · {{ course.title }}</p>
+      <h1 class="h1">Learner results</h1>
+      <p class="muted" style="margin:0">How learners did in the module and course finals. Open a learner to see each try.</p>
+    </div>
+  </header>
+
+  <section class="card stack" aria-labelledby="waiting-h">
+    <div class="row row--between" style="gap:10px"><h2 class="h3" id="waiting-h">Waiting for your review</h2>{% if waiting %}<span class="pill pill--warn">{{ waiting|length }}</span>{% endif %}</div>
+    {% if waiting %}
+      <p class="small muted" style="margin:0">These learners used every try. Review their work, then give another try when you're ready.</p>
+      <ul class="tp-versions">
+        {% for row in waiting %}
+          <li class="tp-lesson">
+            <span class="tp-type tp-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></span>
+            <span class="tp-course__body">
+              <a class="tp-course__link" href="{% url 'hybrid-final-review' row.final.pk row.enrolment.pk %}">{{ row.learner }}</a>
+              <small>{{ row.label }} · {{ row.tries }} tr{{ row.tries|pluralize:"y,ies" }} · best {{ row.best }}% · last {{ row.latest|date:"j M, H:i" }}</small>
+            </span>
+            <span class="tp-course__side"><span class="pill pill--warn">Review</span><svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg></span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="small muted" style="margin:0">No one is waiting. Learners appear here when they use every try of the course final.</p>
+    {% endif %}
+  </section>
+
+  <section class="card stack" aria-labelledby="all-h">
+    <h2 class="h3" id="all-h">All final results</h2>
+    {% if others %}
+      <ul class="tp-versions">
+        {% for row in others %}
+          <li class="tp-lesson">
+            <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-user"></use></svg></span>
+            <span class="tp-course__body">
+              <a class="tp-course__link" href="{% url 'hybrid-final-review' row.final.pk row.enrolment.pk %}">{{ row.learner }}</a>
+              <small>{{ row.label }} · {{ row.tries }} tr{{ row.tries|pluralize:"y,ies" }} · last {{ row.latest|date:"j M, H:i" }}</small>
+            </span>
+            <span class="tp-course__side"><span class="pill {% if row.passed %}pill--success{% else %}pill--neutral{% endif %}">{% if row.passed %}Passed · {{ row.best }}%{% else %}Not passed yet · best {{ row.best }}%{% endif %}</span></span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% elif not waiting %}
+      <p class="small muted" style="margin:0">No learner has taken a final yet.</p>
+    {% else %}
+      <p class="small muted" style="margin:0">No other results yet.</p>
+    {% endif %}
+  </section>
+</main>
+</div>
+{% endblock %}

@@ -286,7 +286,7 @@ def render(**overrides):
 def test_tax_panel_renders_sections_and_red_note():
     html = render()
     assert "* From this tab, you can calculate the tax amount on the BOE declaration before customs verification starts." in html
-    assert 'class="required-note"' in html
+    assert 'class="small c-error"' in html  # the red note
     for heading in ("Total Payable Tax", "Total Customs Value", "Calculation of Duties/Taxes", "Item"):
         assert heading in html, f"missing section heading: {heading}"
     assert "<section" not in html  # inner content only — no page scaffold
@@ -327,7 +327,7 @@ def test_tax_panel_renders_18_declaration_rows_with_zero_amounts():
 def test_tax_panel_compute_button_and_post_url():
     html = render()
     assert 'id="tax-compute"' in html
-    assert "secondary-button" in html
+    assert "btn btn--secondary" in html
     assert "Compute Tax" in html
     from django.urls import reverse
     assert reverse("boe-compute-tax", args=[42]) in html

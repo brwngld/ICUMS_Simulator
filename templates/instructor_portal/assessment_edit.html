@@ -1,39 +1,47 @@
-{% extends "core/base_student.html" %}
-
-{% block title %}{{ assessment.title }} · ICUMS Simulator{% endblock %}
-{% block workspace_name %}Assessment{% endblock %}
+{% extends "core/base_student.html" %}{% load static %}
+{% block title %}{{ assessment.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Assessment{% endblock %}
 {% block content %}
-<div class="dash">
-<header class="dash-head"><div><p class="dash-eyebrow">Draft course · {{ assessment.get_assessment_type_display }}</p><h1>{{ assessment.title }}</h1><p>Students pass by scoring at least {{ assessment.pass_percentage }}%.{{ assessment.module.title|yesno:" This assessment completes its module once passed,| Passing this examination unlocks simulator orientation and practical training," }}</p></div>
-<div class="form-actions"><a class="dash-secondary" href="{% url 'assessment-preview' assessment.pk %}">Preview</a><a class="dash-secondary" href="{% url 'course-builder-detail' assessment.programme_version_id %}">Back to outline</a></div></header>
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Draft course · {{ assessment.get_assessment_type_display }}</p><h1 class="h1">{% if assessment.module %}Module Assessment{% else %}Final Theory Assessment{% endif %}</h1><p class="muted">Configure the real assessment settings, questions, correct answers and explanatory feedback.</p></div><div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'assessment-preview' assessment.pk %}">Learner Preview</a><a class="btn btn--secondary" href="{% url 'course-builder-detail' assessment.programme_version_id %}">Back to course</a></div></header>
+  <ol class="cd-build-steps" aria-label="Build steps"><li><span class="pill pill--success">1 Create course</span></li><li><span class="pill pill--success">2 Add modules</span></li><li><span class="pill {% if assessment.programme_version.modules.first.lessons.exists %}pill--success{% else %}pill--neutral{% endif %}">3 Create lessons</span></li><li><span class="pill pill--neutral">4 Add sections</span></li><li><span class="pill pill--brand">5 Configure assessment</span></li><li><span class="pill pill--neutral">6 Review and publish</span></li></ol>
+  <section class="card card--flush">
+    <nav class="tabs cd-assessment-tabs" role="tablist" aria-label="Assessment editor sections" data-authoring-tabs><button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="settings"><span class="num-badge">1</span>Settings</button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="questions" tabindex="-1"><span class="num-badge">2</span>Questions <span class="pill pill--neutral cd-tab-count">{{ questions|length }}</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="review" tabindex="-1"><span class="num-badge">3</span>Review</button></nav>
+  </section>
 
-<section class="dash-panel form-section">
-  <h2>Settings</h2>
-  <form method="post" class="dash-form">{% csrf_token %}
-    {{ form.title.as_field_group }}
-    <div class="form-columns"><div>{{ form.pass_percentage.as_field_group }}</div><div>{{ form.maximum_attempts.as_field_group }}</div></div>
-    {{ form.randomize_questions.as_field_group }}
-    <div class="dash-actions"><button class="dash-primary" type="submit">Save settings</button></div>
-  </form>
-</section>
-
-<section class="dash-panel form-section">
-  <div class="dash-panel-head"><div><h2>Questions</h2><p>{{ questions|length }} question{{ questions|length|pluralize }} · each learner answer is scored out of the question's points</p></div>
-  <a class="dash-primary" href="{% url 'assessment-question-add' assessment.pk %}">Add a question</a></div>
-  {% for item in questions %}
-  <article class="review-lesson">
-    <div><span class="dash-pill is-info">Question {{ forloop.counter }} · {{ item.question_version.points }} point{{ item.question_version.points|pluralize }}</span></div>
-    <p><strong>{{ item.question_version.prompt }}</strong></p>
-    <p class="dash-muted">{{ item.question_version.explanation|default:"No explanation yet." }}</p>
-    <ul class="dash-lesson-list">
-      {% for option in item.question_version.options.all %}<li{% if option.is_correct %} aria-current="step"{% endif %}>{{ option.label }}{% if option.is_correct %} — correct{% endif %}</li>{% endfor %}
-    </ul>
-    <div class="dash-action-list">
-      <a class="dash-secondary" href="{% url 'assessment-question-edit' assessment.pk item.question_version.pk %}">Edit question</a>
-      <form method="post" action="{% url 'assessment-question-delete' assessment.pk item.question_version.pk %}">{% csrf_token %}<button class="dash-secondary" type="submit">Remove question</button></form>
+  <section data-authoring-panel="settings">
+    <div class="split split--main-aside">
+      <form method="post" class="card stack cd-fields">{% csrf_token %}
+        <div class="cd-card-head"><div><h2 class="h2">Assessment settings</h2><p class="small muted">The learner assessment is untimed. Attempt limits and pass mark come from these saved values.</p></div><span class="pill pill--neutral">Draft</span></div>
+        {{ form.title.as_field_group }}
+        <div class="cd-fields-grid"><div class="cd-fields">{{ form.pass_percentage.as_field_group }}</div><div class="cd-fields">{{ form.maximum_attempts.as_field_group }}</div></div>
+        {{ form.randomize_questions.as_field_group }}
+        <div class="cd-form-actions"><button class="btn btn--primary" type="submit">Save settings</button></div>
+      </form>
+      <aside class="card stack"><h2 class="h3">Current policy</h2><dl class="cd-dl small"><dt>Pass mark</dt><dd>{{ assessment.pass_percentage|floatformat:0 }}%</dd><dt>Time limit</dt><dd>Untimed</dd><dt>Maximum attempts</dt><dd>{{ assessment.maximum_attempts|default:"Unlimited" }}</dd><dt>Question order</dt><dd>{% if assessment.randomize_questions %}Shuffled{% else %}Authored order{% endif %}</dd></dl></aside>
     </div>
-  </article>
-  {% empty %}<p class="dash-empty">No questions yet. Publishing requires at least one question.</p>{% endfor %}
-</section>
+  </section>
+
+  <section class="stack" data-authoring-panel="questions" hidden>
+    <div class="row row--between row--wrap" style="gap:10px"><div class="stack" style="gap:2px"><h2 class="h2">Assessment questions</h2><p class="small muted">{{ questions|length }} configured question{{ questions|length|pluralize }}. Practice questions remain separate from formal scoring.</p></div><a class="btn btn--primary" href="{% url 'assessment-question-add' assessment.pk %}">+ Add question</a></div>
+    {% for item in questions %}
+    <article class="card stack cd-assessment-question" style="gap:12px">
+      <div class="row row--between row--wrap" style="gap:12px;align-items:flex-start">
+        <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:6px;min-width:0"><h3 class="h3">{{ item.question_version.prompt }}</h3><div class="row row--wrap" style="gap:6px"><span class="pill pill--neutral">{{ item.question_version.points }} point{{ item.question_version.points|pluralize }}</span><span class="pill pill--neutral">{{ item.question_version.options.count }} answers</span>{% if item.question_version.explanation %}<span class="pill pill--brand">Feedback included</span>{% endif %}</div></div></div>
+        <div class="cd-row-actions"><a class="btn btn--secondary btn--sm" href="{% url 'assessment-question-edit' assessment.pk item.question_version.pk %}">Edit</a><form method="post" action="{% url 'assessment-question-delete' assessment.pk item.question_version.pk %}">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Remove</button></form></div>
+      </div>
+      <div class="cd-parts">{% for option in item.question_version.options.all %}<div class="cd-option{% if option.is_correct %} is-correct{% endif %}"><span class="num-badge{% if option.is_correct %} num-badge--brand{% endif %}">{% if option.is_correct %}✓{% else %}{{ forloop.counter }}{% endif %}</span><span>{{ option.label }}</span>{% if option.is_correct %}<strong class="small c-success">Correct answer</strong>{% endif %}</div>{% endfor %}</div>
+      {% if item.question_version.explanation %}<p class="small muted"><strong>Feedback:</strong> {{ item.question_version.explanation }}</p>{% endif %}
+    </article>
+    {% empty %}<section class="card cd-empty"><p class="muted">No questions yet. Publishing requires at least one valid question.</p></section>{% endfor %}
+  </section>
+
+  <section class="card stack" data-authoring-panel="review" hidden>
+    <div class="cd-card-head"><div><h2 class="h2">Assessment review</h2><p class="small muted">Resolve missing content before publishing the parent course.</p></div><span class="pill {% if questions %}pill--success{% else %}pill--warn{% endif %}">{% if questions %}Ready to preview{% else %}Needs questions{% endif %}</span></div>
+    <dl class="cd-dl small"><dt>Assessment title</dt><dd>{{ assessment.title }}</dd><dt>Questions</dt><dd>{{ questions|length }}</dd><dt>Pass mark</dt><dd>{{ assessment.pass_percentage|floatformat:0 }}%</dd><dt>Attempts</dt><dd>{{ assessment.maximum_attempts|default:"Unlimited" }}</dd><dt>Time policy</dt><dd>Untimed</dd></dl>
+    <div><a class="btn btn--primary" href="{% url 'assessment-preview' assessment.pk %}">Preview assessment</a></div>
+  </section>
+</main>
 </div>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
 {% endblock %}

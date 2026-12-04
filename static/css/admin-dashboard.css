@@ -9,11 +9,14 @@
   --d-ring: #e2e8f0;
   --d-row-hover: #f1f5f9;
   --d-shadow: 0 12px 26px #1014261a;
-  --d-accent: #5145cd;
-  --d-accent-border: #c7cdf7;
+  --d-accent: var(--color-primary-600, #4236b6);
+  --d-accent-border: var(--color-primary-200, #c7cdf7);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 html.dark .dash,
 html[data-theme="dark"] .dash {
@@ -23,8 +26,8 @@ html[data-theme="dark"] .dash {
   --d-ring: #2b3950;
   --d-row-hover: #1e2939;
   --d-shadow: 0 12px 26px #00000059;
-  --d-accent: #9b8cff;
-  --d-accent-border: #4b4485;
+  --d-accent: var(--color-primary-400, #8a86de);
+  --d-accent-border: var(--color-primary-800, #302b76);
 }
 
 @keyframes dash-rise {
@@ -41,7 +44,7 @@ html[data-theme="dark"] .dash {
 }
 
 .dash-head { animation: dash-rise .4s cubic-bezier(.22, .9, .3, 1) backwards; }
-.dash-head h1 { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; }
+.dash-head h1, .dash-head h2 { margin: 0; font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; }
 .dash-head p { margin: .3rem 0 0; color: var(--d-muted); font-size: .8rem; }
 
 .dash-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; }
@@ -58,8 +61,8 @@ html[data-theme="dark"] .dash {
 .dash-card-value { font-size: 1.7rem; font-weight: 750; letter-spacing: -.03em; line-height: 1.1; }
 .dash-card-sub { color: var(--d-muted); font-size: .7rem; }
 
-.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr)); gap: 1rem; }
-.dash-panel { padding: 1.1rem 1.2rem; border: 1px solid var(--d-border); border-radius: .75rem; background: var(--d-card-bg); transition: transform .2s ease, box-shadow .2s ease; animation: dash-rise .5s cubic-bezier(.22, .9, .3, 1) backwards; }
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: 1rem; min-width: 0; }
+.dash-panel { min-width: 0; padding: 1.1rem 1.2rem; border: 1px solid var(--d-border); border-radius: .75rem; background: var(--d-card-bg); transition: transform .2s ease, box-shadow .2s ease; animation: dash-rise .5s cubic-bezier(.22, .9, .3, 1) backwards; }
 .dash-panel:hover { transform: translateY(-2px); box-shadow: var(--d-shadow); }
 .dash-grid .dash-panel:nth-child(1) { animation-delay: .18s; }
 .dash-grid .dash-panel:nth-child(2) { animation-delay: .26s; }
@@ -74,6 +77,9 @@ html[data-theme="dark"] .dash {
 .dash-donut-wrap { display: flex; align-items: center; gap: 1.5rem; padding-top: 1rem; }
 .dash-donut { width: 9.5rem; height: 9.5rem; transform: rotate(0deg); animation: dash-donut-in .7s cubic-bezier(.22, .9, .3, 1) .3s backwards; }
 .dash-donut-ring { stroke: var(--d-ring); }
+.dash-role-students { stroke: var(--d-accent); background: var(--d-accent); }
+.dash-role-instructors { stroke: #087f8c; background: #087f8c; }
+.dash-role-superusers { stroke: #d97706; background: #d97706; }
 .dash-legend { display: flex; flex-direction: column; gap: .45rem; margin: 0; padding: 0; list-style: none; font-size: .78rem; }
 .dash-legend li { display: flex; align-items: center; gap: .5rem; animation: dash-rise .4s ease backwards; }
 .dash-legend li:nth-child(1) { animation-delay: .45s; }
@@ -131,4 +137,20 @@ html.dark .dash-pill.is-warn, html[data-theme="dark"] .dash-pill.is-warn { color
 @media (prefers-reduced-motion: reduce) {
   .dash-head, .dash-card, .dash-panel, .dash-donut, .dash-legend li, .dash-bar-fill, .dash-attention li { animation: none; }
   .dash-card, .dash-panel, .dash-card-icon .ui-icon, .dash-attention li, .dash-table tbody tr { transition: none; }
+}
+
+@media (max-width: 48rem) {
+  .dash-table { display: block; overflow-x: auto; white-space: nowrap; }
+}
+
+@media (max-width: 40rem) {
+  .dash-head p { font-size: .84rem; }
+  .dash-panel-head { flex-wrap: wrap; }
+  .dash-panel-head p { font-size: .75rem; }
+  .dash-pill { font-size: .7rem; }
+  .dash-donut-wrap { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .dash-bars li { grid-template-columns: minmax(5.5rem, 9rem) 1fr 2.5rem; gap: .5rem; font-size: .75rem; }
+  .dash-attention li { flex-wrap: wrap; }
+  .dash-attention a { white-space: normal; }
+  .dash-table small, .dash-attention small, .dash-log small { font-size: .72rem; }
 }
