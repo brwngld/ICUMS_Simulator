@@ -43,35 +43,6 @@
     });
   });
 
-  const search = document.querySelector('[data-course-search]');
-  const status = document.querySelector('[data-course-status]');
-  const filterRows = () => {
-    const query = (search?.value || '').trim().toLowerCase();
-    const selected = status?.value || 'all';
-    document.querySelectorAll('[data-course-row]').forEach((row) => {
-      const matchesText = !query || row.textContent.toLowerCase().includes(query);
-      const matchesStatus = selected === 'all' || row.dataset.status === selected;
-      row.hidden = !(matchesText && matchesStatus);
-    });
-  };
-  search?.addEventListener('input', filterRows);
-  status?.addEventListener('change', filterRows);
-
-  const courseModal = document.getElementById('create-course');
-  document.querySelector('[data-open-course-modal]')?.addEventListener('click', () => {
-    courseModal?.showModal();
-    courseModal?.querySelector('input')?.focus();
-  });
-  document.querySelector('[data-close-course-modal]')?.addEventListener('click', () => courseModal?.close());
-  courseModal?.addEventListener('click', (event) => {
-    if (event.target === courseModal) courseModal.close();
-  });
-  document.querySelectorAll('[data-delete-course-form]').forEach((form) => {
-    form.addEventListener('submit', (event) => {
-      if (!window.confirm(`Delete the draft course “${form.dataset.courseName}” and all of its draft content? This cannot be undone.`)) event.preventDefault();
-    });
-  });
-
   const lessonModal = document.getElementById('add-lesson');
   const openLessonModal = () => {
     if (!lessonModal?.open) lessonModal?.showModal();

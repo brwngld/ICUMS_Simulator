@@ -105,3 +105,31 @@ def test_removing_a_lesson_from_the_course_page_returns_there(client, draft):
     assert response.status_code == 302
     assert response["Location"] == reverse("course-builder-detail", args=[version.pk])
     assert not Lesson.objects.filter(pk=lesson.pk).exists()
+
+
+def test_delete_retired_courses_command_needs_delete_and_a_retired_course(db, draft):
+    from io import StringIO
+
+    from django.core.management import call_command
+    from django.core.management.base import CommandError
+
+    from accounts.models import User
+    from onboarding.models import Enrolment
+
+    version, _course_obj, _module_obj = draft
+    with pytest.raises(CommandError):
+        call_command("delete_retired_courses", str(version.pk), stdout=StringIO())  # still a draft
+    version.status = ProgrammeVersion.Status.RETIRED
+    version.save(update_fields=("status",))
+    learner = User.objects.create_user(username="tb-learner", password="test-password")
+    Enrolment.objects.create(student=learner, programme_version=version)
+
+    out = StringIO()
+    call_command("delete_retired_courses", str(version.pk), stdout=out)
+    assert "Nothing deleted" in out.getvalue()
+    assert ProgrammeVersion.objects.filter(pk=version.pk).exists()
+
+    call_command("delete_retired_courses", str(version.pk), "--delete", stdout=StringIO())
+    assert not ProgrammeVersion.objects.filter(pk=version.pk).exists()
+    assert not Enrolment.objects.filter(student=learner).exists()
+    assert User.objects.filter(pk=learner.pk).exists()
