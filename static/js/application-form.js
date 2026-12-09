@@ -39,7 +39,14 @@
     updateActionButtons(name);
   }
   function updateActionButtons(activeTab) {
-    if (!window.appMdaMode) return;
+    // The Item tab saves through its own Save Item; its footer has List only.
+    const onItems = activeTab === "item";
+    if (!window.appMdaMode) { if (saveButton) saveButton.hidden = onItems; return; }
+    if (onItems) {
+      if (saveButton) saveButton.hidden = true;
+      if (submitButton) submitButton.hidden = true;
+      return;
+    }
     if (window.appReadOnly) { submitButton.hidden = true; return; }
     if (saveButton) saveButton.hidden = activeTab === "confirmation";
     if (submitButton) submitButton.hidden = activeTab !== "confirmation";
@@ -818,7 +825,6 @@
   const itemEditor = document.querySelector("#app-item-editor");
   const itemStatus = document.querySelector("#app-item-status");
   const itemFields = [...document.querySelectorAll("[data-item-field]")];
-  let itemFobAdjustmentPending = false;
   function remainingInvoiceFob() {
     const invoiceFob = moneyNumber(document.querySelector('[data-app-field="fob_fcy"]').value);
     const alreadyAllocated = items.reduce((total, item, index) => {
@@ -827,30 +833,43 @@
     }, 0);
     return Math.max(0, invoiceFob - alreadyAllocated);
   }
-  function calculateItem() {
+  // Unit FOB FCY and Item Price FCY can each be typed; the other follows
+  // (price = quantity x unit). Typing past the invoice's remaining FOB is
+  // allowed; leaving the field (Tab) warns and brings it back within it.
+  const unitText = (value) => value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6, useGrouping: false });
+  function calculateItem(source = "unit") {
     const rate = moneyNumber(document.querySelector('[data-item-field="exchange_rate"]').value);
     const quantity = moneyNumber(document.querySelector('[data-item-field="quantity"]').value);
     const unitField = document.querySelector('[data-item-field="unit_fob_fcy"]');
+    const priceField = document.querySelector('[data-item-field="price_fcy"]');
     let unitFob = moneyNumber(unitField.value);
-    const remaining = remainingInvoiceFob();
     let price = quantity * unitFob;
-    if (quantity > 0 && price > remaining + 0.005) {
-      unitFob = Math.floor((remaining / quantity) * 1000000) / 1000000;
-      price = Math.min(remaining, quantity * unitFob);
-      unitField.value = unitFob.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6, useGrouping: false });
-      itemFobAdjustmentPending = true;
+    if (source === "price") {
+      price = moneyNumber(priceField.value);
+      unitFob = quantity > 0 ? Math.round((price / quantity) * 1000000) / 1000000 : 0;
+      unitField.value = priceField.value.trim() && quantity > 0 ? unitText(unitFob) : "";
+    } else {
+      priceField.value = moneyText(price);
     }
-    const fob = price;
     document.querySelector('[data-item-field="unit_fob_ncy"]').value = moneyText(unitFob * rate);
     document.querySelector('[data-item-field="price_ncy"]').value = moneyText(price * rate);
-    document.querySelector('[data-item-field="price_fcy"]').value = moneyText(price);
-    document.querySelector('[data-item-field="fob_fcy"]').value = moneyText(fob);
-    document.querySelector('[data-item-field="fob_ncy"]').value = moneyText(fob * rate);
+    document.querySelector('[data-item-field="fob_fcy"]').value = moneyText(price);
+    document.querySelector('[data-item-field="fob_ncy"]').value = moneyText(price * rate);
+  }
+  function keepWithinInvoiceFob() {
+    const quantity = moneyNumber(document.querySelector('[data-item-field="quantity"]').value);
+    const price = moneyNumber(document.querySelector('[data-item-field="price_fcy"]').value);
+    const remaining = remainingInvoiceFob();
+    if (!(quantity > 0) || price <= remaining + 0.005) return false;
+    window.alert("The unit price and item fob are automatically changed because the total fob of the item exceeds the fob amount of invoice. Please check.");
+    const unitFob = Math.floor((remaining / quantity) * 1000000) / 1000000;
+    document.querySelector('[data-item-field="unit_fob_fcy"]').value = unitText(unitFob);
+    calculateItem("unit");
+    return true;
   }
   let editingIndex = null;
   function openItemEditor(editIndex = null) {
     editingIndex = editIndex;
-    itemFobAdjustmentPending = false;
     itemFields.forEach((field) => { if (!field.matches("select")) field.value = ""; });
     const editing = editIndex !== null ? items[editIndex] : null;
     if (editing) {
@@ -876,7 +895,9 @@
   function closeItemEditor() { editingIndex = null; itemEditor.hidden = true; itemList.hidden = false; }
   document.querySelector("#app-item-add").addEventListener("click", () => openItemEditor());
   document.querySelector("#app-item-back").addEventListener("click", closeItemEditor);
-  ["quantity", "unit_fob_fcy"].forEach((key) => document.querySelector(`[data-item-field="${key}"]`).addEventListener("input", calculateItem));
+  ["quantity", "unit_fob_fcy"].forEach((key) => document.querySelector(`[data-item-field="${key}"]`).addEventListener("input", () => calculateItem("unit")));
+  document.querySelector('[data-item-field="price_fcy"]').addEventListener("input", () => calculateItem("price"));
+  ["quantity", "unit_fob_fcy", "price_fcy"].forEach((key) => document.querySelector(`[data-item-field="${key}"]`).addEventListener("change", keepWithinInvoiceFob));
   async function resolveTypedHsCode() {
     const field = document.querySelector('[data-item-field="hs_code"]');
     const digits = field.value.replace(/\D/g, "");
@@ -918,11 +939,7 @@
       missing[0].focus();
       return;
     }
-    calculateItem();
-    const adjusted = itemFobAdjustmentPending;
-    if (adjusted) {
-      window.alert("The unit price and item fob are automatically changed because the total fob of the item exceeds the fob amount of invoice. Please check.");
-    }
+    keepWithinInvoiceFob();
     const item = {};
     itemFields.forEach((field) => { item[field.dataset.itemField] = field.value; });
     const previousItems = items.map((entry) => ({ ...entry }));
@@ -939,7 +956,6 @@
       const data = await persistDraft();
       renderItems();
       closeItemEditor();
-      itemFobAdjustmentPending = false;
       window.alert(`Item saved successfully in application ${data.application_no}.`);
     } catch (error) {
       items = previousItems;

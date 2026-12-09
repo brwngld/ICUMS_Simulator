@@ -687,6 +687,16 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .app-unit-field > :first-child { flex-basis: 200px; }
 
 .app-tabs, .boe-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); }
+/* Application tabs are folder tabs, as in ICUMS (2026-12-09): each tab is
+   boxed, the open one is filled, and a rule in the same colour runs under
+   the row. */
+.app-tabs { gap: 2px; border-bottom: 2px solid var(--primary); }
+.app-tabs .app-tab { min-width: 110px; min-height: 36px; padding: 0 18px; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--surface-2); color: var(--ink); font-weight: 500; }
+.app-tabs .app-tab:hover { background: var(--surface); }
+.app-tabs .app-tab[aria-current="tab"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+/* The Item No. is the only way into an item's editor: a link, underlined on hover. */
+.app-items-table button.app-item-edit-link { padding: 0; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.app-items-table button.app-item-edit-link:hover, .app-items-table button.app-item-edit-link:focus-visible { text-decoration: underline; }
 .app-tab, .boe-tab { min-height: 40px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--muted); font-size: var(--fs-14); font-weight: 600; cursor: pointer; white-space: nowrap; }
 .app-tab:hover, .boe-tab:hover { color: var(--ink); }
 .app-tab[aria-current="tab"], .boe-tab[aria-current="tab"], .boe-tab[aria-selected="true"], .boe-tab.is-active { color: var(--primary-700); border-bottom-color: var(--primary); }
