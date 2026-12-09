@@ -217,7 +217,7 @@ def test_step_screens_must_come_from_the_approved_registry(db):
     ok = PracticalStep(lesson=lesson, key="ok", title="Ok", screen="single-window-create-ucr", order=1)
     ok.full_clean()  # does not raise
 
-    bad = PracticalStep(lesson=lesson, key="bad", title="Bad", screen="ucr-detail", order=2)
+    bad = PracticalStep(lesson=lesson, key="bad", title="Bad", screen="hybrid-roadmap", order=2)
     with pytest.raises(ValidationError) as excinfo:
         bad.full_clean()
     assert "screen" in excinfo.value.message_dict

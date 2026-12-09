@@ -28,7 +28,25 @@ SIMULATOR_BINDING_ROUTES = {
     "clearance-workspace": "Clearance workspace",
     "consignment-application-create": "Create a consignment application",
     "single-window-search-consignment-application": "Search consignment applications",
+    # 2026-12-04: the two ways into an application, so guide steps on them
+    # point at the right screen.
+    "single-window-create-preparation-application": "Create a preparation application",
+    "single-window-search-preparation-application": "Search preparation applications",
+    "single-window-create-consignment-application": "Request a consignment application",
 }
+
+#: Screens that belong to one record, so a learner reaches them from an
+#: earlier step instead of opening them directly (2026-12-04). A lesson step
+#: may name them; the older scenario guides, which open their screen by
+#: address, may not.
+STEP_RECORD_SCREENS = {
+    "ucr-detail": "UCR details",
+    "mda-consignment-application": "MDA application",
+    "boe-declaration": "BOE declaration",
+}
+
+#: Every screen a lesson step can be on.
+STEP_SCREENS = {**SIMULATOR_BINDING_ROUTES, **STEP_RECORD_SCREENS}
 
 #: Record kinds a step can verify against, mapped to the model and a label.
 VERIFY_RECORDS = {
@@ -45,6 +63,11 @@ def binding_route_choices():
     return [("", "— None —")] + sorted(
         (name, label) for name, label in SIMULATOR_BINDING_ROUTES.items()
     )
+
+
+def step_screen_choices():
+    """The screens a lesson step may name, record screens included."""
+    return [("", "— None —")] + sorted((name, label) for name, label in STEP_SCREENS.items())
 
 
 def _status_choices(model):

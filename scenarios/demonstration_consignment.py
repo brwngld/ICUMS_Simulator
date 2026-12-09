@@ -38,53 +38,18 @@ def _bound_session(request):
 
 
 def _parse_payload(request, session):
-    """Parse the consignment application payload, resolving the UCR through
-    the demonstration scope (the ordinary manager can't see it), and
-    flattening the party sections the same way the ordinary parser does."""
-    import json as _json
-    from .views import APPLICATION_PARTY_FIELDS
+    """Parse and validate the consignment application payload with the
+    ordinary save's own rules, resolving the UCR through the demonstration
+    scope (the ordinary manager can't see it). Returns (data, error_response)."""
+    from .views import _parse_application_payload
 
-    payload = _json.loads(request.body.decode("utf-8"))
-    ucr_no = str(payload.get("ucr_no", "")).strip()
-    ucr = UcrDeclaration.all_objects.filter(
-        owner=request.user, ucr_no__iexact=ucr_no, status="submitted",
-        demonstration_session=session,
-    ).first()
-    if ucr is None:
-        raise DemonstrationError(
-            "Link the application to one of your demonstration UCR numbers.",
-            "ucr_not_found", 400,
-        )
+    def _find_ucr(ucr_no):
+        return UcrDeclaration.all_objects.filter(
+            owner=request.user, ucr_no__iexact=ucr_no,
+            status=UcrDeclaration.Status.SUBMITTED, demonstration_session=session,
+        ).first()
 
-    data = {"ucr": ucr, "app_id": payload.get("app_id")}
-    for role in ("exporter", "consignor", "importer", "consignee"):
-        section = payload.get(role, {})
-        if not isinstance(section, dict):
-            section = {}
-        data[f"{role}_same"] = bool(section.get("same", False))
-        for key in APPLICATION_PARTY_FIELDS:
-            # The consignment form names the importer/consignee field "code";
-            # the ordinary parser maps it onto the record's name column.
-            source_key = "code" if key == "name" and role in ("importer", "consignee") else key
-            data[f"{role}_{key}"] = str(section.get(source_key, "") or "").strip()[:2000]
-    if data["consignor_same"]:
-        for key in APPLICATION_PARTY_FIELDS:
-            if key != "same":
-                data[f"consignor_{key}"] = data[f"exporter_{key}"]
-    if data["consignee_same"]:
-        for key in APPLICATION_PARTY_FIELDS:
-            if key != "same":
-                data[f"consignee_{key}"] = data[f"importer_{key}"]
-
-    # Copy the consignment/valuation fields; the record has no goods
-    # description column (the UCR carries it), so only known fields apply.
-    for key in ("currency", "exchange_rate", "fob_fcy", "fob_ncy",
-                "freight_fcy", "freight_ncy", "insurance_fcy", "insurance_ncy",
-                "other_costs_fcy", "other_costs_ncy", "customs_value_fcy", "customs_value_ncy"):
-        if key in payload:
-            data[key] = payload[key]
-
-    return data
+    return _parse_application_payload(request, find_ucr=_find_ucr)
 
 
 def _resolve_demo_ucr(request, session, ucr_no):
@@ -135,7 +100,9 @@ def _scoped_save(request, session):
 
     demonstrations.assert_route_authorized("application-save", "POST")
 
-    data = _parse_payload(request, session)
+    data, error_response = _parse_payload(request, session)
+    if error_response is not None:
+        return error_response
     ucr = data["ucr"]
 
     app_id = str(data.get("app_id") or "")
@@ -187,10 +154,10 @@ def _scoped_submit(request, session):
 
     demonstrations.assert_route_authorized("application-submit", "POST")
 
-    import json as _json
-
-    payload = _json.loads(request.body.decode("utf-8"))
-    app_id = str(payload.get("app_id") or "")
+    data, error_response = _parse_payload(request, session)
+    if error_response is not None:
+        return error_response
+    app_id = str(data.get("app_id") or "")
     target = ConsignmentApplication.all_objects.filter(
         pk=int(app_id), demonstration_session=session,
     ).first() if app_id.isdigit() else None
@@ -204,6 +171,7 @@ def _scoped_submit(request, session):
     from django.utils import timezone
 
     with transaction.atomic():
+        _apply_data(target, data)
         target.status = ConsignmentApplication.Status.SUBMITTED
         target.submitted_at = timezone.now()
         target.save()

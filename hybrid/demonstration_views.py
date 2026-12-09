@@ -171,8 +171,8 @@ def demonstration_interactions(request):
 
     def run():
         demonstrations.authorized_instructor(request.user)
-        events = _body(request).get("events")
-        written = demonstrations.append_interaction_events(request, events)
+        body = _body(request)
+        written = demonstrations.append_interaction_events(request, body.get("events"), sent_at=body.get("sent_at"))
         return JsonResponse({"ok": True, "accepted": len(written)})
 
     return _answered(run)

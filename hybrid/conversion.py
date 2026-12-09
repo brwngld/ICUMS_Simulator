@@ -41,7 +41,7 @@ from django.db import transaction
 from django.utils import timezone
 
 from audit.models import AuditEvent
-from scenarios.bindings import SIMULATOR_BINDING_ROUTES, VERIFY_RECORDS
+from scenarios.bindings import STEP_RECORD_SCREENS, STEP_SCREENS, VERIFY_RECORDS
 
 from .demonstrations import (
     DemonstrationError,
@@ -63,11 +63,12 @@ _SAVE_CLICK_REACH = 40
 
 _RECORD_EVENTS = ("record_created", "record_updated")
 _CLICK_KINDS = ("button", "link")
-_FIELD_ACTIONS = ("type", "choose", "tick")
+_ATTACHED_FILE = re.compile(r"\battach(ed)? file\b", re.IGNORECASE)
+_FIELD_ACTIONS = ("type", "choose", "tick", "attach")
 
 
 def _screen_label(route):
-    return SIMULATOR_BINDING_ROUTES.get(route, route)
+    return STEP_SCREENS.get(route, route)
 
 
 def _label(text):
@@ -153,7 +154,8 @@ class _Step:
         self.condition = None
         self.record_outcome = ""
         self.searches = []         # what was typed to find a popup row
-        self.notes = []            # what the page filled in by itself
+        self.notes = []            # other notes, such as a popup opening
+        self.fills = {}            # what the page filled in by itself: key → (section, label, value)
         self.own_number = False    # the value is a number the system issues
 
     def texts(self):
@@ -177,6 +179,10 @@ class _Step:
             verb = "Tick" if on else "Untick"
             title, instruction = f"{verb} {label}", f"{where}{verb.lower()} {label}."
             outcome = f"{label} is {'ticked' if on else 'not ticked'}."
+        elif self.action == "attach":
+            # The learner attaches a file of their own; the demonstration's
+            # file name is not theirs to type.
+            title, instruction, outcome = f"Attach a file in {label}", f"{where}attach a file in {label}.", f"{label} has a file attached."
         elif self.action == "pick":
             search = f"search with {', '.join(self.searches)}, then " if self.searches else ""
             title = f"Pick {value}"
@@ -189,14 +195,31 @@ class _Step:
             elif self.opens:
                 outcome = f"The {_screen_label(self.opens)} screen opens."
             else:
-                outcome = "" if self.notes else f"The simulator responds to {label}."
+                outcome = "" if (self.notes or self.fills) else f"The simulator responds to {label}."
         if instruction[:1].islower():
             instruction = instruction[:1].upper() + instruction[1:]
         # A label that ends in a full stop ("Tel. No.") ends the sentence too.
         if instruction.endswith(".."):
             instruction = instruction[:-1]
-        outcome = " ".join(part for part in (outcome, *self.notes) if part)
+        outcome = " ".join(part for part in (outcome, *self.notes, *self.fill_notes()) if part)
         return title[:180], instruction, outcome
+
+    def fill_notes(self):
+        """What the page filled in by itself, one note per form section: a
+        single field reads "Country fills in: GH."; several in one section
+        read "Service Provider fills in: Declarant Code RD438419; …"."""
+        sections = {}
+        for section, label, value in self.fills.values():
+            sections.setdefault(section, []).append((label, value))
+        notes = []
+        for section, items in sections.items():
+            if len(items) == 1:
+                label, value = items[0]
+                notes.append(f"{label} fills in: {value}." if value else f"{label} fills in.")
+            else:
+                parts = "; ".join(f"{label} {value}" if value else label for label, value in items)
+                notes.append(f"{section or 'The form'} fills in: {parts}.")
+        return notes
 
     def proposal(self):
         title, instruction, outcome = self.texts()
@@ -224,13 +247,31 @@ class _Step:
         }
 
 
-def _pair_saves_with_clicks(events):
+def _timeline(session):
+    """The recording's events in the order the instructor did them.
+
+    Since 2026-12-09 the recorder stamps each action with when it happened,
+    so a click that reached the server after the save or page it caused is
+    put back before it. Server-written events (page opens, saves) happen when
+    they are written. A recording made before the stamp keeps the order the
+    server received it in.
+    """
+    events = list(session.events.order_by("sequence"))
+    if not any(event.occurred_at for event in events):
+        return events, False
+    return sorted(events, key=lambda event: (event.occurred_at or event.created_at, event.sequence)), True
+
+
+def _pair_saves_with_clicks(events, timed=False):
     """Which click caused each recorded save: the nearest button click.
 
+    In a timed recording that is the last button click before the save; in an
+    older one, whose clicks may have arrived late, the nearest either side.
     Returns ``{click_pk: [record events]}`` and the set of earlier clicks of
     the same button that saved nothing (a Save pressed before the form was
     complete), which the guide leaves out.
     """
+    position = {event.pk: index for index, event in enumerate(events)}
     clicks = [
         event for event in events
         if event.event_type == "interaction" and event.action_code == "activate"
@@ -238,6 +279,12 @@ def _pair_saves_with_clicks(events):
     ]
     paired = {}
     for record in (event for event in events if event.event_type in _RECORD_EVENTS):
+        if timed:
+            before = [click for click in clicks if position[click.pk] < position[record.pk]]
+            near = before[-1] if before else None
+            if near is not None and position[record.pk] - position[near.pk] <= _SAVE_CLICK_REACH:
+                paired.setdefault(near.pk, []).append(record)
+            continue
         free = [click for click in clicks if click.pk not in paired]
         near = min(free, key=lambda click: abs(click.sequence - record.sequence), default=None)
         if near is None or abs(near.sequence - record.sequence) > _SAVE_CLICK_REACH:
@@ -246,11 +293,11 @@ def _pair_saves_with_clicks(events):
                 continue
         paired.setdefault(near.pk, []).append(record)
     by_pk = {click.pk: click for click in clicks}
-    saving = {(by_pk[pk].route_name, by_pk[pk].payload.get("control_id")): by_pk[pk].sequence for pk in paired}
+    saving = {(by_pk[pk].route_name, by_pk[pk].payload.get("control_id")): position[pk] for pk in paired}
     failed = {
         click.pk for click in clicks
         if click.pk not in paired
-        and click.sequence < saving.get((click.route_name, click.payload.get("control_id")), -1)
+        and position[click.pk] < saving.get((click.route_name, click.payload.get("control_id")), -1)
     }
     return paired, failed
 
@@ -267,9 +314,9 @@ def proposals_for(session):
     the saved record; a click that opened a screen is checked by the screen
     opening. Numbers the simulator issued are never written into a step.
     """
-    events = list(session.events.order_by("sequence"))
+    events, timed = _timeline(session)
     issued = _issued_numbers(session)
-    paired, failed = _pair_saves_with_clicks(events)
+    paired, failed = _pair_saves_with_clicks(events, timed)
     attached = {record.pk for records in paired.values() for record in records}
 
     steps = []
@@ -278,7 +325,7 @@ def proposals_for(session):
     seen_navigation = False
 
     def screen_for(route):
-        return route if route in SIMULATOR_BINDING_ROUTES else bindable
+        return route if route in STEP_SCREENS else bindable
 
     def field_step(target, screen):
         """The step still open for this field on this screen visit, if any."""
@@ -289,17 +336,31 @@ def proposals_for(session):
                 return step
         return None
 
+    shown_fills = {}         # the value each self-filled field last showed in a note
+
     previous_event = None
     for event in events:
         payload = event.payload or {}
-        after_save, previous_event = previous_event is not None and previous_event.event_type in _RECORD_EVENTS, event
+        prior, previous_event = previous_event, event
+        # Just after a save: the save itself, or the click that made it when
+        # the click reached the server after the save did.
+        after_save = prior is not None and (
+            prior.event_type in _RECORD_EVENTS
+            or bool(steps and steps[-1].condition and steps[-1].condition.get("kind") == "saved_record"
+                    and any(item.pk == prior.pk for item in steps[-1].evidence if hasattr(item, "event_type")))
+        )
         if event.event_type == "navigation":
             route = event.route_name
             previous, current = current, route
             first, seen_navigation = not seen_navigation, True
-            if route not in SIMULATOR_BINDING_ROUTES:
-                if after_save and steps and steps[-1].condition and steps[-1].condition["kind"] == "saved_record":
+            saved_last = after_save and steps and steps[-1].condition and steps[-1].condition["kind"] == "saved_record"
+            if route not in STEP_SCREENS or (route in STEP_RECORD_SCREENS and saved_last):
+                # A screen no step can name, or a record's own screen a save
+                # moved to: the save's step already covers it.
+                if saved_last:
                     steps[-1].evidence.append(event)
+                if route in STEP_SCREENS:
+                    bindable = route
                 continue
             bindable = route
             if route == previous or (first and route == "simulator-portal"):
@@ -342,7 +403,9 @@ def proposals_for(session):
 
         if payload.get("source"):
             # Filled in by the page: a note on the step that caused it. A
-            # number the system issued is named without its value.
+            # number the system issued is named without its value. A field
+            # the page clears and fills again, or fills with the value it
+            # already showed, adds nothing: only the last new value is noted.
             if steps and label:
                 last = steps[-1]
                 if last.action == "pick" and not last.section and section:
@@ -352,17 +415,19 @@ def proposals_for(session):
                     opener = steps[-2] if len(steps) > 1 else None
                     if opener and opener.action == "click" and not opener.section and not opener.condition:
                         opener.section = section
-                note = f"{label} fills in." if (value in issued or last.record_outcome or not value) else f"{label} fills in: {value}."
-                if note not in last.notes:
-                    last.notes.append(note)
                 last.evidence.append(event)
+                key = target or f"{section}|{label}"
+                if value and shown_fills.get(key) != value:
+                    shown = None if (value in issued or last.record_outcome) else value
+                    last.fills[key] = (section, label, shown)
+                    shown_fills[key] = value
             continue
 
         if event.action_code == "activate" and kind in _CLICK_KINDS:
             if event.pk in failed:
                 continue
             last = steps[-1] if steps else None
-            if (kind == "link" and last and last.action == "open" and len(last.evidence) == 1
+            if (not timed and kind == "link" and last and last.action == "open" and len(last.evidence) == 1
                     and event.route_name != last.screen):
                 # The navigation reached the server before the click that caused it.
                 last.action, last.target, last.label, last.opens = "click", target, label, last.screen
@@ -403,12 +468,15 @@ def proposals_for(session):
             steps.append(step)
             continue
 
-        action = {"select": "choose", "radio": "choose", "checkbox": "tick"}.get(kind)
+        action = {"select": "choose", "radio": "choose", "checkbox": "tick", "file": "attach"}.get(kind)
+        if action is None and kind == "input" and _ATTACHED_FILE.search(label):
+            action = "attach"  # recorded before file inputs had their own kind
         if action is None and kind in ("input", "textarea", "search"):
             action = "type"
         if action is None or (action != "tick" and not value):
             continue
-        existing = field_step(target, screen)
+        # Each file attached is its own step, even in a column of like inputs.
+        existing = None if action == "attach" else field_step(target, screen)
         if existing is not None:
             existing.value, existing.own_number = value, value in issued
             existing.evidence.append(event)
@@ -653,6 +721,8 @@ def captured_values(session):
             if value in (None, "") or value is False:
                 continue
             fields.append({"field": name, "label": column_label[:1].upper() + column_label[1:], "value": value})
+        if kind == "ucr":
+            fields.extend(_attached_documents(record))
         found.append({
             "kind": kind,
             "label": label[:1].upper() + label[1:],
@@ -661,6 +731,29 @@ def captured_values(session):
             "fields": fields,
         })
     return found
+
+
+def _attached_documents(record):
+    """The UCR's document rows that had a file attached in the recording
+    (2026-12-04). Each can be marked: the learner must list the document with
+    the same reference and attach a file. Rows without a file are not
+    checked."""
+    from .assessments import DOCUMENT_FIELD, document_value
+
+    attached = set(record.attachments.values_list("row_index", flat=True))
+    fields, seen = [], set()
+    for index, row in enumerate(record.documents or []):
+        code = str(row.get("code", "")).strip() if isinstance(row, dict) else ""
+        if not code or code in seen or index not in attached:
+            continue
+        seen.add(code)
+        name = str(row.get("name", "")).strip()
+        fields.append({
+            "field": f"{DOCUMENT_FIELD}{code}",
+            "label": f"Document {code}{f' ({name})' if name else ''} attached",
+            "value": document_value(row),
+        })
+    return fields
 
 
 def version_checks(session, selected):

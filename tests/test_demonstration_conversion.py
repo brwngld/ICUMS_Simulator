@@ -885,3 +885,225 @@ def test_applying_a_recording_can_replace_the_current_steps(db):
     assert list(world["lesson"].practical_steps.order_by("order").values_list("order", flat=True)) == list(
         range(1, len(activities) + 1)
     )
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_self_filled_block_is_noted_once_even_when_the_page_refills_it(db):
+    """2026-12-04: the Service Provider block fills on load, clears when the
+    regime changes, and fills again with the same values. Only the first
+    fill is noted, as one note for the section, and nothing becomes a step."""
+    world = recording("conv-refill")
+    drive(world, route_name=CREATE)
+    provider = [("Declarant Code", "RD438419", "#ucr-provider-declarant"), ("Country *", "GH", "#ucr-provider-country")]
+    act(world, *[typed(label, value, cid, section="Service Provider", source="script") for label, value, cid in provider])
+    act(world, chose("Regime Type *", "IM, Import", "#ucr-regime"))
+    act(world, *[typed(label, "", cid, section="Service Provider", source="script") for label, _value, cid in provider])
+    act(world, *[typed(label, value, cid, section="Service Provider", source="script") for label, value, cid in provider])
+    stop(world)
+
+    [opened, regime] = conversion.proposals_for(world["session"])
+
+    assert opened["outcome"] == (
+        "The Create a UCR declaration screen is open. Service Provider fills in: Declarant Code RD438419; Country GH."
+    )
+    assert regime["outcome"] == "Regime Type shows “IM, Import”."
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_field_cleared_and_typed_again_keeps_one_step_with_the_last_value(db):
+    world = recording("conv-retype")
+    drive(world, route_name=CREATE)
+    act(world,
+        typed("Contact No. *", "+353 61 555 018", "#ucr-exporter-contact-no"),
+        typed("Contact No. *", "", "#ucr-exporter-contact-no"),
+        typed("Contact Person *", "ACME", "#ucr-exporter-contact"),
+        typed("Contact No. *", "+353 61 555 019", "#ucr-exporter-contact-no"))
+    stop(world)
+
+    steps = conversion.proposals_for(world["session"])[1:]
+
+    assert [(step["title"], step["value"]) for step in steps] == [
+        ("Type Contact No.", "+353 61 555 019"), ("Type Contact Person", "ACME"),
+    ]
+
+
+# --- 2026-12-04: the application screens, record screens and attachments ----
+
+
+PREPARATION = "single-window-create-preparation-application"
+
+
+@pytest.mark.django_db
+@enabled
+def test_steps_on_the_preparation_application_are_filed_under_it(db):
+    world = recording("conv-prep")
+    drive(world, route_name=CREATE)
+    drive(world, route_name=PREPARATION)
+    act(world, typed("UCR No. *", "UCR-FROM-EARLIER", "#app-ucr", section="General"), route=PREPARATION)
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert kinds(proposals) == [("open", CREATE), ("open", PREPARATION), ("type", PREPARATION)]
+    assert proposals[1]["title"] == "Open Create a preparation application"
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_record_screen_opened_from_a_list_gets_its_own_steps(db):
+    world = recording("conv-record-screen")
+    drive(world, route_name="single-window-search-consignment-application")
+    act(world, clicked("Open", "#app-open", kind="link"), route="single-window-search-consignment-application")
+    drive(world, route_name="mda-consignment-application")
+    act(world, chose("MDA Branch *", "Tema", "#mda-branch", section="MDA"), route="mda-consignment-application")
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert kinds(proposals) == [
+        ("open", "single-window-search-consignment-application"),
+        ("click", "mda-consignment-application"),
+        ("choose", "mda-consignment-application"),
+    ]
+
+
+@pytest.mark.django_db
+@enabled
+def test_the_screen_a_save_moves_to_is_still_not_its_own_step(db):
+    world = recording("conv-after-save")
+    import_ucr_walk(world)
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert ("open", "ucr-detail") not in kinds(proposals)
+
+
+@pytest.mark.django_db
+@enabled
+def test_an_attached_file_becomes_an_attach_step_per_file(db):
+    world = recording("conv-attach")
+    drive(world, route_name=CREATE)
+    control = "sem:input:eDocuments Details › Attached file"
+    act(world,
+        {"action": "complete", "control_kind": "file", "control_id": control, "label": "Attached file",
+         "value": "invoice.pdf", "section": "eDocuments Details"},
+        # Recorded before file inputs had their own kind.
+        typed("Attached file", "packing-list.pdf", control, section="eDocuments Details"))
+    stop(world)
+
+    steps = conversion.proposals_for(world["session"])[1:]
+
+    assert [(step["action"], step["title"]) for step in steps] == [
+        ("attach", "Attach a file in Attached file"), ("attach", "Attach a file in Attached file"),
+    ]
+    assert steps[0]["instruction"] == "In eDocuments Details, attach a file in Attached file."
+    assert "invoice.pdf" not in steps[0]["instruction"]
+
+
+@pytest.mark.django_db
+def test_a_step_may_name_a_record_screen_and_the_guide_can_match_it(db):
+    from hybrid.forms import StepForm
+    from hybrid.views import _screen_path, _screen_url
+
+    assert ("boe-declaration", "BOE declaration") in StepForm().fields["screen"].choices
+    assert _screen_url("boe-declaration") == ""
+    pattern = _screen_path("boe-declaration")
+    import re
+    assert re.match(pattern, reverse("boe-declaration", args=[42]))
+    assert not re.match(pattern, reverse("boe-declaration", args=[42]) + "extra/")
+    assert _screen_path(CREATE) == ""
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_submit_whose_click_arrives_late_still_covers_the_screen_it_moves_to(db):
+    world = recording("conv-late-click")
+    drive(world, route_name=CREATE)
+    fill_ucr_form(world)
+    drive(world, submit=True)
+    act(world, clicked("Submit", "#ucr-submit"))
+    drive(world, route_name="ucr-detail")
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert ("open", "ucr-detail") not in kinds(proposals)
+    assert proposals[-1]["title"] == "Click Submit"
+
+
+# --- 2026-12-09: a recording ordered by when the instructor did things -------
+
+
+def _at(event, seconds):
+    """Place an event on the instructor's timeline, as the recorder's stamp would."""
+    from hybrid.models import DemonstrationEvent
+
+    moment = timezone.now().replace(microsecond=0) + timedelta(seconds=seconds)
+    fields = {"created_at": moment}
+    if event.event_type == "interaction":
+        fields["occurred_at"] = moment
+    DemonstrationEvent.objects.filter(pk=event.pk).update(**fields)
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_click_that_arrives_after_the_page_it_opened_is_put_back_before_it(db):
+    world = recording("timed-opener")
+    _at(drive(world, route_name=PREPARATION), 0)
+    [search] = act(world, clicked("Search", "#app-search"), route=PREPARATION)
+    _at(search, 1)
+    _at(drive(world, route_name="consignment-application-create"), 3)
+    [create] = act(world, clicked("Create Application Form", "#app-create"), route=PREPARATION)
+    _at(create, 2)
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert [(p["action"], p["title"]) for p in proposals] == [
+        ("open", "Open Create a preparation application"),
+        ("click", "Click Search"),
+        ("click", "Click Create Application Form"),
+    ]
+    assert proposals[1]["has_condition"] is False
+    assert proposals[2]["has_condition"] is True
+    assert "Create a consignment application" in proposals[2]["outcome"]
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_save_is_paired_with_the_click_before_it_not_a_later_one_that_arrived_first(db):
+    world = recording("timed-save")
+    _at(drive(world, route_name=CREATE), 0)
+    _at(drive(world, save=True), 2)
+    [tab] = act(world, clicked("Transport", "#tab-transport"))
+    _at(tab, 3)
+    [save] = act(world, clicked("Save", "#ucr-save"))
+    _at(save, 1)
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert [p["title"] for p in proposals] == ["Open Create a UCR declaration", "Click Save", "Click Transport"]
+    assert "saved as Draft" in proposals[1]["outcome"]
+    assert proposals[2]["has_condition"] is False
+
+
+@pytest.mark.django_db
+@enabled
+def test_the_recorder_stamp_is_moved_onto_the_server_clock(db):
+    from demonstration_world import request_for
+
+    world = recording("timed-stamp")
+    request = request_for(world["instructor"], bound=world["session"].pk)
+    before = timezone.now()
+    browser_now = 5_000_000  # the browser's clock need not agree with the server's
+    [late, odd] = demonstrations.append_interaction_events(request, [
+        {"route_name": CREATE, **clicked("Save", "#ucr-save"), "at": browser_now - 1500},
+        {"route_name": CREATE, **clicked("Save", "#ucr-save"), "at": browser_now + 10},  # after it was sent: ignored
+    ], sent_at=browser_now)
+
+    assert before - timedelta(milliseconds=1600) <= late.occurred_at <= timezone.now() - timedelta(milliseconds=1400)
+    assert odd.occurred_at is None

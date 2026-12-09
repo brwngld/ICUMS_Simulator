@@ -511,10 +511,47 @@ def test_field_validation_errors_keep_the_ordinary_shape(db):
 
 @pytest.mark.django_db
 @enabled
-def test_attachments_are_refused_before_anything_is_written(db):
+def test_attachments_are_kept_on_the_demonstration_record(db, tmp_path, django_capture_on_commit_callbacks):
+    """2026-12-04: a demonstration may attach documents, so a lesson can show
+    and check them. They are kept on the scoped record, under the ordinary
+    attachment rules, and their files go when the recording is discarded."""
     from django.core.files.uploadedfile import SimpleUploadedFile
 
-    world = recording("save-attachments")
+    from scenarios.demonstration_ucr import delete_demonstration_ucrs
+    from scenarios.models import UcrDocumentAttachment
+
+    with override_settings(MEDIA_ROOT=str(tmp_path)):
+        world = recording("save-attachments")
+        client = Client()
+        client.force_login(world["instructor"])
+        bind_client(client, world)
+        document = save_body(documents=[{"code": "DOC1", "name": "Evidence", "reference": "R-1"}])
+
+        response = client.post(
+            reverse("ucr-save"),
+            {"payload": json.dumps(document), "file_0": SimpleUploadedFile("evidence.pdf", b"%PDF-1.4 demo")},
+        )
+
+        assert response.status_code == 200, response.content
+        assert json.loads(response.content)["attachments"] == [{"row_index": 0, "name": "evidence.pdf", "url": ""}]
+        record = UcrDeclaration.all_objects.get()
+        assert record.demonstration_session_id == world["session"].pk
+        attachment = UcrDocumentAttachment.objects.get(ucr=record)
+        stored = attachment.file.name
+        assert attachment.file.storage.exists(stored)
+
+        with django_capture_on_commit_callbacks(execute=True):
+            delete_demonstration_ucrs(world["session"])
+        assert not UcrDocumentAttachment.objects.exists()
+        assert not attachment.file.storage.exists(stored)
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_wrong_kind_of_attachment_is_refused_before_anything_is_written(db):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    world = recording("save-bad-attachment")
     client = Client()
     client.force_login(world["instructor"])
     bind_client(client, world)
@@ -522,11 +559,10 @@ def test_attachments_are_refused_before_anything_is_written(db):
 
     response = client.post(
         reverse("ucr-save"),
-        {"payload": json.dumps(document), "file_0": SimpleUploadedFile("evidence.pdf", b"%PDF-1.4 demo")},
+        {"payload": json.dumps(document), "file_0": SimpleUploadedFile("evidence.exe", b"MZ not a document")},
     )
 
     assert response.status_code == 400
-    assert json.loads(response.content)["code"] == "attachment_denied"
     assert UcrDeclaration.all_objects.count() == 0
     assert DemonstrationEvent.objects.count() == 0
 

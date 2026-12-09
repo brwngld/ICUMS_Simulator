@@ -9,8 +9,8 @@
   <h2 id="consignment-h" class="form-title">New Consignment Request</h2>
   <div class="kv">
     <label class="kv__label" for="consignment-type">Type&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><select class="select" id="consignment-type" required><option value="">-- Select One --</option><option value="SG">SG, Single Consignment</option><option value="SB">SB, Sub Consignment</option><option value="NB">NB, Non B/L</option></select></div>
-    <label class="kv__label" for="consignment-master">Master No.</label><div class="kv__field"><input class="input" id="consignment-master" maxlength="30" disabled></div>
-    <label class="kv__label" for="consignment-ucr">UCR No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="consignment-ucr" maxlength="20"><button type="button" id="consignment-ucr-search" aria-label="Search UCR"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
+    <label class="kv__label" for="consignment-master">Master No.<span id="consignment-master-req" hidden>&#160;<span class="req">*</span></span></label><div class="kv__field"><input class="input" id="consignment-master" maxlength="30" readonly></div>
+    <label class="kv__label" for="consignment-ucr">UCR No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="consignment-ucr" maxlength="20" readonly><button type="button" id="consignment-ucr-search" aria-label="Search UCR"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
     <label class="kv__label" for="consignment-mdas">MDA&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="consignment-mdas" required><option value="">-- Select One --</option></select></div>
     <label class="kv__label" for="consignment-applications">Application&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><select class="select" id="consignment-applications" required><option value="">-- Select One --</option></select></div>
     <label class="kv__label" for="consignment-processes">Process&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="consignment-processes" required><option value="">-- Select One --</option></select></div>
@@ -95,7 +95,16 @@
     // --- Master No. only applies to Sub Consignment ---
     const masterInput = document.querySelector("#consignment-master");
     const typeSelect = document.querySelector("#consignment-type");
-    const updateMaster = () => { masterInput.disabled = typeSelect.value !== "SB"; if (masterInput.disabled) masterInput.value = ""; };
+    // Only a Sub Consignment has a Master No.: then it is mandatory and typed;
+    // otherwise it stays empty and read-only, like the UCR No.
+    const masterRequired = document.querySelector("#consignment-master-req");
+    const updateMaster = () => {
+      const sub = typeSelect.value === "SB";
+      masterInput.readOnly = !sub;
+      masterInput.required = sub;
+      masterRequired.hidden = !sub;
+      if (!sub) masterInput.value = "";
+    };
     typeSelect.addEventListener("change", updateMaster);
     updateMaster();
 
@@ -108,7 +117,7 @@
     const ucrIndicator = document.querySelector("#consignment-ucr-page-indicator");
     const searchUcrs = (page = 1) => {
       const query = new URLSearchParams({
-        ucr: document.querySelector("#consignment-ucr-filter").value.trim(),
+        number: document.querySelector("#consignment-ucr-filter").value.trim(),
         regime: document.querySelector("#consignment-ucr-regime").value,
         exporter: document.querySelector("#consignment-ucr-exporter").value.trim(),
         importer: document.querySelector("#consignment-ucr-importer").value.trim(),

@@ -1782,8 +1782,12 @@ def application_mda_request_create(request):
     }, status=201)
 
 
-def _parse_application_payload(request):
-    """Validate the application form payload; returns (data, error_response)."""
+def _parse_application_payload(request, find_ucr=None):
+    """Validate the application form payload; returns (data, error_response).
+
+    ``find_ucr`` resolves the issued UCR number to a record; a demonstration
+    save passes its own, scoped to the recording, so it shares every other
+    rule of the ordinary save."""
     from datetime import date as date_type
     from decimal import Decimal, InvalidOperation, ROUND_DOWN
 
@@ -1795,7 +1799,10 @@ def _parse_application_payload(request):
         return None, JsonResponse({"error": "The request body must be a JSON object."}, status=400)
 
     ucr_no = str(payload.get("ucr_no", "")).strip()
-    ucr = UcrDeclaration.objects.filter(owner=request.user, ucr_no__iexact=ucr_no, status=UcrDeclaration.Status.SUBMITTED).first()
+    if find_ucr is not None:
+        ucr = find_ucr(ucr_no) if ucr_no else None
+    else:
+        ucr = UcrDeclaration.objects.filter(owner=request.user, ucr_no__iexact=ucr_no, status=UcrDeclaration.Status.SUBMITTED).first()
     if ucr is None:
         return None, JsonResponse({"error": "Link the application to one of your issued UCR numbers."}, status=400)
 

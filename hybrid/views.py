@@ -1,5 +1,6 @@
 """Student-facing Theory & Practical views."""
 import json
+import re
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -177,6 +178,7 @@ def lesson_workspace_context(lesson, attempt=None, review_mode=False):
             "screen": step.screen,
             "screen_label": screen_label,
             "screen_url": _screen_url(step.screen),
+            "screen_path": _screen_path(step.screen),
             "action": step.action,
             "target": step.target,
             "value": step.value,
@@ -241,6 +243,20 @@ def _screen_url(route):
         return reverse(route)
     except NoReverseMatch:
         return ""
+
+
+def _screen_path(route):
+    """For a record's own screen (its address holds the record's id), a
+    pattern the guide matches the frame's address against, so a step on that
+    screen is recognised for any record (2026-12-04)."""
+    if not route or _screen_url(route):
+        return ""
+    try:
+        sample = reverse(route, args=[907153])
+    except NoReverseMatch:
+        return ""
+    head, _, tail = sample.partition("907153")
+    return "^" + re.escape(head) + r"\d+" + re.escape(tail) + "$"
 
 
 def _edition_lesson(enrolment, lesson_id):

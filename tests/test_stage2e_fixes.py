@@ -111,23 +111,25 @@ def test_multipart_replay_with_the_same_key_stays_idempotent(db):
 
 @pytest.mark.django_db
 @enabled
-def test_multipart_attachment_refusal_and_isolation_are_untouched(db):
-    """The fix narrows nothing: files are still refused, and the draft stays
-    scoped to the session."""
+def test_multipart_attachments_are_saved_and_isolation_is_untouched(db, tmp_path):
+    """The fix narrows nothing: since 2026-12-04 a demonstration may attach
+    documents, and the draft (with its files) stays scoped to the session."""
     from django.core.files.uploadedfile import SimpleUploadedFile
+    from django.test import override_settings
 
-    world, client, session = bound_client("fix-multipart-files")
+    with override_settings(MEDIA_ROOT=str(tmp_path)):
+        world, client, session = bound_client("fix-multipart-files")
 
-    refused = client.post(
-        reverse("ucr-save"),
-        {
-            "payload": json.dumps(save_body(documents=[{"code": "DOC1", "name": "E", "reference": "R"}])),
-            "file_0": SimpleUploadedFile("e.pdf", b"%PDF-1.4 x"),
-        },
-    )
-    assert refused.status_code == 400
-    assert refused.json()["code"] == "attachment_denied"
-    assert UcrDeclaration.all_objects.filter(demonstration_session=session).count() == 0
+        saved = client.post(
+            reverse("ucr-save"),
+            {
+                "payload": json.dumps(save_body(documents=[{"code": "DOC1", "name": "E", "reference": "R"}])),
+                "file_0": SimpleUploadedFile("e.pdf", b"%PDF-1.4 x"),
+            },
+        )
+    assert saved.status_code == 200, saved.content
+    assert UcrDeclaration.all_objects.filter(demonstration_session=session).count() == 1
+    assert not UcrDeclaration.objects.exists()
 
 
 # --- Fixes 2-4: client wiring pinned where a server test can see it ----------

@@ -108,8 +108,41 @@ def _same(expected, actual):
     return str(expected).strip().casefold() == str(actual).strip().casefold()
 
 
+DOCUMENT_FIELD = "document:"
+
+
+def _document_row(record, code):
+    """The UCR's first document row with this code, its index, and whether a
+    file is attached to it."""
+    for index, row in enumerate(getattr(record, "documents", None) or []):
+        if isinstance(row, dict) and str(row.get("code", "")).strip() == code:
+            attached = record.attachments.filter(row_index=index).exists()
+            return row, attached
+    return None, False
+
+
+def document_value(row):
+    return str(row.get("reference", "")).strip() or "Attached"
+
+
+def _value(record, field):
+    """A record's value for a marked field. A document check (2026-12-04)
+    names a UCR document row by its code: it holds only when that row exists
+    with a file attached, and its value is the row's reference number."""
+    if field.startswith(DOCUMENT_FIELD):
+        row, attached = _document_row(record, field[len(DOCUMENT_FIELD):])
+        return document_value(row) if row is not None and attached else None
+    return getattr(record, field, None)
+
+
 def _shown(record, field):
     """What the learner saved in a field, as the simulator shows it."""
+    if field.startswith(DOCUMENT_FIELD):
+        row, attached = _document_row(record, field[len(DOCUMENT_FIELD):])
+        if row is None:
+            return ""
+        reference = str(row.get("reference", "")).strip()
+        return (reference or "Document listed") + ("" if attached else " · no file attached")
     value = getattr(record, field, None)
     if value in (None, ""):
         return ""
@@ -140,7 +173,7 @@ def mark_checks(owner, checks, since):
         def matches(record, group=group, status=status):
             return (
                 record.status == status,
-                sum(1 for check in group if _same(check["value"], getattr(record, check["field"], None))),
+                sum(1 for check in group if _same(check["value"], _value(record, check["field"]))),
                 _latest_activity(record),
             )
 
@@ -157,7 +190,7 @@ def mark_checks(owner, checks, since):
         for check in group:
             lines.append({
                 "label": check["label"],
-                "ok": record is not None and _same(check["value"], getattr(record, check["field"], None)),
+                "ok": record is not None and _same(check["value"], _value(record, check["field"])),
                 "entered": _shown(record, check["field"]) if record is not None else "",
             })
     return lines

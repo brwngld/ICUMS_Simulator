@@ -14,7 +14,7 @@ from django.forms.models import construct_instance
 
 from onboarding.models import Programme
 from scenarios.bindings import (
-    binding_route_choices,
+    step_screen_choices,
     checkable_fields,
     verify_field_choices,
     verify_status_choices,
@@ -341,7 +341,7 @@ class StepForm(forms.ModelForm):
         # baking stale choices into a class-level field.
         self.fields["screen"] = forms.ChoiceField(
             required=False,
-            choices=binding_route_choices(),
+            choices=step_screen_choices(),
             label="Simulator screen",
             help_text="Developer-approved screens only. Blank keeps whatever screen the lesson already shows.",
         )

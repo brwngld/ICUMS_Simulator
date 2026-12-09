@@ -641,6 +641,12 @@ def test_preparation_ucr_picker_lists_issued_ucrs_only(client):
     assert page.status_code == 200
     assert b'id="ucr-reference-dialog"' in page.content
     assert b'id="preparation-ucr-search"' in page.content
+    # 2026-12-09: the UCR No. is filled from the search only, on both create screens,
+    # and the consignment screen's search sends the number the server reads.
+    assert b'id="preparation-ucr" readonly' in page.content
+    consignment = client.get(reverse("single-window-create-consignment-application")).content.decode()
+    assert 'id="consignment-ucr" maxlength="20" readonly' in consignment
+    assert 'number: document.querySelector("#consignment-ucr-filter")' in consignment
 
 
 @pytest.mark.django_db

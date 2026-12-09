@@ -219,8 +219,17 @@
   function framePath() {
     try { return frame.contentWindow.location.pathname; } catch (error) { return ""; }
   }
+  // A screen the learner opens directly has an address; a record's own
+  // screen (UCR details, MDA application, BOE) has a pattern instead.
+  function atScreen(step) {
+    if (step.screen_url) return framePath() === step.screen_url;
+    if (step.screen_path) {
+      try { return new RegExp(step.screen_path).test(framePath()); } catch (error) { return false; }
+    }
+    return false;
+  }
   function onScreen(step) {
-    return !step.screen_url || framePath() === step.screen_url;
+    return (!step.screen_url && !step.screen_path) || atScreen(step);
   }
   function addStyle(doc) {
     if (!doc || doc.getElementById("tp-guide-style")) return;
@@ -249,7 +258,7 @@
       return link.pathname === url && visible(link);
     }) || null;
   }
-  function isField(step) { return step.action === "type" || step.action === "choose" || step.action === "tick"; }
+  function isField(step) { return step.action === "type" || step.action === "choose" || step.action === "tick" || step.action === "attach"; }
 
   /* Highlight the current step's control, and every other field this group
      still expects, so the learner sees the whole job on the page. */
@@ -290,6 +299,7 @@
     if (step.action === "type") return step.value ? same(node.value, step.value) : Boolean(clip(node.value));
     if (step.action === "choose") return same(selectionOf(node), step.value);
     if (step.action === "tick") return (step.value === "unchecked") === (selectionOf(node) === "unchecked");
+    if (step.action === "attach") return Boolean(node.files && node.files.length);
     return null;
   }
 
@@ -342,7 +352,7 @@
     }
     var doc = frameDoc();
     if (step.action === "open" || (step.opens_screen && step.action === "click")) {
-      if (step.screen_url && framePath() === step.screen_url) return complete();
+      if (atScreen(step)) return complete();
       var target = step.target ? highlight(scroll) : null;
       show.hidden = !target;
       status(target ? "Click the highlighted link in the simulator." : "Open the " + step.screen_label + " screen in the simulator.");

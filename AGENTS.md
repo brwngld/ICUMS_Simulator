@@ -40,3 +40,9 @@ This covers, at minimum: `static/css/app.css`, `static/js/theme.js`,
 the `UNFOLD` settings block, and the markup/copy of every template under
 `templates/`. Bug fixes that must touch these files still require
 approval of the intended visual/textual outcome before the edit.
+
+## Demonstration studio work (2026-12-04)
+
+Before working on demonstration recording, conversion, guided practicals or
+recording-only saves, read `.claude/skills/demonstration-studio/SKILL.md`
+(how to work on it, and how it fits together).

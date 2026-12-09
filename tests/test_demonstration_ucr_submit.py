@@ -215,29 +215,32 @@ def test_a_submit_addressing_another_instructors_demonstration_is_refused(db):
 
 @pytest.mark.django_db
 @enabled
-def test_a_submit_cannot_carry_attachments(db):
+def test_a_submit_keeps_its_attachments(db, tmp_path):
     from django.core.files.uploadedfile import SimpleUploadedFile
     from django.test import RequestFactory
 
-    world = recording("submit-attachments")
-    record = demo_ucr(world["session"], status=UcrDeclaration.Status.DRAFT)
-    request = RequestFactory().post(
-        "/practical/single-window/ucr/submit/",
-        data={
-            "payload": json.dumps(save_body(draft_id=record.pk)),
-            "file_0": SimpleUploadedFile("invoice.pdf", b"%PDF-1.4 trivial"),
-        },
-    )
-    request.user = world["instructor"]
-    request.session = SessionEngine.SessionStore()
-    request.session[DRAFT_SESSION_KEY] = str(world["session"].pk)
+    with override_settings(MEDIA_ROOT=str(tmp_path)):
+        world = recording("submit-attachments")
+        record = demo_ucr(world["session"], status=UcrDeclaration.Status.DRAFT)
+        request = RequestFactory().post(
+            "/practical/single-window/ucr/submit/",
+            data={
+                "payload": json.dumps(save_body(
+                    draft_id=record.pk, documents=[{"code": "003", "name": "Invoice", "reference": "INV-1"}],
+                )),
+                "file_0": SimpleUploadedFile("invoice.pdf", b"%PDF-1.4 trivial"),
+            },
+        )
+        request.user = world["instructor"]
+        request.session = SessionEngine.SessionStore()
+        request.session[DRAFT_SESSION_KEY] = str(world["session"].pk)
 
-    response = submit_demonstration_ucr(request)
+        response = submit_demonstration_ucr(request)
 
-    assert response.status_code == 400
-    assert json.loads(response.content)["code"] == "attachment_denied"
-    record.refresh_from_db()
-    assert record.status == UcrDeclaration.Status.DRAFT
+        assert response.status_code == 200, response.content
+        record.refresh_from_db()
+        assert record.status == UcrDeclaration.Status.SUBMITTED
+        assert [item.original_name for item in record.attachments.all()] == ["invoice.pdf"]
 
 
 @pytest.mark.django_db

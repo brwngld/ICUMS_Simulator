@@ -263,6 +263,7 @@
         if (type === "checkbox") return "checkbox";
         if (type === "radio") return "radio";
         if (type === "search") return "search";
+        if (type === "file") return "file";
         if (type === "button" || type === "submit" || type === "reset") return "button";
         return "input";
       }
@@ -356,6 +357,7 @@
   function enqueue(item) {
     if (disabled || queue.length >= QUEUE_LIMIT) return;
     item.idempotency_key = uuid();
+    item.at = Date.now();   /* when it happened; the batch's sent_at puts it on the server's clock */
     if (pageRoute) item.route_name = pageRoute;
     queue.push(item);
     if (queue.length >= FLUSH_SIZE) flush();
@@ -366,11 +368,13 @@
     if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
     if (disabled || sending || !queue.length) return;
     var batch = queue.splice(0, BATCH_LIMIT);
-    post(batch, JSON.stringify({ events: batch }), 1);
+    post(batch, 1);
   }
 
-  function post(batch, body, attempt) {
+  function post(batch, attempt) {
     sending = true;
+    /* Stamped at each attempt, so a retried batch's events keep their real age. */
+    var body = JSON.stringify({ events: batch, sent_at: Date.now() });
     fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
@@ -380,17 +384,17 @@
     }).then(function (response) {
       sending = false;
       if (response.status === 403 || response.status === 401) { disable(); return; }
-      if (!response.ok) retryOrDrop(batch, body, attempt);   /* 503s retry; 400s drop */
+      if (!response.ok) retryOrDrop(batch, attempt);   /* 503s retry; 400s drop */
       else if (queue.length) flush();
     }).catch(function () {
       /* A network failure is not a response: release the single flight so a
          dropped batch can never stall every later flush on the page. */
       sending = false;
-      retryOrDrop(batch, body, attempt);
+      retryOrDrop(batch, attempt);
     });
   }
 
-  function retryOrDrop(batch, body, attempt) {
+  function retryOrDrop(batch, attempt) {
     if (attempt >= MAX_ATTEMPTS) {
       if (queue.length) flush();   /* bounded: drop this batch, keep the rest moving */
       return;
@@ -398,7 +402,7 @@
     sending = true;   /* hold the line: a retry keeps its place ahead of later batches */
     setTimeout(function () {
       if (disabled) { sending = false; return; }
-      post(batch, body, attempt + 1);
+      post(batch, attempt + 1);
     }, 400 * attempt);
   }
 
@@ -573,7 +577,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json", "X-CSRFToken": csrfToken },
           credentials: "same-origin",
-          body: JSON.stringify({ events: batch }),
+          body: JSON.stringify({ events: batch, sent_at: Date.now() }),
           keepalive: true,
         });
       } catch (error) { /* unloading: nothing further is possible */ }

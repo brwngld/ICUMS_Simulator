@@ -261,7 +261,7 @@ DEMONSTRATION_INTERACTION_ACTIONS = frozenset({
 #: Stage A: control kinds an interaction may name. Codes, not free text — the
 #: same fail-closed shape every other stored value obeys.
 DEMONSTRATION_INTERACTION_KINDS = frozenset({
-    "button", "link", "select", "checkbox", "radio", "input", "search", "textarea", "form", "row",
+    "button", "link", "select", "checkbox", "radio", "input", "search", "textarea", "form", "row", "file",
 })
 
 #: Where a recorded field value came from when the instructor did not type it.
@@ -1018,6 +1018,29 @@ def _interaction_payload(kind, raw):
     return payload
 
 
+#: How far back a recorder time may reach before it is ignored (2026-12-09).
+OCCURRED_AT_WINDOW_MS = 60 * 60 * 1000
+
+
+def _client_ms(value):
+    return value if isinstance(value, int) and not isinstance(value, bool) and value > 0 else None
+
+
+def _occurred_at(raw, sent_at, received):
+    """When the instructor did it, moved onto the server's clock.
+
+    The recorder stamps each event (``at``) and the batch (``sent_at``) with
+    its own clock; the gap between them is the event's age when sent, so the
+    server's receipt time minus that age is when it happened. The browser's
+    clock never has to agree with the server's. A missing or implausible
+    stamp leaves the time blank.
+    """
+    at, sent = _client_ms(raw.get("at")), _client_ms(sent_at)
+    if at is None or sent is None or not 0 <= sent - at <= OCCURRED_AT_WINDOW_MS:
+        return None
+    return received - timedelta(milliseconds=sent - at)
+
+
 def _prepared_interaction(raw):
     """One interaction event collapsed to storable fields, or a refusal."""
     if not isinstance(raw, dict):
@@ -1040,7 +1063,7 @@ def _prepared_interaction(raw):
     }
 
 
-def append_interaction_events(request, events):
+def append_interaction_events(request, events, sent_at=None):
     """One ordered batch of universal interaction events from the recorder.
 
     Stage A's capture layer speaks for every simulator screen at once: the verbs
@@ -1059,6 +1082,9 @@ def append_interaction_events(request, events):
     if len(events) > INTERACTION_BATCH_LIMIT:
         raise DemonstrationError("An interaction batch is too large.", "payload_rejected", 400)
     prepared = [_prepared_interaction(raw) for raw in events]
+    received = timezone.now()
+    for raw, item in zip(events, prepared):
+        item["occurred_at"] = _occurred_at(raw, sent_at, received)
     return [
         _append(session, event_type=DemonstrationEvent.EventType.INTERACTION, **item)
         for item in prepared
@@ -1066,7 +1092,8 @@ def append_interaction_events(request, events):
 
 
 def _append(
-    session, *, event_type, action_code, payload, idempotency_key=None, route_name="", record_kind="", record_id=None
+    session, *, event_type, action_code, payload, idempotency_key=None, route_name="", record_kind="", record_id=None,
+    occurred_at=None,
 ):
     """Reserve the next sequence and write the event — or return the retried one.
 
@@ -1095,7 +1122,7 @@ def _append(
                 with transaction.atomic():
                     reserved = _reserve_sequence(session.pk, state, moment)
                     event = DemonstrationEvent.objects.create(
-                        session_id=session.pk, idempotency_key=key, sequence=reserved, **fields
+                        session_id=session.pk, idempotency_key=key, sequence=reserved, occurred_at=occurred_at, **fields
                     )
                 return event
         except IntegrityError as exc:

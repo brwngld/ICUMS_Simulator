@@ -99,11 +99,28 @@ def demonstration_record_in_session(session, *, record_kind, record_id):
 def delete_demonstration_ucrs(session):
     """Remove this session's records. Ordinary rows cannot be reached.
 
-    Attachments cascade with the record they belong to. Demonstration uploads
-    are not enabled, so no stored file is orphaned here; before uploads are
-    approved, discard has to collect storage names and delete blobs on commit.
+    Attachment rows cascade with the record they belong to; their stored
+    files are deleted once the discard commits, so none is orphaned.
     """
+    from django.db import transaction as _transaction
+
+    from .models import UcrDocumentAttachment
+
+    files = [
+        (attachment.file.storage, attachment.file.name)
+        for attachment in UcrDocumentAttachment.objects.filter(ucr__in=demonstration_ucrs(session))
+        if attachment.file
+    ]
     deleted, _ = demonstration_ucrs(session).delete()
+
+    def _remove_files():
+        for storage, name in files:
+            try:
+                storage.delete(name)
+            except OSError:
+                pass
+
+    _transaction.on_commit(_remove_files)
     return deleted
 
 
@@ -407,12 +424,9 @@ def _scoped_save(request, session):
     parsed, errors = _parsed_payload(request)
     if errors:
         return JsonResponse({"errors": errors}, status=400)
-    if request.FILES:
-        # Attachments stay out of scope for Stage 1B: no demonstration file is
-        # ever written, so no upload can orphan itself against a discard.
-        raise demonstrations.DemonstrationError(
-            "Attachments cannot be recorded in a demonstration.", "attachment_denied", 400
-        )
+    refused = _attachment_refusal(parsed, request)
+    if refused is not None:
+        return refused
 
     key = demonstrations.client_idempotency_key(_request_idempotency_key(request))
 
@@ -485,6 +499,8 @@ def _scoped_save(request, session):
                 payload=payload,
                 idempotency_key=key,
             )
+            if event.record_id == record.pk:
+                _store_attachments(record, request)
             if event.record_id != record.pk:
                 # This key was claimed by a concurrent twin while this attempt
                 # wrote its own row. The twin's record is the answer; the
@@ -499,6 +515,39 @@ def _scoped_save(request, session):
             ) from None
         event = claimed.event
     return _saved_response(record, event)
+
+
+def _attachment_refusal(parsed, request):
+    """The ordinary save's attachment rules (2026-12-04: demonstrations may
+    attach documents, so a lesson can show and check them). Returns the
+    ordinary error response, or None."""
+    from django.core.exceptions import ValidationError
+
+    from .views import _validate_ucr_attachments
+
+    try:
+        _validate_ucr_attachments(parsed["documents"], request)
+    except ValidationError as error:
+        return JsonResponse({"error": error.messages[0]}, status=400)
+    return None
+
+
+def _store_attachments(record, request):
+    from .views import _save_ucr_attachments
+
+    _save_ucr_attachments(record, request)
+
+
+def _attachment_names(record):
+    """The saved file name per document row. No link: the file route serves
+    learner records only, so the page shows the name as plain text."""
+    first_by_row = {}
+    for attachment in record.attachments.all():
+        first_by_row.setdefault(attachment.row_index, attachment)
+    return [
+        {"row_index": row_index, "name": attachment.original_name, "url": ""}
+        for row_index, attachment in sorted(first_by_row.items())
+    ]
 
 
 class _KeyClaimed(Exception):
@@ -623,7 +672,7 @@ def _saved_response(record, event):
             "id": record.pk,
             "temp_no": record.temp_no,
             "status": record.status,
-            "attachments": [],
+            "attachments": _attachment_names(record),
             "demonstration": True,
             "recorded": {
                 "event_id": str(event.pk),
@@ -697,11 +746,9 @@ def _scoped_submit(request, session):
     parsed, errors = _parsed_payload(request)
     if errors:
         return JsonResponse({"errors": errors}, status=400)
-    if request.FILES:
-        # Attachments stay out of scope, exactly as for the scoped save.
-        raise demonstrations.DemonstrationError(
-            "Attachments cannot be recorded in a demonstration.", "attachment_denied", 400
-        )
+    refused = _attachment_refusal(parsed, request)
+    if refused is not None:
+        return refused
 
     key = demonstrations.client_idempotency_key(_request_idempotency_key(request))
 
@@ -755,6 +802,8 @@ def _scoped_submit(request, session):
                 payload=payload,
                 idempotency_key=key,
             )
+            if event.record_id == target.pk:
+                _store_attachments(target, request)
             if event.record_id != target.pk:
                 transaction.set_rollback(True)
                 raise _KeyClaimed(event)
@@ -783,7 +832,7 @@ def _submit_response(record, event):
             "ucr_no": record.ucr_no,
             "status": record.status,
             "detail_url": reverse("ucr-detail", args=(record.pk,)),
-            "attachments": [],
+            "attachments": _attachment_names(record),
             "demonstration": True,
             "recorded": {
                 "event_id": str(event.pk),

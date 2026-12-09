@@ -43,7 +43,7 @@ from django.utils import timezone
 
 from learning import rich_text
 from onboarding.models import Enrolment, ProgrammeVersion
-from scenarios.bindings import SIMULATOR_BINDING_ROUTES, VERIFY_RECORDS
+from scenarios.bindings import SIMULATOR_BINDING_ROUTES, STEP_SCREENS, VERIFY_RECORDS
 
 
 class HybridCourse(models.Model):
@@ -203,6 +203,7 @@ class PracticalStep(models.Model):
         CHOOSE = "choose", "Choose"
         TICK = "tick", "Tick or untick"
         PICK = "pick", "Pick from a popup list"
+        ATTACH = "attach", "Attach a file"
 
     section = models.CharField(max_length=160, blank=True)
     action = models.CharField(max_length=10, choices=Action.choices, blank=True)
@@ -217,11 +218,11 @@ class PracticalStep(models.Model):
         ]
 
     def clean(self):
-        if self.screen and self.screen not in SIMULATOR_BINDING_ROUTES:
+        if self.screen and self.screen not in STEP_SCREENS:
             raise ValidationError({"screen": "Choose a simulator screen from the approved registry."})
 
     def screen_label(self):
-        return SIMULATOR_BINDING_ROUTES.get(self.screen, "")
+        return STEP_SCREENS.get(self.screen, "")
 
     def __str__(self):
         return self.title
@@ -1484,6 +1485,11 @@ class DemonstrationEvent(models.Model):
     # A key always exists; only a client that sent one can collide with itself.
     idempotency_key = models.UUIDField(default=uuid.uuid4)
     created_at = models.DateTimeField(auto_now_add=True)
+    # When the instructor did it, on the server's clock (2026-12-09). Clicks
+    # reach the server in batches, often after the save or page they caused;
+    # conversion orders a recording by this time. Blank on server-written
+    # events and on recordings made before it existed.
+    occurred_at = models.DateTimeField(blank=True, null=True)
 
     class Meta:
         ordering = ("sequence", "id")
