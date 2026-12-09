@@ -528,11 +528,14 @@ img, svg { display: block; }
 
 .table-add { width: 1%; white-space: nowrap; text-align: right; }
 .table-add .btn { min-height: 32px; padding: 0 14px; font-size: var(--fs-13); }
-/* eDocuments Details as in ICUMS (2026-12-09): a full grid with a shaded
-   header, a small boxed Add, and "No data found." while it has no rows. */
-.table.ucr-documents { border-collapse: collapse; border: 1px solid var(--line); }
-.table.ucr-documents th, .table.ucr-documents td { border: 1px solid var(--line); }
-.table.ucr-documents thead th { background: var(--surface-2); text-align: center; }
+/* ICUMS grid tables (2026-12-09): every cell boxed, a shaded centred
+   header, and a centred "No data found." row. Used by eDocuments Details
+   and the Search UCR results. */
+.table.table--grid { border-collapse: collapse; border: 1px solid var(--line); }
+.table.table--grid th, .table.table--grid td { border: 1px solid var(--line); }
+.table.table--grid thead th { background: var(--surface-2); text-align: center; }
+.table.table--grid .empty-row td { text-align: center; color: var(--muted); }
+/* eDocuments Details: a small boxed Add, and "No data found." while it has no rows. */
 .table.ucr-documents .table-add { text-align: center; }
 .table.ucr-documents .table-add .btn { min-height: 26px; padding: 0 10px; border-radius: 4px; font-size: var(--fs-12); }
 .ucr-documents-empty { display: none; }
@@ -554,9 +557,9 @@ img, svg { display: block; }
 .document-file-cell input[type="file"]::file-selector-button { margin-right: 8px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--line); color: var(--ink); font: inherit; cursor: pointer; }
 .document-file-cell input[type="file"]::file-selector-button:hover { background: var(--line-strong); }
 
-.form-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.form-actions .btn { min-height: 40px; }
-@media (min-width: 768px) { .form-actions { display: flex; justify-content: flex-end; } .form-actions .btn { min-width: 104px; } }
+/* List / Save / Submit keep their own size at every width (2026-12-09). */
+.form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.form-actions .btn { min-height: 40px; min-width: 104px; }
 .checkbox { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--fs-14); }
 .checkbox input { width: 20px; height: 20px; accent-color: var(--sim); }
 

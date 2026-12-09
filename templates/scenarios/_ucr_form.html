@@ -69,7 +69,7 @@ ucr-amend.js and ucr-document-codes.js address, and what the demonstration recor
   <section class="card card--flush" aria-labelledby="ucr-documents-h">
     <div style="padding:16px 18px 10px"><h2 id="ucr-documents-h" class="form-title">eDocuments Details</h2></div>
     <div class="table-wrap">
-      <table class="table ucr-documents" style="min-width:760px">
+      <table class="table table--grid ucr-documents" style="min-width:760px">
         <thead><tr><th scope="col">No.</th><th scope="col">Document Type</th><th scope="col">Reference No.</th><th scope="col">Attached File</th>{% if ucr_mode == 'view' %}<th scope="col">Registration Date</th>{% endif %}<th scope="col" class="table-add">{% if ucr_mode != 'view' %}<button id="add-document" class="btn btn--secondary" type="button">Add</button>{% else %}<span class="sr-only">Actions</span>{% endif %}</th></tr></thead>
         <tbody id="document-rows">
           {% if ucr_mode != 'create' %}
