@@ -88,9 +88,12 @@ def _scoped_mda_request(request, session, key="request_id"):
     record_id = _url_argument(request, key)
     if record_id is None:
         return None
-    return MdaConsignmentRequest.all_objects.filter(
-        pk=record_id, demonstration_session=session,
-    ).first()
+    from .demonstration_ucr import adopt_into_session
+
+    # Any of this instructor's recordings; a request continued here moves in.
+    return adopt_into_session(MdaConsignmentRequest.all_objects.filter(
+        pk=record_id, owner=request.user, demonstration_session__isnull=False,
+    ).first(), session)
 
 
 def _scoped_boe(request, session, key="declaration_id"):
@@ -98,9 +101,11 @@ def _scoped_boe(request, session, key="declaration_id"):
     record_id = _url_argument(request, key)
     if record_id is None:
         return None
-    return BoeDeclaration.all_objects.filter(
-        pk=record_id, demonstration_session=session,
-    ).first()
+    from .demonstration_ucr import adopt_into_session
+
+    return adopt_into_session(BoeDeclaration.all_objects.filter(
+        pk=record_id, owner=request.user, demonstration_session__isnull=False,
+    ).first(), session)
 
 
 # --- MDA scoped services ------------------------------------------------------
@@ -145,9 +150,11 @@ def _scoped_mda_create(request, session):
 
     payload = _json.loads(request.body.decode("utf-8"))
     consignment_id = str(payload.get("consignment_application_id") or "")
-    consignment = ConsignmentApplication.all_objects.filter(
-        pk=int(consignment_id), demonstration_session=session,
-    ).first() if consignment_id.isdigit() else None
+    from .demonstration_ucr import adopt_into_session
+
+    consignment = adopt_into_session(ConsignmentApplication.all_objects.filter(
+        pk=int(consignment_id), owner=request.user, demonstration_session__isnull=False,
+    ).first() if consignment_id.isdigit() else None, session)
     if consignment is None:
         raise DemonstrationError(
             "Link the MDA request to a demonstration consignment application.",
@@ -344,7 +351,7 @@ def _scoped_boe_create(request, session):
     idf_number = str(payload.get("idf_number", "")).strip()
     idf = MdaConsignmentRequest.all_objects.filter(
         application_no__iexact=idf_number, mda__code="MOTI",
-        demonstration_session=session,
+        owner=request.user, demonstration_session__isnull=False,
     ).first()
     if idf is None:
         raise DemonstrationError("The IDF number is not valid. Check it and try again.", "idf_not_found", 400)
@@ -363,7 +370,7 @@ def _scoped_boe_create(request, session):
         raise DemonstrationError("Select the zone before creating the declaration.", "zone_invalid", 400)
 
     ucr = idf.consignment_application.ucr
-    if BoeDeclaration.all_objects.filter(ucr=ucr, demonstration_session=session).exists():
+    if BoeDeclaration.all_objects.filter(ucr=ucr).exists():
         raise DemonstrationError("This UCR has already been used in a BOE declaration.", "already_declared", 400)
 
     with transaction.atomic():
@@ -442,7 +449,7 @@ def _scoped_boe_submit(request, session):
         if agency not in active_agencies:
             continue  # e.g. DVLA has no application workflow in the simulator yet
         approved = MdaConsignmentRequest.all_objects.filter(
-            consignment_application__ucr=target.ucr, demonstration_session=session,
+            consignment_application__ucr=target.ucr, owner=target.owner, demonstration_session__isnull=False,
             mda__code=agency, status=MdaStatus.APPROVED,
         ).exists()
         if not approved:

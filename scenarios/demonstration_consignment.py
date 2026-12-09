@@ -18,6 +18,12 @@ from hybrid.verification import is_database_contention
 
 from .models import ConsignmentApplication, MdaConsignmentRequest, UcrDeclaration, allocate_application_number
 
+
+def _adopt(record, session):
+    from .demonstration_ucr import adopt_into_session
+
+    return adopt_into_session(record, session)
+
 logger = logging.getLogger(__name__)
 
 CONSIGNMENT_SAVE_ACTION_CODE = "consignment.saved"
@@ -46,7 +52,7 @@ def _parse_payload(request, session):
     def _find_ucr(ucr_no):
         return UcrDeclaration.all_objects.filter(
             owner=request.user, ucr_no__iexact=ucr_no,
-            status=UcrDeclaration.Status.SUBMITTED, demonstration_session=session,
+            status=UcrDeclaration.Status.SUBMITTED, demonstration_session__isnull=False,
         ).first()
 
     return _parse_application_payload(request, find_ucr=_find_ucr)
@@ -109,10 +115,11 @@ def _scoped_save(request, session):
     target = None
     if app_id.isdigit():
         target = ConsignmentApplication.all_objects.filter(
-            pk=int(app_id), demonstration_session=session,
+            pk=int(app_id), owner=request.user, demonstration_session__isnull=False,
         ).first()
         if target and target.status != ConsignmentApplication.Status.DRAFT:
             raise DemonstrationError("This application has already been submitted.", "already_submitted", 400)
+        _adopt(target, session)
 
     with transaction.atomic():
         if target is None:
@@ -159,7 +166,7 @@ def _scoped_submit(request, session):
         return error_response
     app_id = str(data.get("app_id") or "")
     target = ConsignmentApplication.all_objects.filter(
-        pk=int(app_id), demonstration_session=session,
+        pk=int(app_id), owner=request.user, demonstration_session__isnull=False,
     ).first() if app_id.isdigit() else None
     if target is None:
         raise DemonstrationError(
@@ -167,6 +174,7 @@ def _scoped_submit(request, session):
         )
     if target.status != ConsignmentApplication.Status.DRAFT:
         raise DemonstrationError("This application has already been submitted.", "already_submitted", 400)
+    _adopt(target, session)
 
     from django.utils import timezone
 
@@ -225,7 +233,7 @@ def create_demonstration_consignment_mda(request):
         ucr_no = str(payload.get("ucr_no", "")).strip()
         ucr = UcrDeclaration.all_objects.filter(
             owner=request.user, ucr_no__iexact=ucr_no,
-            status=UcrDeclaration.Status.SUBMITTED, demonstration_session=session,
+            status=UcrDeclaration.Status.SUBMITTED, demonstration_session__isnull=False,
         ).first() if ucr_no else None
         if ucr is None:
             raise DemonstrationError("Search and choose an issued UCR number first.", "ucr_not_found", 400)
@@ -244,10 +252,10 @@ def create_demonstration_consignment_mda(request):
 
         initial = _initial_to_model_fields(_application_initial_from_ucr(ucr))
         with transaction.atomic():
-            application_record = ConsignmentApplication.all_objects.filter(
+            application_record = _adopt(ConsignmentApplication.all_objects.filter(
                 owner=request.user, ucr=ucr, status=ConsignmentApplication.Status.DRAFT,
-                demonstration_session=session,
-            ).first()
+                demonstration_session__isnull=False,
+            ).first(), session)
             if application_record is None:
                 application_record = ConsignmentApplication(
                     owner=request.user, ucr=ucr, demonstration_session=session,

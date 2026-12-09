@@ -880,20 +880,20 @@ def ucr_submit_declaration(request):
                          "attachments": _ucr_attachment_payload(record)})
 
 
-def _ucr_search_queryset(request, include_demonstration=False):
+def _ucr_search_queryset(request, demonstration_session=None):
     """Owner's UCRs filtered by the Search UCR criteria; text fields match exactly, not partially.
 
-    ``include_demonstration`` extends the pool with the owner's own
-    demonstration-scoped rows: a recording's UCR is invisible to the ordinary
-    manager, but a picker that continues the procedure must reach it.
-    Listing surfaces keep the ordinary pool only, so a demonstration record
-    never appears as a search result.
+    A recording's UCRs are invisible to the ordinary manager. In the
+    demonstration studio (``demonstration_session`` given) every UCR from the
+    instructor's recordings joins the pool, so Search UCR and the application
+    pickers reach them and earlier work can be continued; outside the studio
+    no recording UCR is ever listed.
     """
     purge_expired_ucr_drafts()
     query = request.GET
     owner = _effective_owner(request)
     records = UcrDeclaration.objects.filter(owner=owner)
-    if include_demonstration:
+    if demonstration_session is not None:
         records = records | UcrDeclaration.all_objects.filter(
             owner=owner, demonstration_session__isnull=False,
         )
@@ -946,7 +946,9 @@ def single_window_received_ucr(request):
 
 @simulator_access_required
 def single_window_search_ucr(request):
-    records, searched = _ucr_search_queryset(request)
+    # In the demonstration studio, the UCRs from the instructor's recordings are
+    # listed too, so earlier work can be picked up; outside they stay hidden.
+    records, searched = _ucr_search_queryset(request, demonstration_session=_studio_session(request))
     # Nothing is listed until the learner enters at least one search criterion.
     return render_student_page(request, "scenarios/single_window_search_ucr.html", {
         "records": records[:200] if searched else UcrDeclaration.objects.none(),
@@ -954,6 +956,15 @@ def single_window_search_ucr(request):
         "filters": request.GET,
         "review_mode": _review_target(request) is not None,
     })
+
+
+def _studio_session(request):
+    """The live recording this browser is bound to, or ``None``."""
+    from hybrid import demonstrations
+
+    if _review_target(request) is not None or not demonstrations.recording_enabled():
+        return None
+    return demonstrations.resolve_bound_session(request)
 
 
 @simulator_access_required
@@ -964,7 +975,8 @@ def ucr_reference_search(request):
     for key in ("status", "date_from", "date_to", "reference"):
         query.pop(key, None)
     request.GET = query
-    records, searched = _ucr_search_queryset(request, include_demonstration=True)
+    # Like Search UCR: recording UCRs in the studio, none outside (2026-12-09).
+    records, searched = _ucr_search_queryset(request, demonstration_session=_studio_session(request))
 
     def party_display(identity, name):
         if identity and name and identity != name:
@@ -2007,7 +2019,13 @@ def single_window_preparation_application(request, mode):
     has_criteria = any(filters.values())
     search_attempted = request.GET.get("searched") == "1"
     if mode == "search" and has_criteria:
-        records = ConsignmentApplication.objects.filter(owner=_effective_owner(request)).select_related("ucr")
+        records = ConsignmentApplication.objects.filter(owner=_effective_owner(request))
+        if _studio_session(request) is not None:
+            # In the studio, the instructor's recording applications too (2026-12-09).
+            records = records | ConsignmentApplication.all_objects.filter(
+                owner=_effective_owner(request), demonstration_session__isnull=False,
+            )
+        records = records.select_related("ucr")
         if filters["ucr"]:
             records = records.filter(ucr__ucr_no__icontains=filters["ucr"])
         if filters["number"]:
@@ -2191,8 +2209,15 @@ def single_window_search_consignment_application(request):
     """Consignment Application search; the records are the MDA applications created from consignment documents."""
     filters = {key: request.GET.get(key, "").strip() for key in
                ("ucr", "number", "exporter", "importer", "mda", "application", "date_from", "date_to", "status")}
-    records = (MdaConsignmentRequest.objects
-               .filter(owner=_effective_owner(request))
+    # MDA requests share one manager, so recording rows are left out here and
+    # only added back in the studio.
+    records = MdaConsignmentRequest.objects.filter(owner=_effective_owner(request), demonstration_session__isnull=True)
+    if _studio_session(request) is not None:
+        # In the studio, the instructor's recording applications too (2026-12-09).
+        records = records | MdaConsignmentRequest.all_objects.filter(
+            owner=_effective_owner(request), demonstration_session__isnull=False,
+        )
+    records = (records
                .select_related("consignment_application__ucr", "mda", "application", "process")
                .order_by("-created_at"))
     if filters["ucr"]:

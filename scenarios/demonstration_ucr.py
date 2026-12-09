@@ -50,6 +50,27 @@ def demonstration_ucrs(session):
     )
 
 
+def instructor_demonstration_rows(model, user):
+    """Every recording-made row of ``model`` this instructor owns, from any of
+    their recordings. In the studio an instructor continues earlier work just
+    as a learner would in the simulator (2026-12-09)."""
+    return model.all_objects.filter(owner=user, demonstration_session__isnull=False)
+
+
+def adopt_into_session(record, session):
+    """An application, MDA request or BOE continued in this recording moves
+    into it, so the recording's guide, checks and discard all see it
+    (2026-12-09). A continued UCR is not moved: the reference flow keeps it
+    on the recording that made it."""
+    # Only work still in progress moves; a submitted record stays where it was
+    # made and is simply used from here.
+    if (record is not None and record.demonstration_session_id != session.pk
+            and str(getattr(record, "status", "")).lower() in ("draft", "dr")):
+        type(record).all_objects.filter(pk=record.pk).update(demonstration_session=session)
+        record.demonstration_session = session
+    return record
+
+
 def count_demonstration_ucrs(session):
     return demonstration_ucrs(session).count()
 
@@ -83,15 +104,15 @@ def demonstration_record_in_session(session, *, record_kind, record_id):
         return get_demonstration_ucr(session, record_id) is not None
     if record_kind == "consignment":
         return ConsignmentApplication._base_manager.filter(
-            demonstration_session=session, pk=record_id,
+            owner=session.instructor, demonstration_session__isnull=False, pk=record_id,
         ).exists()
     if record_kind == "mda":
         return MdaConsignmentRequest._base_manager.filter(
-            demonstration_session=session, pk=record_id,
+            owner=session.instructor, demonstration_session__isnull=False, pk=record_id,
         ).exists()
     if record_kind == "boe":
         return BoeDeclaration._base_manager.filter(
-            demonstration_session=session, pk=record_id,
+            owner=session.instructor, demonstration_session__isnull=False, pk=record_id,
         ).exists()
     return False
 
@@ -106,12 +127,25 @@ def delete_demonstration_ucrs(session):
 
     from .models import UcrDocumentAttachment
 
+    # A UCR another recording still builds on (its application or BOE) moves
+    # into that recording instead of being deleted, so discarding or expiring
+    # this one never breaks the other (2026-12-09).
+    in_use = {}
+    for model in (ConsignmentApplication, BoeDeclaration):
+        for ucr_id, other in (
+            model._base_manager.filter(ucr__in=demonstration_ucrs(session), demonstration_session__isnull=False)
+            .exclude(demonstration_session=session).values_list("ucr_id", "demonstration_session_id")
+        ):
+            in_use.setdefault(ucr_id, other)
+    for ucr_id, other in in_use.items():
+        UcrDeclaration.all_objects.filter(pk=ucr_id).update(demonstration_session_id=other)
+    doomed = demonstration_ucrs(session).exclude(pk__in=in_use)
     files = [
         (attachment.file.storage, attachment.file.name)
-        for attachment in UcrDocumentAttachment.objects.filter(ucr__in=demonstration_ucrs(session))
+        for attachment in UcrDocumentAttachment.objects.filter(ucr__in=doomed)
         if attachment.file
     ]
-    deleted, _ = demonstration_ucrs(session).delete()
+    deleted, _ = doomed.delete()
 
     def _remove_files():
         for storage, name in files:

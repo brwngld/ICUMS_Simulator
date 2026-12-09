@@ -18,6 +18,28 @@ neutral font colours, with unfold's own hover/active backgrounds.
   <link rel="stylesheet" href="{% static 'css/clear-desk-app.css' %}?v=20261203-33">
   <script src="{% static 'js/clear-desk.js' %}?v=20261203-10" defer></script>
   {% endif %}
+  <script>
+    {# Unfold closes the sidebar on every resize of the page below 1280px. Opening #}
+    {# the drawer hides the scrollbar, which widens the page and closed the drawer #}
+    {# again at once (2026-12-09). React only when the window's width changes.    #}
+    document.addEventListener("alpine:init", function () {
+      var unfoldTheme = window.theme;
+      if (typeof unfoldTheme !== "function") return;
+      window.theme = function () {
+        var data = unfoldTheme.apply(this, arguments);
+        var bindings = data && data.themeBindings;
+        var onResize = bindings && bindings["x-resize.window"];
+        if (typeof onResize !== "function") return data;
+        var lastWidth = window.innerWidth;
+        bindings["x-resize.window"] = function () {
+          if (window.innerWidth === lastWidth) return;
+          lastWidth = window.innerWidth;
+          return onResize.apply(this, arguments);
+        };
+        return data;
+      };
+    });
+  </script>
   <style>
     #nav-sidebar :is(h2, h3) {
       font-size: var(--text-sm);
