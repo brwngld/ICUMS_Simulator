@@ -31,6 +31,7 @@ becomes static and collapsible; below it the same sidebar is a drawer).
 | Lesson workspace | Partly approved — simulator pane needs the full UCR form |
 | Simulator portal | In review |
 | Instructor dashboard, Create UCR, Foundations | Draft |
+| Theory builder (2026-12-09) | Approved — implemented 2026-12-09 |
 
 ## States
 

@@ -1,64 +1,80 @@
 {% extends "core/base_student.html" %}{% load static %}
-{% block title %}Course builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Course builder{% endblock %}
+{% block title %}Theory builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory builder{% endblock %}
+
+{% comment %}
+Theory builder list (approved 2026-12-09, design/prototype/theory-builder.html):
+the Theory & Practical "Your courses" pattern — next step, one card per
+version, retired versions folded away.
+{% endcomment %}
+
 {% block content %}
 <div class="cd cd-page cd-instructor">
-<main class="cd-page-body">
-  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Instructor · Theory content</p><h1 class="h1">Manage Courses</h1><p class="muted">Create and configure theory courses, then organise their modules, lessons, sections and assessments.</p></div><button class="btn btn--primary" type="button" data-open-course-modal>+ Create Course</button></header>
-  <section class="card card--flush" aria-label="Courses">
-    <div class="cd-card-bar">
+<main class="cd-page-body tp-home">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">Instructor · Theory</p><h1 class="h1">Your theory courses</h1><p class="muted">Build a course in four steps: add courses by level, add modules and lessons, add the final exam, then publish.</p></div>
+    <button class="btn btn--primary" type="button" data-open-dialog="create-course">+ New course</button>
+  </header>
+
+  {% if not current_rows and not retired_rows %}
+    <section class="card tp-welcome" aria-labelledby="tb-welcome-title">
+      <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+      <h2 class="h2" id="tb-welcome-title">Create your first theory course</h2>
+      <p class="muted">A theory course holds courses at each difficulty level; each has modules, and each module holds its lessons.</p>
+      <ol class="tp-welcome__steps">
+        <li><span class="tp-step-num">1</span><span><strong>Add courses by level</strong><small>Subject areas from Beginner to Advanced, such as “Introduction to Logistics”.</small></span></li>
+        <li><span class="tp-step-num">2</span><span><strong>Add modules and lessons</strong><small>Write each lesson’s sections, key terms and practice questions.</small></span></li>
+        <li><span class="tp-step-num">3</span><span><strong>Add the final exam</strong><small>Learners take it once every required course is finished.</small></span></li>
+        <li><span class="tp-step-num">4</span><span><strong>Publish</strong><small>Learners see the course once you publish it.</small></span></li>
+      </ol>
+      <button class="btn btn--primary" type="button" data-open-dialog="create-course">+ New course</button>
+    </section>
+  {% else %}
+    {% if next_row %}
+      <section class="tp-next" aria-label="Your next step">
+        <small>Your next step</small>
+        <strong>{{ next_row.version.programme.name }}: {{ next_text }}.</strong>
+        <a class="btn" href="{{ next_row.href }}">Open the course →</a>
+      </section>
+    {% endif %}
+
+    <div class="tb-tools">
       <label class="sr-only" for="course-search">Search courses</label>
-      <input class="input" id="course-search" type="search" placeholder="Search courses…" style="flex:1 1 220px;max-width:320px" data-course-search>
-      <label class="sr-only" for="course-status">Filter by status</label>
-      <select class="select" id="course-status" style="width:auto" data-course-status>
-        <option value="all"{% if status_filter == 'all' %} selected{% endif %}>All statuses</option>
-        <option value="draft"{% if status_filter == 'draft' %} selected{% endif %}>Draft</option>
-        <option value="published"{% if status_filter == 'published' %} selected{% endif %}>Published</option>
-        <option value="retired"{% if status_filter == 'retired' %} selected{% endif %}>Retired</option>
-      </select>
+      <input class="input" id="course-search" type="search" placeholder="Search courses…" data-course-search>
+      <div class="tb-filter" role="group" aria-label="Show">
+        <button type="button" data-course-filter="all" aria-pressed="true">All<span class="n">{{ counts.all }}</span></button>
+        <button type="button" data-course-filter="draft" aria-pressed="false">Draft<span class="n">{{ counts.draft }}</span></button>
+        <button type="button" data-course-filter="published" aria-pressed="false">Published<span class="n">{{ counts.published }}</span></button>
+        <button type="button" data-course-filter="retired" aria-pressed="false">Retired<span class="n">{{ counts.retired }}</span></button>
+      </div>
     </div>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr><th scope="col">Course</th><th scope="col">Difficulty</th><th scope="col">Modules</th><th scope="col">Lessons</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
-        <tbody>
-          {% for version in versions %}
-          <tr data-course-row data-status="{{ version.status }}">
-            <td><strong>{{ version.programme.name }}</strong><br><span class="small c-subtle">{{ version.programme.description|default:"No description yet." }}</span></td>
-            <td>{% if version.programme.difficulty %}<span class="pill pill--brand">{{ version.programme.get_difficulty_display }}</span>{% else %}<span class="pill pill--neutral">Not set</span>{% endif %}</td>
-            <td>{{ version.modules.count }}</td>
-            <td>{% with first=version.modules.first %}{% if first %}{{ first.lessons.count }}+{% else %}0{% endif %}{% endwith %}</td>
-            <td>{% if version.status == 'draft' %}<span class="pill pill--neutral">Draft</span>{% elif version.status == 'published' %}<span class="pill pill--success">Published</span>{% else %}<span class="pill pill--warn">Retired</span>{% endif %}</td>
-            <td>
-              <div class="cd-row-actions">
-                {% if version.status == 'draft' %}
-                  <a class="btn btn--primary btn--sm" href="{% url 'course-builder-detail' version.pk %}">Edit</a>
-                  <a class="btn btn--secondary btn--sm" href="{% url 'course-builder-detail' version.pk %}#modules">Modules</a>
-                  <a class="btn btn--secondary btn--sm" href="{% url 'course-review' version.pk %}">Review</a>
-                  <form method="post" action="{% url 'course-delete' version.pk %}" data-delete-course-form data-course-name="{{ version.programme.name }}">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Delete</button></form>
-                {% else %}
-                  <a class="btn btn--secondary btn--sm" href="{% url 'course-view-published' version.pk %}">View</a>
-                  <form method="post" action="{% url 'course-new-draft' version.pk %}">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">New draft</button></form>
-                  {% if version.status == 'published' %}<form method="post" action="{% url 'course-retire' version.pk %}">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Retire</button></form>{% endif %}
-                {% endif %}
-              </div>
-            </td>
-          </tr>
-          {% empty %}
-          <tr><td colspan="6" class="muted">No courses found. Create your first theory course below.</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-  </section>
-  <dialog class="dialog" id="create-course"{% if form.errors %} open{% endif %} aria-labelledby="create-course-title">
+
+    {% if current_rows %}
+      <ul class="tp-courses" aria-label="Courses">
+        {% for row in current_rows %}{% include "instructor_portal/_theory_course_card.html" %}{% endfor %}
+      </ul>
+    {% endif %}
+    <p class="small muted tb-no-match" data-course-empty hidden>No course matches.</p>
+
+    {% if retired_rows %}
+      <details class="tb-retired" data-retired-group>
+        <summary><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevright"></use></svg>Retired courses ({{ retired_rows|length }})</summary>
+        <ul class="tp-courses" aria-label="Retired courses">
+          {% for row in retired_rows %}{% include "instructor_portal/_theory_course_card.html" %}{% endfor %}
+        </ul>
+      </details>
+    {% endif %}
+  {% endif %}
+
+  <dialog class="dialog tp-dialog" id="create-course"{% if form.errors %} open data-has-errors{% endif %} aria-labelledby="create-course-title">
     <form method="post" action="{% url 'course-create' %}" class="dialog__card cd-fields">
       {% csrf_token %}
-      <div class="dialog__head"><h2 id="create-course-title">Create a new draft course</h2><button type="button" class="icon-btn" data-close-course-modal aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <div class="dialog__head"><h2 id="create-course-title">New theory course</h2><button type="button" class="icon-btn" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
       {{ form.name.as_field_group }}
       {{ form.description.as_field_group }}
-      <div class="dialog__actions"><button class="btn btn--primary" type="submit">Create draft course</button></div>
+      <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Create course</button></div>
     </form>
   </dialog>
 </main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
+<script src="{% static 'js/instructor-theory-courses.js' %}?v=20261209-1"></script>
 {% endblock %}

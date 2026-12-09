@@ -1,0 +1,26 @@
+{# One theory version on the Theory builder list (2026-12-09). #}
+<li class="tp-course{% if row.status == 'retired' %} tb-course--retired{% endif %}" data-course-row data-status="{{ row.status }}">
+  <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+  <span class="tp-course__body">
+    <a class="tp-course__link" href="{{ row.href }}">{{ row.version.programme.name }}</a>
+    {% if row.version.programme.description %}<span class="tb-course__desc">{{ row.version.programme.description }}</span>{% endif %}
+    <small>{% if row.status != 'draft' %}Version {{ row.version.version }} · {% endif %}{% if row.courses %}{{ row.courses }} course{{ row.courses|pluralize }} · {% endif %}{{ row.modules }} module{{ row.modules|pluralize }} · {{ row.lessons }} lesson{{ row.lessons|pluralize }} · {{ row.learners }} learner{{ row.learners|pluralize }}</small>
+    {% if row.levels %}<span class="tb-level">{{ row.levels }}</span>{% endif %}
+    {% if row.parts %}
+      <span class="tp-ready"><span class="progress progress--thin progress--success" role="progressbar" aria-label="Parts ready" aria-valuenow="{{ row.done }}" aria-valuemin="0" aria-valuemax="{{ row.parts }}"><span style="width:{{ row.percent }}%"></span></span><span class="tiny muted">{{ row.done }} of {{ row.parts }} parts ready</span></span>
+    {% endif %}
+    {% if row.next and not row.next.publish %}<span class="tp-course__next">Next: {{ row.next.text }}</span>{% endif %}
+  </span>
+  <span class="tp-course__side">
+    <span class="pill {% if row.status == 'published' %}pill--success{% else %}pill--neutral{% endif %}">{{ row.version.get_status_display }}</span>
+    {% if row.status == 'draft' %}
+      {% if row.can_delete %}
+        <form method="post" action="{% url 'course-delete' row.version.pk %}" class="tb-side-form" data-confirm-submit="Delete the draft course “{{ row.version.programme.name }}” and all of its draft content? This cannot be undone.">{% csrf_token %}<button class="btn btn--quiet tp-course__delete" type="submit" aria-label="Delete course {{ row.version.programme.name }}">Delete</button></form>
+      {% endif %}
+    {% else %}
+      <form method="post" action="{% url 'course-new-draft' row.version.pk %}" class="tb-side-form">{% csrf_token %}<button class="btn btn--secondary" type="submit">New draft</button></form>
+      {% if row.status == 'published' %}<form method="post" action="{% url 'course-retire' row.version.pk %}" class="tb-side-form" data-confirm-submit="Retire “{{ row.version.programme.name }}”? Learners keep their history, but no one new can start it.">{% csrf_token %}<button class="btn btn--quiet tp-course__delete" type="submit">Retire</button></form>{% endif %}
+    {% endif %}
+    <svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg>
+  </span>
+</li>

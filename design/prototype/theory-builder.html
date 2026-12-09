@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory builder · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-list="full">
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html">Student progress</a>
+    <a class="nav-link" href="#">Students</a>
+    <a class="nav-link" href="theory-builder.html" aria-current="page">Theory builder</a>
+    <a class="nav-link" href="#">Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#">Reference Library</a>
+    <a class="nav-link" href="simulator-portal.html">Open simulator</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Theory builder</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page tb">
+      <header class="tb-head">
+        <div>
+          <p class="eyebrow eyebrow--brand">Instructor · Theory</p>
+          <h1 class="h1">Your theory courses</h1>
+          <p class="muted">Build a course in four steps: add courses by level, add modules and lessons, add the final exam, then publish.</p>
+        </div>
+        <button type="button" class="btn btn--primary" onclick="document.getElementById('tb-new').showModal()">+ New course</button>
+      </header>
+
+      <!-- Empty state: no theory course yet -->
+      <section class="card tb-welcome" aria-labelledby="tb-welcome-title" data-when="list:empty" hidden>
+        <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+        <h2 class="h2" id="tb-welcome-title">Create your first theory course</h2>
+        <p class="muted">A theory course holds courses at each difficulty level; each has modules, and each module holds its lessons.</p>
+        <ol class="tb-steps">
+          <li><span class="tb-step-num">1</span><span><strong>Add courses by level</strong><small>Subject areas from Beginner to Advanced, such as “Introduction to Logistics”.</small></span></li>
+          <li><span class="tb-step-num">2</span><span><strong>Add modules and lessons</strong><small>Write each lesson’s sections, key terms and practice questions.</small></span></li>
+          <li><span class="tb-step-num">3</span><span><strong>Add the final exam</strong><small>Learners take it once every required course is finished.</small></span></li>
+          <li><span class="tb-step-num">4</span><span><strong>Publish</strong><small>Learners see the course once you publish it.</small></span></li>
+        </ol>
+        <button type="button" class="btn btn--primary" onclick="document.getElementById('tb-new').showModal()">+ New course</button>
+      </section>
+
+      <div class="tb" data-when="list:full">
+        <section class="tb-next" aria-label="Your next step">
+          <small>Your next step</small>
+          <strong>Customs Training: finish the lesson “Logistics careers and roles”.</strong>
+          <a class="btn" href="theory-course.html">Open the course →</a>
+        </section>
+
+        <div class="tb-tools">
+          <label class="sr-only" for="tb-q">Search courses</label>
+          <input class="input" id="tb-q" type="search" placeholder="Search courses…">
+          <div class="tb-filter" role="group" aria-label="Show" data-press-group>
+            <button type="button" data-press aria-pressed="true">All<span class="n">7</span></button>
+            <button type="button" data-press aria-pressed="false">Draft<span class="n">2</span></button>
+            <button type="button" data-press aria-pressed="false">Published<span class="n">1</span></button>
+            <button type="button" data-press aria-pressed="false">Retired<span class="n">4</span></button>
+          </div>
+        </div>
+
+        <ul class="tb-list" aria-label="Courses">
+          <li class="tb-course">
+            <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <span class="tb-course__body">
+              <a class="tb-course__link" href="theory-course.html">Customs Training</a>
+              <small>5 courses · 15 modules · 60 lessons · 0 learners</small>
+              <span class="tb-level">Beginner → Advanced</span>
+              <span class="tb-ready"><span class="progress progress--thin progress--success" role="progressbar" aria-label="Parts ready" aria-valuenow="2" aria-valuemin="0" aria-valuemax="4"><span style="width:50%"></span></span><span class="tiny muted">2 of 4 parts ready</span></span>
+              <span class="tb-course__next">Next: Finish the lesson “Logistics careers and roles”</span>
+            </span>
+            <span class="tb-course__side">
+              <span class="pill pill--neutral">Draft</span>
+              <button type="button" class="btn btn--quiet tb-course__delete" aria-label="Delete course Customs Training">Delete</button>
+              <svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg>
+            </span>
+          </li>
+          <li class="tb-course">
+            <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <span class="tb-course__body">
+              <a class="tb-course__link" href="theory-course.html">Customs Clearance and Compliance</a>
+              <span class="tb-course__desc">A structured learning journey covering customs law, declarations, classification, valuation, border controls, regulatory requirements, special regimes, risk management and professional customs practice.</span>
+              <small>0 courses · 0 modules · 0 lessons</small>
+              <span class="tb-ready"><span class="progress progress--thin progress--success" role="progressbar" aria-label="Parts ready" aria-valuenow="0" aria-valuemin="0" aria-valuemax="4"><span style="width:0%"></span></span><span class="tiny muted">0 of 4 parts ready</span></span>
+              <span class="tb-course__next">Next: Add the first course</span>
+            </span>
+            <span class="tb-course__side">
+              <span class="pill pill--neutral">Draft</span>
+              <button type="button" class="btn btn--quiet tb-course__delete" aria-label="Delete course Customs Clearance and Compliance">Delete</button>
+              <svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg>
+            </span>
+          </li>
+          <li class="tb-course">
+            <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+            <span class="tb-course__body">
+              <a class="tb-course__link" href="theory-course.html">Ghana Standards Authority Requirements for Customs Business</a>
+              <small>5 courses · 5 modules · 8 lessons · 12 learners</small>
+              <span class="tb-level">Beginner → Intermediate</span>
+              <span class="tb-ready"><span class="progress progress--thin progress--success" role="progressbar" aria-label="Parts ready" aria-valuenow="4" aria-valuemin="0" aria-valuemax="4"><span style="width:100%"></span></span><span class="tiny muted">4 of 4 parts ready</span></span>
+            </span>
+            <span class="tb-course__side">
+              <span class="pill pill--success">Published</span>
+              <button type="button" class="btn btn--secondary">New draft</button>
+              <svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg>
+            </span>
+          </li>
+        </ul>
+
+        <details class="tb-retired">
+          <summary><svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevright"></use></svg>Retired courses (4)</summary>
+          <ul class="tb-list" aria-label="Retired courses">
+            <li class="tb-course tb-course--retired">
+              <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+              <span class="tb-course__body">
+                <a class="tb-course__link" href="#">Experience demo A1</a>
+                <span class="tb-course__desc">Fictional demo programme built by the instructor walk.</span>
+                <small>2 modules · 3 lessons · retired 14 Nov 2026</small>
+              </span>
+              <span class="tb-course__side"><span class="pill pill--neutral">Retired</span><button type="button" class="btn btn--secondary">New draft</button><svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg></span>
+            </li>
+            <li class="tb-course tb-course--retired">
+              <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+              <span class="tb-course__body">
+                <a class="tb-course__link" href="#">Experience Ladder (sample)</a>
+                <span class="tb-course__desc">Fictional sample programme used to walk the five difficulty levels.</span>
+                <small>7 modules · 9 lessons · retired 2 Nov 2026</small>
+              </span>
+              <span class="tb-course__side"><span class="pill pill--neutral">Retired</span><button type="button" class="btn btn--secondary">New draft</button><svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg></span>
+            </li>
+            <li class="tb-course tb-course--retired">
+              <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+              <span class="tb-course__body">
+                <a class="tb-course__link" href="#">Ghana Standards Authority Requirements for Customs Business</a>
+                <small>Version 2 · 6 modules · 7 lessons · retired 20 Oct 2026</small>
+              </span>
+              <span class="tb-course__side"><span class="pill pill--neutral">Retired</span><button type="button" class="btn btn--secondary">New draft</button><svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg></span>
+            </li>
+            <li class="tb-course tb-course--retired">
+              <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+              <span class="tb-course__body">
+                <a class="tb-course__link" href="#">Ghana Standards Authority Requirements for Customs Business</a>
+                <small>Version 1 · 5 modules · 6 lessons · retired 1 Oct 2026</small>
+              </span>
+              <span class="tb-course__side"><span class="pill pill--neutral">Retired</span><button type="button" class="btn btn--secondary">New draft</button><svg class="icon c-subtle" aria-hidden="true"><use href="#i-chevright"></use></svg></span>
+            </li>
+          </ul>
+        </details>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="tb-dialog" id="tb-new" aria-labelledby="tb-new-title">
+  <form method="dialog">
+    <div class="tb-dialog__head">
+      <h2 class="h2" id="tb-new-title">New theory course</h2>
+      <button type="submit" class="icon-btn" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="field">
+      <label class="label" for="tb-name">Course name <span class="req">*</span></label>
+      <input class="input" id="tb-name" placeholder="e.g. Customs Clearance and Compliance">
+    </div>
+    <div class="field">
+      <label class="label" for="tb-desc">Description</label>
+      <textarea class="textarea" id="tb-desc" rows="3" placeholder="What learners will be able to do after the course."></textarea>
+      <span class="small muted">Shown to learners on their roadmap.</span>
+    </div>
+    <div class="row" style="justify-content:flex-end;gap:8px">
+      <button type="submit" class="btn btn--secondary">Cancel</button>
+      <button type="submit" class="btn btn--primary">Create course</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Courses:
+      <button type="button" data-demo-set="list:full">Some</button>
+      <button type="button" data-demo-set="list:empty">None yet</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

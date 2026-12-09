@@ -204,7 +204,7 @@ def test_course_builder_detail_renders_full_shell(client, tutor, student, progra
     assert "sidebarToggle" in html                      # sidebar hide/show control
     assert 'href="/instructor/"' in html                # breadcrumb trail
     assert version.programme.name in html
-    assert "Course builder" in html
+    assert "Theory builder" in html
     assert response.context["breadcrumbs"], "expected a breadcrumb trail"
 
 

@@ -1,0 +1,107 @@
+"""Theory builder redesign (approved 2026-12-09): the course list and the
+course page show levels, courses, modules and lessons with ticks, the parts
+count and the next step."""
+import pytest
+from django.urls import reverse
+
+from assessments.models import Assessment
+from learning.models import Lesson
+from onboarding.models import ProgrammeVersion
+from tests.test_course_hierarchy import _assessment, _course, _instructor, _module, _programme
+
+
+@pytest.fixture
+def draft(db):
+    _programme_, version = _programme(db, "tbredesign", status=ProgrammeVersion.Status.DRAFT)
+    course = _course(version, 1, "beginner", published=False)
+    module = _module(version, 1, course, published=False)
+    return version, course, module
+
+
+def test_list_shows_one_card_per_course_with_its_next_step(client, draft):
+    version, _course_obj, _module_obj = draft
+    client.force_login(_instructor(None, "tb-list"))
+    response = client.get(reverse("course-builder"))
+    html = response.content.decode()
+    assert response.status_code == 200
+    assert "Your theory courses" in html
+    assert version.programme.name in html
+    assert "1 course · 1 module · 1 lesson · 0 learners" in html
+    assert "Beginner" in html
+    row = response.context["current_rows"][0]
+    # The lesson has content but no practice question, so it is the next step.
+    assert row["next"]["text"] == "Finish the lesson “Lesson 1”"
+    assert f"Next: Finish the lesson “Lesson 1”" in html
+    assert f"{row['done']} of {row['parts']} parts ready" in html
+
+
+def test_list_folds_retired_courses_away(client, db):
+    _programme_, version = _programme(db, "tbretired", status=ProgrammeVersion.Status.RETIRED)
+    client.force_login(_instructor(db, "tb-retired"))
+    response = client.get(reverse("course-builder"))
+    html = response.content.decode()
+    assert response.context["retired_rows"][0]["version"] == version
+    assert "Retired courses (1)" in html
+    assert reverse("course-new-draft", args=[version.pk]) in html
+
+
+def test_course_page_groups_by_level_and_ticks_finished_work(client, draft):
+    version, course, module = draft
+    _assessment(version, module, 1)
+    client.force_login(_instructor(None, "tb-page"))
+    response = client.get(reverse("course-builder-detail", args=[version.pk]))
+    html = response.content.decode()
+    outline = response.context["outline"]
+    assert [level["label"] for level in outline["levels"]] == ["Beginner"]
+    row = outline["courses"][0]["modules"][0]
+    assert row["lessons"][0]["ready"] is True
+    assert row["assessment"]["ready"] is True
+    assert row["complete"] is True
+    # Everything in the module is ready; only the final exam is left.
+    assert outline["done"] == outline["parts"] - 1
+    assert outline["next"]["text"] == "Add the final exam"
+    assert "No final exam yet" in html
+    assert reverse("final-exam-create", args=[version.pk]) in html
+    assert "Finish the parts below first" in html
+
+
+def test_course_page_points_an_empty_course_to_its_first_module(client, draft):
+    version, _course_obj, _module_obj = draft
+    empty = _course(version, 2, "intermediate", published=False)
+    client.force_login(_instructor(None, "tb-empty"))
+    response = client.get(reverse("course-builder-detail", args=[version.pk]))
+    outline = response.context["outline"]
+    assert outline["next"] == {
+        "text": f"Add a module to “{empty.title}”",
+        "label": "Add a module",
+        "dialog": "module-dialog",
+        "course": empty.pk,
+    }
+    assert "No modules yet" in response.content.decode()
+
+
+def test_finished_course_offers_review_and_publish(client, draft):
+    version, _course_obj, module = draft
+    _assessment(version, module, 1)
+    final = Assessment.objects.create(
+        programme_version=version, title="Final", assessment_type=Assessment.Type.FINAL_THEORY, pass_percentage=70,
+    )
+    question = module.assessments.first().items.first().question_version
+    final.items.create(question_version=question, order=1)
+    client.force_login(_instructor(None, "tb-publish"))
+    response = client.get(reverse("course-builder-detail", args=[version.pk]))
+    outline = response.context["outline"]
+    assert outline["done"] == outline["parts"]
+    assert outline["next"]["publish"] is True
+    assert outline["can_publish"] is True
+    assert reverse("course-review", args=[version.pk]) in response.content.decode()
+
+
+def test_removing_a_lesson_from_the_course_page_returns_there(client, draft):
+    version, _course_obj, module = draft
+    lesson = module.lessons.first()
+    client.force_login(_instructor(None, "tb-remove"))
+    response = client.post(reverse("lesson-delete", args=[lesson.pk]), {"next": "course"})
+    assert response.status_code == 302
+    assert response["Location"] == reverse("course-builder-detail", args=[version.pk])
+    assert not Lesson.objects.filter(pk=lesson.pk).exists()

@@ -880,3 +880,63 @@ body.hyb-resizing iframe { pointer-events: none; }
   .tp-update__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   .tp-update__head form { margin: 0; }
 }
+
+/* Theory builder (approved 2026-12-09, design/prototype/theory-builder.html and
+   theory-course.html). Builds on the Theory & Practical .tp-* pieces above;
+   these add the level headings, course boxes, filter and retired group. */
+@scope (.cd) {
+  .tb-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .tb-tools .input { flex: 1 1 220px; max-width: 340px; }
+  .tb-filter { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--r-10); background: var(--line-soft); }
+  .tb-filter button { border: 0; background: transparent; padding: 6px 12px; border-radius: var(--r-8); font: inherit; font-size: var(--fs-13); font-weight: 600; color: var(--muted); cursor: pointer; }
+  .tb-filter button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+  .tb-filter .n { font-weight: 500; color: var(--subtle); margin-left: 4px; }
+  .tb-course__desc { font-size: var(--fs-13); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 640px; }
+  .tb-level { font-size: var(--fs-12); font-weight: 600; color: var(--primary-700); }
+  .tb-course--retired .tp-type { background: var(--line-soft); color: var(--subtle); }
+  .tb-side-form { margin: 0; position: relative; z-index: 1; }
+  .tb-retired > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-weight: 600; color: var(--muted); padding: 4px 0; }
+  .tb-retired > summary::-webkit-details-marker { display: none; }
+  .tb-retired > summary .icon { transition: transform .15s; }
+  .tb-retired[open] > summary .icon { transform: rotate(90deg); }
+  .tb-retired .tp-courses { margin-top: 10px; }
+
+  .tb-level-head { display: flex; align-items: center; gap: 10px; margin: 8px 0 -4px; }
+  .tb-level-head h2 { font-size: var(--fs-13); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); margin: 0; }
+  .tb-level-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .tb-subject { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+  .tb-subject > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px; cursor: pointer; border-radius: 16px; }
+  .tb-subject > summary::-webkit-details-marker { display: none; }
+  .tb-subject__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .tb-subject__body strong { font-size: var(--fs-16); }
+  .tb-subject__inner { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+  .tb-subject__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .tb-subject__foot .tb-menu { margin-left: auto; }
+  .tb-chev { transition: transform .15s; flex: none; }
+  details:not([open]) > summary .tb-chev { transform: rotate(-90deg); }
+  .tb-module { background: var(--ground); border: 1px solid var(--line-soft); border-radius: 14px; }
+  .tb-module > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; border-radius: 14px; }
+  .tb-module > summary::-webkit-details-marker { display: none; }
+  .tb-lessons { padding: 4px 14px 8px 66px; }
+  .tb-lessons::before { left: 33px; }
+  .tb-module__foot { flex-wrap: wrap; justify-content: flex-start; padding: 6px 14px 12px 58px; }
+  .tb-module__foot .tb-menu { margin-left: auto; }
+  .tb-type--assess { background: var(--warn-50); color: var(--warn); }
+  .tb-menu:not([open]) .menu { display: none; }
+  .tb-menu[open] .menu { display: flex; }
+  .tb-final { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1.5px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
+  @media (max-width: 767px) {
+    .tb-filter { width: 100%; overflow-x: auto; }
+    .tb-tools .input { max-width: none; }
+  }
+  @media (max-width: 640px) {
+    .tb-lessons { padding-left: 14px; }
+    .tb-module__foot { padding-left: 14px; }
+    .tb-subject > summary { gap: 10px; padding: 14px; }
+    .tb-subject > summary > .tp-type, .tb-final > .tp-type { display: none; }
+    .tb-subject__inner { padding: 0 10px 12px; }
+    .tb-final { flex-wrap: wrap; }
+    .tb-final .tp-course__body { flex-basis: 100%; }
+    .tb-final .btn { width: 100%; }
+  }
+}

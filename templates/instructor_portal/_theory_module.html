@@ -1,0 +1,57 @@
+{# One module on the theory course page (2026-12-09); `row` comes from theory_outline._module_row. #}
+<details class="tb-module"{% if not row.complete %} open{% endif %}>
+  <summary>
+    <span class="tp-ring" style="--p:{{ row.percent }}%" data-label="{{ row.ready }}/{{ row.parts }}" aria-hidden="true"></span>
+    <span class="tp-module__body"><strong>{{ row.module.title }}</strong><span class="small muted">Module {{ row.number }} · {{ row.status }}</span></span>
+    <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+  </summary>
+  <div class="tp-module__lessons tb-lessons">
+    {% for item in row.lessons %}
+      <div class="tp-lesson">
+        <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+        <span class="tp-course__body"><a class="tp-course__link" href="{{ item.href }}">{{ item.title }}</a><small>{{ item.meta }}</small></span>
+        <span class="tp-course__side">
+          {% if item.ready %}<span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>{% else %}<span class="tp-todo" title="{{ item.issue }}">Finish it</span>{% endif %}
+          <details class="tp-menu tb-menu">
+            <summary class="icon-btn" aria-label="More for {{ item.title }}">⋯</summary>
+            <div class="menu is-open">
+              <a class="menu__item" href="{% url 'lesson-preview' item.lesson.pk %}">Preview</a>
+              <form method="post" action="{% url 'lesson-move' item.lesson.pk %}">{% csrf_token %}<button class="menu__item" type="submit" name="direction" value="up"{% if forloop.first %} disabled{% endif %}>Move up</button></form>
+              <form method="post" action="{% url 'lesson-move' item.lesson.pk %}">{% csrf_token %}<button class="menu__item" type="submit" name="direction" value="down"{% if forloop.last %} disabled{% endif %}>Move down</button></form>
+              <div class="menu__sep"></div>
+              <form method="post" action="{% url 'lesson-delete' item.lesson.pk %}" data-confirm-submit="Remove the lesson “{{ item.title }}”? Its sections and practice questions are removed too.">{% csrf_token %}<input type="hidden" name="next" value="course"><button class="menu__item menu__item--danger" type="submit">Remove lesson</button></form>
+            </div>
+          </details>
+        </span>
+      </div>
+    {% endfor %}
+    {% for item in row.practicals %}
+      <div class="tp-lesson">
+        <span class="tp-type tp-type--practical" aria-hidden="true"><svg class="icon"><use href="#i-monitor"></use></svg></span>
+        <span class="tp-course__body"><a class="tp-course__link" href="{{ item.href }}">{{ item.title }}</a><small>{{ item.meta }}</small></span>
+        <span class="tp-course__side"><a class="btn btn--quiet btn--sm" href="{{ item.preview }}">Preview</a>{% if item.ready %}<span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>{% else %}<span class="tp-todo" title="{{ item.issue }}">Finish it</span>{% endif %}</span>
+      </div>
+    {% endfor %}
+    {% if row.assessment %}
+      <div class="tp-lesson">
+        <span class="tp-type tb-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
+        <span class="tp-course__body"><a class="tp-course__link" href="{{ row.assessment.href }}">{{ row.assessment.title }}</a><small>{{ row.assessment.meta }}</small></span>
+        <span class="tp-course__side">{% if row.assessment.ready %}<span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>{% else %}<span class="tp-todo" title="{{ row.assessment.issue }}">Finish it</span>{% endif %}</span>
+      </div>
+    {% endif %}
+    {% if not row.lessons and not row.practicals and not row.assessment %}<p class="small muted tp-module__empty">No lessons in this module yet.</p>{% endif %}
+  </div>
+  <div class="tp-module__foot tb-module__foot">
+    <a class="btn btn--quiet" href="{% url 'module-edit' row.module.pk %}?tab=lessons&amp;add=lesson">+ Add a lesson</a>
+    {% if not row.has_assessment %}<a class="btn btn--quiet" href="{% url 'module-assessment-create' row.module.pk %}">+ Add a module assessment</a>{% endif %}
+    <details class="tp-menu tb-menu">
+      <summary class="btn btn--quiet" aria-label="More for module {{ row.module.title }}">Module options</summary>
+      <div class="menu is-open">
+        <a class="menu__item" href="{% url 'module-edit' row.module.pk %}"><svg class="icon"><use href="#i-pencil"></use></svg>Edit module</a>
+        <a class="menu__item" href="{% url 'module-preview' row.module.pk %}">Preview</a>
+        <form method="post" action="{% url 'module-move' row.module.pk %}">{% csrf_token %}<button class="menu__item" type="submit" name="direction" value="up">Move up</button></form>
+        <form method="post" action="{% url 'module-move' row.module.pk %}">{% csrf_token %}<button class="menu__item" type="submit" name="direction" value="down">Move down</button></form>
+      </div>
+    </details>
+  </div>
+</details>

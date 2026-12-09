@@ -507,3 +507,128 @@ dialog.modal-dialog .modal__card { max-width: none; }
 @media (min-width: 768px) { .field-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .notice-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--r-12); background: var(--primary-50); border: 1px solid var(--primary-200); color: var(--primary-800); font-size: var(--fs-13); }
 .changes-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--r-pill); background: var(--warn-100); color: var(--warn); font-size: var(--fs-12); font-weight: 700; }
+
+/* Theory builder (2026-12-09 proposal). Same pattern as the Theory & Practical
+   builder's "Your courses" (static/css/clear-desk-app.css .tp-*). */
+.tb { display: flex; flex-direction: column; gap: 18px; }
+.tb-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.tb-head p { margin: 4px 0 0; }
+.tb-next { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 16px; background: var(--primary); color: #fff; }
+.tb-next small { color: var(--primary-200); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+.tb-next strong { font-size: var(--fs-16); line-height: 1.4; }
+.tb-next .btn { align-self: flex-start; background: #fff; color: var(--primary-700); border-color: #fff; }
+
+.tb-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.tb-tools .input { flex: 1 1 220px; max-width: 340px; }
+.tb-filter { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--r-10); background: var(--line-soft); }
+.tb-filter button { border: 0; background: transparent; padding: 6px 12px; border-radius: var(--r-8); font: inherit; font-size: var(--fs-13); font-weight: 600; color: var(--muted); cursor: pointer; }
+.tb-filter button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(15, 23, 42, .08); }
+.tb-filter .n { font-weight: 500; color: var(--subtle); margin-left: 4px; }
+
+.tb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tb-course { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); border-radius: var(--r-12); box-shadow: 0 1px 2px rgba(15, 23, 42, .06); border: 1px solid var(--line-soft); }
+.tb-course:hover { border-color: var(--primary-200); }
+.tb-course:focus-within { outline: 2px solid var(--primary-300); outline-offset: 2px; }
+.tb-type { width: 40px; height: 40px; flex: none; border-radius: var(--r-10); display: inline-flex; align-items: center; justify-content: center; background: var(--primary-50); color: var(--primary-700); }
+.tb-course--retired .tb-type { background: var(--line-soft); color: var(--subtle); }
+.tb-course__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tb-course__link { font-size: var(--fs-15); font-weight: 600; color: var(--ink); text-decoration: none; }
+.tb-course__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.tb-course__body small { font-size: var(--fs-12); color: var(--muted); }
+.tb-course__desc { font-size: var(--fs-13); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 640px; }
+.tb-level { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-12); font-weight: 600; color: var(--primary-700); }
+.tb-ready { display: flex; align-items: center; gap: 10px; max-width: 360px; }
+.tb-course__next { font-size: var(--fs-12); font-weight: 600; color: var(--warn); }
+.tb-course__side { display: flex; align-items: center; gap: 8px; flex: none; }
+.tb-course__side .btn { position: relative; z-index: 1; }
+.tb-course__delete { color: var(--error); }
+
+.tb-retired summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-weight: 600; color: var(--muted); padding: 4px 0; }
+.tb-retired summary::-webkit-details-marker { display: none; }
+.tb-retired summary .icon { transition: transform .15s; }
+.tb-retired[open] summary .icon { transform: rotate(90deg); }
+.tb-retired .tb-list { margin-top: 10px; }
+
+.tb-welcome { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 28px; max-width: 640px; }
+.tb-steps { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tb-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.tb-steps li > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.tb-steps small { font-size: var(--fs-13); color: var(--muted); }
+.tb-step-num { width: 28px; height: 28px; flex: none; border-radius: var(--r-pill); background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-13); }
+.tb-empty { padding: 28px; text-align: center; color: var(--muted); }
+
+.tb-dialog { border: 0; padding: 0; border-radius: var(--r-16); box-shadow: var(--shadow-pop); width: min(520px, calc(100vw - 32px)); }
+.tb-dialog::backdrop { background: rgba(15, 23, 42, .45); }
+.tb-dialog form { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+.tb-dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 767px) {
+  .tb-course { flex-wrap: wrap; }
+  .tb-course__side { width: 100%; justify-content: flex-end; }
+  .tb-filter { width: 100%; overflow-x: auto; }
+  .tb-tools .input { max-width: none; }
+}
+
+/* Theory builder — course page (2026-12-09 proposal). Same pattern as the
+   Theory & Practical course outline (.tp-module / .tp-lesson). */
+.tb-back { font-size: var(--fs-13); font-weight: 600; color: var(--primary-700); text-decoration: none; }
+.tb-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: var(--fs-13); color: var(--muted); margin: 6px 0 0; }
+.tb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tb-progress { display: flex; flex-direction: column; gap: 6px; }
+.tb-progress .progress { flex: none; }
+.tb-level-head { display: flex; align-items: center; gap: 10px; margin: 8px 0 -4px; }
+.tb-level-head h2 { font-size: var(--fs-13); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); margin: 0; }
+.tb-level-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.tb-subject { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.tb-subject > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 16px; cursor: pointer; border-radius: 16px; }
+.tb-subject > summary::-webkit-details-marker { display: none; }
+.tb-subject__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.tb-subject__body strong { font-size: var(--fs-16); }
+.tb-subject__inner { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+.tb-chev { transition: transform .15s; flex: none; }
+details:not([open]) > summary .tb-chev { transform: rotate(-90deg); }
+.tb-module { background: var(--ground); border: 1px solid var(--line-soft); border-radius: 14px; }
+.tb-module > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; border-radius: 14px; }
+.tb-module > summary::-webkit-details-marker { display: none; }
+.tb-module__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tb-module__body strong { font-size: var(--fs-15); }
+.tb-ring { width: 40px; height: 40px; flex: none; border-radius: var(--r-pill); background: conic-gradient(var(--success) var(--p), var(--line) 0); display: inline-flex; align-items: center; justify-content: center; }
+.tb-ring::after { content: attr(data-label); width: 32px; height: 32px; border-radius: var(--r-pill); background: var(--surface); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--text); }
+.tb-lessons { display: flex; flex-direction: column; gap: 8px; padding: 4px 14px 8px 66px; position: relative; }
+.tb-lessons::before { content: ""; position: absolute; left: 33px; top: 0; bottom: 14px; width: 2px; background: var(--line); }
+.tb-lesson { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line-soft); border-radius: var(--r-12); box-shadow: 0 1px 2px rgba(15, 23, 42, .05); }
+.tb-lesson::before { content: ""; position: absolute; left: -38px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: var(--r-pill); background: var(--surface); border: 2px solid var(--primary-300); }
+.tb-lesson:hover { border-color: var(--primary-200); }
+.tb-lesson .tb-type { width: 34px; height: 34px; }
+.tb-type--assess { background: var(--warn-50); color: var(--warn); }
+.tb-check { width: 24px; height: 24px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center; background: var(--success); color: #fff; }
+.tb-todo { font-size: var(--fs-12); font-weight: 600; color: var(--warn); white-space: nowrap; }
+.tb-menu { position: relative; z-index: 2; }
+.tb-menu > summary { list-style: none; cursor: pointer; }
+.tb-menu > summary::-webkit-details-marker { display: none; }
+.tb-menu .menu { width: 230px; }
+.tb-menu:not([open]) .menu { display: none; }
+.tb-menu[open] .menu { display: flex; }
+.tb-menu__note { font-size: var(--fs-12); color: var(--muted); line-height: 1.4; padding: 6px 10px; }
+.tb-module__foot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; padding: 6px 14px 12px 58px; }
+.tb-module__foot .tb-menu { margin-left: auto; }
+.tb-subject__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tb-subject__foot .tb-menu { margin-left: auto; }
+.tb-final { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1.5px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
+.tb-page-foot { display: flex; flex-wrap: wrap; gap: 8px; }
+.tb-dialog .tb-row { display: grid; gap: 12px; }
+.tb-check-field { display: flex; gap: 10px; align-items: flex-start; font-size: var(--fs-14); }
+.tb-check-field small { display: block; color: var(--muted); font-size: var(--fs-13); }
+@media (min-width: 768px) { .tb-dialog .tb-row { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .tb-lessons { padding-left: 14px; }
+  .tb-lessons::before, .tb-lesson::before { display: none; }
+  .tb-module__foot { padding-left: 14px; }
+  .tb-lesson { flex-wrap: wrap; }
+  .tb-subject > summary { gap: 10px; padding: 14px; }
+  .tb-subject > summary > .tb-type, .tb-final > .tb-type { display: none; }
+  .tb-subject__inner { padding: 0 10px 12px; }
+  .tb-final { flex-wrap: wrap; }
+  .tb-final .tb-course__body { flex-basis: 100%; }
+  .tb-final .btn { width: 100%; }
+}

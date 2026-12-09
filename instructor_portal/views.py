@@ -217,33 +217,73 @@ def _unique_slug(model, field, value, **scope):
     return candidate
 
 
+def _course_list_rows(versions):
+    """One card per theory version for the Theory builder list (2026-12-09)."""
+    from .theory_outline import build_outline, level_range
+
+    rows = []
+    for version in versions:
+        row = {
+            "version": version,
+            "status": version.status,
+            "levels": level_range(version),
+            "courses": version.courses.count(),
+            "modules": version.module_total,
+            "lessons": version.lesson_total,
+            "learners": version.learner_total,
+        }
+        if version.status == ProgrammeVersion.Status.DRAFT:
+            outline = build_outline(version)
+            row.update(parts=outline["parts"], done=outline["done"], percent=outline["percent"], next=outline["next"])
+            row["href"] = reverse("course-builder-detail", args=[version.pk])
+            row["can_delete"] = not version.learner_total
+        else:
+            row["href"] = reverse("course-view-published", args=[version.pk])
+        rows.append(row)
+    return rows
+
+
+def _course_builder_page(request, form, status=200):
+    versions = list(
+        ProgrammeVersion.objects.filter(programme__learning_track=Programme.Track.THEORY)
+        .select_related("programme")
+        .prefetch_related("courses")
+        .annotate(
+            module_total=Count("modules", distinct=True),
+            lesson_total=Count("modules__lessons", distinct=True),
+            learner_total=Count("enrolments", distinct=True),
+        )
+        .order_by("programme__name", "-version")
+    )
+    rows = _course_list_rows(versions)
+    current = [row for row in rows if row["status"] != ProgrammeVersion.Status.RETIRED]
+    # Drafts first, then what learners are using.
+    current.sort(key=lambda row: row["status"] != ProgrammeVersion.Status.DRAFT)
+    retired = [row for row in rows if row["status"] == ProgrammeVersion.Status.RETIRED]
+    next_row = next((row for row in current if row.get("next") and not row["next"].get("publish")), None)
+    next_row = next_row or next((row for row in current if row.get("next")), None)
+    return render_student_page(request, "instructor_portal/course_builder.html", {
+        "current_rows": current,
+        "retired_rows": retired,
+        "next_row": next_row,
+        # "Customs Training: finish the lesson …" — only the first letter drops.
+        "next_text": (next_row["next"]["text"][:1].lower() + next_row["next"]["text"][1:]) if next_row else "",
+        "counts": {
+            "all": len(rows),
+            "draft": sum(1 for row in rows if row["status"] == "draft"),
+            "published": sum(1 for row in rows if row["status"] == "published"),
+            "retired": len(retired),
+        },
+        "form": form,
+    }, status=status)
+
+
 @login_required
 def course_builder(request):
     _require_instructor(request.user)
-    status_filter = request.GET.get("status", "all")
-    if status_filter not in {"all", "draft", "published", "retired"}:
-        status_filter = "all"
     # Theory & Practical programmes are managed in the hybrid builder, which
-    # owns their content tree and its delete; listing them here offered a
-    # Delete that could never succeed.
-    qs = (
-        ProgrammeVersion.objects.filter(programme__learning_track=Programme.Track.THEORY)
-        .select_related("programme")
-        .prefetch_related("modules__lessons")
-        .annotate(module_total=Count("modules", distinct=True), lesson_total=Count("modules__lessons", distinct=True))
-        .order_by("programme__name", "version")
-    )
-    if status_filter != "all":
-        qs = qs.filter(status=status_filter)
-    learning_path = request.GET.get("path", "all")
-    if learning_path not in {"all", "theory", "combined"}:
-        learning_path = "all"
-    return render_student_page(request, "instructor_portal/course_builder.html", {
-        "versions": qs,
-        "form": CourseCreateForm(),
-        "learning_path": learning_path,
-        "status_filter": status_filter,
-    })
+    # owns their content tree and its delete; only theory versions are listed.
+    return _course_builder_page(request, CourseCreateForm(label_suffix=""))
 
 
 @login_required
@@ -254,13 +294,7 @@ def course_create(request):
         return redirect("course-builder")
     form = CourseCreateForm(request.POST)
     if not form.is_valid():
-        versions = ProgrammeVersion.objects.select_related("programme").prefetch_related("modules__lessons").order_by("programme__name", "version")
-        return render_student_page(request, "instructor_portal/course_builder.html", {
-            "versions": versions,
-            "form": form,
-            "learning_path": "theory",
-            "status_filter": "all",
-        }, status=400)
+        return _course_builder_page(request, form, status=400)
     name = form.cleaned_data["name"]
     code = _unique_slug(Programme, "code", name)
     programme = Programme.objects.create(
@@ -324,33 +358,24 @@ def course_delete(request, version_id):
 
 @login_required
 def course_builder_detail(request, version_id):
+    """The theory course page: levels, courses, modules and lessons (2026-12-09)."""
+    from .theory_outline import build_outline
+
     _require_instructor(request.user)
     version = get_object_or_404(
-        ProgrammeVersion.objects.select_related("programme").prefetch_related("modules__lessons", "modules__guided_practicals__scenario", "assessments__items"),
+        ProgrammeVersion.objects.select_related("programme"),
         pk=version_id,
         status=ProgrammeVersion.Status.DRAFT,
     )
-    # Rendered through the shared shell: the raw render() call this page
-    # used before skipped the admin chrome context, leaving its header —
-    # sidebar toggle included — empty.
-    final_exam = version.assessments.filter(assessment_type=Assessment.Type.FINAL_THEORY).first()
-    modules = list(
-        version.modules.prefetch_related("lessons", "assessments", "guided_practicals__scenario").order_by("order", "title")
-    )
-    course_groups = [
-        {"course": course, "modules": [item for item in modules if item.course_id == course.pk]}
-        for course in version.courses.all()
-    ]
     return render_student_page(
         request,
         "instructor_portal/course_builder_detail.html",
         {
             "version": version,
-            "module_form": ModuleCreateForm(version),
-            "course_form": ProgrammeCourseForm(),
-            "course_groups": course_groups,
-            "loose_modules": [item for item in modules if item.course_id is None],
-            "final_exam": final_exam,
+            "outline": build_outline(version),
+            "learners": version.enrolments.count(),
+            "module_form": ModuleCreateForm(version, label_suffix=""),
+            "course_form": ProgrammeCourseForm(label_suffix=""),
         },
     )
 
@@ -1033,6 +1058,7 @@ def lesson_delete(request, lesson_id):
     AssessmentItem.objects.filter(question_version__in=question_versions).delete()
     checks.delete()
     module_id = lesson.module_id
+    version_id = lesson.module.programme_version_id
     title = lesson.title
     lesson.delete()
     for question_version in question_versions:
@@ -1047,6 +1073,8 @@ def lesson_delete(request, lesson_id):
             if not question.versions.exists():
                 question.delete()
     messages.success(request, f'Lesson “{title}” deleted.')
+    if request.POST.get("next") == "course":
+        return redirect("course-builder-detail", version_id=version_id)
     return redirect(f'{reverse("module-edit", args=[module_id])}?tab=lessons')
 
 

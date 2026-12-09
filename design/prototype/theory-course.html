@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs Training · Theory builder · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html">Student progress</a>
+    <a class="nav-link" href="#">Students</a>
+    <a class="nav-link" href="theory-builder.html" aria-current="page">Theory builder</a>
+    <a class="nav-link" href="#">Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#">Reference Library</a>
+    <a class="nav-link" href="simulator-portal.html">Open simulator</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Theory builder</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page tb">
+      <a class="tb-back" href="theory-builder.html">← Your theory courses</a>
+
+      <header class="tb-head">
+        <div>
+          <p class="eyebrow eyebrow--brand">Theory course</p>
+          <h1 class="h1">Customs Training</h1>
+          <p class="tb-meta"><span>5 courses · 15 modules · 60 lessons</span><span>0 learners</span><span class="pill pill--neutral">Draft</span><span>Version 1</span></p>
+        </div>
+        <div class="tb-actions">
+          <a class="btn btn--secondary" href="#">Edit details</a>
+          <a class="btn btn--secondary" href="#">Student view</a>
+          <button type="button" class="btn btn--primary" disabled title="Finish the parts below first">Finish the parts below first</button>
+        </div>
+      </header>
+
+      <section class="tb-next" aria-label="Your next step">
+        <small>Your next step</small>
+        <strong>Finish the lesson “Logistics careers and roles”.</strong>
+        <a class="btn" href="#">Open the lesson →</a>
+      </section>
+
+      <div class="tb-progress">
+        <div class="row row--between small"><strong>Course ready to publish</strong><span class="muted">2 of 4 parts ready</span></div>
+        <div class="progress progress--success" role="progressbar" aria-label="Parts ready" aria-valuenow="2" aria-valuemin="0" aria-valuemax="4"><span style="width:50%"></span></div>
+      </div>
+
+      <!-- ===== Beginner ===== -->
+      <div class="tb-level-head"><h2>Beginner</h2></div>
+      <details class="tb-subject" open>
+        <summary>
+          <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <span class="tb-subject__body">
+            <strong>Introduction to Logistics and Goods Movement</strong>
+            <span class="small muted">Course 1 · 3 modules · 12 lessons · Required for progression</span>
+          </span>
+          <span class="tb-todo">1 lesson to finish</span>
+          <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+        </summary>
+        <div class="tb-subject__inner">
+
+          <details class="tb-module" open>
+            <summary>
+              <span class="tb-ring" style="--p:75%" data-label="3/4" aria-hidden="true"></span>
+              <span class="tb-module__body"><strong>Introduction to Logistics</strong><span class="small muted">Module 1 · 1 lesson to finish</span></span>
+              <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+            </summary>
+            <div class="tb-lessons">
+              <div class="tb-lesson">
+                <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                <span class="tb-course__body"><a class="tb-course__link" href="#">What logistics is</a><small>4 sections · 5 key terms · 2 practice questions</small></span>
+                <span class="tb-course__side">
+                  <span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                  <details class="tb-menu"><summary class="icon-btn" aria-label="More for What logistics is">⋯</summary>
+                    <div class="menu is-open"><button class="menu__item" type="button" disabled>Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div>
+                  </details>
+                </span>
+              </div>
+              <div class="tb-lesson">
+                <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                <span class="tb-course__body"><a class="tb-course__link" href="#">Why logistics matters to trade</a><small>3 sections · 4 key terms · 1 attachment</small></span>
+                <span class="tb-course__side">
+                  <span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                  <details class="tb-menu"><summary class="icon-btn" aria-label="More for Why logistics matters to trade">⋯</summary>
+                    <div class="menu is-open"><button class="menu__item" type="button">Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div>
+                  </details>
+                </span>
+              </div>
+              <div class="tb-lesson">
+                <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                <span class="tb-course__body"><a class="tb-course__link" href="#">The flow of goods from origin to destination</a><small>5 sections · 6 key terms · 3 practice questions</small></span>
+                <span class="tb-course__side">
+                  <span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                  <details class="tb-menu"><summary class="icon-btn" aria-label="More for The flow of goods">⋯</summary>
+                    <div class="menu is-open"><button class="menu__item" type="button">Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div>
+                  </details>
+                </span>
+              </div>
+              <div class="tb-lesson">
+                <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                <span class="tb-course__body"><a class="tb-course__link" href="#">Logistics careers and roles</a><small>No sections yet · 3 key terms</small></span>
+                <span class="tb-course__side">
+                  <span class="tb-todo" title="Add at least one section">Finish it</span>
+                  <details class="tb-menu"><summary class="icon-btn" aria-label="More for Logistics careers and roles">⋯</summary>
+                    <div class="menu is-open"><button class="menu__item" type="button">Move up</button><button class="menu__item" type="button" disabled>Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div>
+                  </details>
+                </span>
+              </div>
+              <div class="tb-lesson">
+                <span class="tb-type tb-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
+                <span class="tb-course__body"><a class="tb-course__link" href="#">Module 1 assessment</a><small>5 questions · pass mark 70%</small></span>
+                <span class="tb-course__side"><span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span></span>
+              </div>
+            </div>
+            <div class="tb-module__foot">
+              <button type="button" class="btn btn--quiet">+ Add a lesson</button>
+              <details class="tb-menu"><summary class="btn btn--quiet" aria-label="More for module Introduction to Logistics">Module options</summary>
+                <div class="menu is-open"><button class="menu__item" type="button"><svg class="icon"><use href="#i-pencil"></use></svg>Edit module</button><button class="menu__item" type="button" disabled>Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><span class="tb-menu__note">Remove its lessons before removing the module</span></div>
+              </details>
+            </div>
+          </details>
+
+          <details class="tb-module">
+            <summary>
+              <span class="tb-ring" style="--p:100%" data-label="4/4" aria-hidden="true"></span>
+              <span class="tb-module__body"><strong>The Logistics Ecosystem</strong><span class="small muted">Module 2 · All lessons ready · assessment ready</span></span>
+              <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+            </summary>
+            <div class="tb-lessons"><p class="small muted">4 lessons and the module assessment (prototype: collapsed).</p></div>
+          </details>
+
+          <details class="tb-module">
+            <summary>
+              <span class="tb-ring" style="--p:100%" data-label="4/4" aria-hidden="true"></span>
+              <span class="tb-module__body"><strong>Fundamentals of Goods Movement</strong><span class="small muted">Module 3 · All lessons ready · no assessment yet</span></span>
+              <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+            </summary>
+            <div class="tb-lessons"><p class="small muted">4 lessons (prototype: collapsed).</p></div>
+            <div class="tb-module__foot"><button type="button" class="btn btn--quiet">+ Add a lesson</button><button type="button" class="btn btn--quiet">+ Add a module assessment</button></div>
+          </details>
+
+          <div class="tb-subject__foot">
+            <button type="button" class="btn btn--secondary">+ Add a module</button>
+            <details class="tb-menu"><summary class="btn btn--quiet" aria-label="More for course Introduction to Logistics and Goods Movement">Course options</summary>
+              <div class="menu is-open"><button class="menu__item" type="button"><svg class="icon"><use href="#i-pencil"></use></svg>Edit course details</button><a class="menu__item" href="#">Student view</a><button class="menu__item" type="button" disabled>Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><span class="tb-menu__note">Remove its modules before removing the course</span></div>
+            </details>
+          </div>
+        </div>
+      </details>
+
+      <!-- ===== Other levels (collapsed) ===== -->
+      <div class="tb-level-head"><h2>Beginner to Intermediate</h2></div>
+      <details class="tb-subject">
+        <summary>
+          <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <span class="tb-subject__body"><strong>International Trade and Freight Forwarding Fundamentals</strong><span class="small muted">Course 2 · 3 modules · 12 lessons · Required for progression</span></span>
+          <span class="tb-check" title="All ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">All ready</span></span>
+          <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+        </summary>
+        <div class="tb-subject__inner"><p class="small muted">Modules: International Trade Fundamentals · Freight Forwarding Fundamentals · Logistics Documentation.</p></div>
+      </details>
+
+      <div class="tb-level-head"><h2>Intermediate</h2></div>
+      <details class="tb-subject">
+        <summary>
+          <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <span class="tb-subject__body"><strong>Transport, Warehousing and Port Operations</strong><span class="small muted">Course 3 · 3 modules · 12 lessons · Required for progression</span></span>
+          <span class="tb-todo">1 lesson to finish</span>
+          <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+        </summary>
+        <div class="tb-subject__inner"><p class="small muted">Modules: Transport and Shipping Operations · Warehousing and Inventory Management · Port and Terminal Operations.</p></div>
+      </details>
+
+      <div class="tb-level-head"><h2>Intermediate to Advanced</h2></div>
+      <details class="tb-subject">
+        <summary>
+          <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <span class="tb-subject__body"><strong>Logistics Costing, Risk and Cross-Border Operations</strong><span class="small muted">Course 4 · 3 modules · 12 lessons · Required for progression</span></span>
+          <span class="tb-check" title="All ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">All ready</span></span>
+          <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+        </summary>
+        <div class="tb-subject__inner"><p class="small muted">Modules: Logistics Costing and Pricing · Logistics Risk and Compliance · Cross-Border Logistics and Coordination.</p></div>
+      </details>
+
+      <div class="tb-level-head"><h2>Advanced</h2></div>
+      <details class="tb-subject">
+        <summary>
+          <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-layers"></use></svg></span>
+          <span class="tb-subject__body"><strong>Advanced Supply Chain and Strategic Logistics Management</strong><span class="small muted">Course 5 · 3 modules · 12 lessons · Optional</span></span>
+          <span class="tb-check" title="All ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">All ready</span></span>
+          <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+        </summary>
+        <div class="tb-subject__inner"><p class="small muted">Modules: Supply Chain Planning and Optimisation · Digital Logistics and Technology · Strategic Logistics Management.</p></div>
+      </details>
+
+      <!-- ===== Final exam ===== -->
+      <div class="tb-level-head"><h2>Final exam</h2></div>
+      <div class="tb-final">
+        <span class="tb-type tb-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
+        <span class="tb-course__body"><strong>No final exam yet</strong><small>Learners take it after finishing every required course. Add it before you publish.</small></span>
+        <button type="button" class="btn btn--primary">+ Add the final exam</button>
+      </div>
+
+      <div class="tb-page-foot">
+        <button type="button" class="btn btn--secondary" onclick="document.getElementById('tb-add-course').showModal()">+ Add a course</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog class="tb-dialog" id="tb-add-course" aria-labelledby="tb-add-course-title">
+  <form method="dialog">
+    <div class="tb-dialog__head">
+      <h2 class="h2" id="tb-add-course-title">Add a course</h2>
+      <button type="submit" class="icon-btn" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="field">
+      <label class="label" for="ac-title">Course title <span class="req">*</span></label>
+      <input class="input" id="ac-title" placeholder="e.g. Customs Valuation Basics">
+    </div>
+    <div class="field">
+      <label class="label" for="ac-desc">Description</label>
+      <textarea class="textarea" id="ac-desc" rows="3"></textarea>
+      <span class="small muted">Shown on the learner roadmap under the course title.</span>
+    </div>
+    <div class="field">
+      <label class="label" for="ac-level">Difficulty level</label>
+      <select class="select" id="ac-level"><option>— Select difficulty —</option><option>Beginner</option><option>Beginner to Intermediate</option><option>Intermediate</option><option>Intermediate to Advanced</option><option>Advanced</option></select>
+      <span class="small muted">Learners reach it once the level below is finished; a course with no level is open straight away.</span>
+    </div>
+    <label class="tb-check-field"><input type="checkbox" checked><span>Required for progression<small>Learners finish every required course at a level before the next level unlocks.</small></span></label>
+    <div class="row" style="justify-content:flex-end;gap:8px">
+      <button type="submit" class="btn btn--secondary">Cancel</button>
+      <button type="submit" class="btn btn--primary">Add course</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

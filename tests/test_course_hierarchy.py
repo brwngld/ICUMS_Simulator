@@ -682,9 +682,9 @@ def test_builder_page_groups_modules_under_their_course(client, db):
     response = client.get(reverse("course-builder-detail", args=[version.pk]))
     html = response.content.decode()
     assert response.status_code == 200
-    assert [item["course"].pk for item in response.context["course_groups"]] == [course.pk]
-    assert [item.pk for item in response.context["loose_modules"]] == [version.modules.get(code="builder-m2").pk]
-    assert "Modules without a course" in html
+    assert [item["course"].pk for item in response.context["outline"]["courses"]] == [course.pk]
+    assert [row["module"].pk for row in response.context["outline"]["loose_modules"]] == [version.modules.get(code="builder-m2").pk]
+    assert "Not in a course yet" in html
     assert reverse("programme-course-edit", args=[course.pk]) in html
 
 
