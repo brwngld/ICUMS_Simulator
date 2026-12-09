@@ -91,6 +91,7 @@ ucr-amend.js and ucr-document-codes.js address, and what the demonstration recor
             {% endif %}
           {% endif %}
         </tbody>
+        {% if ucr_mode != 'view' %}<tfoot class="ucr-documents-empty"><tr class="empty-row"><td colspan="5">No data found.</td></tr></tfoot>{% endif %}
       </table>
     </div>
     {% if ucr_mode == 'amend' %}<p class="small muted" style="padding:10px 18px 14px">Only the Regime Type and eDocuments Details can be changed in an amendment.</p>{% endif %}

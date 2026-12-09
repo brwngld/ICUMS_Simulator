@@ -26,6 +26,7 @@
     content.querySelectorAll('input, textarea, select').forEach((field) => {
       if (field === regime || field.id === 'ucr-temp' || field.type === 'file') return;
       if (field.type === 'checkbox') field.checked = field.id === 'ucr-show-provider';
+      else if (field.matches('[data-identity-type]')) field.value = 'TIN';   // TIN is the default identifier
       else field.value = '';
     });
     document.querySelector('#ucr-provider').hidden = false;

@@ -8,7 +8,7 @@ dropdown in the label cell, the search button and the matched-name field are sho
   <div class="row row--between row--wrap"><h2 id="ucr-{{ role }}-h" class="form-title">{{ title }}</h2>{% if ucr_mode == 'create' %}<label class="checkbox"><input type="checkbox" data-same-declarant>Same as Declarant</label>{% endif %}</div>
   <div class="kv">
     <div class="kv__label">
-      <select class="kv__select" data-identity-type="{{ role }}" aria-label="{{ title }} identifier type"{% if not party.tin %} hidden{% endif %}{% if ucr_mode != 'create' %} disabled{% endif %}><option>TIN</option></select>
+      <select class="kv__select" data-identity-type="{{ role }}" aria-label="{{ title }} identifier type"{% if not party.tin %} hidden{% endif %}{% if ucr_mode != 'create' %} disabled{% endif %}><option value="TIN" selected>TIN</option><option value="NID">NID</option></select>
       <label for="ucr-{{ role }}-identity" id="ucr-{{ role }}-label">{% if party.tin %}<span class="sr-only">TIN</span>{% else %}Name{% endif %}&#160;<span class="req">*</span></label>
     </div>
     <div class="kv__field kv__field--left">{% if ucr_mode != 'create' %}<input class="input" id="ucr-{{ role }}-identity" value="{{ value_party }}" readonly>{% else %}<div class="lookup lookup--long ucr-identity"><input class="input" id="ucr-{{ role }}-identity" value="{{ party.identity }}"><button type="button" class="icon-btn ucr-party-search" data-party-search="{{ role }}" aria-label="Search {{ role }} TIN" hidden><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="ucr-{{ role }}-name" aria-label="{{ title }} name" value="{{ party.name }}" readonly{% if not party.tin %} hidden{% endif %}></div>{% endif %}</div>

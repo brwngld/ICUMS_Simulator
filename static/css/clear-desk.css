@@ -294,6 +294,8 @@ img, svg { display: block; }
 }
 .textarea { padding: 10px 12px; min-height: 72px; resize: vertical; }
 .input[readonly] { background: var(--surface-2); border-color: var(--line); color: var(--subtle); }
+/* A field being typed in shows a grey border, not the purple focus ring (2026-12-09). */
+:is(.input, .select, .textarea, .kv__select):focus, :is(.input, .select, .textarea, .kv__select):focus-visible { outline: none; border-color: var(--subtle); }
 .input[aria-invalid="true"] { border: 1.5px solid var(--error); }
 .field-error { font-size: var(--fs-13); color: var(--error); }
 @media (min-width: 768px) { .input, .select { min-height: 44px; font-size: var(--fs-14); } .textarea { font-size: var(--fs-14); } }
@@ -524,6 +526,31 @@ img, svg { display: block; }
 
 .table-add { width: 1%; white-space: nowrap; text-align: right; }
 .table-add .btn { min-height: 32px; padding: 0 14px; font-size: var(--fs-13); }
+/* eDocuments Details as in ICUMS (2026-12-09): a full grid with a shaded
+   header, a small boxed Add, and "No data found." while it has no rows. */
+.table.ucr-documents { border-collapse: collapse; border: 1px solid var(--line); }
+.table.ucr-documents th, .table.ucr-documents td { border: 1px solid var(--line); }
+.table.ucr-documents thead th { background: var(--surface-2); text-align: center; }
+.table.ucr-documents .table-add { text-align: center; }
+.table.ucr-documents .table-add .btn { min-height: 26px; padding: 0 10px; border-radius: 4px; font-size: var(--fs-12); }
+.ucr-documents-empty { display: none; }
+.ucr-documents tbody:not(:has(tr)) + .ucr-documents-empty { display: table-footer-group; }
+.table.ucr-documents .ucr-documents-empty td { text-align: center; color: var(--muted); }
+/* Column shares (2026-12-09): a small code box, the document name and the
+   reference get the room; the attachment cell keeps only what it needs. */
+.table.ucr-documents { table-layout: fixed; width: 100%; }
+.table.ucr-documents thead th:nth-child(1) { width: 56px; }
+.table.ucr-documents thead th:nth-child(2) { width: 38%; }
+.table.ucr-documents thead th:nth-child(3) { width: 28%; }
+.table.ucr-documents thead th:nth-child(4) { width: 24%; }
+.table.ucr-documents thead th.table-add { width: 112px; }
+.table.ucr-documents .document-type-field { flex-wrap: nowrap; }
+.table.ucr-documents .document-type-field [data-document-name] { flex: 1 1 0; min-width: 0; }
+.table.ucr-documents td > .input { width: 100%; }
+/* The file picker's button sits in a grey box, so it reads as something to click. */
+.document-file-cell input[type="file"] { width: 100%; font-size: var(--fs-13); color: var(--text); }
+.document-file-cell input[type="file"]::file-selector-button { margin-right: 8px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--line); color: var(--ink); font: inherit; cursor: pointer; }
+.document-file-cell input[type="file"]::file-selector-button:hover { background: var(--line-strong); }
 
 .form-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .form-actions .btn { min-height: 40px; }

@@ -302,6 +302,29 @@ def _pair_saves_with_clicks(events, timed=False):
     return paired, failed
 
 
+_POPUP_BUTTONS = ("search", "reset")
+_CLOSES_POPUP = re.compile(r"close\b", re.IGNORECASE)
+
+
+def _drop_unused_popup(steps):
+    """Remove a popup's steps when it was closed without a pick.
+
+    The popup was opened by a "Search …" button (the popup's own Search and
+    Reset buttons are just "Search"/"Reset"). Everything from that opener on
+    — the opener, the popup's fields and its button presses — did nothing
+    the learner needs, so it is dropped. Without such an opener nothing is
+    removed.
+    """
+    for index in range(len(steps) - 1, -1, -1):
+        step = steps[index]
+        if step.condition or step.action not in ("type", "choose", "click"):
+            return
+        label = step.label.strip().lower()
+        if step.action == "click" and not step.section and label.startswith("search") and label not in _POPUP_BUTTONS:
+            del steps[index:]
+            return
+
+
 def proposals_for(session):
     """One proposed step per thing the instructor did, in the order they did it.
 
@@ -433,6 +456,11 @@ def proposals_for(session):
                 last.action, last.target, last.label, last.opens = "click", target, label, last.screen
                 last.section = section
                 last.evidence.append(event)
+                continue
+            if kind == "button" and _CLOSES_POPUP.match(label) and event.pk not in paired:
+                # A popup closed without a pick did nothing: drop the button
+                # that opened it and everything done inside it (2026-12-09).
+                _drop_unused_popup(steps)
                 continue
             step = _Step("click", screen, section, target, label, evidence=[event])
             records = paired.get(event.pk, [])

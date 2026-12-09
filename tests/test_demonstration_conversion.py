@@ -1107,3 +1107,63 @@ def test_the_recorder_stamp_is_moved_onto_the_server_clock(db):
 
     assert before - timedelta(milliseconds=1600) <= late.occurred_at <= timezone.now() - timedelta(milliseconds=1400)
     assert odd.occurred_at is None
+
+
+# --- 2026-12-09: a popup closed without a pick leaves no steps ---------------
+
+
+CONSIGNMENT = "single-window-create-consignment-application"
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_popup_closed_without_a_pick_is_dropped_and_the_form_kept(db):
+    world = recording("popup-closed")
+    drive(world, route_name=CONSIGNMENT)
+    act(world,
+        chose("Type *", "SG, Single Consignment", "#consignment-type", section="New Consignment Request"),
+        clicked("Search UCR", "#consignment-ucr-search"),
+        typed("UCR No.", "UCR-1", "#consignment-ucr-filter", section="Search Unique Consignment Ref."),
+        clicked("Search", "#consignment-ucr-submit"),
+        clicked("Close UCR search", "#consignment-ucr-close"),
+        chose("MDA *", "FDA, Food and Drugs Authority", "#consignment-mdas", section="New Consignment Request"),
+        route=CONSIGNMENT)
+    stop(world)
+
+    titles = [p["title"] for p in conversion.proposals_for(world["session"])][1:]
+
+    assert titles == ["Choose Type", "Choose MDA"]
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_popup_searched_again_and_again_then_closed_is_dropped(db):
+    world = recording("popup-repeat")
+    drive(world, route_name=CONSIGNMENT)
+    act(world,
+        typed("Master No.", "M-1", "#consignment-master", section="New Consignment Request"),
+        clicked("Search UCR", "#consignment-ucr-search"),
+        *[clicked("Search", "#consignment-ucr-submit") for _ in range(5)],
+        clicked("Close UCR search", "#consignment-ucr-close"),
+        route=CONSIGNMENT)
+    stop(world)
+
+    titles = [p["title"] for p in conversion.proposals_for(world["session"])][1:]
+
+    assert titles == ["Type Master No."]
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_close_with_no_popup_opener_removes_nothing(db):
+    world = recording("popup-none")
+    drive(world, route_name=CONSIGNMENT)
+    act(world,
+        clicked("Transport", "#tab-transport"),
+        clicked("Close", "#panel-close"),
+        route=CONSIGNMENT)
+    stop(world)
+
+    titles = [p["title"] for p in conversion.proposals_for(world["session"])][1:]
+
+    assert titles == ["Click Transport"]
