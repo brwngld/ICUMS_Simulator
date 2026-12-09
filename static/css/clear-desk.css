@@ -113,14 +113,16 @@ img, svg { display: block; }
   transition: transform .2s ease;
   box-shadow: none;
 }
-.nav-open .sidebar { transform: none; box-shadow: var(--shadow-drawer); }
+/* The menu button marks <body>, which is outside this @scope root, so the
+   open/collapsed rules name it through :scope's ancestors (2026-12-09). */
+:is(.nav-open .sidebar, .nav-open :scope .sidebar) { transform: none; box-shadow: var(--shadow-drawer); }
 .scrim { position: fixed; inset: 0; z-index: 30; background: rgba(15, 23, 42, .45); border: 0; display: none; }
-.nav-open .scrim { display: block; }
+:is(.nav-open .scrim, .nav-open :scope .scrim) { display: block; }
 .sidebar__close { margin-left: auto; }
 
 @media (min-width: 1024px) {
   .sidebar { position: sticky; top: 0; height: 100vh; width: var(--sidebar-w); flex: none; transform: none; transition: none; }
-  .nav-collapsed .sidebar { display: none; }
+  :is(.nav-collapsed .sidebar, .nav-collapsed :scope .sidebar) { display: none; }
   .scrim, .sidebar__close { display: none !important; }
 }
 
@@ -393,7 +395,7 @@ img, svg { display: block; }
 .sim-shell { min-height: 100vh; display: flex; flex-direction: column; }
 .sim-top { background: var(--primary-700); color: #fff; display: flex; align-items: stretch; min-height: 56px; position: sticky; top: 0; z-index: 20; }
 .sim-logo { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 14px; background: var(--surface); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-@media (min-width: 1024px) { .sim-logo { flex: 0 0 var(--sidebar-w); border-right: 1px solid var(--line); } .nav-collapsed .sim-logo { display: none; } }
+@media (min-width: 1024px) { .sim-logo { flex: 0 0 var(--sidebar-w); border-right: 1px solid var(--line); } :is(.nav-collapsed .sim-logo, .nav-collapsed :scope .sim-logo) { display: none; } }
 @media (max-width: 1023px) { .sim-logo { background: transparent; color: #fff; border: 0; padding: 0 6px; } .sim-logo small { color: var(--primary-200) !important; } }
 .sim-logo__mark { width: 32px; height: 32px; border-radius: 9px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px; }
 @media (max-width: 1023px) { .sim-logo__mark { background: #fff; color: var(--primary-700); } }
