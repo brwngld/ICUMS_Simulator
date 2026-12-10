@@ -4,8 +4,7 @@ Project override of unfold/helpers/navigation.html.
 
 /admin/ keeps the vendor sidebar unchanged. Every other page that uses the
 Unfold chrome (learner and instructor pages) gets the Clear Desk learner
-sidebar (design/prototype/student-dashboard.html): the brand, Unfold's
-search box (the one vendor piece kept), Home · Learn · Practise in simulator ·
+sidebar (design/prototype/student-dashboard.html): the brand, Home · Learn · Practise in simulator ·
 Assessments · Training record, an Instructor section for instructors, and the
 simulator-access card. /instructor/ pages get the instructor sidebar
 (design/prototype/instructor-dashboard.html) instead. The account menu moves to the avatar in the header
@@ -47,7 +46,6 @@ simulator-access card. /instructor/ pages get the instructor sidebar
     <a class="brand" href="{% url 'dashboard' %}"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span>ICUMS Simulator</a>
     <button type="button" class="nav-drawer-close" x-on:click="sidebarOpen = false" aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
   </div>
-  <div class="cd-learner-nav__search">{% include "unfold/helpers/search.html" %}</div>
   {% for item in nav.items %}
     {% if item.link %}
       <div class="nav-item">

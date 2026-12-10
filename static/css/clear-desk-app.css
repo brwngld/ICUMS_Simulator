@@ -36,7 +36,6 @@
 @scope (.cd-learner-nav) {
   :scope { display: flex; flex-direction: column; gap: 2px; min-height: 100vh; padding: 12px 10px 14px; background: var(--surface); border-right: 1px solid var(--line); font-family: var(--font); font-size: var(--fs-14); line-height: 1.5; color: var(--ink); }
   .cd-learner-nav__brand { justify-content: space-between; }
-  .cd-learner-nav__search { margin: 0 -12px 6px; }
   .nav-link.is-pending { color: var(--faint); cursor: default; }
   .nav-link.is-pending:hover { background: transparent; color: var(--faint); }
   .nav-item { position: relative; }
