@@ -21,12 +21,12 @@ from assessments.models import (
     TheoryAttempt,
     TheoryResponse,
 )
-from evaluations.models import PracticalEvaluation
+from evaluations.models import PracticalEvaluation, Rubric, RubricCriterion, RubricVersion
 from learning.models import Lesson, Module
 from onboarding.models import DisclaimerAcceptance, DisclaimerVersion, Enrolment, Programme, ProgrammeVersion
 from progress.models import LessonProgress, ModuleProgress, ProgrammeProgress
 from reports.models import Certificate, CompletionRecord
-from scenarios.models import ScenarioAction, ScenarioAttempt, ScenarioVersion
+from scenarios.models import Scenario, ScenarioAction, ScenarioActionDefinition, ScenarioAttempt, ScenarioState, ScenarioVersion
 
 
 # --------------------------------------------------------------------------
@@ -84,6 +84,32 @@ def pass_practice(client, module, lesson):
             {"action": "answer_check", "check_id": str(check.pk), "option": str(check.question_version.options.get(is_correct=True).pk)},
         )
 
+
+
+def _theory_practical(module, title, steps):
+    """A guided practical on a theory module, as the retired practical builder made it."""
+    scenario = Scenario.objects.create(code=title.lower().replace(" ", "-"), title=title, area="import")
+    practical = ScenarioVersion.objects.create(
+        scenario=scenario, module=module, version=1, assistance_mode="beginner",
+        purpose=ScenarioVersion.Purpose.PRACTICE, reference_status=ScenarioVersion.ReferenceStatus.CONCEPTUAL,
+        maximum_attempts=3, briefing="E2E briefing", learning_objective="E2E objective", initial_data={},
+    )
+    states = [
+        ScenarioState.objects.create(scenario_version=practical, key=f"step-{order}", label=label, guidance=f"Complete this training step: {label}.", order=order, is_initial=order == 1)
+        for order, label in enumerate(steps, start=1)
+    ]
+    terminal = ScenarioState.objects.create(scenario_version=practical, key="complete", label="Practical complete", guidance="The guided flow is complete.", order=len(states) + 1, is_terminal=True)
+    for order, state in enumerate(states, start=1):
+        ScenarioActionDefinition.objects.create(
+            scenario_version=practical, code=f"complete-step-{order}", label=steps[order - 1],
+            from_state=state, to_state=states[order] if order < len(states) else terminal,
+            effects={f"step_{order}_completed": True}, success_feedback=f"{steps[order - 1]} completed in the training flow.",
+            beginner_hint=f"The next guided action is: {steps[order - 1]}.", order=order,
+        )
+    rubric = Rubric.objects.create(code=f"{scenario.code}-rubric", title=f"{title} Completion Rubric")
+    rubric_version = RubricVersion.objects.create(rubric=rubric, version=1, scenario_version=practical, pass_percentage=70, is_demonstration=True)
+    RubricCriterion.objects.create(rubric_version=rubric_version, code="complete-flow", title="Complete the guided practical flow", dimension=RubricCriterion.Dimension.COMPLETION, maximum_points=100, mandatory=True, evaluation_rule={"type": "completion"}, order=1)
+    return practical
 
 @pytest.fixture
 def instructor(db):
@@ -262,23 +288,11 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
     final_exam = version.assessments.get(assessment_type=Assessment.Type.FINAL_THEORY)
     add_question(client, final_exam.pk, "Final question?", "Final correct", "Final wrong")
 
-    # ---- 11. guided practical via the existing builder ---------------------------
-    practical_url = reverse("practical-builder", args=[module_one.pk])
-    token = csrf_from(client.get(practical_url))
-    client.post(
-        reverse("practical-create", args=[module_one.pk]),
-        {
-            "csrfmiddlewaretoken": token,
-            "title": "E2E Practical",
-            "area": "import",
-            "briefing": "E2E briefing",
-            "learning_objective": "E2E objective",
-            "assistance_mode": "beginner",
-            "maximum_attempts": "3",
-            "steps": "Stage one\nStage two",
-        },
-    )
-    practical = ScenarioVersion.objects.get(scenario__title="E2E Practical")
+    # ---- 11. guided practical ----------------------------------------------------
+    # The Theory builder's own practical pages were retired (plan 2026-12-10,
+    # step 1); a theory practical that already exists still publishes and runs
+    # for learners, so the test builds one the way those pages did.
+    practical = _theory_practical(module_one, "E2E Practical", ["Stage one", "Stage two"])
     assert practical.states.count() == 3  # two stages + terminal
 
     # ---- 12. previews ------------------------------------------------------------
@@ -286,7 +300,6 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
         reverse("lesson-preview", args=[lesson_one.pk]),
         reverse("assessment-preview", args=[module_assessment.pk]),
         reverse("assessment-preview", args=[final_exam.pk]),
-        reverse("practical-preview", args=[practical.pk]),
     ]:
         preview = client.get(url)
         assert preview.status_code == 200

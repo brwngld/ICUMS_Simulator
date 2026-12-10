@@ -595,16 +595,6 @@ _BREADCRUMB_BUILDERS = {
         _crumb(ctx["module"].programme_version.programme.name, f"/instructor/courses/{ctx['module'].programme_version_id}/"),
         _crumb("Create a lesson"),
     ],
-    "practical-builder": lambda ctx: [
-        _instructor_crumb(),
-        _crumb("Practical/Theory builder", "/instructor/practicals/"),
-        _crumb(ctx["module"].programme_version.programme.name, f"/instructor/courses/{ctx['module'].programme_version_id}/"),
-        _crumb("Create a guided practical"),
-    ],
-    "practical-builder-index": lambda ctx: [
-        _instructor_crumb(),
-        _crumb("Practical/Theory builder"),
-    ],
     "simulator-credential-issue": lambda ctx: [
         _instructor_crumb(),
         _crumb("One-time simulator password"),

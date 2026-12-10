@@ -104,17 +104,6 @@ def test_instructor_can_preview_assessments(client, instructor, draft_content):
 
 
 @pytest.mark.django_db
-def test_instructor_can_preview_guided_practical(client, instructor, draft_content):
-    client.force_login(instructor)
-    response = client.get(reverse("practical-preview", args=[draft_content["practical"].pk]))
-    assert response.status_code == 200
-    html = response.content.decode()
-    assert "PREVIEW" in html
-    assert "Preview briefing" in html
-    assert "Preview stage" in html
-
-
-@pytest.mark.django_db
 def test_previews_are_read_only(client, instructor, draft_content):
     """Viewing previews must not create attempts, progress, completions,
     certificates, or unlock anything."""
@@ -122,7 +111,6 @@ def test_previews_are_read_only(client, instructor, draft_content):
     client.get(reverse("lesson-preview", args=[draft_content["lesson"].pk]))
     client.get(reverse("assessment-preview", args=[draft_content["assessment"].pk]))
     client.get(reverse("assessment-preview", args=[draft_content["exam"].pk]))
-    client.get(reverse("practical-preview", args=[draft_content["practical"].pk]))
     client.post(reverse("lesson-preview", args=[draft_content["lesson"].pk]))  # POST rejected
 
     assert LessonProgress.objects.count() == 0
@@ -166,7 +154,6 @@ def test_unauthorized_users_cannot_preview(client, draft_content):
     for url in [
         reverse("lesson-preview", args=[draft_content["lesson"].pk]),
         reverse("assessment-preview", args=[draft_content["assessment"].pk]),
-        reverse("practical-preview", args=[draft_content["practical"].pk]),
     ]:
         assert client.get(url).status_code == 302  # redirected with a message
     from django.test import Client
@@ -183,7 +170,6 @@ def test_builder_links_to_previews(client, instructor, draft_content):
     response = client.get(reverse("course-builder-detail", args=[draft_content["version"].pk]))
     html = response.content.decode()
     assert reverse("lesson-preview", args=[draft_content["lesson"].pk]) in html
-    assert reverse("practical-preview", args=[draft_content["practical"].pk]) in html
 
 
 @pytest.mark.django_db
@@ -226,3 +212,19 @@ def test_lesson_preview_pages_practice_questions_without_locking_them(client, in
     assert "Second check prompt?" in second and "Question 2 of 2" in second
     assert "?section=practice&amp;part=1" in second
     assert client.get(preview, {"section": "practice", "part": 9}).status_code == 302
+
+
+@pytest.mark.django_db
+def test_the_old_theory_practical_builder_is_retired(client, instructor, draft_content):
+    """Practicals are built in the Theory & Practical builder and the
+    demonstration studio (plan 2026-12-10, step 1): the Theory builder has no
+    practical pages, and the course outline lists no practical rows."""
+    from django.urls import NoReverseMatch
+
+    for name, args in (("practical-builder-index", []), ("practical-builder", [draft_content["module"].pk]), ("practical-create", [draft_content["module"].pk]), ("practical-edit", [draft_content["practical"].pk]), ("practical-preview", [draft_content["practical"].pk])):
+        with pytest.raises(NoReverseMatch):
+            reverse(name, args=args)
+    client.force_login(instructor)
+    html = client.get(reverse("course-builder-detail", args=[draft_content["version"].pk])).content.decode()
+    assert "Guided practical" not in html
+    assert "/instructor/practicals/" not in html

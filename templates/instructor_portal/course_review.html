@@ -30,7 +30,6 @@
         <ul class="list-plain cd-author-lessons">
           {% for lesson in module.lessons.all %}<li class="row row--between row--wrap" style="gap:8px"><span class="small"><strong>{{ forloop.counter }}. {{ lesson.title }}</strong> <span class="muted">· {{ lesson.blocks.count }} content section{{ lesson.blocks.count|pluralize }}</span></span><a class="btn btn--quiet btn--sm" href="{% url 'lesson-preview' lesson.pk %}">Student lesson</a></li>{% empty %}<li class="small muted">No lessons in this module yet.</li>{% endfor %}
           {% for assessment in module.assessments.all %}<li class="row row--between row--wrap" style="gap:8px"><span class="small"><strong>{{ assessment.title }}</strong> <span class="muted">· {{ assessment.items.count }} question{{ assessment.items.count|pluralize }}</span></span><a class="btn btn--quiet btn--sm" href="{% url 'assessment-preview' assessment.pk %}">Student assessment</a></li>{% endfor %}
-          {% for practical in module.guided_practicals.all %}<li class="row row--between row--wrap" style="gap:8px"><span class="small"><strong>{{ practical.scenario.title }}</strong> <span class="muted">· guided practical</span></span><a class="btn btn--quiet btn--sm" href="{% url 'practical-preview' practical.pk %}">Student practical</a></li>{% endfor %}
         </ul>
       </article>
     {% empty %}

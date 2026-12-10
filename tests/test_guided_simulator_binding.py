@@ -389,54 +389,6 @@ def _attach_to_draft_course(guided, code):
 
 
 @pytest.mark.django_db
-def test_practical_edit_saves_a_binding(client, guided, db):
-    instructor = User.objects.create_user(username="binding-instructor", email="i@example.test", password="x")
-    instructor.groups.add(Group.objects.get(name="Instructor"))
-    _attach_to_draft_course(guided, "one")
-    client.force_login(instructor)
-
-    state = guided.version.states.get(key="declare")
-    payload = _draft_course_payload(state)
-    payload.update({
-        "form-0-label": "Declare",
-        "form-0-guidance": "Guidance text.",
-        "form-0-binding_route": "simulator-portal",
-        "form-0-binding_task": "Explore the simulator portal",
-        "form-0-binding_verify": "ucr:submitted",
-    })
-    response = client.post(reverse("practical-edit", args=[guided.version.pk]), payload)
-    assert response.status_code == 302
-    state.refresh_from_db()
-    assert state.binding == {"route": "simulator-portal", "task": "Explore the simulator portal",
-                             "verify": {"record": "ucr", "status": "submitted"}}
-
-
-@pytest.mark.django_db
-def test_practical_edit_rejects_unapproved_routes(client, guided, db):
-    instructor = User.objects.create_user(username="binding-instructor-2", email="i2@example.test", password="x")
-    instructor.groups.add(Group.objects.get(name="Instructor"))
-    _attach_to_draft_course(guided, "two")
-    client.force_login(instructor)
-
-    state = guided.version.states.get(key="declare")
-    payload = _draft_course_payload(state)
-    payload.update({
-        "form-0-label": "Declare",
-        "form-0-guidance": "Guidance text.",
-        "form-0-binding_route": "not-a-real-route",
-        "form-0-binding_task": "Broken",
-        "form-0-binding_verify": "ucr:submitted",
-    })
-    response = client.post(reverse("practical-edit", args=[guided.version.pk]), payload)
-    assert response.status_code == 200  # form re-renders with errors
-    state.refresh_from_db()
-    assert state.binding == UCR_BINDING  # unchanged
-
-
-# --- MDA ownership ---------------------------------------------------------
-
-
-@pytest.mark.django_db
 def test_mda_records_are_owner_scoped_after_migration(guided):
     stranger = User.objects.create_user(username="mda-stranger", password="x")
     agency = MdaAgency.objects.get_or_create(code="MOTI", defaults={"name": "MOTI"})[0]

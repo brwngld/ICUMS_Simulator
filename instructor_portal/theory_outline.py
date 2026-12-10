@@ -76,19 +76,7 @@ def _module_row(module, number):
             "ready": not assessment_issues,
             "issue": assessment_issues[0] if assessment_issues else "",
         }
-    practicals = []
-    for practical in module.guided_practicals.all():
-        complete = practical.states.count() >= 2 and practical.action_definitions.exists()
-        practicals.append({
-            "kind": "practical",
-            "title": practical.scenario.title,
-            "href": reverse("practical-edit", args=[practical.pk]),
-            "preview": reverse("practical-preview", args=[practical.pk]),
-            "meta": "Guided practical",
-            "ready": complete,
-            "issue": "" if complete else f"Complete the simulated flow for “{practical.scenario.title}”.",
-        })
-    parts = lessons + practicals + [assessment_row or {"ready": False}]
+    parts = lessons + [assessment_row or {"ready": False}]
     if not lessons:
         parts.append({"ready": False})
     ready = sum(1 for part in parts if part["ready"])
@@ -107,7 +95,6 @@ def _module_row(module, number):
         "module": module,
         "number": number,
         "lessons": lessons,
-        "practicals": practicals,
         "assessment": assessment_row,
         "has_assessment": assessment is not None,
         "parts": len(parts),
@@ -128,9 +115,6 @@ def build_outline(version):
             "lessons__resources",
             "lessons__knowledge_checks__question_version__options",
             "assessments__items__question_version__options",
-            "guided_practicals__scenario",
-            "guided_practicals__states",
-            "guided_practicals__action_definitions",
         ).order_by("order", "title")
     )
     courses = list(version.courses.order_by("order", "title"))
@@ -223,10 +207,9 @@ def _next_step(version, course_rows, loose, rows, modules, final_row):
                 "label": "Add a lesson",
                 "href": f"{reverse('module-edit', args=[module.pk])}?tab=lessons&add=lesson",
             }
-        for item in row["lessons"] + row["practicals"]:
+        for item in row["lessons"]:
             if not item["ready"]:
-                noun = "lesson" if item["kind"] == "lesson" else "practical"
-                return {"text": f"Finish the {noun} “{item['title']}”", "label": f"Open the {noun}", "href": item["href"]}
+                return {"text": f"Finish the lesson “{item['title']}”", "label": "Open the lesson", "href": item["href"]}
         if not row["has_assessment"]:
             return {
                 "text": f"Add the assessment for “{module.title}”",

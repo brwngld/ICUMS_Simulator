@@ -165,28 +165,3 @@ class CourseBuilderTests(TestCase):
         final_exam.refresh_from_db()
         self.assertTrue(final_exam.is_published)
 
-    def test_guided_practical_builder_creates_an_isolated_linear_flow(self):
-        self.client.post(reverse("course-create"), {"name": "Unified Customs Training"})
-        version = ProgrammeVersion.objects.get(programme__name="Unified Customs Training")
-        self.client.post(reverse("course-builder-module-create", args=[version.pk]), {"title": "Import Clearance", "description": ""})
-        module = Module.objects.get(programme_version=version)
-        response = self.client.post(
-            reverse("practical-create", args=[module.pk]),
-            {
-                "title": "Guided BOE Creation",
-                "area": "import",
-                "briefing": "Create a fictional BOE using supplied training data.",
-                "learning_objective": "Complete the correct declaration sequence.",
-                "assistance_mode": "beginner",
-                "maximum_attempts": "3",
-                "steps": "Review the documents\nCreate the BOE\nSubmit the declaration",
-            },
-        )
-        practical = ScenarioVersion.objects.get(module=module)
-        self.assertRedirects(response, reverse("practical-edit", args=[practical.pk]))
-        self.assertEqual(practical.status, ScenarioVersion.Status.DRAFT)
-        self.assertEqual(practical.states.count(), 4)
-        self.assertEqual(practical.action_definitions.count(), 3)
-        self.assertTrue(practical.states.get(order=1).is_initial)
-        self.assertTrue(practical.states.get(key="complete").is_terminal)
-        self.assertEqual(practical.rubric_version.criteria.count(), 1)

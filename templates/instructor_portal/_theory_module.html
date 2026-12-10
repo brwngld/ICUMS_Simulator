@@ -25,13 +25,6 @@
         </span>
       </div>
     {% endfor %}
-    {% for item in row.practicals %}
-      <div class="tp-lesson">
-        <span class="tp-type tp-type--practical" aria-hidden="true"><svg class="icon"><use href="#i-monitor"></use></svg></span>
-        <span class="tp-course__body"><a class="tp-course__link" href="{{ item.href }}">{{ item.title }}</a><small>{{ item.meta }}</small></span>
-        <span class="tp-course__side"><a class="btn btn--quiet btn--sm" href="{{ item.preview }}">Preview</a>{% if item.ready %}<span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>{% else %}<span class="tp-todo" title="{{ item.issue }}">Finish it</span>{% endif %}</span>
-      </div>
-    {% endfor %}
     {% if row.assessment %}
       <div class="tp-lesson">
         <span class="tp-type tb-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
@@ -39,7 +32,7 @@
         <span class="tp-course__side">{% if row.assessment.ready %}<span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>{% else %}<span class="tp-todo" title="{{ row.assessment.issue }}">Finish it</span>{% endif %}</span>
       </div>
     {% endif %}
-    {% if not row.lessons and not row.practicals and not row.assessment %}<p class="small muted tp-module__empty">No lessons in this module yet.</p>{% endif %}
+    {% if not row.lessons and not row.assessment %}<p class="small muted tp-module__empty">No lessons in this module yet.</p>{% endif %}
   </div>
   <div class="tp-module__foot tb-module__foot">
     <a class="btn btn--quiet" href="{% url 'module-edit' row.module.pk %}?tab=lessons&amp;add=lesson">+ Add a lesson</a>

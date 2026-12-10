@@ -4,7 +4,6 @@ from django.core.exceptions import ValidationError
 
 from assessments.models import AnswerOption, AssessmentItem, Question, QuestionVersion
 from learning.models import ContentBlock, Course, Module
-from scenarios.models import ScenarioDocument, ScenarioState, ScenarioVersion
 from onboarding.models import Programme, ProgrammeVersion
 
 
@@ -69,27 +68,6 @@ class ProgrammeCourseForm(forms.Form):
             self.fields["description"].initial = course.description
             self.fields["difficulty"].initial = course.difficulty
             self.fields["is_required"].initial = course.is_required
-
-
-class PracticalCreateForm(forms.Form):
-    title = forms.CharField(max_length=180, label="Practical title")
-    area = forms.ChoiceField(choices=(("import", "Import"), ("export", "Export"), ("transit", "Transit"), ("warehouse", "Warehouse")))
-    briefing = forms.CharField(widget=forms.Textarea(attrs={"rows": 4}), help_text="Describe the fictional task and starting situation.")
-    learning_objective = forms.CharField(widget=forms.Textarea(attrs={"rows": 3}))
-    assistance_mode = forms.ChoiceField(choices=(("beginner", "Beginner with guidance"), ("intermediate", "Intermediate with limited guidance"), ("advanced", "Advanced without hints")))
-    maximum_attempts = forms.IntegerField(required=False, min_value=1, initial=3)
-    steps = forms.CharField(
-        widget=forms.Textarea(attrs={"rows": 9, "placeholder": "Review documents\nCreate UCR\nCreate BOE\nSubmit declaration\nComplete clearance"}),
-        help_text="Enter the required simulated workflow in order, one step per line.",
-    )
-
-    def clean_steps(self):
-        steps = [line.strip() for line in self.cleaned_data["steps"].splitlines() if line.strip()]
-        if len(steps) < 2:
-            raise forms.ValidationError("Enter at least two workflow steps.")
-        if len(steps) > 30:
-            raise forms.ValidationError("Use no more than 30 steps in one practical flow.")
-        return steps
 
 
 class PublishCourseForm(forms.Form):
@@ -298,127 +276,6 @@ class LessonCheckEditForm(forms.Form):
             option.label = data[f"option_{self.options.index(option) + 1}"]
             option.is_correct = str(option.pk) == data["correct_option"]
             option.save(update_fields=("label", "is_correct"))
-
-
-class PracticalEditForm(forms.Form):
-    title = forms.CharField(required=False, max_length=180, label="Practical title")
-    area = forms.ChoiceField(required=False, choices=(("import", "Import"), ("export", "Export"), ("transit", "Transit"), ("warehouse", "Warehouse")))
-    briefing = forms.CharField(widget=forms.Textarea(attrs={"rows": 4}), help_text="Describe the fictional task and starting situation.")
-    learning_objective = forms.CharField(widget=forms.Textarea(attrs={"rows": 3}))
-    assistance_mode = forms.ChoiceField(
-        choices=(("beginner", "Beginner with guidance"), ("intermediate", "Intermediate with limited guidance"), ("advanced", "Advanced without hints"))
-    )
-    maximum_attempts = forms.IntegerField(required=False, min_value=1, initial=3)
-    purpose = forms.ChoiceField(required=False, choices=ScenarioVersion.Purpose.choices, label="Training mode")
-    reference_status = forms.ChoiceField(required=False, choices=ScenarioVersion.ReferenceStatus.choices, label="Reference confidence")
-
-
-class ScenarioStateForm(forms.ModelForm):
-    binding_route = forms.ChoiceField(
-        required=False,
-        label="Simulator step target",
-        help_text="Approved simulator page this step opens in a separate tab. Leave empty for a text-only step.",
-    )
-    binding_task = forms.CharField(
-        required=False,
-        max_length=180,
-        label="Task shown to the student",
-        help_text="e.g. Submit a UCR declaration in the simulator.",
-    )
-    binding_verify = forms.ChoiceField(
-        required=False,
-        label="Verified record and status",
-        help_text="What “Check my work” looks for in the student's simulator records.",
-    )
-    binding_expected_fields = forms.JSONField(
-        required=False,
-        label="Expected saved values",
-        help_text='Optional JSON object of model fields and required values, for example {"regime": "IM", "goods_description": "HOUSEHOLD GOODS"}.',
-        widget=forms.Textarea(attrs={"rows": 4, "placeholder": '{"field_name": "expected value"}'}),
-    )
-
-    class Meta:
-        model = ScenarioState
-        fields = ("label", "guidance")
-        widgets = {"guidance": forms.Textarea(attrs={"rows": 2})}
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        from scenarios.bindings import binding_route_choices, verify_status_choices
-
-        self.fields["binding_route"].choices = binding_route_choices()
-        self.fields["binding_verify"].choices = verify_status_choices()
-        binding = self.instance.binding if isinstance(self.instance.binding, dict) else {}
-        if binding.get("route"):
-            self.fields["binding_route"].initial = binding["route"]
-            self.fields["binding_task"].initial = binding.get("task", "")
-            verify = binding.get("verify") or {}
-            if verify.get("record") and verify.get("status"):
-                self.fields["binding_verify"].initial = f"{verify['record']}:{verify['status']}"
-                self.fields["binding_expected_fields"].initial = verify.get("fields", {})
-
-    def clean(self):
-        cleaned = super().clean()
-        from scenarios.bindings import validate_binding
-
-        route = cleaned.get("binding_route") or ""
-        task = (cleaned.get("binding_task") or "").strip()
-        verify_value = cleaned.get("binding_verify") or ""
-        expected_fields = cleaned.get("binding_expected_fields") or {}
-        if not route and not task and not verify_value:
-            self._binding = {}
-            return cleaned
-        binding = {"route": route, "task": task}
-        if verify_value and ":" in verify_value:
-            record, status = verify_value.split(":", 1)
-            binding["verify"] = {"record": record, "status": status}
-            if expected_fields:
-                binding["verify"]["fields"] = expected_fields
-        try:
-            self._binding = validate_binding(binding)
-        except ValidationError as exc:
-            for error in getattr(exc, "error_list", [exc]):
-                self.add_error("binding_route", error)
-            self._binding = {}
-        return cleaned
-
-    def save(self, commit=True):
-        instance = super().save(commit=False)
-        instance.binding = getattr(self, "_binding", {})
-        if commit:
-            instance.save()
-        return instance
-
-
-ScenarioStateFormSet = forms.modelformset_factory(
-    ScenarioState,
-    form=ScenarioStateForm,
-    extra=1,
-    can_delete=True,
-    can_order=True,
-)
-
-
-class ScenarioDocumentForm(forms.ModelForm):
-    class Meta:
-        model = ScenarioDocument
-        fields = ("title", "document_type", "reference", "pdf_layout", "learner_data", "evaluator_data")
-        widgets = {
-            "learner_data": forms.Textarea(attrs={"rows": 5}),
-            "evaluator_data": forms.Textarea(attrs={"rows": 5}),
-        }
-        help_texts = {
-            "learner_data": "JSON data visible to the student in the generated training document.",
-            "evaluator_data": "JSON answer-key data reserved for validation and instructor review.",
-        }
-
-
-ScenarioDocumentFormSet = forms.modelformset_factory(
-    ScenarioDocument,
-    form=ScenarioDocumentForm,
-    extra=1,
-    can_delete=True,
-)
 
 
 class AssessmentSettingsForm(forms.Form):

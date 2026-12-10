@@ -15,7 +15,6 @@ from accounts.models import User
 from assessments.models import Assessment, AssessmentItem, AnswerOption, LessonCheck, Question, QuestionVersion
 from learning.models import ContentBlock, Lesson, Module
 from onboarding.models import Enrolment, Programme, ProgrammeVersion
-from scenarios.models import Scenario, ScenarioState, ScenarioVersion
 
 SHARED_CSS = 'class="cd cd-page cd-instructor"'
 
@@ -83,41 +82,6 @@ def test_course_review_links_to_the_student_view_of_each_lesson(client):
     assert reverse("module-preview", args=(module.pk,)) in content
     # With no outstanding issues nothing is disabled.
     assert "disabled" not in content
-
-
-@pytest.mark.django_db
-def test_course_review_links_to_the_student_view_of_each_practical(client):
-    instructor = make_instructor("practical-review-instructor")
-    version = make_draft_course(module_count=1)
-    module = version.modules.first()
-    scenario = Scenario.objects.create(code="uniform-practical", title="Uniform Practical Title", area="import")
-    practical = ScenarioVersion.objects.create(
-        scenario=scenario,
-        module=module,
-        version=1,
-        assistance_mode=ScenarioVersion.AssistanceMode.BEGINNER,
-        purpose=ScenarioVersion.Purpose.PRACTICE,
-        reference_status=ScenarioVersion.ReferenceStatus.CONCEPTUAL,
-        maximum_attempts=3,
-        briefing="Fictional briefing copy",
-        learning_objective="Fictional objective copy",
-        initial_data={},
-    )
-    ScenarioState.objects.create(scenario_version=practical, key="step-1", label="Review documents", order=1, is_initial=True)
-    ScenarioState.objects.create(scenario_version=practical, key="step-2", label="Create UCR", order=2)
-
-    client.force_login(instructor)
-    response = client.get(reverse("course-review", args=(version.pk,)))
-    assert response.status_code == 200
-    content = response.content.decode()
-    assert SHARED_CSS in content
-    assert ">View mode<" in content
-    # The guided practical is reviewed in the learner presentation, not as a
-    # form dump on this page.
-    assert reverse("practical-preview", args=(practical.pk,)) in content
-    preview = client.get(reverse("practical-preview", args=(practical.pk,))).content.decode()
-    assert "Fictional briefing copy" in preview
-    assert "Review documents" in preview and "Create UCR" in preview
 
 
 @pytest.mark.django_db
