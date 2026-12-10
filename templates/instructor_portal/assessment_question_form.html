@@ -5,6 +5,7 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'assessment-edit' assessment.pk %}">← {{ assessment.title }}</a></nav>
   <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ assessment.title }}</p><h1 class="h1">{{ heading }}</h1><p class="muted">The first completed answer is not automatically correct — choose the correct answer below.</p></div></header>
   <form method="post" class="card stack cd-fields" style="max-width:820px">
     {% csrf_token %}

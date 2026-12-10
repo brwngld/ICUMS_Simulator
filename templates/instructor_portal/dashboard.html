@@ -14,6 +14,7 @@ dialog listing each enrolment with its own Review link.
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="page" style="max-width:none;margin:0;padding:0" aria-labelledby="instructor-dashboard-title">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a></nav>
   <h1 id="instructor-dashboard-title" class="sr-only">Student progress</h1>
   <div class="row row--between row--wrap" style="gap:12px">
     <p class="muted">Monitor learning, review assessment evidence, and manage simulator access.</p>

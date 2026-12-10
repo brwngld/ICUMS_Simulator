@@ -5,6 +5,7 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{{ back_url }}">← {{ back_label }}</a></nav>
   <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Draft course</p><h1 class="h1">{{ heading }}</h1><p class="muted">Students pass by scoring at least the pass mark. Questions are added on the next screen.</p></div></header>
   <form method="post" class="card stack cd-fields" style="max-width:820px">{% csrf_token %}
     {{ form.title.as_field_group }}

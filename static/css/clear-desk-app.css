@@ -48,6 +48,9 @@
   .nav-sub { display: flex; flex-direction: column; gap: 1px; margin: 0 0 4px 21px; padding-left: 10px; border-left: 1px solid var(--line); }
   .nav-sub a { min-height: 34px; display: flex; align-items: center; padding: 0 10px; border-radius: var(--r-8); font-size: var(--fs-13); color: var(--text); text-decoration: none; }
   .nav-sub a:hover { background: var(--surface-2); color: var(--ink); }
+  /* Instructor sidebar foot: the way back to the learner side (prototype instructor-sidebar.html). */
+  .nav-back { border-top: 1px solid var(--line-soft); border-radius: 0; padding-top: 10px; margin-top: 4px; color: var(--muted); }
+  .nav-back:hover { color: var(--ink); }
   .nav-sub a[aria-current="page"] { background: var(--primary-50); color: var(--primary-700); font-weight: 600; }
 }
 

@@ -438,7 +438,9 @@ def instructor_sidebar(request):
     """The instructor sidebar (Clear Desk, design/prototype/instructor-dashboard.html),
     shown on every /instructor/ page: Student progress, Theory builder, Theory &
     Practical builder, then Students and Reference Library (app pages the
-    prototype has no entry for, kept so they stay reachable), and Open simulator.
+    prototype has no entry for, kept so they stay reachable), and Open simulator,
+    each with an icon; Back to learning (Home) sits at the foot
+    (design/prototype/instructor-sidebar.html, approved 2026-12-10).
     The prototype's Demonstration Studio, Assessments, Simulator access and
     Service providers entries wait until those pages exist as instructor-wide
     pages."""
@@ -458,17 +460,17 @@ def instructor_sidebar(request):
     else:
         current = "theory"
     items = [
-        {"key": "progress", "title": "Student progress", "link": dashboard},
-        {"key": "theory", "title": "Theory builder", "link": reverse("course-builder") + "?path=theory"},
-        {"key": "hybrid", "title": "Theory & Practical builder", "link": hybrid},
-        {"key": "students", "title": "Students", "link": students},
-        {"key": "library", "title": "Reference Library", "link": library},
-        {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal")},
+        {"key": "progress", "title": "Student progress", "link": dashboard, "icon": "grid"},
+        {"key": "theory", "title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
+        {"key": "hybrid", "title": "Theory & Practical builder", "link": hybrid, "icon": "layers"},
+        {"key": "students", "title": "Students", "link": students, "icon": "user"},
+        {"key": "library", "title": "Reference Library", "link": library, "icon": "book"},
+        {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal"), "icon": "monitor"},
     ]
     for item in items:
         item["active"] = item["key"] == current
     admin_link = reverse("admin:index") if request.user.is_superuser else ""
-    return {"items": items, "admin_link": admin_link}
+    return {"items": items, "admin_link": admin_link, "learning_link": reverse("dashboard")}
 
 
 def _crumb(title, link=""):

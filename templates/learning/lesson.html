@@ -15,6 +15,7 @@ completion button on submit (data-completion-form).
 {% block content %}
 <div class="cd cd-page cd-course cd-lesson-page">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb">{% if preview_mode %}<a class="cd-card-link" href="{% url 'lesson-edit' lesson.pk %}">← {{ lesson.title }}</a>{% else %}<a class="cd-card-link" href="{% url 'module-overview' module.code %}">← {{ module.title }}</a>{% endif %}</nav>
   {% if preview_mode %}<p class="form-status">PREVIEW — read-only draft lesson for instructors. Nothing here is saved, answered, or completed. <a href="{% url 'lesson-edit' lesson.pk %}">Back to lesson editor →</a></p>{% endif %}
 
   <section class="card card--pad-lg stack" aria-labelledby="lesson-h">

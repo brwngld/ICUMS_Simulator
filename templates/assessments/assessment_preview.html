@@ -6,6 +6,7 @@
 {% block content %}
 <div class="cd cd-page">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'assessment-edit' assessment.pk %}">← {{ assessment.title }}</a></nav>
   {% if preview_mode %}<p class="form-status">PREVIEW — read-only {{ assessment.get_assessment_type_display|lower }} for instructors. No attempt is created and nothing is scored or saved. <a href="{% url 'assessment-edit' assessment.pk %}">Back to assessment editor →</a></p>{% endif %}
   <header class="cd-page-head">
     <div>

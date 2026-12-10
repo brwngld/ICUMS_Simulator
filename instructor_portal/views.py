@@ -1209,7 +1209,7 @@ def module_assessment_create(request, module_id):
     return render_student_page(
         request,
         "instructor_portal/assessment_create.html",
-        {"form": form, "heading": "Create the module assessment for the module", "module": module, "back_url": reverse("course-builder-detail", args=[module.programme_version_id])},
+        {"form": form, "heading": "Create the module assessment for the module", "module": module, "back_url": reverse("course-builder-detail", args=[module.programme_version_id]), "back_label": module.programme_version.programme.name},
     )
 
 
@@ -1236,7 +1236,7 @@ def final_exam_create(request, version_id):
     return render_student_page(
         request,
         "instructor_portal/assessment_create.html",
-        {"form": form, "heading": "Create the final theory examination", "back_url": reverse("course-builder-detail", args=[version.pk])},
+        {"form": form, "heading": "Create the final theory examination", "back_url": reverse("course-builder-detail", args=[version.pk]), "back_label": version.programme.name},
     )
 
 

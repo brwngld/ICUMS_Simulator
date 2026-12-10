@@ -14,6 +14,7 @@ links are hybrid's.
 {% block content %}
 <div class="cd cd-page cd-course">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a></nav>
 {% for item in course_updates %}
 <section class="card stack tp-update" role="status" aria-labelledby="update-{{ item.notice.pk }}-h">
   <div class="tp-update__head">

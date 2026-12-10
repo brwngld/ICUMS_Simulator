@@ -10,6 +10,7 @@
      data-csrf-token="{{ csrf_token }}"
      data-urls='{"list": "{% url 'hybrid-reference-library' %}", "detail": "{% url 'hybrid-reference-detail' 0 %}", "promote": "{% url 'hybrid-reference-promote' 0 %}", "approve": "{% url 'hybrid-reference-approve' 0 %}", "retire": "{% url 'hybrid-reference-retire' 0 %}"}'
      aria-labelledby="ref-library-title">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'instructor-dashboard' %}">← Student progress</a></nav>
 
   <header class="cd-page-head">
     <div>

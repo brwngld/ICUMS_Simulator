@@ -65,5 +65,5 @@ def instructor_nav(context):
 
     request = context.get("request")
     if request is None or not request.user.is_authenticated:
-        return {"items": [], "admin_link": ""}
+        return {"items": [], "admin_link": "", "learning_link": ""}
     return instructor_sidebar(request)

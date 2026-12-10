@@ -6,6 +6,7 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'instructor-dashboard' %}">← Student progress</a></nav>
   <header class="cd-page-head">
     <div class="row" style="gap:14px;align-items:center;flex-direction:row">
       <span class="tile-icon tile-icon--brand" aria-hidden="true" style="font-weight:700">{{ enrolment.student.get_full_name|default:enrolment.student.username|slice:":1"|upper }}</span>

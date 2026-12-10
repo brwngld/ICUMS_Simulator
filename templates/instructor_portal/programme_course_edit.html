@@ -3,9 +3,10 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'course-builder-detail' course.programme_version_id %}">← {{ course.programme_version.programme.name }}</a></nav>
   <header class="cd-page-head">
     <div><p class="eyebrow eyebrow--brand">{{ course.programme_version.programme.name }} · Course {{ course.order }}</p><h1 class="h1">{{ course.title }}</h1><p class="muted">Manage the course title, its difficulty level on the learner roadmap and the modules it contains.</p></div>
-    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-builder-detail' course.programme_version_id %}">Back to course</a><a class="btn btn--secondary" href="{% url 'course-content-preview' course.pk %}">Student view</a></div>
+    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'course-content-preview' course.pk %}">Student view</a></div>
   </header>
 
   <section class="card card--flush">

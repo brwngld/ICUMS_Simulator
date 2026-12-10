@@ -7,6 +7,7 @@
 {% block content %}
 <div class="cd cd-page">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a></nav>
   <header class="cd-page-head">
     <div><h1 class="h1">Notifications</h1><p class="muted">Updates about your programmes, simulator access and training records.</p></div>
     {% if unread_notifications %}

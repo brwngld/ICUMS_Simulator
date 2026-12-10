@@ -728,3 +728,7 @@ details:not([open]) > summary .tb-chev { transform: rotate(-90deg); }
 .rte__text th, .rte__text td { padding: 6px 8px; border: 1px solid var(--line); text-align: left; }
 .rte__text thead th { background: var(--surface-2); }
 .rte-notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Instructor sidebar (2026-12-10): icons like the learner sidebar; a way back to learning at the foot. */
+.nav-back { border-top: 1px solid var(--line-soft); border-radius: 0; padding-top: 10px; margin-top: 4px; color: var(--muted); }
+.nav-back:hover { color: var(--ink); }

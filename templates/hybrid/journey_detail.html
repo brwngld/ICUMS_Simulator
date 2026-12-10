@@ -5,7 +5,8 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
-  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ course.title }} · draft edition v{{ course.programme_version.version }}</p><h1 class="h1">{{ journey.title }}</h1><p class="muted">Starts with {% if entry_point %}“{{ entry_point.step.title }}”{% else %}— no steps assigned yet{% endif %} · {{ journey.get_start_mode_display }}</p></div><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Back to course</a></header>
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-course-edit' course.pk %}">← {{ course.title }}</a></nav>
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ course.title }} · draft edition v{{ course.programme_version.version }}</p><h1 class="h1">{{ journey.title }}</h1><p class="muted">Starts with {% if entry_point %}“{{ entry_point.step.title }}”{% else %}— no steps assigned yet{% endif %} · {{ journey.get_start_mode_display }}</p></div></header>
 
   <section class="card stack">
     <div class="stack" style="gap:2px"><h2 class="h2">Structural readiness</h2><p class="small muted">What stands between this journey's structure and a testable draft. Testing and publication gates come later.</p></div>

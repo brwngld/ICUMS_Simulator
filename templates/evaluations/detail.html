@@ -6,6 +6,7 @@
 {% block content %}
 <div class="cd cd-page">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb">{% if instructor_view %}<a class="cd-card-link" href="{% url 'instructor-student-detail' evaluation.attempt.enrolment.pk %}">← {{ evaluation.attempt.enrolment.student }}</a>{% else %}<a class="cd-card-link" href="{% url 'scenario-list' %}">← Practical scenarios</a>{% endif %}</nav>
 <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Practical result · Attempt {{ evaluation.attempt.attempt_number }}</p><h1 class="h1">{{ evaluation.attempt.scenario_version.scenario.title }}</h1></div></header>
 {% if evaluation.rubric_version.is_demonstration %}<p class="form-status"><strong>Demonstration evaluation:</strong> this rubric is fictional and is not an approved customs competency standard.</p>{% endif %}
 <section class="card card--pad-lg cd-result{% if evaluation.effective_outcome == 'pass' %} is-pass{% endif %}">

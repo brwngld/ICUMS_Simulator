@@ -31,13 +31,14 @@ simulator-access card. /instructor/ pages get the instructor sidebar
     <button type="button" class="nav-drawer-close" x-on:click="sidebarOpen = false" aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
   </div>
   {% for item in nav.items %}
-    <a class="nav-link" href="{{ item.link }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+    <a class="nav-link" href="{{ item.link }}"{% if item.active %} aria-current="page"{% endif %}>{% include "core/_cd_icon.html" with name=item.icon %}{{ item.title }}</a>
   {% endfor %}
   {% if nav.admin_link %}
     <p class="nav-label">Administration</p>
-    <a class="nav-link" href="{{ nav.admin_link }}">Advanced Admin</a>
+    <a class="nav-link" href="{{ nav.admin_link }}">{% include "core/_cd_icon.html" with name="cog" %}Advanced Admin</a>
   {% endif %}
   <div class="nav-spacer"></div>
+  <a class="nav-link nav-back" href="{{ nav.learning_link }}">{% include "core/_cd_icon.html" with name="chevleft" %}Back to learning</a>
 </nav>
 {% else %}
 {% learner_nav as nav %}

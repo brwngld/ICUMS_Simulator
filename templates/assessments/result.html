@@ -7,6 +7,7 @@
 {% block content %}
 <div class="cd cd-page cd-course cd-quiz">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{{ return_to }}">← Lessons</a></nav>
   <section class="card card--pad-lg cd-result{% if passed %} is-pass{% endif %}" role="status">
     <span class="cd-result__icon" aria-hidden="true"><svg class="icon icon--lg"><use href="{% if passed %}#i-award{% else %}#i-refresh{% endif %}"></use></svg></span>
     <h1 class="h1">Assessment completed</h1>

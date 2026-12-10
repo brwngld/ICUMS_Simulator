@@ -13,6 +13,7 @@ simulator) lives on its own page at the workspace URL.
 {% block content %}
 <div class="cd cd-page cd-course cd-hyb" data-hyb{% if attempt %} data-attempt-base="/hybrid/attempts/{{ attempt.id }}"{% endif %}>
 <main class="cd-page-body">
+  {% if not preview_mode %}<nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-roadmap' %}">← Course overview</a></nav>{% endif %}
   <form id="hyb-csrf" hidden>{% csrf_token %}</form>
   {% if preview_mode %}<p class="form-status" role="note">Instructor preview — this is draft content. Learners see it only once the edition is published.</p>{% endif %}
   <header class="cd-page-head">

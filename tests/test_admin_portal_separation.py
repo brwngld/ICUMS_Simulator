@@ -5,6 +5,8 @@ admin dashboard, reach the portal through "View site" with their own
 session and an "Advanced Admin" sidebar link back, and students/tutors
 never see that link.
 """
+import re
+
 import pytest
 from django.contrib.auth.models import Group
 from django.urls import reverse
@@ -210,15 +212,19 @@ def test_course_builder_detail_renders_full_shell(client, tutor, student, progra
 
 def test_instructor_pages_use_the_instructor_sidebar(client, tutor, programme):
     """Instructor pages get the sidebar and top bar of
-    design/prototype/instructor-dashboard.html, not the learner sidebar."""
+    design/prototype/instructor-dashboard.html (icons and Back to learning from
+    instructor-sidebar.html), not the learner sidebar."""
     client.force_login(tutor)
     html = client.get(reverse("instructor-dashboard")).content.decode()
     sidebar = html[html.index('class="cd cd-learner-nav cd-instructor-nav"') :]
     for label in ("Student progress", "Theory builder", "Theory &amp; Practical builder", "Students", "Reference Library", "Open simulator"):
         assert f"{label}</a>" in sidebar, label
-    assert f'href="{reverse("instructor-dashboard")}" aria-current="page">Student progress<' in sidebar
+    assert re.search(rf'href="{reverse("instructor-dashboard")}" aria-current="page"><svg class="icon"[^>]*>.*?</svg>Student progress<', sidebar)
+    # Every link carries an icon, and the foot leads back to the learner side.
+    assert sidebar.count('<svg class="icon"') >= 6
+    assert re.search(rf'class="nav-link nav-back" href="{reverse("dashboard")}"><svg[^>]*>.*?</svg>Back to learning</a>', sidebar)
     assert "Practise in simulator" not in html
     assert "<small>Instructor workspace</small>" in html
 
     html = client.get(reverse("hybrid-builder")).content.decode()
-    assert f'href="{reverse("hybrid-builder")}" aria-current="page">Theory &amp; Practical builder<' in html
+    assert re.search(rf'href="{reverse("hybrid-builder")}" aria-current="page"><svg[^>]*>.*?</svg>Theory &amp; Practical builder<', html)

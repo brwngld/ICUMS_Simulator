@@ -11,6 +11,7 @@ button (details.course-module) and the resource search (data-resource-*).
 {% block content %}
 <div class="cd cd-page cd-course">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb">{% if preview_mode %}<a class="cd-card-link" href="{% url 'course-review' version.pk %}">← Course review</a>{% elif course %}<a class="cd-card-link" href="{{ roadmap_url }}">← Learning roadmap</a>{% else %}<a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a>{% endif %}</nav>
 {% if preview_mode %}<p class="form-status">Preview — this is how enrolled students will see the course. Nothing you do here is saved. <a href="{% url 'course-review' version.pk %}">Back to review →</a></p>{% endif %}
 
 <section class="card card--pad-lg hero" aria-labelledby="course-h">
@@ -19,7 +20,6 @@ button (details.course-module) and the resource search (data-resource-*).
     <p class="eyebrow eyebrow--brand">Theoretical Training</p>
     <h1 id="course-h" class="h1">{% if course %}{{ course.title }}{% else %}{{ programme.name }}{% endif %}</h1>
     <p class="muted">{% if course %}{{ course.description|default:programme.description }}{% elif programme.description %}{{ programme.description }}{% else %}This course develops the theory needed to understand standards, customs-clearance decisions and the systems that support safe, compliant international trade.{% endif %}</p>
-    {% if course %}<p class="small"><a class="cd-card-link" href="{{ roadmap_url }}">‹ Back to the learning roadmap</a></p>{% endif %}
     <div class="row row--wrap" aria-label="Course information">
       <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-layers"></use></svg>{{ module_total }} module{{ module_total|pluralize }}</span>
       <span class="pill pill--neutral"><svg class="icon icon--sm"><use href="#i-book"></use></svg>{{ total_lessons }} lesson{{ total_lessons|pluralize }}</span>

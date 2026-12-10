@@ -4,6 +4,7 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'instructor-dashboard' %}">← Student progress</a></nav>
   <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Instructor · Practical training</p><h1 class="h1">Practical/Theory Builder</h1><p class="muted">Create guided simulator exercises, bind their stages to ICUMS pages, and define the records students must produce.</p></div><a class="btn btn--secondary" href="{% url 'course-builder' %}?path=theory">Theory builder</a></header>
   <ol class="cd-build-steps" aria-label="Build steps"><li><span class="pill pill--success">1 Create exercise</span></li><li><span class="pill pill--neutral">2 Configure stages</span></li><li><span class="pill pill--neutral">3 Add training documents</span></li><li><span class="pill pill--neutral">4 Bind simulator checks</span></li><li><span class="pill pill--neutral">5 Preview and publish</span></li></ol>
   <div class="split split--main-aside">

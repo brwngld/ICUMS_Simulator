@@ -3,6 +3,7 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'lesson-edit' lesson.pk %}">← {{ lesson.title }}</a></nav>
   <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ lesson.module.title }} · {{ lesson.title }}</p><h1 class="h1">{{ heading }}</h1><p class="muted">Configure one question, its answer options and the feedback learners receive.</p></div></header>
   <form method="post" class="card stack cd-fields" style="max-width:820px">{% csrf_token %}
     {% for field in form.visible_fields %}{{ field.as_field_group }}{% endfor %}

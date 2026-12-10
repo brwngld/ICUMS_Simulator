@@ -5,7 +5,8 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
-  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ course.title }} · draft edition v{{ course.programme_version.version }}</p><h1 class="h1">Practical Workflows (Journeys)</h1><p class="muted">Connect practical lessons and simulator actions into a complete workflow, with record roles, dependencies and completion checkpoints. Workflow order follows the curriculum; the organizer's steps come from the lessons' practical tabs.</p></div><a class="btn btn--secondary" href="{% url 'hybrid-course-edit' course.pk %}">Back to course</a></header>
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'hybrid-course-edit' course.pk %}">← {{ course.title }}</a></nav>
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ course.title }} · draft edition v{{ course.programme_version.version }}</p><h1 class="h1">Practical Workflows (Journeys)</h1><p class="muted">Connect practical lessons and simulator actions into a complete workflow, with record roles, dependencies and completion checkpoints. Workflow order follows the curriculum; the organizer's steps come from the lessons' practical tabs.</p></div></header>
 
   <div class="split split--main-aside">
     <div class="stack">

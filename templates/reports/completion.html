@@ -6,6 +6,7 @@
 {% block content %}
 <div class="cd cd-page">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb">{% if instructor_view %}<a class="cd-card-link" href="{% url 'instructor-student-detail' completion.enrolment.pk %}">← {{ completion.enrolment.student }}</a>{% else %}<a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a>{% endif %}</nav>
 <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Simulator training record</p><h1 class="h1">{{ completion.enrolment.student }}</h1><p class="small muted">This records completion within a training simulator. It is not a government-issued professional qualification.</p></div></header>
 <section class="card card--pad-lg stack">
   <h2 class="h2">{{ completion.enrolment.programme_version.programme.name }}</h2>

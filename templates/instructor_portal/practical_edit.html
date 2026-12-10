@@ -4,6 +4,7 @@
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'course-builder-detail' practical.module.programme_version_id %}">← {{ practical.module.programme_version.programme.name }}</a></nav>
   <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ practical.module.programme_version.programme.name }} · {{ practical.module.title }}</p><h1 class="h1">{{ practical.scenario.title }}</h1><p class="muted">Build the guided task, connect each stage to the simulator, and define the evidence students must produce.</p></div><div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'practical-builder-index' %}">All practicals</a><a class="btn btn--secondary" href="{% url 'practical-preview' practical.pk %}">Student preview</a><button class="btn btn--primary" type="submit" form="practical-form">Save exercise</button></div></header>
   <ol class="cd-build-steps" aria-label="Build steps"><li><span class="pill pill--success">1 Exercise setup</span></li><li><span class="pill {% if state_count %}pill--success{% else %}pill--brand{% endif %}">2 Guided stages</span></li><li><span class="pill {% if practical.documents.exists %}pill--success{% else %}pill--neutral{% endif %}">3 Training documents</span></li><li><span class="pill pill--neutral">4 Validation</span></li><li><span class="pill pill--neutral">5 Review</span></li></ol>
   <form id="practical-form" method="post" class="stack">{% csrf_token %}

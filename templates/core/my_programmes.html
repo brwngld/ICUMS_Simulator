@@ -6,6 +6,7 @@
 {% block content %}
 <div class="cd cd-page">
 <main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a></nav>
   <header class="cd-page-head"><div><h1 class="h1">My programmes</h1><p class="muted">Every programme you are enrolled in, with where you left off.</p></div></header>
   <div class="cd-card-grid">
     {% for row in programmes %}

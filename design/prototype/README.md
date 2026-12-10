@@ -34,6 +34,7 @@ becomes static and collapsible; below it the same sidebar is a drawer).
 | Theory builder (2026-12-09) | Approved — implemented 2026-12-09 |
 | Theory builder · lesson editor (2026-12-10) | Approved — implemented 2026-12-10 |
 | Text editor toolbar (2026-12-10) | Approved — implemented 2026-12-10 |
+| Instructor sidebar (2026-12-10) | Approved — implemented 2026-12-10 |
 
 ## States
 
