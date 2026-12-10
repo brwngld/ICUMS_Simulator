@@ -96,4 +96,15 @@
   document.addEventListener("click", (event) => {
     document.querySelectorAll("details.tb-menu[open]").forEach((menu) => { if (!menu.contains(event.target)) menu.removeAttribute("open"); });
   });
+  // A lesson just added from "+ Add a lesson" opens with its title selected,
+  // ready to type over "Untitled lesson" (plan 2026-12-10, step 2).
+  const params = new URLSearchParams(location.search);
+  if (params.get("new") === "1") {
+    const title = form.querySelector('input[name="title"]');
+    // After load: the page's other scripts set up (and move focus) first.
+    const pick = () => requestAnimationFrame(() => { if (title) { title.focus(); title.select(); } });
+    if (document.readyState === "complete") pick(); else window.addEventListener("load", pick, { once: true });
+    params.delete("new");
+    history.replaceState(null, "", location.pathname + (params.toString() ? `?${params}` : "") + location.hash);
+  }
 })();

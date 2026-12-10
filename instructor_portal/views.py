@@ -1014,35 +1014,21 @@ def module_create(request, version_id):
 
 
 @login_required
-def lesson_builder(request, module_id):
-    _require_instructor(request.user)
-    module = get_object_or_404(Module.objects.select_related("programme_version__programme"), pk=module_id, programme_version__status="draft")
-    return render_student_page(request, "instructor_portal/lesson_create.html", {"module": module, "form": LessonEditForm()})
-
-
-@login_required
+@require_POST
 @transaction.atomic
 def lesson_create(request, module_id):
+    """Add an untitled lesson at the end of the module and open it in the
+    lesson editor (plan 2026-12-10, step 2: no separate "New lesson" page)."""
     _require_instructor(request.user)
-    module = get_object_or_404(Module.objects.select_related("programme_version__programme"), pk=module_id, programme_version__status="draft")
-    if request.method != "POST":
-        return redirect("lesson-builder", module_id=module.pk)
-    form = LessonEditForm(request.POST)
-    if not form.is_valid():
-        return render_student_page(request, "instructor_portal/lesson_create.html", {"module": module, "form": form}, status=400)
-
-    data = form.cleaned_data
+    module = get_object_or_404(Module.objects.select_for_update(), pk=module_id, programme_version__status="draft")
     lesson = Lesson.objects.create(
         module=module,
-        slug=_unique_slug(Lesson, "slug", data["title"], module=module),
-        title=data["title"],
-        summary=data["summary"],
-        objectives=data.get("objectives", ""),
-        key_terms=data.get("key_terms", ""),
+        slug=_unique_slug(Lesson, "slug", "Untitled lesson", module=module),
+        title="Untitled lesson",
+        summary="",
         order=module.lessons.count() + 1,
     )
-    messages.success(request, "Lesson created.")
-    return redirect(f'{reverse("module-edit", args=[module.pk])}?tab=lessons')
+    return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?new=1')
 
 
 @login_required
@@ -1527,7 +1513,6 @@ def module_edit(request, module_id):
     return render_student_page(request, "instructor_portal/module_edit.html", {
         "module": module,
         "form": form,
-        "lesson_form": LessonEditForm(),
     })
 
 

@@ -172,22 +172,13 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
 
     # ---- 5. add lessons to the correct modules -----------------------------------
     def build_lesson(module, title):
-        new_lesson_url = reverse("lesson-builder", args=[module.pk])
-        token = csrf_from(client.get(new_lesson_url))
-        response = client.post(
-            reverse("lesson-create", args=[module.pk]),
-            {
-                "csrfmiddlewaretoken": token,
-                "title": title,
-                "summary": f"{title} summary",
-                "objectives": f"{title} objective",
-                "key_terms": "Term :: definition",
-            },
-        )
-        assert response.status_code == 302
-        lesson = Lesson.objects.get(module=module, title=title)
-        # creation only opens the tabbed editor: the teaching section and the
-        # knowledge check are added there, the way an instructor now does it
+        token = csrf_from(client.get(outline))
+        response = client.post(reverse("lesson-create", args=[module.pk]), {"csrfmiddlewaretoken": token})
+        lesson = module.lessons.order_by("-order").first()
+        assert lesson.title == "Untitled lesson"
+        assert response.url == f'{reverse("lesson-edit", args=[lesson.pk])}?new=1'
+        # "+ Add a lesson" opens the lesson editor: the title, summary, teaching
+        # section and knowledge check are all filled in there
         client.post(reverse("lesson-section-add", args=[lesson.pk]), {"kind": "text"})
         block = lesson.blocks.get()
         response = client.post(
@@ -514,12 +505,8 @@ def test_failed_publish_leaves_a_consistent_draft(client, instructor, disclaimer
     assert not version.modules.model.objects.filter(programme_version=version, is_published=True).exists()
 
     # complete the course the same way the workflow does: publish succeeds
-    lesson_url = reverse("lesson-builder", args=[module.pk])
-    token = csrf_from(client.get(lesson_url))
-    client.post(reverse("lesson-create", args=[module.pk]), {
-        "csrfmiddlewaretoken": token, "title": "SL", "summary": "s",
-        "objectives": "o", "key_terms": "t",
-    })
+    token = csrf_from(client.get(reverse("course-builder-detail", args=[version.pk])))
+    client.post(reverse("lesson-create", args=[module.pk]), {"csrfmiddlewaretoken": token})
     lesson = module.lessons.get()
     client.post(reverse("lesson-section-add", args=[lesson.pk]), {"kind": "text"})
     block = lesson.blocks.get()
@@ -570,13 +557,11 @@ def test_authoring_endpoints_enforce_access_and_methods(client, instructor, disc
     token = csrf_from(client.get(outline))
     client.post(reverse("course-builder-module-create", args=[version.pk]), {"csrfmiddlewaretoken": token, "title": "Iso Module"})
     module = version.modules.get()
-    new_lesson_url = reverse("lesson-builder", args=[module.pk])
-    token = csrf_from(client.get(new_lesson_url))
-    client.post(reverse("lesson-create", args=[module.pk]), {
-        "csrfmiddlewaretoken": token, "title": "Iso Lesson", "summary": "s",
-        "objectives": "o", "key_terms": "t",
-    })
+    token = csrf_from(client.get(outline))
+    client.post(reverse("lesson-create", args=[module.pk]), {"csrfmiddlewaretoken": token})
     lesson = module.lessons.get()
+    # adding a lesson changes data, so it is POST only
+    assert client.get(reverse("lesson-create", args=[module.pk])).status_code == 405
 
     # state-changing moves require POST
     assert client.get(reverse("module-move", args=[module.pk]), {"direction": "down"}).status_code == 405

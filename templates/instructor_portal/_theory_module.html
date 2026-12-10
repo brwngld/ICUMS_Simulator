@@ -35,7 +35,7 @@
     {% if not row.lessons and not row.assessment %}<p class="small muted tp-module__empty">No lessons in this module yet.</p>{% endif %}
   </div>
   <div class="tp-module__foot tb-module__foot">
-    <a class="btn btn--quiet" href="{% url 'module-edit' row.module.pk %}?tab=lessons&amp;add=lesson">+ Add a lesson</a>
+    <form method="post" action="{% url 'lesson-create' row.module.pk %}">{% csrf_token %}<button class="btn btn--quiet" type="submit">+ Add a lesson</button></form>
     {% if not row.has_assessment %}<a class="btn btn--quiet" href="{% url 'module-assessment-create' row.module.pk %}">+ Add a module assessment</a>{% endif %}
     <details class="tp-menu tb-menu">
       <summary class="btn btn--quiet" aria-label="More for module {{ row.module.title }}">Module options</summary>

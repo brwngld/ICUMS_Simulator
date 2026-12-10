@@ -383,21 +383,23 @@ def test_instructor_can_add_edit_and_remove_additional_practice_questions(client
 
 
 @pytest.mark.django_db
-def test_lesson_create_returns_to_the_module_lessons_tab(client, instructor, draft_course):
-    """The lesson popup creates the draft and returns to the module lesson list."""
+def test_add_lesson_opens_a_new_lesson_in_the_editor(client, instructor, draft_course):
+    """"+ Add a lesson" adds an untitled lesson at the end of the module and
+    opens it in the lesson editor (plan 2026-12-10, step 2)."""
     module = draft_course["module_a"]
     client.force_login(instructor)
+    before = module.lessons.count()
 
-    response = client.post(
-        reverse("lesson-create", args=[module.pk]),
-        {"title": "New Lesson", "summary": "New summary.", "objectives": "Do a thing.", "key_terms": "Term :: meaning."},
-    )
+    response = client.post(reverse("lesson-create", args=[module.pk]))
     assert response.status_code == 302
-    lesson = module.lessons.get(title="New Lesson")
-    assert lesson.summary == "New summary."
+    lesson = module.lessons.order_by("-order").first()
+    assert module.lessons.count() == before + 1
+    assert lesson.title == "Untitled lesson"
+    assert lesson.order == before + 1
     assert lesson.blocks.count() == 0
     assert lesson.knowledge_checks.count() == 0
-    assert response.url == f"{reverse('module-edit', args=[module.pk])}?tab=lessons"
+    assert response.url == f"{reverse('lesson-edit', args=[lesson.pk])}?new=1"
+    assert client.get(response.url).status_code == 200
 
     client.post(reverse("lesson-section-add", args=[lesson.pk]), {"kind": "text"})
     response = client.post(

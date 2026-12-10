@@ -39,19 +39,10 @@ class CourseBuilderTests(TestCase):
         version = ProgrammeVersion.objects.get(programme__name="Trade Theory")
         self.client.post(reverse("course-builder-module-create", args=[version.pk]), {"title": "CPC", "description": ""})
         module = Module.objects.get(programme_version=version)
-        response = self.client.post(
-            reverse("lesson-create", args=[module.pk]),
-            {
-                "title": "Understanding CPCs",
-                "summary": "Recognise the structure and purpose of a CPC.",
-                "objectives": "Read the first two digits of a CPC.",
-                "key_terms": "CPC :: Customs Procedure Code.",
-            },
-        )
+        response = self.client.post(reverse("lesson-create", args=[module.pk]))
         lesson = Lesson.objects.get(module=module)
-        # The popup creates the draft and returns to the module lessons list; the
-        # tabbed editor is opened from there.
-        self.assertRedirects(response, f'{reverse("module-edit", args=[module.pk])}?tab=lessons')
+        # "+ Add a lesson" makes an untitled lesson and opens it in the editor.
+        self.assertRedirects(response, f'{reverse("lesson-edit", args=[lesson.pk])}?new=1')
         self.assertEqual(lesson.blocks.count(), 0)
         self.assertEqual(lesson.knowledge_checks.count(), 0)
 

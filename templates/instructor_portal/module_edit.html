@@ -6,7 +6,7 @@
   <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'course-builder-detail' module.programme_version_id %}">← {{ module.programme_version.programme.name }}</a></nav>
   <header class="cd-page-head">
     <div><p class="eyebrow eyebrow--brand">{{ module.programme_version.programme.name }} · Module {{ module.order }}</p><h1 class="h1">{{ module.title }}</h1><p class="muted">Manage the module summary, prerequisites, ordered lessons and assessment configuration.</p></div>
-    <div class="row row--wrap"><button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button></div>
+    <div class="row row--wrap"><form method="post" action="{% url 'lesson-create' module.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">+ Add lesson</button></form></div>
   </header>
 
   <ol class="cd-build-steps" aria-label="Build steps">
@@ -62,7 +62,7 @@
         <section class="card stack">
           <h2 class="h3">Module content</h2>
           <dl class="cd-dl small"><dt>Order</dt><dd>{{ module.order }}</dd><dt>Lessons</dt><dd>{{ module.lessons.count }}</dd><dt>Assessment</dt><dd>{% if module.assessments.exists %}<span class="pill pill--success">Configured</span>{% else %}<span class="pill pill--error">Missing</span>{% endif %}</dd><dt>Visibility</dt><dd>Draft</dd></dl>
-          <button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button>
+          <form method="post" action="{% url 'lesson-create' module.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">+ Add lesson</button></form>
         </section>
         {% if not module.assessments.exists %}
         <section class="card stack"><h2 class="h3">Assessment</h2><p class="small muted">Students complete this module by passing its assessment.</p><a class="btn btn--secondary" href="{% url 'module-assessment-create' module.pk %}">Add module assessment</a></section>
@@ -74,7 +74,7 @@
   <section data-authoring-panel="lessons" hidden>
     <div class="split split--main-aside">
       <div class="stack">
-        <div class="row row--between row--wrap" style="gap:10px"><div class="stack" style="gap:2px"><h2 class="h2">Module lessons</h2><p class="small muted">Lessons are presented to learners in the order shown. Use the arrows to reorder.</p></div><button class="btn btn--primary" type="button" data-open-lesson-modal>+ Add lesson</button></div>
+        <div class="row row--between row--wrap" style="gap:10px"><div class="stack" style="gap:2px"><h2 class="h2">Module lessons</h2><p class="small muted">Lessons are presented to learners in the order shown. Use the arrows to reorder.</p></div><form method="post" action="{% url 'lesson-create' module.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">+ Add lesson</button></form></div>
         {% for lesson in module.lessons.all %}
         <article class="card row row--between row--wrap" style="gap:12px;align-items:flex-start">
           <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:2px;min-width:0"><h3 class="h3">{{ lesson.title }}</h3><p class="small muted">{{ lesson.summary|default:"No summary yet." }} · {{ lesson.blocks.count }} content section{{ lesson.blocks.count|pluralize }}</p></div></div>
@@ -89,17 +89,6 @@
         {% empty %}
         <section class="card cd-empty"><p class="muted">No lessons yet. Add the first lesson to this module.</p></section>
         {% endfor %}
-        <dialog id="add-lesson" class="dialog" aria-labelledby="add-lesson-title">
-          <form method="post" action="{% url 'lesson-create' module.pk %}" class="dialog__card cd-fields">
-            {% csrf_token %}
-            <div class="dialog__head"><div class="stack" style="gap:2px"><h2 id="add-lesson-title">Add lesson</h2><p class="dialog__help">Create the lesson here, then open it from the list to add sections and practice questions.</p></div><button type="button" class="icon-btn" data-close-lesson-modal aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
-            {{ lesson_form.title.as_field_group }}
-            {{ lesson_form.summary.as_field_group }}
-            {{ lesson_form.objectives.as_field_group }}
-            {{ lesson_form.key_terms.as_field_group }}
-            <div class="dialog__actions"><button class="btn btn--primary" type="submit">Create lesson</button></div>
-          </form>
-        </dialog>
       </div>
       <aside class="card stack">
         <h2 class="h3">Lesson requirements</h2>
@@ -110,5 +99,5 @@
   </section>
 </main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261210-1"></script>
 {% endblock %}

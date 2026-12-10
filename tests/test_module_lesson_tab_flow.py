@@ -20,22 +20,17 @@ class ModuleLessonTabFlowTests(TestCase):
             programme_version=self.version, code="lesson-tab-module", title="Lesson tab module"
         )
 
-    def test_module_lessons_tab_contains_inline_create_form(self):
+    def test_module_lessons_tab_adds_a_lesson_with_one_button(self):
         response = self.client.get(f'{reverse("module-edit", args=[self.module.pk])}?tab=lessons')
-        self.assertContains(response, '<dialog id="add-lesson" class="dialog"', html=False)
-        self.assertContains(response, "data-close-lesson-modal")
-        self.assertContains(response, reverse("lesson-create", args=[self.module.pk]))
+        self.assertNotContains(response, 'id="add-lesson"')
+        self.assertContains(response, f'action="{reverse("lesson-create", args=[self.module.pk])}"')
         self.assertContains(response, reverse("course-builder-detail", args=[self.version.pk]))
 
-    def test_created_lesson_returns_to_module_lessons_tab(self):
-        response = self.client.post(reverse("lesson-create", args=[self.module.pk]), {
-            "title": "A new lesson",
-            "summary": "A short summary",
-            "objectives": "Understand the flow",
-            "key_terms": "Flow :: A sequence of steps",
-        })
-        self.assertRedirects(response, f'{reverse("module-edit", args=[self.module.pk])}?tab=lessons')
-        self.assertTrue(Lesson.objects.filter(module=self.module, title="A new lesson").exists())
+    def test_added_lesson_opens_in_the_lesson_editor(self):
+        response = self.client.post(reverse("lesson-create", args=[self.module.pk]))
+        lesson = Lesson.objects.get(module=self.module)
+        self.assertEqual(lesson.title, "Untitled lesson")
+        self.assertRedirects(response, f'{reverse("lesson-edit", args=[lesson.pk])}?new=1')
 
     def test_saved_lesson_returns_to_the_lesson_editor(self):
         lesson = Lesson.objects.create(module=self.module, slug="editable", title="Editable lesson")

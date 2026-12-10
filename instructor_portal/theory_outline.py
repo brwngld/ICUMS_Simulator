@@ -205,7 +205,7 @@ def _next_step(version, course_rows, loose, rows, modules, final_row):
             return {
                 "text": f"Add a lesson to “{module.title}”",
                 "label": "Add a lesson",
-                "href": f"{reverse('module-edit', args=[module.pk])}?tab=lessons&add=lesson",
+                "post": reverse("lesson-create", args=[module.pk]),
             }
         for item in row["lessons"]:
             if not item["ready"]:

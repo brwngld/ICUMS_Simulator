@@ -589,12 +589,6 @@ _BREADCRUMB_BUILDERS = {
         _crumb(ctx["version"].programme.name, f"/instructor/courses/{ctx['version'].pk}/"),
         _crumb("Review"),
     ],
-    "lesson-builder": lambda ctx: [
-        _instructor_crumb(),
-        _crumb("Course builder", "/instructor/courses/"),
-        _crumb(ctx["module"].programme_version.programme.name, f"/instructor/courses/{ctx['module'].programme_version_id}/"),
-        _crumb("Create a lesson"),
-    ],
     "simulator-credential-issue": lambda ctx: [
         _instructor_crumb(),
         _crumb("One-time simulator password"),
