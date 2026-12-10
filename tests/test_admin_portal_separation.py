@@ -228,3 +228,17 @@ def test_instructor_pages_use_the_instructor_sidebar(client, tutor, programme):
 
     html = client.get(reverse("hybrid-builder")).content.decode()
     assert re.search(rf'href="{reverse("hybrid-builder")}" aria-current="page"><svg[^>]*>.*?</svg>Theory &amp; Practical builder<', html)
+
+
+def test_admin_search_only_lives_in_advanced_admin(client, admin_user, programme):
+    """The sidebar search box and the Ctrl+K search window search admin
+    records, so they appear in Advanced Admin only, not on learner or
+    instructor pages."""
+    client.force_login(admin_user)
+    for url in (reverse("dashboard"), reverse("instructor-dashboard")):
+        html = client.get(url).content.decode()
+        assert 'id="search-input-command"' not in html, url
+        assert "Search apps and models" not in html, url
+    html = client.get(reverse("admin:index")).content.decode()
+    assert 'id="search-input-command"' in html
+    assert "Search apps and models" in html
