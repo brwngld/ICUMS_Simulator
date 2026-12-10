@@ -62,9 +62,9 @@ def test_monthly_password_is_hashed_and_shown_once(client):
     instructor.groups.add(Group.objects.get(name="Instructor"))
     student = User.objects.create_user(username="cred-student", email="cred-student@example.test", password="student-pass")
     student.groups.add(Group.objects.get(name="Student"))
-    programme = Programme.objects.create(name="Credential Programme", code="credential-programme")
+    programme = Programme.objects.create(name="Credential Programme", code="credential-programme", learning_track=Programme.Track.HYBRID)
     version = ProgrammeVersion.objects.create(programme=programme, version=1)
-    Enrolment.objects.create(student=student, programme_version=version, enrolled_by=instructor)
+    enrolment = Enrolment.objects.create(student=student, programme_version=version, enrolled_by=instructor)
 
     iclient = Client()
     iclient.force_login(instructor)
@@ -95,14 +95,15 @@ def test_monthly_password_is_hashed_and_shown_once(client):
     assert refused.status_code == 302
     assert refused.url == reverse("simulator-portal")
 
-    # The dashboard never shows the password again, only its masked state.
+    # The instructor never sees the password again, only its masked state.
     # Signing in through the simulator does not reveal the credential — only the
     # student's own credential page does — so the roster still renders the
     # awaiting-reveal wording here.
     credential.refresh_from_db()
     assert credential.revealed_at is None
     assert credential.password_state == "awaiting_reveal"
-    dashboard = iclient.get(reverse("instructor-dashboard"))
+    # The access details live on the student's page (moved off the roster rows 2026-12-10).
+    dashboard = iclient.get(reverse("instructor-student-detail", args=[enrolment.pk]))
     html = dashboard.content.decode()
     assert raw_password.encode() not in dashboard.content
     assert "Password issued — the student views it once on their credential page" in html

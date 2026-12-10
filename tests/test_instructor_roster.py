@@ -101,7 +101,7 @@ def test_the_dialog_lists_every_programme_with_its_own_review(client, roster):
     for enrolment in (roster["alpha"], roster["beta"]):
         assert reverse("instructor-student-detail", args=[enrolment.pk]).encode() in content
     # A multi-programme student has no single Review target left in the row.
-    assert content.count("Review →".encode()) == 3  # two in the dialog, one for the single-programme student
+    assert content.count("Review →".encode()) == 2  # one per programme in the dialog
 
 
 @pytest.mark.django_db
@@ -143,4 +143,72 @@ def test_a_student_id_shown_once_is_not_repeated_per_enrolment(client, roster):
     """The credential is the student's, so its state appears once for the row."""
     client.force_login(roster["instructor"])
     content = client.get(reverse("instructor-dashboard")).content
-    assert content.count(b"Not issued") == 2
+    # Both students are on Theory programmes: one badge per student in the
+    # table and one on their phone card, never one per enrolment.
+    assert content.count(b'<span class="pill pill--neutral">Not needed</span>') == 4
+
+
+# --- Student progress redesign (design/prototype/instructor-dashboard.html, approved 2026-12-10)
+
+from datetime import datetime, timedelta
+from types import SimpleNamespace
+
+from django.utils import timezone
+
+from accounts.models import SimulatorCredential
+from instructor_portal.roster import access_state, when_labels
+from learning.models import Lesson
+from progress.models import LessonProgress
+
+
+def test_when_reads_today_yesterday_then_the_date():
+    now = timezone.make_aware(datetime(2026, 12, 10, 15, 0))
+    assert when_labels(now.replace(hour=9, minute=14), now) == ("Today, 09:14", "today 09:14")
+    assert when_labels(now - timedelta(days=1, hours=-1, minutes=20), now) == ("Yesterday, 15:40", "yesterday 15:40")
+    assert when_labels(timezone.make_aware(datetime(2026, 11, 28, 11, 2)), now) == ("28 Nov, 11:02", "28 Nov")
+
+
+def _enrolments(*tracks):
+    return [SimpleNamespace(programme_version=SimpleNamespace(programme=SimpleNamespace(learning_track=track))) for track in tracks]
+
+
+def test_access_badge_and_action_follow_the_credential():
+    hybrid = _enrolments(Programme.Track.HYBRID)
+    nobody = SimpleNamespace()
+    assert access_state(nobody, _enrolments(Programme.Track.THEORY))["label"] == "Not needed"
+    state = access_state(nobody, hybrid)
+    assert (state["label"], state["action"], state["post"]) == ("Not issued", "Issue access", True)
+    soon = timezone.now() + timedelta(days=3)
+    active = SimpleNamespace(simulator_credential=SimpleNamespace(issued_at=timezone.now(), is_current=True, reset_requested_at=None, expires_at=soon))
+    state = access_state(active, hybrid)
+    assert (state["label"], state["action"], state["post"]) == ("Active", "View work", False)
+    expired = SimpleNamespace(simulator_credential=SimpleNamespace(issued_at=timezone.now(), is_current=False, reset_requested_at=None))
+    assert access_state(expired, hybrid)["action"] == "Renew"
+    # A student on a Theory and a Theory & Practical programme still needs access.
+    assert access_state(nobody, _enrolments(Programme.Track.THEORY, Programme.Track.HYBRID))["label"] == "Not issued"
+
+
+def test_the_row_says_where_the_student_last_worked(client, roster):
+    module = Module.objects.get(code="gamma-m1")
+    lesson = Lesson.objects.create(module=module, slug="g-l3", title="Gamma lesson", order=3)
+    LessonProgress.objects.create(enrolment=roster["single_enrolment"], lesson=lesson)
+    client.force_login(roster["instructor"])
+    response = client.get(reverse("instructor-dashboard"))
+    row = next(row for row in rows_of(response) if row["student"] == roster["single"])
+    assert row["where"] == "Module 1 · Lesson 1.3"
+    assert row["when"].startswith("Today, ")
+    content = response.content.decode()
+    assert "Module 1 · Lesson 1.3<br>" in content
+    assert "Module 1 · Lesson 1.3 · today " in content
+    other = next(row for row in rows_of(response) if row["student"] == roster["student"])
+    assert other["where"] == ""
+    assert "Not started" in content
+
+
+def test_the_roster_pages_and_drops_the_old_row_details(client, roster):
+    client.force_login(roster["instructor"])
+    content = client.get(reverse("instructor-dashboard")).content.decode()
+    assert "data-roster-next" in content and "Next page" in content
+    assert "const PAGE = 25;" in content
+    assert "data-roster-count" not in content  # no count badge beside the heading
+    assert " modules · " not in content.split("<dialog")[0]  # module counts stay in the dialog only

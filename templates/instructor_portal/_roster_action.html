@@ -1,0 +1,4 @@
+{% comment %}The one action of a Student progress row or phone card (instructor_portal/roster.py access_state). `label` is its wording; `button` renders the phone card's full-width button.{% endcomment %}
+{% if row.access.post %}<button type="submit" form="credential-issue-{{ row.student.pk }}" class="{% if button %}btn btn--secondary btn--block{% else %}btn btn--secondary btn--sm{% endif %}">{{ label }}</button>
+{% elif row.programme_count > 1 %}<button type="button" class="{% if button %}btn btn--secondary btn--block{% else %}btn btn--secondary btn--sm{% endif %}" data-open-programmes="student-programmes-{{ row.student.pk }}" aria-haspopup="dialog">{{ label }}</button>
+{% else %}<a class="{% if button %}btn btn--secondary btn--block{% else %}btn btn--secondary btn--sm{% endif %}" href="{% url 'instructor-student-detail' row.primary.enrolment.pk %}">{{ label }}</a>{% endif %}

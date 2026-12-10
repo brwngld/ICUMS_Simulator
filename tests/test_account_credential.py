@@ -153,13 +153,18 @@ def test_the_instructor_roster_shows_the_renewal_reason(client, student, db):
     credential.save()
     instructor = User.objects.create_user(username="cred-roster-instructor", email="cri@example.test", password="x")
     instructor.groups.add(Group.objects.get(name="Instructor"))
-    programme = Programme.objects.create(name="Roster Programme", code="roster-programme")
+    programme = Programme.objects.create(name="Roster Programme", code="roster-programme", learning_track=Programme.Track.HYBRID)
     version = ProgrammeVersion.objects.create(programme=programme, version=1)
-    Enrolment.objects.create(student=student, programme_version=version, enrolled_by=instructor)
+    enrolment = Enrolment.objects.create(student=student, programme_version=version, enrolled_by=instructor)
 
     roster = Client()
     roster.force_login(instructor)
+    # The roster row flags the request and offers the reset; the student's
+    # page carries the reason.
     html = roster.get(reverse("instructor-dashboard")).content.decode()
+    assert '<span class="pill pill--warn">Reset requested</span>' in html
+    assert f'form="credential-issue-{student.pk}" class="btn btn--secondary btn--sm">Reset</button>' in html
+    html = roster.get(reverse("instructor-student-detail", args=[enrolment.pk])).content.decode()
     assert "Student requested reset" in html
     assert "I forgot my password" in html
 

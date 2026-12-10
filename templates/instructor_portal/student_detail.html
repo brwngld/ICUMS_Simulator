@@ -16,6 +16,16 @@
   </header>
   <p class="muted">Submitted progress and assessment evidence, shown read-only.</p>
 
+  {% if needs_simulator %}
+    <section class="card stack" style="gap:10px" aria-labelledby="access-h">
+      <div class="row row--between row--wrap" style="gap:10px">
+        <h2 id="access-h" class="h3">Simulator access</h2>
+        <form method="post" action="{% url 'simulator-credential-issue' enrolment.student.pk %}">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">{% if credential.issued_at %}Reset password{% else %}Issue login{% endif %}</button></form>
+      </div>
+      <div>{% include "instructor_portal/_credential_state.html" %}</div>
+    </section>
+  {% endif %}
+
   {% if programmes %}
     <section class="card stack" aria-labelledby="programmes-h">
       <div class="row row--between row--wrap" style="gap:10px"><h2 id="programmes-h" class="h3">Programmes <span class="pill pill--neutral">{{ programmes|length }} enrolled</span></h2><input type="search" class="input" style="max-width:260px" placeholder="Search programmes" aria-label="Search programmes" data-record-filter></div>

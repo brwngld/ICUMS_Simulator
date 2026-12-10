@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET, require_POST
 from uuid import uuid4
 
 from core.admin_dashboard import render_student_page
+from .roster import access_state as roster_access, latest_activity as roster_activity, when_labels as roster_when
 from .ordering import (
     move_course as move_course_order,
     move_lesson as move_lesson_order,
@@ -70,6 +71,9 @@ def _require_instructor(user):
 def dashboard(request):
     """The roster, one row per student.
 
+    Each row says where the student last worked and when, and shows one
+    simulator-access badge with the one action it calls for (instructor_portal/
+    roster.py; design/prototype/instructor-dashboard.html, approved 2026-12-10).
     A student enrolled in several programmes is one person to an instructor,
     so the table groups their enrolments and adds their activity together;
     the per-programme breakdown sits behind the row's programmes dialog. The
@@ -82,6 +86,7 @@ def dashboard(request):
         .order_by("student__first_name", "student__last_name", "-enrolled_at")
     )
     counts = _roster_counts([enrolment.pk for enrolment in enrolments], {enrolment.programme_version_id for enrolment in enrolments})
+    activity = roster_activity([enrolment.pk for enrolment in enrolments])
 
     grouped = {}
     for enrolment in enrolments:
@@ -111,6 +116,10 @@ def dashboard(request):
         # Furthest-through first, so the row speaks for the programme the
         # student is actually working and the dialog opens on the same one.
         programmes.sort(key=lambda programme: (programme["enrolment"].status == Enrolment.Status.ACTIVE, programme["percentage"]), reverse=True)
+        # Where the student last worked, across all their programmes.
+        last = max((activity[enrolment.pk] for enrolment in student_enrolments if enrolment.pk in activity), default=None, key=lambda item: item[0])
+        when, when_short = roster_when(last[0]) if last else ("", "")
+        tracks = {enrolment.programme_version.programme.learning_track for enrolment in student_enrolments}
         roster.append(
             {
                 "student": student,
@@ -126,6 +135,11 @@ def dashboard(request):
                 "percentage": round(completed_modules / total_modules * 100) if total_modules else 0,
                 "lessons_completed": sum(programme["lessons_completed"] for programme in programmes),
                 "attempts": sum(programme["attempts"] for programme in programmes),
+                "where": last[1] if last else "",
+                "when": when,
+                "when_short": when_short,
+                "track": "Hybrid" if Programme.Track.HYBRID in tracks else "Theory",
+                "access": roster_access(student, student_enrolments),
             }
         )
     return render_student_page(
@@ -2194,6 +2208,10 @@ def student_detail(request, enrolment_id):
         "instructor_portal/student_detail.html",
         {
             "enrolment": enrolment,
+            # Simulator access moved here from the roster rows (2026-12-10):
+            # its dates, and Reset password. Theory-only students have none.
+            "needs_simulator": _instructor_enrolments(request.user).filter(student=enrolment.student, programme_version__programme__learning_track=Programme.Track.HYBRID).exists(),
+            "credential": getattr(enrolment.student, "simulator_credential", None),
             "module_rows": module_rows,
             "attempt_rows": attempt_rows,
             "best_attempts": best_attempts,
