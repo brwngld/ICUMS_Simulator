@@ -35,10 +35,10 @@ on real data. The programme switcher sits in the header
     </div>
     <div class="hero__ring">
       <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="{{ enrolment.programme_version.programme.name }} programme {{ module_completion_percentage }} percent complete">
-        <circle cx="66" cy="66" r="56" fill="none" stroke="#E2E8F0" stroke-width="12"></circle>
-        <circle cx="66" cy="66" r="56" fill="none" stroke="#4338CA" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ ring_dash }}" transform="rotate(-90 66 66)"></circle>
-        <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0F172A">{{ module_completion_percentage }}%</text>
-        <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#475569">programme</text>
+        <circle cx="66" cy="66" r="56" fill="none" style="stroke:var(--line)" stroke-width="12"></circle>
+        <circle cx="66" cy="66" r="56" fill="none" style="stroke:var(--primary)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{ ring_dash }}" transform="rotate(-90 66 66)"></circle>
+        <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" style="fill:var(--ink)">{{ module_completion_percentage }}%</text>
+        <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" style="fill:var(--muted)">programme</text>
       </svg>
       <span><strong>{{ enrolment.programme_version.programme.name }}</strong><br><span class="small muted">{{ completed_modules }} of {{ total_modules }} modules · {{ assessments_passed }} assessment{{ assessments_passed|pluralize }} passed</span></span>
     </div>

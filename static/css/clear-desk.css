@@ -72,6 +72,69 @@
   --shadow-drawer: 8px 0 32px rgba(15, 23, 42, .18);
 }
 
+/* Dark theme (approved 2026-12-10, design/prototype/css/tokens.css).
+   static/js/theme.js puts .dark on <html> from Settings → Appearance. The
+   *-700 shades are used for text, so they turn light; the *-50 shades are
+   tinted backgrounds, so they turn dark. */
+html.dark .cd {
+  color-scheme: dark;
+  --primary: #5B57E6;
+  --primary-700: #A5B4FC;
+  --primary-800: #C7D2FE;
+  --primary-50: #232A55;
+  --primary-100: #2B3366;
+  --primary-200: #3C4687;
+  --primary-300: #6366F1;
+  --sim: #0F8A80;
+  --sim-700: #5EEAD4;
+  --sim-50: #10302F;
+  --sim-100: #134E4A;
+  --sim-200: #1F6F68;
+  --ink: #EDF1FF;
+  --text: #CDD5E5;
+  --muted: #AAB4CA;
+  --subtle: #8B96AD;
+  --faint: #6B7690;
+  --line: #2B3950;
+  --line-strong: #3A4A66;
+  --line-soft: #212C42;
+  --ground: #0F172A;
+  --surface: #172033;
+  --surface-2: #1C2740;
+  --success: #22A06B;
+  --success-50: #10302A;
+  --error: #E5484D;
+  --error-50: #3A1D24;
+  --error-200: #6B2A33;
+  --warn: #FBBF24;
+  --warn-50: #33280F;
+  --warn-100: #45360F;
+  --warn-200: #6B5214;
+  --rose: #F472B6;
+  --rose-700: #F9A8D4;
+  --rose-50: #3A1A2C;
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, .5);
+  --shadow-drawer: 8px 0 32px rgba(0, 0, 0, .55);
+}
+
+/* Small brand labels ("THEORY COURSE") use the lighter lavender on navy. */
+html.dark .cd .eyebrow--brand { color: var(--primary-700); }
+
+/* The simulator keeps its own light look, and certificates are documents:
+   both stay light in dark theme. */
+html.dark :is(.cd-sim, .cd-certificate) {
+  color-scheme: light;
+  --primary: #4338CA; --primary-700: #3730A3; --primary-800: #312E81; --primary-50: #EEF2FF; --primary-100: #E0E7FF; --primary-200: #C7D2FE; --primary-300: #A5B4FC;
+  --sim: #0F766E; --sim-700: #115E59; --sim-50: #F0FDFA; --sim-100: #CCFBF1; --sim-200: #99F6E4;
+  --ink: #0F172A; --text: #334155; --muted: #475569; --subtle: #64748B; --faint: #94A3B8;
+  --line: #E2E8F0; --line-strong: #CBD5E1; --line-soft: #F1F5F9; --ground: #F6F7F9; --surface: #FFFFFF; --surface-2: #F8FAFC;
+  --success: #047857; --success-50: #ECFDF5; --error: #B91C1C; --error-50: #FEF2F2; --error-200: #FECACA;
+  --warn: #92400E; --warn-50: #FFFBEB; --warn-100: #FEF3C7; --warn-200: #FDE68A;
+  --rose: #BE185D; --rose-700: #9D174D; --rose-50: #FDF2F8;
+  --shadow-pop: 0 16px 40px rgba(15, 23, 42, .14); --shadow-drawer: 8px 0 32px rgba(15, 23, 42, .18);
+  color: var(--ink);
+}
+
 @scope (.cd) {
 
 
@@ -169,7 +232,7 @@ img, svg { display: block; }
 .icon-btn:hover { background: var(--surface-2); }
 .count-badge {
   position: absolute; top: 6px; right: 5px; min-width: 18px; height: 18px; padding: 0 5px;
-  border-radius: var(--r-pill); background: var(--error); border: 2px solid #fff;
+  border-radius: var(--r-pill); background: var(--error); border: 2px solid var(--surface);
   color: #fff; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
 }
 .avatar { width: 40px; height: 40px; flex: none; border-radius: var(--r-pill); background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-14); }

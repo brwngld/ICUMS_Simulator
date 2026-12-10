@@ -36,6 +36,7 @@ becomes static and collapsible; below it the same sidebar is a drawer).
 | Theory builder · lesson editor (2026-12-10) | Approved — implemented 2026-12-10 |
 | Text editor toolbar (2026-12-10) | Approved — implemented 2026-12-10 |
 | Instructor sidebar (2026-12-10) | Approved — implemented 2026-12-10 |
+| Dark theme, every app page (2026-12-10) | Approved — implemented 2026-12-10 |
 
 ## States
 
@@ -43,3 +44,8 @@ Pages with states have a small "Prototype" panel bottom-right:
 simulator access (not issued / expiring / expired / active) on the dashboard;
 simulator sign-in (signed out / signing in / signed in) and service provider
 (assigned / not assigned) on the portal. These panels are prototype-only.
+
+Dark theme (approved and implemented 2026-12-10): every app page's Prototype
+panel has a Theme switch (Light / Dark); the choice carries across pages. The
+dark colours are in `css/tokens.css`. Simulator pages, and pictures of paper
+documents, stay light.

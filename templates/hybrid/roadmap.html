@@ -53,10 +53,10 @@ links are hybrid's.
   </div>
   <div class="hero__ring">
     <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="Programme progress {{ course_percentage }} percent">
-      <circle cx="66" cy="66" r="56" fill="none" stroke="#E2E8F0" stroke-width="12"></circle>
-      <circle cx="66" cy="66" r="56" fill="none" stroke="#4338CA" stroke-width="12" stroke-linecap="round" stroke-dasharray="{% widthratio course_percentage 100 352 %} 352" transform="rotate(-90 66 66)"></circle>
-      <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" fill="#0F172A">{{ course_percentage }}%</text>
-      <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="#475569">programme</text>
+      <circle cx="66" cy="66" r="56" fill="none" style="stroke:var(--line)" stroke-width="12"></circle>
+      <circle cx="66" cy="66" r="56" fill="none" style="stroke:var(--primary)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{% widthratio course_percentage 100 352 %} 352" transform="rotate(-90 66 66)"></circle>
+      <text x="66" y="66" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="700" style="fill:var(--ink)">{{ course_percentage }}%</text>
+      <text x="66" y="86" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" style="fill:var(--muted)">programme</text>
     </svg>
     <span><strong>Programme progress</strong><br><span class="small muted">{{ lesson_counts.completed }} of {{ total }} lessons completed</span></span>
   </div>

@@ -207,7 +207,43 @@
   });
 
   DESKTOP.addEventListener("change", syncNav);
+  /* Light/Dark switch (dark theme mock-up, 2026-12-10). The choice is kept in
+     localStorage so every prototype page opens in the same theme. Simulator
+     pages keep their own light look, so they get no switch. */
+  function setupTheme() {
+    if (document.querySelector(".sim-top")) return;
+    var root = document.documentElement;
+    var saved = localStorage.getItem("proto-theme") === "dark" ? "dark" : "light";
+    root.setAttribute("data-theme", saved);
+    var demo = document.querySelector(".demo");
+    if (!demo) {
+      demo = document.createElement("div");
+      demo.className = "demo";
+      demo.setAttribute("aria-label", "Prototype controls");
+      demo.innerHTML = '<div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div><div class="demo__body"></div>';
+      document.body.appendChild(demo);
+    }
+    var row = document.createElement("div");
+    row.className = "demo__row";
+    row.innerHTML = 'Theme: <button type="button" data-theme-pick="light">Light</button><button type="button" data-theme-pick="dark">Dark</button>';
+    (demo.querySelector(".demo__body") || demo).insertBefore(row, (demo.querySelector(".demo__body") || demo).firstChild);
+    function mark() {
+      row.querySelectorAll("[data-theme-pick]").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.themePick === root.getAttribute("data-theme")));
+      });
+    }
+    row.addEventListener("click", function (event) {
+      var pick = event.target.closest("[data-theme-pick]");
+      if (!pick) return;
+      root.setAttribute("data-theme", pick.dataset.themePick);
+      localStorage.setItem("proto-theme", pick.dataset.themePick);
+      mark();
+    });
+    mark();
+  }
+
   injectSprite();
+  setupTheme();
   applyStates();
   syncNav();
 })();

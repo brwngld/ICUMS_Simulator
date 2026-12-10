@@ -76,6 +76,7 @@
 /* Learner pages built in Clear Desk (.cd-page, the dashboard included) fill the
    content area on the grey ground, without Unfold's container cap. */
 #main:has(.cd-page) { background: #F6F7F9; }
+html.dark #main:has(.cd-page) { background: #0F172A; }
 #content:has(> .cd-page) { max-width: none; padding-left: 8px; padding-right: 8px; }
 @scope (.cd-page) { :scope { background: transparent; } }
 
@@ -558,7 +559,7 @@ body.hyb-resizing iframe { pointer-events: none; }
   .tp-next { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 16px; background: var(--primary); color: #fff; }
   .tp-next small { color: var(--primary-200); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
   .tp-next strong { font-size: var(--fs-16); line-height: 1.4; }
-  .tp-next .btn { align-self: flex-start; background: #fff; color: var(--primary-700); border-color: #fff; }
+  .tp-next .btn { align-self: flex-start; background: #fff; color: #3730A3; border-color: #fff; }
   .tp-courses { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .tp-course { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--surface); border-radius: var(--r-12); box-shadow: 0 1px 2px rgba(15, 23, 42, .06); border: 1px solid var(--line-soft); }
   .tp-course:hover { border-color: var(--primary-200); }

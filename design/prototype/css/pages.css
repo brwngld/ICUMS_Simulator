@@ -111,7 +111,7 @@
 @media (min-width: 768px) { .banner { padding: 24px clamp(16px, 3vw, 40px) 28px; } .banner h1 { font-size: 26px; } }
 .track-form { width: 100%; max-width: 1060px; display: flex; flex-direction: column; gap: 8px; }
 .track-form__types { display: none; }
-.track-form__box { display: flex; background: #fff; border: 1px solid var(--primary-200); border-radius: var(--r-12); overflow: hidden; box-shadow: 0 4px 16px rgba(67, 56, 202, .08); }
+.track-form__box { display: flex; background: var(--surface); border: 1px solid var(--primary-200); border-radius: var(--r-12); overflow: hidden; box-shadow: 0 4px 16px rgba(67, 56, 202, .08); }
 .track-form__box input { flex: 1; min-width: 0; min-height: 46px; padding: 0 12px; border: 0; font-size: 15px; }
 .track-form__box button { width: 52px; border: 0; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 @media (min-width: 768px) {
@@ -490,7 +490,7 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .step-group { font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); margin-top: 6px; }
 
 /* Assessments */
-.timer { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-family: var(--mono); font-weight: 700; font-size: var(--fs-14); }
+.timer { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border-radius: var(--r-pill); background: var(--ink); color: var(--surface); font-family: var(--mono); font-weight: 700; font-size: var(--fs-14); }
 .timer--low { background: var(--error); }
 .score { display: flex; align-items: center; gap: 16px; }
 .score__num { font-size: 44px; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
@@ -516,7 +516,7 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .tb-next { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 16px; background: var(--primary); color: #fff; }
 .tb-next small { color: var(--primary-200); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
 .tb-next strong { font-size: var(--fs-16); line-height: 1.4; }
-.tb-next .btn { align-self: flex-start; background: #fff; color: var(--primary-700); border-color: #fff; }
+.tb-next .btn { align-self: flex-start; background: #fff; color: #3730A3; border-color: #fff; }
 
 .tb-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .tb-tools .input { flex: 1 1 220px; max-width: 340px; }
