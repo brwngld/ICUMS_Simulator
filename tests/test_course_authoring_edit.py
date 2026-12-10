@@ -171,10 +171,9 @@ def test_lesson_editor_renders_structured_details_workspace(client, instructor, 
     content = response.content.decode()
 
     assert response.status_code == 200
-    assert 'class="tabs cd-lesson-tabs"' in content
-    assert 'data-structured-field="objectives"' in content
-    assert 'data-structured-field="key-terms"' in content
-    assert "Lesson readiness" in content
+    assert 'data-rows="objectives"' in content
+    assert 'data-rows="key-terms"' in content
+    assert "Lesson checklist" in content
     assert "2 objectives" in content
     assert "2 terms" in content
 
@@ -195,12 +194,12 @@ def test_lesson_sections_support_multiple_blocks_per_type(client, instructor, dr
     page = client.get(reverse("lesson-edit", args=[lesson.pk]))
     assert page.status_code == 200
     content = page.content.decode()
-    assert content.count("+ Key concept") == 1
+    assert content.count("+ Add a section") == 1
     assert "7 sections" in content
-    # each kind is numbered separately, in the order the learner meets it
-    assert "Key concept 3" in content
-    assert "Worked example 2" in content
-    assert "Important note 2" in content
+    # sections are numbered in the order the learner meets them, with their kind
+    assert content.count("Key concept · no text yet") == 2  # the two added; the original has text
+    assert content.count("Worked example · no text yet") == 2
+    assert content.count("Important note · no text yet") == 2
 
 
 @pytest.mark.django_db
@@ -296,11 +295,11 @@ def test_lesson_edit_updates_details_blocks_and_check(client, instructor, draft_
             "form-0-id": str(draft_course["block"].pk),
             "form-0-heading": "Edited heading",
             "form-0-body": "Edited body copy.",
-            "prompt": "Edited prompt?",
-            "explanation": "Edited explanation.",
-            "option_1": "Edited correct label",
-            "option_2": "Edited distractor label",
-            "correct_option": str(distractor.pk),
+            "q0-prompt": "Edited prompt?",
+            "q0-explanation": "Edited explanation.",
+            "q0-option_1": "Edited correct label",
+            "q0-option_2": "Edited distractor label",
+            "q0-correct_option": str(distractor.pk),
         },
     )
     assert response.status_code == 302
@@ -329,9 +328,9 @@ def test_lesson_edit_requires_correct_option_choice(client, instructor, draft_co
             "title": "Broken", "summary": "Broken",
             "form-TOTAL_FORMS": "1", "form-INITIAL_FORMS": "1", "form-MIN_NUM_FORMS": "0", "form-MAX_NUM_FORMS": "1000",
             "form-0-id": str(draft_course["block"].pk), "form-0-heading": "h", "form-0-body": "b",
-            "prompt": "p", "explanation": "e",
-            "option_1": "a", "option_2": "b",
-            "correct_option": "999999",
+            "q0-prompt": "p", "q0-explanation": "e",
+            "q0-option_1": "a", "q0-option_2": "b",
+            "q0-correct_option": "999999",
         },
     )
     assert response.status_code == 200

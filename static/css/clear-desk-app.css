@@ -451,12 +451,24 @@ body.hyb-resizing iframe { pointer-events: none; }
 /* Rich-text editor (static/js/rich-text-editor.js) inside a [data-rich-field]. */
 @scope (.cd-page) {
   [data-rich-field].is-enhanced textarea { display: none; }
-  .cd-editor-bar { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 6px; }
-  .cd-editor-tool, .cd-editor-format { min-height: 32px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-8); background: var(--surface); color: var(--text); font: inherit; font-size: var(--fs-13); font-weight: 600; cursor: pointer; }
-  .cd-fields .cd-editor-format { width: auto; min-height: 32px; flex: none; }
-  .cd-editor-tool:hover, .cd-editor-tool:focus-visible { border-color: var(--primary); color: var(--primary-700); }
-  .cd-editor-tool[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-50); color: var(--primary-700); }
-  .cd-editor-tool:disabled { opacity: .45; cursor: not-allowed; }
+  /* Text editor toolbar (approved 2026-12-10, design/prototype/editor-toolbar.html):
+     one grouped bar on the top edge of the text box, shared by the Theory and
+     Theory & Practical editors. */
+  .cd-editor-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; margin: 0; padding: 4px 6px; border: 1px solid var(--line-strong); border-bottom-color: var(--line-soft); border-radius: var(--r-10) var(--r-10) 0 0; background: var(--surface-2); }
+  .cd-editor-bar + .cd-editor { border-top: 0; border-radius: 0 0 var(--r-10) var(--r-10); }
+  .cd-editor-tool, .cd-editor-format { min-width: 32px; height: 32px; min-height: 32px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-8); background: transparent; color: var(--text); font: inherit; font-size: var(--fs-14); cursor: pointer; }
+  .cd-editor-format { padding: 0 8px; font-size: var(--fs-13); font-weight: 600; }
+  .cd-fields .cd-editor-format { width: auto; flex: none; border: 0; background: transparent; }
+  .cd-editor-tool--word { padding: 0 8px; font-size: var(--fs-12); font-weight: 600; }
+  .cd-editor-icon { width: 18px; height: 18px; }
+  .cd-editor-italic { font-family: Georgia, serif; font-size: 16px; }
+  .cd-editor-tool:hover, .cd-editor-tool:focus-visible, .cd-editor-format:hover { background: var(--line-soft); color: var(--ink); }
+  .cd-editor-tool[aria-pressed="true"] { background: var(--primary-50); color: var(--primary-700); }
+  .cd-editor-tool:disabled { opacity: .35; cursor: default; background: transparent; }
+  .cd-editor-sep { width: 1px; height: 20px; margin: 0 4px; flex: none; background: var(--line); }
+  .cd-editor-table { display: inline-flex; gap: 2px; padding: 0 2px; border-radius: var(--r-8); background: var(--primary-50); }
+  .cd-editor-table[hidden] { display: none; }
+  .cd-editor-box { display: flex; flex-direction: column; }
   .cd-editor { min-height: 12rem; max-height: 26rem; overflow-y: auto; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-10); background: var(--surface); color: var(--ink); font-size: var(--fs-14); line-height: 1.6; }
   .cd-editor:focus-visible { outline: 2px solid var(--primary-200); border-color: var(--primary); }
   .cd-editor p { margin: 0 0 10px; }
@@ -938,5 +950,56 @@ body.hyb-resizing iframe { pointer-events: none; }
     .tb-final { flex-wrap: wrap; }
     .tb-final .tp-course__body { flex-basis: 100%; }
     .tb-final .btn { width: 100%; }
+  }
+}
+
+/* Theory lesson editor (approved 2026-12-10, design/prototype/theory-lesson.html).
+   Uses the Theory & Practical editor layout (.tp-editor, .tp-checklist,
+   .tp-options); these add the rows, folding sections and checklist bits. */
+@scope (.cd) {
+  .tl-card__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tl-card__head h2 { margin: 0; }
+  .tl-opt { color: var(--muted); font-weight: 400; }
+  .tl-help { margin: -6px 0 0; }
+  .tl-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .tl-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) 36px; align-items: center; gap: 8px; }
+  .tl-row--term { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 2fr) 36px; }
+  .tl-num { width: 26px; height: 26px; flex: none; border-radius: var(--r-pill); background: var(--line-soft); color: var(--muted); font-size: var(--fs-12); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+  .tl-num--brand { background: var(--primary-50); color: var(--primary-700); }
+  .tl-add { padding-left: 0; padding-right: 0; }
+  .tl-sections { display: flex; flex-direction: column; gap: 8px; }
+  .tl-section { border: 1px solid var(--line-soft); border-radius: var(--r-12); background: var(--ground); }
+  .tl-section[open] { background: var(--surface); border-color: var(--line); box-shadow: 0 1px 2px rgba(15, 23, 42, .05); }
+  .tl-section > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; border-radius: var(--r-12); }
+  .tl-section > summary::-webkit-details-marker { display: none; }
+  .tl-section__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .tl-section__body strong { font-size: var(--fs-15); }
+  .tl-section__inner { display: flex; flex-direction: column; gap: 14px; padding: 2px 14px 16px 52px; }
+  .tl-section__tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .tl-add-menu { align-self: flex-start; }
+  .tl-add-menu .menu { width: 290px; top: calc(100% + 6px); bottom: auto; left: 0; right: auto; }
+  .tl-kind { flex-direction: column; align-items: flex-start; gap: 1px; min-height: 0; padding: 8px 10px; }
+  .tl-kind__name { font-weight: 600; }
+  .tl-kind__help { font-size: var(--fs-12); color: var(--muted); font-weight: 400; }
+  .tl-question { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--line-soft); border-radius: var(--r-12); }
+  .tl-question__head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .tl-empty { margin: 0; padding: 14px 16px; border: 1.5px dashed var(--line-strong); border-radius: var(--r-12); font-size: var(--fs-14); color: var(--muted); }
+  .tl-dot { width: 24px; height: 24px; flex: none; border-radius: var(--r-pill); border: 2px dashed var(--line-strong); }
+  .tl-dot--optional { border-style: solid; border-color: var(--line); }
+  .tl-next { margin: 0; color: var(--warn); font-weight: 600; }
+  .tl-ready { margin: 0; color: var(--success); font-weight: 600; }
+  .tl-steps-nav { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line-soft); }
+  .tl-steps-nav__links { display: flex; justify-content: space-between; gap: 6px; }
+  .tp-editor__aside .tl-steps-nav__links .btn { width: auto; padding-left: 0; padding-right: 0; }
+  .is-disabled { opacity: .45; pointer-events: none; }
+  .tl-fields { display: flex; flex-direction: column; gap: 14px; }
+  /* The form-field stacking (.cd-fields fieldset > div) must not reach the answer rows. */
+  .cd-fields fieldset > .tp-option { flex-direction: row; align-items: center; gap: 10px; }
+  @media (max-width: 640px) {
+    .tl-row--term { grid-template-columns: 28px minmax(0, 1fr) 36px; }
+    .tl-row--term input:nth-of-type(2) { grid-column: 2; }
+    .tl-row--term .icon-btn { grid-column: 3; grid-row: 1; }
+    .tl-section__inner { padding-left: 14px; }
+    .tl-section > summary { gap: 10px; }
   }
 }

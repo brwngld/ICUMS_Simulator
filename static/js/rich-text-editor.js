@@ -429,18 +429,64 @@
     });
     const styles = { P: "p", H3: "h3", H4: "h4", BLOCKQUOTE: "blockquote" };
     if (block && styles[block.tagName]) format.value = styles[block.tagName];
+    const tableGroup = bar.querySelector(".cd-editor-table");
+    if (tableGroup) tableGroup.hidden = !activeCell(editor);
   }
 
   function sync(editor) {
     editor.dispatchEvent(new CustomEvent("au-editor:sync"));
   }
 
-  function button(label, action, title, state) {
+  /* Toolbar icons (approved 2026-12-10, design/prototype/editor-toolbar.html).
+     Drawn once into a hidden sprite; each button keeps its name as a tooltip
+     and as its accessible label. */
+  const ICONS = {
+    ul: '<circle cx="5" cy="7" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="17" r="1.4" fill="currentColor"/><path d="M9 7h11M9 12h11M9 17h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+    ol: '<path d="M3.5 5.5l1.5-1v5M3 15.5c.4-1 2.8-1.2 2.8.4 0 1.2-2.8 2.2-2.8 3.6h3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M10 7h10M10 12h10M10 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+    indent: '<path d="M4 5h16M10 10h10M10 14h10M4 19h16M4 9.5l3.5 2.5L4 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    outdent: '<path d="M4 5h16M10 10h10M10 14h10M4 19h16M7.5 9.5L4 12l3.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+    unlink: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+    table: '<rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14" stroke="currentColor" stroke-width="1.6" fill="none"/>',
+    image: '<rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/>',
+    clear: '<path d="M6 5h12M12 5l-3 14M4 20l16-16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/>',
+  };
+
+  function ensureIconSprite() {
+    if (document.getElementById("cd-editor-icons")) return;
+    const sprite = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    sprite.id = "cd-editor-icons";
+    sprite.setAttribute("aria-hidden", "true");
+    sprite.setAttribute("width", "0");
+    sprite.setAttribute("height", "0");
+    sprite.style.position = "absolute";
+    sprite.innerHTML = Object.entries(ICONS)
+      .map(([name, body]) => `<symbol id="cd-editor-${name}" viewBox="0 0 24 24">${body}</symbol>`).join("");
+    document.body.prepend(sprite);
+  }
+
+  function separator() {
+    const node = document.createElement("span");
+    node.className = "cd-editor-sep";
+    node.setAttribute("aria-hidden", "true");
+    return node;
+  }
+
+  function button(label, action, title, state, look) {
     const node = document.createElement("button");
     node.type = "button";
     node.className = "cd-editor-tool";
     node.dataset.action = action;
-    node.textContent = label;
+    if (look && ICONS[look]) {
+      node.innerHTML = `<svg class="cd-editor-icon" aria-hidden="true"><use href="#cd-editor-${look}"></use></svg>`;
+    } else if (look === "bold") {
+      node.innerHTML = '<strong aria-hidden="true">B</strong>';
+    } else if (look === "italic") {
+      node.innerHTML = '<em class="cd-editor-italic" aria-hidden="true">I</em>';
+    } else {
+      node.textContent = label;
+      node.classList.add("cd-editor-tool--word");
+    }
     node.setAttribute("aria-label", title || label);
     node.title = title || label;
     if (state) {
@@ -497,23 +543,39 @@
       option.textContent = label;
       format.append(option);
     });
-    bar.append(
-      format,
-      button("Bold", "bold", "", "bold"),
-      button("Italic", "italic", "", "italic"),
-      button("• List", "insertUnorderedList", "", "insertUnorderedList"),
-      button("1. List", "insertOrderedList", "", "insertOrderedList"),
-      button("Indent", "indent"),
-      button("Outdent", "outdent"),
-      button("Link", "link"),
-      button("Unlink", "unlink"),
-      button("Table", "table"),
+    ensureIconSprite();
+    bar.setAttribute("role", "toolbar");
+    bar.setAttribute("aria-label", "Formatting");
+    // Row and column tools only mean something inside a table, so they show
+    // only while the cursor is in one (refreshToolbar).
+    const tableGroup = document.createElement("span");
+    tableGroup.className = "cd-editor-table";
+    tableGroup.hidden = true;
+    tableGroup.append(
       button("Row +", "add-row", "Add table row"),
       button("Row −", "remove-row", "Remove table row"),
       button("Col +", "add-column", "Add table column"),
       button("Col −", "remove-column", "Remove table column"),
-      button("Image", "image"),
-      button("Clear formatting", "clear"),
+    );
+    bar.append(
+      format,
+      separator(),
+      button("Bold", "bold", "", "bold", "bold"),
+      button("Italic", "italic", "", "italic", "italic"),
+      separator(),
+      button("Bulleted list", "insertUnorderedList", "", "insertUnorderedList", "ul"),
+      button("Numbered list", "insertOrderedList", "", "insertOrderedList", "ol"),
+      button("Indent", "indent", "", "", "indent"),
+      button("Outdent", "outdent", "", "", "outdent"),
+      separator(),
+      button("Link", "link", "", "", "link"),
+      button("Unlink", "unlink", "", "", "unlink"),
+      separator(),
+      button("Table", "table", "", "", "table"),
+      tableGroup,
+      button("Image", "image", "", "", "image"),
+      separator(),
+      button("Clear formatting", "clear", "", "", "clear"),
     );
 
     const editor = document.createElement("div");
@@ -528,7 +590,14 @@
     status.className = "cd-editor-status";
     status.setAttribute("role", "status");
 
-    host.append(bar, editor, status);
+    // The bar and the text box sit together as one bordered block.
+    const box = document.createElement("div");
+    box.className = "cd-editor-box";
+    box.append(bar, editor);
+    host.append(box, status);
+    // Start the bar in its "cursor elsewhere" state: Indent and Outdent off,
+    // table tools hidden, until the cursor lands in the text.
+    refreshToolbar(bar, editor, format);
     textarea.hidden = true;
     host.classList.add("is-enhanced");
 

@@ -1,69 +1,175 @@
 {% extends "core/base_student.html" %}{% load static %}
-{% block title %}Edit {{ lesson.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Edit lesson{% endblock %}
+{% block title %}{{ lesson.title }} · Theory builder · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory builder{% endblock %}
+
+{% comment %}
+The theory lesson editor (approved 2026-12-10, design/prototype/theory-lesson.html).
+One page and one Save (#lesson-form): details, objectives, key terms, every
+section and every practice question. Adding, moving and removing sections or
+questions post their own small forms, outside #lesson-form.
+{% endcomment %}
+
 {% block content %}
 <div class="cd cd-page cd-instructor">
-<main class="cd-page-body">
-  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ lesson.module.programme_version.programme.name }} · {{ lesson.module.title }}</p><h1 class="h1">Edit Lesson — {{ lesson.title }}</h1><p class="muted">Edit the persisted content the learner sees. Saving does not publish the course.</p></div><div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'lesson-preview' lesson.pk %}">Learner Preview</a><a class="btn btn--secondary" href="{% url 'module-edit' lesson.module_id %}?tab=lessons">Back to module lessons</a><a class="btn btn--secondary" href="{% url 'course-builder-detail' lesson.module.programme_version_id %}">Back to course</a></div></header>
-  <ol class="cd-build-steps" aria-label="Build steps"><li><span class="pill pill--success">1 Create course</span></li><li><span class="pill pill--success">2 Add modules</span></li><li><span class="pill pill--success">3 Create lessons</span></li><li><span class="pill pill--brand">4 Add sections</span></li><li><span class="pill pill--neutral">5 Configure assessment</span></li><li><span class="pill pill--neutral">6 Review and publish</span></li></ol>
-  <form method="post" class="stack">{% csrf_token %}<input type="hidden" name="active_tab" value="details">
-    <section class="card card--flush">
-      <nav class="tabs cd-lesson-tabs" role="tablist" aria-label="Lesson editor sections" data-authoring-tabs><button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="details"><span class="num-badge">1</span>Lesson details</button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="sections" tabindex="-1"><span class="num-badge">2</span>Sections <span class="pill pill--neutral cd-tab-count">{{ block_count }}</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="practice" tabindex="-1"><span class="num-badge">3</span>Practice <span class="pill pill--neutral cd-tab-count">{{ checks|length }}</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="review" tabindex="-1"><span class="num-badge">4</span>Review</button></nav>
-    </section>
+<main class="cd-page-body tp-home">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'course-builder-detail' version.pk %}">← {{ version.programme.name }}</a></nav>
 
-    <section data-authoring-panel="details">
-      <div class="split split--main-aside">
-        <div class="stack">
-          <section class="card stack cd-fields"><div class="cd-card-head"><div><h2 class="h3">Basic information</h2><p class="small muted">Metadata shown throughout the learner experience.</p></div><span class="pill pill--neutral">Draft</span></div>{{ lesson_form.title.as_field_group }}{{ lesson_form.summary.as_field_group }}</section>
-          <section class="card stack cd-fields" data-structured-field="objectives"><div class="cd-card-head"><div><h2 class="h3">Learning objectives</h2><p class="small muted">One clear outcome per row.</p></div><span class="pill pill--neutral">{{ objective_count }} objective{{ objective_count|pluralize }}</span></div>{{ lesson_form.objectives.errors }}<div data-structured-source>{{ lesson_form.objectives }}</div><span class="helptext">{{ lesson_form.objectives.help_text }}</span><div class="cd-structured-list" data-structured-list></div><div><button class="btn btn--secondary btn--sm" type="button" data-add-structured-row>+ Add objective</button></div></section>
-          <section class="card stack cd-fields" data-structured-field="key-terms"><div class="cd-card-head"><div><h2 class="h3">Key terms</h2><p class="small muted">Terms and definitions shown within the lesson content.</p></div><span class="pill pill--neutral">{{ key_term_count }} term{{ key_term_count|pluralize }}</span></div>{{ lesson_form.key_terms.errors }}<div data-structured-source>{{ lesson_form.key_terms }}</div><span class="helptext">{{ lesson_form.key_terms.help_text }}</span><div class="cd-structured-list" data-structured-list></div><div><button class="btn btn--secondary btn--sm" type="button" data-add-structured-row>+ Add key term</button></div></section>
-        </div>
-        <aside class="card stack">
-          <div class="stack" style="gap:2px"><h2 class="h3">Lesson readiness</h2><p class="small muted">Content currently configured for this lesson.</p></div>
-          <ul class="cd-readiness">
-            
-            <li><span class="path__node {% if lesson_form.title.value and lesson_form.summary.value %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if lesson_form.title.value and lesson_form.summary.value %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Basic information</strong><span class="tiny muted">{% if lesson_form.title.value and lesson_form.summary.value %}Title and summary added{% else %}Title or summary missing{% endif %}</span></span></li>
-            
-            <li><span class="path__node {% if objective_count %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if objective_count %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Learning objectives</strong><span class="tiny muted">{{ objective_count }} configured</span></span></li>
-            <li><span class="path__node {% if key_term_count %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if key_term_count %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Key terms</strong><span class="tiny muted">{{ key_term_count }} configured</span></span></li>
-            <li><span class="path__node {% if block_count %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if block_count %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Lesson sections</strong><span class="tiny muted">{{ block_count }} configured</span></span></li>
-            <li><span class="path__node {% if checks %}path__node--done{% else %}path__node--todo{% endif %}" aria-hidden="true">{% if checks %}✓{% endif %}</span><span class="stack" style="gap:0"><strong class="small">Practice questions</strong><span class="tiny muted">{{ checks|length }} configured</span></span></li>
-          </ul>
-        </aside>
-      </div>
-    </section>
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">Lesson {{ lesson_number }} · Module {{ module_number }}: {{ lesson.module.title }}</p>
+      <h1 class="h1">{{ lesson.title }}</h1>
+    </div>
+    <a class="btn btn--secondary" href="{% url 'lesson-preview' lesson.pk %}">Preview as learner</a>
+  </header>
 
-    <section class="card stack" data-authoring-panel="sections" hidden>
-      <div class="cd-card-head"><div><h2 class="h2">Lesson sections</h2><p class="small muted">Add and organise the content sections in this lesson.</p></div><span class="pill pill--neutral">{{ block_count }} section{{ block_count|pluralize }}</span></div>
-      <div class="row row--wrap" style="gap:6px"><button class="btn btn--secondary btn--sm" type="submit" form="lesson-section-add" name="kind" value="text">+ Key concept</button><button class="btn btn--secondary btn--sm" type="submit" form="lesson-section-add" name="kind" value="example">+ Worked example</button><button class="btn btn--secondary btn--sm" type="submit" form="lesson-section-add" name="kind" value="notice">+ Important note</button></div>
-      {{ block_formset.management_form }}
-      {% for block_form in block_formset %}
-        <article class="cd-block stack" style="gap:12px">
-          <div class="row row--between row--wrap" style="gap:10px;align-items:flex-start">
-            <div class="row" style="gap:12px;align-items:flex-start"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:2px"><h3 class="h3">{% if block_form.instance.kind == 'text' %}Key concept{% elif block_form.instance.kind == 'example' %}Worked example{% else %}Important note{% endif %} {{ block_form.kind_index }}</h3><p class="small muted">Section {{ forloop.counter }} of {{ block_count }}</p></div></div>
-            <div class="cd-row-actions"><button class="btn btn--quiet btn--sm" type="submit" form="lesson-section-move-{{ block_form.instance.pk }}" name="direction" value="up" aria-label="Move section up">↑</button><button class="btn btn--quiet btn--sm" type="submit" form="lesson-section-move-{{ block_form.instance.pk }}" name="direction" value="down" aria-label="Move section down">↓</button><button class="btn btn--sm cd-btn-danger" type="submit" form="lesson-section-delete-{{ block_form.instance.pk }}">Remove</button></div>
+  <div class="tp-editor">
+    <form method="post" id="lesson-form" class="tp-editor__main" data-open-section="{{ request.GET.open }}" data-scroll-to="{{ request.GET.tab }}">{% csrf_token %}
+      {% if lesson_form.non_field_errors %}<div class="errorlist">{{ lesson_form.non_field_errors }}</div>{% endif %}
+
+      <section class="card stack cd-fields" aria-labelledby="tl-lesson-h">
+        <h2 class="h3" id="tl-lesson-h">Lesson</h2>
+        {{ lesson_form.title.as_field_group }}
+        <div><label for="{{ lesson_form.summary.id_for_label }}">Short summary</label>{{ lesson_form.summary }}{{ lesson_form.summary.errors }}<p class="helptext">Shown at the top of the lesson.</p></div>
+      </section>
+
+      <section class="card stack" aria-labelledby="tl-obj-h" data-rows="objectives" data-row-label="Objective">
+        <div class="tl-card__head"><h2 class="h3" id="tl-obj-h">What learners will learn <span class="tl-opt">(optional)</span></h2><span class="pill pill--neutral" data-row-count data-one="objective" data-many="objectives">{{ objective_count }} objective{{ objective_count|pluralize }}</span></div>
+        <p class="small muted tl-help">One clear outcome per row. Shown at the top of the lesson.</p>
+        <div class="cd-fields" data-rows-source><label for="{{ lesson_form.objectives.id_for_label }}">One per line</label>{{ lesson_form.objectives }}</div>
+        <ol class="tl-rows" data-rows-list hidden></ol>
+        <div data-rows-add hidden><button type="button" class="btn btn--quiet tl-add">+ Add an objective</button></div>
+      </section>
+
+      <section class="card stack" aria-labelledby="tl-terms-h" data-rows="key-terms" data-row-label="Term">
+        <div class="tl-card__head"><h2 class="h3" id="tl-terms-h">Key terms <span class="tl-opt">(optional)</span></h2><span class="pill pill--neutral" data-row-count data-one="term" data-many="terms">{{ key_term_count }} term{{ key_term_count|pluralize }}</span></div>
+        <p class="small muted tl-help">A term and what it means. Learners see them beside the reading.</p>
+        <div class="cd-fields" data-rows-source><label for="{{ lesson_form.key_terms.id_for_label }}">One per line: Term :: definition</label>{{ lesson_form.key_terms }}</div>
+        <ol class="tl-rows" data-rows-list hidden></ol>
+        <div data-rows-add hidden><button type="button" class="btn btn--quiet tl-add">+ Add a key term</button></div>
+      </section>
+
+      <section class="card stack" id="sections" aria-labelledby="tl-sec-h">
+        <div class="tl-card__head"><h2 class="h3" id="tl-sec-h">Sections</h2><span class="pill pill--neutral">{{ sections|length }} section{{ sections|length|pluralize }}</span></div>
+        <p class="small muted tl-help">Learners read the sections in this order. Open one to write it.</p>
+        {{ block_formset.management_form }}
+        {% if sections %}
+          <div class="tl-sections">
+            {% for section in sections %}{% with form=section.form %}
+              <details class="tl-section" id="section-{{ section.block.pk }}"{% if form.errors %} open{% endif %}>
+                <summary>
+                  <span class="tl-num tl-num--brand">{{ section.number }}</span>
+                  <span class="tl-section__body"><strong>{{ section.block.heading|default:"Untitled section" }}</strong><span class="small muted">{{ section.kind }} · {% if section.written %}{{ section.words }} word{{ section.words|pluralize }}{% else %}no text yet{% endif %}</span></span>
+                  {% if section.written %}<span class="tp-check tp-check--done" title="Written"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Written</span></span>{% else %}<span class="tp-todo">Write it</span>{% endif %}
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tl-section__inner">
+                  <div class="tl-section__tools">
+                    <span class="pill pill--neutral">{{ section.kind }}</span>
+                    <details class="tp-menu tb-menu">
+                      <summary class="icon-btn" aria-label="More for section {{ section.number }}">⋯</summary>
+                      <div class="menu is-open">
+                        <button class="menu__item" type="submit" form="section-move-{{ section.block.pk }}" name="direction" value="up"{% if section.first %} disabled{% endif %}>Move up</button>
+                        <button class="menu__item" type="submit" form="section-move-{{ section.block.pk }}" name="direction" value="down"{% if section.last %} disabled{% endif %}>Move down</button>
+                        <div class="menu__sep"></div>
+                        <button class="menu__item menu__item--danger" type="submit" form="section-delete-{{ section.block.pk }}">Remove section</button>
+                      </div>
+                    </details>
+                  </div>
+                  <div class="cd-fields tl-fields">
+                    {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                    {{ form.heading.as_field_group }}
+                    <div data-rich-field data-upload-url="{% url 'lesson-rich-image-upload' lesson.pk %}"><label for="{{ form.body.id_for_label }}">Text</label>{{ form.body }}{{ form.body.errors }}</div>
+                  </div>
+                </div>
+              </details>
+            {% endwith %}{% endfor %}
           </div>
-          <div class="cd-fields">{% for hidden in block_form.hidden_fields %}{{ hidden }}{% endfor %}{{ block_form.heading.as_field_group }}<div data-rich-field data-upload-url="{% url 'lesson-rich-image-upload' lesson.pk %}">{{ block_form.body.as_field_group }}</div></div>
-        </article>
-      {% empty %}<p class="cd-empty muted">No reading sections have been created.</p>{% endfor %}
-    </section>
+        {% else %}
+          <p class="tl-empty">No sections yet. Add the first one below.</p>
+        {% endif %}
+        <details class="tp-menu tb-menu tl-add-menu">
+          <summary class="btn btn--secondary">+ Add a section</summary>
+          <div class="menu is-open">
+            {% for value, name, help in section_kinds %}
+              <button class="menu__item tl-kind" type="submit" form="section-add" name="kind" value="{{ value }}"><span class="tl-kind__name">{{ name }}</span><span class="tl-kind__help">{{ help }}</span></button>
+            {% endfor %}
+          </div>
+        </details>
+      </section>
 
-    <section class="card stack cd-fields" data-authoring-panel="practice" hidden>
-      <div class="cd-card-head"><div><h2 class="h2">Practice section</h2><p class="small muted">Formative questions, answer options and learner feedback.</p></div><span class="pill pill--neutral">{{ checks|length }} question{{ checks|length|pluralize }}</span></div>
-      {% if check_form %}<h3 class="h3">Question 1</h3>{{ check_form.prompt.as_field_group }}{{ check_form.explanation.as_field_group }}{% for field in check_form.visible_fields %}{% if field.name != "prompt" and field.name != "explanation" and field.name != "correct_option" %}{{ field.as_field_group }}{% endif %}{% endfor %}{{ check_form.correct_option.as_field_group }}{% else %}<p class="small muted">This lesson has no practice questions.</p>{% endif %}
-      {% if checks %}<ul class="list-plain cd-author-lessons">{% for item in checks %}<li class="row row--between row--wrap" style="gap:8px"><span class="stack" style="gap:0"><strong class="small">Question {{ forloop.counter }}</strong><span class="tiny muted">{{ item.question_version.prompt|truncatechars:90 }}</span></span><span class="cd-row-actions"><a class="btn btn--secondary btn--sm" href="{% url 'lesson-practice-edit' lesson.pk item.pk %}">Edit</a><button class="btn btn--sm cd-btn-danger" type="submit" formaction="{% url 'lesson-practice-delete' lesson.pk item.pk %}" formmethod="post">Remove</button></span></li>{% endfor %}</ul>{% endif %}
-      <div><a class="btn btn--primary" href="{% url 'lesson-practice-add' lesson.pk %}">Add practice question</a></div>
-    </section>
+      <section class="card stack" id="practice" aria-labelledby="tl-q-h">
+        <div class="tl-card__head"><h2 class="h3" id="tl-q-h">Practice questions</h2><span class="pill pill--neutral">{% if questions %}{{ questions|length }} question{{ questions|length|pluralize }}{% else %}None yet{% endif %}</span></div>
+        <p class="small muted tl-help">Learners answer these as they read. Add at least one.</p>
+        {% for question in questions %}{% with form=question.form %}
+          <article class="tl-question" id="question-{{ question.check.pk }}">
+            <div class="tl-question__head"><strong class="small">Question {{ question.number }}</strong>
+              <details class="tp-menu tb-menu">
+                <summary class="icon-btn" aria-label="More for question {{ question.number }}">⋯</summary>
+                <div class="menu is-open">
+                  <button class="menu__item" type="submit" form="question-move-{{ question.check.pk }}" name="direction" value="up"{% if question.first %} disabled{% endif %}>Move up</button>
+                  <button class="menu__item" type="submit" form="question-move-{{ question.check.pk }}" name="direction" value="down"{% if question.last %} disabled{% endif %}>Move down</button>
+                  <div class="menu__sep"></div>
+                  <button class="menu__item menu__item--danger" type="submit" form="question-delete-{{ question.check.pk }}">Remove question</button>
+                </div>
+              </details>
+            </div>
+            <div class="cd-fields tl-fields">
+            <div><label for="{{ form.prompt.id_for_label }}">Question</label>{{ form.prompt }}{{ form.prompt.errors }}</div>
+            <fieldset class="tp-options">
+              <legend>Answers · tick the correct one</legend>
+              {% for option in form.options %}
+                <div class="tp-option">
+                  <input type="radio" name="{{ form.correct_option.html_name }}" value="{{ option.pk }}" aria-label="Answer {{ forloop.counter }} is correct"{% if form.correct_option.value|stringformat:"s" == option.pk|stringformat:"s" %} checked{% endif %}>
+                  {% if forloop.counter == 1 %}{{ form.option_1 }}{% elif forloop.counter == 2 %}{{ form.option_2 }}{% elif forloop.counter == 3 %}{{ form.option_3 }}{% elif forloop.counter == 4 %}{{ form.option_4 }}{% elif forloop.counter == 5 %}{{ form.option_5 }}{% else %}{{ form.option_6 }}{% endif %}
+                </div>
+              {% endfor %}
+              {% for field in form %}{% if field.errors and field.name != "prompt" and field.name != "explanation" %}<p class="errorlist">{{ field.errors|first }}</p>{% endif %}{% endfor %}
+            </fieldset>
+            <div><label for="{{ form.explanation.id_for_label }}">Explanation</label>{{ form.explanation }}{{ form.explanation.errors }}<p class="helptext">Shown after the learner answers.</p></div>
+            </div>
+          </article>
+        {% endwith %}{% empty %}
+          <p class="tl-empty">No practice questions yet. The lesson needs at least one before it can be published.</p>
+        {% endfor %}
+        <div><a class="btn btn--secondary" href="{% url 'lesson-practice-add' lesson.pk %}">+ Add a question</a></div>
+      </section>
+    </form>
 
-    <section class="card stack" data-authoring-panel="review" hidden>
-      <div class="stack" style="gap:2px"><h2 class="h2">Review lesson</h2><p class="small muted">Confirm content readiness before returning to the course review and publish workflow.</p></div>
-      <dl class="cd-dl small"><dt>Lesson title</dt><dd>{{ lesson.title }}</dd><dt>Reading sections</dt><dd>{{ block_count }}</dd><dt>Practice questions</dt><dd>{% if checks %}{{ checks|length }} configured{% else %}Missing{% endif %}</dd><dt>Publication</dt><dd>Controlled by course review</dd></dl>
-      <div><a class="btn btn--secondary" href="{% url 'lesson-preview' lesson.pk %}">Preview as learner</a></div>
-    </section>
-    <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'module-edit' lesson.module_id %}?tab=lessons">Cancel</a><button class="btn btn--primary" type="submit">Save lesson</button></div>
-  </form>
-  <form id="lesson-section-add" method="post" action="{% url 'lesson-section-add' lesson.pk %}" hidden>{% csrf_token %}</form>
-  {% for block_form in block_formset %}<form id="lesson-section-move-{{ block_form.instance.pk }}" method="post" action="{% url 'lesson-section-move' lesson.pk block_form.instance.pk %}" hidden>{% csrf_token %}</form><form id="lesson-section-delete-{{ block_form.instance.pk }}" method="post" action="{% url 'lesson-section-delete' lesson.pk block_form.instance.pk %}" hidden>{% csrf_token %}</form>{% endfor %}
+    <aside class="tp-editor__aside">
+      <section class="card stack" aria-labelledby="tl-check-h">
+        <h2 class="h3" id="tl-check-h">Lesson checklist</h2>
+        <ul class="tp-checklist">
+          {% with summary=lesson_form.summary.value %}
+          <li>{% if summary %}<span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>{% else %}<span class="tl-dot" aria-hidden="true"></span>{% endif %}<span><strong>Summary</strong><small>{% if summary %}Written{% else %}Not written yet{% endif %}</small></span></li>
+          {% endwith %}
+          <li>{% if objective_count %}<span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>{% else %}<span class="tl-dot tl-dot--optional" aria-hidden="true"></span>{% endif %}<span><strong>What learners will learn</strong><small>{% if objective_count %}{{ objective_count }} objective{{ objective_count|pluralize }}{% else %}Optional{% endif %}</small></span></li>
+          <li>{% if key_term_count %}<span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>{% else %}<span class="tl-dot tl-dot--optional" aria-hidden="true"></span>{% endif %}<span><strong>Key terms</strong><small>{% if key_term_count %}{{ key_term_count }} term{{ key_term_count|pluralize }}{% else %}Optional{% endif %}</small></span></li>
+          <li>{% if sections and not unwritten %}<span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>{% else %}<span class="tl-dot" aria-hidden="true"></span>{% endif %}<span><strong>Sections</strong><small>{% if not sections %}Add a section{% elif unwritten %}Section {{ unwritten.number }} has no text yet{% else %}{{ sections|length }} section{{ sections|length|pluralize }}, all written{% endif %}</small></span></li>
+          <li>{% if questions and not question_issue %}<span class="tp-check tp-check--done" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span>{% else %}<span class="tl-dot" aria-hidden="true"></span>{% endif %}<span><strong>Practice questions</strong><small>{% if not questions %}Add at least one{% elif question_issue %}{{ question_issue }}{% else %}{{ questions|length }} question{{ questions|length|pluralize }}{% endif %}</small></span></li>
+        </ul>
+        {% if next_step %}<p class="small tl-next">{{ next_step }}</p>{% else %}<p class="small tl-ready">This lesson is ready.</p>{% endif %}
+        <button class="btn btn--primary" type="submit" form="lesson-form">Save lesson</button>
+        <a class="btn btn--quiet" href="{% url 'course-builder-detail' version.pk %}">Back to the course</a>
+        <div class="tl-steps-nav">
+          <span class="small muted">Lesson {{ lesson_number }} of {{ lesson_total }} in this module</span>
+          <div class="tl-steps-nav__links">
+            {% if previous_lesson %}<a class="btn btn--quiet" href="{% url 'lesson-edit' previous_lesson %}">← Previous</a>{% else %}<span class="btn btn--quiet is-disabled" aria-disabled="true">← Previous</span>{% endif %}
+            {% if next_lesson %}<a class="btn btn--quiet" href="{% url 'lesson-edit' next_lesson %}">Next lesson →</a>{% else %}<span class="btn btn--quiet is-disabled" aria-disabled="true">Next lesson →</span>{% endif %}
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <form id="section-add" method="post" action="{% url 'lesson-section-add' lesson.pk %}" hidden>{% csrf_token %}</form>
+  {% for section in sections %}
+    <form id="section-move-{{ section.block.pk }}" method="post" action="{% url 'lesson-section-move' lesson.pk section.block.pk %}" hidden>{% csrf_token %}</form>
+    <form id="section-delete-{{ section.block.pk }}" method="post" action="{% url 'lesson-section-delete' lesson.pk section.block.pk %}" data-confirm-submit="Remove section {{ section.number }}, “{{ section.block.heading }}”?" hidden>{% csrf_token %}</form>
+  {% endfor %}
+  {% for question in questions %}
+    <form id="question-move-{{ question.check.pk }}" method="post" action="{% url 'lesson-practice-move' lesson.pk question.check.pk %}" hidden>{% csrf_token %}</form>
+    <form id="question-delete-{{ question.check.pk }}" method="post" action="{% url 'lesson-practice-delete' lesson.pk question.check.pk %}" data-confirm-submit="Remove question {{ question.number }}?" hidden>{% csrf_token %}</form>
+  {% endfor %}
 </main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261203-1"></script><script src="{% static 'js/rich-text-editor.js' %}?v=20261203-1"></script>
+<script src="{% static 'js/instructor-theory-lesson.js' %}?v=20261210-2"></script><script src="{% static 'js/rich-text-editor.js' %}?v=20261210-3"></script>
 {% endblock %}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text editor toolbar · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-cursor="text">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="t-ul" viewBox="0 0 24 24"><circle cx="5" cy="7" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="17" r="1.4" fill="currentColor"/><path d="M9 7h11M9 12h11M9 17h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="t-ol" viewBox="0 0 24 24"><text x="2.5" y="9" font-size="6.5" font-family="Inter, sans-serif" font-weight="700" fill="currentColor">1</text><text x="2.5" y="14.5" font-size="6.5" font-family="Inter, sans-serif" font-weight="700" fill="currentColor">2</text><text x="2.5" y="20" font-size="6.5" font-family="Inter, sans-serif" font-weight="700" fill="currentColor">3</text><path d="M9 7h11M9 12h11M9 17h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="t-indent" viewBox="0 0 24 24"><path d="M4 5h16M10 10h10M10 14h10M4 19h16M4 9.5l3.5 2.5L4 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="t-outdent" viewBox="0 0 24 24"><path d="M4 5h16M10 10h10M10 14h10M4 19h16M7.5 9.5L4 12l3.5 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="t-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="t-unlink" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1M4 4l16 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="t-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3.5 10h17M3.5 14.5h17M10 5v14" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+  <symbol id="t-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="9" cy="10" r="1.6" fill="currentColor"/><path d="M4 17l5-4.5 3.5 3 3-2.5L20 17" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="t-clear" viewBox="0 0 24 24"><path d="M6 5h12M12 5l-3 14M4 20l16-16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+</svg>
+
+<main class="page" style="max-width:980px;margin:0 auto">
+  <header class="tb-head">
+    <div>
+      <p class="eyebrow eyebrow--brand">Theory builder · Theory &amp; Practical builder</p>
+      <h1 class="h1">Text editor toolbar</h1>
+      <p class="muted">The same editor is used for theory sections and Theory &amp; Practical readings, so this one change covers both.</p>
+    </div>
+  </header>
+
+  <section class="card tl-card" aria-labelledby="now-h">
+    <h2 class="h3" id="now-h">Today</h2>
+    <div class="rte-old">
+      <span class="rte-old__btn">Paragraph ▾</span><span class="rte-old__btn">Bold</span><span class="rte-old__btn">Italic</span><span class="rte-old__btn">• List</span><span class="rte-old__btn">1. List</span><span class="rte-old__btn is-off">Indent</span><span class="rte-old__btn is-off">Outdent</span><span class="rte-old__btn">Link</span><span class="rte-old__btn">Unlink</span><span class="rte-old__btn">Table</span><span class="rte-old__btn">Row +</span><span class="rte-old__btn">Row −</span><span class="rte-old__btn">Col +</span><span class="rte-old__btn">Col −</span><span class="rte-old__btn">Image</span><span class="rte-old__btn">Clear formatting</span>
+    </div>
+    <div class="rte-old__text">Goods only earn money for a trader when they reach the buyer on time…</div>
+  </section>
+
+  <section class="card tl-card" aria-labelledby="new-h">
+    <div class="tl-card__head"><h2 class="h3" id="new-h">Proposed</h2><span class="small muted">Hover a button to see its name</span></div>
+    <div class="field">
+      <span class="label" id="rte-label">Text</span>
+      <div class="rte" role="group" aria-labelledby="rte-label">
+        <div class="rte__bar" role="toolbar" aria-label="Formatting">
+          <select class="rte__format" aria-label="Paragraph style"><option>Paragraph</option><option>Heading 3</option><option>Heading 4</option><option>Quote</option></select>
+          <span class="rte__sep" aria-hidden="true"></span>
+          <button type="button" class="rte__btn" title="Bold" aria-label="Bold" aria-pressed="true"><strong>B</strong></button>
+          <button type="button" class="rte__btn" title="Italic" aria-label="Italic" aria-pressed="false"><em class="rte__i">I</em></button>
+          <span class="rte__sep" aria-hidden="true"></span>
+          <button type="button" class="rte__btn" title="Bulleted list" aria-label="Bulleted list" aria-pressed="false"><svg class="icon"><use href="#t-ul"></use></svg></button>
+          <button type="button" class="rte__btn" title="Numbered list" aria-label="Numbered list" aria-pressed="false"><svg class="icon"><use href="#t-ol"></use></svg></button>
+          <button type="button" class="rte__btn" title="Indent" aria-label="Indent" disabled><svg class="icon"><use href="#t-indent"></use></svg></button>
+          <button type="button" class="rte__btn" title="Outdent" aria-label="Outdent" disabled><svg class="icon"><use href="#t-outdent"></use></svg></button>
+          <span class="rte__sep" aria-hidden="true"></span>
+          <button type="button" class="rte__btn" title="Link" aria-label="Link"><svg class="icon"><use href="#t-link"></use></svg></button>
+          <button type="button" class="rte__btn" title="Unlink" aria-label="Unlink"><svg class="icon"><use href="#t-unlink"></use></svg></button>
+          <span class="rte__sep" aria-hidden="true"></span>
+          <button type="button" class="rte__btn" title="Table" aria-label="Table"><svg class="icon"><use href="#t-table"></use></svg></button>
+          <span class="rte__table" data-when="cursor:table" hidden>
+            <button type="button" class="rte__btn rte__btn--word" title="Add table row" aria-label="Add table row">Row +</button>
+            <button type="button" class="rte__btn rte__btn--word" title="Remove table row" aria-label="Remove table row">Row −</button>
+            <button type="button" class="rte__btn rte__btn--word" title="Add table column" aria-label="Add table column">Col +</button>
+            <button type="button" class="rte__btn rte__btn--word" title="Remove table column" aria-label="Remove table column">Col −</button>
+          </span>
+          <button type="button" class="rte__btn" title="Image" aria-label="Image"><svg class="icon"><use href="#t-image"></use></svg></button>
+          <span class="rte__sep" aria-hidden="true"></span>
+          <button type="button" class="rte__btn" title="Clear formatting" aria-label="Clear formatting"><svg class="icon"><use href="#t-clear"></use></svg></button>
+        </div>
+        <div class="rte__text" contenteditable="true">
+          <p><strong>Goods only earn money for a trader</strong> when they reach the buyer on time, in good condition and at a fair cost. Logistics is the work that makes that happen.</p>
+          <table data-when="cursor:table" hidden><thead><tr><th>Charge</th><th>Who pays</th></tr></thead><tbody><tr><td>Demurrage</td><td>Importer</td></tr><tr><td>Port handling</td><td>Importer</td></tr></tbody></table>
+          <ul><li>Lower storage and demurrage charges</li><li>Fewer delays at the border</li></ul>
+        </div>
+      </div>
+    </div>
+    <ul class="small muted rte-notes">
+      <li>One bar on the top edge of the text box. Buttons have no border; they light up when hovered or switched on (Bold is on here).</li>
+      <li>Thin dividers group them: style · Bold, Italic · lists and indents · links · table and image · clear formatting.</li>
+      <li>Row +, Row −, Col + and Col − appear only while the cursor is inside a table. Use the Prototype panel to switch.</li>
+      <li>On a phone the bar keeps its groups and wraps onto a second line when it must.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Cursor:
+      <button type="button" data-demo-set="cursor:text">In text</button>
+      <button type="button" data-demo-set="cursor:table">In a table</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

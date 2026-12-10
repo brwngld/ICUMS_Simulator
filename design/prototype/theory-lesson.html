@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meaning, Purpose, and Scope of Logistics · Theory builder · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-state="todo">
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html">Student progress</a>
+    <a class="nav-link" href="#">Students</a>
+    <a class="nav-link" href="theory-builder.html" aria-current="page">Theory builder</a>
+    <a class="nav-link" href="#">Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#">Reference Library</a>
+    <a class="nav-link" href="simulator-portal.html">Open simulator</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Theory builder</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page tb">
+      <a class="tb-back" href="theory-course.html">← Customs Training</a>
+
+      <header class="tb-head">
+        <div>
+          <p class="eyebrow eyebrow--brand">Lesson 1 · Module 1: Introduction to Logistics</p>
+          <h1 class="h1">Meaning, Purpose, and Scope of Logistics</h1>
+        </div>
+        <div class="tb-actions"><a class="btn btn--secondary" href="#">Preview as learner</a></div>
+      </header>
+
+      <div class="tl-editor">
+        <div class="tl-main">
+
+          <!-- Lesson -->
+          <section class="card tl-card" aria-labelledby="tl-lesson-h">
+            <h2 class="h3" id="tl-lesson-h">Lesson</h2>
+            <div class="field">
+              <label class="label" for="tl-title">Lesson title</label>
+              <input class="input" id="tl-title" value="Meaning, Purpose, and Scope of Logistics">
+            </div>
+            <div class="field">
+              <label class="label" for="tl-summary">Short summary</label>
+              <textarea class="textarea" id="tl-summary" rows="2">What logistics is, why it matters to traders and customs, and how far its work reaches.</textarea>
+              <span class="small muted">Shown at the top of the lesson.</span>
+            </div>
+          </section>
+
+          <!-- Objectives -->
+          <section class="card tl-card" aria-labelledby="tl-obj-h">
+            <div class="tl-card__head"><h2 class="h3" id="tl-obj-h">What learners will learn <span class="tl-opt">(optional)</span></h2><span class="pill pill--neutral">3 objectives</span></div>
+            <p class="small muted tl-help">One clear outcome per row. Shown at the top of the lesson.</p>
+            <ol class="tl-rows">
+              <li class="tl-row"><span class="tl-num">1</span><input class="input" aria-label="Objective 1" value="Explain what logistics means in international trade."><button type="button" class="icon-btn" aria-label="Remove objective 1"><svg class="icon"><use href="#i-x"></use></svg></button></li>
+              <li class="tl-row"><span class="tl-num">2</span><input class="input" aria-label="Objective 2" value="Describe the purpose of logistics for traders and customs."><button type="button" class="icon-btn" aria-label="Remove objective 2"><svg class="icon"><use href="#i-x"></use></svg></button></li>
+              <li class="tl-row"><span class="tl-num">3</span><input class="input" aria-label="Objective 3" value="Identify the activities that fall within its scope."><button type="button" class="icon-btn" aria-label="Remove objective 3"><svg class="icon"><use href="#i-x"></use></svg></button></li>
+            </ol>
+            <div><button type="button" class="btn btn--quiet tl-add">+ Add an objective</button></div>
+          </section>
+
+          <!-- Key terms -->
+          <section class="card tl-card" aria-labelledby="tl-terms-h">
+            <div class="tl-card__head"><h2 class="h3" id="tl-terms-h">Key terms <span class="tl-opt">(optional)</span></h2><span class="pill pill--neutral">3 terms</span></div>
+            <p class="small muted tl-help">A term and what it means. Learners see them beside the reading.</p>
+            <ol class="tl-rows">
+              <li class="tl-row tl-row--term"><span class="tl-num">1</span><input class="input" aria-label="Term 1" value="Logistics"><input class="input" aria-label="Definition 1" value="Planning and moving goods from where they are made to where they are used."><button type="button" class="icon-btn" aria-label="Remove term 1"><svg class="icon"><use href="#i-x"></use></svg></button></li>
+              <li class="tl-row tl-row--term"><span class="tl-num">2</span><input class="input" aria-label="Term 2" value="Consignee"><input class="input" aria-label="Definition 2" value="The person or company the goods are sent to."><button type="button" class="icon-btn" aria-label="Remove term 2"><svg class="icon"><use href="#i-x"></use></svg></button></li>
+              <li class="tl-row tl-row--term"><span class="tl-num">3</span><input class="input" aria-label="Term 3" value="Lead time"><input class="input" aria-label="Definition 3" value="The time between placing an order and receiving the goods."><button type="button" class="icon-btn" aria-label="Remove term 3"><svg class="icon"><use href="#i-x"></use></svg></button></li>
+            </ol>
+            <div><button type="button" class="btn btn--quiet tl-add">+ Add a key term</button></div>
+          </section>
+
+          <!-- Sections -->
+          <section class="card tl-card" aria-labelledby="tl-sec-h">
+            <div class="tl-card__head"><h2 class="h3" id="tl-sec-h">Sections</h2><span class="pill pill--neutral">4 sections</span></div>
+            <p class="small muted tl-help">Learners read the sections in this order. Open one to write it.</p>
+
+            <div class="tl-sections">
+              <details class="tl-section">
+                <summary>
+                  <span class="tl-num tl-num--brand">1</span>
+                  <span class="tl-section__body"><strong>What logistics means</strong><span class="small muted">Key concept · 210 words</span></span>
+                  <span class="tb-check" title="Written"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Written</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tl-section__inner"><p class="small muted">Folded. Open a section to edit its heading and text.</p></div>
+              </details>
+
+              <details class="tl-section" open>
+                <summary>
+                  <span class="tl-num tl-num--brand">2</span>
+                  <span class="tl-section__body"><strong>Why logistics matters</strong><span class="small muted">Key concept · 164 words</span></span>
+                  <span class="tb-check" title="Written"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Written</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tl-section__inner">
+                  <div class="tl-section__tools">
+                    <span class="pill pill--neutral">Key concept</span>
+                    <details class="tb-menu">
+                      <summary class="icon-btn" aria-label="More for section 2">⋯</summary>
+                      <div class="menu">
+                        <button type="button" class="menu__item">Move up</button>
+                        <button type="button" class="menu__item">Move down</button>
+                        <div class="menu__sep"></div>
+                        <button type="button" class="menu__item menu__item--danger">Remove section</button>
+                      </div>
+                    </details>
+                  </div>
+                  <div class="field">
+                    <label class="label" for="tl-s2-head">Heading</label>
+                    <input class="input" id="tl-s2-head" value="Why logistics matters">
+                  </div>
+                  <div class="field">
+                    <span class="label" id="tl-s2-text">Text</span>
+                    <div class="tl-rte" role="group" aria-labelledby="tl-s2-text">
+                      <div class="tl-rte__bar" aria-label="Formatting">
+                        <button type="button" aria-label="Bold"><strong>B</strong></button>
+                        <button type="button" aria-label="Italic"><em>I</em></button>
+                        <button type="button" aria-label="Sub-heading">H</button>
+                        <button type="button" aria-label="Bulleted list"><svg class="icon icon--sm"><use href="#i-list"></use></svg></button>
+                        <button type="button" aria-label="Link">Link</button>
+                        <button type="button" aria-label="Picture">Picture</button>
+                      </div>
+                      <div class="tl-rte__text" contenteditable="true">
+                        <p>Goods only earn money for a trader when they reach the buyer on time, in good condition and at a fair cost. Logistics is the work that makes that happen.</p>
+                        <p>For customs, good logistics means documents arrive before the cargo, so declarations can be checked and duties paid without holding goods at the port.</p>
+                        <ul><li>Lower storage and demurrage charges</li><li>Fewer delays at the border</li><li>Better planning for buyers</li></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-section">
+                <summary>
+                  <span class="tl-num tl-num--brand">3</span>
+                  <span class="tl-section__body"><strong>A shipment from Tema to Kumasi</strong><span class="small muted">Worked example · <span data-when="state:todo">no text yet</span><span data-when="state:ready" hidden>142 words</span></span></span>
+                  <span class="tb-todo" data-when="state:todo">Write it</span>
+                  <span class="tb-check" title="Written" data-when="state:ready" hidden><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Written</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tl-section__inner"><p class="small muted">Folded. Open a section to edit its heading and text.</p></div>
+              </details>
+
+              <details class="tl-section">
+                <summary>
+                  <span class="tl-num tl-num--brand">4</span>
+                  <span class="tl-section__body"><strong>Where logistics stops and customs begins</strong><span class="small muted">Important note · 58 words</span></span>
+                  <span class="tb-check" title="Written"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Written</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tl-section__inner"><p class="small muted">Folded. Open a section to edit its heading and text.</p></div>
+              </details>
+            </div>
+
+            <details class="tb-menu tl-add-menu">
+              <summary class="btn btn--secondary">+ Add a section</summary>
+              <div class="menu">
+                <button type="button" class="menu__item tl-kind"><span class="tl-kind__name">Key concept</span><span class="tl-kind__help">Explains one idea.</span></button>
+                <button type="button" class="menu__item tl-kind"><span class="tl-kind__name">Worked example</span><span class="tl-kind__help">Walks through a real case step by step.</span></button>
+                <button type="button" class="menu__item tl-kind"><span class="tl-kind__name">Important note</span><span class="tl-kind__help">A warning or rule learners must not miss.</span></button>
+              </div>
+            </details>
+          </section>
+
+          <!-- Practice questions -->
+          <section class="card tl-card" aria-labelledby="tl-q-h">
+            <div class="tl-card__head"><h2 class="h3" id="tl-q-h">Practice questions</h2><span class="pill pill--neutral"><span data-when="state:todo">None yet</span><span data-when="state:ready" hidden>1 question</span></span></div>
+            <p class="small muted tl-help">Learners answer these as they read. Add at least one.</p>
+
+            <p class="tl-empty" data-when="state:todo">No practice questions yet. The lesson needs at least one before it can be published.</p>
+
+            <article class="tl-question" data-when="state:ready" hidden>
+              <div class="tl-question__head"><strong class="small">Question 1</strong>
+                <details class="tb-menu">
+                  <summary class="icon-btn" aria-label="More for question 1">⋯</summary>
+                  <div class="menu">
+                    <button type="button" class="menu__item">Move up</button>
+                    <button type="button" class="menu__item">Move down</button>
+                    <div class="menu__sep"></div>
+                    <button type="button" class="menu__item menu__item--danger">Remove question</button>
+                  </div>
+                </details>
+              </div>
+              <div class="field">
+                <label class="label" for="tl-q1">Question</label>
+                <textarea class="textarea" id="tl-q1" rows="2">Which of these is the main purpose of logistics?</textarea>
+              </div>
+              <fieldset class="tl-options">
+                <legend class="label">Answers · tick the correct one</legend>
+                <div class="tl-option"><input type="radio" name="q1" aria-label="Answer 1 is correct"><input class="input" aria-label="Answer 1" value="To collect import duty"></div>
+                <div class="tl-option"><input type="radio" name="q1" checked aria-label="Answer 2 is correct"><input class="input" aria-label="Answer 2" value="To get goods to the buyer on time, safely and at a fair cost"></div>
+                <div class="tl-option"><input type="radio" name="q1" aria-label="Answer 3 is correct"><input class="input" aria-label="Answer 3" value="To classify goods under the tariff"></div>
+                <div class="tl-option"><input type="radio" name="q1" aria-label="Answer 4 is correct"><input class="input" aria-label="Answer 4" placeholder="Answer 4 (optional)"></div>
+              </fieldset>
+              <div class="field">
+                <label class="label" for="tl-q1-why">Explanation</label>
+                <textarea class="textarea" id="tl-q1-why" rows="2">Duty and classification are customs work. Logistics is about moving the goods well.</textarea>
+                <span class="small muted">Shown after the learner answers.</span>
+              </div>
+            </article>
+
+            <div><button type="button" class="btn btn--secondary">+ Add a question</button></div>
+          </section>
+        </div>
+
+        <!-- Checklist -->
+        <aside class="tl-aside">
+          <section class="card tl-card" aria-labelledby="tl-check-h">
+            <h2 class="h3" id="tl-check-h">Lesson checklist</h2>
+            <ul class="tl-checklist">
+              <li><span class="tb-check" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>Summary</strong><small>Written</small></span></li>
+              <li><span class="tb-check" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>What learners will learn</strong><small>3 objectives</small></span></li>
+              <li><span class="tb-check" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>Key terms</strong><small>3 terms</small></span></li>
+              <li data-when="state:todo"><span class="tl-dot" aria-hidden="true"></span><span><strong>Sections</strong><small>Section 3 has no text yet</small></span></li>
+              <li data-when="state:ready" hidden><span class="tb-check" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>Sections</strong><small>4 sections, all written</small></span></li>
+              <li data-when="state:todo"><span class="tl-dot" aria-hidden="true"></span><span><strong>Practice questions</strong><small>Add at least one</small></span></li>
+              <li data-when="state:ready" hidden><span class="tb-check" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-check"></use></svg></span><span><strong>Practice questions</strong><small>1 question</small></span></li>
+            </ul>
+            <p class="small tl-next" data-when="state:todo">Write section 3, “A shipment from Tema to Kumasi”.</p>
+            <p class="small tl-ready" data-when="state:ready" hidden>This lesson is ready.</p>
+            <button type="button" class="btn btn--primary">Save lesson</button>
+            <a class="btn btn--quiet" href="theory-course.html">Back to the course</a>
+            <div class="tl-steps-nav">
+              <span class="small muted">Lesson 1 of 4 in this module</span>
+              <div class="tl-steps-nav__links"><span class="btn btn--quiet is-disabled" aria-disabled="true">← Previous</span><a class="btn btn--quiet" href="#">Next lesson →</a></div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Lesson:
+      <button type="button" data-demo-set="state:todo">Needs work</button>
+      <button type="button" data-demo-set="state:ready">Ready</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

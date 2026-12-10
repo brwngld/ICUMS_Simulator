@@ -217,12 +217,12 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
         "summary": "Edited summary",
         "form-TOTAL_FORMS": "1", "form-INITIAL_FORMS": "1", "form-MIN_NUM_FORMS": "0", "form-MAX_NUM_FORMS": "1000",
         "form-0-id": str(block.pk), "form-0-heading": "Edited heading", "form-0-body": "Edited body",
-        "prompt": "Edited check?",
-        "explanation": "Edited explanation",
-        "correct_option": str(options[0].pk),
+        "q0-prompt": "Edited check?",
+        "q0-explanation": "Edited explanation",
+        "q0-correct_option": str(options[0].pk),
     }
     for index, option in enumerate(options, start=1):
-        edit_payload[f"option_{index}"] = f"Edited answer {index}"
+        edit_payload[f"q0-option_{index}"] = f"Edited answer {index}"
     response = client.post(edit_url, edit_payload)
     assert response.status_code == 302, "lesson edit should save and redirect"
     lesson_one.refresh_from_db(); block.refresh_from_db(); check.refresh_from_db()

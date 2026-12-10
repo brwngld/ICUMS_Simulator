@@ -133,3 +133,51 @@ def test_delete_retired_courses_command_needs_delete_and_a_retired_course(db, dr
     assert not ProgrammeVersion.objects.filter(pk=version.pk).exists()
     assert not Enrolment.objects.filter(student=learner).exists()
     assert User.objects.filter(pk=learner.pk).exists()
+
+
+def test_lesson_editor_checklist_names_the_next_thing_to_do(client, draft):
+    version, _course_obj, module = draft
+    lesson = module.lessons.first()
+    client.force_login(_instructor(None, "tl-check"))
+    html = client.get(reverse("lesson-edit", args=[lesson.pk])).content.decode()
+    assert "Lesson 1 · Module 1: Module 1" in html
+    assert "Key concept · 3 words" in html
+    assert "Add a practice question." in html  # the section is written, no question yet
+    _assessment(version, module, 1)  # adds a practice question to the lesson
+    lesson.blocks.create(heading="Worked case", body="", kind="example", order=2)
+    html = client.get(reverse("lesson-edit", args=[lesson.pk])).content.decode()
+    assert "Write section 2, “Worked case”." in html
+    assert "Section 2 has no text yet" in html
+    lesson.blocks.filter(heading="Worked case").update(body="<p>Now written.</p>")
+    html = client.get(reverse("lesson-edit", args=[lesson.pk])).content.decode()
+    assert "Write the short summary." in html
+    Lesson.objects.filter(pk=lesson.pk).update(summary="A short summary.")
+    html = client.get(reverse("lesson-edit", args=[lesson.pk])).content.decode()
+    assert "This lesson is ready." in html
+
+
+def test_lesson_editor_links_the_lessons_of_its_module(client, draft):
+    _version, _course_obj, module = draft
+    first = module.lessons.first()
+    second = Lesson.objects.create(module=module, slug="lesson-1b", title="Second lesson", order=2)
+    client.force_login(_instructor(None, "tl-nav"))
+    html = client.get(reverse("lesson-edit", args=[first.pk])).content.decode()
+    assert "Lesson 1 of 2 in this module" in html
+    assert reverse("lesson-edit", args=[second.pk]) in html
+    html = client.get(reverse("lesson-edit", args=[second.pk])).content.decode()
+    assert "Lesson 2 of 2 in this module" in html
+    assert reverse("lesson-edit", args=[first.pk]) in html
+
+
+def test_new_section_opens_and_questions_move(client, draft):
+    version, _course_obj, module = draft
+    lesson = module.lessons.first()
+    _assessment(version, module, 1)
+    _assessment(version, module, 2)  # a second practice question on the same lesson
+    client.force_login(_instructor(None, "tl-move"))
+    response = client.post(reverse("lesson-section-add", args=[lesson.pk]), {"kind": "notice"})
+    block = lesson.blocks.order_by("-order").first()
+    assert response["Location"].endswith(f"?tab=sections&open={block.pk}")
+    first, second = lesson.knowledge_checks.order_by("order", "id")
+    client.post(reverse("lesson-practice-move", args=[lesson.pk, second.pk]), {"direction": "up"})
+    assert list(lesson.knowledge_checks.order_by("order").values_list("pk", flat=True)) == [second.pk, first.pk]

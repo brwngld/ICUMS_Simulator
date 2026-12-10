@@ -42,6 +42,7 @@ urlpatterns = [
     path("lessons/<uuid:lesson_id>/practice/add/", views.lesson_practice_add, name="lesson-practice-add"),
     path("lessons/<uuid:lesson_id>/practice/<uuid:check_id>/edit/", views.lesson_practice_edit, name="lesson-practice-edit"),
     path("lessons/<uuid:lesson_id>/practice/<uuid:check_id>/delete/", views.lesson_practice_delete, name="lesson-practice-delete"),
+    path("lessons/<uuid:lesson_id>/practice/<uuid:check_id>/move/", views.lesson_practice_move, name="lesson-practice-move"),
     path("lessons/<uuid:lesson_id>/preview/", views.lesson_preview, name="lesson-preview"),
     path("assessments-mgmt/<uuid:assessment_id>/edit/", views.assessment_edit, name="assessment-edit"),
     path("assessments-mgmt/<uuid:assessment_id>/preview/", views.assessment_preview, name="assessment-preview"),

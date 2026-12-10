@@ -1638,15 +1638,24 @@ def _annotate_section_numbers(block_formset):
 
 @login_required
 def lesson_edit(request, lesson_id):
+    """The theory lesson editor (approved 2026-12-10, design/prototype/theory-lesson.html).
+
+    One page and one Save: the lesson's details, every section and every
+    practice question post together. Adding, moving and removing sections or
+    questions post their own small forms.
+    """
     _require_instructor(request.user)
-    lesson = get_object_or_404(Lesson.objects.select_related("module__programme_version"), pk=lesson_id, module__programme_version__status="draft")
-    lesson_form = LessonEditForm(request.POST or None, initial={"title": lesson.title, "summary": lesson.summary, "objectives": lesson.objectives, "key_terms": lesson.key_terms})
-    block_formset = BlockFormSet(request.POST or None, queryset=lesson.blocks.order_by("order"))
-    _annotate_section_numbers(block_formset)
+    lesson = get_object_or_404(
+        Lesson.objects.select_related("module__programme_version__programme"),
+        pk=lesson_id,
+        module__programme_version__status="draft",
+    )
+    data = request.POST or None
+    lesson_form = LessonEditForm(data, label_suffix="", initial={"title": lesson.title, "summary": lesson.summary, "objectives": lesson.objectives, "key_terms": lesson.key_terms})
+    block_formset = BlockFormSet(data, queryset=lesson.blocks.order_by("order", "id"), form_kwargs={"label_suffix": ""})
     checks = list(lesson.knowledge_checks.select_related("question_version").order_by("order", "id"))
-    check = checks[0] if checks else None
-    check_form = LessonCheckEditForm(check.question_version, request.POST or None) if check else None
-    if request.method == "POST" and lesson_form.is_valid() and block_formset.is_valid() and (check_form is None or check_form.is_valid()):
+    check_forms = [LessonCheckEditForm(check.question_version, data, prefix=f"q{index}", label_suffix="") for index, check in enumerate(checks)]
+    if request.method == "POST" and lesson_form.is_valid() and block_formset.is_valid() and all(form.is_valid() for form in check_forms):
         lesson.title = lesson_form.cleaned_data["title"]
         lesson.summary = lesson_form.cleaned_data["summary"]
         lesson.objectives = lesson_form.cleaned_data["objectives"]
@@ -1654,27 +1663,77 @@ def lesson_edit(request, lesson_id):
         lesson.save(update_fields=("title", "summary", "objectives", "key_terms"))
         block_formset.save()
         prune_rich_text_images(lesson)
-        if check_form:
-            check_form.save()
-        messages.success(request, "Lesson updated.")
-        active_tab = request.POST.get("active_tab", "details")
-        if active_tab not in {"details", "sections", "practice", "review"}:
-            active_tab = "details"
-        return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?tab={active_tab}')
-    return render_student_page(
-        request,
-        "instructor_portal/lesson_edit.html",
-        {
-            "lesson": lesson,
-            "lesson_form": lesson_form,
-            "block_formset": block_formset,
-            "check_form": check_form,
-            "checks": checks,
-            "block_count": lesson.blocks.count(),
-            "objective_count": len([line for line in (lesson_form["objectives"].value() or "").splitlines() if line.strip()]),
-            "key_term_count": len([line for line in (lesson_form["key_terms"].value() or "").splitlines() if line.strip()]),
-        },
-    )
+        for form in check_forms:
+            form.save()
+        messages.success(request, "Lesson saved.")
+        return redirect("lesson-edit", lesson_id=lesson.pk)
+    return render_student_page(request, "instructor_portal/lesson_edit.html", _lesson_editor_context(lesson, lesson_form, block_formset, checks, check_forms))
+
+
+def _lesson_editor_context(lesson, lesson_form, block_formset, checks, check_forms):
+    """Sections, questions, the checklist and the lesson's place in its module."""
+    kinds = {ContentBlock.Kind.TEXT: "Key concept", ContentBlock.Kind.EXAMPLE: "Worked example", ContentBlock.Kind.NOTICE: "Important note"}
+    sections = []
+    for number, form in enumerate(block_formset, start=1):
+        block = form.instance
+        words = count_words(block.body or "")
+        sections.append({
+            "form": form,
+            "block": block,
+            "number": number,
+            "kind": kinds.get(block.kind, "Section"),
+            "words": words,
+            "written": bool(plain_text(block.body or "")),
+            "first": number == 1,
+            "last": number == len(block_formset),
+        })
+    questions = [{"check": check, "form": form, "number": number, "first": number == 1, "last": number == len(checks)}
+                 for number, (check, form) in enumerate(zip(checks, check_forms), start=1)]
+
+    objectives = [line for line in (lesson_form["objectives"].value() or "").splitlines() if line.strip()]
+    key_terms = [line for line in (lesson_form["key_terms"].value() or "").splitlines() if line.strip()]
+    unwritten = next((section for section in sections if not section["written"]), None)
+    question_issues = [issue for issue in _lesson_issues(lesson) if "knowledge check" in issue]
+    if not sections:
+        next_step = "Add the first section."
+    elif unwritten:
+        next_step = f'Write section {unwritten["number"]}, “{unwritten["block"].heading}”.'
+    elif not checks:
+        next_step = "Add a practice question."
+    elif question_issues:
+        next_step = question_issues[0].replace("knowledge check", "practice question")
+    elif not (lesson_form["summary"].value() or "").strip():
+        next_step = "Write the short summary."
+    else:
+        next_step = ""
+
+    version = lesson.module.programme_version
+    module_ids = list(version.modules.order_by("order", "title").values_list("pk", flat=True))
+    siblings = list(lesson.module.lessons.order_by("order", "title").values_list("pk", flat=True))
+    position = siblings.index(lesson.pk)
+    return {
+        "lesson": lesson,
+        "version": version,
+        "lesson_form": lesson_form,
+        "block_formset": block_formset,
+        "sections": sections,
+        "questions": questions,
+        "objective_count": len(objectives),
+        "key_term_count": len(key_terms),
+        "unwritten": unwritten,
+        "question_issue": question_issues[0].replace("knowledge check", "practice question") if question_issues else "",
+        "next_step": next_step,
+        "module_number": module_ids.index(lesson.module_id) + 1,
+        "lesson_number": position + 1,
+        "lesson_total": len(siblings),
+        "previous_lesson": siblings[position - 1] if position else None,
+        "next_lesson": siblings[position + 1] if position + 1 < len(siblings) else None,
+        "section_kinds": [
+            (ContentBlock.Kind.TEXT, "Key concept", "Explains one idea."),
+            (ContentBlock.Kind.EXAMPLE, "Worked example", "Walks through a real case step by step."),
+            (ContentBlock.Kind.NOTICE, "Important note", "A warning or rule learners must not miss."),
+        ],
+    }
 
 
 def _draft_lesson(lesson_id):
@@ -1700,9 +1759,9 @@ def lesson_section_add(request, lesson_id):
         messages.error(request, "Choose a valid lesson section type.")
         return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?tab=sections')
     next_order = (lesson.blocks.aggregate(value=Max("order"))["value"] or 0) + 1
-    ContentBlock.objects.create(lesson=lesson, kind=kind, heading=headings[kind], body="", order=next_order)
+    block = ContentBlock.objects.create(lesson=lesson, kind=kind, heading=headings[kind], body="", order=next_order)
     messages.success(request, "Lesson section added.")
-    return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?tab=sections')
+    return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?tab=sections&open={block.pk}')
 
 
 @login_required
@@ -1863,6 +1922,26 @@ def lesson_practice_delete(request, lesson_id, check_id):
     check = get_object_or_404(LessonCheck, pk=check_id, lesson=lesson)
     check.delete()
     messages.success(request, "Practice question removed.")
+    return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?tab=practice')
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def lesson_practice_move(request, lesson_id, check_id):
+    """Swap a practice question with its neighbour (2026-12-10 lesson editor)."""
+    _require_instructor(request.user)
+    lesson = _draft_lesson(lesson_id)
+    get_object_or_404(LessonCheck, pk=check_id, lesson=lesson)
+    checks = list(lesson.knowledge_checks.select_for_update().order_by("order", "id"))
+    index = next(i for i, item in enumerate(checks) if item.pk == check_id)
+    other = index + (-1 if request.POST.get("direction") == "up" else 1)
+    if 0 <= other < len(checks):
+        checks[index], checks[other] = checks[other], checks[index]
+        for order, item in enumerate(checks, start=1):
+            if item.order != order:
+                item.order = order
+                item.save(update_fields=("order",))
     return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?tab=practice')
 
 
