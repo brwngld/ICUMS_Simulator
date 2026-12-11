@@ -509,6 +509,25 @@ def course_overview(request, course_code):
     )
 
 
+QUIZ_WELL_DONE = 70  # percent; the lesson quiz's "well done" mark (2026-12-11)
+
+
+def _quiz_summary(checks, latest):
+    """The lesson quiz result shown on its last question: once every question
+    has an answer, the score and the questions still missed."""
+    if len(latest) < len(checks):
+        return None
+    correct = sum(1 for check in checks if latest.get(check.pk))
+    percent = round(100 * correct / len(checks))
+    return {
+        "correct": correct,
+        "total": len(checks),
+        "percent": percent,
+        "well_done": percent >= QUIZ_WELL_DONE,
+        "missed": [check for check in checks if not latest.get(check.pk)],
+    }
+
+
 @login_required
 @require_http_methods(["GET", "POST"])
 def lesson_detail(request, module_code, lesson_slug, section=None, part=None):
@@ -571,17 +590,16 @@ def lesson_detail(request, module_code, lesson_slug, section=None, part=None):
 
     step_slug = sections[current_index]["slug"]
     step_blocks = {"concepts": concept_blocks, "example": example_blocks, "note": notice_blocks, "practice": checks}.get(step_slug, [])
-    # A practice question counts as passed once any attempt is correct; the
-    # attempts themselves are kept, and none of them carries a score.
-    answered_correctly = set(
-        LessonCheckResponse.objects.filter(enrolment=enrolment, lesson_check__in=checks, is_correct=True).values_list("lesson_check_id", flat=True)
-    )
-    # A finished lesson is never locked again, even when the author adds a
-    # question afterwards - the learner keeps free rein over their revision.
-    practice_sequential = step_slug == "practice" and not progress.completed_at
-    practice_ready = not practice_sequential or not checks or all(check.pk in answered_correctly for check in checks)
-    # The furthest question a learner may stand on is the first unanswered one.
-    practice_ceiling = next((index + 1 for index, check in enumerate(checks) if check.pk not in answered_correctly), len(checks))
+    # The lesson quiz is feedback only (course builder plan, 2026-12-11): it is
+    # untimed, never counts and never blocks the next lesson. Each question's
+    # latest answer is what the learner's quiz score shows.
+    latest = {}
+    for response in LessonCheckResponse.objects.filter(enrolment=enrolment, lesson_check__in=checks).order_by("attempt_number"):
+        latest[response.lesson_check_id] = response.is_correct
+    answered_correctly = {check_id for check_id, correct in latest.items() if correct}
+    practice_sequential = False
+    practice_ready = True
+    practice_ceiling = len(checks)
     # Only the unfinished section being worked through remembers a part; any
     # other section starts again at its first block.
     resume_part = progress.last_part if not progress.completed_at and current_index == progress.last_position else 1
@@ -619,12 +637,6 @@ def lesson_detail(request, module_code, lesson_slug, section=None, part=None):
             # The learner stays on the question they answered so the feedback
             # sits next to it.
             return redirect((part_url("practice", checks.index(check) + 1) if len(checks) > 1 else section_url("practice")) + "#feedback")
-        if step_slug == "practice" and not practice_ready:
-            # Practice is formative and unscored, but compulsory: the lesson
-            # closes only once every question has been answered correctly.
-            pending = next(check for check in checks if check.pk not in answered_correctly)
-            messages.error(request, "Answer every question correctly before you finish this lesson.")
-            return redirect((part_url("practice", checks.index(pending) + 1) if len(checks) > 1 else section_url("practice")) + "#feedback")
         if parts["paged"] and parts["index"] < parts["total"]:
             # A part is one block of a section, so continuing it reads the next
             # block instead of finishing the section.
@@ -699,6 +711,7 @@ def lesson_detail(request, module_code, lesson_slug, section=None, part=None):
             "part_locked": part_locked,
             "checks": checks,
             "checks_answered_correctly": len(answered_correctly),
+            "quiz": _quiz_summary(checks, latest) if step_slug == "practice" and checks and (not parts["paged"] or parts["index"] == parts["total"]) else None,
             "objectives": objectives,
             "key_terms": key_terms,
             "lessons_in_module": lessons_in_module,

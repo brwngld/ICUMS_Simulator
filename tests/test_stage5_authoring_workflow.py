@@ -357,13 +357,8 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
     assert checked.status_code == 302
     assert LessonCheckResponse.objects.filter(is_correct=False).exists()  # wrong answer recorded
 
-    # Practice is unscored but compulsory: the lesson stays open until every
-    # question has been answered correctly, however many attempts that takes.
-    for _ in range(6):
-        stuck = student_client.post(lesson_detail_url, {"action": "continue"})
-        assert "/theory/" in stuck.url
-    assert LessonProgress.objects.get(enrolment__student=student, lesson=lesson_one).completed_at is None
-
+    # The lesson quiz is feedback only (2026-12-11): a wrong answer never
+    # holds the lesson open.
     student_client.post(practice_url, {"action": "answer_check", "check_id": str(check.pk), "option": str(correct_option.pk)})
     for _ in range(6):
         completed = student_client.post(lesson_detail_url, {"action": "continue"})

@@ -940,6 +940,9 @@ body.hyb-resizing iframe { pointer-events: none; }
   .tb-menu:not([open]) .menu { display: none; }
   .tb-menu[open] .menu { display: flex; }
   .tb-final { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1.5px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
+  /* Lesson quiz result (course builder plan, 2026-12-11) */
+  .cd-quiz-result { border-left: 4px solid var(--warn); }
+  .cd-quiz-result--done { border-left-color: var(--success); }
   /* Level ladder (approved 2026-12-11, design/prototype/theory-ladder.html) */
   .lad { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
   .lad-rung { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }

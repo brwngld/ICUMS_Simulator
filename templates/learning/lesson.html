@@ -123,10 +123,23 @@ completion button on submit (data-completion-form).
                       {% endfor %}
                     </div>
                     <div><button class="btn btn--primary" type="submit">Check response</button></div>
-                    <p class="small muted">Practice questions do not affect your assessment score. Retry an answer until it is correct.</p>
+                    <p class="small muted">This quiz does not count towards your score. You can try an answer again.</p>
                   </form>
                 {% endfor %}
               </div>
+              {% if quiz and not preview_mode %}
+                <div class="cd-block stack cd-quiz-result{% if quiz.well_done %} cd-quiz-result--done{% endif %}" role="status">
+                  <h3 class="h3">{% if quiz.well_done %}Well done: {{ quiz.percent }}%{% else %}You scored {{ quiz.percent }}%{% endif %}</h3>
+                  <p class="small muted">{{ quiz.correct }} of {{ quiz.total }} correct.{% if not quiz.well_done %} Aim for 70%. Review the points below, then carry on: the quiz never stops you.{% endif %}</p>
+                  {% if quiz.missed %}
+                    <ul class="list-plain stack" style="gap:8px">
+                      {% for check in quiz.missed %}
+                        <li><details class="cd-module"><summary><strong style="flex:1">{{ check.question_version.prompt }}</strong></summary><p class="small" style="padding:12px 14px">{{ check.question_version.explanation }}</p></details></li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </div>
+              {% endif %}
             {% else %}
               <p class="muted">This lesson has no practice questions.</p>
             {% endif %}
