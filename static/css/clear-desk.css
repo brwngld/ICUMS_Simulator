@@ -571,6 +571,11 @@ img, svg { display: block; }
 .table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: var(--fs-14); }
 .table th { padding: 12px 16px; text-align: left; font-size: var(--fs-13); font-weight: 600; color: var(--muted); }
 .table td { padding: 14px 16px; border-top: 1px solid var(--line-soft); vertical-align: top; }
+/* Simulator tables are compact, like ICUMS's (2026-12-11): less padding and a
+   small button in a row (Clone, Amend, View, Select…). */
+.sim-shell .table th { padding: 8px 12px; }
+.sim-shell .table td { padding: 8px 12px; line-height: 1.35; vertical-align: middle; }
+.sim-shell .table td .btn { min-height: 30px; height: 30px; padding: 0 12px; font-size: var(--fs-13); }
 @media (max-width: 767px) { .table-wrap--cards-on-phone { display: none; } }
 .student-cards { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 768px) { .student-cards { display: none; } }
