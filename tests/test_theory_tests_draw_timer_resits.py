@@ -199,6 +199,8 @@ def test_final_exam_resit_request_notifies_the_enrolling_instructor_who_allows_i
     instructor = Client_for(course["instructor"])
     page = instructor.get(reverse("resit-requests")).content.decode()
     assert "Kofi Mensah" in page and "Allow a resit" in page
+    # The instructor sidebar links the page and marks it current.
+    assert f'href="{reverse("resit-requests")}" aria-current="page"' in page
     instructor.post(reverse("resit-grant", args=[request_row.pk]))
     request_row.refresh_from_db()
     assert request_row.status == ResitRequest.Status.GRANTED and request_row.granted_by == course["instructor"]

@@ -424,6 +424,7 @@ def learner_sidebar(request):
         instructor = [
             {"title": "Instructor", "link": reverse("instructor-dashboard"), "icon": "grid"},
             {"title": "Students", "link": reverse("instructor-student-list"), "icon": "user"},
+            {"title": "Resit requests", "link": reverse("resit-requests"), "icon": "checksq"},
             {"title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
             {"title": "Theory & Practical builder", "link": reverse("hybrid-builder"), "icon": "layers"},
             {"title": "Reference Library", "link": reverse("hybrid-reference-library-page"), "icon": "book"},
@@ -447,12 +448,15 @@ def instructor_sidebar(request):
     path = request.path
     dashboard = reverse("instructor-dashboard")
     students = reverse("instructor-student-list")
+    resits = reverse("resit-requests")
     hybrid = reverse("hybrid-builder")
     library = reverse("hybrid-reference-library-page")
     if path == dashboard:
         current = "progress"
     elif path.startswith(students):
         current = "students"
+    elif path.startswith(resits):
+        current = "resits"
     elif path.startswith(library):
         current = "library"
     elif path.startswith(hybrid):
@@ -464,6 +468,8 @@ def instructor_sidebar(request):
         {"key": "theory", "title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
         {"key": "hybrid", "title": "Theory & Practical builder", "link": hybrid, "icon": "layers"},
         {"key": "students", "title": "Students", "link": students, "icon": "user"},
+        # Final-exam resit requests (course builder plan, 2026-12-11).
+        {"key": "resits", "title": "Resit requests", "link": resits, "icon": "checksq"},
         {"key": "library", "title": "Reference Library", "link": library, "icon": "book"},
         {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal"), "icon": "monitor"},
     ]
@@ -569,6 +575,7 @@ _BREADCRUMB_BUILDERS = {
         _crumb(ctx["enrolment"].student),
     ],
     "instructor-student-list": lambda ctx: [_instructor_crumb(), _crumb("Students")],
+    "resit-requests": lambda ctx: [_instructor_crumb(), _crumb("Resit requests")],
     "instructor-student-profile": lambda ctx: [
         _instructor_crumb(),
         _crumb("Students", "/instructor/students/"),
