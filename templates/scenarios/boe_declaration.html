@@ -125,7 +125,7 @@
               <div class="kv__label">Volume (m3)</div><div class="kv__field"><input id="bl-volume" class="input boe-num-input" value="{{ bl_values.volume }}"></div>
               <div class="kv__label">Country of Consignment *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="bl-consignment-country-code" class="input boe-code-box" aria-label="Country of consignment code"><button class="boe-lookup-btn" type="button" data-boe-lookup="country" data-code-field="bl-consignment-country-code" data-name-field="bl-consignment-country" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-consignment-country" readonly value="{{ bl_values.consignment_country }}" aria-label="Country of consignment name"></span></div>
               <div class="kv__label">Consignment Date</div><div class="kv__field"><input class="input boe-date-input" id="bl-consignment-date" type="date" value="{{ bl_values.consignment_date }}"></div>
-              <div class="kv__label">Container Indicator (G/F/L) *</div><div class="kv__field kv__field--left"><select class="select" id="bl-container-indicator" style="width:100%;"><option value="G, G Indicator" {% if bl_values.container_indicator == 'G, G Indicator' %}selected{% endif %}>G, G Indicator</option><option value="F, F Indicator" {% if bl_values.container_indicator == 'F, F Indicator' %}selected{% endif %}>F, F Indicator</option><option value="L, L Indicator" {% if bl_values.container_indicator == 'L, L Indicator' %}selected{% endif %}>L, L Indicator</option></select></div>
+              <div class="kv__label">Container Indicator (G/F/L) *</div><div class="kv__field kv__field--left"><select class="select" id="bl-container-indicator" style="width:100%;"><option value="">-- Select One --</option><option value="G, G Indicator" {% if bl_values.container_indicator == 'G, G Indicator' %}selected{% endif %}>G, G Indicator (Bulk, Vehicle, Loose Cargo)</option><option value="F, F Indicator" {% if bl_values.container_indicator == 'F, F Indicator' %}selected{% endif %}>F, F Indicator</option><option value="L, L Indicator" {% if bl_values.container_indicator == 'L, L Indicator' %}selected{% endif %}>L, L Indicator</option></select></div>
               <div class="kv__label">Risk Level</div><div class="kv__field"><span class="boe-text">{{ bl_values.risk_level }}</span><input type="hidden" id="bl-risk-level" value="{{ bl_values.risk_level }}"></div>
               <div class="kv__label">Marks and Numbers *</div><div class="kv__field kv__field--wide"><textarea class="textarea boe-marks" id="bl-marks-numbers" rows="8" style="width:100%;">{{ bl_values.marks_numbers }}</textarea></div>
             </div></div>
@@ -584,6 +584,7 @@
         delTd.style.textAlign = "right";
         delTd.append(del);
         tr.append(packingTd, numberTd, sizeTd, sealTd, delTd);
+        tr.addEventListener("change", updateContainerCounts);
         containerRows.querySelector(".container-empty")?.remove();
         containerRows.append(tr);
         updateContainerTotal();
@@ -595,6 +596,55 @@
         if (!count && !containerRows.querySelector(".container-empty")) {
           containerRows.innerHTML = '<tr class="container-empty"><td colspan="6" class="empty-row">No data found.</td></tr>';
         }
+        updateContainerCounts();
+      }
+      // Number Of Containers Status follows the Container / Chassis List: each
+      // vehicle counts as a car, each container by its size code (a first
+      // character of 1 or 2 is up to 20 feet, 3-9, L or M is 30 feet or more).
+      // With no sized row or vehicle in the list, typed numbers are kept.
+      function containerListCounts() {
+        const counts = { small: 0, large: 0, cars: 0, listed: 0 };
+        containerRows.querySelectorAll("tr:not(.container-empty)").forEach((tr) => {
+          const [packing, size] = [...tr.querySelectorAll("select")].map((el) => el.value);
+          if (packing === "V") { counts.cars += 1; counts.listed += 1; return; }
+          if (!size) return;
+          counts.listed += 1;
+          if (/^[12]/.test(size)) counts.small += 1;
+          else if (/^[3-9LM]/.test(size)) counts.large += 1;
+        });
+        return counts;
+      }
+      let countsFromList = false;
+      function updateContainerCounts() {
+        const counts = containerListCounts();
+        // Emptying the list clears numbers it had filled in; typed ones stay.
+        if (!counts.listed && !countsFromList) return;
+        countsFromList = Boolean(counts.listed);
+        document.querySelector("#bl-containers-20").value = String(counts.small);
+        document.querySelector("#bl-containers-30").value = String(counts.large);
+        document.querySelector("#bl-containers-cars").value = String(counts.cars);
+      }
+      // Container Indicator rules, checked before the BL/AWB tab is saved or left.
+      function containerIndicatorProblem() {
+        const indicator = (document.querySelector("#bl-container-indicator")?.value || "").charAt(0);
+        const category = (document.querySelector("#bl-container-category")?.value || "").charAt(0);
+        const number = (id) => Number(document.querySelector(id)?.value || 0) || 0;
+        const rows = [...containerRows.querySelectorAll("tr:not(.container-empty)")];
+        const packings = rows.map((tr) => tr.querySelector("select")?.value || "");
+        if (!indicator) return "Select the Container Indicator (G/F/L).";
+        if (indicator === "G") {
+          if (packings.some((p) => p && p !== "V" && p !== "L")) return "Container Indicator G is for bulk, vehicle and loose cargo: each row in the Container / Chassis List needs Packing Type V, Vehicle or L, Loose.";
+          if (category !== "B" && !packings.some((p) => p === "V" || p === "L")) return "Container Indicator G needs the vehicle or loose cargo in the Container / Chassis List: add a row with Packing Type V, Vehicle or L, Loose.";
+          return "";
+        }
+        if (number("#bl-containers-20") + number("#bl-containers-30") < 1) return `Container Indicator ${indicator} needs at least one container: add its container number and size in the Container / Chassis List, or enter the number under Up to 20 feet or 30 feet or more.`;
+        if (rows.some((tr) => (tr.querySelector(".container-number")?.value || "").trim() === "" && tr.querySelectorAll("select")[1]?.value)) return "Enter the Container No. / Chassis No. for each container in the list.";
+        return "";
+      }
+      function blTabReady() {
+        const problem = containerIndicatorProblem();
+        if (problem) { window.alert(problem); return false; }
+        return true;
       }
       document.querySelector("#container-add")?.addEventListener("click", () => addContainerRow());
       try {
@@ -747,6 +797,7 @@
       });
 
       document.querySelector("#save-bl-draft")?.addEventListener("click", async (event) => {
+        if (!blTabReady()) return;
         const button = event.currentTarget;
         button.disabled = true;
         try {
@@ -766,6 +817,7 @@
         }
       });
       document.querySelector("#go-invoice")?.addEventListener("click", () => {
+        if (!blTabReady()) return;
         document.querySelector('.boe-tab[data-boe-tab="invoice"]')?.click();
       });
 
