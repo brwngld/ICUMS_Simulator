@@ -453,3 +453,35 @@ def test_invoice_tab_saves_currency_and_typed_amounts(client):
     assert refused.status_code == 400
     refused = client.post(save_url, {"section": "invoice", "fields": {"fob_fcy": "lots"}}, content_type="application/json")
     assert refused.status_code == 400
+
+
+@pytest.mark.django_db
+def test_invoice_amounts_follow_the_delivery_term(client):
+    staff = User.objects.create_user(username="inv-term-user", email="inv-term-user@example.test", password="x", is_staff=True)
+    client.force_login(staff)
+    idf = _make_idf(staff, "KGHTESTUCR9900000111")
+    created = client.post(reverse("boe-create"), {
+        "reuse": "IDF", "idf_number": idf.application_no,
+        "regime": "40", "cpc": "40A00", "zone": "ECO",
+    }, content_type="application/json").json()
+    declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
+    save_url = reverse("boe-save-draft", args=(declaration.pk,))
+    amounts = {"currency": "USD", "fob_fcy": "1000", "freight_fcy": "100", "insurance_fcy": "10", "other_costs_fcy": "5", "invoice_fcy": "9999"}
+
+    # FOB opens FOB only: the other amounts are 0 and the total is the FOB.
+    client.post(save_url, {"section": "invoice", "fields": {**amounts, "delivery_term": "FOB"}}, content_type="application/json")
+    declaration.refresh_from_db()
+    data = declaration.form_data
+    assert (data["fob_fcy"], data["freight_fcy"], data["insurance_fcy"], data["other_costs_fcy"], data["boe_invoice_fcy"]) == ("1000.00", "0.00", "0.00", "0.00", "1000.00")
+
+    # CFR opens FOB and Freight.
+    client.post(save_url, {"section": "invoice", "fields": {**amounts, "delivery_term": "CFR"}}, content_type="application/json")
+    declaration.refresh_from_db()
+    data = declaration.form_data
+    assert (data["freight_fcy"], data["insurance_fcy"], data["boe_invoice_fcy"]) == ("100.00", "0.00", "1100.00")
+
+    # Any other term opens every amount, the typed total included.
+    client.post(save_url, {"section": "invoice", "fields": {**amounts, "delivery_term": "CIF"}}, content_type="application/json")
+    declaration.refresh_from_db()
+    data = declaration.form_data
+    assert (data["insurance_fcy"], data["other_costs_fcy"], data["boe_invoice_fcy"]) == ("10.00", "5.00", "9999.00")
