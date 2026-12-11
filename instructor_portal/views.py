@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET, require_POST
 from uuid import uuid4
 
 from core.admin_dashboard import render_student_page
+from .levels import LEVELS, ensure_levels
 from .roster import access_state as roster_access, latest_activity as roster_activity, when_labels as roster_when
 from .ordering import (
     move_course as move_course_order,
@@ -312,6 +313,7 @@ def course_create(request):
         description=form.cleaned_data.get("description", ""),
     )
     version = ProgrammeVersion.objects.create(programme=programme, version=1, status="draft")
+    ensure_levels(version)
     messages.success(request, "Draft course created. Add its first module next.")
     return redirect("course-builder-detail", version_id=version.pk)
 
@@ -582,8 +584,9 @@ def _programme_course_issues(course):
     issues = []
     modules = list(course.modules.all())
     if not modules:
-        issues.append(f'Add at least one module to “{course.title}”.')
-    elif not any(not _module_blockers(module) and module.lessons.exists() for module in modules):
+        # An empty level is not shown to learners (level ladder, 2026-12-11).
+        return issues
+    if not any(not _module_blockers(module) and module.lessons.exists() for module in modules):
         issues.append(f'Finish a module in “{course.title}” so learners have something to start with.')
     if not course.difficulty:
         issues.append(f'Set a difficulty level for “{course.title}” to place it on the roadmap ladder.')
@@ -599,11 +602,15 @@ def _programme_course_blockers(version, publishable):
     """
     blockers = []
     ready_modules = set(publishable)
+    if version.courses.exists():
+        # A module outside every level would never reach learners.
+        for module in version.modules.filter(course__isnull=True):
+            blockers.append(f'Move “{module.title}” into a course so learners meet it on the roadmap.')
     for course in version.courses.all():
         modules = list(course.modules.all())
         if not modules:
-            blockers.append(f'“{course.title}” has no modules. Move a module into it or remove the course.')
-        elif not any(module in ready_modules for module in modules):
+            continue  # an empty level stays hidden from learners (level ladder)
+        if not any(module in ready_modules for module in modules):
             blockers.append(f'“{course.title}” has no module ready for learners yet.')
     return blockers
 
@@ -999,9 +1006,12 @@ def module_create(request, version_id):
         return redirect("course-builder-detail", version_id=version.pk)
     form = ModuleCreateForm(version, request.POST)
     if form.is_valid():
+        # Level ladder: a module always sits in a level; without one it goes to
+        # the first level (Beginner) of a course that has its level rows.
+        course = form.cleaned_data.get("course") or version.courses.filter(difficulty=LEVELS[0][0]).order_by("order").first()
         Module.objects.create(
             programme_version=version,
-            course=form.cleaned_data.get("course"),
+            course=course,
             code=_unique_slug(Module, "code", form.cleaned_data["title"], programme_version=version),
             title=form.cleaned_data["title"],
             description=form.cleaned_data["description"],

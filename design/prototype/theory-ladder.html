@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs Training · Theory builder · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<!-- Level ladder proposal (2026-12-10, in review). A theory course is five
+     levels, Beginner to Advanced; modules sit in a level; the final exam is
+     the last rung. States: course (built / new), panel, dialog. -->
+<body data-course="built" data-panel="none" data-dialog="none">
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html">Student progress</a>
+    <a class="nav-link" href="theory-builder.html" aria-current="page">Theory builder</a>
+    <a class="nav-link" href="#">Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#">Students</a>
+    <a class="nav-link" href="#">Reference Library</a>
+    <a class="nav-link" href="simulator-portal.html">Open simulator</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Theory builder</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page tb">
+      <a class="tb-back" href="theory-builder.html">← Your theory courses</a>
+
+      <!-- ================= Built course: Customs Training ================= -->
+      <header class="tb-head" data-when="course:built">
+        <div>
+          <p class="eyebrow eyebrow--brand">Theory course</p>
+          <h1 class="h1">Customs Training</h1>
+          <p class="tb-meta"><span>5 levels · 13 modules · 50 lessons</span><span>24 learners</span><span class="pill pill--success">Beginner is live</span><span>Version 1</span></p>
+        </div>
+        <div class="tb-actions">
+          <button type="button" class="btn btn--secondary" data-demo-set="panel:learners">Course page for learners</button>
+          <a class="btn btn--secondary" href="#">Student view</a>
+        </div>
+      </header>
+
+      <section class="tb-next" aria-label="Your next step" data-when="course:built">
+        <small>Your next step</small>
+        <strong>Beginner to Intermediate is ready. Publish it so learners who finished Beginner can move on.</strong>
+        <button type="button" class="btn" data-demo-set="dialog:publish">Publish Beginner to Intermediate →</button>
+      </section>
+
+      <div class="tb-progress" data-when="course:built">
+        <div class="row row--between small"><strong>Levels live</strong><span class="muted">1 of 5 levels live</span></div>
+        <div class="progress progress--success" role="progressbar" aria-label="Levels live" aria-valuenow="1" aria-valuemin="0" aria-valuemax="5"><span style="width:20%"></span></div>
+      </div>
+
+      <ol class="lad" aria-label="Levels" data-when="course:built">
+
+        <!-- 1 · Beginner: live -->
+        <li class="lad-rung">
+          <span class="lad-num lad-num--live" aria-hidden="true">1</span>
+          <details class="lad-level" open>
+            <summary>
+              <span class="lad-level__body">
+                <span class="lad-level__name">Beginner</span>
+                <span class="lad-level__title">Introduction to Logistics and Goods Movement</span>
+                <span class="small muted">3 modules · 12 lessons</span>
+              </span>
+              <span class="lad-level__side"><span class="pill pill--success">Live</span><svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></span>
+            </summary>
+            <div class="lad-level__inner">
+
+              <details class="tb-module" open>
+                <summary>
+                  <span class="tb-ring" style="--p:100%" data-label="4/4" aria-hidden="true"></span>
+                  <span class="tb-module__body"><strong>Introduction to Logistics</strong><span class="small muted">Module 1 · 4 lessons · assessment ready</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tb-lessons">
+                  <div class="tb-lesson">
+                    <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="theory-lesson.html">What logistics is</a><small>4 sections · 5 key terms · 2 practice questions</small></span>
+                    <span class="tb-course__side"><span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                      <details class="tb-menu"><summary class="icon-btn" aria-label="More for What logistics is">⋯</summary><div class="menu is-open"><button class="menu__item" type="button" disabled>Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div></details>
+                    </span>
+                  </div>
+                  <div class="tb-lesson">
+                    <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="theory-lesson.html">Why logistics matters to trade</a><small>3 sections · 4 key terms · 1 practice question</small></span>
+                    <span class="tb-course__side"><span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                      <details class="tb-menu"><summary class="icon-btn" aria-label="More for Why logistics matters to trade">⋯</summary><div class="menu is-open"><button class="menu__item" type="button">Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div></details>
+                    </span>
+                  </div>
+                  <div class="tb-lesson">
+                    <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="theory-lesson.html">The flow of goods from origin to destination</a><small>5 sections · 6 key terms · 3 practice questions</small></span>
+                    <span class="tb-course__side"><span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                      <details class="tb-menu"><summary class="icon-btn" aria-label="More for The flow of goods">⋯</summary><div class="menu is-open"><button class="menu__item" type="button">Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div></details>
+                    </span>
+                  </div>
+                  <div class="tb-lesson">
+                    <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="theory-lesson.html">Logistics careers and roles</a><small>3 sections · 3 key terms · 2 practice questions</small></span>
+                    <span class="tb-course__side"><span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                      <details class="tb-menu"><summary class="icon-btn" aria-label="More for Logistics careers and roles">⋯</summary><div class="menu is-open"><button class="menu__item" type="button">Move up</button><button class="menu__item" type="button" disabled>Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div></details>
+                    </span>
+                  </div>
+                  <div class="tb-lesson">
+                    <span class="tb-type tb-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="#">Module 1 assessment</a><small>8 questions · pass mark 70% · 3 attempts</small></span>
+                    <span class="tb-course__side"><span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span></span>
+                  </div>
+                </div>
+                <div class="tb-module__foot">
+                  <button type="button" class="btn btn--quiet">+ Add a lesson</button>
+                  <details class="tb-menu"><summary class="btn btn--quiet" aria-label="More for module Introduction to Logistics">Module options</summary>
+                    <div class="menu is-open"><button class="menu__item" type="button" data-demo-set="panel:module"><svg class="icon"><use href="#i-pencil"></use></svg>Edit module</button><button class="menu__item" type="button" disabled>Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><span class="tb-menu__note">Remove its lessons before removing the module</span></div>
+                  </details>
+                </div>
+              </details>
+
+              <details class="tb-module">
+                <summary>
+                  <span class="tb-ring" style="--p:100%" data-label="4/4" aria-hidden="true"></span>
+                  <span class="tb-module__body"><strong>The Logistics Ecosystem</strong><span class="small muted">Module 2 · 4 lessons · assessment ready</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tb-lessons"><p class="small muted">4 lessons and the module assessment (prototype: collapsed).</p></div>
+              </details>
+
+              <details class="tb-module">
+                <summary>
+                  <span class="tb-ring" style="--p:100%" data-label="4/4" aria-hidden="true"></span>
+                  <span class="tb-module__body"><strong>Fundamentals of Goods Movement</strong><span class="small muted">Module 3 · 4 lessons · assessment ready</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tb-lessons"><p class="small muted">4 lessons and the module assessment (prototype: collapsed).</p></div>
+              </details>
+
+              <div class="lad-level__foot">
+                <button type="button" class="btn btn--secondary" data-demo-set="panel:addmodule">+ Add a module</button>
+                <details class="tb-menu"><summary class="btn btn--quiet" aria-label="More for level Beginner">Level options</summary>
+                  <div class="menu is-open"><button class="menu__item" type="button" data-demo-set="panel:level"><svg class="icon"><use href="#i-pencil"></use></svg>Edit level title</button><a class="menu__item" href="#">Student view</a></div>
+                </details>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- 2 · Beginner to Intermediate: ready to publish -->
+        <li class="lad-rung">
+          <span class="lad-num lad-num--ready" aria-hidden="true">2</span>
+          <details class="lad-level">
+            <summary>
+              <span class="lad-level__body">
+                <span class="lad-level__name">Beginner to Intermediate</span>
+                <span class="lad-level__title">International Trade and Freight Forwarding Fundamentals</span>
+                <span class="small muted">3 modules · 12 lessons · all ready</span>
+              </span>
+              <span class="lad-level__side"><button type="button" class="btn btn--primary btn--sm" data-demo-set="dialog:publish">Publish level</button><svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></span>
+            </summary>
+            <div class="lad-level__inner"><p class="small muted">Modules: International Trade Fundamentals · Freight Forwarding Fundamentals · Logistics Documentation (prototype: collapsed).</p></div>
+          </details>
+        </li>
+
+        <!-- 3 · Intermediate: being written -->
+        <li class="lad-rung">
+          <span class="lad-num lad-num--work" aria-hidden="true">3</span>
+          <details class="lad-level">
+            <summary>
+              <span class="lad-level__body">
+                <span class="lad-level__name">Intermediate</span>
+                <span class="lad-level__title">Transport, Warehousing and Port Operations</span>
+                <span class="small muted">3 modules · 12 lessons</span>
+              </span>
+              <span class="lad-level__side"><span class="tb-todo">1 lesson to finish</span><svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></span>
+            </summary>
+            <div class="lad-level__inner"><p class="small muted">Modules: Transport and Shipping Operations · Warehousing and Inventory Management · Port and Terminal Operations (prototype: collapsed).</p></div>
+          </details>
+        </li>
+
+        <!-- 4 · Intermediate to Advanced: just started, no level title -->
+        <li class="lad-rung">
+          <span class="lad-num lad-num--work" aria-hidden="true">4</span>
+          <details class="lad-level" open>
+            <summary>
+              <span class="lad-level__body">
+                <span class="lad-level__name">Intermediate to Advanced</span>
+                <span class="lad-level__title lad-level__title--none">No level title</span>
+                <span class="small muted">1 module · 2 lessons</span>
+              </span>
+              <span class="lad-level__side"><span class="tb-todo">Module 10 to finish</span><svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></span>
+            </summary>
+            <div class="lad-level__inner">
+              <details class="tb-module" open>
+                <summary>
+                  <span class="tb-ring" style="--p:50%" data-label="1/2" aria-hidden="true"></span>
+                  <span class="tb-module__body"><strong>Logistics Costing and Pricing</strong><span class="small muted">Module 10 · 1 lesson to finish · assessment needs questions</span></span>
+                  <svg class="icon c-subtle tb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                </summary>
+                <div class="tb-lessons">
+                  <div class="tb-lesson">
+                    <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="theory-lesson.html">Cost components of a shipment</a><small>4 sections · 4 key terms · 2 practice questions</small></span>
+                    <span class="tb-course__side"><span class="tb-check" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+                      <details class="tb-menu"><summary class="icon-btn" aria-label="More for Cost components of a shipment">⋯</summary><div class="menu is-open"><button class="menu__item" type="button" disabled>Move up</button><button class="menu__item" type="button">Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div></details>
+                    </span>
+                  </div>
+                  <div class="tb-lesson">
+                    <span class="tb-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="theory-lesson.html">Untitled lesson</a><small>No sections yet</small></span>
+                    <span class="tb-course__side"><span class="tb-todo">Finish it</span>
+                      <details class="tb-menu"><summary class="icon-btn" aria-label="More for Untitled lesson">⋯</summary><div class="menu is-open"><button class="menu__item" type="button">Move up</button><button class="menu__item" type="button" disabled>Move down</button><div class="menu__sep"></div><button class="menu__item menu__item--danger" type="button">Remove lesson</button></div></details>
+                    </span>
+                  </div>
+                  <div class="tb-lesson">
+                    <span class="tb-type tb-type--assess" aria-hidden="true"><svg class="icon"><use href="#i-award"></use></svg></span>
+                    <span class="tb-course__body"><a class="tb-course__link" href="#">Module 10 assessment</a><small>No questions yet · pass mark 70% · 3 attempts</small></span>
+                    <span class="tb-course__side"><span class="tb-todo">Add questions</span></span>
+                  </div>
+                </div>
+                <div class="tb-module__foot">
+                  <button type="button" class="btn btn--quiet">+ Add a lesson</button>
+                  <details class="tb-menu"><summary class="btn btn--quiet" aria-label="More for module Logistics Costing and Pricing">Module options</summary>
+                    <div class="menu is-open"><button class="menu__item" type="button" data-demo-set="panel:module"><svg class="icon"><use href="#i-pencil"></use></svg>Edit module</button><button class="menu__item" type="button" disabled>Move up</button><button class="menu__item" type="button" disabled>Move down</button><div class="menu__sep"></div><span class="tb-menu__note">Remove its lessons before removing the module</span></div>
+                  </details>
+                </div>
+              </details>
+              <div class="lad-level__foot">
+                <button type="button" class="btn btn--secondary" data-demo-set="panel:addmodule">+ Add a module</button>
+                <details class="tb-menu"><summary class="btn btn--quiet" aria-label="More for level Intermediate to Advanced">Level options</summary>
+                  <div class="menu is-open"><button class="menu__item" type="button" data-demo-set="panel:level"><svg class="icon"><use href="#i-pencil"></use></svg>Edit level title</button><a class="menu__item" href="#">Student view</a></div>
+                </details>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- 5 · Advanced: empty -->
+        <li class="lad-rung">
+          <span class="lad-num" aria-hidden="true">5</span>
+          <div class="lad-empty">
+            <span class="lad-level__name">Advanced</span>
+            <p class="small muted">No modules yet. Learners don't see a level until it has modules and is published.</p>
+            <button type="button" class="btn btn--secondary" data-demo-set="panel:addmodule">+ Add a module</button>
+          </div>
+        </li>
+
+        <!-- Final exam: the last rung -->
+        <li class="lad-rung">
+          <span class="lad-num lad-num--exam" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-award"></use></svg></span>
+          <div class="lad-exam">
+            <span class="lad-level__body">
+              <span class="lad-level__name">Final exam</span>
+              <span class="lad-level__title">Customs Training final exam</span>
+              <span class="small muted">No questions yet · pass mark 70% · learners take it after the last level</span>
+            </span>
+            <button type="button" class="btn btn--secondary">+ Add questions</button>
+          </div>
+        </li>
+      </ol>
+
+      <!-- ================= Just created: Export Procedures ================= -->
+      <header class="tb-head" data-when="course:new" hidden>
+        <div>
+          <p class="eyebrow eyebrow--brand">Theory course</p>
+          <h1 class="h1">Export Procedures</h1>
+          <p class="tb-meta"><span>5 levels · 0 modules · 0 lessons</span><span>0 learners</span><span class="pill pill--neutral">Draft</span><span>Version 1</span></p>
+        </div>
+        <div class="tb-actions">
+          <button type="button" class="btn btn--secondary" data-demo-set="panel:learners">Course page for learners</button>
+          <a class="btn btn--secondary" href="#">Student view</a>
+        </div>
+      </header>
+
+      <section class="tb-next" aria-label="Your next step" data-when="course:new" hidden>
+        <small>Your next step</small>
+        <strong>Add the first module to Beginner.</strong>
+        <button type="button" class="btn" data-demo-set="panel:addmodule">+ Add a module →</button>
+      </section>
+
+      <ol class="lad" aria-label="Levels" data-when="course:new" hidden>
+        <li class="lad-rung">
+          <span class="lad-num lad-num--work" aria-hidden="true">1</span>
+          <div class="lad-empty">
+            <span class="lad-level__name">Beginner</span>
+            <p class="small muted">Start here. Learners begin with this level.</p>
+            <button type="button" class="btn btn--primary" data-demo-set="panel:addmodule">+ Add a module</button>
+          </div>
+        </li>
+        <li class="lad-rung">
+          <span class="lad-num" aria-hidden="true">2</span>
+          <div class="lad-empty"><span class="lad-level__name">Beginner to Intermediate</span><p class="small muted">No modules yet.</p><button type="button" class="btn btn--secondary" data-demo-set="panel:addmodule">+ Add a module</button></div>
+        </li>
+        <li class="lad-rung">
+          <span class="lad-num" aria-hidden="true">3</span>
+          <div class="lad-empty"><span class="lad-level__name">Intermediate</span><p class="small muted">No modules yet.</p><button type="button" class="btn btn--secondary" data-demo-set="panel:addmodule">+ Add a module</button></div>
+        </li>
+        <li class="lad-rung">
+          <span class="lad-num" aria-hidden="true">4</span>
+          <div class="lad-empty"><span class="lad-level__name">Intermediate to Advanced</span><p class="small muted">No modules yet.</p><button type="button" class="btn btn--secondary" data-demo-set="panel:addmodule">+ Add a module</button></div>
+        </li>
+        <li class="lad-rung">
+          <span class="lad-num" aria-hidden="true">5</span>
+          <div class="lad-empty"><span class="lad-level__name">Advanced</span><p class="small muted">No modules yet.</p><button type="button" class="btn btn--secondary" data-demo-set="panel:addmodule">+ Add a module</button></div>
+        </li>
+        <li class="lad-rung">
+          <span class="lad-num lad-num--exam" aria-hidden="true"><svg class="icon icon--sm"><use href="#i-award"></use></svg></span>
+          <div class="lad-exam">
+            <span class="lad-level__body">
+              <span class="lad-level__name">Final exam</span>
+              <span class="lad-level__title">Export Procedures final exam</span>
+              <span class="small muted">No questions yet · pass mark 70% · learners take it after the last level</span>
+            </span>
+            <button type="button" class="btn btn--secondary">+ Add questions</button>
+          </div>
+        </li>
+      </ol>
+    </main>
+  </div>
+</div>
+
+<!-- ================= Side panels ================= -->
+<button type="button" class="lad-scrim" data-demo-set="panel:none" aria-label="Close panel" tabindex="-1" data-when="panel:module panel:addmodule panel:level panel:learners" hidden></button>
+
+<aside class="lad-panel" aria-labelledby="pm-title" data-when="panel:module" hidden>
+  <div class="lad-panel__head"><div><h2 class="h2" id="pm-title">Edit module</h2><p class="small muted">Module 1 · Beginner</p></div><button type="button" class="icon-btn" data-demo-set="panel:none" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="lad-panel__body">
+    <div class="field"><label class="label" for="pm-name">Module title <span class="req">*</span></label><input class="input" id="pm-name" value="Introduction to Logistics"></div>
+    <div class="field"><label class="label" for="pm-desc">Short description</label><textarea class="textarea" id="pm-desc" rows="3">What logistics is, why it matters to trade, and the jobs it creates.</textarea><span class="small muted">Shown to learners under the module title.</span></div>
+    <div class="field"><label class="label" for="pm-level">Level</label><select class="select" id="pm-level"><option selected>Beginner</option><option>Beginner to Intermediate</option><option>Intermediate</option><option>Intermediate to Advanced</option><option>Advanced</option></select><span class="small muted">Moves the module, with its lessons and assessment, to another level.</span></div>
+    <div class="lock-note">Its assessment has 8 questions, pass mark 70%, 3 attempts. Change these in the assessment.</div>
+  </div>
+  <div class="lad-panel__foot"><button type="button" class="btn btn--secondary" data-demo-set="panel:none">Cancel</button><button type="button" class="btn btn--primary" data-demo-set="panel:none">Save module</button></div>
+</aside>
+
+<aside class="lad-panel" aria-labelledby="pa-title" data-when="panel:addmodule" hidden>
+  <div class="lad-panel__head"><div><h2 class="h2" id="pa-title">Add a module</h2><p class="small muted">To Beginner</p></div><button type="button" class="icon-btn" data-demo-set="panel:none" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="lad-panel__body">
+    <div class="field"><label class="label" for="pa-name">Module title <span class="req">*</span></label><input class="input" id="pa-name" placeholder="e.g. Customs Documents"></div>
+    <div class="field"><label class="label" for="pa-desc">Short description</label><textarea class="textarea" id="pa-desc" rows="3"></textarea><span class="small muted">Shown to learners under the module title.</span></div>
+    <p class="lad-auto">Its assessment is added for you: pass mark 70%, 3 attempts. You add the questions.</p>
+  </div>
+  <div class="lad-panel__foot"><button type="button" class="btn btn--secondary" data-demo-set="panel:none">Cancel</button><button type="button" class="btn btn--primary" data-demo-set="panel:none">Add module</button></div>
+</aside>
+
+<aside class="lad-panel" aria-labelledby="pl-title" data-when="panel:level" hidden>
+  <div class="lad-panel__head"><div><h2 class="h2" id="pl-title">Beginner</h2><p class="small muted">Level 1 of 5</p></div><button type="button" class="icon-btn" data-demo-set="panel:none" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="lad-panel__body">
+    <div class="field"><label class="label" for="pl-name">Level title <span class="small muted">(optional)</span></label><input class="input" id="pl-name" value="Introduction to Logistics and Goods Movement"><span class="small muted">Shown to learners beside “Beginner”.</span></div>
+    <div class="field"><label class="label" for="pl-desc">Short description <span class="small muted">(optional)</span></label><textarea class="textarea" id="pl-desc" rows="3">Start here: what logistics is and how goods move.</textarea></div>
+  </div>
+  <div class="lad-panel__foot"><button type="button" class="btn btn--secondary" data-demo-set="panel:none">Cancel</button><button type="button" class="btn btn--primary" data-demo-set="panel:none">Save level</button></div>
+</aside>
+
+<aside class="lad-panel" aria-labelledby="pc-title" data-when="panel:learners" hidden>
+  <div class="lad-panel__head"><div><h2 class="h2" id="pc-title">Course page for learners</h2><p class="small muted">Everything here is optional.</p></div><button type="button" class="icon-btn" data-demo-set="panel:none" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="lad-panel__body">
+    <div class="field"><label class="label" for="pc-name">Course name <span class="req">*</span></label><input class="input" id="pc-name" value="Customs Training"></div>
+    <div class="field"><label class="label" for="pc-desc">Short description</label><textarea class="textarea" id="pc-desc" rows="2">From your first shipment to strategic supply chains.</textarea></div>
+    <div class="field"><label class="label" for="pc-learn">What you’ll learn</label><textarea class="textarea" id="pc-learn" rows="3"></textarea></div>
+    <div class="field"><label class="label" for="pc-who">Who it’s for</label><textarea class="textarea" id="pc-who" rows="2"></textarea></div>
+    <div class="field"><label class="label" for="pc-skills">Skills you’ll build (one per line)</label><textarea class="textarea" id="pc-skills" rows="3"></textarea></div>
+    <div class="field"><label class="label" for="pc-weeks">Estimated weeks to complete</label><input class="input" id="pc-weeks" type="number" min="1" style="max-width:140px"></div>
+    <div class="field"><label class="label" for="pc-cover">Cover image</label><input class="input" id="pc-cover" type="file" accept="image/*"></div>
+  </div>
+  <div class="lad-panel__foot"><button type="button" class="btn btn--secondary" data-demo-set="panel:none">Cancel</button><button type="button" class="btn btn--primary" data-demo-set="panel:none">Save</button></div>
+</aside>
+
+<!-- ================= Dialogs ================= -->
+<div class="lad-modal" role="dialog" aria-modal="true" aria-labelledby="dn-title" data-when="dialog:new" hidden>
+  <div class="lad-modal__card">
+    <div class="tb-dialog__head"><h2 class="h2" id="dn-title">New theory course</h2><button type="button" class="icon-btn" data-demo-set="dialog:none" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="field"><label class="label" for="dn-name">Course name <span class="req">*</span></label><input class="input" id="dn-name" value="Export Procedures"></div>
+    <p class="small muted">Your course comes with five levels. You add modules to each one, then publish them in order.</p>
+    <div class="lad-mini-ladder" aria-label="The five levels"><span>Beginner</span><span>Beginner to Intermediate</span><span>Intermediate</span><span>Intermediate to Advanced</span><span>Advanced</span></div>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn btn--secondary" data-demo-set="dialog:none">Cancel</button><button type="button" class="btn btn--primary" data-demo-set="dialog:none course:new">Create course</button></div>
+  </div>
+</div>
+
+<div class="lad-modal" role="dialog" aria-modal="true" aria-labelledby="dp-title" data-when="dialog:publish" hidden>
+  <div class="lad-modal__card">
+    <div class="tb-dialog__head"><h2 class="h2" id="dp-title">Publish Beginner to Intermediate?</h2><button type="button" class="icon-btn" data-demo-set="dialog:none" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <ul class="lad-list">
+      <li><span class="tb-check"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>3 modules, 12 lessons, all finished</li>
+      <li><span class="tb-check"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>3 module assessments, each with questions</li>
+      <li><span class="tb-check"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>Beginner, the level before it, is live</li>
+    </ul>
+    <p class="small muted">Learners who have finished Beginner can start it straight away. You can keep writing the other levels.</p>
+    <div class="row" style="justify-content:flex-end;gap:8px"><button type="button" class="btn btn--secondary" data-demo-set="dialog:none">Cancel</button><button type="button" class="btn btn--primary" data-demo-set="dialog:none">Publish level</button></div>
+  </div>
+</div>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Course:
+      <button type="button" data-demo-set="course:built">Customs Training</button>
+      <button type="button" data-demo-set="course:new">Just created</button>
+    </div>
+    <div class="demo__row">Open:
+      <button type="button" data-demo-set="dialog:new panel:none">New course</button>
+      <button type="button" data-demo-set="panel:addmodule dialog:none">Add a module</button>
+      <button type="button" data-demo-set="panel:module dialog:none">Edit module</button>
+      <button type="button" data-demo-set="panel:level dialog:none">Level title</button>
+      <button type="button" data-demo-set="panel:learners dialog:none">Course page</button>
+      <button type="button" data-demo-set="dialog:publish panel:none">Publish level</button>
+      <button type="button" data-demo-set="panel:none dialog:none">Nothing</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

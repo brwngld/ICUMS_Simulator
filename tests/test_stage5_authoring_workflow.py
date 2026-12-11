@@ -336,7 +336,8 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
     # roadmap: published modules in the saved order
     roadmap = student_client.get(reverse("roadmap"))
     assert roadmap.status_code == 200
-    titles = [summary["module"].title for summary in roadmap.context["module_summaries"]]
+    # The course comes with its five levels; both modules sit in Beginner.
+    titles = [summary["module"].title for summary in roadmap.context["visible_modules"]]
     assert titles == ["Module One", "Module Two (requires One)"]
 
     # lesson + knowledge check + completion

@@ -84,9 +84,14 @@
       });
       el.hidden = !show;
     });
+    /* data-demo-set may hold several "key:value" pairs separated by spaces;
+       a button shows as pressed when every pair is the current state. */
     document.querySelectorAll("[data-demo-set]").forEach(function (b) {
-      var kv = b.getAttribute("data-demo-set").split(":");
-      b.setAttribute("aria-pressed", String(data[kv[0]] === kv[1]));
+      var on = b.getAttribute("data-demo-set").split(/\s+/).every(function (pair) {
+        var kv = pair.split(":");
+        return data[kv[0]] === kv[1];
+      });
+      b.setAttribute("aria-pressed", String(on));
     });
   }
 
@@ -183,8 +188,10 @@
 
     var demo = t.closest("[data-demo-set]");
     if (demo) {
-      var pair = demo.getAttribute("data-demo-set").split(":");
-      document.body.setAttribute("data-" + pair[0], pair[1]);
+      demo.getAttribute("data-demo-set").split(/\s+/).forEach(function (pair) {
+        var kv = pair.split(":");
+        document.body.setAttribute("data-" + kv[0], kv[1]);
+      });
       applyStates();
       return;
     }

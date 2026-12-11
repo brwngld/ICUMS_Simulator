@@ -732,3 +732,67 @@ details:not([open]) > summary .tb-chev { transform: rotate(-90deg); }
 /* Instructor sidebar (2026-12-10): icons like the learner sidebar; a way back to learning at the foot. */
 .nav-back { border-top: 1px solid var(--line-soft); border-radius: 0; padding-top: 10px; margin-top: 4px; color: var(--muted); }
 .nav-back:hover { color: var(--ink); }
+
+/* Theory builder — level ladder (2026-12-10 proposal, in review).
+   A theory course is five levels, Beginner to Advanced, each holding modules;
+   the final exam is the last rung. Reuses the .tb-* module and lesson rows. */
+.lad { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; list-style: none; }
+.lad-rung { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }
+.lad-rung::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+.lad-rung:last-child::before { display: none; }
+.lad-num { width: 40px; height: 40px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-15); background: var(--surface); border: 2px solid var(--line-strong); color: var(--muted); position: relative; z-index: 1; }
+.lad-num--live { background: var(--success); border-color: var(--success); color: #fff; }
+.lad-num--ready { background: var(--primary); border-color: var(--primary); color: #fff; }
+.lad-num--work { border-color: var(--primary-300); color: var(--primary-700); }
+.lad-num--exam { background: var(--warn-50); border-color: var(--warn-200); color: var(--warn); }
+.lad-level { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+.lad-level > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; border-radius: 16px; }
+.lad-level > summary::-webkit-details-marker { display: none; }
+.lad-level__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lad-level__name { font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); }
+.lad-level__title { font-size: var(--fs-16); font-weight: 700; color: var(--ink); }
+.lad-level__title--none { color: var(--faint); font-weight: 500; font-style: italic; }
+.lad-level__side { display: flex; align-items: center; gap: 10px; flex: none; }
+.lad-level__inner { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+.lad-level__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lad-level__foot .tb-menu { margin-left: auto; }
+.lad-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border: 1.5px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
+.lad-empty p { margin: 0; }
+.lad-empty .lad-level__name { margin-bottom: -4px; }
+.lad-auto { font-size: var(--fs-12); color: var(--subtle); }
+.lad-exam { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.lad-exam .lad-level__body { flex: 1 1 260px; }
+
+/* Side panel: small edits without leaving the course page (wide on desktop,
+   full screen on a phone). */
+.lad-scrim { position: fixed; inset: 0; z-index: 65; background: rgba(15, 23, 42, .45); }
+.lad-panel { position: fixed; top: 0; right: 0; bottom: 0; z-index: 70; width: min(460px, 100vw); display: flex; flex-direction: column; background: var(--surface); box-shadow: -8px 0 32px rgba(15, 23, 42, .18); }
+.lad-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.lad-panel__head h2 { margin: 0; }
+.lad-panel__head p { margin: 2px 0 0; }
+.lad-panel__body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.lad-panel__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+.lad-panel .field { display: flex; flex-direction: column; gap: 6px; }
+
+/* Dialogs (new course, publish a level) */
+.lad-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: rgba(15, 23, 42, .45); }
+.lad-modal__card { width: min(520px, 100%); display: flex; flex-direction: column; gap: 16px; padding: 22px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-pop); }
+.lad-modal__card .field { display: flex; flex-direction: column; gap: 6px; }
+.lad-modal__card p { margin: 0; }
+.lad-mini-ladder { display: flex; flex-wrap: wrap; gap: 6px; }
+.lad-mini-ladder span { padding: 4px 10px; border-radius: var(--r-pill); background: var(--primary-50); color: var(--primary-700); font-size: var(--fs-12); font-weight: 600; }
+.lad-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.lad-list li { display: flex; align-items: center; gap: 10px; font-size: var(--fs-14); }
+.lad-list .tb-check { width: 20px; height: 20px; flex: none; }
+
+@media (max-width: 640px) {
+  .lad-rung { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+  .lad-rung::before { left: 15px; top: 32px; }
+  .lad-num { width: 32px; height: 32px; font-size: var(--fs-13); }
+  .lad-level > summary { flex-wrap: wrap; padding: 12px; }
+  .lad-level__side { width: 100%; justify-content: space-between; }
+  .lad-level__inner { padding: 0 8px 12px; }
+  .lad-level .tb-lessons { padding-left: 8px; }
+  .lad-level .tb-module__foot { padding-left: 8px; }
+  .lad-panel { width: 100vw; }
+}

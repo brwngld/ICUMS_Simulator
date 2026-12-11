@@ -600,9 +600,10 @@ def test_instructor_creates_edits_and_publishes_a_course(client, db):
     assert course.difficulty == "intermediate"
     assert course.description == "Updated."
 
-    # An empty course cannot enter the required progression path.
-    assert any("Clearing Basics" in issue for issue in _course_issues(version))
-    assert any("Clearing Basics" in issue for issue in _publish_blockers(version, []))
+    # An empty course (an empty level) is simply hidden from learners; it
+    # does not hold up publishing (level ladder, 2026-12-11).
+    assert not any("Clearing Basics" in issue for issue in _course_issues(version))
+    assert not any("Clearing Basics" in issue for issue in _publish_blockers(version, []))
 
     module = _module(version, 1, course, published=False)
     _assessment(version, module, 1)
