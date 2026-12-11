@@ -619,12 +619,31 @@ img, svg { display: block; }
 .sim-shell .boe-compound { align-items: center; gap: 6px; }
 .sim-shell .boe-compound .boe-name-box { min-width: 0; }
 .sim-shell .boe-lookup-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; }
+/* BL/AWB tab, as ICUMS (2026-12-11). */
+.sim-shell .boe-date-input { width: 150px; max-width: 100%; }
+.sim-shell .boe-package > :first-child { flex: 0 0 140px; min-width: 0; }
+.sim-shell .boe-package > :last-child { flex: 1 1 auto; min-width: 0; text-align: right; }
+.sim-shell .boe-marks { min-height: 200px; }
+.sim-shell .boe-section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sim-shell .boe-count-input { width: 110px; max-width: 100%; text-align: right; margin-left: auto; }
+.sim-shell .boe-container-table { table-layout: fixed; width: 100%; }
+.sim-shell .boe-container-table th:nth-child(1) { width: 60px; }
+.sim-shell .boe-container-table th:last-child { width: 80px; text-align: center; }
+.sim-shell .boe-container-table td:last-child { text-align: center !important; }
+@media (min-width: 768px) {
+  /* The four container counts sit in one row. */
+  .sim-shell .boe-kv-row4 { grid-template-columns: repeat(4, minmax(0, 1.3fr) minmax(130px, .7fr)); }
+  .sim-shell .boe-kv-row4 > .kv__field { border-right: 1px solid var(--line-soft); }
+  .sim-shell .boe-kv-row4 > .kv__field:last-child { border-right: 0; }
+}
 /* When a BOE section is too narrow for two fields a row (half a screen), it
    shows one field a row, and a code and its name stack, as ICUMS does
    (2026-12-11). */
 .sim-shell .boe-section { container: boe-section / inline-size; }
 @container boe-section (max-width: 900px) {
   .sim-shell .boe-section .kv { grid-template-columns: 150px minmax(0, 1fr); }
+  .sim-shell .boe-section .boe-kv-row4 { grid-template-columns: 150px minmax(0, 1fr) 150px minmax(0, 1fr); }
+  .sim-shell .boe-section .boe-package > * { flex: 1 1 100%; }
   .sim-shell .boe-section .kv__field--wide { grid-column: auto; }
   .sim-shell .boe-section .kv__field--left { border-right: 0; }
   .sim-shell .boe-section .boe-compound { flex-wrap: wrap; }
