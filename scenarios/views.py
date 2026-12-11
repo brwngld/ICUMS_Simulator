@@ -2983,6 +2983,7 @@ def boe_declaration(request, declaration_id):
         "system_documents": system_documents,
         "document_code_items": json.dumps(boe_document_codes()),
         "ucr_document_items": json.dumps(ucr_document_items),
+        "mda_document_code_items": json.dumps(sorted({code for code, _name in MDA_DOCUMENT_CODES.values()})),
         "user_documents": user_documents,
         "income_tax_reference": data.get("income_tax_reference", "NA"),
         "items": items,

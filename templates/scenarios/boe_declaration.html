@@ -482,6 +482,7 @@
     window.boeCurrencies = {{ currency_items|safe }};
     window.boeDocumentCodes = {{ document_code_items|safe }};
     window.boeUcrDocuments = {{ ucr_document_items|safe }};
+    window.boeMdaDocumentCodes = {{ mda_document_code_items|safe }};
     window.boeAreaSearchUrl = "{% url 'customs-area-code-search' 'area' %}";
     window.boeLocationSearchUrl = "{% url 'customs-area-code-search' 'location' %}";
   </script>
@@ -855,6 +856,17 @@
           docUserRows.innerHTML = '<tr class="doc-user-empty"><td colspan="4" class="empty-row">No data found.</td></tr>';
         }
       };
+      // An MDA/eMDA document's reference is issued by the MDA: it is greyed and
+      // can only be picked from the UCR Document List.
+      const lockMdaReference = (tr) => {
+        const code = tr.querySelector(".doc-user-code")?.value.trim().toUpperCase() || "";
+        const reference = tr.querySelector(".doc-user-reference");
+        if (reference) reference.readOnly = (window.boeMdaDocumentCodes || []).includes(code);
+      };
+      ["input", "change"].forEach((type) => docUserRows?.addEventListener(type, (event) => {
+        if (event.target.matches(".doc-user-code")) lockMdaReference(event.target.closest("tr"));
+      }));
+      docUserRows?.querySelectorAll("tr.user-doc-row").forEach(lockMdaReference);
       docUserRows?.addEventListener("click", (event) => {
         const del = event.target.closest(".doc-user-del");
         if (!del) return;
