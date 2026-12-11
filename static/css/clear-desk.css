@@ -576,6 +576,8 @@ img, svg { display: block; }
 .sim-shell .table th { padding: 8px 12px; }
 .sim-shell .table td { padding: 8px 12px; line-height: 1.35; vertical-align: middle; }
 .sim-shell .table td .btn { min-height: 30px; height: 30px; padding: 0 12px; font-size: var(--fs-13); }
+/* Every simulator button has the Add button's square-cornered shape (2026-12-11). */
+.sim-shell .btn, .sim-shell .ucr-row-action, .sim-shell input[type="file"]::file-selector-button { border-radius: 4px; }
 /* Search UCR results (2026-12-11): the short columns have fixed widths and the
    exporter and importer share what is left, so names wrap onto two lines at most
    on a desktop screen. */
@@ -649,7 +651,8 @@ img, svg { display: block; }
 /* Compact rows (2026-12-11): a small View button, like ICUMS's. */
 .table.ucr-documents--view .ucr-row-action { min-height: 30px; height: 30px; padding: 0 12px; font-size: var(--fs-13); }
 .table.ucr-documents--view td:first-child, .table.ucr-documents--view .ucr-reg-date { text-align: center; }
-.table.ucr-documents .ucr-file-cell, .table.ucr-documents .ucr-wrap { overflow-wrap: anywhere; }
+/* Long file names wrap inside their cell on every UCR page, Create and Amend too (2026-12-11). */
+.table.ucr-documents :is(.ucr-file-cell, .ucr-wrap, .document-file-cell) { overflow-wrap: anywhere; }
 .table.ucr-documents td:last-child { text-align: center; }
 /* The file picker's button sits in a grey box, so it reads as something to click. */
 .document-file-cell input[type="file"] { width: 100%; font-size: var(--fs-13); color: var(--text); }
