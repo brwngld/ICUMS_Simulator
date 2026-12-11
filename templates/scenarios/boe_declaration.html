@@ -992,7 +992,6 @@
         const listView = document.querySelector("#item-list-view");
         if (listView) listView.hidden = key !== "list";
         itemPanel?.querySelectorAll("[data-item-detail]").forEach((node) => { node.hidden = node.dataset.itemDetail !== key; });
-        if (key !== "list") shareInvoiceCosts(key);
         itemPanel?.scrollIntoView({ block: "start" });
       };
       itemPanel?.querySelectorAll(".item-open").forEach((button) => button.addEventListener("click", () => showItemView(button.dataset.index)));
@@ -1037,7 +1036,9 @@
       };
       // Freight, Insurance and Other Costs come from the Invoice tab, shared by
       // gross weight (the last item takes the rounding remainder, as the save
-      // does). Re-read on Tab so a change on the Invoice tab shows straight away.
+      // does). They are re-read only on Tab from an amount FCY or the Gross
+      // Weight, never on opening the item, and not at all while "Turn off
+      // automatic calculation" is ticked.
       const invoiceAmount = (id) => {
         const parsed = parseFloat((document.getElementById(id)?.value || "").replace(/,/g, ""));
         return Number.isNaN(parsed) ? 0 : parsed;
@@ -1060,10 +1061,56 @@
         });
         recalcCustomsValue(index);
       };
+      const otherItems = (index) => [...(itemPanel?.querySelectorAll("[data-item-detail]") || [])]
+        .map((node) => node.dataset.itemDetail).filter((key) => key !== String(index));
+      const othersTotal = (index, suffix) => otherItems(index).reduce((acc, key) => acc + itemNumber(key, suffix), 0);
+      const autoCalc = (index) => !itemField(index, "manual-calc")?.checked;
+      // The items' FOB can't go past the Invoice tab's FOB: the item being
+      // edited is cut to what is left.
+      const capItemFob = (index) => {
+        const invoiceFob = invoiceAmount("inv-fob-fcy");
+        if (invoiceFob <= 0) return;
+        const left = Math.max(0, invoiceFob - othersTotal(index, "fob-fcy"));
+        if (itemNumber(index, "fob-fcy") <= left + 0.005) return;
+        const rate = itemNumber(index, "exchange-rate");
+        const quantity = itemNumber(index, "item-quantity");
+        setItemValue(index, "fob-fcy", left.toFixed(2));
+        if (quantity > 0) setItemValue(index, "unit-fob-fcy", (left / quantity).toFixed(2));
+        if (rate > 0) {
+          setItemValue(index, "fob-ncy", (left * rate).toFixed(2));
+          setItemValue(index, "unit-fob-ncy", (itemNumber(index, "unit-fob-fcy") * rate).toFixed(6));
+        }
+      };
+      // The items' Gross Weight follows the BL/AWB Gross Weight: an item over
+      // what is left is cut to it; when the invoice FOB is used up (this is the
+      // last item), the item takes the rest of the weight.
+      const fitItemWeight = (index) => {
+        const blWeight = invoiceAmount("bl-gross-weight");
+        if (blWeight <= 0) return;
+        const left = Math.max(0, blWeight - othersTotal(index, "gross-weight"));
+        const weight = itemNumber(index, "gross-weight");
+        const invoiceFob = invoiceAmount("inv-fob-fcy");
+        const fobUsedUp = invoiceFob > 0 && othersTotal(index, "fob-fcy") + itemNumber(index, "fob-fcy") >= invoiceFob - 0.005;
+        if (weight > left + 0.00005 || (weight < left - 0.00005 && fobUsedUp)) {
+          setItemValue(index, "gross-weight", String(Number(left.toFixed(4))));
+        }
+      };
       itemPanel?.querySelectorAll("[data-item-detail]").forEach((node) => {
         const index = node.dataset.itemDetail;
-        ["unit-fob-fcy", "fob-fcy", "freight-fcy", "insurance-fcy", "other-costs-fcy", "gross-weight"].forEach((suffix) => {
+        ["unit-fob-fcy", "fob-fcy"].forEach((suffix) => {
+          itemField(index, suffix)?.addEventListener("change", () => {
+            if (!autoCalc(index)) return;
+            capItemFob(index);
+            shareInvoiceCosts(index);
+          });
+        });
+        ["freight-fcy", "insurance-fcy", "other-costs-fcy"].forEach((suffix) => {
           itemField(index, suffix)?.addEventListener("change", () => shareInvoiceCosts(index));
+        });
+        itemField(index, "gross-weight")?.addEventListener("change", () => {
+          if (!autoCalc(index)) return;
+          fitItemWeight(index);
+          shareInvoiceCosts(index);
         });
         ["item-quantity", "unit-fob-fcy", "fob-fcy", "fob-ncy", "freight-fcy", "freight-ncy",
          "insurance-fcy", "insurance-ncy", "other-costs-fcy", "other-costs-ncy"].forEach((suffix) => {
