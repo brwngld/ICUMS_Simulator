@@ -23,6 +23,7 @@
     port: { title: "Common Code", description: "Location Name Code", url: () => window.boePortSearchUrl },
     office: { title: "Customs Office", description: "", url: () => window.boeOfficeSearchUrl },
     country: { title: "Common Code", description: "Country Code", url: null },
+    currency: { title: "Common Code", description: "Currency Code", url: null, local: () => (window.boeCurrencies || []).map(([code, name]) => ({ code, name })) },
     area: { title: "Company", company: true, url: () => window.boeAreaSearchUrl },
     location: { title: "Company", company: true, url: () => window.boeLocationSearchUrl },
   };
@@ -72,8 +73,9 @@
   async function search() {
     const code = codeFilter.value.trim();
     const name = nameFilter.value.trim();
-    if (kind === "country") {
-      const found = countries.filter((item) =>
+    if (kind === "country" || kind === "currency") {
+      const list = kind === "currency" ? sources.currency.local() : countries;
+      const found = list.filter((item) =>
         (!code || item.code.toUpperCase().includes(code.toUpperCase()))
         && (!name || item.name.toLowerCase().includes(name.toLowerCase())));
       const pageCount = Math.max(1, Math.ceil(found.length / pageSize));
@@ -120,6 +122,7 @@
   const countryNames = new Map(countries.map((item) => [item.code.toUpperCase(), item.name]));
   async function resolve(lookup, code) {
     if (lookup === "country") return countryNames.get(code) || "";
+    if (lookup === "currency") return sources.currency.local().find((item) => item.code === code)?.name || "";
     try {
       const response = await fetch(`${sources[lookup].url()}?${new URLSearchParams({ code })}`, { headers: { Accept: "application/json" } });
       if (!response.ok) return "";

@@ -421,3 +421,35 @@ def test_boe_create_requires_cpc_and_zone(client):
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json")
     assert created.status_code == 200
+
+
+@pytest.mark.django_db
+def test_invoice_tab_saves_currency_and_typed_amounts(client):
+    staff = User.objects.create_user(username="inv-amount-user", email="inv-amount-user@example.test", password="x", is_staff=True)
+    client.force_login(staff)
+    idf = _make_idf(staff, "KGHTESTUCR9900000110")
+    created = client.post(reverse("boe-create"), {
+        "reuse": "IDF", "idf_number": idf.application_no,
+        "regime": "40", "cpc": "40A00", "zone": "ECO",
+    }, content_type="application/json").json()
+    declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
+    save_url = reverse("boe-save-draft", args=(declaration.pk,))
+
+    saved = client.post(save_url, {"section": "invoice", "fields": {
+        "currency": "eur", "fob_fcy": "1,000", "freight_fcy": "100", "insurance_fcy": "10",
+        "other_costs_fcy": "0", "invoice_fcy": "1110",
+    }}, content_type="application/json")
+    assert saved.status_code == 200
+    declaration.refresh_from_db()
+    data = declaration.form_data
+    assert data["currency"] == "EUR" and data["exchange_rate"] == "14.08"
+    assert data["fob_fcy"] == "1000.00" and data["fob_ncy"] == "14080.00"
+    assert data["boe_invoice_fcy"] == "1110.00" and data["boe_invoice_ncy"] == "15628.80"
+    page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
+    assert 'id="inv-currency-code" class="input boe-code-box" value="EUR"' in page
+    assert 'value="1110.00"' in page
+
+    refused = client.post(save_url, {"section": "invoice", "fields": {"currency": "XXX"}}, content_type="application/json")
+    assert refused.status_code == 400
+    refused = client.post(save_url, {"section": "invoice", "fields": {"fob_fcy": "lots"}}, content_type="application/json")
+    assert refused.status_code == 400

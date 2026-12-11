@@ -1267,6 +1267,10 @@ APPLICATION_DECIMAL_FIELDS = ("exchange_rate", "fob_fcy", "fob_ncy", "freight_fc
 APPLICATION_CURRENCY_RATES = {"GHS": "1", "USD": "12.41", "GBP": "16.22", "EUR": "14.08", "CAD": "9.02", "CHF": "13.90",
                               "JPY": "0.085", "SEK": "1.20", "NOK": "1.18", "DKK": "1.89", "AUD": "8.10", "ZAR": "0.71",
                               "CNY": "1.71", "NZD": "7.35", "NGN": "0.008", "XOF": "0.021"}
+APPLICATION_CURRENCY_NAMES = {"GHS": "Ghanaian Cedi", "USD": "US $", "GBP": "STD Pound", "EUR": "EURO", "CAD": "Canadian $",
+                              "CHF": "Switz. Franc", "JPY": "Japanese Yen", "SEK": "Swedish Kronor", "NOK": "Norwegian Kronor",
+                              "DKK": "Danish Kronor", "AUD": "Australian $", "ZAR": "South Africa", "CNY": "Chinese Yuan",
+                              "NZD": "New Zealand $", "NGN": "Nigerian naira", "XOF": "franc CFA BCEAO"}
 APPLICATION_DELIVERY_TERMS = {"CFR", "CIF", "CIP", "CPT", "DAF", "DAP", "DDP", "DAT", "DDU", "DEQ", "DES", "EXW", "FAS", "FCA", "FOB", "ZZZ"}
 
 
@@ -2645,11 +2649,16 @@ def boe_declaration(request, declaration_id):
     other_ncy = _dec(data.get("other_costs_ncy"))
     invoice_fcy = _q2(fob_fcy + freight_fcy + insurance_fcy + other_fcy)
     invoice_ncy = _q2(fob_ncy + freight_ncy + insurance_ncy + other_ncy)
+    if data.get("boe_invoice_fcy") not in (None, ""):
+        invoice_fcy = _q2(_dec(data.get("boe_invoice_fcy")))
+        invoice_ncy = _q2(_dec(data.get("boe_invoice_ncy")))
     invoice_values = {
         "delivery_term": data.get("delivery_term", ""),
         "country_of_delivery": data.get("invoice_country_of_delivery") or data.get("importer.physical_country", ""),
         "delivery_place": data.get("invoice_delivery_place", ""),
         "currency": data.get("currency", ""),
+        "currency_code": str(data.get("currency", "") or "").split(",", 1)[0].strip().upper(),
+        "currency_name": APPLICATION_CURRENCY_NAMES.get(str(data.get("currency", "") or "").split(",", 1)[0].strip().upper(), ""),
         "exchange_rate": data.get("exchange_rate", ""),
         "fob_fcy": fob_fcy, "fob_ncy": fob_ncy,
         "freight_fcy": freight_fcy, "freight_ncy": freight_ncy,
@@ -2908,6 +2917,7 @@ def boe_declaration(request, declaration_id):
         "bl_values": bl_values,
         "containers": containers,
         "ports": ports,
+        "currency_items": [[code, APPLICATION_CURRENCY_NAMES.get(code, ""), rate] for code, rate in APPLICATION_CURRENCY_RATES.items()],
         "container_indicators": [
             ("G, G Indicator", "G, G Indicator"),
             ("F, F Indicator", "F, F Indicator"),
@@ -2981,6 +2991,29 @@ def _apply_boe_section(declaration, payload):
         data["mode_of_payment_cd"] = str(fields.get("mode_of_payment_cd", "01")).strip()[:2]
         if "delivery_term" in fields:
             data["delivery_term"] = str(fields.get("delivery_term", "")).strip()[:3].upper()
+        if "currency" in fields:
+            currency = str(fields.get("currency") or "").strip().upper()[:3]
+            if currency not in APPLICATION_CURRENCY_RATES:
+                return None, JsonResponse({"error": "Choose a currency from the Common Code search."}, status=400)
+            data["currency"] = currency
+            data["exchange_rate"] = APPLICATION_CURRENCY_RATES[currency]
+        # Invoice amounts typed on the BOE (FCY); NCY follows the exchange rate.
+        try:
+            rate = Decimal(str(data.get("exchange_rate") or "0"))
+        except Exception:
+            rate = Decimal("0")
+        for key in ("fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy", "invoice_fcy"):
+            if key not in fields:
+                continue
+            try:
+                amount = Decimal(str(fields.get(key) or "0").replace(",", "")).quantize(Decimal("0.01"))
+            except Exception:
+                return None, JsonResponse({"error": "Enter the invoice amounts as numbers."}, status=400)
+            if amount < 0 or amount >= Decimal("1e15"):
+                return None, JsonResponse({"error": "Enter the invoice amounts as numbers."}, status=400)
+            stored = "boe_invoice_fcy" if key == "invoice_fcy" else key
+            data[stored] = str(amount)
+            data[stored.replace("_fcy", "_ncy")] = str((amount * rate).quantize(Decimal("0.01")))
     elif section == "documents":
         fields = payload.get("fields") or {}
         data["income_tax_reference"] = str(fields.get("income_tax_reference", "NA")).strip()[:120]

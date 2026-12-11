@@ -156,18 +156,18 @@
               <div class="kv__label"><label for="inv-delivery-term">Delivery Terms&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--left"><select id="inv-delivery-term" class="select boe-field" data-current="{{ invoice_values.delivery_term }}" {% if not is_draft %}disabled{% endif %}>{% for code, label in delivery_term_options %}<option value="{{ code }}" {% if invoice_values.delivery_term == code %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
               <div class="kv__label"><label for="inv-country-of-delivery">Country of Delivery&#160;<span class="req boe-req">*</span></label></div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="inv-country-of-delivery-code" class="input boe-code-box" aria-label="Country of delivery code" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="country" data-code-field="inv-country-of-delivery-code" data-name-field="inv-country-of-delivery" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="inv-country-of-delivery" value="{{ invoice_values.country_of_delivery }}" aria-label="Country of delivery name" {% if not is_draft %}readonly{% endif %}></span></div>
               <div class="kv__label"><label for="inv-delivery-place">Delivery Place&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--wide"><input id="inv-delivery-place" class="input boe-field boe-wide-field" value="{{ invoice_values.delivery_place }}" {% if not is_draft %}readonly{% endif %}></div>
-              <div class="kv__label">Currency&#160;<span class="req boe-req">*</span></div><div class="kv__field kv__field--left"><span class="boe-compound boe-currency-split" data-raw="{{ invoice_values.currency }}" data-sep=", "><span class="boe-box boe-code-box"></span><button class="boe-lookup-btn" type="button" disabled title="Currency lookup is not part of this training step"><svg class="icon"><use href="#i-search"></use></svg></button><span class="boe-box boe-name-box"></span></span></div>
-              <div class="kv__label">Exchange Rate</div><div class="kv__field"><input class="input boe-field boe-num-field" value="{{ invoice_values.exchange_rate }}" readonly></div>
-              <div class="kv__label">Total FOB FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.fob_fcy }}" readonly></span></div>
-              <div class="kv__label">Total FOB NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.fob_ncy }}" readonly></span></div>
-              <div class="kv__label">Total Freight FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.freight_fcy }}" readonly></span></div>
-              <div class="kv__label">Total Freight NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.freight_ncy }}" readonly></span></div>
-              <div class="kv__label">Total Insurance FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.insurance_fcy }}" readonly></span></div>
-              <div class="kv__label">Total Insurance NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.insurance_ncy }}" readonly></span></div>
-              <div class="kv__label">Total Other Costs FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.other_fcy }}" readonly></span></div>
-              <div class="kv__label">Total Other Costs NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.other_ncy }}" readonly></span></div>
-              <div class="kv__label">Total Invoice FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.invoice_fcy }}" readonly></span></div>
-              <div class="kv__label">Total Invoice NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" value="{{ invoice_values.invoice_ncy }}" readonly></span></div>
+              <div class="kv__label"><label for="inv-currency-code">Currency&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--left"><span class="boe-compound"><input id="inv-currency-code" class="input boe-code-box" value="{{ invoice_values.currency_code }}" aria-label="Currency code" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="currency" data-code-field="inv-currency-code" data-name-field="inv-currency-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input id="inv-currency-name" class="input boe-name-box" value="{{ invoice_values.currency_name }}" readonly aria-label="Currency name"></span></div>
+              <div class="kv__label">Exchange Rate</div><div class="kv__field"><input class="input boe-field boe-num-field" id="inv-exchange-rate" value="{{ invoice_values.exchange_rate }}" readonly></div>
+              <div class="kv__label">Total FOB FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" id="inv-fob-fcy" data-inv-fcy="fob" value="{{ invoice_values.fob_fcy }}" inputmode="decimal" {% if not is_draft %}readonly{% endif %}></span></div>
+              <div class="kv__label">Total FOB NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" id="inv-fob-ncy" value="{{ invoice_values.fob_ncy }}" readonly></span></div>
+              <div class="kv__label">Total Freight FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" id="inv-freight-fcy" data-inv-fcy="freight" value="{{ invoice_values.freight_fcy }}" inputmode="decimal" {% if not is_draft %}readonly{% endif %}></span></div>
+              <div class="kv__label">Total Freight NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" id="inv-freight-ncy" value="{{ invoice_values.freight_ncy }}" readonly></span></div>
+              <div class="kv__label">Total Insurance FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" id="inv-insurance-fcy" data-inv-fcy="insurance" value="{{ invoice_values.insurance_fcy }}" inputmode="decimal" {% if not is_draft %}readonly{% endif %}></span></div>
+              <div class="kv__label">Total Insurance NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" id="inv-insurance-ncy" value="{{ invoice_values.insurance_ncy }}" readonly></span></div>
+              <div class="kv__label">Total Other Costs FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" id="inv-other-fcy" data-inv-fcy="other" value="{{ invoice_values.other_fcy }}" inputmode="decimal" {% if not is_draft %}readonly{% endif %}></span></div>
+              <div class="kv__label">Total Other Costs NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" id="inv-other-ncy" value="{{ invoice_values.other_ncy }}" readonly></span></div>
+              <div class="kv__label">Total Invoice FCY</div><div class="kv__field kv__field--left"><span class="boe-money"><span class="boe-box boe-currency-tag boe-currency-fcy">USD</span><input class="input boe-field boe-num-field inv-amount" id="inv-invoice-fcy" data-inv-fcy="invoice" value="{{ invoice_values.invoice_fcy }}" inputmode="decimal" {% if not is_draft %}readonly{% endif %}></span></div>
+              <div class="kv__label">Total Invoice NCY</div><div class="kv__field"><span class="boe-money"><span class="boe-box boe-currency-tag">GHS</span><input class="input boe-field boe-num-field inv-amount" id="inv-invoice-ncy" value="{{ invoice_values.invoice_ncy }}" readonly></span></div>
             </div>
           </div>
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Additional Info.</h2>
@@ -418,11 +418,12 @@
   <script>
     window.boePortSearchUrl = "{% url 'application-port-code-search' %}";
     window.boeOfficeSearchUrl = "{% url 'application-customs-office-search' %}";
+    window.boeCurrencies = {{ currency_items|safe }};
     window.boeAreaSearchUrl = "{% url 'customs-area-code-search' 'area' %}";
     window.boeLocationSearchUrl = "{% url 'customs-area-code-search' 'location' %}";
   </script>
   <script src="{% static 'js/boe-container-codes.js' %}?v=20261211-1"></script>
-  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-3" defer></script>
+  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-4" defer></script>
   <script>
     (() => {
       const tabs = [...document.querySelectorAll(".boe-tab[data-boe-tab]")];
@@ -498,11 +499,11 @@
         if (codeEl) codeEl.textContent = code;
         if (nameEl) { nameEl.textContent = name; nameEl.title = name; }
       });
-      const currencyWrap = document.querySelector(".boe-currency-split");
-      if (currencyWrap) {
-        const currencyCode = (currencyWrap.querySelector(".boe-code-box")?.textContent || "").trim();
-        if (currencyCode) document.querySelectorAll(".boe-currency-fcy").forEach((tag) => { tag.textContent = currencyCode; });
-      }
+      const showInvoiceCurrency = () => {
+        const code = (document.querySelector("#inv-currency-code")?.value || "").trim().toUpperCase();
+        if (code) document.querySelectorAll(".boe-currency-fcy").forEach((tag) => { tag.textContent = code; });
+      };
+      showInvoiceCurrency();
       const resplitCompound = (wrap) => {
         const main = wrap.querySelector("input:not(.boe-code-box)");
         const codeBox = wrap.querySelector(".boe-code-box");
@@ -701,6 +702,35 @@
       document.querySelector("#inv-back")?.addEventListener("click", () => {
         document.querySelector('.boe-tab[data-boe-tab="blawb"]')?.click();
       });
+      // Invoice amounts (2026-12-11): the FCY boxes are typed, as on the
+      // application form; each NCY is FCY x exchange rate. Total Invoice FCY
+      // follows FOB + Freight + Insurance + Other Costs until it is typed over.
+      const invNumber = (value) => { const n = Number(String(value || "").replace(/,/g, "")); return Number.isFinite(n) ? n : 0; };
+      const invMoney = (n) => n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const invAmount = (slug) => String(invNumber(document.querySelector(`#inv-${slug}-fcy`)?.value));
+      function calculateBoeInvoice(event) {
+        const rate = invNumber(document.querySelector("#inv-exchange-rate")?.value);
+        const parts = ["fob", "freight", "insurance", "other"];
+        const invoiceBox = document.querySelector("#inv-invoice-fcy");
+        if (!invoiceBox) return;
+        if (event?.target === invoiceBox) invoiceBox.dataset.typed = "1";
+        if (!invoiceBox.dataset.typed) invoiceBox.value = invMoney(parts.reduce((sum, slug) => sum + invNumber(document.querySelector(`#inv-${slug}-fcy`).value), 0));
+        [...parts, "invoice"].forEach((slug) => {
+          document.querySelector(`#inv-${slug}-ncy`).value = invMoney(invNumber(document.querySelector(`#inv-${slug}-fcy`).value) * rate);
+        });
+      }
+      // Choosing a currency sets its exchange rate and recalculates NCY.
+      document.querySelector("#inv-currency-name")?.addEventListener("change", () => {
+        const code = (document.querySelector("#inv-currency-code").value || "").trim().toUpperCase();
+        const match = (window.boeCurrencies || []).find(([itemCode]) => itemCode === code);
+        document.querySelector("#inv-exchange-rate").value = match ? Number(match[2]).toFixed(4) : "";
+        showInvoiceCurrency();
+        calculateBoeInvoice();
+      });
+      document.querySelectorAll("[data-inv-fcy]").forEach((box) => {
+        box.addEventListener("input", calculateBoeInvoice);
+        box.addEventListener("change", () => { box.value = invMoney(invNumber(box.value)); calculateBoeInvoice(); });
+      });
       document.querySelector("#save-invoice-draft")?.addEventListener("click", async (event) => {
         const button = event.currentTarget;
         button.disabled = true;
@@ -713,6 +743,9 @@
               delivery_place: document.querySelector("#inv-delivery-place")?.value || "",
               delivery_term: document.querySelector("#inv-delivery-term")?.value || "",
               mode_of_payment_cd: document.querySelector("#inv-mode-of-payment")?.value || "01",
+              currency: (document.querySelector("#inv-currency-code")?.value || "").trim().toUpperCase(),
+              fob_fcy: invAmount("fob"), freight_fcy: invAmount("freight"), insurance_fcy: invAmount("insurance"),
+              other_costs_fcy: invAmount("other"), invoice_fcy: invAmount("invoice"),
             } }),
           });
           const data = await response.json().catch(() => ({}));
