@@ -1217,11 +1217,54 @@ def assessment_edit(request, assessment_id):
         assessment.time_limit_minutes = form.cleaned_data["time_limit_minutes"]
         assessment.save(update_fields=("title", "pass_percentage", "maximum_attempts", "randomize_questions", "time_limit_minutes"))
         messages.success(request, "Assessment updated.")
-        return redirect("assessment-edit", assessment_id=assessment.pk)
-    questions = assessment.items.select_related("question_version", "source_lesson", "source_module").order_by("order", "id")
+        return redirect(f'{reverse("assessment-edit", args=[assessment.pk])}?tab=settings')
+    questions = list(
+        assessment.items.select_related("question_version", "source_lesson", "source_module")
+        .prefetch_related("question_version__options").order_by("order", "id")
+    )
     return render_student_page(request, "instructor_portal/assessment_edit.html", {
         "assessment": assessment, "form": form, "questions": questions, "bank": _bank_summary(assessment, questions),
+        "groups": _question_groups(assessment, questions),
+        "kind_label": _assessment_kind_label(assessment),
+        "active_tab": "settings" if request.method == "POST" else "questions",
     })
+
+
+def _assessment_kind_label(assessment):
+    return "Final exam" if assessment.assessment_type == Assessment.Type.FINAL_THEORY else "Module test"
+
+
+def _question_groups(assessment, items):
+    """The question bank grouped by where each question comes from
+    (question bank redesign, 2026-12-11): a module test by lesson, a final
+    exam by module, in course order, with untagged questions last. Every
+    source is listed, even with no questions, so gaps show. Questions are
+    numbered through the groups in that order."""
+    if assessment.assessment_type == Assessment.Type.MODULE and assessment.module_id:
+        sources = list(assessment.module.lessons.order_by("order", "title"))
+        key, word, untagged = "source_lesson_id", "Lesson", "No lesson"
+    elif assessment.assessment_type == Assessment.Type.FINAL_THEORY:
+        sources = list(assessment.programme_version.modules.order_by("order", "title"))
+        key, word, untagged = "source_module_id", "Module", "No module"
+    else:
+        return [{"key": "all", "number": None, "title": "", "label": "", "items": list(items)}] if items else []
+    groups = [
+        {"key": str(source.pk), "number": index, "title": source.title, "label": f"{word} {index}", "items": []}
+        for index, source in enumerate(sources, start=1)
+    ]
+    by_key = {group["key"]: group for group in groups}
+    loose = {"key": "none", "number": None, "title": untagged, "label": "", "items": []}
+    for item in items:
+        source_id = getattr(item, key)
+        by_key.get(str(source_id), loose)["items"].append(item)
+    if loose["items"]:
+        groups.append(loose)
+    counter = 0
+    for group in groups:
+        for item in group["items"]:
+            counter += 1
+            item.number = counter
+    return groups
 
 
 def _bank_summary(assessment, items):
@@ -1250,11 +1293,17 @@ def assessment_question_add(request, assessment_id):
     if request.method == "POST" and form.is_valid():
         form.save(assessment)
         messages.success(request, "Question added.")
+        if "add_another" in request.POST:
+            return redirect("assessment-question-add", assessment_id=assessment.pk)
         return redirect("assessment-edit", assessment_id=assessment.pk)
     return render_student_page(
         request,
         "instructor_portal/assessment_question_form.html",
-        {"assessment": assessment, "form": form, "heading": "Add a question", "back_url": reverse("assessment-edit", args=[assessment.pk])},
+        {
+            "assessment": assessment, "form": form, "heading": "Add a question", "adding": True,
+            "kind_label": _assessment_kind_label(assessment), "number": assessment.items.count() + 1,
+            "back_url": reverse("assessment-edit", args=[assessment.pk]),
+        },
     )
 
 
@@ -1286,9 +1335,21 @@ def assessment_question_edit(request, assessment_id, question_version_id):
             "form": form,
             "heading": "Edit question",
             "question_version": question_version,
+            "kind_label": _assessment_kind_label(assessment),
+            "number": _question_number(assessment, question_version),
             "back_url": reverse("assessment-edit", args=[assessment.pk]),
         },
     )
+
+
+def _question_number(assessment, question_version):
+    """The number the question has on the questions page."""
+    items = list(assessment.items.select_related("question_version").order_by("order", "id"))
+    for group in _question_groups(assessment, items):
+        for item in group["items"]:
+            if item.question_version_id == question_version.pk:
+                return item.number
+    return None
 
 
 @login_required

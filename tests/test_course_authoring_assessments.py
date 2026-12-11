@@ -166,12 +166,14 @@ def test_assessment_editor_renders_structured_question_navigation(client, instru
     content = response.content.decode()
 
     assert response.status_code == 200
-    assert 'class="tabs cd-assessment-tabs"' in content
-    assert 'class="pill pill--neutral cd-tab-count">1</span>' in content
-    assert 'class="card stack cd-assessment-question"' in content
+    # Question bank redesign (2026-12-11): Questions and Settings tabs, each
+    # question folded to its text and correct answer, grouped by lesson.
+    assert 'data-authoring-tab="questions"' in content and 'data-authoring-tab="settings"' in content
+    assert 'Questions <span class="count-badge">1</span>' in content
+    assert "data-bank-question" in content
     assert "Which document records the shipment?" in content
-    assert "Correct answer" in content
-    assert "Feedback included" in content
+    assert "Correct answer: " in content
+    assert "Review" not in content.split('data-authoring-tabs', 1)[1].split("</nav>", 1)[0]
 
 
 @pytest.mark.django_db
@@ -441,3 +443,42 @@ def test_removing_a_standalone_assessment_question_deletes_it(client, instructor
     assert response.status_code == 302
     assert not QuestionVersion.objects.filter(pk=question_version.pk).exists()
     assert not AssessmentItem.objects.filter(assessment=assessment).exists()
+
+
+@pytest.mark.django_db
+def test_question_bank_page_groups_numbers_and_edits_long_answers(client, instructor, draft_course):
+    """Question bank redesign (2026-12-11): questions grouped by lesson and
+    numbered in that order; "Save and add another"; answers up to the 600
+    characters the database holds; settings saves return to the Settings tab."""
+    module = draft_course["module"]
+    second = Lesson.objects.create(module=module, slug="second-lesson", title="Second Lesson", order=2)
+    first = module.lessons.get(order=1)
+    assessment = Assessment.objects.create(
+        programme_version=draft_course["version"], module=module,
+        title="Grouped test", assessment_type=Assessment.Type.MODULE,
+    )
+    client.force_login(instructor)
+    add_url = reverse("assessment-question-add", args=[assessment.pk])
+    form_page = client.get(add_url).content.decode()
+    assert "Module test · Question 1" in form_page and "Save and add another" in form_page
+
+    response = client.post(add_url, _question_payload(prompt="Asked about the second lesson?", source_lesson=str(second.pk), add_another="1"))
+    assert response.status_code == 302 and response["Location"] == add_url
+    long_answer = "A" * 550
+    response = client.post(add_url, _question_payload(prompt="Asked about the first lesson?", correct=long_answer, source_lesson=str(first.pk)))
+    assert response.status_code == 302 and response["Location"] == reverse("assessment-edit", args=[assessment.pk])
+
+    page = client.get(reverse("assessment-edit", args=[assessment.pk])).content.decode()
+    assert page.index("Lesson 1 · Assessed Lesson") < page.index("Lesson 2 · Second Lesson")
+    assert page.index("Asked about the first lesson?") < page.index("Asked about the second lesson?")
+    assert long_answer in page
+
+    long_question = assessment.items.get(source_lesson=first).question_version
+    edit_url = reverse("assessment-question-edit", args=[assessment.pk, long_question.pk])
+    assert "Module test · Question 1" in client.get(edit_url).content.decode()
+    response = client.post(edit_url, _question_payload(prompt="Asked about the first lesson?", correct=long_answer + "B", source_lesson=str(first.pk)))
+    assert response.status_code == 302
+    assert long_question.options.get(is_correct=True).label == long_answer + "B"
+
+    response = client.post(reverse("assessment-edit", args=[assessment.pk]), {"title": "Grouped test", "pass_percentage": "70", "maximum_attempts": "3", "time_limit_minutes": "30"})
+    assert response["Location"].endswith("?tab=settings")

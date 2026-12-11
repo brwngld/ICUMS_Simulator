@@ -283,7 +283,7 @@ class LessonCheckEditForm(forms.Form):
         choices = []
         for index, option in enumerate(self.options, start=1):
             self.fields[f"option_{index}"] = forms.CharField(
-                max_length=300, label=f"Answer {index}", initial=option.label
+                max_length=600, label=f"Answer {index}", initial=option.label
             )
             choices.append((str(option.pk), f"Answer {index}"))
         correct = next((option.pk for option in self.options if option.is_correct), None)
@@ -332,10 +332,10 @@ class AssessmentQuestionForm(forms.Form):
         help_text="Shown after the learner answers, so explain why the correct answer is right.",
         widget=forms.Textarea(attrs={"rows": 3}),
     )
-    option_1 = forms.CharField(max_length=300, label="Answer 1")
-    option_2 = forms.CharField(max_length=300, label="Answer 2")
-    option_3 = forms.CharField(max_length=300, label="Answer 3", required=False)
-    option_4 = forms.CharField(max_length=300, label="Answer 4", required=False)
+    option_1 = forms.CharField(max_length=600, label="Answer 1")
+    option_2 = forms.CharField(max_length=600, label="Answer 2")
+    option_3 = forms.CharField(max_length=600, label="Answer 3", required=False)
+    option_4 = forms.CharField(max_length=600, label="Answer 4", required=False)
     correct_position = forms.ChoiceField(
         label="Correct answer",
         choices=(("1", "Answer 1"), ("2", "Answer 2"), ("3", "Answer 3"), ("4", "Answer 4")),
@@ -352,16 +352,21 @@ class AssessmentQuestionForm(forms.Form):
             self.fields["source_lesson"] = forms.ModelChoiceField(
                 queryset=assessment.module.lessons.order_by("order", "title"), required=False,
                 label="From lesson", empty_label="— Choose the lesson —",
-                help_text="Each student gets questions spread across the lessons.",
+                help_text="Each student gets questions spread across the lessons.", widget=forms.Select(attrs={"class": "select"}),
             )
             self.source_field = "source_lesson"
         elif assessment is not None and assessment.assessment_type == Assessment.Type.FINAL_THEORY:
             self.fields["source_module"] = forms.ModelChoiceField(
                 queryset=assessment.programme_version.modules.order_by("order", "title"), required=False,
                 label="From module", empty_label="— Choose the module —",
-                help_text="Each student gets questions spread across the modules.",
+                help_text="Each student gets questions spread across the modules.", widget=forms.Select(attrs={"class": "select"}),
             )
             self.source_field = "source_module"
+
+    @property
+    def answer_fields(self):
+        """The four answer boxes, in order, for templates that lay them out themselves."""
+        return [self[f"option_{position}"] for position in range(1, 5)]
 
     def clean(self):
         cleaned = super().clean()

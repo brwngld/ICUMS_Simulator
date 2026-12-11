@@ -255,7 +255,7 @@ def test_the_builder_tags_questions_and_warns_about_a_small_bank(course):
     page = client.get(reverse("assessment-edit", args=[test.pk])).content.decode()
     assert "Each student gets 1 question" in page
     assert "Add at least 18 questions so students get different sets." in page
-    assert "Lesson: Lesson 3" in page
+    assert f'data-bank-group="{course["lessons"][2].pk}"' in page  # grouped under its lesson
     assert "Time limit (minutes)" in page
 
 

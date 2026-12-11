@@ -1,16 +1,115 @@
 {% extends "core/base_student.html" %}{% load static %}
-{% block title %}{{ assessment.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Assessment{% endblock %}
+{% block title %}{{ assessment.title }} · ICUMS Simulator{% endblock %}{% block workspace_name %}Theory builder{% endblock %}
+
+{% comment %}
+A module test's or final exam's questions and settings (question bank
+redesign approved 2026-12-11, design/prototype/theory-questions.html):
+questions grouped by lesson or module with a "By ..." list to filter them;
+each question folds away to its text and correct answer.
+{% endcomment %}
+
 {% block content %}
 <div class="cd cd-page cd-instructor">
-<main class="cd-page-body">
+<main class="cd-page-body qb">
   <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'course-builder-detail' assessment.programme_version_id %}">← {{ assessment.programme_version.programme.name }}</a></nav>
-  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Draft course · {{ assessment.get_assessment_type_display }}</p><h1 class="h1">{% if assessment.module %}Module Assessment{% else %}Final Theory Assessment{% endif %}</h1><p class="muted">Configure the real assessment settings, questions, correct answers and explanatory feedback.</p></div><div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'assessment-preview' assessment.pk %}">Learner Preview</a></div></header>
-  <ol class="cd-build-steps" aria-label="Build steps"><li><span class="pill pill--success">1 Create course</span></li><li><span class="pill pill--success">2 Add modules</span></li><li><span class="pill {% if assessment.programme_version.modules.first.lessons.exists %}pill--success{% else %}pill--neutral{% endif %}">3 Create lessons</span></li><li><span class="pill pill--neutral">4 Add sections</span></li><li><span class="pill pill--brand">5 Configure assessment</span></li><li><span class="pill pill--neutral">6 Review and publish</span></li></ol>
-  <section class="card card--flush">
-    <nav class="tabs cd-assessment-tabs" role="tablist" aria-label="Assessment editor sections" data-authoring-tabs><button class="tab" type="button" role="tab" aria-selected="true" data-authoring-tab="settings"><span class="num-badge">1</span>Settings</button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="questions" tabindex="-1"><span class="num-badge">2</span>Questions <span class="pill pill--neutral cd-tab-count">{{ questions|length }}</span></button><button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="review" tabindex="-1"><span class="num-badge">3</span>Review</button></nav>
+
+  <header class="cd-page-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">{{ kind_label }} · Draft</p>
+      <h1 class="h1">{{ assessment.title }}</h1>
+      <p class="tp-meta">
+        <span>{{ questions|length }} question{{ questions|length|pluralize }}</span>
+        {% if bank %}<span>Each student gets {{ bank.asks }}</span>{% endif %}
+        <span>{% if assessment.time_limit_minutes %}{{ assessment.time_limit_minutes }} minutes{% else %}Untimed{% endif %}</span>
+        <span>Pass mark {{ assessment.pass_percentage|floatformat:0 }}%</span>
+        <span>{% if assessment.maximum_attempts %}{{ assessment.maximum_attempts }} attempt{{ assessment.maximum_attempts|pluralize }}{% else %}Unlimited attempts{% endif %}</span>
+      </p>
+    </div>
+    <div class="row row--wrap" style="gap:8px">
+      <a class="btn btn--secondary" href="{% url 'assessment-preview' assessment.pk %}">Student view</a>
+      <a class="btn btn--primary" href="{% url 'assessment-question-add' assessment.pk %}">+ Add question</a>
+    </div>
+  </header>
+
+  <nav class="tabs qb-tabs" role="tablist" aria-label="{{ kind_label }}" data-authoring-tabs>
+    <button class="tab" type="button" role="tab" aria-selected="{% if active_tab == 'questions' %}true{% else %}false{% endif %}" data-authoring-tab="questions">Questions <span class="count-badge">{{ questions|length }}</span></button>
+    <button class="tab" type="button" role="tab" aria-selected="{% if active_tab == 'settings' %}true{% else %}false{% endif %}" data-authoring-tab="settings">Settings</button>
+  </nav>
+
+  <section data-authoring-panel="questions"{% if active_tab != 'questions' %} hidden{% endif %}>
+    {% if questions %}
+    <div class="qb-layout" data-question-bank>
+      {% if bank %}
+      <aside class="card qb-cover{% if bank.too_small %} qb-cover--low{% endif %}" aria-label="Questions by {{ bank.source_label }}">
+        <h2 class="h3">By {{ bank.source_label }}</h2>
+        <p class="small muted">Each student gets {{ bank.asks }} question{{ bank.asks|pluralize }}, drawn at random and spread across the {{ bank.source_label }}s.</p>
+        {% if bank.too_small %}<p class="small muted">Add at least {{ bank.recommended }} questions so students get different sets.</p>{% endif %}
+        {% if bank.untagged %}<p class="small muted">{{ bank.untagged }} question{{ bank.untagged|pluralize }} {{ bank.untagged|pluralize:"has,have" }} no {{ bank.source_label }}. Edit {{ bank.untagged|pluralize:"it,them" }} to choose one.</p>{% endif %}
+        <label class="qb-cover__pick"><span class="sr-only">Show questions from</span>
+          <select class="select" data-bank-filter-select>
+            <option value="all">All {{ bank.source_label }}s ({{ questions|length }})</option>
+            {% for group in groups %}<option value="{{ group.key }}">{% if group.number %}{{ group.number }} · {% endif %}{{ group.title }} ({{ group.items|length }})</option>{% endfor %}
+          </select>
+        </label>
+        <ul class="qb-cover__list">
+          <li><button type="button" class="qb-cover__row" data-bank-filter="all" aria-pressed="true"><span>All {{ bank.source_label }}s</span><span class="qb-cover__n">{{ questions|length }}</span></button></li>
+          {% for group in groups %}
+          <li><button type="button" class="qb-cover__row" data-bank-filter="{{ group.key }}" aria-pressed="false"><span class="qb-cover__name">{% if group.number %}<span class="qb-cover__num">{{ group.number }}</span>{% endif %}<span>{{ group.title }}</span></span><span class="qb-cover__n{% if not group.items %} qb-cover__n--none{% endif %}">{{ group.items|length }}</span></button></li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
+
+      <div class="qb-main">
+        <div class="qb-tools">
+          <label class="qb-search"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-search"></use></svg><span class="sr-only">Search questions</span><input class="input" type="search" placeholder="Search questions" data-bank-search></label>
+          <button type="button" class="btn btn--quiet btn--sm" data-bank-toggle-all data-show-label="Show all answers" data-hide-label="Hide all answers">Show all answers</button>
+        </div>
+
+        {% for group in groups %}{% if group.items %}
+        <section class="qb-group" data-bank-group="{{ group.key }}">
+          {% if group.title %}<h2 class="qb-group__head"><span>{% if group.label %}{{ group.label }} · {% endif %}{{ group.title }}</span><span class="small muted">{{ group.items|length }} question{{ group.items|length|pluralize }}</span></h2>{% endif %}
+          <ol class="qb-list">
+            {% for item in group.items %}
+            <li>
+              <details class="qb-q" data-bank-question>
+                <summary class="qb-q__top">
+                  <span class="num-badge num-badge--brand">{{ item.number }}</span>
+                  <span class="qb-q__body">
+                    <span class="qb-q__prompt">{{ item.question_version.prompt }}</span>
+                    {% for option in item.question_version.options.all %}{% if option.is_correct %}<span class="qb-q__right"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span><span class="sr-only">Correct answer: </span>{{ option.label }}</span></span>{% endif %}{% endfor %}
+                  </span>
+                  <span class="qb-q__actions">
+                    <a class="btn btn--secondary btn--sm" href="{% url 'assessment-question-edit' assessment.pk item.question_version.pk %}">Edit</a>
+                    <svg class="icon qb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg>
+                  </span>
+                </summary>
+                <div class="qb-q__open">
+                  <ol class="qb-answers">
+                    {% for option in item.question_version.options.all %}
+                    <li{% if option.is_correct %} class="is-correct"{% endif %}><span class="qb-answers__mark">{% if option.is_correct %}<svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg>{% else %}{{ forloop.counter }}{% endif %}</span><span>{{ option.label }}{% if option.is_correct %}<span class="sr-only"> (correct answer)</span>{% endif %}</span></li>
+                    {% endfor %}
+                  </ol>
+                  {% if item.question_version.explanation %}<div class="qb-feedback"><p class="qb-feedback__label">Feedback</p><p class="small">{{ item.question_version.explanation|linebreaksbr }}</p></div>{% endif %}
+                  <div class="qb-q__foot">
+                    <span class="pill pill--neutral">{{ item.question_version.points }} point{{ item.question_version.points|pluralize }}</span>
+                    <form method="post" action="{% url 'assessment-question-delete' assessment.pk item.question_version.pk %}">{% csrf_token %}<button class="btn btn--quiet btn--sm qb-remove" type="submit">Remove</button></form>
+                  </div>
+                </div>
+              </details>
+            </li>
+            {% endfor %}
+          </ol>
+        </section>
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+    {% else %}
+    <section class="card cd-empty"><p class="muted">No questions yet. Publishing requires at least one valid question.</p></section>
+    {% endif %}
   </section>
 
-  <section data-authoring-panel="settings">
+  <section data-authoring-panel="settings"{% if active_tab != 'settings' %} hidden{% endif %}>
     <div class="split split--main-aside">
       <form method="post" class="card stack cd-fields">{% csrf_token %}
         <div class="cd-card-head"><div><h2 class="h2">Assessment settings</h2><p class="small muted">Attempt limits, time limit and pass mark come from these saved values.</p></div><span class="pill pill--neutral">Draft</span></div>
@@ -23,34 +122,8 @@
       <aside class="card stack"><h2 class="h3">Current policy</h2><dl class="cd-dl small"><dt>Pass mark</dt><dd>{{ assessment.pass_percentage|floatformat:0 }}%</dd><dt>Time limit</dt><dd>{% if assessment.time_limit_minutes %}{{ assessment.time_limit_minutes }} minutes{% else %}Untimed{% endif %}</dd><dt>Maximum attempts</dt><dd>{{ assessment.maximum_attempts|default:"Unlimited" }}</dd><dt>Question order</dt><dd>{% if bank %}A random set for each student{% elif assessment.randomize_questions %}Shuffled{% else %}Authored order{% endif %}</dd></dl></aside>
     </div>
   </section>
-
-  <section class="stack" data-authoring-panel="questions" hidden>
-    <div class="row row--between row--wrap" style="gap:10px"><div class="stack" style="gap:2px"><h2 class="h2">Assessment questions</h2><p class="small muted">{{ questions|length }} configured question{{ questions|length|pluralize }}. Practice questions remain separate from formal scoring.</p></div><a class="btn btn--primary" href="{% url 'assessment-question-add' assessment.pk %}">+ Add question</a></div>
-    {% if bank %}
-      <section class="card stack cd-bank{% if bank.too_small %} cd-bank--low{% endif %}" style="gap:4px" aria-label="Question bank">
-        <p class="small"><strong>Each student gets {{ bank.asks }} question{{ bank.asks|pluralize }}</strong>, drawn at random and spread across the {{ bank.source_label }}s. The most a sitting asks is {{ bank.size }}.</p>
-        {% if bank.too_small %}<p class="small muted">Add at least {{ bank.recommended }} questions so students get different sets.</p>{% endif %}
-        {% if bank.untagged %}<p class="small muted">{{ bank.untagged }} question{{ bank.untagged|pluralize }} {{ bank.untagged|pluralize:"has,have" }} no {{ bank.source_label }}. Edit {{ bank.untagged|pluralize:"it,them" }} to choose one.</p>{% endif %}
-      </section>
-    {% endif %}
-    {% for item in questions %}
-    <article class="card stack cd-assessment-question" style="gap:12px">
-      <div class="row row--between row--wrap" style="gap:12px;align-items:flex-start">
-        <div class="row" style="gap:12px;align-items:flex-start;min-width:0;flex:1 1 280px"><span class="num-badge num-badge--brand">{{ forloop.counter }}</span><div class="stack" style="gap:6px;min-width:0"><h3 class="h3">{{ item.question_version.prompt }}</h3><div class="row row--wrap" style="gap:6px"><span class="pill pill--neutral">{{ item.question_version.points }} point{{ item.question_version.points|pluralize }}</span><span class="pill pill--neutral">{{ item.question_version.options.count }} answers</span>{% if item.source_lesson %}<span class="pill pill--neutral">Lesson: {{ item.source_lesson.title }}</span>{% elif item.source_module %}<span class="pill pill--neutral">Module: {{ item.source_module.title }}</span>{% endif %}{% if item.question_version.explanation %}<span class="pill pill--brand">Feedback included</span>{% endif %}</div></div></div>
-        <div class="cd-row-actions"><a class="btn btn--secondary btn--sm" href="{% url 'assessment-question-edit' assessment.pk item.question_version.pk %}">Edit</a><form method="post" action="{% url 'assessment-question-delete' assessment.pk item.question_version.pk %}">{% csrf_token %}<button class="btn btn--sm cd-btn-danger" type="submit">Remove</button></form></div>
-      </div>
-      <div class="cd-parts">{% for option in item.question_version.options.all %}<div class="cd-option{% if option.is_correct %} is-correct{% endif %}"><span class="num-badge{% if option.is_correct %} num-badge--brand{% endif %}">{% if option.is_correct %}✓{% else %}{{ forloop.counter }}{% endif %}</span><span>{{ option.label }}</span>{% if option.is_correct %}<strong class="small c-success">Correct answer</strong>{% endif %}</div>{% endfor %}</div>
-      {% if item.question_version.explanation %}<p class="small muted"><strong>Feedback:</strong> {{ item.question_version.explanation }}</p>{% endif %}
-    </article>
-    {% empty %}<section class="card cd-empty"><p class="muted">No questions yet. Publishing requires at least one valid question.</p></section>{% endfor %}
-  </section>
-
-  <section class="card stack" data-authoring-panel="review" hidden>
-    <div class="cd-card-head"><div><h2 class="h2">Assessment review</h2><p class="small muted">Resolve missing content before publishing the parent course.</p></div><span class="pill {% if questions %}pill--success{% else %}pill--warn{% endif %}">{% if questions %}Ready to preview{% else %}Needs questions{% endif %}</span></div>
-    <dl class="cd-dl small"><dt>Assessment title</dt><dd>{{ assessment.title }}</dd><dt>Questions</dt><dd>{{ questions|length }}</dd><dt>Pass mark</dt><dd>{{ assessment.pass_percentage|floatformat:0 }}%</dd><dt>Attempts</dt><dd>{{ assessment.maximum_attempts|default:"Unlimited" }}</dd><dt>Time policy</dt><dd>Untimed</dd></dl>
-    <div><a class="btn btn--primary" href="{% url 'assessment-preview' assessment.pk %}">Preview assessment</a></div>
-  </section>
 </main>
 </div>
-<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261210-1"></script>
+<script src="{% static 'js/instructor-theory-builder.js' %}?v=20261211-2"></script>
+<script src="{% static 'js/instructor-question-bank.js' %}?v=20261211-1"></script>
 {% endblock %}

@@ -1,24 +1,69 @@
 {% extends "core/base_student.html" %}
 
 {% block title %}{{ heading }} · ICUMS Simulator{% endblock %}
-{% block workspace_name %}Assessment question{% endblock %}
+{% block workspace_name %}Theory builder{% endblock %}
+
+{% comment %}
+Add or edit a module test / final exam question (question bank redesign
+approved 2026-12-11, design/prototype/theory-questions.html): question,
+answers with the correct one ticked beside it, feedback; where it comes from,
+points and the save buttons in a side column.
+{% endcomment %}
+
 {% block content %}
 <div class="cd cd-page cd-instructor">
-<main class="cd-page-body">
-  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'assessment-edit' assessment.pk %}">← {{ assessment.title }}</a></nav>
-  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ assessment.title }}</p><h1 class="h1">{{ heading }}</h1><p class="muted">The first completed answer is not automatically correct — choose the correct answer below.</p></div></header>
-  <form method="post" class="card stack cd-fields" style="max-width:820px">
+<main class="cd-page-body qb">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{{ back_url }}">← {{ assessment.title }}</a></nav>
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">{{ kind_label }}{% if number %} · Question {{ number }}{% endif %}</p><h1 class="h1">{{ heading }}</h1></div></header>
+
+  <form method="post" class="qf-layout" novalidate>
     {% csrf_token %}
     {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
-    {{ form.prompt.as_field_group }}
-    {% if form.source_lesson %}{{ form.source_lesson.as_field_group }}{% elif form.source_module %}{{ form.source_module.as_field_group }}{% endif %}
-    <div class="cd-fields-grid"><div class="cd-fields">{{ form.points.as_field_group }}</div><div class="cd-fields">{{ form.explanation.as_field_group }}</div></div>
-    {{ form.option_1.as_field_group }}
-    {{ form.option_2.as_field_group }}
-    {{ form.option_3.as_field_group }}
-    {{ form.option_4.as_field_group }}
-    {{ form.correct_position.as_field_group }}
-    <div class="cd-form-actions"><a class="btn btn--secondary" href="{{ back_url }}">Cancel</a><button class="btn btn--primary" type="submit">Save question</button></div>
+    <div class="qf-main">
+      {% if form.non_field_errors %}<div class="card qf-errors" role="alert">{% for error in form.non_field_errors %}<p class="small">{{ error }}</p>{% endfor %}</div>{% endif %}
+
+      <section class="card qf-card">
+        <h2 class="h3"><label for="{{ form.prompt.id_for_label }}">Question</label></h2>
+        <textarea class="textarea" name="{{ form.prompt.html_name }}" id="{{ form.prompt.id_for_label }}" rows="4" required placeholder="Write the question. A short situation followed by one clear question works best."{% if form.prompt.errors %} aria-invalid="true"{% endif %}>{{ form.prompt.value|default_if_none:"" }}</textarea>
+        {% for error in form.prompt.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </section>
+
+      <fieldset class="card qf-card">
+        <legend class="sr-only">Answers</legend>
+        <div class="row row--between"><h2 class="h3" aria-hidden="true">Answers</h2><span class="small muted">Tick the correct answer</span></div>
+        <ol class="qf-answers">
+          {% for field in form.answer_fields %}
+          <li>
+            <label class="qf-answer__pick"><input type="radio" name="{{ form.correct_position.html_name }}" value="{{ forloop.counter }}"{% if form.correct_position.value|stringformat:"s" == forloop.counter|stringformat:"s" %} checked{% endif %}><span class="sr-only">Answer {{ forloop.counter }} is correct</span></label>
+            <span class="qf-answer__num" aria-hidden="true">{{ forloop.counter }}</span>
+            <textarea class="textarea qf-answer__text" name="{{ field.html_name }}" id="{{ field.id_for_label }}" rows="1" maxlength="600" aria-label="Answer {{ forloop.counter }}" placeholder="Answer {{ forloop.counter }}{% if not field.field.required %} (optional){% endif %}"{% if field.errors %} aria-invalid="true"{% endif %}>{{ field.value|default_if_none:"" }}</textarea>
+            {% for error in field.errors %}<p class="field-error qf-answer__error">{{ error }}</p>{% endfor %}
+          </li>
+          {% endfor %}
+        </ol>
+        <p class="small muted">At least two answers. The correct one doesn't have to be first; students see the answers in this order.</p>
+      </fieldset>
+
+      <section class="card qf-card">
+        <h2 class="h3"><label for="{{ form.explanation.id_for_label }}">Feedback</label></h2>
+        <textarea class="textarea" name="{{ form.explanation.html_name }}" id="{{ form.explanation.id_for_label }}" rows="4" placeholder="Explain why the correct answer is right and why the others are wrong.">{{ form.explanation.value|default_if_none:"" }}</textarea>
+        <p class="small muted">Students see this after they answer.</p>
+      </section>
+    </div>
+
+    <aside class="qf-side">
+      <section class="card qf-card">
+        {% for field in form %}{% if field.name == "source_lesson" or field.name == "source_module" %}
+        <div class="field"><label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}<p class="small muted">{{ field.help_text }}</p>{% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+        {% endif %}{% endfor %}
+        <div class="field"><label class="label" for="{{ form.points.id_for_label }}">{{ form.points.label }}</label><input class="input qf-points" type="number" name="{{ form.points.html_name }}" id="{{ form.points.id_for_label }}" min="1" value="{{ form.points.value|default_if_none:1 }}" required>{% for error in form.points.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+      </section>
+      <div class="qf-actions">
+        <button class="btn btn--primary btn--block" type="submit">Save question</button>
+        {% if adding %}<button class="btn btn--secondary btn--block" type="submit" name="add_another" value="1">Save and add another</button>{% endif %}
+        <a class="btn btn--quiet btn--block" href="{{ back_url }}">Cancel</a>
+      </div>
+    </aside>
   </form>
 </main>
 </div>
