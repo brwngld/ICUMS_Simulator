@@ -25,7 +25,7 @@
       {% endif %}
     {% endif %}
     {% if not passed %}
-      <p class="small" style="max-width:560px">You need {{ pass_mark }}% or more to pass. Review the questions below, revisit the lesson sections, and retake the assessment when you are ready.</p>
+      <p class="small" style="max-width:560px">You need {{ pass_mark }}% or more to pass. Review the questions below{% if blocked_reason %} and revisit the lesson sections.{% else %}, revisit the lesson sections, and retake the assessment when you are ready.{% endif %}</p>
     {% endif %}
     <div class="row row--wrap" style="justify-content:center">
       <a class="btn btn--secondary" href="#answer-review">Review answers</a>

@@ -15,11 +15,11 @@ the legend, .quiz-option, [data-mark-review], .quiz-progress and the #quiz-* ids
 <main class="cd-page-body">
   <section class="card card--pad-lg stack" aria-labelledby="quiz-h">
     <div class="row row--between row--wrap">
-      <p class="eyebrow eyebrow--brand row" style="gap:6px"><svg class="icon icon--sm"><use href="#i-checksq"></use></svg>Module Assessment</p>
+      <p class="eyebrow eyebrow--brand row" style="gap:6px"><svg class="icon icon--sm"><use href="#i-checksq"></use></svg>{% if assessment.module_id %}Module Assessment{% else %}Final theory examination{% endif %}</p>
       <a class="btn btn--quiet" href="{{ return_to }}">← Back to lessons</a>
     </div>
     <h1 id="quiz-h" class="h1">{{ assessment.title }}</h1>
-    <p class="muted">{{ assessment_description }}</p>
+    {% if assessment_description %}<p class="muted">{{ assessment_description }}</p>{% endif %}
     <div class="stats cd-stats-4" aria-label="Assessment information">
       <div><span class="small muted">Questions</span><strong>{{ question_count }}</strong></div>
       {% if attempt.deadline_at %}
@@ -81,7 +81,7 @@ the legend, .quiz-option, [data-mark-review], .quiz-progress and the #quiz-* ids
       </section>
       <section class="card stack">
         <div class="row"><span class="tile-icon tile-icon--brand"><svg class="icon"><use href="#i-help"></use></svg></span><h2 class="h3">Helpful information</h2></div>
-        <p class="small muted">There is no time limit. Read each question carefully. You can review your answers before submitting.</p>
+        <p class="small muted">{% if not assessment.time_limit_minutes %}There is no time limit. {% endif %}Read each question carefully. You can review your answers before submitting.</p>
       </section>
     </aside>
   </div>

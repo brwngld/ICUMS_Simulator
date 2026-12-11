@@ -215,6 +215,9 @@ def _clear_desk_dashboard(request, learning, programme_percentage, enrolment=Non
     now = path[now_index] if now_index is not None else None
     course = getattr(module["module"], "course", None) if module else None
     question_count = AssessmentItem.objects.filter(assessment=module["assessment"]).count() if module and module["assessment"] else 0
+    if question_count and module["assessment"].draw_size:
+        # Each sitting asks at most the draw size, not the whole bank.
+        question_count = min(question_count, module["assessment"].draw_size)
     week_ago = timezone.now() - timedelta(days=7)
     finished_this_week = LessonProgress.objects.filter(enrolment=enrolment, completed_at__gte=week_ago).count() if enrolment else 0
     passed = sum(item["assessment_state"] == "passed" for item in learning["visible_modules"])

@@ -257,3 +257,40 @@ def test_the_builder_tags_questions_and_warns_about_a_small_bank(course):
     assert "Add at least 18 questions so students get different sets." in page
     assert "Lesson: Lesson 3" in page
     assert "Time limit (minutes)" in page
+
+
+@pytest.mark.django_db
+def test_learner_pages_describe_timed_tests_and_the_final_exam_truthfully(client, course):
+    """Found while checking the learner side in the browser (2026-12-11)."""
+    test = course["test"]
+    _fill(test, 4, course["lessons"], "source_lesson")  # a bank of 16; each sitting asks 12
+    course["version"].programme.description = "Moving goods out of the country."
+    course["version"].programme.save()
+    final = Assessment.objects.create(
+        programme_version=course["version"], title="Export Basics final exam", assessment_type=Assessment.Type.FINAL_THEORY,
+        pass_percentage=70, maximum_attempts=3, time_limit_minutes=60, is_published=True,
+    )
+    _fill(final, 3, [course["module"]], "source_module")
+    ModuleProgress.objects.create(enrolment=course["enrolment"], module=course["module"], status=ModuleProgress.Status.COMPLETED)
+    client.force_login(course["student"])
+
+    overview = client.get(reverse("module-overview", args=[course["module"].code])).content.decode()
+    assert "<dt>Time policy</dt><dd>30 minutes</dd>" in overview
+    dashboard = client.get(reverse("dashboard")).content.decode()
+    assert "12 questions" in dashboard and "16 questions" not in dashboard
+
+    module_page = client.get(reverse("assessment-take", args=[test.pk])).content.decode()
+    assert "There is no time limit." not in module_page and "Module Assessment" in module_page
+
+    url = reverse("assessment-take", args=[final.pk])
+    final_page = client.get(url).content.decode()
+    assert "Final theory examination</p>" in final_page and "Module Assessment" not in final_page
+    assert "Moving goods out of the country." in final_page
+    assert "the module content" not in final_page
+
+    for _ in range(3):
+        client.get(url)
+        client.post(url, {})
+    result = client.get(client.get(url).url).content.decode()
+    assert "Ask your instructor to allow a resit." in result
+    assert "retake the assessment when you are ready" not in result

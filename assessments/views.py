@@ -69,11 +69,14 @@ def assessment_take(request, assessment_id):
         return redirect(f"{reverse('assessment-result', args=(attempt.pk,))}?{urlencode({'return_to': return_to})}")
     left = attempts_left(enrolment, assessment)
     remaining_attempts = max(left - 1, 0) if left is not None else None
-    assessment_description = (
-        assessment.module.description
-        if assessment.module and assessment.module.description
-        else "Use this assessment to demonstrate your understanding of the module content."
-    )
+    if assessment.module_id is None:
+        # The final exam covers the whole course, so it shows the course's own
+        # description, never the module wording.
+        assessment_description = assessment.programme_version.programme.description
+    elif assessment.module.description:
+        assessment_description = assessment.module.description
+    else:
+        assessment_description = "Use this assessment to demonstrate your understanding of the module content."
     if request.method == "POST":
         if request.POST.get("action") == "save_progress":
             save_attempt_answers(attempt, request.POST)
