@@ -609,6 +609,16 @@ img, svg { display: block; }
 .sim-shell .consignment-results-table th:nth-child(9) { width: 92px; }
 .sim-shell .consignment-results-table th:nth-child(10) { width: 80px; }
 .sim-shell .consignment-results-table td .btn { padding: 0 10px; }
+/* BOE form header, as ICUMS (2026-12-11): read-only values sit in one-line
+   34px boxes, long names end in "…"; Job No., Status, BoE No. and the dates
+   ICUMS prints as plain text have no box; lookups get a square search button. */
+.sim-shell .boe-box { min-height: 34px; height: 34px; padding: 0 10px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 32px; }
+.sim-shell .boe-box.boe-box-area { height: auto; min-height: 88px; line-height: 1.45; padding-top: 8px; padding-bottom: 8px; white-space: pre-line; overflow: visible; }
+.sim-shell .boe-box.boe-date-box { width: 110px; }
+.sim-shell .boe-text { display: block; line-height: 1.4; }
+.sim-shell .boe-compound { align-items: center; gap: 6px; }
+.sim-shell .boe-compound .boe-name-box { min-width: 0; }
+.sim-shell .boe-lookup-btn { flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; }
 /* Port code lookup, as ICUMS's Common Code list (2026-12-11): fits the dialog
    with no sideways scroll; long names wrap. */
 .sim-shell .port-code-table { table-layout: fixed; width: 100%; min-width: 0; }

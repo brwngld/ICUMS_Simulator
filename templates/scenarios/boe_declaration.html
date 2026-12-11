@@ -22,9 +22,9 @@
         <section class="stack boe-tab-panel" id="boe-tab-general">
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Header</h2>
             <div class="kv">
-              <div class="kv__label">Job No.</div><div class="kv__field kv__field--left"><span class="boe-box">{{ general_values.job_no }}</span></div>
-              <div class="kv__label">Status</div><div class="kv__field"><span class="boe-box">{{ declaration.status_code_display }}</span></div>
-              <div class="kv__label">BoE No.</div><div class="kv__field kv__field--left"><span class="boe-box">{{ general_values.boe_no|default:"—" }}</span></div>
+              <div class="kv__label">Job No.</div><div class="kv__field kv__field--left"><span class="boe-text">{{ general_values.job_no }}</span></div>
+              <div class="kv__label">Status</div><div class="kv__field"><span class="boe-text">{{ declaration.status_code_display }}</span></div>
+              <div class="kv__label">BoE No.</div><div class="kv__field kv__field--left"><span class="boe-text">{{ general_values.boe_no|default:"" }}</span></div>
               <div class="kv__label">UCR No.&#160;<span class="req boe-req">*</span></div><div class="kv__field"><span class="boe-box">{{ general_values.ucr_no }}</span></div>
               <div class="kv__label">Regime&#160;<span class="req boe-req">*</span></div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-pair" data-raw="{{ general_values.regime }}" data-sep=" — "><span class="boe-box boe-code-box"></span><span class="boe-box boe-name-box"></span></span></div>
               <div class="kv__label">Customs Office&#160;<span class="req boe-req">*</span></div><div class="kv__field"><span class="boe-compound" data-raw="{{ general_values.customs_office }}" data-sep=", "><span class="boe-box boe-code-box"></span><button class="boe-lookup-btn" type="button" disabled title="Office lookup is not part of this training step"><svg class="icon"><use href="#i-search"></use></svg></button><span class="boe-box boe-name-box"></span></span></div>
@@ -35,10 +35,10 @@
               {% else %}
               <div class="kv__label">User Reference No.</div><div class="kv__field kv__field--wide"><span class="boe-box">{{ general_values.user_reference|default:"—" }}</span></div>
               {% endif %}
-              <div class="kv__label">Doc Date&#160;<span class="req boe-req">*</span></div><div class="kv__field kv__field--left"><span class="boe-box">{{ general_values.doc_date }}</span></div>
-              <div class="kv__label">Expiry Date For First Payment&#160;<span class="req boe-req">*</span></div><div class="kv__field"><span class="boe-box">{{ general_values.expiry_date }}</span></div>
-              <div class="kv__label">Dec Date</div><div class="kv__field kv__field--left"><span class="boe-box">{{ general_values.dec_date|default:"—" }}</span></div>
-              <div class="kv__label">Post Entry Date</div><div class="kv__field"><span class="boe-box">—</span></div>
+              <div class="kv__label">Doc Date&#160;<span class="req boe-req">*</span></div><div class="kv__field kv__field--left"><span class="boe-box boe-date-box">{{ general_values.doc_date }}</span></div>
+              <div class="kv__label">Expiry Date For First Payment&#160;<span class="req boe-req">*</span></div><div class="kv__field"><span class="boe-box boe-date-box">{{ general_values.expiry_date }}</span></div>
+              <div class="kv__label">Dec Date</div><div class="kv__field kv__field--left"><span class="boe-text">{{ general_values.dec_date|default:"" }}</span></div>
+              <div class="kv__label">Post Entry Date</div><div class="kv__field"><span class="boe-text"></span></div>
             </div>
           </div>
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Exporter</h2>
@@ -468,13 +468,16 @@
       document.querySelectorAll(".boe-compound[data-raw]").forEach((wrap) => {
         const raw = wrap.dataset.raw || "";
         const sep = wrap.dataset.sep || ", ";
-        const cut = raw.indexOf(sep);
-        const code = cut >= 0 ? raw.slice(0, cut) : raw;
-        const name = cut >= 0 ? raw.slice(cut + sep.length) : "";
+        // Some saved values are "CODE NAME" with no separator (e.g. "ELU1 CEPS ELUBO"):
+        // codes have no spaces, so the first space splits them.
+        let cut = raw.indexOf(sep), sepLength = sep.length;
+        if (cut < 0 && raw.trim().includes(" ")) { cut = raw.trim().indexOf(" "); sepLength = 1; }
+        const code = cut >= 0 ? raw.trim().slice(0, cut) : raw;
+        const name = cut >= 0 ? raw.trim().slice(cut + sepLength) : "";
         const codeEl = wrap.querySelector(".boe-code-box");
         const nameEl = wrap.querySelector(".boe-name-box");
         if (codeEl) codeEl.textContent = code;
-        if (nameEl) nameEl.textContent = name;
+        if (nameEl) { nameEl.textContent = name; nameEl.title = name; }
       });
       const currencyWrap = document.querySelector(".boe-currency-split");
       if (currencyWrap) {
