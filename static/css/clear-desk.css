@@ -651,6 +651,10 @@ img, svg { display: block; }
 /* Compact rows (2026-12-11): a small View button, like ICUMS's. */
 .table.ucr-documents--view .ucr-row-action { min-height: 30px; height: 30px; padding: 0 12px; font-size: var(--fs-13); }
 .table.ucr-documents--view td:first-child, .table.ucr-documents--view .ucr-reg-date { text-align: center; }
+/* Compact boxes in the eDocuments table on Create and Amend (2026-12-11), so its
+   rows sit close to the submitted view's. The rest of the form keeps its size. */
+.table.ucr-documents:not(.ucr-documents--view) .input { min-height: 34px; height: 34px; }
+.table.ucr-documents:not(.ucr-documents--view) .icon-btn { height: 34px; }
 /* Long file names wrap inside their cell on every UCR page, Create and Amend too (2026-12-11). */
 .table.ucr-documents :is(.ucr-file-cell, .ucr-wrap, .document-file-cell) { overflow-wrap: anywhere; }
 .table.ucr-documents td:last-child { text-align: center; }
