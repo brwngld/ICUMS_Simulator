@@ -665,6 +665,22 @@
   ["fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy"].forEach((key) => document.querySelector(`[data-app-field="${key}"]`).addEventListener("input", calculateInvoice));
   const deliveryTerm = document.querySelector('[data-app-field="delivery_term"]');
   if (deliveryTerm.value.includes(",")) deliveryTerm.value = deliveryTerm.value.split(",", 1)[0].trim();
+  // Delivery Terms decide which amounts can be typed (as on the BOE): FOB
+  // opens FOB only, CFR FOB and Freight, CIF FOB, Freight and Insurance, any
+  // other term all four. A closed amount is 0; the total is always the sum.
+  const openAmounts = (term) => ({ FOB: ["fob_fcy"], CFR: ["fob_fcy", "freight_fcy"], CIF: ["fob_fcy", "freight_fcy", "insurance_fcy"] }[term] || ["fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy"]);
+  function applyDeliveryTerm() {
+    if (window.appReadOnly) return;
+    const open = openAmounts(deliveryTerm.value);
+    ["fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy"].forEach((key) => {
+      const box = document.querySelector(`[data-app-field="${key}"]`);
+      box.readOnly = !open.includes(key);
+      if (box.readOnly) box.value = "0";
+    });
+    calculateInvoice();
+  }
+  deliveryTerm.addEventListener("change", applyDeliveryTerm);
+  applyDeliveryTerm();
   if (currencyCode.value) chooseCurrency(currencyCode.value.split(",", 1)[0].trim());
   else calculateInvoice();
 

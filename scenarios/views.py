@@ -1866,6 +1866,10 @@ def _parse_application_payload(request, find_ucr=None):
                   "port_arrival", "port_departure", "customs_office", "freight_station", "inland_transport_co", "inland_transport_ref",
                   "cargo_type", "delivery_term", "currency"):
         data[field] = str(payload.get(field, "") or "").strip()[:200]
+    # Delivery Terms close the amounts they don't cover (as on the BOE).
+    open_amounts = {"FOB": ("fob_fcy",), "CFR": ("fob_fcy", "freight_fcy"), "CIF": ("fob_fcy", "freight_fcy", "insurance_fcy")}.get(
+        data["delivery_term"].split(",", 1)[0].strip().upper(), ("fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy"))
+    payload = {**payload, **{key: "0" for key in ("fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy") if key not in open_amounts}}
     for field in APPLICATION_DECIMAL_FIELDS:
         raw = str(payload.get(field, "") or "").strip().replace(",", "")
         try:
