@@ -970,6 +970,17 @@ body.hyb-resizing iframe { pointer-events: none; }
   .lad-empty .lad-level__name { margin-bottom: -4px; }
   .lad-exam { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
   .lad-exam .lad-level__body { flex: 1 1 260px; }
+  /* Side panels: small edits without leaving the course page (approved
+     2026-12-11, design/prototype/theory-ladder.html). */
+  dialog.lad-panel { position: fixed; inset: 0 0 0 auto; translate: none; width: min(460px, 100vw); height: 100vh; max-height: 100vh; margin: 0; border-radius: 0; box-shadow: -8px 0 32px rgba(15, 23, 42, .18); }
+  .lad-panel__form { display: flex; flex-direction: column; height: 100%; }
+  .lad-panel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .lad-panel__head h2 { margin: 0; }
+  .lad-panel__head p { margin: 2px 0 0; }
+  .lad-panel__body { flex: 1; overflow-y: auto; gap: 16px; padding: 20px; }
+  .lad-panel__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
+  .lad-auto { margin: 0; font-size: var(--fs-12); color: var(--subtle); }
+  .lock-note { margin: 0; padding: 12px 14px; border-radius: var(--r-12); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--fs-13); color: var(--text); }
   @media (max-width: 640px) {
     .lad-rung { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
     .lad-rung::before { left: 15px; top: 32px; }

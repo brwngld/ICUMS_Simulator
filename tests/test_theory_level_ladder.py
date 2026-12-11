@@ -112,3 +112,58 @@ def test_publishing_a_course_leaves_other_courses_final_exams_alone(client, db):
     assert version.status == ProgrammeVersion.Status.PUBLISHED
     assert version.assessments.get(assessment_type=Assessment.Type.FINAL_THEORY).is_published is True
     assert other.assessments.get(assessment_type=Assessment.Type.FINAL_THEORY).is_published is False
+
+
+# --- Side panels on the course page (approved 2026-12-11) ----------------------------
+
+
+def test_the_edit_module_panel_saves_title_description_and_level_only(client, db):
+    instructor = _instructor(db, "panel-module")
+    client.force_login(instructor)
+    version = _create(client, "Panel Course", "intermediate")
+    beginner, intermediate = list(version.courses.order_by("order"))
+    first = _module(version, 1, beginner, published=False)
+    second = _module(version, 2, beginner, published=False)
+    second.prerequisite = first
+    second.save(update_fields=("prerequisite",))
+
+    page = client.get(reverse("course-builder-detail", args=[version.pk])).content.decode()
+    assert 'data-open-dialog="module-edit-panel"' in page and f'data-action="{reverse("module-edit", args=[second.pk])}"' in page
+    client.post(reverse("module-edit", args=[second.pk]), {
+        "panel": "1", "title": "Renamed", "description": "New summary.", "course": str(intermediate.pk),
+    })
+    second.refresh_from_db()
+    assert (second.title, second.description, second.course, second.difficulty) == ("Renamed", "New summary.", intermediate, "intermediate")
+    assert second.prerequisite == first, "the panel leaves the module's other settings alone"
+
+
+def test_the_level_panel_saves_an_optional_title(client, db):
+    client.force_login(_instructor(db, "panel-level"))
+    version = _create(client, "Level Panel", "beginner")
+    level = version.courses.get()
+    page = client.get(reverse("course-builder-detail", args=[version.pk])).content.decode()
+    assert 'id="level-panel"' in page
+    client.post(reverse("level-edit", args=[level.pk]), {"title": "First steps", "description": "Start here."})
+    level.refresh_from_db()
+    assert (level.title, level.description) == ("First steps", "Start here.")
+    client.post(reverse("level-edit", args=[level.pk]), {"title": "  ", "description": ""})
+    level.refresh_from_db()
+    assert level.title == "Beginner", "an empty title shows the level's name alone"
+    assert client.get(reverse("level-edit", args=[level.pk])).status_code == 405
+
+
+def test_the_course_page_panel_saves_the_learner_details(client, db):
+    client.force_login(_instructor(db, "panel-course"))
+    version = _create(client, "Course Panel", "beginner")
+    page = client.get(reverse("course-builder-detail", args=[version.pk])).content.decode()
+    assert 'id="course-panel"' in page and "Who it’s for" in page
+    response = client.post(reverse("course-edit", args=[version.pk]), {
+        "tab": "panel", "name": "Logistics Training", "description": "Short.", "overview_summary": "Learn it.",
+        "target_audience": "New staff.", "learning_outcomes": "One\nTwo", "estimated_weeks": "6",
+    })
+    assert response.url == reverse("course-builder-detail", args=[version.pk])
+    programme = version.programme
+    programme.refresh_from_db()
+    assert (programme.name, programme.target_audience, programme.estimated_weeks, programme.difficulty) == (
+        "Logistics Training", "New staff.", 6, "beginner",
+    )

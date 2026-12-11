@@ -388,6 +388,16 @@ def course_builder_detail(request, version_id):
         status=ProgrammeVersion.Status.DRAFT,
     )
     ensure_levels(version)  # older courses get a row for each level they offer
+    # The side panels (approved 2026-12-11) reuse the editors' forms.
+    course_page_form = CourseEditForm(label_suffix="", auto_id="course-page-%s", initial={
+        "name": version.programme.name,
+        "description": version.programme.description,
+        "overview_summary": version.programme.overview_summary,
+        "target_audience": version.programme.target_audience,
+        "learning_outcomes": version.programme.learning_outcomes,
+        "estimated_weeks": version.programme.estimated_weeks,
+    })
+    course_page_form.fields["target_audience"].label = "Who it’s for"
     return render_student_page(
         request,
         "instructor_portal/course_builder_detail.html",
@@ -396,6 +406,8 @@ def course_builder_detail(request, version_id):
             "outline": build_outline(version),
             "learners": version.enrolments.count(),
             "module_form": ModuleCreateForm(version, label_suffix=""),
+            "edit_module_form": ModuleCreateForm(version, label_suffix="", auto_id="edit-module-%s"),
+            "course_page_form": course_page_form,
         },
     )
 
@@ -427,6 +439,24 @@ def programme_course_edit(request, course_id):
             "issues": _programme_course_issues(course),
         },
     )
+
+
+@login_required
+@require_POST
+def level_edit(request, course_id):
+    """The course page's Level title panel (approved 2026-12-11): a level's
+    optional title and short description. An empty title shows the level's
+    name alone."""
+    from .levels import LABELS
+
+    _require_instructor(request.user)
+    course = get_object_or_404(Course, pk=course_id, programme_version__status="draft")
+    title = (request.POST.get("title") or "").strip()[:180]
+    course.title = title or LABELS.get(course.difficulty, course.title)
+    course.description = (request.POST.get("description") or "").strip()
+    course.save(update_fields=("title", "description"))
+    messages.success(request, "Level saved.")
+    return redirect("course-builder-detail", version_id=course.programme_version_id)
 
 
 @login_required
@@ -1487,6 +1517,21 @@ def course_edit(request, version_id):
             programme.learning_approach = form.cleaned_data.get("learning_approach", "")
             programme.save(update_fields=("overview_summary", "target_audience", "learning_outcomes", "learning_approach"))
             messages.success(request, "Course overview saved.")
+        elif tab == "panel":
+            # The course page's "Course page for learners" panel (approved 2026-12-11).
+            programme.name = form.cleaned_data["name"]
+            programme.description = form.cleaned_data.get("description", "")
+            programme.overview_summary = form.cleaned_data.get("overview_summary", "")
+            programme.target_audience = form.cleaned_data.get("target_audience", "")
+            programme.learning_outcomes = form.cleaned_data.get("learning_outcomes", "")
+            programme.estimated_weeks = form.cleaned_data.get("estimated_weeks") or None
+            replaced = _apply_cover(programme, form)
+            programme.save(update_fields=(
+                "name", "description", "overview_summary", "target_audience", "learning_outcomes", "estimated_weeks", "cover_image",
+            ))
+            _delete_replaced_cover(programme, replaced)
+            messages.success(request, "Course page saved.")
+            return redirect("course-builder-detail", version_id=version.pk)
         elif tab == "settings":
             programme.difficulty = form.cleaned_data.get("difficulty", "")
             programme.use_in_between_levels = form.cleaned_data.get("use_in_between_levels", False)
@@ -1520,6 +1565,12 @@ def module_edit(request, module_id):
             module.course = form.cleaned_data["course"]
         # The module's level badge follows the level it sits in (2026-12-11).
         module.difficulty = module.course.difficulty if module.course_id else ""
+        if request.POST.get("panel"):
+            # The course page's Edit module panel (approved 2026-12-11) sets
+            # only the title, description and level.
+            module.save(update_fields=("title", "description", "course", "difficulty"))
+            messages.success(request, "Module updated.")
+            return redirect("course-builder-detail", version_id=module.programme_version_id)
         module.prerequisite = form.cleaned_data["prerequisite"]
         replaced = _apply_cover(module, form)
         module.save(update_fields=("title", "description", "course", "difficulty", "prerequisite", "cover_image"))

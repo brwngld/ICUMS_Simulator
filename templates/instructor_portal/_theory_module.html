@@ -40,7 +40,7 @@
     <details class="tp-menu tb-menu">
       <summary class="btn btn--quiet" aria-label="More for module {{ row.module.title }}">Module options</summary>
       <div class="menu is-open">
-        <a class="menu__item" href="{% url 'module-edit' row.module.pk %}"><svg class="icon"><use href="#i-pencil"></use></svg>Edit module</a>
+        <button class="menu__item" type="button" data-open-dialog="module-edit-panel" data-action="{% url 'module-edit' row.module.pk %}" data-fill-title="{{ row.module.title }}" data-fill-description="{{ row.module.description }}" data-fill-course="{{ row.module.course_id|default:'' }}" data-text-where="Module {{ row.number }}{% if row.module.course_id %} · {{ row.module.course.get_difficulty_display }}{% endif %}" data-text-note="{% if row.assessment %}Its assessment has {{ row.assessment.questions }} question{{ row.assessment.questions|pluralize }}, pass mark {{ row.assessment.pass_mark }}%{% if row.assessment.attempts %}, {{ row.assessment.attempts }} attempts{% endif %}. Change these in the assessment.{% endif %}"><svg class="icon"><use href="#i-pencil"></use></svg>Edit module</button>
         <a class="menu__item" href="{% url 'module-preview' row.module.pk %}">Preview</a>
         <form method="post" action="{% url 'module-move' row.module.pk %}">{% csrf_token %}<button class="menu__item" type="submit" name="direction" value="up">Move up</button></form>
         <form method="post" action="{% url 'module-move' row.module.pk %}">{% csrf_token %}<button class="menu__item" type="submit" name="direction" value="down">Move down</button></form>

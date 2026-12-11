@@ -75,6 +75,9 @@ def _module_row(module, number):
             "title": f"Module {number} assessment",
             "href": reverse("assessment-edit", args=[assessment.pk]),
             "meta": f"{_plural(questions, 'question')} · pass mark {assessment.pass_percentage.normalize():f}%",
+            "questions": questions,
+            "pass_mark": f"{assessment.pass_percentage.normalize():f}",
+            "attempts": assessment.maximum_attempts,
             "ready": not assessment_issues,
             "issue": assessment_issues[0] if assessment_issues else "",
         }

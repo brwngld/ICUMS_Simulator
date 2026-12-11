@@ -22,6 +22,7 @@ urlpatterns = [
     path("courses/<uuid:version_id>/retire/", views.course_retire, name="course-retire"),
     path("courses/<uuid:version_id>/modules/create/", views.module_create, name="course-builder-module-create"),
     path("programme-courses/<uuid:course_id>/edit/", views.programme_course_edit, name="programme-course-edit"),
+    path("levels/<uuid:course_id>/edit/", views.level_edit, name="level-edit"),
     path("learner-courses/<uuid:course_id>/student-view/", views.course_content_preview, name="course-content-preview"),
     path("modules/<uuid:module_id>/edit/", views.module_edit, name="module-edit"),
     path("modules/<uuid:module_id>/assessments/create/", views.module_assessment_create, name="module-assessment-create"),

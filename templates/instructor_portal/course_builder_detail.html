@@ -27,7 +27,7 @@ instructor_portal/theory_outline.py.
       </p>
     </div>
     <div class="row row--wrap" style="gap:8px">
-      <a class="btn btn--secondary" href="{% url 'course-edit' version.pk %}">Course page for learners</a>
+      <button class="btn btn--secondary" type="button" data-open-dialog="course-panel">Course page for learners</button>
       <a class="btn btn--secondary" href="{% url 'course-preview' version.pk %}">Student view</a>
       {% if outline.can_publish %}
         <a class="btn btn--primary" href="{% url 'course-review' version.pk %}">Publish</a>
@@ -79,7 +79,7 @@ instructor_portal/theory_outline.py.
                 <details class="tp-menu tb-menu">
                   <summary class="btn btn--quiet" aria-label="More for level {{ rung.label }}">Level options</summary>
                   <div class="menu is-open">
-                    <a class="menu__item" href="{% url 'programme-course-edit' rung.course.pk %}"><svg class="icon"><use href="#i-pencil"></use></svg>Edit level title</a>
+                    <button class="menu__item" type="button" data-open-dialog="level-panel" data-action="{% url 'level-edit' rung.course.pk %}" data-fill-title="{{ rung.title }}" data-fill-description="{{ rung.course.description }}" data-text-name="{{ rung.label }}" data-text-where="Level {{ rung.number }} of {{ outline.ladder|length }}"><svg class="icon"><use href="#i-pencil"></use></svg>Edit level title</button>
                     <a class="menu__item" href="{% url 'course-content-preview' rung.course.pk %}">Student view</a>
                   </div>
                 </details>
@@ -127,18 +127,64 @@ instructor_portal/theory_outline.py.
     {% for row in outline.loose_modules %}{% include "instructor_portal/_theory_module.html" %}{% endfor %}
   {% endif %}
 
-  <dialog id="module-dialog" class="dialog tp-dialog" aria-labelledby="module-dialog-title">
-    <form method="post" action="{% url 'course-builder-module-create' version.pk %}" class="dialog__card cd-fields">
+  {# Side panels (approved 2026-12-11, design/prototype/theory-ladder.html) #}
+  <dialog id="module-dialog" class="dialog tp-dialog lad-panel" aria-labelledby="module-dialog-title">
+    <form method="post" action="{% url 'course-builder-module-create' version.pk %}" class="lad-panel__form">
       {% csrf_token %}
-      <div class="dialog__head"><h2 id="module-dialog-title">Add a module</h2><button class="icon-btn" type="button" data-close-dialog aria-label="Close dialog"><svg class="icon"><use href="#i-x"></use></svg></button></div>
-      {{ module_form.title.as_field_group }}
-      {{ module_form.description.as_field_group }}
-      {{ module_form.course.as_field_group }}
-      <p class="small muted">Its assessment is added for you: pass mark 70%, 3 attempts. You add the questions.</p>
-      <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Add module</button></div>
+      <div class="lad-panel__head"><div><h2 class="h2" id="module-dialog-title">Add a module</h2></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <div class="lad-panel__body cd-fields">
+        {{ module_form.title.as_field_group }}
+        {{ module_form.description.as_field_group }}
+        {{ module_form.course.as_field_group }}
+        <p class="lad-auto">Its assessment is added for you: pass mark 70%, 3 attempts. You add the questions.</p>
+      </div>
+      <div class="lad-panel__foot"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Add module</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="module-edit-panel" class="dialog tp-dialog lad-panel" aria-labelledby="module-edit-title">
+    <form method="post" action="" class="lad-panel__form">
+      {% csrf_token %}<input type="hidden" name="panel" value="1">
+      <div class="lad-panel__head"><div><h2 class="h2" id="module-edit-title">Edit module</h2><p class="small muted" data-text="where"></p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <div class="lad-panel__body cd-fields">
+        {{ edit_module_form.title.as_field_group }}
+        {{ edit_module_form.description.as_field_group }}
+        {{ edit_module_form.course.as_field_group }}
+        <p class="lock-note" data-text="note"></p>
+      </div>
+      <div class="lad-panel__foot"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Save module</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="level-panel" class="dialog tp-dialog lad-panel" aria-labelledby="level-panel-title">
+    <form method="post" action="" class="lad-panel__form">
+      {% csrf_token %}
+      <div class="lad-panel__head"><div><h2 class="h2" id="level-panel-title" data-text="name">Level</h2><p class="small muted" data-text="where"></p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <div class="lad-panel__body cd-fields">
+        <div><label for="level-title">Level title <span class="small muted">(optional)</span></label><input id="level-title" name="title" maxlength="180"><span class="helptext">Shown to learners beside the level’s name.</span></div>
+        <div><label for="level-description">Short description <span class="small muted">(optional)</span></label><textarea id="level-description" name="description" rows="3"></textarea></div>
+      </div>
+      <div class="lad-panel__foot"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Save level</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="course-panel" class="dialog tp-dialog lad-panel" aria-labelledby="course-panel-title">
+    <form method="post" action="{% url 'course-edit' version.pk %}" enctype="multipart/form-data" class="lad-panel__form">
+      {% csrf_token %}<input type="hidden" name="tab" value="panel">
+      <div class="lad-panel__head"><div><h2 class="h2" id="course-panel-title">Course page for learners</h2><p class="small muted">Everything here is optional.</p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <div class="lad-panel__body cd-fields">
+        {{ course_page_form.name.as_field_group }}
+        {{ course_page_form.description.as_field_group }}
+        {{ course_page_form.overview_summary.as_field_group }}
+        {{ course_page_form.target_audience.as_field_group }}
+        {{ course_page_form.learning_outcomes.as_field_group }}
+        {{ course_page_form.estimated_weeks.as_field_group }}
+        {{ course_page_form.cover_image.as_field_group }}
+      </div>
+      <div class="lad-panel__foot"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Save</button></div>
     </form>
   </dialog>
 </main>
 </div>
-<script src="{% static 'js/instructor-theory-courses.js' %}?v=20261211-1"></script>
+<script src="{% static 'js/instructor-theory-courses.js' %}?v=20261211-2"></script>
 {% endblock %}

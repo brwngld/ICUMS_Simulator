@@ -669,7 +669,7 @@ def test_builder_page_shows_the_level_ladder(client, db):
     assert all(not rung["modules"] for rung in ladder[1:])
     assert [row["module"].pk for row in response.context["outline"]["loose_modules"]] == [version.modules.get(code="builder-m2").pk]
     assert "Not in a level yet" in html
-    assert reverse("programme-course-edit", args=[course.pk]) in html
+    assert reverse("level-edit", args=[course.pk]) in html  # the Level title panel (2026-12-11)
 
 
 # ── §4 sidebar ──────────────────────────────────────────────────────────────
