@@ -101,13 +101,14 @@
         {% csrf_token %}<input type="hidden" name="tab" value="settings"><input type="hidden" name="name" value="{{ version.programme.name }}">
         <div class="cd-card-head"><div><h2 class="h2">Course settings</h2><p class="small muted">Difficulty level and estimated duration are shown as metadata on the learner course overview.</p></div><span class="pill pill--neutral">Draft</span></div>
         {{ form.difficulty.as_field_group }}
+        {{ form.use_in_between_levels.as_field_group }}
         {{ form.estimated_weeks.as_field_group }}
         <div class="cd-form-actions"><a class="btn btn--secondary" href="{% url 'course-builder-detail' version.pk %}">Cancel</a><button class="btn btn--primary" type="submit">Save settings</button></div>
       </form>
       <aside class="card stack">
         <h2 class="h3">Settings preview</h2>
         <dl class="cd-dl small">
-          <dt>Difficulty</dt><dd>{% if version.programme.difficulty %}<span class="pill pill--brand">{{ version.programme.get_difficulty_display }}</span>{% else %}<span class="pill pill--neutral">Not set</span>{% endif %}</dd>
+          <dt>Level</dt><dd>{% if version.programme.difficulty %}<span class="pill pill--brand">{{ version.programme.get_difficulty_display }}</span>{% else %}<span class="pill pill--neutral">Not set</span>{% endif %}</dd>
           <dt>Duration</dt><dd>{% if version.programme.estimated_weeks %}~{{ version.programme.estimated_weeks }} week{{ version.programme.estimated_weeks|pluralize }}{% else %}Self-paced{% endif %}</dd>
           <dt>Modules</dt><dd>{{ version.modules.count }}</dd>
         </dl>

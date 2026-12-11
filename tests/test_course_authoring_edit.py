@@ -105,7 +105,6 @@ def test_module_edit_updates_fields_and_prerequisite(client, instructor, draft_c
         {
             "title": "Module B renamed",
             "description": "New description",
-            "difficulty": "beginner-intermediate",
             "prerequisite": str(draft_course["module_a"].pk),
         },
     )
@@ -113,22 +112,24 @@ def test_module_edit_updates_fields_and_prerequisite(client, instructor, draft_c
     module_b.refresh_from_db()
     assert module_b.title == "Module B renamed"
     assert module_b.description == "New description"
-    assert module_b.difficulty == "beginner-intermediate"
     assert module_b.prerequisite_id == draft_course["module_a"].pk
 
 
 @pytest.mark.django_db
-def test_module_editor_offers_the_five_course_difficulty_levels(client, instructor, draft_course):
+def test_module_editor_offers_the_course_levels(client, instructor, draft_course):
+    """The module's level is one of the course's levels (2026-12-11); a course
+    without a level of its own reaches Advanced: three levels."""
     client.force_login(instructor)
     response = client.get(reverse("module-edit", args=[draft_course["module_a"].pk]))
-    page = response.content.decode()
-    for value, label in Programme.Difficulty.ladder_choices():
-        assert f'value="{value}"' in page
-        assert label in page
-    assert 'value="advanced"' in page
-    # "Beginner to Advanced" describes a whole main course, so it is not a ladder rung.
-    assert 'value="beginner-advanced"' not in page
-    assert page.count('name="difficulty"') == 1
+    choices = [label for _value, label in response.context["form"].fields["course"].choices]
+    assert choices == ["Beginner", "Intermediate", "Advanced"]
+    # Moving the module to a level sets its level badge too.
+    intermediate = draft_course["version"].courses.get(difficulty="intermediate")
+    client.post(reverse("module-edit", args=[draft_course["module_a"].pk]), {
+        "title": draft_course["module_a"].title, "course": str(intermediate.pk),
+    })
+    draft_course["module_a"].refresh_from_db()
+    assert draft_course["module_a"].difficulty == "intermediate"
 
 
 @pytest.mark.django_db

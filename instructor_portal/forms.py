@@ -15,28 +15,51 @@ class CourseCreateForm(forms.Form):
         label="Short description",
         help_text="Briefly describe what learners will gain from this course.",
     )
+    level = forms.ChoiceField(
+        choices=[],
+        required=False,
+        initial="beginner",
+        label="Level",
+        help_text="The highest level of the course. An Intermediate course offers Beginner and Intermediate modules.",
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        from .levels import COURSE_LEVEL_CHOICES
+
+        self.fields["level"].choices = COURSE_LEVEL_CHOICES
+
+
+def _level_field(field, version):
+    """Offer the version's level rows, labelled by their level."""
+    from .levels import level_rows
+
+    rows = level_rows(version)
+    field.queryset = Course.objects.filter(pk__in=[row.pk for row in rows]).order_by("order", "title")
+    field.label_from_instance = lambda course: course.get_difficulty_display() or course.title
 
 
 class ModuleCreateForm(forms.Form):
     title = forms.CharField(max_length=180, label="Module title")
     description = forms.CharField(
         required=False,
+        label="Short description",
         widget=forms.Textarea(attrs={"rows": 3}),
-        help_text="Briefly describe what learners will be able to do after this module.",
+        help_text="Shown to learners under the module title.",
     )
+    # The module's level, one of the course's levels (course builder plan,
+    # 2026-12-11). Each level's "+ Add a module" button preselects it.
     course = forms.ModelChoiceField(
         queryset=Course.objects.none(),
         required=False,
-        label="Course",
-        help_text="Add this module to a course on the learner roadmap.",
+        label="Level",
+        empty_label=None,
     )
 
     def __init__(self, version=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if version is not None:
-            self.fields["course"].queryset = Course.objects.filter(
-                programme_version=version
-            ).order_by("order", "title")
+            _level_field(self.fields["course"], version)
 
 
 class ProgrammeCourseForm(forms.Form):
@@ -124,11 +147,21 @@ class CourseEditForm(forms.Form):
         label="Skills you’ll build (one per line)",
         help_text="Each line becomes one skill in the Skills you’ll build overview card and Learning outcomes tab.",
     )
+    # The course's own level, the top of the course (course builder plan,
+    # 2026-12-11). "Beginner to Advanced" stays for courses made before it.
     difficulty = forms.ChoiceField(
         required=False,
-        choices=[("", "— Select difficulty —")] + list(Programme.Difficulty.choices),
-        label="Difficulty level",
-        help_text="Shown as a badge on the learner course overview.",
+        choices=[("", "— Select level —")] + [
+            choice for choice in Programme.Difficulty.choices
+            if choice[0] not in (Programme.Difficulty.BEGINNER_INTERMEDIATE, Programme.Difficulty.INTERMEDIATE_ADVANCED)
+        ],
+        label="Level",
+        help_text="The highest level of the course. Shown as a badge on the learner course overview.",
+    )
+    use_in_between_levels = forms.BooleanField(
+        required=False,
+        label="Use in-between levels",
+        help_text="Also offer Beginner to Intermediate and Intermediate to Advanced as module levels.",
     )
     estimated_weeks = forms.IntegerField(
         required=False,
@@ -149,8 +182,9 @@ class ModuleEditForm(forms.Form):
     course = forms.ModelChoiceField(
         queryset=Course.objects.none(),
         required=False,
-        label="Course",
-        help_text="The course this module belongs to on the learner roadmap.",
+        label="Level",
+        empty_label=None,
+        help_text="One of the course's levels. Moves the module, with its lessons and assessment.",
     )
     cover_image = forms.ImageField(
         required=False,
@@ -160,12 +194,6 @@ class ModuleEditForm(forms.Form):
     clear_cover_image = forms.BooleanField(
         required=False,
         label="Remove current cover image",
-    )
-    difficulty = forms.ChoiceField(
-        required=False,
-        choices=[("", "— Select difficulty —")] + list(Programme.Difficulty.ladder_choices()),
-        label="Difficulty level",
-        help_text="Optional badge shown on the learner module overview and course overview.",
     )
     prerequisite = forms.ModelChoiceField(
         queryset=Module.objects.none(),
@@ -180,13 +208,10 @@ class ModuleEditForm(forms.Form):
         self.fields["prerequisite"].queryset = Module.objects.filter(
             programme_version=module.programme_version
         ).exclude(pk=module.pk).order_by("order")
-        self.fields["course"].queryset = Course.objects.filter(
-            programme_version=module.programme_version
-        ).order_by("order", "title")
+        _level_field(self.fields["course"], module.programme_version)
         self.fields["title"].initial = module.title
         self.fields["description"].initial = module.description
         self.fields["course"].initial = module.course_id
-        self.fields["difficulty"].initial = module.difficulty
         self.fields["prerequisite"].initial = module.prerequisite_id
 
     def clean_prerequisite(self):

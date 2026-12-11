@@ -15,7 +15,7 @@
       if (!dialog) return;
       event.preventDefault();
       el.closest("details.tb-menu")?.removeAttribute("open");
-      const course = dialog.querySelector('select[name="course"]');
+      const course = dialog.querySelector('[name="course"]');
       if (course && el.dataset.course) course.value = el.dataset.course;
       open(dialog);
     });

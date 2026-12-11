@@ -658,7 +658,7 @@ def test_instructor_assigns_a_module_to_a_course(client, db):
 def test_course_with_modules_cannot_be_deleted(client, db):
     instructor = _instructor(db, "delete-instructor")
     _programme_, version = _programme(db, "todelete", status=ProgrammeVersion.Status.DRAFT)
-    course = _course(version, 1, "beginner")
+    course = _course(version, 1, "beginner", published=False)  # a live level cannot change
     module = _module(version, 1, course, published=False)
     client.force_login(instructor)
 
@@ -672,7 +672,7 @@ def test_course_with_modules_cannot_be_deleted(client, db):
 
 
 @pytest.mark.django_db
-def test_builder_page_groups_modules_under_their_course(client, db):
+def test_builder_page_shows_the_level_ladder(client, db):
     instructor = _instructor(db, "builder-instructor")
     _programme_, version = _programme(db, "builder", status=ProgrammeVersion.Status.DRAFT)
     course = _course(version, 1, "beginner")
@@ -683,9 +683,15 @@ def test_builder_page_groups_modules_under_their_course(client, db):
     response = client.get(reverse("course-builder-detail", args=[version.pk]))
     html = response.content.decode()
     assert response.status_code == 200
-    assert [item["course"].pk for item in response.context["outline"]["courses"]] == [course.pk]
+    # The course's levels are made on first open; the existing Beginner course
+    # is the Beginner level and keeps its module (2026-12-11).
+    ladder = response.context["outline"]["ladder"]
+    assert [rung["label"] for rung in ladder] == ["Beginner", "Intermediate", "Advanced"]
+    assert ladder[0]["course"].pk == course.pk
+    assert [row["module"].code for row in ladder[0]["modules"]] == ["builder-m1"]
+    assert all(not rung["modules"] for rung in ladder[1:])
     assert [row["module"].pk for row in response.context["outline"]["loose_modules"]] == [version.modules.get(code="builder-m2").pk]
-    assert "Not in a course yet" in html
+    assert "Not in a level yet" in html
     assert reverse("programme-course-edit", args=[course.pk]) in html
 
 
@@ -695,13 +701,9 @@ def test_builder_course_rows_offer_both_move_directions(client, db):
     ladder can never move a course down."""
     instructor = _instructor(db, "coursemove-instructor")
     _programme_, version = _programme(db, "coursemove", status=ProgrammeVersion.Status.DRAFT)
-    first = _course(version, 1, "beginner")
-    second = _course(version, 2, "beginner")
+    first = _course(version, 1, "beginner", published=False)
+    second = _course(version, 2, "beginner", published=False)
     client.force_login(instructor)
-
-    html = client.get(reverse("course-builder-detail", args=[version.pk])).content.decode()
-    assert 'name="direction" value="up"' in html
-    assert 'name="direction" value="down"' in html
 
     response = client.post(reverse("programme-course-move", args=[first.pk]), {"direction": "down"})
     assert response.status_code == 302

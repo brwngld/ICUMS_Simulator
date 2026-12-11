@@ -66,6 +66,10 @@ class Programme(models.Model):
         blank=True,
         help_text="Shown as a badge on the learner course overview.",
     )
+    use_in_between_levels = models.BooleanField(
+        default=False,
+        help_text="Theory courses: also offer Beginner to Intermediate and Intermediate to Advanced as module levels.",
+    )
     estimated_weeks = models.PositiveSmallIntegerField(
         blank=True,
         null=True,

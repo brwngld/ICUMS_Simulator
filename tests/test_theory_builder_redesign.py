@@ -52,7 +52,8 @@ def test_course_page_groups_by_level_and_ticks_finished_work(client, draft):
     response = client.get(reverse("course-builder-detail", args=[version.pk]))
     html = response.content.decode()
     outline = response.context["outline"]
-    assert [level["label"] for level in outline["levels"]] == ["Beginner"]
+    # A course with no level of its own reaches Advanced: three levels.
+    assert [rung["label"] for rung in outline["ladder"]] == ["Beginner", "Intermediate", "Advanced"]
     row = outline["courses"][0]["modules"][0]
     assert row["lessons"][0]["ready"] is True
     assert row["assessment"]["ready"] is True
@@ -60,24 +61,27 @@ def test_course_page_groups_by_level_and_ticks_finished_work(client, draft):
     # Everything in the module is ready; only the final exam is left.
     assert outline["done"] == outline["parts"] - 1
     assert outline["next"]["text"] == "Add the final exam"
-    assert "No final exam yet" in html
+    assert "No questions yet" in html
     assert reverse("final-exam-create", args=[version.pk]) in html
     assert "Finish the parts below first" in html
 
 
-def test_course_page_points_an_empty_course_to_its_first_module(client, draft):
-    version, _course_obj, _module_obj = draft
-    empty = _course(version, 2, "intermediate", published=False)
-    client.force_login(_instructor(None, "tb-empty"))
+def test_a_new_course_points_to_the_first_module_in_beginner(client, db):
+    _programme_, version = _programme(db, "tbempty", status=ProgrammeVersion.Status.DRAFT)
+    client.force_login(_instructor(db, "tb-empty"))
     response = client.get(reverse("course-builder-detail", args=[version.pk]))
     outline = response.context["outline"]
+    beginner = outline["ladder"][0]["course"]
     assert outline["next"] == {
-        "text": f"Add a module to “{empty.title}”",
-        "label": "Add a module",
+        "text": "Add the first module to Beginner",
+        "label": "+ Add a module",
         "dialog": "module-dialog",
-        "course": empty.pk,
+        "course": beginner.pk,
+        "level": "Beginner",
     }
-    assert "No modules yet" in response.content.decode()
+    html = response.content.decode()
+    assert "Start here. Learners begin with this level." in html
+    assert html.count("No modules yet.") == 2
 
 
 def test_finished_course_offers_review_and_publish(client, draft):

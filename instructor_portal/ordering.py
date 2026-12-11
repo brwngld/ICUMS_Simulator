@@ -45,10 +45,12 @@ def move_course(course, direction):
 
 
 def move_module(module, direction):
-    """Move a module within its draft course. Returns True when moved."""
+    """Move a module within its level (its Course row). Returns True when moved."""
     from learning.models import Module
 
-    siblings = Module.objects.filter(programme_version=module.programme_version).order_by("order", "title")
+    siblings = Module.objects.filter(
+        programme_version=module.programme_version, course_id=module.course_id
+    ).order_by("order", "title")
     return _move(siblings, module, direction)
 
 

@@ -257,8 +257,9 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
     # ---- 13-14 (early pass): review identifies the missing assessments and blocks publish
     review = client.get(reverse("course-review", args=[version.pk])).content.decode()
     assert "Not ready to publish" in review
-    assert "Add a module assessment to" in review
-    assert "Add a final theory examination" in review
+    # A module and the course come with their assessments; they still need questions.
+    assert "The module assessment for “Module One” must include at least one question." in review
+    assert "The final theory examination must include at least one question." in review
     client.post(reverse("course-publish", args=[version.pk]))
     version.refresh_from_db()
     assert version.status == ProgrammeVersion.Status.DRAFT  # blocked publish stays draft

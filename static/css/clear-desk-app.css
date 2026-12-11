@@ -940,6 +940,39 @@ body.hyb-resizing iframe { pointer-events: none; }
   .tb-menu:not([open]) .menu { display: none; }
   .tb-menu[open] .menu { display: flex; }
   .tb-final { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1.5px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
+  /* Level ladder (approved 2026-12-11, design/prototype/theory-ladder.html) */
+  .lad { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .lad-rung { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }
+  .lad-rung::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+  .lad-rung:last-child::before { display: none; }
+  .lad-num { width: 40px; height: 40px; border-radius: var(--r-pill); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: var(--fs-15); background: var(--surface); border: 2px solid var(--line-strong); color: var(--muted); position: relative; z-index: 1; }
+  .lad-num--live { background: var(--success); border-color: var(--success); color: #fff; }
+  .lad-num--work { border-color: var(--primary-300); color: var(--primary-700); }
+  .lad-num--exam { background: var(--warn-50); border-color: var(--warn-200); color: var(--warn); }
+  .lad-level { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+  .lad-level > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer; border-radius: 16px; }
+  .lad-level > summary::-webkit-details-marker { display: none; }
+  .lad-level__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .lad-level__name { font-size: var(--fs-12); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); }
+  .lad-level__title { font-size: var(--fs-16); font-weight: 700; color: var(--ink); }
+  .lad-level__title--none { color: var(--faint); font-weight: 500; font-style: italic; }
+  .lad-level__side { display: flex; align-items: center; gap: 10px; flex: none; }
+  .lad-level__inner { display: flex; flex-direction: column; gap: 10px; padding: 0 16px 16px; }
+  .lad-level__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .lad-level__foot .tb-menu { margin-left: auto; }
+  .lad-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; border: 1.5px dashed var(--line-strong); border-radius: 16px; background: var(--surface); }
+  .lad-empty p { margin: 0; }
+  .lad-empty .lad-level__name { margin-bottom: -4px; }
+  .lad-exam { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .lad-exam .lad-level__body { flex: 1 1 260px; }
+  @media (max-width: 640px) {
+    .lad-rung { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+    .lad-rung::before { left: 15px; top: 32px; }
+    .lad-num { width: 32px; height: 32px; font-size: var(--fs-13); }
+    .lad-level > summary { flex-wrap: wrap; padding: 12px; }
+    .lad-level__side { width: 100%; justify-content: space-between; }
+    .lad-level__inner { padding: 0 8px 12px; }
+  }
   @media (max-width: 767px) {
     .tb-filter { width: 100%; overflow-x: auto; }
     .tb-tools .input { max-width: none; }

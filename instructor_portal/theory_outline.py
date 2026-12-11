@@ -12,6 +12,8 @@ from django.urls import reverse
 from assessments.models import Assessment
 from onboarding.models import Programme
 
+from .levels import course_top
+
 
 def _views():
     from . import views
@@ -118,6 +120,11 @@ def build_outline(version):
         ).order_by("order", "title")
     )
     courses = list(version.courses.order_by("order", "title"))
+    # Modules are numbered in learning order: level by level, then their order.
+    ladder_keys = [code for code, _label in Programme.Difficulty.ladder_choices()]
+    level_of = {course.pk: course.difficulty for course in courses}
+    rank = {key: index for index, key in enumerate(ladder_keys)}
+    modules.sort(key=lambda m: (m.course_id is None, rank.get(level_of.get(m.course_id), len(rank)), m.order, m.title))
     module_number = {module.pk: index for index, module in enumerate(modules, start=1)}
     rows = {module.pk: _module_row(module, module_number[module.pk]) for module in modules}
 
@@ -148,7 +155,9 @@ def build_outline(version):
     for row in course_rows:
         row["open"] = row is opened
 
-    loose = [rows[module.pk] for module in modules if module.course_id is None]
+    # Modules outside every level: no course, or a course with no ladder level.
+    leveled = {course.pk for course in courses if course.difficulty in ladder_keys}
+    loose = [rows[module.pk] for module in modules if module.course_id not in leveled]
 
     final = next(
         (item for item in version.assessments.all() if item.assessment_type == Assessment.Type.FINAL_THEORY), None
@@ -162,12 +171,18 @@ def build_outline(version):
         "href": reverse("assessment-edit", args=[final.pk]) if final else reverse("final-exam-create", args=[version.pk]),
     }
 
-    parts = sum(row["parts"] for row in rows.values()) + sum(1 for row in course_rows if not row["modules"]) + 1
+    # An empty level is not a part to finish: it stays hidden from learners.
+    parts = sum(row["parts"] for row in rows.values()) + 1
     done = sum(row["ready"] for row in rows.values()) + (1 if final_row["ready"] else 0)
     publishable = views._publishable_modules(version)
     blockers = views._publish_blockers(version, publishable)
 
+    ladder_rows = _ladder(version, course_rows)
+    next_step = _next_step(version, course_rows, loose, rows, modules, final_row)
+
     return {
+        "ladder": ladder_rows,
+        "course_level": dict(Programme.Difficulty.choices)[course_top(version.programme)],
         "levels": levels,
         "courses": course_rows,
         "loose_modules": loose,
@@ -180,26 +195,70 @@ def build_outline(version):
         "parts": parts,
         "done": done,
         "percent": round(100 * done / parts) if parts else 0,
-        "next": _next_step(version, course_rows, loose, rows, modules, final_row),
+        "next": next_step,
         "can_publish": not blockers,
         "blockers": blockers,
     }
 
 
+def _ladder(version, course_rows):
+    """The course's levels, lowest first, each with its modules (course
+    builder plan, 2026-12-11).
+
+    The levels are the course's own (see ``levels.level_rows``), plus any
+    other level that already holds modules. A level's title is optional: a
+    row still titled with the level's own name has none. An empty level is
+    simply not shown to learners and blocks nothing.
+    """
+    from .levels import level_rows
+
+    labels = dict(Programme.Difficulty.choices)
+    rungs = []
+    for number, course in enumerate(level_rows(version), start=1):
+        key = course.difficulty
+        members = [row for row in course_rows if row["course"].difficulty == key]
+        modules = [module for row in members for module in row["modules"]]
+        to_finish = sum(module["to_finish"] for module in modules)
+        if not modules:
+            state = "empty"
+        elif not to_finish:
+            state = "ready"
+        else:
+            state = "work"
+        rungs.append({
+            "number": number,
+            "key": key,
+            "label": labels[key],
+            "course": course,
+            "title": "" if course.title.strip() == labels[key] else course.title,
+            "modules": modules,
+            "lesson_count": sum(len(module["lessons"]) for module in modules),
+            "to_finish": to_finish,
+            "state": state,
+        })
+    opened = next((rung for rung in rungs if rung["state"] == "work"), None) or next(
+        (rung for rung in rungs if rung["modules"]), None
+    )
+    for rung in rungs:
+        rung["open"] = rung is opened
+    return rungs
+
+
 def _next_step(version, course_rows, loose, rows, modules, final_row):
     """The first thing still to do, walking the page top to bottom."""
-    if not course_rows and not modules:
-        return {"text": "Add the first course", "label": "Add a course", "dialog": "course-dialog"}
-    ordered = [row for course in course_rows for row in ([None] if not course["modules"] else course["modules"])]
-    for course in course_rows:
-        if not course["modules"]:
-            return {
-                "text": f"Add a module to “{course['course'].title}”",
-                "label": "Add a module",
-                "dialog": "module-dialog",
-                "course": course["course"].pk,
-            }
-    for row in [item for item in ordered if item] + loose:
+    if not modules:
+        first = next((row for row in course_rows if row["course"].difficulty), None)
+        if first is None:
+            return {"text": "Add the first course", "label": "Add a course", "dialog": "course-dialog"}
+        return {
+            "text": f"Add the first module to {first['course'].get_difficulty_display()}",
+            "label": "+ Add a module",
+            "dialog": "module-dialog",
+            "course": first["course"].pk,
+            "level": first["course"].get_difficulty_display(),
+        }
+    ordered = [row for course in course_rows for row in course["modules"]]
+    for row in ordered + loose:
         module = row["module"]
         if not row["lessons"]:
             return {

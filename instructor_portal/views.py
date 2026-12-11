@@ -11,7 +11,7 @@ from django.views.decorators.http import require_GET, require_POST
 from uuid import uuid4
 
 from core.admin_dashboard import render_student_page
-from .levels import LEVELS, ensure_levels
+from .levels import ensure_levels, level_rows
 from .roster import access_state as roster_access, latest_activity as roster_activity, when_labels as roster_when
 from .ordering import (
     move_course as move_course_order,
@@ -311,9 +311,17 @@ def course_create(request):
         name=name,
         code=code,
         description=form.cleaned_data.get("description", ""),
+        difficulty=form.cleaned_data.get("level") or "beginner",
     )
     version = ProgrammeVersion.objects.create(programme=programme, version=1, status="draft")
     ensure_levels(version)
+    # The final exam is made with the course; the instructor adds its questions.
+    Assessment.objects.create(
+        programme_version=version,
+        title=f"{programme.name} final exam",
+        assessment_type=Assessment.Type.FINAL_THEORY,
+        pass_percentage=70,
+    )
     messages.success(request, "Draft course created. Add its first module next.")
     return redirect("course-builder-detail", version_id=version.pk)
 
@@ -369,7 +377,7 @@ def course_delete(request, version_id):
 
 @login_required
 def course_builder_detail(request, version_id):
-    """The theory course page: levels, courses, modules and lessons (2026-12-09)."""
+    """The theory course page: modules grouped by the course's levels (2026-12-11)."""
     from .theory_outline import build_outline
 
     _require_instructor(request.user)
@@ -378,6 +386,7 @@ def course_builder_detail(request, version_id):
         pk=version_id,
         status=ProgrammeVersion.Status.DRAFT,
     )
+    ensure_levels(version)  # older courses get a row for each level they offer
     return render_student_page(
         request,
         "instructor_portal/course_builder_detail.html",
@@ -1006,16 +1015,27 @@ def module_create(request, version_id):
         return redirect("course-builder-detail", version_id=version.pk)
     form = ModuleCreateForm(version, request.POST)
     if form.is_valid():
-        # Level ladder: a module always sits in a level; without one it goes to
-        # the first level (Beginner) of a course that has its level rows.
-        course = form.cleaned_data.get("course") or version.courses.filter(difficulty=LEVELS[0][0]).order_by("order").first()
-        Module.objects.create(
+        # A module always sits in one of the course's levels; without a choice
+        # it goes to the lowest one (course builder plan, 2026-12-11).
+        course = form.cleaned_data.get("course") or next(iter(level_rows(version)), None)
+        module = Module.objects.create(
             programme_version=version,
             course=course,
             code=_unique_slug(Module, "code", form.cleaned_data["title"], programme_version=version),
             title=form.cleaned_data["title"],
             description=form.cleaned_data["description"],
-            order=version.modules.count() + 1,
+            difficulty=course.difficulty if course else "",
+            order=(Module.objects.filter(programme_version=version, course=course).count() if course else version.modules.count()) + 1,
+        )
+        # Every module comes with its assessment (course builder plan, 2026-12-11);
+        # the instructor only adds the questions.
+        Assessment.objects.create(
+            programme_version=version,
+            module=module,
+            title=f"{module.title} assessment",
+            assessment_type=Assessment.Type.MODULE,
+            pass_percentage=70,
+            maximum_attempts=3,
         )
         messages.success(request, "Module added. You can now build its first lesson.")
     else:
@@ -1464,6 +1484,7 @@ def course_edit(request, version_id):
             "learning_approach": programme.learning_approach,
             "learning_outcomes": programme.learning_outcomes,
             "difficulty": programme.difficulty,
+            "use_in_between_levels": programme.use_in_between_levels,
             "estimated_weeks": programme.estimated_weeks,
         },
     )
@@ -1485,8 +1506,9 @@ def course_edit(request, version_id):
             messages.success(request, "Course overview saved.")
         elif tab == "settings":
             programme.difficulty = form.cleaned_data.get("difficulty", "")
+            programme.use_in_between_levels = form.cleaned_data.get("use_in_between_levels", False)
             programme.estimated_weeks = form.cleaned_data.get("estimated_weeks") or None
-            programme.save(update_fields=("difficulty", "estimated_weeks"))
+            programme.save(update_fields=("difficulty", "use_in_between_levels", "estimated_weeks"))
             messages.success(request, "Course settings saved.")
         return redirect(f'{reverse("course-edit", args=[version.pk])}?tab={tab}')
     return render_student_page(
@@ -1513,7 +1535,8 @@ def module_edit(request, module_id):
             # A form that does not offer the choice must not detach the module
             # from its course.
             module.course = form.cleaned_data["course"]
-        module.difficulty = form.cleaned_data["difficulty"]
+        # The module's level badge follows the level it sits in (2026-12-11).
+        module.difficulty = module.course.difficulty if module.course_id else ""
         module.prerequisite = form.cleaned_data["prerequisite"]
         replaced = _apply_cover(module, form)
         module.save(update_fields=("title", "description", "course", "difficulty", "prerequisite", "cover_image"))
