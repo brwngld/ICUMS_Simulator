@@ -609,6 +609,14 @@ img, svg { display: block; }
 .sim-shell .consignment-results-table th:nth-child(9) { width: 92px; }
 .sim-shell .consignment-results-table th:nth-child(10) { width: 80px; }
 .sim-shell .consignment-results-table td .btn { padding: 0 10px; }
+/* Port code lookup, as ICUMS's Common Code list (2026-12-11): fits the dialog
+   with no sideways scroll; long names wrap. */
+.sim-shell .port-code-table { table-layout: fixed; width: 100%; min-width: 0; }
+.sim-shell .port-code-table :is(th, td) { font-size: var(--fs-13); overflow-wrap: anywhere; }
+.sim-shell .port-code-table th:nth-child(1) { width: 48px; text-align: center; }
+.sim-shell .port-code-table td:nth-child(1) { text-align: center; }
+.sim-shell .port-code-table th:nth-child(2) { width: 96px; }
+.sim-shell .port-code-table th:nth-child(4) { width: 170px; }
 /* The application and BOE forms keep their List / Save / Submit row clear of
    the last section (2026-12-11). */
 .sim-shell .cargo-content > .btn-row { margin-top: 16px; }

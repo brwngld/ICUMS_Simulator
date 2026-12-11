@@ -90,8 +90,8 @@ def test_port_dialog_follows_the_icums_design(simulator_client, simulator_studen
     assert 'id="app-port-select"' in html
     assert 'id="app-port-filter-code"' in html
     assert 'id="app-port-filter-name"' in html
-    assert 'id="app-port-filter-country"' in html
-    assert "<th>No.</th><th>Code</th><th>Name</th><th>Country</th>" in html
+    assert 'id="app-port-filter-country"' not in html
+    assert "<th>No.</th><th>Code</th><th>Code Name</th><th>Code Description</th>" in html
 
 
 @pytest.mark.django_db

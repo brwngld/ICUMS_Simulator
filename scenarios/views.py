@@ -1637,7 +1637,8 @@ def application_port_code_search(request):
     if code:
         records = records.filter(code__icontains=code)
     if name:
-        records = records.filter(name__icontains=name)
+        # The Code Name shown is "Name - Country", so either part matches.
+        records = records.filter(Q(name__icontains=name) | Q(country_name__icontains=name))
     if country:
         records = records.filter(Q(country_code__icontains=country) | Q(country_name__icontains=country))
     page = Paginator(records, 10).get_page(request.GET.get("page", 1))

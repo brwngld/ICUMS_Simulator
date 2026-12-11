@@ -200,7 +200,6 @@
     const query = new URLSearchParams({
       code: document.querySelector("#app-port-filter-code").value.trim(),
       name: document.querySelector("#app-port-filter-name").value.trim(),
-      country: document.querySelector("#app-port-filter-country").value.trim(),
       page: String(portPage),
     });
     portResults.replaceChildren();
@@ -230,8 +229,10 @@
         row.dataset.portCode = port.code;
         appendPortCell(row, String((data.page - 1) * 10 + index + 1));
         appendPortCell(row, port.code);
-        appendPortCell(row, port.name);
-        appendPortCell(row, port.country_name || port.country_code);
+        // As ICUMS's Common Code list (2026-12-11): "Name - Country", then the code's kind.
+        const country = port.country_name || port.country_code;
+        appendPortCell(row, country ? `${port.name} - ${country}` : port.name);
+        appendPortCell(row, "Location Name Code");
         row.addEventListener("click", () => {
           highlightPortRow(row, port);
           applySelectedPort();
@@ -381,7 +382,7 @@
     });
   });
   document.querySelector("#app-port-filter-submit").addEventListener("click", () => { portPage = 1; renderPorts(); });
-  ["#app-port-filter-code", "#app-port-filter-name", "#app-port-filter-country"].forEach((selector) => {
+  ["#app-port-filter-code", "#app-port-filter-name"].forEach((selector) => {
     document.querySelector(selector).addEventListener("keydown", (event) => {
       if (event.key === "Enter") { event.preventDefault(); portPage = 1; renderPorts(); }
     });
