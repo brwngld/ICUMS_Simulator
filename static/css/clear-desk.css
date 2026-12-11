@@ -582,6 +582,12 @@ img, svg { display: block; }
    13px text; buttons inside a table row stay at 30px. */
 .sim-shell .btn { min-height: 34px; padding: 0 14px; font-size: var(--fs-13); }
 .sim-shell .form-actions .btn { min-height: 34px; min-width: 84px; }
+/* Flat fields, like the buttons (2026-12-11): in the simulator's page area the
+   small corner radius is 4px and one-line fields, dropdowns and the date
+   shortcut buttons (R, -1M, -1W, Today, +1W) are 34px tall. */
+.sim-shell #main-content { --r-8: 4px; --r-10: 4px; }
+.sim-shell #main-content :is(.input, .select) { min-height: 34px; }
+.sim-shell #main-content .presets button { min-height: 34px; }
 /* Search UCR results (2026-12-11): the short columns have fixed widths and the
    exporter and importer share what is left, so names wrap onto two lines at most
    on a desktop screen. */
