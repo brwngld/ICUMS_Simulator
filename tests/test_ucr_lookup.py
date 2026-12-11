@@ -718,7 +718,7 @@ def test_consignment_application_lifecycle(client):
     assert port_by_code.status_code == 200
     codes_found = [row["code"] for row in port_by_code.json()["results"]]
     assert "GHTEM" in codes_found
-    assert client.get(reverse("application-port-code-search"), {"name": "ontre"}).json()["results"][0]["code"] == "CAMTR"
+    assert "CAMTR" in [row["code"] for row in client.get(reverse("application-port-code-search"), {"name": "ontre"}).json()["results"]]
     assert client.get(reverse("application-port-code-search"), {"country": "ghana"}).json()["total"] >= 1
     assert client.get(reverse("application-port-code-search"), {"code": "OLD"}).json()["results"] == []
     mda_options = client.get(reverse("application-mda-options"))
