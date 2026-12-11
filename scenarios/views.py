@@ -3013,7 +3013,7 @@ def boe_declaration(request, declaration_id):
         "item_annexed": item_annexed,
         "valuation_methods": BOE_VALUATION_METHODS,
         "zone_items": json.dumps([[code, name] for code, name in CUSTOMS_ZONES]),
-        "tax_code_items": json.dumps([[code, name] for code, name in TaxCode.objects.filter(active=True).order_by("code").values_list("code", "name")]),
+        "tax_code_items": json.dumps(BOE_USER_DEFINED_TAXES),
         "package_units": ["PK", "PACKAGE", "PARCEL", "PACKET"],
         "item_quantity_units": ["KGM", "LTR", "MTR", "NO", "SET"],
         "summary_header": summary_header,
@@ -3243,6 +3243,16 @@ def _apply_boe_section(declaration, payload):
         _boe_share_invoice_costs(data)
     declaration.form_data = data
     return section, None
+
+
+# Taxes an item can carry as a User Defined Tax Item, as ICUMS's
+# User Defined Tax popup lists them (category BOE(Item)).
+BOE_USER_DEFINED_TAXES = [
+    ["17", "Auction Sales"],
+    ["18", "Seized Forfeited Sales"],
+    ["35", "Exploration Levy"],
+    ["44", "Customs Inspection Fee"],
+]
 
 
 def _boe_share_invoice_costs(data):

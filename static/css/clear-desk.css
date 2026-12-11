@@ -1027,3 +1027,12 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .sim-shell .boe-tax-table .item-tax-name, .sim-shell .boe-tax-table .item-tax-amount { width: 100%; }
 .sim-shell .boe-tax-table .item-tax-amount { text-align: right; }
 .sim-shell .boe-annexed-table { table-layout: fixed; width: 100%; }
+.sim-shell #boe-usertax-dialog { width: min(900px, calc(100% - 34px)); max-width: none; }
+.sim-shell .boe-usertax-hs { margin-bottom: 14px; }
+.sim-shell .boe-usertax-table { table-layout: fixed; width: 100%; }
+.sim-shell .boe-usertax-table th:nth-child(1) { width: 70px; }
+.sim-shell .boe-usertax-table th:nth-child(2) { width: 130px; }
+.sim-shell .boe-usertax-table th:nth-child(4) { width: 220px; }
+.sim-shell .boe-usertax-table td:nth-child(-n+2) { text-align: center !important; }
+.sim-shell .boe-usertax-table tbody tr { cursor: pointer; }
+.sim-shell [data-item-subpanel] > .btn-row { gap: 12px; justify-content: flex-end; }

@@ -275,7 +275,7 @@
               <button type="button" class="boe-tab item-subtab" data-item-subtab="details" aria-current="tab">Item Details</button>
               <button type="button" class="boe-tab item-subtab" data-item-subtab="annexed">Annexed Document</button>
             </div>
-            <div data-item-subpanel="details">
+            <div data-item-subpanel="details" class="stack">
               <div class="card form-section boe-section boe-item-card"><h2 class="form-title boe-section-title">Item Details</h2>
                 <div class="kv">
               <div class="kv__label">Item No.</div><div class="kv__field kv__field--left">{{ detail.item_no }}<input type="hidden" id="item-{{ detail.index }}-item-no" value="{{ detail.item_no }}"></div>
@@ -320,7 +320,7 @@
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Tax Item</h2>
                 <div class="table-wrap"><table class="table table--grid boe-tax-table"><thead><tr><th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Payable</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-add" data-index="{{ detail.index }}">Add</button>{% endif %}</th></tr></thead>
                 <tbody id="item-{{ detail.index }}-tax-rows">
-                  {% for tax in detail.taxes %}<tr><td class="cell-center"><input type="checkbox" checked disabled aria-label="User defined tax"></td><td><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" class="input boe-code-box item-tax-code" value="{{ tax.code }}" aria-label="Tax code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" data-name-field="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button></span></td><td><input class="input item-tax-name" id="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" value="{{ tax.name }}" readonly aria-label="Tax"></td><td><input class="input item-tax-amount" value="{{ tax.amount }}" aria-label="Amount payable" {% if not is_draft %}readonly{% endif %}></td><td>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button>{% endif %}</td></tr>
+                  {% for tax in detail.taxes %}<tr><td class="cell-center"><input type="checkbox" checked disabled aria-label="User defined tax"></td><td><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" class="input boe-code-box item-tax-code" value="{{ tax.code }}" aria-label="Tax code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" data-name-field="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button></span></td><td><input class="input item-tax-name" id="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" value="{{ tax.name }}" readonly aria-label="Tax"></td><td><input class="input item-tax-amount" value="{{ tax.amount }}" inputmode="decimal" aria-label="Amount payable" {% if not is_draft %}readonly{% endif %}></td><td>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button>{% endif %}</td></tr>
                   {% empty %}<tr class="item-empty-row"><td colspan="5" class="empty-row">No Data.</td></tr>
                   {% endfor %}
                 </tbody></table></div></div>
@@ -329,7 +329,7 @@
                 <button class="btn btn--secondary" type="button" data-item-action="save-item" data-index="{{ detail.index }}">Save Item</button>
               </div>
             </div>
-            <div data-item-subpanel="annexed" hidden>
+            <div data-item-subpanel="annexed" class="stack" hidden>
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">System Defined Annexed Document</h2>
                 <div class="table-wrap"><table class="table table--grid boe-annexed-table"><thead><tr><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
                   {% for doc in detail.annexed_system %}<tr><td class="cell-center">{{ doc.code }}</td><td class="cell-left">{{ doc.description }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-center">{{ doc.reference }}</td></tr>
@@ -417,6 +417,60 @@
     <div class="table-wrap"><table class="table table--grid port-code-table"><thead><tr><th>No.</th><th id="boe-code-code-head">Code</th><th id="boe-code-name-head">Code Name</th><th id="boe-code-desc-head">Code Description</th></tr></thead><tbody id="boe-code-results"></tbody></table></div>
     <div class="dialog-footer" id="boe-code-pagination"></div>
   </div></dialog>
+  <dialog id="boe-usertax-dialog" class="dialog" aria-labelledby="boe-usertax-title"><div class="dialog__card">
+    <div class="dialog__head"><h2 id="boe-usertax-title" class="form-title">User Defined Tax</h2><button class="icon-btn" type="button" data-usertax-close aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv boe-usertax-hs"><div class="kv__label">HS Code</div><div class="kv__field kv__field--wide" id="boe-usertax-hs"></div></div>
+    <div class="table-wrap"><table class="table table--grid boe-usertax-table"><thead><tr><th>No.</th><th>Tax Code</th><th>Tax Description</th><th>Tax Category</th></tr></thead><tbody id="boe-usertax-results"></tbody></table></div>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-usertax-close>Close</button></div>
+  </div></dialog>
+  <script>
+    // User Defined Tax Item search, as ICUMS's User Defined Tax popup: shows the
+    // item's HS code and the taxes an item can carry; clicking one fills the
+    // row's Tax Code and Tax. Amount Payable takes numbers only.
+    (() => {
+      const dialog = document.querySelector("#boe-usertax-dialog");
+      const results = document.querySelector("#boe-usertax-results");
+      let target = null;
+      dialog.querySelectorAll("[data-usertax-close]").forEach((button) => button.addEventListener("click", () => dialog.close()));
+      document.addEventListener("click", (event) => {
+        const button = event.target.closest('[data-boe-lookup="tax"]');
+        if (!button) return;
+        event.stopPropagation();
+        if (button.disabled) return;
+        target = { code: document.getElementById(button.dataset.codeField), name: document.getElementById(button.dataset.nameField) };
+        const index = (button.dataset.codeField.match(/^item-(\d+)-/) || [])[1];
+        const hsCode = document.getElementById("item-" + index + "-hs-code")?.value.trim() || "";
+        const hsName = document.getElementById("item-" + index + "-hs-name")?.value.trim() || "";
+        dialog.querySelector("#boe-usertax-hs").textContent = hsCode ? hsCode + " : " + hsName : "";
+        results.replaceChildren();
+        (window.boeTaxCodes || []).forEach(([code, name], position) => {
+          const row = document.createElement("tr");
+          row.tabIndex = 0;
+          [String(position + 1), code, name, "BOE(Item)"].forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.append(cell);
+          });
+          const pick = () => {
+            if (target?.code) target.code.value = code;
+            if (target?.name) target.name.value = name;
+            dialog.close();
+            target?.code?.closest("tr")?.querySelector(".item-tax-amount")?.focus();
+          };
+          row.addEventListener("click", pick);
+          row.addEventListener("keydown", (keyEvent) => { if (keyEvent.key === "Enter") pick(); });
+          results.append(row);
+        });
+        dialog.showModal();
+      }, true);
+      document.addEventListener("input", (event) => {
+        const field = event.target.closest?.(".item-tax-amount");
+        if (!field) return;
+        const cleaned = field.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+        if (cleaned !== field.value) field.value = cleaned;
+      });
+    })();
+  </script>
   <dialog id="boe-ucrdoc-dialog" class="dialog" aria-labelledby="boe-ucrdoc-title"><div class="dialog__card">
     <div class="dialog__head"><h2 id="boe-ucrdoc-title" class="form-title">UCR Document List</h2><button class="icon-btn" type="button" data-ucrdoc-close aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
     <div class="table-wrap"><table class="table table--grid boe-ucrdoc-table"><thead><tr><th>No.</th><th>UCR No.</th><th>Document Code</th><th>Document Reference No.</th></tr></thead><tbody id="boe-ucrdoc-results"></tbody></table></div>
@@ -498,7 +552,7 @@
         document.querySelectorAll(".boe-tab-panel").forEach((panel) => { panel.hidden = panel.id !== `boe-tab-${name}`; });
       };
       tabs.forEach((tab) => tab.addEventListener("click", () => { activate(tab.dataset.boeTab); history.replaceState(null, "", "#" + tab.dataset.boeTab); }));
-      const initialTab = location.hash.slice(1);
+      const initialTab = location.hash.slice(1).split("-")[0];
       activate(tabs.some((tab) => tab.dataset.boeTab === initialTab) ? initialTab : "general");
       // The Search BOE list's Print button lands here with ?print=1: show the
       // summary and open the browser's print dialog for it.
@@ -987,14 +1041,22 @@
       const itemSaveUrl = "{% url 'boe-save-draft' declaration.pk %}";
       const hsSearchUrl = "{% url 'application-hs-code-search' %}";
       const itemHeaders = { "Content-Type": "application/json", Accept: "application/json", "X-CSRFToken": "{{ csrf_token }}" };
-      const showItemView = (target) => {
+      const showItemView = (target, scroll = true) => {
         const key = String(target);
+        history.replaceState(null, "", key === "list" ? "#item" : "#item-" + key);
         const listView = document.querySelector("#item-list-view");
         if (listView) listView.hidden = key !== "list";
         itemPanel?.querySelectorAll("[data-item-detail]").forEach((node) => { node.hidden = node.dataset.itemDetail !== key; });
-        itemPanel?.scrollIntoView({ block: "start" });
+        if (scroll) itemPanel?.scrollIntoView({ block: "start" });
       };
       itemPanel?.querySelectorAll(".item-open").forEach((button) => button.addEventListener("click", () => showItemView(button.dataset.index)));
+      // Clicking the Item tab shows the Item List; a refresh while editing an
+      // item reopens that item.
+      document.querySelector('.boe-tab[data-boe-tab="item"]')?.addEventListener("click", () => showItemView("list", false));
+      {
+        const reopen = location.hash.match(/^#item-(\d+)$/);
+        if (reopen && document.getElementById("item-" + reopen[1] + "-hs-code")) showItemView(reopen[1], false);
+      }
       itemPanel?.querySelectorAll(".item-subtab").forEach((pill) => pill.addEventListener("click", () => {
         const wrap = pill.closest("[data-item-detail]");
         if (!wrap) return;
@@ -1152,7 +1214,7 @@
           + '<td><span class="boe-compound boe-compound-split"><input id="' + codeId + '" class="input boe-code-box item-tax-code" aria-label="Tax code" autocomplete="off">'
           + '<button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="' + codeId + '" data-name-field="' + nameId + '" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button></span></td>'
           + '<td><input class="input item-tax-name" id="' + nameId + '" readonly aria-label="Tax"></td>'
-          + '<td><input class="input item-tax-amount" aria-label="Amount payable"></td>'
+          + '<td><input class="input item-tax-amount" inputmode="decimal" aria-label="Amount payable"></td>'
           + '<td><button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button></td>';
         tbody.append(tr);
         window.boeBindLookup?.(tr.querySelector("[data-boe-lookup]"));
