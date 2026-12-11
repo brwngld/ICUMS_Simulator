@@ -2,7 +2,9 @@
   const regime = document.querySelector('#ucr-regime');
   const content = document.querySelector('.ucr-form');
   // Text inputs that carry readonly from the server (Temp. No., Declarant Code, lookups) never leave read-only.
-  const lockedInputs = new WeakSet([...content.querySelectorAll('input[readonly]')].filter((field) => field.type !== 'checkbox' && field.type !== 'radio' && field.type !== 'file'));
+  // Boxes that start read-only stay so once a regime is picked: the service
+  // provider's address comes from the provider lookup (2026-12-11).
+  const lockedInputs = new WeakSet([...content.querySelectorAll('input[readonly], textarea[readonly]')].filter((field) => field.type !== 'checkbox' && field.type !== 'radio' && field.type !== 'file'));
   let selectedProvider = null;
   const rules = {
     EX: ['tin', 'name'], FO: ['tin', 'name'],

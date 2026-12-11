@@ -1,9 +1,8 @@
-"""UCR clone must copy document attachments after the draft is saved.
+"""UCR clone copies every detail except the eDocuments (2026-12-11).
 
-Regression: cloning a UCR whose source carried document attachments crashed
-with "save() prohibited to prevent data loss due to unsaved related object
-'ucr'" because the attachments were written before the clone had a primary
-key.
+As in ICUMS, a clone starts without the source's eDocument rows and files;
+the learner attaches the new consignment's own documents. Earlier the clone
+copied attachments (and once crashed doing so before the draft was saved).
 """
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -35,12 +34,13 @@ def _attach(source, name, row):
 
 
 @pytest.mark.django_db
-def test_clone_copies_attachments_after_draft_is_saved(client, simulator_student):
+def test_clone_copies_details_but_not_edocuments(client, simulator_student):
     from django.contrib.auth.models import Group
 
     source = UcrDeclaration.objects.create(
         owner=simulator_student, ucr_no="KGHTESTUCRCLONE01", status="submitted",
-        regime="10", declarant_code="CLN001",
+        regime="10", declarant_code="CLN001", goods_description="Fictional clone goods",
+        documents=[{"code": "021", "name": "Packing List", "reference": "PK-1"}, {"code": "003", "name": "Invoice", "reference": "IN-1"}],
     )
     _attach(source, "packing-list.pdf", 1)
     _attach(source, "invoice.pdf", 2)
@@ -57,6 +57,10 @@ def test_clone_copies_attachments_after_draft_is_saved(client, simulator_student
     draft = UcrDeclaration.objects.get(derivation="clone", source_ucr=source)
     assert draft.status == UcrDeclaration.Status.DRAFT
     assert draft.temp_no.startswith(UcrDeclaration.TEMP_PREFIX)
-    copied = list(draft.attachments.order_by("row_index"))
-    assert [a.original_name for a in copied] == ["packing-list.pdf", "invoice.pdf"]
-    assert all(a.ucr_id == draft.pk for a in copied)
+    assert draft.goods_description == "Fictional clone goods"
+    assert draft.declarant_code == "CLN001"
+    assert draft.documents == []
+    assert not draft.attachments.exists()
+    # The source keeps its own eDocuments.
+    source.refresh_from_db()
+    assert len(source.documents) == 2 and source.attachments.count() == 2

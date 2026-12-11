@@ -33,7 +33,7 @@ ucr-amend.js and ucr-document-codes.js address, and what the demonstration recor
       <label class="kv__label" for="ucr-provider-code">Code</label>
       <div class="kv__field kv__field--wide"><input class="input" id="ucr-provider-code" aria-label="Service provider TIN and name" value="{{ values.provider_code }}" readonly></div>
       <label class="kv__label" for="ucr-provider-address">Address&#160;<span class="req">*</span></label>
-      <div class="kv__field kv__field--wide"><textarea class="textarea" id="ucr-provider-address" rows="4"{% if ucr_mode != 'create' %} readonly{% endif %}>{{ record.provider_address }}</textarea></div>
+      <div class="kv__field kv__field--wide"><textarea class="textarea" id="ucr-provider-address" rows="4" readonly>{{ record.provider_address }}</textarea></div>
       <label class="kv__label" for="ucr-provider-contact">Contact Name&#160;<span class="req">*</span></label>
       <div class="kv__field kv__field--left"><input class="input" id="ucr-provider-contact" value="{{ record.provider_contact }}"{% if ucr_mode != 'create' %} readonly{% endif %}></div>
       <label class="kv__label" for="ucr-provider-phone">Tel. No.&#160;<span class="req">*</span></label>

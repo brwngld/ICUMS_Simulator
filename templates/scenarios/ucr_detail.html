@@ -10,10 +10,10 @@ UCR record, read-only — Clear Desk (the Create UCR form in view mode).
 <div class="form-actions">
   <a class="btn btn--secondary" href="{% url 'single-window-search-ucr' %}"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</a>
   {% comment %}A submitted UCR offers only List here, as in ICUMS (2026-12-11); Clone and
-  Amend stay on each row of the UCR search list.{% endcomment %}
+  Amend stay on each row of the UCR search list. A draft opens in the Create form
+  from its number in the list, so there is no Edit button.{% endcomment %}
   {% if not review_mode and record.status != 'submitted' %}
     <form method="post" action="{% url 'ucr-clone' record.pk %}" style="display:contents">{% csrf_token %}<button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-copy"></use></svg>Clone</button></form>
-    <a class="btn btn--secondary" href="{% url 'single-window-create-ucr' %}?draft={{ record.pk }}"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Edit Draft</a>
   {% endif %}
 </div>
 {% endblock %}

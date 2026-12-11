@@ -1168,22 +1168,18 @@ def ucr_attachment(request, attachment_id):
 
 
 def _copy_ucr_fields(draft, source):
-    excluded = {"id", "owner", "temp_no", "ucr_no", "status", "created_at", "updated_at", "submitted_at", "source_ucr", "derivation"}
+    """Copy every detail except the eDocuments, as an ICUMS clone does (2026-12-11)."""
+    excluded = {"id", "owner", "temp_no", "ucr_no", "status", "created_at", "updated_at", "submitted_at", "source_ucr", "derivation", "documents"}
     for field in UcrDeclaration._meta.concrete_fields:
         if field.name not in excluded:
             setattr(draft, field.attname, getattr(source, field.attname))
-    draft.documents = [dict(item) for item in source.documents]
-
-
-def _copy_ucr_attachments(draft, source):
-    for attachment in source.attachments.all():
-        UcrDocumentAttachment.objects.create(ucr=draft, row_index=attachment.row_index, file=attachment.file.name, original_name=attachment.original_name)
+    draft.documents = []
 
 
 @simulator_access_required
 @require_POST
 def ucr_clone(request, record_id):
-    """Clone copies every detail of the source into a fresh TEMPUCR draft; cloning is unlimited."""
+    """Clone copies every detail of the source except its eDocuments into a fresh TEMPUCR draft; cloning is unlimited."""
     blocked = _review_form_guard(request)
     if blocked:
         return blocked
@@ -1194,8 +1190,6 @@ def ucr_clone(request, record_id):
     draft.source_ucr = source
     draft.derivation = "clone"
     draft.save()
-    # Attachments can only be written once the draft has a primary key.
-    _copy_ucr_attachments(draft, source)
     messages.success(request, f"Cloned as draft {draft.temp_no}. Finish and submit it whenever you are ready.")
     return redirect(f"{reverse('single-window-create-ucr')}?draft={draft.pk}")
 

@@ -448,7 +448,7 @@ def test_ucr_attachment_is_saved_and_owner_only(client):
 
 
 @pytest.mark.django_db
-def test_clone_copies_everything_and_is_unlimited(client):
+def test_clone_copies_everything_but_edocuments_and_is_unlimited(client):
     user = User.objects.create_user(username="ucr-cloner", password="test-pass", is_staff=True)
     client.force_login(user)
     original = UcrDeclaration.objects.create(
@@ -474,7 +474,7 @@ def test_clone_copies_everything_and_is_unlimited(client):
         assert clone.regime == original.regime
         assert clone.goods_description == "Clone source goods"
         assert clone.provider_name == "PRINCEKING LOGISTICS"
-        assert clone.documents == [{"code": "003", "name": "Invoice", "reference": "INV-9"}]
+        assert clone.documents == []  # eDocuments are not copied (2026-12-11)
 
 
 @pytest.mark.django_db
