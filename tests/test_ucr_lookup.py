@@ -658,7 +658,7 @@ def test_consignment_application_lifecycle(client):
     assert GhanaHSCode.objects.filter(code="8476890000", description__icontains="other").exists()
     assert GhanaHSCode.objects.filter(code="9801200000", import_duty__isnull=False).exists()
     PortCode.objects.create(code="ghtem", name="Tema", country_code="gh", country_name="Ghana")
-    PortCode.objects.create(code="CAMTR", name="Montreal", country_code="CA", country_name="Canada")
+    PortCode.objects.get_or_create(code="CAMTR", defaults={"name": "Montreal", "country_code": "CA", "country_name": "Canada"})
     PortCode.objects.create(code="OLDPT", name="Inactive Port", country_code="GH", country_name="Ghana", is_active=False)
     fda = MdaAgency.objects.get(code="FDA")
     permit = MdaApplication.objects.create(mda=fda, code="IP", name="Import Permit")
