@@ -358,7 +358,10 @@ img, svg { display: block; }
   background: var(--surface); font-size: 16px; color: var(--ink); width: 100%;
 }
 .textarea { padding: 10px 12px; min-height: 72px; resize: vertical; }
-.input[readonly] { background: var(--surface-2); border-color: var(--line); color: var(--subtle); }
+/* Read-only and disabled boxes look the same, whatever the kind of box: a
+   submitted form shows every field greyed out (2026-12-11). */
+.input[readonly], .textarea[readonly], .select:disabled, .kv__select:disabled { background-color: var(--surface-2); border-color: var(--line); color: var(--subtle); opacity: 1; }
+.select:disabled, .kv__select:disabled { cursor: default; }
 /* A field being typed in shows a grey border, not the purple focus ring (2026-12-09). */
 :is(.input, .select, .textarea, .kv__select):focus, :is(.input, .select, .textarea, .kv__select):focus-visible { outline: none; border-color: var(--subtle); }
 .input[aria-invalid="true"] { border: 1.5px solid var(--error); }
@@ -615,6 +618,15 @@ img, svg { display: block; }
 .table.ucr-documents .document-type-field { flex-wrap: nowrap; }
 .table.ucr-documents .document-type-field [data-document-name] { flex: 1 1 0; min-width: 0; }
 .table.ucr-documents td > .input { width: 100%; }
+/* The submitted UCR's view adds a Registration Date column (2026-12-11): give
+   it room, and let long file names wrap inside their cell. */
+.table.ucr-documents--view thead th:nth-child(2) { width: 30%; }
+.table.ucr-documents--view thead th:nth-child(3) { width: 18%; }
+.table.ucr-documents--view thead th:nth-child(4) { width: 22%; }
+.table.ucr-documents--view thead th:nth-child(5) { width: 160px; }
+.table.ucr-documents--view thead th.table-add { width: 96px; }
+.table.ucr-documents .ucr-file-cell { overflow-wrap: anywhere; }
+.table.ucr-documents td:last-child { text-align: center; }
 /* The file picker's button sits in a grey box, so it reads as something to click. */
 .document-file-cell input[type="file"] { width: 100%; font-size: var(--fs-13); color: var(--text); }
 .document-file-cell input[type="file"]::file-selector-button { margin-right: 8px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--line); color: var(--ink); font: inherit; cursor: pointer; }
@@ -692,7 +704,7 @@ img, svg { display: block; }
 .kv__field .input, .kv__field .select, .kv__field .textarea { min-height: 40px; font-size: 15px; }
 
 .kv__field .textarea { min-height: 92px; }
-.kv__field .input[readonly] { background: var(--surface-2); }
+.kv__field :is(.input[readonly], .textarea[readonly], .select:disabled) { background-color: var(--surface-2); }
 .kv__field .date-range { width: 100%; }
 .kv__field .lookup { width: 100%; }
 .kv__field--stack { flex-direction: column; align-items: stretch; justify-content: center; gap: 4px; }

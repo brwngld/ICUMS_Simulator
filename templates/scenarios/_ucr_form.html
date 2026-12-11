@@ -69,7 +69,7 @@ ucr-amend.js and ucr-document-codes.js address, and what the demonstration recor
   <section class="card card--flush" aria-labelledby="ucr-documents-h">
     <div style="padding:16px 18px 10px"><h2 id="ucr-documents-h" class="form-title">eDocuments Details</h2></div>
     <div class="table-wrap">
-      <table class="table table--grid ucr-documents" style="min-width:760px">
+      <table class="table table--grid ucr-documents{% if ucr_mode == 'view' %} ucr-documents--view{% endif %}" style="min-width:{% if ucr_mode == 'view' %}920px{% else %}760px{% endif %}">
         <thead><tr><th scope="col">No.</th><th scope="col">Document Type</th><th scope="col">Reference No.</th><th scope="col">Attached File</th>{% if ucr_mode == 'view' %}<th scope="col">Registration Date</th>{% endif %}<th scope="col" class="table-add">{% if ucr_mode != 'view' %}<button id="add-document" class="btn btn--secondary" type="button">Add</button>{% else %}<span class="sr-only">Actions</span>{% endif %}</th></tr></thead>
         <tbody id="document-rows">
           {% if ucr_mode != 'create' %}
@@ -78,7 +78,7 @@ ucr-amend.js and ucr-document-codes.js address, and what the demonstration recor
                 <td data-row-number>{{ row.number }}</td>
                 <td><div class="lookup document-type-field"><input class="input" aria-label="Document code" data-document-code value="{{ row.document.code }}" readonly><input class="input" aria-label="Document name" data-document-name value="{{ row.document.name }}" readonly></div></td>
                 <td><input class="input" aria-label="Reference number" value="{{ row.document.reference }}" readonly></td>
-                <td>{% for attachment in row.attachments %}<a href="{% url 'ucr-attachment' attachment.pk %}">{{ attachment.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+                <td class="ucr-file-cell">{% for attachment in row.attachments %}<a href="{% url 'ucr-attachment' attachment.pk %}">{{ attachment.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
                 {% if ucr_mode == 'view' %}<td class="nowrap">{% for attachment in row.attachments %}{{ attachment.uploaded_at|date:"d/m/Y H:i:s" }}{% empty %}—{% endfor %}</td>{% endif %}
                 <td>{% if row.attachments %}<a class="btn btn--secondary ucr-row-action" href="{% url 'ucr-attachment' row.attachments.0.pk %}" target="_blank" rel="noopener">View</a>{% else %}—{% endif %}</td>
               </tr>
