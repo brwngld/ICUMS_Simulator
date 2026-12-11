@@ -69,23 +69,34 @@ ucr-amend.js and ucr-document-codes.js address, and what the demonstration recor
   <section class="card card--flush" aria-labelledby="ucr-documents-h">
     <div style="padding:16px 18px 10px"><h2 id="ucr-documents-h" class="form-title">eDocuments Details</h2></div>
     <div class="table-wrap">
-      <table class="table table--grid ucr-documents{% if ucr_mode == 'view' %} ucr-documents--view{% endif %}" style="min-width:{% if ucr_mode == 'view' %}920px{% else %}760px{% endif %}">
-        <thead><tr><th scope="col">No.</th><th scope="col">Document Type</th><th scope="col">Reference No.</th><th scope="col">Attached File</th>{% if ucr_mode == 'view' %}<th scope="col">Registration Date</th>{% endif %}<th scope="col" class="table-add">{% if ucr_mode != 'view' %}<button id="add-document" class="btn btn--secondary" type="button">Add</button>{% else %}<span class="sr-only">Actions</span>{% endif %}</th></tr></thead>
+      <table class="table table--grid ucr-documents{% if ucr_mode == 'view' %} ucr-documents--view{% endif %}" style="min-width:{% if ucr_mode == 'view' %}720px{% else %}760px{% endif %}">
+        <thead><tr><th scope="col">No.</th><th scope="col">Document Type</th><th scope="col">Reference No.</th><th scope="col">Attached File</th>{% if ucr_mode == 'view' %}<th scope="col">Registration Date</th>{% endif %}<th scope="col" class="table-add">{% if ucr_mode != 'view' %}<button id="add-document" class="btn btn--secondary" type="button">Add</button>{% else %}View{% endif %}</th></tr></thead>
         <tbody id="document-rows">
           {% if ucr_mode != 'create' %}
             {% for row in document_rows %}
+              {% if ucr_mode == 'view' %}
+              {# The submitted UCR lists its documents as plain text, as ICUMS does (2026-12-11). #}
+              <tr data-existing-row>
+                <td data-row-number>{{ row.number }}</td>
+                <td>{{ row.document.code }}, {{ row.document.name|upper }}</td>
+                <td class="ucr-wrap">{{ row.document.reference }}</td>
+                <td class="ucr-file-cell">{% for attachment in row.attachments %}<a href="{% url 'ucr-attachment' attachment.pk %}">{{ attachment.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+                <td class="ucr-reg-date">{% for attachment in row.attachments %}{{ attachment.uploaded_at|date:"d/m/Y" }}<br>{{ attachment.uploaded_at|date:"H:i:s" }}{% if not forloop.last %}<br>{% endif %}{% empty %}—{% endfor %}</td>
+                <td>{% if row.attachments %}<a class="btn btn--secondary ucr-row-action" href="{% url 'ucr-attachment' row.attachments.0.pk %}" target="_blank" rel="noopener">View</a>{% endif %}</td>
+              </tr>
+              {% else %}
               <tr data-existing-row>
                 <td data-row-number>{{ row.number }}</td>
                 <td><div class="lookup document-type-field"><input class="input" aria-label="Document code" data-document-code value="{{ row.document.code }}" readonly><input class="input" aria-label="Document name" data-document-name value="{{ row.document.name }}" readonly></div></td>
                 <td><input class="input" aria-label="Reference number" value="{{ row.document.reference }}" readonly></td>
                 <td class="ucr-file-cell">{% for attachment in row.attachments %}<a href="{% url 'ucr-attachment' attachment.pk %}">{{ attachment.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
-                {% if ucr_mode == 'view' %}<td class="nowrap">{% for attachment in row.attachments %}{{ attachment.uploaded_at|date:"d/m/Y H:i:s" }}{% empty %}—{% endfor %}</td>{% endif %}
                 <td>{% if row.attachments %}<a class="btn btn--secondary ucr-row-action" href="{% url 'ucr-attachment' row.attachments.0.pk %}" target="_blank" rel="noopener">View</a>{% else %}—{% endif %}</td>
               </tr>
+              {% endif %}
             {% endfor %}
             {% if ucr_mode == 'view' %}
               {% for mda in mda_rows %}
-                <tr data-existing-row><td>{{ document_rows|length|add:forloop.counter }}</td><td>{{ mda.type }}</td><td>{{ mda.reference }}</td><td>—</td><td>{{ mda.registered|default:"—" }}</td><td>—</td></tr>
+                <tr data-existing-row><td>{{ document_rows|length|add:forloop.counter }}</td><td>{{ mda.type }}</td><td class="ucr-wrap">{{ mda.reference }}</td><td>—</td><td class="ucr-reg-date">{{ mda.registered|default:"—" }}</td><td></td></tr>
               {% endfor %}
               {% if not document_rows and not mda_rows %}<tr class="empty-row"><td colspan="6">No data found.</td></tr>{% endif %}
             {% endif %}

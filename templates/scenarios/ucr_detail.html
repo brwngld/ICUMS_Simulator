@@ -9,9 +9,11 @@ UCR record, read-only — Clear Desk (the Create UCR form in view mode).
 {% include 'scenarios/_ucr_form.html' with ucr_mode='view' %}
 <div class="form-actions">
   <a class="btn btn--secondary" href="{% url 'single-window-search-ucr' %}"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</a>
-  {% if not review_mode %}
+  {% comment %}A submitted UCR offers only List here, as in ICUMS (2026-12-11); Clone and
+  Amend stay on each row of the UCR search list.{% endcomment %}
+  {% if not review_mode and record.status != 'submitted' %}
     <form method="post" action="{% url 'ucr-clone' record.pk %}" style="display:contents">{% csrf_token %}<button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-copy"></use></svg>Clone</button></form>
-    {% if record.status == 'submitted' %}<a class="btn btn--secondary" href="{% url 'ucr-amend' record.pk %}"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Amend</a>{% else %}<a class="btn btn--secondary" href="{% url 'single-window-create-ucr' %}?draft={{ record.pk }}"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Edit Draft</a>{% endif %}
+    <a class="btn btn--secondary" href="{% url 'single-window-create-ucr' %}?draft={{ record.pk }}"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Edit Draft</a>
   {% endif %}
 </div>
 {% endblock %}

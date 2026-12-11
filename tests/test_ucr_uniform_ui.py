@@ -104,8 +104,12 @@ def test_submitted_ucr_renders_the_create_form_read_only(client):
     # Countries render as one merged display value in view mode ("GH, Ghana").
     assert b'value="GH, Ghana"' in content
     assert b"Fictional training goods" in content
-    assert b'data-document-code value="003" readonly' in content
-    assert b'value="INV-001" readonly' in content
+    # The submitted view lists eDocuments as plain text, as ICUMS does.
+    assert b"<td>003, " in content
+    assert b'<td class="ucr-wrap">INV-001</td>' in content
+    # A submitted UCR offers only List; Clone and Amend live on the search list.
+    assert reverse("ucr-clone", args=[record.pk]).encode() not in content
+    assert reverse("ucr-amend", args=[record.pk]).encode() not in content
     assert record.ucr_no.encode() in content
 
     # The create page itself stays editable and has no view badge.
@@ -154,7 +158,7 @@ def test_ucr_save_persists_filled_document_references(client):
     submitted = client.post(reverse("ucr-submit"), {**payload, "draft_id": record.pk}, content_type="application/json")
     assert submitted.status_code == 200
     detail = client.get(reverse("ucr-detail", args=[record.pk]))
-    assert b'value="BL-2026" readonly' in detail.content
+    assert b'<td class="ucr-wrap">BL-2026</td>' in detail.content
 
 
 @pytest.mark.django_db
