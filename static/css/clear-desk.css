@@ -619,6 +619,19 @@ img, svg { display: block; }
 .sim-shell .boe-compound { align-items: center; gap: 6px; }
 .sim-shell .boe-compound .boe-name-box { min-width: 0; }
 .sim-shell .boe-lookup-btn { flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; }
+/* When a BOE section is too narrow for two fields a row (half a screen), it
+   shows one field a row, and a code and its name stack, as ICUMS does
+   (2026-12-11). */
+.sim-shell .boe-section { container: boe-section / inline-size; }
+@container boe-section (max-width: 900px) {
+  .sim-shell .boe-section .kv { grid-template-columns: 150px minmax(0, 1fr); }
+  .sim-shell .boe-section .kv__field--wide { grid-column: auto; }
+  .sim-shell .boe-section .kv__field--left { border-right: 0; }
+  .sim-shell .boe-section .boe-compound { flex-wrap: wrap; }
+  .sim-shell .boe-section .boe-compound .boe-code-box { flex: 1 1 calc(100% - 40px); max-width: none; text-align: left; }
+  .sim-shell .boe-section .boe-compound-pair .boe-code-box { flex-basis: 100%; }
+  .sim-shell .boe-section .boe-compound .boe-name-box { flex: 1 1 100%; }
+}
 /* Port code lookup, as ICUMS's Common Code list (2026-12-11): fits the dialog
    with no sideways scroll; long names wrap. */
 .sim-shell .port-code-table { table-layout: fixed; width: 100%; min-width: 0; }
@@ -895,6 +908,11 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .app-tabs .app-tab { min-width: 110px; min-height: 36px; padding: 0 18px; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--surface-2); color: var(--ink); font-weight: 500; }
 .app-tabs .app-tab:hover { background: var(--surface); }
 .app-tabs .app-tab[aria-current="tab"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+/* The BOE form uses the same folder tabs (2026-12-11). */
+.boe-tabs { gap: 2px; border-bottom: 2px solid var(--primary); }
+.boe-tabs .boe-tab { min-width: 110px; min-height: 36px; padding: 0 18px; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--surface-2); color: var(--ink); font-weight: 500; }
+.boe-tabs .boe-tab:hover { background: var(--surface); }
+.boe-tabs .boe-tab:is([aria-current="tab"], [aria-selected="true"], .is-active) { background: var(--primary); border-color: var(--primary); color: #fff; }
 /* The Item No. is the only way into an item's editor: a link, underlined on hover. */
 .app-items-table button.app-item-edit-link { padding: 0; border: 0; background: none; color: var(--primary); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
 .app-items-table button.app-item-edit-link:hover, .app-items-table button.app-item-edit-link:focus-visible { text-decoration: underline; }
