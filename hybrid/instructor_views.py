@@ -375,7 +375,10 @@ def _course_home(programmes):
         for course in courses:
             rows.append(_course_home_row(course, edition, has_published, learners, deletable_programme))
     next_row = next((row for row in rows if row["next_step"]), None)
-    return {"course_rows": rows, "next_course": next_row}
+    counts = {"all": len(rows)}
+    for key in ("draft", "changes", "published"):
+        counts[key] = sum(1 for row in rows if row["status"] == key)
+    return {"course_rows": rows, "next_course": next_row, "course_counts": counts}
 
 
 def _course_home_row(course, edition, has_published, learners, can_delete):

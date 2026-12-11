@@ -31,9 +31,20 @@
       </section>
     {% endif %}
 
+    <div class="tb-tools">
+      <label class="sr-only" for="course-search">Search courses</label>
+      <input class="input" id="course-search" type="search" placeholder="Search courses…" data-course-search>
+      <div class="tb-filter" role="group" aria-label="Show">
+        <button type="button" data-course-filter="all" aria-pressed="true">All<span class="n">{{ course_counts.all }}</span></button>
+        <button type="button" data-course-filter="draft" aria-pressed="false">Draft<span class="n">{{ course_counts.draft }}</span></button>
+        {% if course_counts.changes %}<button type="button" data-course-filter="changes" aria-pressed="false">Unpublished changes<span class="n">{{ course_counts.changes }}</span></button>{% endif %}
+        <button type="button" data-course-filter="published" aria-pressed="false">Published<span class="n">{{ course_counts.published }}</span></button>
+      </div>
+    </div>
+
     <ul class="tp-courses" aria-label="Courses">
       {% for row in course_rows %}
-        <li class="tp-course">
+        <li class="tp-course" data-course-row data-status="{{ row.status }}">
           <span class="tp-type" aria-hidden="true"><svg class="icon"><use href="#i-book"></use></svg></span>
           <span class="tp-course__body">
             <a class="tp-course__link" href="{% url 'hybrid-course-edit' row.course.pk %}">{{ row.course.title }}</a>
@@ -52,6 +63,7 @@
         </li>
       {% endfor %}
     </ul>
+    <p class="small muted tb-no-match" data-course-empty hidden>No course matches.</p>
   {% endif %}
 
   <dialog id="course-dialog" class="dialog" aria-labelledby="course-dialog-title" {% if new_course_form.errors %}open data-has-errors{% elif request.GET.new == "course" %}open{% endif %}>
@@ -100,6 +112,7 @@
 })();
 </script>
 
+<script src="{% static 'js/instructor-course-search.js' %}?v=20261211-1"></script>
 <script>
 (function () {
   document.addEventListener("click", function (event) {

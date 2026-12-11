@@ -174,6 +174,25 @@ def test_status_reads_draft_published_or_unpublished_changes(client, db):
 
 
 @pytest.mark.django_db
+def test_the_course_list_has_the_search_and_status_filter(client, db):
+    """Same search and filter as the Theory builder list (2026-12-11)."""
+    instructor = _instructor(db)
+    _, draft = _hybrid_programme("f1-draft")
+    _course(draft, "f-draft")
+    _, live = _hybrid_programme("f2-live", status=ProgrammeVersion.Status.PUBLISHED)
+    _course(live, "f-live")
+    client.force_login(instructor)
+    page = client.get(reverse("hybrid-builder")).content.decode()
+    assert 'data-course-search' in page and "instructor-course-search.js" in page
+    assert re.search(r'data-course-filter="all"[^>]*>All<span class="n">2</span>', page)
+    assert re.search(r'data-course-filter="draft"[^>]*>Draft<span class="n">1</span>', page)
+    assert re.search(r'data-course-filter="published"[^>]*>Published<span class="n">1</span>', page)
+    assert 'data-course-filter="changes"' not in page  # shown only when a course has unpublished changes
+    assert page.count('data-course-row data-status="draft"') == 1
+    assert page.count('data-course-row data-status="published"') == 1
+
+
+@pytest.mark.django_db
 def test_inactive_and_theory_programmes_are_not_listed(client, db):
     instructor = _instructor(db)
     hidden, version = _hybrid_programme("inactive")
