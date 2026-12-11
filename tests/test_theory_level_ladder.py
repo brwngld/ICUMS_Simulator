@@ -89,3 +89,26 @@ def test_empty_levels_are_not_compulsory(client, db):
     client.post(reverse("course-publish", args=[version.pk]))
     version.refresh_from_db()
     assert version.status == ProgrammeVersion.Status.PUBLISHED
+
+
+def test_publishing_a_course_leaves_other_courses_final_exams_alone(client, db):
+    """Publishing one course must not mark another draft course's final exam
+    as published (fixed 2026-12-11)."""
+    from tests.test_course_hierarchy import _assessment, _final_exam
+
+    client.force_login(_instructor(db, "lvl-scope"))
+    _programme_, version = _programme(db, "scopeone", status=ProgrammeVersion.Status.DRAFT)
+    module = _module(version, 1, _course(version, 1, "beginner", published=False), published=False)
+    _assessment(version, module, 1)
+    _final_exam(version)
+    _other_programme, other = _programme(db, "scopetwo", status=ProgrammeVersion.Status.DRAFT)
+    other_final = _final_exam(other)
+    # Both start unpublished, as a draft's final exam does.
+    Assessment.objects.filter(pk=other_final.pk).update(is_published=False)
+    Assessment.objects.filter(programme_version=version).update(is_published=False)
+
+    client.post(reverse("course-publish", args=[version.pk]))
+    version.refresh_from_db()
+    assert version.status == ProgrammeVersion.Status.PUBLISHED
+    assert version.assessments.get(assessment_type=Assessment.Type.FINAL_THEORY).is_published is True
+    assert other.assessments.get(assessment_type=Assessment.Type.FINAL_THEORY).is_published is False

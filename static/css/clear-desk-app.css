@@ -402,7 +402,7 @@ body.hyb-resizing iframe { pointer-events: none; }
    groups, link tabs, the build-step strip, cover upload and structured rows. */
 @scope (.cd-page) {
   .cd-fields { display: flex; flex-direction: column; gap: 14px; }
-  .cd-fields > div:not(.cd-form-actions):not(.row):not(.cd-fields-grid):not(.dialog__head):not(.dialog__actions), .cd-fields > p, .cd-fields fieldset > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; }
+  .cd-fields > div:not(.cd-form-actions):not(.row):not(.cd-fields-grid):not(.dialog__head):not(.dialog__actions):not(.cd-card-head), .cd-fields > p, .cd-fields fieldset > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin: 0; }
   .cd-fields > div > .btn { align-self: flex-start; }
   .cd-fields > div > input[type="checkbox"] { align-self: flex-start; width: 18px; height: 18px; }
   .cd-fields label { font-size: var(--fs-13); font-weight: 600; color: var(--text); }

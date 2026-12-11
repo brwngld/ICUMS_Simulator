@@ -655,7 +655,7 @@ def course_publish(request, version_id):
     Course.objects.filter(pk__in=live_courses).update(is_published=True)
     Lesson.objects.filter(pk__in=[lesson.pk for lesson in ready_lessons]).update(is_published=True)
     assessments = Assessment.objects.filter(
-        Q(module__in=ready_modules) | Q(module__isnull=True, assessment_type=Assessment.Type.FINAL_THEORY)
+        Q(module__in=ready_modules) | Q(programme_version=version, module__isnull=True, assessment_type=Assessment.Type.FINAL_THEORY)
     )
     QuestionVersion.objects.filter(
         Q(lesson_checks__lesson__in=ready_lessons) | Q(assessment_items__assessment__in=assessments)
