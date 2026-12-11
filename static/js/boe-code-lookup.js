@@ -25,6 +25,14 @@
     country: { title: "Common Code", description: "Country Code", url: null },
     currency: { title: "Common Code", description: "Currency Code", url: null, local: () => (window.boeCurrencies || []).map(([code, name]) => ({ code, name })) },
     document: { title: "Common Code", description: "Document Type", url: null, local: () => (window.boeDocumentCodes || []).map(([code, name]) => ({ code, name })) },
+    zone: { title: "Common Code", description: "Zone", url: null, local: () => (window.boeZones || []).map(([code, name]) => ({ code, name })) },
+    tax: { title: "Common Code", description: "Tax Code", url: null, local: () => (window.boeTaxCodes || []).map(([code, name]) => ({ code, name })) },
+    hs: { title: "HS Code", description: "", url: () => window.boeHsSearchUrl,
+      params: (code, name, page) => ({ code: code.replace(/\D/g, ""), description: name, page }),
+      map: (row) => ({ code: row.full_code || row.code, name: row.description }) },
+    cpc: { title: "CPC", description: "", url: () => window.boeCpcSearchUrl,
+      params: (code, name, page) => ({ regime: window.boeRegimeCode || "", code, description: name, page }),
+      map: (row) => ({ code: row.code, name: row.description }) },
     area: { title: "Company", company: true, url: () => window.boeAreaSearchUrl },
     location: { title: "Company", company: true, url: () => window.boeLocationSearchUrl },
   };
@@ -86,12 +94,13 @@
     }
     message("Loading…");
     try {
-      const query = new URLSearchParams({ code, name, page: String(page) });
-      const response = await fetch(`${sources[kind].url()}?${query}`, { headers: { Accept: "application/json" } });
+      const source = sources[kind];
+      const query = new URLSearchParams(source.params ? source.params(code, name, String(page)) : { code, name, page: String(page) });
+      const response = await fetch(`${source.url()}?${query}`, { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("search failed");
       const data = await response.json();
       page = data.page;
-      draw(data.results, data.total, data.page_count, (data.page - 1) * pageSize);
+      draw((data.results || []).map(source.map || ((row) => row)), data.total, data.page_count, (data.page - 1) * pageSize);
     } catch (_error) {
       message("The list could not be loaded. Please try again.");
     }
@@ -128,10 +137,12 @@
     if (lookup === "country") return countryNames.get(code) || "";
     if (sources[lookup].local) return sources[lookup].local().find((item) => item.code.toUpperCase() === code)?.name || "";
     try {
-      const response = await fetch(`${sources[lookup].url()}?${new URLSearchParams({ code })}`, { headers: { Accept: "application/json" } });
+      const source = sources[lookup];
+      const query = new URLSearchParams(source.params ? source.params(code, "", "1") : { code });
+      const response = await fetch(`${source.url()}?${query}`, { headers: { Accept: "application/json" } });
       if (!response.ok) return "";
       const data = await response.json();
-      return data.results.find((row) => row.code.toUpperCase() === code)?.name || "";
+      return (data.results || []).map(source.map || ((row) => row)).find((row) => String(row.code).toUpperCase() === code)?.name || "";
     } catch (_error) {
       return "";
     }

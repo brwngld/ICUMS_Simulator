@@ -42,6 +42,7 @@ from .models import (BillOfLading, CommercialDocument, ScenarioActionDefinition,
 from .models import BoeDeclaration, BoeStageEvent, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
 from django.core.files.base import ContentFile
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
+from assessment.models import TaxCode
 from assessment.service import compute_tax_preview
 from .services import available_actions, perform_action, practical_is_unlocked, record_hint, start_or_resume_attempt
 from .bindings import SIMULATOR_BINDING_ROUTES
@@ -2891,6 +2892,11 @@ def boe_declaration(request, declaration_id):
             "description": str(item.get("description", "") or ""),
             "cpc": cpc_code,
             "cpc_description": cpc_description,
+            "hs_description": (GhanaHSCode.objects.filter(code=str(item.get("hs_code", "") or "").strip())
+                               .values_list("description", flat=True).first() or "") if str(item.get("hs_code", "") or "").strip() else "",
+            "zone_name": dict(CUSTOMS_ZONES).get(str(item.get("zone", "") or declaration.zone or "").upper(), ""),
+            "currency_code": (str(item.get("currency", "") or data.get("currency", "") or "USD").split(",", 1)[0].strip().upper()),
+            "currency_name": APPLICATION_CURRENCY_NAMES.get(str(item.get("currency", "") or data.get("currency", "") or "USD").split(",", 1)[0].strip().upper(), ""),
             "state_is_old": state_of_goods.startswith(("02", "OLD", "USED")),
             "zone": str(item.get("zone", "") or declaration.zone or ""),
             "country_of_origin": str(item.get("country_of_origin", "") or item.get("origin_country", "") or ""),
@@ -3006,6 +3012,8 @@ def boe_declaration(request, declaration_id):
         "item_details": item_details,
         "item_annexed": item_annexed,
         "valuation_methods": BOE_VALUATION_METHODS,
+        "zone_items": json.dumps([[code, name] for code, name in CUSTOMS_ZONES]),
+        "tax_code_items": json.dumps([[code, name] for code, name in TaxCode.objects.filter(active=True).order_by("code").values_list("code", "name")]),
         "package_units": ["PK", "PACKAGE", "PARCEL", "PACKET"],
         "item_quantity_units": ["KGM", "LTR", "MTR", "NO", "SET"],
         "summary_header": summary_header,

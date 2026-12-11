@@ -271,58 +271,56 @@
           {% if is_draft %}
           {% for detail in item_details %}
           <div data-item-detail="{{ detail.index }}" hidden>
-            <div class="item-subtabs" role="tablist" aria-label="Item sub sections">
+            <div class="boe-tabs item-subtabs" role="tablist" aria-label="Item sub sections">
               <button type="button" class="boe-tab item-subtab" data-item-subtab="details" aria-current="tab">Item Details</button>
               <button type="button" class="boe-tab item-subtab" data-item-subtab="annexed">Annexed Document</button>
             </div>
             <div data-item-subpanel="details">
-              <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Item Details</h2>
+              <div class="card form-section boe-section boe-item-card"><h2 class="form-title boe-section-title">Item Details</h2>
                 <div class="kv">
-              <div class="kv__label">Item No.</div><div class="kv__field kv__field--left"><input class="input" id="item-{{ detail.index }}-item-no" value="{{ detail.item_no }}" style="width:100%;"></div>
+              <div class="kv__label">Item No.</div><div class="kv__field kv__field--left">{{ detail.item_no }}<input type="hidden" id="item-{{ detail.index }}-item-no" value="{{ detail.item_no }}"></div>
               <div class="kv__label">Regime</div><div class="kv__field">{{ detail.regime }}</div>
-              <div class="kv__label">HS *</div><div class="kv__field kv__field--left"><div style="display:flex; gap:.35rem; align-items:center;"><input class="input" id="item-{{ detail.index }}-hs-code" value="{{ detail.hs_code }}" style="flex:1;"><button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" type="button" data-item-action="hs-search" data-index="{{ detail.index }}">Search</button></div><div class="item-hs-results" id="item-{{ detail.index }}-hs-results"></div></div>
-              <div class="kv__label"></div><div class="kv__field"></div>
-              <div class="kv__label">Item Description *</div><div class="kv__field kv__field--wide"><textarea class="textarea" id="item-{{ detail.index }}-description" rows="4" style="width:100%;">{{ detail.description }}</textarea></div>
-              <div class="kv__label">CPC *</div><div class="kv__field kv__field--left"><div style="display:grid; gap:.2rem;"><input class="input" id="item-{{ detail.index }}-cpc" value="{{ detail.cpc }}" style="width:100%;"><span class="small muted">{{ detail.cpc_description }}</span></div></div>
-              <div class="kv__label">State of Goods *</div><div class="kv__field"><select class="select" id="item-{{ detail.index }}-state-of-goods"><option value="01, NEW" {% if not detail.state_is_old %}selected{% endif %}>01, NEW</option><option value="02, OLD/SECONDHAND" {% if detail.state_is_old %}selected{% endif %}>02, OLD/SECONDHAND</option></select></div>
-              <div class="kv__label">Zone *</div><div class="kv__field kv__field--left"><div style="display:grid; gap:.2rem;"><input class="input" id="item-{{ detail.index }}-zone" value="{{ detail.zone }}" style="width:100%;"><span class="small muted">{% if detail.zone == 'GEN' %}General Imports{% endif %}</span></div></div>
-              <div class="kv__label">Country of Origin *</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-country-of-origin" value="{{ detail.country_of_origin }}" style="width:100%;"></div>
+              <div class="kv__label">HS *</div><div class="kv__field kv__field--wide"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-hs-code" class="input boe-code-box" value="{{ detail.hs_code }}" aria-label="HS code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="hs" data-code-field="item-{{ detail.index }}-hs-code" data-name-field="item-{{ detail.index }}-hs-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-hs-name" value="{{ detail.hs_description }}" readonly aria-label="HS name"></span></div>
+              <div class="kv__label">Item Description *</div><div class="kv__field kv__field--wide"><textarea class="textarea" id="item-{{ detail.index }}-description" rows="4" style="width:100%;" {% if not is_draft %}readonly{% endif %}>{{ detail.description }}</textarea></div>
+              <div class="kv__label">CPC *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-cpc" class="input boe-code-box" value="{{ detail.cpc }}" aria-label="CPC code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="cpc" data-code-field="item-{{ detail.index }}-cpc" data-name-field="item-{{ detail.index }}-cpc-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-cpc-name" value="{{ detail.cpc_description }}" readonly aria-label="CPC name"></span></div>
+              <div class="kv__label">State of Goods *</div><div class="kv__field"><select class="select item-state-select" id="item-{{ detail.index }}-state-of-goods" {% if not is_draft %}disabled{% endif %}><option value="01, NEW" {% if not detail.state_is_old %}selected{% endif %}>01, NEW</option><option value="02, USED" {% if detail.state_is_old %}selected{% endif %}>02, USED</option></select></div>
+              <div class="kv__label">Zone *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-zone" class="input boe-code-box" value="{{ detail.zone }}" aria-label="Zone code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="zone" data-code-field="item-{{ detail.index }}-zone" data-name-field="item-{{ detail.index }}-zone-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-zone-name" value="{{ detail.zone_name }}" readonly aria-label="Zone name"></span></div>
+              <div class="kv__label">Country of Origin *</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-country-of-origin" class="input boe-code-box" value="{{ detail.country_of_origin }}" aria-label="Country of origin code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="country" data-code-field="item-{{ detail.index }}-country-of-origin" data-name-field="item-{{ detail.index }}-country-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-country-name" value="" readonly aria-label="Country of origin name"></span></div>
             </div></div>
-              <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Quantity</h2>
-                <div style="text-align:right; margin-bottom:.3rem;"><label style="font-size:.75rem;"><input type="checkbox" id="item-{{ detail.index }}-manual-calc"> Turn off automatic calculation</label></div>
+              <div class="card form-section boe-section boe-item-card"><div class="boe-section-head"><h2 class="form-title boe-section-title">Quantity</h2><label class="item-manual-calc"><input type="checkbox" id="item-{{ detail.index }}-manual-calc"> Turn off automatic calculation</label></div>
                 <div class="kv">
               <div class="kv__label">Quantity (PKG) *</div><div class="kv__field kv__field--left"><div style="display:grid; grid-template-columns: 1fr 1fr; gap:.35rem;"><select class="select" id="item-{{ detail.index }}-package-unit"><option value="">-- Select One --</option>{% for unit in package_units %}<option value="{{ unit }}" {% if detail.package_unit == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}{% if detail.package_unit and detail.package_unit not in package_units %}<option value="{{ detail.package_unit }}" selected>{{ detail.package_unit }}</option>{% endif %}</select><input class="input" id="item-{{ detail.index }}-package-quantity" value="{{ detail.package_quantity }}" style="text-align:right;"></div></div>
               <div class="kv__label">Volume</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-volume" value="{{ detail.volume }}" style="width:100%;"></div>
               <div class="kv__label">Gross Weight(Kgs) *</div><div class="kv__field kv__field--left"><input class="input" id="item-{{ detail.index }}-gross-weight" value="{{ detail.gross_weight }}" style="width:100%; text-align:right;"></div>
               <div class="kv__label">Net Weight(Kgs) *</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-net-weight" value="{{ detail.net_weight }}" style="width:100%; text-align:right;"></div>
-              <div class="kv__label">Item Quantity *</div><div class="kv__field kv__field--left"><div style="display:grid; grid-template-columns: 1fr 1fr; gap:.35rem;"><select class="select" id="item-{{ detail.index }}-item-quantity-unit"><option value="">-- Select One --</option>{% for unit in item_quantity_units %}<option value="{{ unit }}" {% if detail.item_quantity_unit == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}{% if detail.item_quantity_unit and detail.item_quantity_unit not in item_quantity_units %}<option value="{{ detail.item_quantity_unit }}" selected>{{ detail.item_quantity_unit }}</option>{% endif %}</select><input class="input" id="item-{{ detail.index }}-item-quantity" value="{{ detail.item_quantity }}" style="text-align:right;"></div></div>
+              <div class="kv__label">Item Quantity *</div><div class="kv__field kv__field--left"><div style="display:grid; grid-template-columns: 1fr 1fr; gap:.35rem;"><select class="select" id="item-{{ detail.index }}-item-quantity-unit" {% if detail.item_quantity or not is_draft %}disabled{% endif %}><option value="">-- Select One --</option>{% for unit in item_quantity_units %}<option value="{{ unit }}" {% if detail.item_quantity_unit == unit %}selected{% endif %}>{{ unit }}</option>{% endfor %}{% if detail.item_quantity_unit and detail.item_quantity_unit not in item_quantity_units %}<option value="{{ detail.item_quantity_unit }}" selected>{{ detail.item_quantity_unit }}</option>{% endif %}</select><input class="input" id="item-{{ detail.index }}-item-quantity" value="{{ detail.item_quantity }}" {% if detail.item_quantity or not is_draft %}readonly{% endif %} style="text-align:right;"></div></div>
               <div class="kv__label">Supplementary Unit 1</div><div class="kv__field"><div style="display:grid; grid-template-columns: 1fr 1fr; gap:.35rem;"><select class="select" id="item-{{ detail.index }}-sup-unit-1-unit" aria-label="Supplementary Unit 1 type"><option value="">-- Select One --</option><option value="KGM">KGM, Kilogram</option><option value="LTR">LTR, Litre</option><option value="MTR">MTR, Metre</option><option value="NO">NO, Number</option></select><input class="input" id="item-{{ detail.index }}-sup-unit-1" value="{{ detail.sup_unit_1 }}" style="text-align:right;"></div></div>
               <div class="kv__label"></div><div class="kv__field kv__field--left"></div>
-              <div class="kv__label">Supplementary Unit 2</div><div class="kv__field"><div style="display:grid; grid-template-columns: 1fr 1fr; gap:.35rem;"><select class="select" id="item-{{ detail.index }}-sup-unit-2-unit" aria-label="Supplementary Unit 2 type"><option value="">-- Select One --</option><option value="KGM">KGM, Kilogram</option><option value="LTR">LTR, Litre</option><option value="MTR">MTR, Metre</option><option value="NO">NO, Number</option></select><input class="input" id="item-{{ detail.index }}-sup-unit-2" value="{{ detail.sup_unit_2 }}" style="text-align:right;"></div></div>
+              <div class="kv__label">Supplementary Unit 2</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-sup-unit-2" value="{{ detail.sup_unit_2 }}" style="width:100%; text-align:right;"></div>
             </div></div>
-              <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Additional Information</h2>
+              <div class="card form-section boe-section boe-item-card"><h2 class="form-title boe-section-title">Additional Information</h2>
                 <div class="kv">
-              <div class="kv__label">Currency *</div><div class="kv__field kv__field--left"><input class="input" id="item-{{ detail.index }}-currency" value="{{ detail.currency }}" readonly style="width:100%;"></div>
-              <div class="kv__label">Exchange Rate</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-exchange-rate" value="{{ detail.exchange_rate }}" readonly style="width:100%; text-align:right;"></div>
-              <div class="kv__label">Unit FOB FCY *</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-unit-fob-fcy" value="{{ detail.unit_fob_fcy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Unit FOB NCY *</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="National currency code"><input class="input" id="item-{{ detail.index }}-unit-fob-ncy" value="{{ detail.unit_fob_ncy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">FOB FCY *</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-fob-fcy" value="{{ detail.fob_fcy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">FOB NCY *</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="National currency code"><input class="input" id="item-{{ detail.index }}-fob-ncy" value="{{ detail.fob_ncy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Freight FCY</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-freight-fcy" value="{{ detail.freight_fcy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Freight NCY</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="National currency code"><input class="input" id="item-{{ detail.index }}-freight-ncy" value="{{ detail.freight_ncy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Insurance FCY</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-insurance-fcy" value="{{ detail.insurance_fcy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Insurance NCY</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="National currency code"><input class="input" id="item-{{ detail.index }}-insurance-ncy" value="{{ detail.insurance_ncy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Other Costs FCY</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-other-costs-fcy" value="{{ detail.other_costs_fcy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Other Costs NCY</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="National currency code"><input class="input" id="item-{{ detail.index }}-other-costs-ncy" value="{{ detail.other_costs_ncy }}" style="text-align:right;"></div></div>
-              <div class="kv__label">Customs Value FCY *</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-customs-value-fcy" value="{{ detail.customs_value_fcy }}" readonly style="text-align:right;"></div></div>
+              <div class="kv__label">Currency *</div><div class="kv__field kv__field--left">{{ detail.currency_code }}, {{ detail.currency_name }}<input type="hidden" id="item-{{ detail.index }}-currency" value="{{ detail.currency }}"></div>
+              <div class="kv__label">Exchange Rate</div><div class="kv__field cell-right">{{ detail.exchange_rate }}<input type="hidden" id="item-{{ detail.index }}-exchange-rate" value="{{ detail.exchange_rate }}"></div>
+              <div class="kv__label">Unit FOB FCY *</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency_code }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-unit-fob-fcy" value="{{ detail.unit_fob_fcy }}" style="text-align:right;"></div></div>
+              <div class="kv__label">Unit FOB NCY *</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-unit-fob-ncy" value="{{ detail.unit_fob_ncy }}" readonly style="text-align:right;"></div></div>
+              <div class="kv__label">FOB FCY *</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency_code }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-fob-fcy" value="{{ detail.fob_fcy }}" style="text-align:right;"></div></div>
+              <div class="kv__label">FOB NCY *</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-fob-ncy" value="{{ detail.fob_ncy }}" readonly style="text-align:right;"></div></div>
+              <div class="kv__label">Freight FCY</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency_code }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-freight-fcy" value="{{ detail.freight_fcy }}" style="text-align:right;"></div></div>
+              <div class="kv__label">Freight NCY</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-freight-ncy" value="{{ detail.freight_ncy }}" readonly style="text-align:right;"></div></div>
+              <div class="kv__label">Insurance FCY</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency_code }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-insurance-fcy" value="{{ detail.insurance_fcy }}" style="text-align:right;"></div></div>
+              <div class="kv__label">Insurance NCY</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-insurance-ncy" value="{{ detail.insurance_ncy }}" readonly style="text-align:right;"></div></div>
+              <div class="kv__label">Other Costs FCY</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency_code }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-other-costs-fcy" value="{{ detail.other_costs_fcy }}" style="text-align:right;"></div></div>
+              <div class="kv__label">Other Costs NCY</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-other-costs-ncy" value="{{ detail.other_costs_ncy }}" readonly style="text-align:right;"></div></div>
+              <div class="kv__label">Customs Value FCY *</div><div class="kv__field kv__field--left"><div class="item-currency-field"><input class="input" value="{{ detail.currency_code }}" readonly aria-label="Currency code"><input class="input" id="item-{{ detail.index }}-customs-value-fcy" value="{{ detail.customs_value_fcy }}" readonly style="text-align:right;"></div></div>
               <div class="kv__label">Customs Value NCY *</div><div class="kv__field"><div class="item-currency-field"><input class="input" value="GHS" readonly aria-label="National currency code"><input class="input" id="item-{{ detail.index }}-customs-value-ncy" value="{{ detail.customs_value_ncy }}" readonly style="text-align:right;"></div></div>
               <div class="kv__label">Valuation Method *</div><div class="kv__field kv__field--left"><select class="select" id="item-{{ detail.index }}-valuation-method" style="width:100%;">{% for method in valuation_methods %}<option value="{{ method }}" {% if detail.valuation_method == method %}selected{% endif %}>{{ method }}</option>{% endfor %}</select></div>
-              <div class="kv__label">Vehicle Indicator</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-vehicle-indicator" value="{{ detail.vehicle_indicator }}" maxlength="1" style="width:4rem;"></div>
+              <div class="kv__label">Vehicle Indicator</div><div class="kv__field"><input class="input item-vehicle-box" id="item-{{ detail.index }}-vehicle-indicator" value="{{ detail.vehicle_indicator }}" readonly maxlength="1"></div>
             </div></div>
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Tax Item</h2>
-                <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Payable</th><th><button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" type="button" data-item-action="tax-add" data-index="{{ detail.index }}">Add</button></th></tr></thead>
+                <div class="table-wrap"><table class="table table--grid boe-tax-table"><thead><tr><th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Payable</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-add" data-index="{{ detail.index }}">Add</button>{% endif %}</th></tr></thead>
                 <tbody id="item-{{ detail.index }}-tax-rows">
-                  {% for tax in detail.taxes %}<tr><td class="cell-center"><input type="checkbox" aria-label="User defined tax"></td><td><input class="item-tax-code" value="{{ tax.code }}" style="width:100%;"></td><td><input class="item-tax-name" value="{{ tax.name }}" style="width:100%;"></td><td><input class="item-tax-amount" value="{{ tax.amount }}" style="width:100%; text-align:right;"></td><td><button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" type="button" data-item-action="tax-del">Del</button></td></tr>
+                  {% for tax in detail.taxes %}<tr><td class="cell-center"><input type="checkbox" checked disabled aria-label="User defined tax"></td><td><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" class="input boe-code-box item-tax-code" value="{{ tax.code }}" aria-label="Tax code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" data-name-field="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button></span></td><td><input class="input item-tax-name" id="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" value="{{ tax.name }}" readonly aria-label="Tax"></td><td><input class="input item-tax-amount" value="{{ tax.amount }}" aria-label="Amount payable" {% if not is_draft %}readonly{% endif %}></td><td>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button>{% endif %}</td></tr>
                   {% empty %}<tr class="item-empty-row"><td colspan="5" class="empty-row">No Data.</td></tr>
                   {% endfor %}
                 </tbody></table></div></div>
@@ -333,16 +331,16 @@
             </div>
             <div data-item-subpanel="annexed" hidden>
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">System Defined Annexed Document</h2>
-                <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
+                <div class="table-wrap"><table class="table table--grid boe-annexed-table"><thead><tr><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
                   {% for doc in detail.annexed_system %}<tr><td class="cell-center">{{ doc.code }}</td><td class="cell-left">{{ doc.description }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-center">{{ doc.reference }}</td></tr>
                   {% empty %}<tr><td colspan="4" class="empty-row">No data found.</td></tr>
                   {% endfor %}
                 </tbody></table></div></div>
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Annexed Document</h2>
-                <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>Description</th><th>Requirement</th><th>Document Reference No.</th><th><button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" type="button" data-item-action="annexed-add" data-index="{{ detail.index }}">Add</button></th></tr></thead>
+                <div class="table-wrap"><table class="table table--grid boe-annexed-table"><thead><tr><th>Description</th><th>Requirement</th><th>Document Reference No.</th><th><button class="btn btn--secondary ucr-row-action" type="button" data-item-action="annexed-add" data-index="{{ detail.index }}">Add</button></th></tr></thead>
                 <tbody id="item-{{ detail.index }}-annexed-rows">
                   {% for doc in detail.annexed_user %}
-                  {% if doc.manual %}<tr class="annexed-manual-row" data-code="{{ doc.code }}"><td><input class="annexed-description" value="{{ doc.description }}" style="width:100%;"></td><td class="cell-center">{{ doc.requirement }}</td><td><input class="annexed-reference" value="{{ doc.reference }}" style="width:100%;"></td><td><button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" type="button" data-item-action="annexed-del">Del</button></td></tr>
+                  {% if doc.manual %}<tr class="annexed-manual-row" data-code="{{ doc.code }}"><td><input class="input annexed-description" value="{{ doc.description }}" style="width:100%;"></td><td class="cell-center">{{ doc.requirement }}</td><td><input class="input annexed-reference" value="{{ doc.reference }}" style="width:100%;"></td><td><button class="btn btn--secondary ucr-row-action" type="button" data-item-action="annexed-del">Del</button></td></tr>
                   {% else %}<tr><td class="cell-left">{{ doc.description }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-center">{{ doc.reference }}</td><td></td></tr>{% endif %}
                   {% empty %}<tr class="item-empty-row"><td colspan="4" class="empty-row">No data found.</td></tr>
                   {% endfor %}
@@ -484,9 +482,14 @@
     window.boeMdaDocumentCodes = {{ mda_document_code_items|safe }};
     window.boeAreaSearchUrl = "{% url 'customs-area-code-search' 'area' %}";
     window.boeLocationSearchUrl = "{% url 'customs-area-code-search' 'location' %}";
+    window.boeHsSearchUrl = "{% url 'application-hs-code-search' %}";
+    window.boeCpcSearchUrl = "{% url 'clearance-cpc-search' %}";
+    window.boeRegimeCode = "{{ declaration.regime }}";
+    window.boeZones = {{ zone_items|safe }};
+    window.boeTaxCodes = {{ tax_code_items|safe }};
   </script>
   <script src="{% static 'js/boe-container-codes.js' %}?v=20261211-1"></script>
-  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-7" defer></script>
+  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-8" defer></script>
   <script>
     (() => {
       const tabs = [...document.querySelectorAll(".boe-tab[data-boe-tab]")];
@@ -1085,26 +1088,24 @@
         return button;
       };
       const removeItemEmptyRow = (tbody) => tbody.querySelector(".item-empty-row")?.remove();
+      let taxRowSeq = 0;
       const addTaxRow = (index) => {
         const tbody = document.getElementById("item-" + index + "-tax-rows");
         if (!tbody) return;
         removeItemEmptyRow(tbody);
+        const n = (taxRowSeq += 1);
+        const codeId = "item-" + index + "-tax-code-new" + n;
+        const nameId = "item-" + index + "-tax-name-new" + n;
         const tr = document.createElement("tr");
-        const checkTd = document.createElement("td");
-        checkTd.className = "cell-center";
-        const check = document.createElement("input");
-        check.type = "checkbox";
-        checkTd.append(check);
-        const codeTd = document.createElement("td");
-        codeTd.append(makeItemCellInput("item-tax-code", ""));
-        const nameTd = document.createElement("td");
-        nameTd.append(makeItemCellInput("item-tax-name", ""));
-        const amountTd = document.createElement("td");
-        amountTd.append(makeItemCellInput("item-tax-amount", "", true));
-        const delTd = document.createElement("td");
-        delTd.append(makeItemDelButton(() => tr.remove()));
-        tr.append(checkTd, codeTd, nameTd, amountTd, delTd);
+        tr.innerHTML = '<td class="cell-center"><input type="checkbox" checked disabled aria-label="User defined tax"></td>'
+          + '<td><span class="boe-compound boe-compound-split"><input id="' + codeId + '" class="input boe-code-box item-tax-code" aria-label="Tax code" autocomplete="off">'
+          + '<button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="' + codeId + '" data-name-field="' + nameId + '" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button></span></td>'
+          + '<td><input class="input item-tax-name" id="' + nameId + '" readonly aria-label="Tax"></td>'
+          + '<td><input class="input item-tax-amount" aria-label="Amount payable"></td>'
+          + '<td><button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button></td>';
         tbody.append(tr);
+        window.boeBindLookup?.(tr.querySelector("[data-boe-lookup]"));
+        tr.querySelector(".item-tax-code")?.focus();
       };
       const addAnnexedRow = (index) => {
         const tbody = document.getElementById("item-" + index + "-annexed-rows");
@@ -1217,7 +1218,12 @@
         const index = button.dataset.index;
         if (action === "back-to-list") { showItemView("list"); return; }
         if (action === "tax-add") { addTaxRow(index); return; }
-        if (action === "tax-del") { button.closest("tr")?.remove(); return; }
+        if (action === "tax-del") {
+          const tbody = button.closest("tbody");
+          button.closest("tr")?.remove();
+          if (tbody && !tbody.querySelector("tr")) tbody.innerHTML = '<tr class="item-empty-row"><td colspan="5" class="empty-row">No Data.</td></tr>';
+          return;
+        }
         if (action === "annexed-add") { addAnnexedRow(index); return; }
         if (action === "annexed-del") { button.closest("tr")?.remove(); return; }
         if (action === "hs-search") {

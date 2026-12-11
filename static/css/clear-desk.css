@@ -989,3 +989,41 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .c-error { color: var(--error); font-weight: 600; }
 
 }
+
+/* BOE item form, as ICUMS (2026-12-11). Outside the @scope block above, so
+   selectors carry one more class to win over it: folder sub-tabs, two fields a row
+   down to a narrower width, code | search | name lookups, grey computed
+   amounts, and the User Defined Tax Item grid. */
+.sim-shell .boe-tabs.item-subtabs { gap: 2px; margin-bottom: 14px; padding: 0; border-bottom: 2px solid var(--primary); }
+.sim-shell .boe-tabs.item-subtabs .item-subtab { min-width: 120px; min-height: 34px; padding: 0 16px; border: 1px solid var(--line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--surface-2); color: var(--ink); font-weight: 500; }
+.sim-shell .boe-tabs.item-subtabs .item-subtab:is([aria-current="tab"], [aria-selected="true"], .is-active) { background: var(--primary); border-color: var(--primary); color: #fff; }
+.sim-shell .boe-section.boe-item-card { container: boe-item / inline-size; }
+.sim-shell .boe-section.boe-item-card .boe-section-head { margin-bottom: 8px; }
+.sim-shell .boe-section.boe-item-card .boe-section-head .boe-section-title { margin-bottom: 0; }
+.sim-shell .item-manual-calc { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-13); font-weight: 400; }
+.sim-shell .boe-section.boe-item-card .boe-compound-split .boe-code-box { flex: 0 0 120px; }
+.sim-shell .boe-section.boe-item-card .boe-compound-split > .input:last-child { flex: 1 1 auto; min-width: 0; }
+.sim-shell .boe-section.boe-item-card .item-currency-field > :first-child { flex: 0 0 64px; }
+.sim-shell .item-vehicle-box { width: 48px; text-align: center; }
+@container boe-item (min-width: 641px) {
+  .sim-shell .boe-section.boe-item-card .kv { grid-template-columns: 130px minmax(0, 1fr) 130px minmax(0, 1fr); }
+  .sim-shell .boe-section.boe-item-card .kv__field--wide { grid-column: span 3; }
+  .sim-shell .boe-section.boe-item-card .kv__field--left { border-right: 1px solid var(--line-soft); }
+  .sim-shell .boe-section.boe-item-card .boe-compound { flex-wrap: nowrap; }
+  .sim-shell .boe-section.boe-item-card .boe-compound-split .boe-code-box { flex: 0 0 120px; max-width: 120px; text-align: left; }
+}
+@container boe-item (max-width: 640px) {
+  .sim-shell .boe-section.boe-item-card .kv { grid-template-columns: 130px minmax(0, 1fr); }
+  .sim-shell .boe-section.boe-item-card .kv__field--wide { grid-column: auto; }
+  .sim-shell .boe-section.boe-item-card .kv__field--left { border-right: 0; }
+}
+.sim-shell .boe-tax-table { table-layout: fixed; width: 100%; }
+.sim-shell .boe-tax-table th:nth-child(1) { width: 110px; }
+.sim-shell .boe-tax-table th:nth-child(2) { width: 170px; }
+.sim-shell .boe-tax-table th:nth-child(4) { width: 200px; }
+.sim-shell .boe-tax-table th:nth-child(5) { width: 80px; text-align: center; }
+.sim-shell .boe-tax-table td:nth-child(5) { text-align: center; }
+.sim-shell .boe-tax-table .boe-compound-split .boe-code-box { flex: 1 1 auto; min-width: 0; }
+.sim-shell .boe-tax-table .item-tax-name, .sim-shell .boe-tax-table .item-tax-amount { width: 100%; }
+.sim-shell .boe-tax-table .item-tax-amount { text-align: right; }
+.sim-shell .boe-annexed-table { table-layout: fixed; width: 100%; }
