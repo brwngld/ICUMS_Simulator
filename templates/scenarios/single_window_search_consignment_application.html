@@ -7,7 +7,7 @@
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="consignment-search-title">
   <h2 id="consignment-search-title" class="form-title">Application List</h2>
-  <form method="get" class="stack">
+  <form method="get" class="stack" data-needs-criteria>
     <div class="kv">
       <label class="kv__label" for="consignment-ucr">UCR No.</label><div class="kv__field kv__field--left"><input class="input" id="consignment-ucr" name="ucr" value="{{ filters.ucr }}"></div>
       <label class="kv__label" for="consignment-number">Application No.</label><div class="kv__field"><input class="input" id="consignment-number" name="number" value="{{ filters.number }}"></div>
@@ -33,13 +33,30 @@
       <button class="btn btn--secondary" type="button" disabled title="Excel download is not part of this training step"><svg class="icon icon--sm"><use href="#i-download"></use></svg>Excel Download</button>
     </div>
   </div>
-  <div class="table-wrap"><table class="table table--grid ucr-search-table sim-results-table consignment-results-table" style="min-width:1160px">
+  <div class="table-wrap"><table class="table table--grid ucr-search-table sim-results-table consignment-results-table" style="min-width:860px">
     <thead><tr><th scope="col">#</th><th scope="col">Application No.</th><th scope="col">UCR No.</th><th scope="col">Exporter</th><th scope="col">Importer</th><th scope="col">MDA</th><th scope="col">Application</th><th scope="col">Status</th><th scope="col">Submitted Date</th><th scope="col">Amend</th></tr></thead>
     <tbody>{% for record in records %}<tr><td>{% if record.status == 'DR' %}<input type="radio" name="mda-request-select" class="mda-request-select" value="{{ record.pk }}" aria-label="Select MDA application {{ record.application_no }}">{% else %}—{% endif %}</td><td class="nowrap"><a class="ucr-result-link" href="{% url 'mda-consignment-application' record.pk %}">{{ record.application_no }}</a><br><small class="tiny muted">{{ record.get_status_display }}</small></td><td class="nowrap">{{ record.consignment_application.ucr.ucr_no }}</td><td>{{ record.consignment_application.exporter_name|default:record.consignment_application.ucr.exporter_name|default:record.consignment_application.ucr.exporter_identity }}</td><td>{% if record.consignment_application.ucr.importer_identity and record.consignment_application.ucr.importer_name and record.consignment_application.ucr.importer_identity != record.consignment_application.ucr.importer_name %}{{ record.consignment_application.ucr.importer_identity }}, {{ record.consignment_application.ucr.importer_name }}{% else %}{{ record.consignment_application.importer_code|default:record.consignment_application.ucr.importer_name|default:record.consignment_application.ucr.importer_identity }}{% endif %}</td><td>{{ record.mda.code }}</td><td>{{ record.application.code }}, {{ record.application.name }}</td><td>{{ record.get_status_display }}</td><td class="nowrap">{{ record.submitted_at|default:record.created_at|date:'Y-m-d H:i:s' }}</td><td>{% if record.status == 'AP' %}<a class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" href="{% url 'mda-consignment-application' record.pk %}?amend=1">Amend</a>{% else %}—{% endif %}</td></tr>{% empty %}<tr class="empty-row"><td colspan="10">No data found.</td></tr>{% endfor %}</tbody>
   </table></div>
   <div class="pager"><span>Total: <strong style="color:var(--ink)">{{ records|length }}</strong></span><span>Page 1 / 1</span></div>
 </section>
+{% comment %}As in ICUMS (2026-12-11): Search with every field empty shows this message instead of searching.{% endcomment %}
+<dialog id="search-criteria-dialog" class="dialog" aria-labelledby="search-criteria-text"><div class="dialog__card">
+  <p id="search-criteria-text">Please provide at least one search criteria to continue.</p>
+  <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-close-criteria>OK</button></div>
+</div></dialog>
 <script src="{% static 'js/ucr-search.js' %}?v=20260918-2"></script>
+<script>(() => {
+  const form = document.querySelector("form[data-needs-criteria]");
+  const dialog = document.querySelector("#search-criteria-dialog");
+  if (!form || !dialog) return;
+  dialog.querySelector("[data-close-criteria]").addEventListener("click", () => dialog.close());
+  form.addEventListener("submit", (event) => {
+    const filled = [...form.querySelectorAll("input[name], select[name]")].some((field) => field.value.trim() !== "");
+    if (filled) return;
+    event.preventDefault();
+    dialog.showModal();
+  });
+})();</script>
 <script>(() => {
   const form = document.querySelector("#mda-delete-form");
   const button = document.querySelector("#mda-delete");
