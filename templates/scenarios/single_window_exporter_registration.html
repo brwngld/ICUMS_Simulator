@@ -24,7 +24,7 @@
 </section>
 <section class="card card--flush">
   <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px"><h2 class="form-title">Exporter Registration Records</h2></div>
-  <div class="table-wrap"><table class="table" style="min-width:1100px"><thead><tr><th scope="col">No.</th><th scope="col">Exporter Reg. No.</th><th scope="col">Application Ref. No.</th><th scope="col">Doc. No.</th><th scope="col">Exporter</th><th scope="col">Certificate</th><th scope="col">GRA Office</th><th scope="col">Date Submitted</th><th scope="col">Date Approved</th><th scope="col">Status</th></tr></thead><tbody id="exporter-results"><tr class="empty-row"><td colspan="10">No data found.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="table table--grid sim-results-table" style="min-width:860px"><thead><tr><th scope="col">No.</th><th scope="col">Exporter Reg. No.</th><th scope="col">Application Ref. No.</th><th scope="col">Doc. No.</th><th scope="col">Exporter</th><th scope="col">Certificate</th><th scope="col">GRA Office</th><th scope="col">Date Submitted</th><th scope="col">Date Approved</th><th scope="col">Status</th></tr></thead><tbody id="exporter-results"><tr class="empty-row"><td colspan="10">No data found.</td></tr></tbody></table></div>
 </section>
 <script>document.querySelector('#exporter-search').addEventListener('click', () => { document.querySelector('#exporter-results').innerHTML = '<tr><td>1</td><td class="nowrap">SIM-REG-001</td><td class="nowrap">SIM-EXP-001</td><td class="nowrap">DOC-SIM-01</td><td>FICTIONAL EXPORTER LTD</td><td>GC01, AfCFTA Certificate of Origin</td><td>TMA1, TEMA</td><td>07/09/2026</td><td>07/09/2026</td><td>AP, Approved</td></tr>'; });</script>
 {% else %}

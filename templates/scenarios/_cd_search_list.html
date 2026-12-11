@@ -58,7 +58,7 @@ table and pager. Used by the data-driven reference pages.
     <button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-download"></use></svg>Excel Download</button>
   </div>
   <div class="table-wrap">
-    <table class="table" style="min-width:{% if columns|length > 6 %}900{% else %}640{% endif %}px">
+    <table class="table table--grid sim-results-table" style="min-width:{% if columns|length > 6 %}820{% else %}640{% endif %}px">
       <thead><tr>{% for column in columns %}<th scope="col">{{ column }}</th>{% endfor %}</tr></thead>
       <tbody><tr class="empty-row"><td colspan="{{ columns|length }}">No data found.</td></tr></tbody>
     </table>

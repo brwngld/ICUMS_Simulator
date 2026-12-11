@@ -588,6 +588,26 @@ img, svg { display: block; }
 .sim-shell #main-content { --r-8: 4px; --r-10: 4px; }
 .sim-shell #main-content :is(.input, .select) { min-height: 34px; }
 .sim-shell #main-content .presets button { min-height: 34px; }
+/* Search results tables on every search page (2026-12-11), like Search UCR's:
+   grid lines, 13px text, and long text wrapping in its cell so the table fits
+   the page on a desktop screen. */
+.sim-shell .sim-results-table { width: 100%; }
+.sim-shell .sim-results-table td { font-size: var(--fs-13); padding-left: 8px; padding-right: 8px; overflow-wrap: break-word; }
+.sim-shell .sim-results-table td.nowrap { white-space: normal; }
+.sim-shell .sim-results-table th { padding-left: 8px; padding-right: 8px; }
+/* Search Application (consignment) results: ten columns, so the table keeps
+   application and UCR numbers whole and scrolls sideways a little on a desktop
+   screen; the exporter and importer share what is left. */
+.sim-shell .consignment-results-table { table-layout: fixed; }
+.sim-shell .consignment-results-table th:nth-child(1) { width: 30px; }
+.sim-shell .consignment-results-table th:nth-child(2) { width: 188px; }
+.sim-shell .consignment-results-table th:nth-child(3) { width: 188px; }
+.sim-shell .consignment-results-table th:nth-child(6) { width: 56px; }
+.sim-shell .consignment-results-table th:nth-child(7) { width: 140px; }
+.sim-shell .consignment-results-table th:nth-child(8) { width: 80px; }
+.sim-shell .consignment-results-table th:nth-child(9) { width: 92px; }
+.sim-shell .consignment-results-table th:nth-child(10) { width: 84px; }
+.sim-shell .consignment-results-table td .btn { padding: 0 10px; }
 /* Search UCR results (2026-12-11): the short columns have fixed widths and the
    exporter and importer share what is left, so names wrap onto two lines at most
    on a desktop screen. */
