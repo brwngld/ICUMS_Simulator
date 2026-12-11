@@ -482,3 +482,31 @@ def test_question_bank_page_groups_numbers_and_edits_long_answers(client, instru
 
     response = client.post(reverse("assessment-edit", args=[assessment.pk]), {"title": "Grouped test", "pass_percentage": "70", "maximum_attempts": "3", "time_limit_minutes": "30"})
     assert response["Location"].endswith("?tab=settings")
+
+
+@pytest.mark.django_db
+def test_learners_cannot_edit_or_remove_assessment_questions(client, instructor, draft_course):
+    """The edit and remove question pages need an instructor, like the rest of
+    the builder (found 2026-12-11)."""
+    assessment = Assessment.objects.create(
+        programme_version=draft_course["version"], module=draft_course["module"],
+        title="Guarded test", assessment_type=Assessment.Type.MODULE,
+    )
+    client.force_login(instructor)
+    client.post(reverse("assessment-question-add", args=[assessment.pk]), _question_payload(prompt="Guarded question?"))
+    question_version = assessment.items.get().question_version
+    learner = User.objects.create_user(username="assess-learner", email="learner@example.test", password="test-password")
+    DisclaimerAcceptance.objects.create(user=learner, disclaimer=DisclaimerVersion.objects.get(is_current=True))
+    client.force_login(learner)
+
+    edit_url = reverse("assessment-question-edit", args=[assessment.pk, question_version.pk])
+    # A denied page redirects back with a message (core.views.permission_denied).
+    assert client.get(edit_url).status_code in (302, 403)
+    assert "Edit question" not in client.get(edit_url, follow=True).content.decode()
+    client.post(edit_url, _question_payload(prompt="Changed by a learner?"))
+    delete_url = reverse("assessment-question-delete", args=[assessment.pk, question_version.pk])
+    client.post(delete_url)
+
+    question_version.refresh_from_db()
+    assert question_version.prompt == "Guarded question?"
+    assert assessment.items.filter(question_version=question_version).exists()

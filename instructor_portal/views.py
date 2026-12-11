@@ -1309,6 +1309,7 @@ def assessment_question_add(request, assessment_id):
 
 @login_required
 def assessment_question_edit(request, assessment_id, question_version_id):
+    _require_instructor(request.user)
     assessment = _draft_assessment(assessment_id)
     question_version = get_object_or_404(QuestionVersion, pk=question_version_id, assessment_items__assessment=assessment)
     options = list(question_version.options.order_by("order"))
@@ -1355,6 +1356,7 @@ def _question_number(assessment, question_version):
 @login_required
 @require_POST
 def assessment_question_delete(request, assessment_id, question_version_id):
+    _require_instructor(request.user)
     assessment = _draft_assessment(assessment_id)
     item = get_object_or_404(AssessmentItem, assessment=assessment, question_version_id=question_version_id)
     question_version = item.question_version
