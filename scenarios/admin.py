@@ -105,8 +105,8 @@ class MdaApplicationInline(TabularInline):
 
 @admin.register(MdaAgency)
 class MdaAgencyAdmin(ModelAdmin):
-    list_display = ("code", "name", "is_active", "application_count")
-    search_fields = ("code", "name")
+    list_display = ("code", "name", "document_codes", "is_active", "application_count")
+    search_fields = ("code", "name", "document_codes")
     list_filter = ("is_active",)
     inlines = (MdaApplicationInline,)
 

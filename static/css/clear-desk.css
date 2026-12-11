@@ -620,6 +620,18 @@ img, svg { display: block; }
 .sim-shell .boe-compound .boe-name-box { min-width: 0; }
 .sim-shell .boe-lookup-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; }
 .sim-shell .app-invoice-extra { margin-top: 18px; }
+/* Item List, as ICUMS (2026-12-11). */
+.sim-shell .boe-item-table { width: 100%; }
+.sim-shell .boe-item-table th, .sim-shell .boe-item-table td { padding-left: 6px; padding-right: 6px; }
+.sim-shell .boe-item-table th { text-align: center; white-space: normal; }
+.sim-shell .boe-item-table th:first-child:has(input) { width: 44px; }
+.sim-shell .boe-item-table td.cell-right { white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right !important; }
+.sim-shell .boe-item-table td.cell-center { text-align: center !important; }
+.sim-shell .boe-item-table .item-total-row td { font-weight: 600; background: var(--surface-2, #f8fafc); }
+.sim-shell .boe-item-link { background: none; border: 0; padding: 0; color: var(--primary); font: inherit; cursor: pointer; }
+.sim-shell .boe-item-link:hover { text-decoration: underline; }
+.sim-shell .item-panel-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.sim-shell .item-panel-actions .select { width: auto; min-width: 200px; }
 /* Documents tab tables, as ICUMS (2026-12-11). */
 .sim-shell #boe-ucrdoc-dialog { width: min(1100px, calc(100% - 34px)); max-width: none; }
 .sim-shell .boe-ucrdoc-table { table-layout: fixed; width: 100%; }

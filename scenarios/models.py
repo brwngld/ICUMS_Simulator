@@ -949,6 +949,10 @@ class MdaAgency(models.Model):
     code = models.CharField(max_length=12, unique=True)
     name = models.CharField(max_length=180)
     is_active = models.BooleanField(default=True)
+    document_codes = models.CharField(
+        max_length=120, blank=True,
+        help_text="eDocument type codes this MDA issues, comma-separated (e.g. 027). "
+                  "On the BOE Documents tab their references are picked from the UCR, not typed.")
 
     class Meta:
         ordering = ("code",)

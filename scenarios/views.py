@@ -1529,6 +1529,14 @@ def boe_document_codes():
     return [[code, name.upper()] for code, name in re.findall(r'data-code="([^"]+)" data-name="([^"]+)"', source)]
 
 
+def boe_mda_document_codes():
+    """Document codes issued by an MDA (admin: MDAs > document codes)."""
+    codes = {code for code, _name in MDA_DOCUMENT_CODES.values()}
+    for value in MdaAgency.objects.filter(is_active=True).exclude(document_codes="").values_list("document_codes", flat=True):
+        codes.update(part.strip().upper() for part in value.split(",") if part.strip())
+    return sorted(codes)
+
+
 BOE_SYSTEM_DOCUMENT_CODES = ("003", "005", "017", "021", "025", "UCR")
 
 
@@ -2819,12 +2827,18 @@ def boe_declaration(request, declaration_id):
     ]
 
     # --- Item tab: list rows, totals, per-item detail forms, annexed documents ---
+    # The Item List shows amounts as 0.00 and weights as 0.0000, as ICUMS.
+    def _list_money(value):
+        return _boe_fmt_money(value) or "0.00"
+
+    def _list_weight(value):
+        number = _boe_number(value)
+        return f"{(number or Decimal('0')).quantize(Decimal('0.0001'), rounding=ROUND_HALF_UP):,.4f}"
+
     def _sum_item_column(key, money=True):
         numbers = [number for number in (_boe_number(item.get(key)) for item in items if isinstance(item, dict)) if number is not None]
-        if not numbers:
-            return ""
         total = sum(numbers, Decimal("0"))
-        return _boe_fmt_money(total) if money else _boe_fmt_weight(total)
+        return _list_money(total) if money else _list_weight(total)
 
     item_rows = []
     for index, item in enumerate(items):
@@ -2836,14 +2850,14 @@ def boe_declaration(request, declaration_id):
             "hs_code": str(item.get("hs_code", "") or ""),
             "cpc": str(item.get("cpc", "") or declaration.cpc or ""),
             "valuation_method": _boe_short_valuation(item.get("valuation_method")) or "Transaction Value",
-            "gross_weight": _boe_fmt_weight(item.get("gross_weight")),
-            "net_weight": _boe_fmt_weight(item.get("net_weight")),
-            "fob_fcy": _boe_fmt_money(item.get("fob_fcy")),
-            "freight_fcy": _boe_fmt_money(item.get("freight_fcy")),
-            "insurance_fcy": _boe_fmt_money(item.get("insurance_fcy")),
-            "other_costs_fcy": _boe_fmt_money(item.get("other_costs_fcy")),
-            "customs_value_fcy": _boe_fmt_money(item.get("customs_value_fcy")),
-            "customs_value_ncy": _boe_fmt_money(item.get("customs_value_ncy")),
+            "gross_weight": _list_weight(item.get("gross_weight")),
+            "net_weight": _list_weight(item.get("net_weight")),
+            "fob_fcy": _list_money(item.get("fob_fcy")),
+            "freight_fcy": _list_money(item.get("freight_fcy")),
+            "insurance_fcy": _list_money(item.get("insurance_fcy")),
+            "other_costs_fcy": _list_money(item.get("other_costs_fcy")),
+            "customs_value_fcy": _list_money(item.get("customs_value_fcy")),
+            "customs_value_ncy": _list_money(item.get("customs_value_ncy")),
         })
     item_totals = {
         "gross_weight": _sum_item_column("gross_weight", money=False),
@@ -2944,14 +2958,14 @@ def boe_declaration(request, declaration_id):
             "hs_code": str(item.get("hs_code", "") or ""),
             "cpc": str(item.get("cpc", "") or ""),
             "valuation_method": _boe_short_valuation(item.get("valuation_method")) or "Transaction Value",
-            "gross_weight": _boe_fmt_weight(item.get("gross_weight")),
-            "net_weight": _boe_fmt_weight(item.get("net_weight")),
-            "fob_fcy": _boe_fmt_money(item.get("fob_fcy")),
-            "freight_fcy": _boe_fmt_money(item.get("freight_fcy")),
-            "insurance_fcy": _boe_fmt_money(item.get("insurance_fcy")),
-            "other_costs_fcy": _boe_fmt_money(item.get("other_costs_fcy")),
-            "customs_value_fcy": _boe_fmt_money(item.get("customs_value_fcy")),
-            "customs_value_ncy": _boe_fmt_money(item.get("customs_value_ncy")),
+            "gross_weight": _list_weight(item.get("gross_weight")),
+            "net_weight": _list_weight(item.get("net_weight")),
+            "fob_fcy": _list_money(item.get("fob_fcy")),
+            "freight_fcy": _list_money(item.get("freight_fcy")),
+            "insurance_fcy": _list_money(item.get("insurance_fcy")),
+            "other_costs_fcy": _list_money(item.get("other_costs_fcy")),
+            "customs_value_fcy": _list_money(item.get("customs_value_fcy")),
+            "customs_value_ncy": _list_money(item.get("customs_value_ncy")),
         })
     summary_item_totals = {"item_no": "", "hs_code": "", "cpc": "", "valuation_method": "", **item_totals}
 
@@ -2983,7 +2997,7 @@ def boe_declaration(request, declaration_id):
         "system_documents": system_documents,
         "document_code_items": json.dumps(boe_document_codes()),
         "ucr_document_items": json.dumps(ucr_document_items),
-        "mda_document_code_items": json.dumps(sorted({code for code, _name in MDA_DOCUMENT_CODES.values()})),
+        "mda_document_code_items": json.dumps(boe_mda_document_codes()),
         "user_documents": user_documents,
         "income_tax_reference": data.get("income_tax_reference", "NA"),
         "items": items,
