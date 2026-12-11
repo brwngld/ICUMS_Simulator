@@ -206,7 +206,7 @@ class ResitRequest(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     enrolment = models.ForeignKey(Enrolment, on_delete=models.CASCADE, related_name="resit_requests")
-    assessment = models.ForeignKey(Assessment, on_delete=models.CASCADE, related_name="resit_requests")
+    assessment = models.ForeignKey(Assessment, on_delete=models.PROTECT, related_name="resit_requests")
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.PENDING)
     requested_at = models.DateTimeField(auto_now_add=True)
     granted_at = models.DateTimeField(blank=True, null=True)

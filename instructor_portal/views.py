@@ -720,8 +720,13 @@ def course_publish(request, version_id):
     version.status = ProgrammeVersion.Status.PUBLISHED
     version.published_at = timezone.now()
     version.save(update_fields=("status", "published_at"))
+    from .theory_updates import bring_learners_across
+
+    moved = bring_learners_across(version)
     held_back = version.modules.count() - len(ready_modules)
     summary = f'“{version.programme.name}” is now available to enrolled students.'
+    if moved:
+        summary += f" {moved} learner{' has' if moved == 1 else 's have'} moved onto this version and kept their progress."
     if held_back:
         summary += f" {held_back} module{' is' if held_back == 1 else 's are'} still in draft and hidden from learners."
     messages.success(request, summary)
