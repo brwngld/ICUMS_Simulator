@@ -576,6 +576,20 @@ img, svg { display: block; }
 .sim-shell .table th { padding: 8px 12px; }
 .sim-shell .table td { padding: 8px 12px; line-height: 1.35; vertical-align: middle; }
 .sim-shell .table td .btn { min-height: 30px; height: 30px; padding: 0 12px; font-size: var(--fs-13); }
+/* Search UCR results (2026-12-11): the short columns have fixed widths and the
+   exporter and importer share what is left, so names wrap onto two lines at most
+   on a desktop screen. */
+.sim-shell .ucr-results-table { table-layout: fixed; width: 100%; }
+.sim-shell .ucr-results-table td { font-size: var(--fs-13); padding-left: 8px; padding-right: 8px; overflow-wrap: anywhere; }
+.sim-shell .ucr-results-table th { padding-left: 8px; padding-right: 8px; }
+.sim-shell .ucr-results-table th:nth-child(1) { width: 172px; }
+.sim-shell .ucr-results-table th:nth-child(2) { width: 68px; }
+.sim-shell .ucr-results-table th:nth-child(5) { width: 84px; }
+.sim-shell .ucr-results-table th:nth-child(6) { width: 92px; }
+.sim-shell .ucr-results-table th:nth-child(7) { width: 88px; }
+.sim-shell .ucr-results-table th:nth-child(8) { width: 80px; }
+.sim-shell .ucr-results-table th:nth-child(9) { width: 84px; }
+.sim-shell .ucr-results-table td .btn { padding: 0 10px; }
 @media (max-width: 767px) { .table-wrap--cards-on-phone { display: none; } }
 .student-cards { display: flex; flex-direction: column; gap: 10px; }
 @media (min-width: 768px) { .student-cards { display: none; } }
