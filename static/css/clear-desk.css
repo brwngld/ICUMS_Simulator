@@ -609,6 +609,20 @@ img, svg { display: block; }
 .sim-shell .consignment-results-table th:nth-child(9) { width: 92px; }
 .sim-shell .consignment-results-table th:nth-child(10) { width: 80px; }
 .sim-shell .consignment-results-table td .btn { padding: 0 10px; }
+/* The application and BOE forms keep their List / Save / Submit row clear of
+   the last section (2026-12-11). */
+.sim-shell .cargo-content > .btn-row { margin-top: 16px; }
+/* Item List on the application form, as in ICUMS (2026-12-11): grid lines,
+   fixed widths for the short columns and the description taking the rest. */
+.sim-shell .app-items-table { table-layout: fixed; width: 100%; }
+.sim-shell .app-items-table :is(th, td) { font-size: var(--fs-13); padding: 8px; overflow-wrap: anywhere; }
+.sim-shell .app-items-table thead th:nth-child(1) { width: 40px; }
+.sim-shell .app-items-table thead th:nth-child(2) { width: 80px; }
+.sim-shell .app-items-table thead th:nth-child(3) { width: 110px; }
+.sim-shell .app-items-table thead th:nth-child(n+5) { width: 108px; }
+.sim-shell .app-items-table tfoot th { border: 1px solid var(--line); }
+.sim-shell .app-items-table tfoot th:first-child, .sim-shell .app-items-table tfoot th:last-child { text-align: center; }
+.sim-shell .app-items-table tfoot th:nth-child(n+2):not(:last-child) { text-align: right; }
 /* Search UCR results (2026-12-11): the short columns have fixed widths and the
    exporter and importer share what is left, so names wrap onto two lines at most
    on a desktop screen. */

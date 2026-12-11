@@ -735,6 +735,14 @@
   let itemPage = 0;
   let items = Array.isArray(initial.items) ? initial.items.map((item) => ({ ...item })) : [];
   const numeric = (value) => { const parsed = Number(String(value).replace(/,/g, "")); return Number.isFinite(parsed) ? parsed : 0; };
+  // The Item List shows amounts as ICUMS does (2026-12-11): thousands separators,
+  // two decimals, four for the unit FOB. The stored values are unchanged.
+  const amountDecimals = { net_weight: 2, gross_weight: 2, price_fcy: 2, unit_fob_fcy: 4 };
+  const formatAmount = (value, decimals) => numeric(value).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  const displayAmount = (key, value) => {
+    if (!(key in amountDecimals) || value === undefined || value === null || String(value).trim() === "") return value ?? "";
+    return formatAmount(value, amountDecimals[key]);
+  };
   const ticked = new Set();
   function renderItems() {
     rows.replaceChildren();
@@ -768,7 +776,7 @@
       row.append(numberCell);
       ["hs_code", "description", "net_weight", "gross_weight", "price_fcy", "unit_fob_fcy"].forEach((key) => {
         const cell = document.createElement("td");
-        cell.textContent = item[key] ?? "";
+        cell.textContent = displayAmount(key, item[key]);
         row.append(cell);
       });
       rows.append(row);
@@ -794,9 +802,9 @@
   }
   function updateTotals() {
     const sum = (key) => items.reduce((total, item) => total + numeric(item[key]), 0);
-    document.querySelector("#app-total-net").textContent = sum("net_weight").toFixed(2);
-    document.querySelector("#app-total-gross").textContent = sum("gross_weight").toFixed(2);
-    document.querySelector("#app-total-price").textContent = sum("price_fcy").toFixed(2);
+    document.querySelector("#app-total-net").textContent = formatAmount(sum("net_weight"), 2);
+    document.querySelector("#app-total-gross").textContent = formatAmount(sum("gross_weight"), 2);
+    document.querySelector("#app-total-price").textContent = formatAmount(sum("price_fcy"), 2);
     updateFobCheck();
   }
   function updateFobCheck() {
