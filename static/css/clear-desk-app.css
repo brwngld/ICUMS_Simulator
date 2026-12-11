@@ -980,6 +980,12 @@ body.hyb-resizing iframe { pointer-events: none; }
   .lad-panel__body { flex: 1; overflow-y: auto; gap: 16px; padding: 20px; }
   .lad-panel__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
   .lad-auto { margin: 0; font-size: var(--fs-12); color: var(--subtle); }
+  .lad-panel__body .helptext { order: 1; margin-top: -2px; font-size: var(--fs-12); color: var(--subtle); }  /* under its field, as in the mock-up */
+  .lad-panel__more { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-12); background: var(--surface); color: var(--ink); text-decoration: none; }
+  .lad-panel__more:hover { border-color: var(--primary-200); background: var(--primary-50); }
+  .lad-panel__more:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .lad-panel__more-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .lad-panel__more .icon { flex: none; color: var(--subtle); }
   .lock-note { margin: 0; padding: 12px 14px; border-radius: var(--r-12); background: var(--surface-2); border: 1px solid var(--line); font-size: var(--fs-13); color: var(--text); }
   @media (max-width: 640px) {
     .lad-rung { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }

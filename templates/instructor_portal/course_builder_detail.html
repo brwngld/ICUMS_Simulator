@@ -133,9 +133,9 @@ instructor_portal/theory_outline.py.
       {% csrf_token %}
       <div class="lad-panel__head"><div><h2 class="h2" id="module-dialog-title">Add a module</h2></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
       <div class="lad-panel__body cd-fields">
-        {{ module_form.title.as_field_group }}
-        {{ module_form.description.as_field_group }}
-        {{ module_form.course.as_field_group }}
+        <div>{{ module_form.title.as_field_group }}</div>
+        <div>{{ module_form.description.as_field_group }}</div>
+        <div>{{ module_form.course.as_field_group }}</div>
         <p class="lad-auto">Its assessment is added for you: pass mark 70%, 3 attempts. You add the questions.</p>
       </div>
       <div class="lad-panel__foot"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Add module</button></div>
@@ -147,10 +147,14 @@ instructor_portal/theory_outline.py.
       {% csrf_token %}<input type="hidden" name="panel" value="1">
       <div class="lad-panel__head"><div><h2 class="h2" id="module-edit-title">Edit module</h2><p class="small muted" data-text="where"></p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
       <div class="lad-panel__body cd-fields">
-        {{ edit_module_form.title.as_field_group }}
-        {{ edit_module_form.description.as_field_group }}
-        {{ edit_module_form.course.as_field_group }}
+        <div>{{ edit_module_form.title.as_field_group }}</div>
+        <div>{{ edit_module_form.description.as_field_group }}</div>
+        <div>{{ edit_module_form.course.as_field_group }}</div>
         <p class="lock-note" data-text="note"></p>
+        <a class="lad-panel__more" href="" data-link="more">
+          <span class="lad-panel__more-text"><strong>More module settings</strong><span class="small muted">Cover image and the module learners must finish first.</span></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevright"></use></svg>
+        </a>
       </div>
       <div class="lad-panel__foot"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Save module</button></div>
     </form>
@@ -173,18 +177,18 @@ instructor_portal/theory_outline.py.
       {% csrf_token %}<input type="hidden" name="tab" value="panel">
       <div class="lad-panel__head"><div><h2 class="h2" id="course-panel-title">Course page for learners</h2><p class="small muted">Everything here is optional.</p></div><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
       <div class="lad-panel__body cd-fields">
-        {{ course_page_form.name.as_field_group }}
-        {{ course_page_form.description.as_field_group }}
-        {{ course_page_form.overview_summary.as_field_group }}
-        {{ course_page_form.target_audience.as_field_group }}
-        {{ course_page_form.learning_outcomes.as_field_group }}
-        {{ course_page_form.estimated_weeks.as_field_group }}
-        {{ course_page_form.cover_image.as_field_group }}
+        <div>{{ course_page_form.name.as_field_group }}</div>
+        <div>{{ course_page_form.description.as_field_group }}</div>
+        <div>{{ course_page_form.overview_summary.as_field_group }}</div>
+        <div>{{ course_page_form.target_audience.as_field_group }}</div>
+        <div>{{ course_page_form.learning_outcomes.as_field_group }}</div>
+        <div>{{ course_page_form.estimated_weeks.as_field_group }}</div>
+        <div>{{ course_page_form.cover_image.as_field_group }}</div>
       </div>
       <div class="lad-panel__foot"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">Save</button></div>
     </form>
   </dialog>
 </main>
 </div>
-<script src="{% static 'js/instructor-theory-courses.js' %}?v=20261211-2"></script>
+<script src="{% static 'js/instructor-theory-courses.js' %}?v=20261211-3"></script>
 {% endblock %}

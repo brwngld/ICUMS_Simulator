@@ -26,6 +26,9 @@
         if (key.startsWith("fill")) {
           const field = dialog.querySelector(`[name="${key.slice(4).toLowerCase()}"]`);
           if (field) field.value = value;
+        } else if (key.startsWith("link")) {
+          const link = dialog.querySelector(`[data-link="${key.slice(4).toLowerCase()}"]`);
+          if (link) link.href = value;
         } else if (key.startsWith("text")) {
           const target = dialog.querySelector(`[data-text="${key.slice(4).toLowerCase()}"]`);
           if (target) { target.textContent = value; target.hidden = !value; }

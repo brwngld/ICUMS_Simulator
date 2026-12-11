@@ -129,6 +129,7 @@ def test_the_edit_module_panel_saves_title_description_and_level_only(client, db
 
     page = client.get(reverse("course-builder-detail", args=[version.pk])).content.decode()
     assert 'data-open-dialog="module-edit-panel"' in page and f'data-action="{reverse("module-edit", args=[second.pk])}"' in page
+    assert f'data-link-more="{reverse("module-edit", args=[second.pk])}"' in page and "More module settings" in page
     client.post(reverse("module-edit", args=[second.pk]), {
         "panel": "1", "title": "Renamed", "description": "New summary.", "course": str(intermediate.pk),
     })
