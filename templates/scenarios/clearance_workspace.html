@@ -18,18 +18,19 @@ below are what it addresses.
     <div class="kv__field kv__field--left"><div class="lookup"><input class="input" id="boe-regime-code" maxlength="2" autocomplete="off" aria-label="Regime code"><button class="icon-btn" id="boe-regime-search" type="button" aria-label="Search regime"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="boe-regime-name" readonly aria-label="Regime name"></div></div>
     <label class="kv__label" for="clearancePlanCd">CL. Plan&#160;<span class="req">*</span></label>
     <div class="kv__field"><select class="select" name="clearancePlanCd" id="clearancePlanCd" required><option value="">-- Select One --</option><option value="PMD">PMD, Pre-Manifest Declaration</option><option value="DPM">DPM, Declaration Post-Manifest</option><option value="NBD">NBD, Non BL(AWB) Declaration</option><option value="CGD">CGD, Courier Goods Declaration</option></select></div>
-    {# CPC Code and Zone apply to every declaration, whatever document is reused. #}
+    <span class="kv__label" id="boe-reuse-l">Reuse Document&#160;<span class="req">*</span></span>
+    <div class="kv__field kv__field--left kv__field--stack"><div class="cd-radio-row" role="radiogroup" aria-labelledby="boe-reuse-l"><label class="checkbox"><input type="radio" name="reuse-document" value="IDF">IDF</label><label class="checkbox"><input type="radio" name="reuse-document" value="EMDA">eMda Docs.</label><label class="checkbox"><input type="radio" name="reuse-document" value="LOC">LOC</label><label class="checkbox"><input type="radio" name="reuse-document" value="CANCELLED">Canceled BOE</label><label class="checkbox"><input type="radio" name="reuse-document" value="NONE" checked>None</label></div><p id="boe-loc-note" class="small c-warn" hidden>Note: When using Reuse Document "LOC", there are restrictions on BOE Edit.</p></div>
+    {% comment %}The right-hand cell of the Reuse Document row is empty, except for
+    Canceled BOE, which shows an optional UCR No. there (as ICUMS, 2026-12-11).{% endcomment %}
+    <label class="kv__label" for="boe-cancelled-ucr" id="boe-cancelled-l"><span data-cancelled-only hidden>UCR No.</span></label><div class="kv__field"><input class="input" id="boe-cancelled-ucr" data-cancelled-only hidden></div>
+  </div>
+  {% comment %}IDF, eMda Docs. and LOC add the document number, its UCR No. and
+  the CPC Code and Zone; None and Canceled BOE show none of these.{% endcomment %}
+  <div id="boe-reuse-extra" class="kv boe-reuse-extra" hidden>
+    <label class="kv__label" for="boe-reuse-number"><span id="boe-reuse-label">IDF</span>&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="boe-reuse-number"></div>
+    <label class="kv__label" for="boe-reuse-ucr">UCR No.</label><div class="kv__field"><input class="input" id="boe-reuse-ucr" readonly></div>
     <label class="kv__label" for="boe-cpc-code">CPC Code&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="lookup lookup--long"><input class="input" id="boe-cpc-code"><button class="icon-btn" id="boe-cpc-search" type="button" aria-label="Search CPC code"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="boe-cpc-name" readonly aria-label="CPC description"></div></div>
     <label class="kv__label" for="boe-zone-code">Zone&#160;<span class="req">*</span></label><div class="kv__field"><div class="lookup"><input class="input" id="boe-zone-code" maxlength="3" autocomplete="off"><button class="icon-btn" id="boe-zone-search" type="button" aria-label="Search zone"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="boe-zone-name" readonly aria-label="Zone name"></div></div>
-    <span class="kv__label" id="boe-reuse-l">Reuse Document&#160;<span class="req">*</span></span>
-    <div class="kv__field kv__field--wide kv__field--stack"><div class="cd-radio-row" role="radiogroup" aria-labelledby="boe-reuse-l"><label class="checkbox"><input type="radio" name="reuse-document" value="IDF">IDF</label><label class="checkbox"><input type="radio" name="reuse-document" value="EMDA">eMda Docs.</label><label class="checkbox"><input type="radio" name="reuse-document" value="LOC">LOC</label><label class="checkbox"><input type="radio" name="reuse-document" value="CANCELLED">Canceled BOE</label><label class="checkbox"><input type="radio" name="reuse-document" value="NONE" checked>None</label></div><p id="boe-loc-note" class="small c-warn" hidden>Note: When using Reuse Document 'LOC', there are restrictions on BOE Edit.</p></div>
-  </div>
-  <div id="boe-reuse-extra" class="kv" hidden>
-    <label class="kv__label" for="boe-reuse-number"><span id="boe-reuse-label">IDF</span>&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="boe-reuse-number"></div>
-    <label class="kv__label" for="boe-reuse-ucr">UCR No.</label><div class="kv__field"><input class="input" id="boe-reuse-ucr"></div>
-  </div>
-  <div id="boe-cancelled-extra" class="kv" hidden>
-    <label class="kv__label" for="boe-cancelled-ucr">UCR No.&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><input class="input" id="boe-cancelled-ucr"></div>
   </div>
   <div class="btn-row"><button class="btn btn--secondary" id="boe-create-form" type="button"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Create Declaration Form</button></div>
   <p id="boe-create-status" class="form-status" role="status" hidden></p>
@@ -74,5 +75,5 @@ below are what it addresses.
   window.boeZones = JSON.parse(document.querySelector("#boe-zones").textContent);
 </script>
 <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
-<script src="{% static 'js/clearance-boe-create.js' %}?v=20261203-1" defer></script>
+<script src="{% static 'js/clearance-boe-create.js' %}?v=20261211-1" defer></script>
 {% endblock %}

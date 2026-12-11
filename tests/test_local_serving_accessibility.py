@@ -153,7 +153,7 @@ def test_clearance_workspace_opens_create_boe_with_regime_lookup(client):
     assert b'value="DPM">DPM, Declaration Post-Manifest' in response.content
     assert b'value="NBD">NBD, Non BL(AWB) Declaration' in response.content
     assert b'value="CGD">CGD, Courier Goods Declaration' in response.content
-    assert b"When using Reuse Document 'LOC'" in response.content
+    assert b'When using Reuse Document "LOC"' in response.content
     assert b"Direct Export" in response.content
     assert b"Other Operations" in response.content
     assert b"Temporary Export following Import into Home Use" in response.content

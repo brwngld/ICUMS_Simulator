@@ -11,13 +11,13 @@
     const selected = document.querySelector('input[name="reuse-document"]:checked')?.value || "NONE";
     const showsDetails = ["IDF", "EMDA", "LOC"].includes(selected);
     const extra = document.querySelector("#boe-reuse-extra");
-    const cancelledExtra = document.querySelector("#boe-cancelled-extra");
     extra.hidden = !showsDetails;
-    cancelledExtra.hidden = selected !== "CANCELLED";
+    document.querySelectorAll("[data-cancelled-only]").forEach((item) => { item.hidden = selected !== "CANCELLED"; });
     document.querySelector("#boe-loc-note").hidden = selected !== "LOC";
     document.querySelector("#boe-reuse-label").textContent = selected === "EMDA" ? "eMda Docs." : selected;
     if (!showsDetails) {
       extra.querySelectorAll("input").forEach((field) => { field.value = ""; });
+      extra.querySelectorAll("select").forEach((field) => { field.selectedIndex = 0; });
     }
     if (selected !== "CANCELLED") document.querySelector("#boe-cancelled-ucr").value = "";
   }
@@ -112,13 +112,14 @@
       reuse: document.querySelector('input[name="reuse-document"]:checked')?.value || "NONE",
       idf_number: idfNumber.value.trim(),
     };
-    if (!payload.cpc) {
+    const needsCpcAndZone = !document.querySelector("#boe-reuse-extra").hidden;
+    if (needsCpcAndZone && !payload.cpc) {
       createStatus.hidden = false;
       createStatus.classList.add("is-error");
       createStatus.textContent = "Select the CPC code before creating the declaration.";
       return;
     }
-    if (!payload.zone) {
+    if (needsCpcAndZone && !payload.zone) {
       createStatus.hidden = false;
       createStatus.classList.add("is-error");
       createStatus.textContent = "Select the zone before creating the declaration.";
