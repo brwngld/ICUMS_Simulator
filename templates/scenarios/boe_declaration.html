@@ -427,7 +427,8 @@
   </div></dialog>
   <script>
     // Document Reference No. search: lists the reference numbers entered in the
-    // UCR's eDocuments for the row's document code; clicking one fills it.
+    // UCR's eDocuments for the row's document code (which must be entered
+    // first); clicking one fills it.
     (() => {
       const dialog = document.querySelector("#boe-ucrdoc-dialog");
       const results = document.querySelector("#boe-ucrdoc-results");
@@ -440,7 +441,12 @@
         const codeField = document.getElementById(button.dataset.codeField || "");
         target = { ref: document.getElementById(button.dataset.refField), code: codeField, name: document.getElementById(button.dataset.nameField || "") };
         const code = (button.dataset.filterCode || codeField?.value || "").trim().toUpperCase();
-        const docs = (window.boeUcrDocuments || []).filter(([docCode]) => !code || docCode.toUpperCase() === code);
+        if (!code) {
+          window.alert("Document Code is required.");
+          codeField?.focus();
+          return;
+        }
+        const docs = (window.boeUcrDocuments || []).filter(([docCode]) => docCode.toUpperCase() === code);
         results.replaceChildren();
         if (!docs.length) {
           results.innerHTML = '<tr><td colspan="4" class="empty-row">No data found.</td></tr>';
