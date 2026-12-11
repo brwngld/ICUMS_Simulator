@@ -1,0 +1,117 @@
+// BOE form lookups (2026-12-11): each search button beside a code box opens one
+// Common Code dialog. Ports and customs offices are searched on the server;
+// countries come from the page's country list. Clicking a row fills the code
+// and its name, as in ICUMS.
+(() => {
+  const dialog = document.querySelector("#boe-code-dialog");
+  if (!dialog) return;
+  const results = dialog.querySelector("#boe-code-results");
+  const title = dialog.querySelector("#boe-code-title");
+  const descHead = dialog.querySelector("#boe-code-desc-head");
+  const codeFilter = dialog.querySelector("#boe-code-filter-code");
+  const nameFilter = dialog.querySelector("#boe-code-filter-name");
+  const pager = dialog.querySelector("#boe-code-pagination");
+  const pageSize = 10;
+  let kind = "port";
+  let target = null;
+  let page = 1;
+
+  const countries = [...(document.querySelector("#country-options")?.options || [])]
+    .map((option) => ({ code: option.value, name: option.textContent.trim() }));
+
+  const sources = {
+    port: { title: "Common Code", description: "Location Name Code", url: () => window.boePortSearchUrl },
+    office: { title: "Customs Office", description: "", url: () => window.boeOfficeSearchUrl },
+    country: { title: "Common Code", description: "", url: null },
+  };
+
+  function message(text) {
+    results.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 4;
+    cell.className = "empty-row";
+    cell.textContent = text;
+    row.append(cell);
+    results.append(row);
+  }
+
+  function choose(item) {
+    if (!target) return;
+    target.code.value = item.code;
+    target.name.value = item.name;
+    [target.code, target.name].forEach((field) => {
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+      field.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    dialog.close();
+  }
+
+  function draw(items, total, pageCount, offset) {
+    results.replaceChildren();
+    if (!items.length) message("No data found.");
+    const description = sources[kind].description;
+    items.forEach((item, index) => {
+      const row = document.createElement("tr");
+      row.tabIndex = 0;
+      const shown = kind === "port" && item.country_name ? `${item.name} - ${item.country_name}` : item.name;
+      const cells = [String(offset + index + 1), item.code, shown];
+      if (description) cells.push(description);
+      cells.forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      });
+      row.addEventListener("click", () => choose(item));
+      row.addEventListener("keydown", (event) => { if (event.key === "Enter") choose(item); });
+      results.append(row);
+    });
+    window.drawDialogPager?.(pager, { total, page, pageCount, onPage: (next) => { page = next; search(); } });
+  }
+
+  async function search() {
+    const code = codeFilter.value.trim();
+    const name = nameFilter.value.trim();
+    if (kind === "country") {
+      const found = countries.filter((item) =>
+        (!code || item.code.toUpperCase().includes(code.toUpperCase()))
+        && (!name || item.name.toLowerCase().includes(name.toLowerCase())));
+      const pageCount = Math.max(1, Math.ceil(found.length / pageSize));
+      page = Math.min(page, pageCount);
+      draw(found.slice((page - 1) * pageSize, page * pageSize), found.length, pageCount, (page - 1) * pageSize);
+      return;
+    }
+    message("Loading…");
+    try {
+      const query = new URLSearchParams({ code, name, page: String(page) });
+      const response = await fetch(`${sources[kind].url()}?${query}`, { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("search failed");
+      const data = await response.json();
+      page = data.page;
+      draw(data.results, data.total, data.page_count, (data.page - 1) * pageSize);
+    } catch (_error) {
+      message("The list could not be loaded. Please try again.");
+    }
+  }
+
+  document.querySelectorAll("[data-boe-lookup]").forEach((button) => button.addEventListener("click", () => {
+    kind = button.dataset.boeLookup;
+    target = {
+      code: document.getElementById(button.dataset.codeField),
+      name: document.getElementById(button.dataset.nameField),
+    };
+    if (!target.code || !target.name) return;
+    title.textContent = sources[kind].title;
+    descHead.hidden = !sources[kind].description;
+    codeFilter.value = target.code.value.trim();
+    nameFilter.value = "";
+    page = 1;
+    search();
+    dialog.showModal();
+  }));
+  dialog.querySelector("#boe-code-close").addEventListener("click", () => dialog.close());
+  dialog.querySelector("#boe-code-filter-submit").addEventListener("click", () => { page = 1; search(); });
+  [codeFilter, nameFilter].forEach((field) => field.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") { event.preventDefault(); page = 1; search(); }
+  }));
+})();
