@@ -115,15 +115,15 @@
               <div class="kv__label">Vessel Name</div><div class="kv__field kv__field--left"><input class="input" id="bl-vessel-name" value="{{ bl_values.vessel_name }}" style="width:100%;"></div>
               <div class="kv__label">Voyage/Flight No.</div><div class="kv__field"><input class="input" id="bl-voyage-no" value="{{ bl_values.voyage_no }}" style="width:100%;"></div>
               <div class="kv__label">Manifest Freight</div><div class="kv__field kv__field--left"><span class="boe-compound"><input class="input boe-code-box" id="bl-manifest-freight" value="{{ bl_values.manifest_freight }}" readonly aria-label="Manifest freight"><input class="input boe-name-box" readonly aria-label="Manifest freight currency"></span></div>
-              <div class="kv__label">Nationality</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="bl-nationality-code" class="input boe-code-box" aria-label="Nationality code" list="country-options"><button class="boe-lookup-btn" type="button" data-boe-lookup="country" data-code-field="bl-nationality-code" data-name-field="bl-nationality" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-nationality" readonly value="{{ bl_values.nationality }}" aria-label="Nationality name"></span></div>
-              <div class="kv__label">Port of Loading</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="bl-port-of-loading-code" class="input boe-code-box" aria-label="Port of loading code" list="port-options"><button class="boe-lookup-btn" type="button" data-boe-lookup="port" data-code-field="bl-port-of-loading-code" data-name-field="bl-port-of-loading" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-port-of-loading" readonly value="{{ bl_values.port_of_loading }}" aria-label="Port of loading name"></span></div>
-              <div class="kv__label">Place of Landing</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="bl-place-of-landing-code" class="input boe-code-box" aria-label="Place of landing code" list="port-options"><button class="boe-lookup-btn" type="button" data-boe-lookup="port" data-code-field="bl-place-of-landing-code" data-name-field="bl-place-of-landing" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-place-of-landing" readonly value="{{ bl_values.place_of_landing }}" aria-label="Place of landing name"></span></div>
+              <div class="kv__label">Nationality</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="bl-nationality-code" class="input boe-code-box" aria-label="Nationality code"><button class="boe-lookup-btn" type="button" data-boe-lookup="country" data-code-field="bl-nationality-code" data-name-field="bl-nationality" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-nationality" readonly value="{{ bl_values.nationality }}" aria-label="Nationality name"></span></div>
+              <div class="kv__label">Port of Loading</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="bl-port-of-loading-code" class="input boe-code-box" aria-label="Port of loading code"><button class="boe-lookup-btn" type="button" data-boe-lookup="port" data-code-field="bl-port-of-loading-code" data-name-field="bl-port-of-loading" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-port-of-loading" readonly value="{{ bl_values.port_of_loading }}" aria-label="Port of loading name"></span></div>
+              <div class="kv__label">Place of Landing</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="bl-place-of-landing-code" class="input boe-code-box" aria-label="Place of landing code"><button class="boe-lookup-btn" type="button" data-boe-lookup="port" data-code-field="bl-place-of-landing-code" data-name-field="bl-place-of-landing" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-place-of-landing" readonly value="{{ bl_values.place_of_landing }}" aria-label="Place of landing name"></span></div>
               <div class="kv__label">Estimated Time of Departure</div><div class="kv__field kv__field--wide"><input class="input boe-date-input" id="bl-etd" type="date" value="{{ bl_values.etd }}"></div>
               <div class="kv__label">Gross Weight(Kgs) *</div><div class="kv__field kv__field--left"><input id="bl-gross-weight" class="input boe-num-input" value="{{ bl_values.gross_weight }}"></div>
               <div class="kv__label">Net Weight(Kgs)</div><div class="kv__field"><input id="bl-net-weight" class="input boe-num-input" value="{{ bl_values.net_weight }}"></div>
-              <div class="kv__label">Total Package *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-package"><input class="input" id="bl-package-unit" list="package-options" value="{{ bl_values.package_unit }}" aria-label="Package unit"><input id="bl-package-count" class="input boe-num-input" value="{{ bl_values.package_count }}" aria-label="Package count"></span></div>
+              <div class="kv__label">Total Package *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-package"><input class="input" id="bl-package-unit" value="{{ bl_values.package_unit }}" aria-label="Package unit"><input id="bl-package-count" class="input boe-num-input" value="{{ bl_values.package_count }}" aria-label="Package count"></span></div>
               <div class="kv__label">Volume (m3)</div><div class="kv__field"><input id="bl-volume" class="input boe-num-input" value="{{ bl_values.volume }}"></div>
-              <div class="kv__label">Country of Consignment *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="bl-consignment-country-code" class="input boe-code-box" aria-label="Country of consignment code" list="country-options"><button class="boe-lookup-btn" type="button" data-boe-lookup="country" data-code-field="bl-consignment-country-code" data-name-field="bl-consignment-country" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-consignment-country" readonly value="{{ bl_values.consignment_country }}" aria-label="Country of consignment name"></span></div>
+              <div class="kv__label">Country of Consignment *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="bl-consignment-country-code" class="input boe-code-box" aria-label="Country of consignment code"><button class="boe-lookup-btn" type="button" data-boe-lookup="country" data-code-field="bl-consignment-country-code" data-name-field="bl-consignment-country" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-consignment-country" readonly value="{{ bl_values.consignment_country }}" aria-label="Country of consignment name"></span></div>
               <div class="kv__label">Consignment Date</div><div class="kv__field"><input class="input boe-date-input" id="bl-consignment-date" type="date" value="{{ bl_values.consignment_date }}"></div>
               <div class="kv__label">Container Indicator (G/F/L) *</div><div class="kv__field kv__field--left"><select class="select" id="bl-container-indicator" style="width:100%;"><option value="G, G Indicator" {% if bl_values.container_indicator == 'G, G Indicator' %}selected{% endif %}>G, G Indicator</option><option value="F, F Indicator" {% if bl_values.container_indicator == 'F, F Indicator' %}selected{% endif %}>F, F Indicator</option><option value="L, L Indicator" {% if bl_values.container_indicator == 'L, L Indicator' %}selected{% endif %}>L, L Indicator</option></select></div>
               <div class="kv__label">Risk Level</div><div class="kv__field"><span class="boe-text">{{ bl_values.risk_level }}</span><input type="hidden" id="bl-risk-level" value="{{ bl_values.risk_level }}"></div>
@@ -139,8 +139,6 @@
             </div>
             <p class="small c-warn">* Click the corresponding context (in brackets) of the Container Category combo box : [Bulk] for Bulk Cargo, [Loose] for Loose cargo, and [Etc] for Container/Vehicle, etc.</p>
           </div>
-          <datalist id="port-options">{% for code, name in ports %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</datalist>
-          <datalist id="package-options">{% for unit in package_units %}<option value="{{ unit }}">{{ unit }}</option>{% endfor %}</datalist>
           <div class="card form-section boe-section">
             <div class="boe-section-head"><h2 class="form-title boe-section-title">Container / Chassis List</h2><span class="small muted">Total : <span id="container-total">{{ containers|length }}</span></span></div>
             <div class="table-wrap"><table class="table table--grid boe-container-table"><thead><tr><th>No.</th><th>Packing Type</th><th>Container No. / Chassis No.</th><th>Container Size</th><th>Seal No.</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" id="container-add" type="button">Add</button>{% endif %}</th></tr></thead><tbody id="container-rows"></tbody></table></div></div>
@@ -283,7 +281,7 @@
               <div class="kv__label">CPC *</div><div class="kv__field kv__field--left"><div style="display:grid; gap:.2rem;"><input class="input" id="item-{{ detail.index }}-cpc" value="{{ detail.cpc }}" style="width:100%;"><span class="small muted">{{ detail.cpc_description }}</span></div></div>
               <div class="kv__label">State of Goods *</div><div class="kv__field"><select class="select" id="item-{{ detail.index }}-state-of-goods"><option value="01, NEW" {% if not detail.state_is_old %}selected{% endif %}>01, NEW</option><option value="02, OLD/SECONDHAND" {% if detail.state_is_old %}selected{% endif %}>02, OLD/SECONDHAND</option></select></div>
               <div class="kv__label">Zone *</div><div class="kv__field kv__field--left"><div style="display:grid; gap:.2rem;"><input class="input" id="item-{{ detail.index }}-zone" value="{{ detail.zone }}" style="width:100%;"><span class="small muted">{% if detail.zone == 'GEN' %}General Imports{% endif %}</span></div></div>
-              <div class="kv__label">Country of Origin *</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-country-of-origin" value="{{ detail.country_of_origin }}" style="width:100%;" list="country-options"></div>
+              <div class="kv__label">Country of Origin *</div><div class="kv__field"><input class="input" id="item-{{ detail.index }}-country-of-origin" value="{{ detail.country_of_origin }}" style="width:100%;"></div>
             </div></div>
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Quantity</h2>
                 <div style="text-align:right; margin-bottom:.3rem;"><label style="font-size:.75rem;"><input type="checkbox" id="item-{{ detail.index }}-manual-calc"> Turn off automatic calculation</label></div>
@@ -421,7 +419,7 @@
     window.boePortSearchUrl = "{% url 'application-port-code-search' %}";
     window.boeOfficeSearchUrl = "{% url 'application-customs-office-search' %}";
   </script>
-  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-1" defer></script>
+  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-2" defer></script>
   <script>
     (() => {
       const tabs = [...document.querySelectorAll(".boe-tab[data-boe-tab]")];
@@ -520,20 +518,7 @@
         resplitCompound(wrap);
         wrap.querySelector("input:not(.boe-code-box)")?.addEventListener("change", () => resplitCompound(wrap));
       });
-      const bindCodeLookup = (codeId, nameId, listId) => {
-        const codeBox = document.getElementById(codeId);
-        const nameBox = document.getElementById(nameId);
-        if (!codeBox || !nameBox) return;
-        codeBox.addEventListener("input", () => {
-          const chosen = [...(document.getElementById(listId)?.options || [])].find((opt) => opt.value === codeBox.value);
-          if (chosen) nameBox.value = chosen.textContent.trim();
-        });
-      };
-      bindCodeLookup("bl-nationality-code", "bl-nationality", "country-options");
-      bindCodeLookup("bl-consignment-country-code", "bl-consignment-country", "country-options");
-      bindCodeLookup("bl-port-of-loading-code", "bl-port-of-loading", "port-options");
-      bindCodeLookup("bl-office-code", "bl-office", "port-options");
-      bindCodeLookup("bl-place-of-landing-code", "bl-place-of-landing", "port-options");
+      // Code boxes resolve their names on Tab in boe-code-lookup.js.
       document.querySelectorAll(".boe-num-input, .inv-amount").forEach((input) => { input.value = formatBoeAmount(input.value); });
       const compoundPairValue = (wrap) => {
         const code = (wrap.querySelector(".boe-code-box")?.value || "").trim();

@@ -22,7 +22,7 @@
   const sources = {
     port: { title: "Common Code", description: "Location Name Code", url: () => window.boePortSearchUrl },
     office: { title: "Customs Office", description: "", url: () => window.boeOfficeSearchUrl },
-    country: { title: "Common Code", description: "", url: null },
+    country: { title: "Common Code", description: "Country Code", url: null },
   };
 
   function message(text) {
@@ -40,10 +40,7 @@
     if (!target) return;
     target.code.value = item.code;
     target.name.value = item.name;
-    [target.code, target.name].forEach((field) => {
-      field.dispatchEvent(new Event("input", { bubbles: true }));
-      field.dispatchEvent(new Event("change", { bubbles: true }));
-    });
+    target.name.dispatchEvent(new Event("change", { bubbles: true }));
     dialog.close();
   }
 
@@ -109,6 +106,32 @@
     search();
     dialog.showModal();
   }));
+  // Typing a code and pressing Tab fills its name when the code exists, as on
+  // the UCR and application forms; anything else clears the name.
+  const countryNames = new Map(countries.map((item) => [item.code.toUpperCase(), item.name]));
+  async function resolve(lookup, code) {
+    if (lookup === "country") return countryNames.get(code) || "";
+    try {
+      const response = await fetch(`${sources[lookup].url()}?${new URLSearchParams({ code })}`, { headers: { Accept: "application/json" } });
+      if (!response.ok) return "";
+      const data = await response.json();
+      return data.results.find((row) => row.code.toUpperCase() === code)?.name || "";
+    } catch (_error) {
+      return "";
+    }
+  }
+  document.querySelectorAll("[data-boe-lookup]").forEach((button) => {
+    const codeField = document.getElementById(button.dataset.codeField);
+    const nameField = document.getElementById(button.dataset.nameField);
+    if (!codeField || !nameField || codeField.readOnly) return;
+    codeField.addEventListener("input", () => { nameField.value = ""; });
+    codeField.addEventListener("change", async () => {
+      const code = codeField.value.trim().toUpperCase();
+      codeField.value = code;
+      nameField.value = code ? await resolve(button.dataset.boeLookup, code) : "";
+      nameField.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  });
   dialog.querySelector("#boe-code-close").addEventListener("click", () => dialog.close());
   dialog.querySelector("#boe-code-filter-submit").addEventListener("click", () => { page = 1; search(); });
   [codeFilter, nameFilter].forEach((field) => field.addEventListener("keydown", (event) => {

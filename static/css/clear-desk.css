@@ -647,7 +647,9 @@ img, svg { display: block; }
 .sim-shell .boe-section { container: boe-section / inline-size; }
 @container boe-section (max-width: 900px) {
   .sim-shell .boe-section .kv { grid-template-columns: 150px minmax(0, 1fr); }
-  .sim-shell .boe-section .boe-kv-row4 { grid-template-columns: 150px minmax(0, 1fr) 150px minmax(0, 1fr); }
+  .sim-shell .boe-section .boe-kv-row4 { grid-template-columns: 150px minmax(0, 1fr); }
+  .sim-shell .boe-section .boe-kv-row4 > .kv__field { border-right: 0; }
+  .sim-shell .boe-section .boe-count-input { width: 100%; }
   .sim-shell .boe-section .boe-package > * { flex: 1 1 100%; }
   .sim-shell .boe-section .kv__field--wide { grid-column: auto; }
   .sim-shell .boe-section .kv__field--left { border-right: 0; }
