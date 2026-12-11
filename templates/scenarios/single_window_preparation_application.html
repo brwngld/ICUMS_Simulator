@@ -25,7 +25,7 @@ Delete for a selected draft.
 {% else %}
 <section class="card form-section" aria-labelledby="application-search-title">
   <h2 id="application-search-title" class="form-title">Application List</h2>
-  <form method="get" id="application-search-form" class="stack">
+  <form method="get" id="application-search-form" class="stack" data-needs-criteria>
     <input type="hidden" name="searched" value="1">
     <div class="kv">
       <label class="kv__label" for="application-ucr">UCR No.</label><div class="kv__field kv__field--left"><input class="input" id="application-ucr" name="ucr" value="{{ filters.ucr }}"></div>

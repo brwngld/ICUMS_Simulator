@@ -216,6 +216,12 @@ body (block base); Unfold still supplies the <head>.
     }));
   })();
 </script>
+{% comment %}Shown by search-criteria.js when a search has every field empty, as in ICUMS (2026-12-11).{% endcomment %}
+<dialog id="search-criteria-dialog" class="dialog" aria-labelledby="search-criteria-text"><div class="dialog__card">
+  <p id="search-criteria-text">Please provide at least one search criteria to continue.</p>
+  <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-close-criteria>OK</button></div>
+</div></dialog>
+<script defer src="{% static 'js/search-criteria.js' %}?v=20261211-2"></script>
 {% if guide_panel %}<script defer src="{% static 'js/guide-panel.js' %}?v=20261203-1"></script>{% endif %}
 {% if demonstration_recording %}
 {# Served only when the server resolved this browser's binding to a live recording; the recorder never reads the CSRF cookie. #}

@@ -5,7 +5,7 @@
 {% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
 <p class="small muted">Practice with BL Number <strong>DEMO-BL-2026</strong> and Manifest No. <strong>DEMO-MAN-001</strong>.</p>
-<section class="card form-section">
+<section class="card form-section" data-needs-criteria>
   <h2 class="form-title">Search</h2>
   <div class="kv">
       <label class="kv__label" for="sr-bl">BL Number&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="sr-bl" type="text" autocomplete="off"></div>
@@ -13,7 +13,7 @@
   </div>
   <div class="btn-row">
     <button class="btn btn--secondary" type="button" id="service-reset"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
-    <button class="btn btn--secondary" type="button" id="service-search"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    <button class="btn btn--secondary" type="button" id="service-search" data-criteria-search><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
     <button class="btn btn--secondary" type="button" id="service-list"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</button>
     <button class="btn btn--secondary" type="button" id="service-new"><svg class="icon icon--sm"><use href="#i-file"></use></svg>New</button>
   </div>

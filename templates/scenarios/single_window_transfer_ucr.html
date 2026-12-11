@@ -11,7 +11,7 @@ so the list is always empty.
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="h-search">
   <h2 id="h-search" class="form-title">Search Transfer UCR</h2>
-  <form class="stack" method="get">
+  <form class="stack" method="get" data-needs-criteria>
     <div class="kv">
       <label class="kv__label" for="t-ucr-no">UCR No.</label><div class="kv__field kv__field--left"><input class="input" id="t-ucr-no" name="ucr_no" value="{{ request.GET.ucr_no|default:'' }}"></div>
       <label class="kv__label" for="t-status">Status</label><div class="kv__field"><select class="select" id="t-status" name="status"><option value="">-- Select One --</option>{% for option in status_options %}<option{% if request.GET.status == option %} selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>

@@ -11,7 +11,7 @@ selected row; the other two searches are not connected yet and always list nothi
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="ds-h">
   <h2 id="ds-h" class="form-title">{{ page_title }}</h2>
-  <form method="get" class="stack">
+  <form method="get" class="stack" data-needs-criteria>
     <div class="kv">
       <label class="kv__label" for="ds-job">Job No.</label><div class="kv__field kv__field--left"><input class="input" id="ds-job" name="job" value="{{ filters.job }}"></div>
       <label class="kv__label" for="ds-bl">BL/AWB No.</label><div class="kv__field"><input class="input" id="ds-bl" name="bl_awb" value="{{ filters.bl_awb }}"></div>

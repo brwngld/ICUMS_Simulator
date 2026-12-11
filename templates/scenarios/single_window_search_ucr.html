@@ -10,7 +10,7 @@ The form, field names and ids, and row actions are unchanged.
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="ucr-search-title">
   <h2 id="ucr-search-title" class="form-title">Search Unique Consignment Ref.</h2>
-  <form id="ucr-search-form" class="stack" method="get">
+  <form id="ucr-search-form" class="stack" method="get" data-needs-criteria>
     <div class="kv">
       <label class="kv__label" for="ucr-number">UCR No. or Temp. No.</label><div class="kv__field kv__field--left"><input class="input" id="ucr-number" name="number" value="{{ filters.number|default:'' }}"></div>
       <label class="kv__label" for="ucr-regime">Regime Type</label><div class="kv__field"><select class="select" id="ucr-regime" name="regime"><option value="">-- Select One --</option><option value="EX" {% if filters.regime == 'EX' %}selected{% endif %}>EX, Export</option><option value="FI" {% if filters.regime == 'FI' %}selected{% endif %}>FI, Free Zones - Inbound</option><option value="FO" {% if filters.regime == 'FO' %}selected{% endif %}>FO, Free Zones - Outbound</option><option value="IM" {% if filters.regime == 'IM' %}selected{% endif %}>IM, Import</option><option value="TN" {% if filters.regime == 'TN' %}selected{% endif %}>TN, Transhipment</option><option value="TR" {% if filters.regime == 'TR' %}selected{% endif %}>TR, Transit</option></select></div>

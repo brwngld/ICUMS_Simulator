@@ -7,7 +7,7 @@
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="opt-search-h">
   <h2 id="opt-search-h" class="form-title">Opt In/Out Reporting Search</h2>
-  <form class="stack" onsubmit="return false">
+  <form class="stack" onsubmit="return false" data-needs-criteria>
     <div class="kv">
       <label class="kv__label" for="search-opt-no">Opt No.</label><div class="kv__field kv__field--left"><input class="input" id="search-opt-no"></div>
       <label class="kv__label" for="opt-mda">MDA</label><div class="kv__field"><select class="select" id="opt-mda"><option>-- Select One --</option><option>GSA, Ghana Standards Authority</option><option>GFZA, Ghana Free Zone Authority</option></select></div>
@@ -19,7 +19,7 @@
     </div>
     <div class="btn-row">
       <button class="btn btn--secondary" id="reset-opt" type="button"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
-      <button class="btn btn--secondary" id="search-opt" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+      <button class="btn btn--secondary" id="search-opt" type="button" data-criteria-search><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
     </div>
   </form>
 </section>

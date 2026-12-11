@@ -14,7 +14,7 @@ table and pager. Used by the data-driven reference pages.
 {% endcomment %}
 <section class="card form-section" aria-labelledby="ref-search-h">
   <h2 id="ref-search-h" class="form-title">{{ search_title }}</h2>
-  <form class="stack" method="get">
+  <form class="stack" method="get" data-needs-criteria>
     <div class="kv">
       {% for field in fields %}
         {% if "Date" in field %}

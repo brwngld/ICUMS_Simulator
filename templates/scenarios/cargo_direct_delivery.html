@@ -10,7 +10,7 @@ demonstration recorder and the tests address them.
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="delivery-search-title">
   <h2 id="delivery-search-title" class="form-title">Search</h2>
-  <form class="stack" onsubmit="return false">
+  <form class="stack" onsubmit="return false" data-needs-criteria>
     <div class="kv">
       <span class="kv__label" id="lbl-submit-date">Submit Date&#160;<span class="req">*</span></span>
       <div class="kv__field kv__field--wide">
@@ -34,7 +34,7 @@ demonstration recorder and the tests address them.
     </div>
     <div class="btn-row">
       <button type="reset" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
-      <button type="button" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+      <button type="button" class="btn btn--secondary" data-criteria-search><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
     </div>
   </form>
 </section>
