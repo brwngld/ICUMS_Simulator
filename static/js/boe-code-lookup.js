@@ -24,6 +24,8 @@
     office: { title: "Customs Office", description: "", url: () => window.boeOfficeSearchUrl },
     country: { title: "Common Code", description: "Country Code", url: null },
     currency: { title: "Common Code", description: "Currency Code", url: null, local: () => (window.boeCurrencies || []).map(([code, name]) => ({ code, name })) },
+    ucrdoc: { title: "UCR eDocuments", description: "Document Reference No.", url: null, local: () => (window.boeUcrDocuments || []).map(([code, name, reference]) => ({ code, name, reference })) },
+    document: { title: "Common Code", description: "Document Type", url: null, local: () => (window.boeDocumentCodes || []).map(([code, name]) => ({ code, name })) },
     area: { title: "Company", company: true, url: () => window.boeAreaSearchUrl },
     location: { title: "Company", company: true, url: () => window.boeLocationSearchUrl },
   };
@@ -41,6 +43,14 @@
 
   function choose(item) {
     if (!target) return;
+    if (kind === "ucrdoc") {
+      // Picking one of the UCR's eDocuments fills its reference (and, on a
+      // user-defined row, its code and name).
+      target.ref.value = item.reference;
+      if (target.code && target.name) { target.code.value = item.code; target.name.value = item.name; }
+      dialog.close();
+      return;
+    }
     target.code.value = item.code;
     target.name.value = item.name;
     target.name.dispatchEvent(new Event("change", { bubbles: true }));
@@ -56,7 +66,8 @@
       row.tabIndex = 0;
       const shown = kind === "port" && item.country_name ? `${item.name} - ${item.country_name}` : item.name;
       const cells = [String(offset + index + 1), item.code, shown];
-      if (sources[kind].company) cells.push(item.address || "");
+      if (kind === "ucrdoc") cells.push(item.reference || "");
+      else if (sources[kind].company) cells.push(item.address || "");
       else if (description) cells.push(description);
       cells.forEach((value) => {
         const cell = document.createElement("td");
@@ -73,8 +84,8 @@
   async function search() {
     const code = codeFilter.value.trim();
     const name = nameFilter.value.trim();
-    if (kind === "country" || kind === "currency") {
-      const list = kind === "currency" ? sources.currency.local() : countries;
+    if (kind === "country" || sources[kind].local) {
+      const list = sources[kind].local ? sources[kind].local() : countries;
       const found = list.filter((item) =>
         (!code || item.code.toUpperCase().includes(code.toUpperCase()))
         && (!name || item.name.toLowerCase().includes(name.toLowerCase())));
@@ -96,33 +107,37 @@
     }
   }
 
-  document.querySelectorAll("[data-boe-lookup]").forEach((button) => button.addEventListener("click", () => {
+  // Delegated, so rows added later (User Defined Attached Documents) work too.
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-boe-lookup]");
+    if (!button || button.disabled) return;
     kind = button.dataset.boeLookup;
     target = {
       code: document.getElementById(button.dataset.codeField),
       name: document.getElementById(button.dataset.nameField),
+      ref: document.getElementById(button.dataset.refField),
     };
-    if (!target.code || !target.name) return;
+    if (kind === "ucrdoc" ? !target.ref : (!target.code || !target.name)) return;
     const company = Boolean(sources[kind].company);
     title.textContent = sources[kind].title;
     dialog.querySelector("#boe-code-code-head").textContent = company ? "Company Code" : "Code";
     dialog.querySelector("#boe-code-name-head").textContent = company ? "Company Name" : "Code Name";
-    descHead.textContent = company ? "Company Address" : "Code Description";
+    descHead.textContent = company ? "Company Address" : (kind === "ucrdoc" ? "Document Reference No." : "Code Description");
     descHead.hidden = !company && !sources[kind].description;
     dialog.querySelector('label[for="boe-code-filter-code"]').textContent = company ? "Company Code" : "Code";
     dialog.querySelector('label[for="boe-code-filter-name"]').textContent = company ? "Company Name" : "Code Name";
-    codeFilter.value = target.code.value.trim();
+    codeFilter.value = kind === "ucrdoc" ? (button.dataset.filterCode || "") : target.code.value.trim();
     nameFilter.value = "";
     page = 1;
     search();
     dialog.showModal();
-  }));
+  });
   // Typing a code and pressing Tab fills its name when the code exists, as on
   // the UCR and application forms; anything else clears the name.
   const countryNames = new Map(countries.map((item) => [item.code.toUpperCase(), item.name]));
   async function resolve(lookup, code) {
     if (lookup === "country") return countryNames.get(code) || "";
-    if (lookup === "currency") return sources.currency.local().find((item) => item.code === code)?.name || "";
+    if (sources[lookup].local) return sources[lookup].local().find((item) => item.code.toUpperCase() === code)?.name || "";
     try {
       const response = await fetch(`${sources[lookup].url()}?${new URLSearchParams({ code })}`, { headers: { Accept: "application/json" } });
       if (!response.ok) return "";
@@ -132,7 +147,8 @@
       return "";
     }
   }
-  document.querySelectorAll("[data-boe-lookup]").forEach((button) => {
+  function bindLookup(button) {
+    if (!button || button.dataset.boeLookup === "ucrdoc") return;
     const codeField = document.getElementById(button.dataset.codeField);
     const nameField = document.getElementById(button.dataset.nameField);
     if (!codeField || !nameField || codeField.readOnly) return;
@@ -147,7 +163,9 @@
       nameField.value = code ? await resolve(button.dataset.boeLookup, code) : "";
       nameField.dispatchEvent(new Event("change", { bubbles: true }));
     });
-  });
+  }
+  document.querySelectorAll("[data-boe-lookup]").forEach(bindLookup);
+  window.boeBindLookup = bindLookup;
   dialog.querySelector("#boe-code-close").addEventListener("click", () => dialog.close());
   dialog.querySelector("#boe-code-filter-submit").addEventListener("click", () => { page = 1; search(); });
   [codeFilter, nameFilter].forEach((field) => field.addEventListener("keydown", (event) => {

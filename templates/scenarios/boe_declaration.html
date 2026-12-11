@@ -184,18 +184,24 @@
 
         <section class="stack boe-tab-panel" id="boe-tab-documents" hidden>
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">System Defined Attached Documents</h2>
-            <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
+            <div class="table-wrap"><table class="table table--grid boe-doc-table boe-doc-table--system"><thead><tr><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
               {% for doc in system_documents %}
               <tr><td class="cell-center">{{ doc.code }}</td><td class="cell-left">{{ doc.name }}</td><td class="cell-center">{{ doc.requirement }}</td>
-                <td class="cell-left">{% if is_draft %}<span class="doc-ref-field"><input class="doc-system-ref" {% if doc.manual %}id="doc-income-tax"{% else %}id="doc-system-ref-{{ forloop.counter }}"{% endif %} data-code="{{ doc.code }}" value="{{ doc.reference }}"><button class="boe-lookup-btn" type="button" disabled title="Document lookup is not part of this training step">{% include "components/icon.html" with name="search" %}</button></span>{% else %}{{ doc.reference|default:"—" }}{% endif %}</td></tr>
+                <td class="cell-left">{% if is_draft %}<span class="boe-doc-ref"><input class="input doc-system-ref" {% if doc.manual %}id="doc-income-tax"{% else %}id="doc-system-ref-{{ forloop.counter }}"{% endif %} data-code="{{ doc.code }}" value="{{ doc.reference }}" aria-label="{{ doc.name }} reference"><button class="boe-lookup-btn" type="button" data-boe-lookup="ucrdoc" data-ref-field="{% if doc.manual %}doc-income-tax{% else %}doc-system-ref-{{ forloop.counter }}{% endif %}" data-filter-code="{% if doc.code != 'UCR' %}{{ doc.code }}{% endif %}" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button></span>{% else %}{{ doc.reference|default:"—" }}{% endif %}</td></tr>
               {% empty %}<tr><td colspan="4" class="empty-row">No data found.</td></tr>
               {% endfor %}
             </tbody></table></div>
           </div>
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Attached Documents</h2>
-            <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>Description</th><th>Requirement</th><th>Document Reference No.</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" id="doc-user-add" type="button">Add</button>{% endif %}</th></tr></thead>
+            <div class="table-wrap"><table class="table table--grid boe-doc-table boe-doc-table--user"><thead><tr><th>Description</th><th>Requirement</th><th>Document Reference No.</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" id="doc-user-add" type="button">Add</button>{% endif %}</th></tr></thead>
             <tbody id="doc-user-rows">
-              {% for doc in user_documents %}<tr><td class="cell-left">{{ doc.name }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-left">{{ doc.reference }}</td><td></td></tr>
+              {% for doc in user_documents %}
+              <tr class="{% if doc.manual and is_draft %}user-doc-row{% endif %}">
+                <td class="cell-left">{% if doc.manual and is_draft %}<span class="boe-compound boe-compound-split"><input id="doc-user-code-{{ forloop.counter }}" class="input boe-code-box doc-user-code" value="{{ doc.code }}" aria-label="Document code" autocomplete="off"><button class="boe-lookup-btn" type="button" data-boe-lookup="document" data-code-field="doc-user-code-{{ forloop.counter }}" data-name-field="doc-user-name-{{ forloop.counter }}" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input doc-user-description" id="doc-user-name-{{ forloop.counter }}" value="{{ doc.name }}" readonly aria-label="Document name"></span>{% else %}{% if doc.code %}{{ doc.code }}, {% endif %}{{ doc.name }}{% endif %}</td>
+                <td class="cell-center doc-user-requirement">{{ doc.requirement }}</td>
+                <td class="cell-left">{% if doc.manual and is_draft %}<span class="boe-doc-ref"><input class="input doc-user-reference" id="doc-user-ref-{{ forloop.counter }}" value="{{ doc.reference }}" aria-label="Document reference"><button class="boe-lookup-btn" type="button" data-boe-lookup="ucrdoc" data-code-field="doc-user-code-{{ forloop.counter }}" data-name-field="doc-user-name-{{ forloop.counter }}" data-ref-field="doc-user-ref-{{ forloop.counter }}" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button></span>{% else %}{{ doc.reference }}{% endif %}</td>
+                <td class="cell-center">{% if doc.manual and is_draft %}<button class="btn btn--secondary ucr-row-action doc-user-del" type="button">Del</button>{% endif %}</td>
+              </tr>
               {% empty %}<tr class="doc-user-empty"><td colspan="4" class="empty-row">No data found.</td></tr>
               {% endfor %}
             </tbody></table></div>
@@ -419,11 +425,13 @@
     window.boePortSearchUrl = "{% url 'application-port-code-search' %}";
     window.boeOfficeSearchUrl = "{% url 'application-customs-office-search' %}";
     window.boeCurrencies = {{ currency_items|safe }};
+    window.boeDocumentCodes = {{ document_code_items|safe }};
+    window.boeUcrDocuments = {{ ucr_document_items|safe }};
     window.boeAreaSearchUrl = "{% url 'customs-area-code-search' 'area' %}";
     window.boeLocationSearchUrl = "{% url 'customs-area-code-search' 'location' %}";
   </script>
   <script src="{% static 'js/boe-container-codes.js' %}?v=20261211-1"></script>
-  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-4" defer></script>
+  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-6" defer></script>
   <script>
     (() => {
       const tabs = [...document.querySelectorAll(".boe-tab[data-boe-tab]")];
@@ -781,41 +789,39 @@
       const docUserRows = document.querySelector("#doc-user-rows");
       const collectUserDocRows = () => [...(docUserRows?.querySelectorAll("tr.user-doc-row") || [])]
         .map((tr) => ({
+          code: tr.querySelector(".doc-user-code")?.value.trim().toUpperCase() || "",
           description: tr.querySelector(".doc-user-description")?.value.trim() || "",
           requirement: tr.querySelector(".doc-user-requirement")?.textContent.trim() || "Y",
           reference: tr.querySelector(".doc-user-reference")?.value.trim() || "",
         }))
-        .filter((row) => row.description || row.reference);
+        .filter((row) => row.code || row.description || row.reference);
+      const showUserDocEmpty = () => {
+        if (docUserRows && !docUserRows.querySelector("tr:not(.doc-user-empty)")) {
+          docUserRows.innerHTML = '<tr class="doc-user-empty"><td colspan="4" class="empty-row">No data found.</td></tr>';
+        }
+      };
+      docUserRows?.addEventListener("click", (event) => {
+        const del = event.target.closest(".doc-user-del");
+        if (!del) return;
+        del.closest("tr").remove();
+        showUserDocEmpty();
+      });
+      let userDocCounter = 1000;
       document.querySelector("#doc-user-add")?.addEventListener("click", () => {
         if (!docUserRows) return;
         docUserRows.querySelector(".doc-user-empty")?.remove();
+        userDocCounter += 1;
+        const n = userDocCounter;
+        const search = '<svg class="icon"><use href="#i-search"></use></svg>';
         const tr = document.createElement("tr");
         tr.className = "user-doc-row";
-        const descriptionTd = document.createElement("td");
-        descriptionTd.className = "cell-left";
-        const description = document.createElement("input");
-        description.className = "doc-user-description";
-        description.style.width = "100%";
-        descriptionTd.append(description);
-        const requirementTd = document.createElement("td");
-        requirementTd.className = "cell-center doc-user-requirement";
-        requirementTd.textContent = "Y";
-        const referenceTd = document.createElement("td");
-        referenceTd.className = "cell-left";
-        const reference = document.createElement("input");
-        reference.className = "doc-user-reference";
-        reference.style.width = "100%";
-        referenceTd.append(reference);
-        const delTd = document.createElement("td");
-        const del = document.createElement("button");
-        del.type = "button";
-        del.className = "ucr-row-action";
-        del.textContent = "Del";
-        del.addEventListener("click", () => tr.remove());
-        delTd.append(del);
-        tr.append(descriptionTd, requirementTd, referenceTd, delTd);
+        tr.innerHTML = `<td class="cell-left"><span class="boe-compound boe-compound-split"><input id="doc-user-code-${n}" class="input boe-code-box doc-user-code" aria-label="Document code" autocomplete="off"><button class="boe-lookup-btn" type="button" data-boe-lookup="document" data-code-field="doc-user-code-${n}" data-name-field="doc-user-name-${n}" aria-label="Search">${search}</button><input class="input doc-user-description" id="doc-user-name-${n}" readonly aria-label="Document name"></span></td>`
+          + '<td class="cell-center doc-user-requirement">Y</td>'
+          + `<td class="cell-left"><span class="boe-doc-ref"><input class="input doc-user-reference" id="doc-user-ref-${n}" aria-label="Document reference"><button class="boe-lookup-btn" type="button" data-boe-lookup="ucrdoc" data-code-field="doc-user-code-${n}" data-name-field="doc-user-name-${n}" data-ref-field="doc-user-ref-${n}" aria-label="Search">${search}</button></span></td>`
+          + '<td class="cell-center"><button class="btn btn--secondary ucr-row-action doc-user-del" type="button">Del</button></td>';
         docUserRows.append(tr);
-        description.focus();
+        window.boeBindLookup?.(tr.querySelector("[data-boe-lookup]"));
+        tr.querySelector(".doc-user-code").focus();
       });
       document.querySelector("#doc-back-invoice")?.addEventListener("click", () => {
         document.querySelector('.boe-tab[data-boe-tab="invoice"]')?.click();
@@ -830,8 +836,7 @@
             body: JSON.stringify({ section: "documents", fields: {
               income_tax_reference: document.querySelector("#doc-income-tax")?.value || "",
               references: [...document.querySelectorAll(".doc-system-ref")].map((input) => ({ code: input.dataset.code || "", reference: input.value.trim() })),
-              user_rows: collectUserDocRows(),
-            } }),
+            }, user_rows: collectUserDocRows() }),
           });
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(data.error || "The draft could not be saved.");

@@ -620,6 +620,19 @@ img, svg { display: block; }
 .sim-shell .boe-compound .boe-name-box { min-width: 0; }
 .sim-shell .boe-lookup-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; }
 .sim-shell .app-invoice-extra { margin-top: 18px; }
+/* Documents tab tables, as ICUMS (2026-12-11). */
+.sim-shell .boe-doc-table { table-layout: fixed; width: 100%; }
+.sim-shell .boe-doc-table--system th:nth-child(1) { width: 15%; }
+.sim-shell .boe-doc-table--system th:nth-child(3) { width: 15%; }
+.sim-shell .boe-doc-table--system th:nth-child(4) { width: 35%; }
+.sim-shell .boe-doc-table--user th:nth-child(1) { width: 52%; }
+.sim-shell .boe-doc-table--user th:nth-child(2) { width: 10%; }
+.sim-shell .boe-doc-table--user th:nth-child(4) { width: 80px; text-align: center; }
+.sim-shell .boe-doc-ref { display: flex; gap: 6px; width: 100%; }
+.sim-shell .boe-doc-ref > .input { flex: 1 1 auto; min-width: 0; }
+.sim-shell .boe-doc-table .boe-compound-split .boe-code-box { flex: 0 0 80px; }
+.sim-shell .boe-doc-table--system td:nth-child(1), .sim-shell .boe-doc-table--system td:nth-child(3), .sim-shell .boe-doc-table--user td:nth-child(2) { text-align: center !important; }
+.sim-shell .boe-doc-table .boe-compound-split > .input:last-child { flex: 1 1 auto; min-width: 0; }
 /* BL/AWB tab, as ICUMS (2026-12-11). */
 .sim-shell .boe-bl-select { display: flex; gap: 6px; width: 100%; align-items: center; }
 .sim-shell .boe-select-btn { flex: 0 0 auto; min-height: 34px; height: 34px; padding: 0 10px; gap: 4px; white-space: nowrap; }

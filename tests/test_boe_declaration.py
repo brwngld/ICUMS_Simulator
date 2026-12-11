@@ -543,3 +543,49 @@ def test_general_tab_saves_customs_office_and_form_type(client):
     assert refused.status_code == 400
     declaration.refresh_from_db()
     assert declaration.form_data["customs_office"] == "TMA1 CEPS TEMA"
+
+
+@pytest.mark.django_db
+def test_documents_tab_saves_references_and_user_documents(client):
+    staff = User.objects.create_user(username="doc-tab-user", email="doc-tab-user@example.test", password="x", is_staff=True)
+    client.force_login(staff)
+    idf = _make_idf(staff, "KGHTESTUCR9900000114")
+    created = client.post(reverse("boe-create"), {
+        "reuse": "IDF", "idf_number": idf.application_no,
+        "regime": "40", "cpc": "40A00", "zone": "ECO",
+    }, content_type="application/json").json()
+    declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
+    save_url = reverse("boe-save-draft", args=(declaration.pk,))
+    saved = client.post(save_url, {"section": "documents", "fields": {
+        "income_tax_reference": "NA",
+        "references": [{"code": "003", "reference": "IN-77"}, {"code": "025", "reference": "ignored"}],
+    }, "user_rows": [{"code": "027", "description": "GHANA STANDARDS AUTHORITY PERMIT", "requirement": "Y", "reference": "CD-GSA-1"}]},
+        content_type="application/json")
+    assert saved.status_code == 200
+    declaration.refresh_from_db()
+    assert declaration.form_data["system_document_refs"] == {"003": "IN-77"}
+    assert declaration.form_data["user_documents_manual"][0]["code"] == "027"
+    page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
+    assert 'value="IN-77"' in page and 'value="027"' in page and 'value="CD-GSA-1"' in page
+    assert '"027", "GHANA STANDARDS AUTHORITY PERMIT"' in page
+
+
+@pytest.mark.django_db
+def test_user_defined_documents_start_from_the_ucr_edocuments(client):
+    staff = User.objects.create_user(username="doc-ucr-user", email="doc-ucr-user@example.test", password="x", is_staff=True)
+    client.force_login(staff)
+    idf = _make_idf(staff, "KGHTESTUCR9900000115")
+    ucr = idf.consignment_application.ucr
+    ucr.documents = [{"code": "003", "name": "Invoice", "reference": "IN-1"},
+                     {"code": "027", "name": "Ghana Standards Authority Permit", "reference": "CD-GSA-9"}]
+    ucr.save(update_fields=("documents",))
+    created = client.post(reverse("boe-create"), {
+        "reuse": "IDF", "idf_number": idf.application_no,
+        "regime": "40", "cpc": "40A00", "zone": "ECO",
+    }, content_type="application/json").json()
+    declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
+    page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
+    # 003 is a system document; 027 starts as a user-defined row.
+    assert 'id="doc-user-code-1" class="input boe-code-box doc-user-code" value="027"' in page
+    assert 'value="CD-GSA-9"' in page
+    assert '["027", "GHANA STANDARDS AUTHORITY PERMIT", "CD-GSA-9"]' in page

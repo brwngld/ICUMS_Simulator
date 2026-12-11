@@ -1519,6 +1519,16 @@ def mda_consignment_application_save(request, request_id):
     return JsonResponse({"id": record.pk, "application_no": record.application_no, "status": record.get_status_display()})
 
 
+def boe_document_codes():
+    """The eDocument type codes of the UCR form's Common Code list
+    (scenarios/_document_code_dialog.html), as [code, NAME] pairs."""
+    import re
+    from django.template.loader import get_template
+
+    source = get_template("scenarios/_document_code_dialog.html").template.source
+    return [[code, name.upper()] for code, name in re.findall(r'data-code="([^"]+)" data-name="([^"]+)"', source)]
+
+
 MDA_DOCUMENT_CODES = {
     "IDF": ("017", "Import Declaration Form"),
     "GSA": ("027", "Ghana Standards Authority Permit"),
@@ -2745,19 +2755,30 @@ def boe_declaration(request, declaration_id):
         {"code": "UCR", "name": "UCR(Unique Consgn. Ref')", "requirement": "Y",
          "reference": declaration.ucr.ucr_no, "manual": False},
     ]
+    saved_refs = data.get("system_document_refs") or {}
+    for doc in system_documents:
+        if not doc["manual"] and doc["code"] in saved_refs:
+            doc["reference"] = saved_refs[doc["code"]]
+    # Both tables come from the UCR's eDocuments: the required ones fill the
+    # system table, every other eDocument starts as a user-defined row until
+    # the user saves their own list.
+    document_names = dict(boe_document_codes())
+    system_codes = {doc["code"] for doc in system_documents}
+    ucr_document_items = [
+        [str(doc.get("code", "")).strip(),
+         document_names.get(str(doc.get("code", "")).strip(), str(doc.get("name", "")).upper()),
+         str(doc.get("reference", "") or "")]
+        for doc in (declaration.ucr.documents or []) if isinstance(doc, dict) and str(doc.get("code", "")).strip()
+    ] + [["UCR", "UCR(UNIQUE CONSGN. REF')", declaration.ucr.ucr_no or ""]]
+    if "user_documents_manual" in data:
+        user_rows = [row for row in (data.get("user_documents_manual") or []) if isinstance(row, dict)]
+    else:
+        user_rows = [{"code": code, "description": name, "requirement": "Y", "reference": reference}
+                     for code, name, reference in ucr_document_items if code not in system_codes]
     user_documents = [
-        {"code": r.mda.code, "name": r.application.name, "requirement": "Y",
-         "reference": r.application_no}
-        for r in MdaConsignmentRequest.objects
-        .filter(consignment_application__ucr=declaration.ucr)
-        .exclude(mda__code="MOTI")
-        .exclude(status=MdaStatus.DRAFT)
-        .select_related("mda", "application")
-        .order_by("created_at")
-    ] + [
-        {"code": "", "name": row.get("description", ""), "requirement": row.get("requirement", "Y"),
-         "reference": row.get("reference", "")}
-        for row in (data.get("user_documents_manual") or []) if isinstance(row, dict)
+        {"code": row.get("code", ""), "name": row.get("description", ""), "requirement": row.get("requirement", "Y"),
+         "reference": row.get("reference", ""), "manual": True}
+        for row in user_rows
     ]
     delivery_term_options = [
         ("CFR", "CFR, COST & FREIGHT"), ("CIF", "CIF, COST, INSURANCE & FREIGHT"),
@@ -2944,6 +2965,8 @@ def boe_declaration(request, declaration_id):
         "delivery_term_options": delivery_term_options,
         "mode_of_payment_display": dict(mode_of_payment_options).get(invoice_values["mode_of_payment"], invoice_values["mode_of_payment"]),
         "system_documents": system_documents,
+        "document_code_items": json.dumps(boe_document_codes()),
+        "ucr_document_items": json.dumps(ucr_document_items),
         "user_documents": user_documents,
         "income_tax_reference": data.get("income_tax_reference", "NA"),
         "items": items,
@@ -3046,15 +3069,22 @@ def _apply_boe_section(declaration, payload):
     elif section == "documents":
         fields = payload.get("fields") or {}
         data["income_tax_reference"] = str(fields.get("income_tax_reference", "NA")).strip()[:120]
-        user_rows = payload.get("user_rows")
+        references = fields.get("references")
+        if isinstance(references, list):
+            data["system_document_refs"] = {
+                str(row.get("code", "")).strip()[:10]: str(row.get("reference", "")).strip()[:240]
+                for row in references if isinstance(row, dict) and str(row.get("code", "")).strip() not in ("", "025")
+            }
+        user_rows = payload.get("user_rows", fields.get("user_rows"))
         if isinstance(user_rows, list):
             data["user_documents_manual"] = [
                 {
+                    "code": str(row.get("code", "")).strip().upper()[:10],
                     "description": str(row.get("description", "")).strip()[:240],
                     "requirement": str(row.get("requirement", "Y")).strip()[:1].upper() or "Y",
                     "reference": str(row.get("reference", "")).strip()[:240],
                 }
-                for row in user_rows if isinstance(row, dict) and str(row.get("description", "")).strip()
+                for row in user_rows if isinstance(row, dict) and (str(row.get("description", "")).strip() or str(row.get("code", "")).strip())
             ][:100]
     elif section == "item":
         items, index, error = _boe_target_item(data, payload)
