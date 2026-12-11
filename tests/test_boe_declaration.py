@@ -491,3 +491,24 @@ def test_invoice_amounts_follow_the_delivery_term(client):
     declaration.refresh_from_db()
     data = declaration.form_data
     assert (data["other_costs_fcy"], data["boe_invoice_fcy"]) == ("5.00", "1115.00")
+
+
+@pytest.mark.django_db
+def test_idf_form_has_mode_of_payment_and_the_boe_takes_it(client):
+    staff = User.objects.create_user(username="idf-payment-user", email="idf-payment-user@example.test", password="x", is_staff=True)
+    client.force_login(staff)
+    idf = _make_idf(staff, "KGHTESTUCR9900000112")
+    page = client.get(reverse("mda-consignment-application", args=(idf.pk,))).content.decode()
+    assert 'data-app-field="mode_of_payment_cd"' in page and "Additional Info." in page
+    # The Consignment Document form has no Additional Info.
+    cd_page = client.get(reverse("consignment-application-create")).content.decode()
+    assert 'data-app-field="mode_of_payment_cd"' not in cd_page
+
+    idf.form_data = {**(idf.form_data or {}), "mode_of_payment_cd": "08"}
+    idf.save(update_fields=("form_data",))
+    created = client.post(reverse("boe-create"), {
+        "reuse": "IDF", "idf_number": idf.application_no,
+        "regime": "40", "cpc": "40A00", "zone": "ECO",
+    }, content_type="application/json").json()
+    declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
+    assert declaration.form_data["mode_of_payment_cd"] == "08"

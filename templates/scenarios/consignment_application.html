@@ -120,7 +120,10 @@
             <label class="kv__label">Other Costs NCY</label><div class="kv__field"><div class="app-money-field"><input class="input" value="GHS" readonly aria-label="Other costs national currency"><input class="input" data-app-field="other_costs_ncy" readonly></div></div>
             <label class="kv__label">Customs Value FCY&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="app-money-field"><input class="input" data-currency-prefix readonly aria-label="Customs value foreign currency"><input class="input" data-app-field="customs_value_fcy" readonly></div></div>
             <label class="kv__label">Customs Value NCY&#160;<span class="req">*</span></label><div class="kv__field"><div class="app-money-field"><input class="input" value="GHS" readonly aria-label="Customs value national currency"><input class="input" data-app-field="customs_value_ncy" readonly></div></div>
-          </div></section>
+          </div>{% if is_idf_form %}
+          <div class="row row--between row--wrap app-invoice-extra"><h2 class="form-title">Additional Info.</h2></div><div class="kv">
+            <label class="kv__label" for="app-mode-of-payment">Mode of payment&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><select class="select" id="app-mode-of-payment" data-app-field="mode_of_payment_cd">{% for code, label in mode_of_payment_options %}<option value="{{ code }}">{{ label }}</option>{% endfor %}</select></div>
+          </div>{% endif %}</section>
 
         <section class="card form-section app-tab-panel" id="app-tab-item" hidden><div id="app-item-list"><div class="row row--between row--wrap"><h2 class="form-title">Item List</h2></div>
           <div class="btn-row"><button class="btn btn--secondary" id="app-item-add" type="button">Add Item</button><button class="btn btn--secondary" id="app-item-duplicate" type="button">Duplicate Item</button><button class="btn btn--secondary" type="button" disabled title="Excel upload is not part of this training step">Excel Upload</button><button class="btn btn--secondary" id="app-item-delete" type="button">Delete Item</button></div>

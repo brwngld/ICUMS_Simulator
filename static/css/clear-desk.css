@@ -619,6 +619,7 @@ img, svg { display: block; }
 .sim-shell .boe-compound { align-items: center; gap: 6px; }
 .sim-shell .boe-compound .boe-name-box { min-width: 0; }
 .sim-shell .boe-lookup-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; }
+.sim-shell .app-invoice-extra { margin-top: 18px; }
 /* BL/AWB tab, as ICUMS (2026-12-11). */
 .sim-shell .boe-bl-select { display: flex; gap: 6px; width: 100%; align-items: center; }
 .sim-shell .boe-select-btn { flex: 0 0 auto; min-height: 34px; height: 34px; padding: 0 10px; gap: 4px; white-space: nowrap; }

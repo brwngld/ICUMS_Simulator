@@ -1267,6 +1267,12 @@ APPLICATION_DECIMAL_FIELDS = ("exchange_rate", "fob_fcy", "fob_ncy", "freight_fc
 APPLICATION_CURRENCY_RATES = {"GHS": "1", "USD": "12.41", "GBP": "16.22", "EUR": "14.08", "CAD": "9.02", "CHF": "13.90",
                               "JPY": "0.085", "SEK": "1.20", "NOK": "1.18", "DKK": "1.89", "AUD": "8.10", "ZAR": "0.71",
                               "CNY": "1.71", "NZD": "7.35", "NGN": "0.008", "XOF": "0.021"}
+MODE_OF_PAYMENT_OPTIONS = [
+    ("01", "01, Cash Payment"), ("02", "02, Telegraphic Transfer"),
+    ("03", "03, Money Orders"), ("04", "04, Bill of Exchange"),
+    ("05", "05, Promissory Notes"), ("06", "06, Cheque"),
+    ("07", "07, Bank Draft"), ("08", "08, Letter of Credit"),
+]
 APPLICATION_CURRENCY_NAMES = {"GHS": "Ghanaian Cedi", "USD": "US $", "GBP": "STD Pound", "EUR": "EURO", "CAD": "Canadian $",
                               "CHF": "Switz. Franc", "JPY": "Japanese Yen", "SEK": "Swedish Kronor", "NOK": "Norwegian Kronor",
                               "DKK": "Danish Kronor", "AUD": "Australian $", "ZAR": "South Africa", "CNY": "Chinese Yuan",
@@ -1470,6 +1476,8 @@ def mda_consignment_application(request, request_id):
         "approval_parties": record.additional_parties,
         "mda_mode": True,
         "mda_request": record,
+        "is_idf_form": (record.application.code or "").upper().startswith("IDF"),
+        "mode_of_payment_options": MODE_OF_PAYMENT_OPTIONS,
         "mda_documents": documents,
         "display_application_no": record.application_no,
         "application_type_text": f"{record.application.code}, {record.application.name}",
@@ -2575,6 +2583,10 @@ def boe_create(request):
         form_data=json.loads(json.dumps(_application_record_payload(idf.consignment_application), cls=DjangoJSONEncoder)),
         job_no=allocate_job_number(),
     )
+    idf_payment = str((idf.form_data or {}).get("mode_of_payment_cd", "") or "")
+    if idf_payment in dict(MODE_OF_PAYMENT_OPTIONS):
+        declaration.form_data["mode_of_payment_cd"] = idf_payment
+        declaration.save(update_fields=("form_data",))
     return JsonResponse({"url": reverse("boe-declaration", args=(declaration.pk,)), "job_no": declaration.job_no})
 
 
@@ -2754,12 +2766,7 @@ def boe_declaration(request, declaration_id):
         ("FAS", "FAS, FREE ALONGSIDE SHIP"), ("FCA", "FCA, FREE CARRIER"),
         ("FOB", "FOB, FREE ON BOARD"), ("ZZZ", "ZZZ, OTHER"),
     ]
-    mode_of_payment_options = [
-        ("01", "01, Cash Payment"), ("02", "02, Telegraphic Transfer"),
-        ("03", "03, Money Orders"), ("04", "04, Bill of Exchange"),
-        ("05", "05, Promissory Notes"), ("06", "06, Cheque"),
-        ("07", "07, Bank Draft"), ("08", "08, Letter of Credit"),
-    ]
+    mode_of_payment_options = MODE_OF_PAYMENT_OPTIONS
     invoice = [
         ("Delivery Term", data.get("delivery_term", "")),
         ("Currency", data.get("currency", "")),
