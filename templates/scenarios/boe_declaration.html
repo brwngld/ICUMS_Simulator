@@ -1095,19 +1095,23 @@
           setItemValue(index, "gross-weight", String(Number(left.toFixed(4))));
         }
       };
+      // Runs on Tab even when the box wasn't changed (a change on the Invoice
+      // or BL/AWB tab must show up), and on any change.
+      const onTab = (field, run) => {
+        if (!field) return;
+        field.addEventListener("change", run);
+        field.addEventListener("keydown", (event) => { if (event.key === "Tab" && !event.shiftKey) run(); });
+      };
       itemPanel?.querySelectorAll("[data-item-detail]").forEach((node) => {
         const index = node.dataset.itemDetail;
-        ["unit-fob-fcy", "fob-fcy"].forEach((suffix) => {
-          itemField(index, suffix)?.addEventListener("change", () => {
-            if (!autoCalc(index)) return;
-            capItemFob(index);
-            shareInvoiceCosts(index);
-          });
-        });
-        ["freight-fcy", "insurance-fcy", "other-costs-fcy"].forEach((suffix) => {
-          itemField(index, suffix)?.addEventListener("change", () => shareInvoiceCosts(index));
-        });
-        itemField(index, "gross-weight")?.addEventListener("change", () => {
+        ["unit-fob-fcy", "fob-fcy"].forEach((suffix) => onTab(itemField(index, suffix), () => {
+          if (!autoCalc(index)) return;
+          recalcItemAmounts(index);
+          capItemFob(index);
+          shareInvoiceCosts(index);
+        }));
+        ["freight-fcy", "insurance-fcy", "other-costs-fcy"].forEach((suffix) => onTab(itemField(index, suffix), () => shareInvoiceCosts(index)));
+        onTab(itemField(index, "gross-weight"), () => {
           if (!autoCalc(index)) return;
           fitItemWeight(index);
           shareInvoiceCosts(index);
