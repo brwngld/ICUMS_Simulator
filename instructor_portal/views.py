@@ -14,7 +14,6 @@ from core.admin_dashboard import render_student_page
 from .levels import ensure_levels, level_rows
 from .roster import access_state as roster_access, latest_activity as roster_activity, when_labels as roster_when
 from .ordering import (
-    move_course as move_course_order,
     move_lesson as move_lesson_order,
     move_module as move_module_order,
 )
@@ -397,33 +396,8 @@ def course_builder_detail(request, version_id):
             "outline": build_outline(version),
             "learners": version.enrolments.count(),
             "module_form": ModuleCreateForm(version, label_suffix=""),
-            "course_form": ProgrammeCourseForm(label_suffix=""),
         },
     )
-
-
-@login_required
-@transaction.atomic
-def programme_course_create(request, version_id):
-    _require_instructor(request.user)
-    version = get_object_or_404(ProgrammeVersion, pk=version_id, status="draft")
-    if request.method != "POST":
-        return redirect("course-builder-detail", version_id=version.pk)
-    form = ProgrammeCourseForm(request.POST)
-    if not form.is_valid():
-        messages.error(request, "Please correct the course form.")
-        return redirect("course-builder-detail", version_id=version.pk)
-    course = Course.objects.create(
-        programme_version=version,
-        code=_unique_slug(Course, "code", form.cleaned_data["title"], programme_version=version),
-        title=form.cleaned_data["title"],
-        description=form.cleaned_data["description"],
-        difficulty=form.cleaned_data["difficulty"],
-        is_required=form.cleaned_data["is_required"],
-        order=version.courses.count() + 1,
-    )
-    messages.success(request, "Course added to the roadmap. Move a module into it next.")
-    return redirect("programme-course-edit", course_id=course.pk)
 
 
 @login_required
@@ -453,33 +427,6 @@ def programme_course_edit(request, course_id):
             "issues": _programme_course_issues(course),
         },
     )
-
-
-@login_required
-@require_POST
-def programme_course_delete(request, course_id):
-    _require_instructor(request.user)
-    course = get_object_or_404(Course, pk=course_id, programme_version__status="draft")
-    version_id = course.programme_version_id
-    if course.modules.exists():
-        messages.error(request, "Move its modules to another course before removing it.")
-    else:
-        course.delete()
-        messages.success(request, "Course removed.")
-    return redirect("course-builder-detail", version_id=version_id)
-
-
-@login_required
-@require_POST
-def programme_course_move(request, course_id):
-    _require_instructor(request.user)
-    course = get_object_or_404(Course, pk=course_id, programme_version__status="draft")
-    direction = request.POST.get("direction")
-    if direction not in ("up", "down"):
-        messages.error(request, "Unknown move direction.")
-    elif move_course_order(course, direction):
-        messages.success(request, "Course order updated.")
-    return redirect("course-builder-detail", version_id=course.programme_version_id)
 
 
 @login_required

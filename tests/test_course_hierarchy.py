@@ -582,15 +582,9 @@ def test_instructor_creates_edits_and_publishes_a_course(client, db):
     _programme_, version = _programme(db, "build", status=ProgrammeVersion.Status.DRAFT)
     client.force_login(instructor)
 
-    response = client.post(
-        reverse("programme-course-create", args=[version.pk]),
-        {"title": "Clearing Basics", "description": "First subject area.", "difficulty": "beginner", "is_required": "on"},
-    )
-    course = version.courses.get()
-    assert response.status_code == 302
-    assert response.url == reverse("programme-course-edit", args=[course.pk])
-    assert course.code == "clearing-basics"
-    assert course.is_published is False
+    # A course's levels are made for it (2026-12-11); an instructor edits a
+    # level's title and description.
+    course = _course(version, 1, "beginner", published=False)
 
     client.post(
         reverse("programme-course-edit", args=[course.pk]),
@@ -655,23 +649,6 @@ def test_instructor_assigns_a_module_to_a_course(client, db):
 
 
 @pytest.mark.django_db
-def test_course_with_modules_cannot_be_deleted(client, db):
-    instructor = _instructor(db, "delete-instructor")
-    _programme_, version = _programme(db, "todelete", status=ProgrammeVersion.Status.DRAFT)
-    course = _course(version, 1, "beginner", published=False)  # a live level cannot change
-    module = _module(version, 1, course, published=False)
-    client.force_login(instructor)
-
-    client.post(reverse("programme-course-delete", args=[course.pk]))
-    assert Course.objects.filter(pk=course.pk).exists()
-
-    Module.objects.filter(course=course).update(course=None)
-    client.post(reverse("programme-course-delete", args=[course.pk]))
-    assert not Course.objects.filter(pk=course.pk).exists()
-    assert Module.objects.filter(pk=module.pk).exists()
-
-
-@pytest.mark.django_db
 def test_builder_page_shows_the_level_ladder(client, db):
     instructor = _instructor(db, "builder-instructor")
     _programme_, version = _programme(db, "builder", status=ProgrammeVersion.Status.DRAFT)
@@ -693,21 +670,6 @@ def test_builder_page_shows_the_level_ladder(client, db):
     assert [row["module"].pk for row in response.context["outline"]["loose_modules"]] == [version.modules.get(code="builder-m2").pk]
     assert "Not in a level yet" in html
     assert reverse("programme-course-edit", args=[course.pk]) in html
-
-
-@pytest.mark.django_db
-def test_builder_course_rows_offer_both_move_directions(client, db):
-    """Both arrows on a course row have to post their own direction, or the
-    ladder can never move a course down."""
-    instructor = _instructor(db, "coursemove-instructor")
-    _programme_, version = _programme(db, "coursemove", status=ProgrammeVersion.Status.DRAFT)
-    first = _course(version, 1, "beginner", published=False)
-    second = _course(version, 2, "beginner", published=False)
-    client.force_login(instructor)
-
-    response = client.post(reverse("programme-course-move", args=[first.pk]), {"direction": "down"})
-    assert response.status_code == 302
-    assert [item.pk for item in version.courses.order_by("order")] == [second.pk, first.pk]
 
 
 # ── §4 sidebar ──────────────────────────────────────────────────────────────
