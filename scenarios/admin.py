@@ -7,7 +7,7 @@ from django.forms.models import BaseInlineFormSet
 import json
 import secrets
 
-from .models import AssistanceEvent, BillOfLading, BoeDeclaration, BoeStageEvent, BillOfLadingCargoItem, ConsignmentApplication, CommercialDocument, CommercialDocumentLine, CustomsOfficeCode, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, PortCode, Scenario, ScenarioAction, ScenarioActionDefinition, ScenarioAttempt, ScenarioDocument, ScenarioState, ScenarioVersion, TrainingStakeholder, TrainingStakeholderName, TrainingServiceProvider, UcrDeclaration
+from .models import AssistanceEvent, CustomsAreaCode, BillOfLading, BoeDeclaration, BoeStageEvent, BillOfLadingCargoItem, ConsignmentApplication, CommercialDocument, CommercialDocumentLine, CustomsOfficeCode, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, PortCode, Scenario, ScenarioAction, ScenarioActionDefinition, ScenarioAttempt, ScenarioDocument, ScenarioState, ScenarioVersion, TrainingStakeholder, TrainingStakeholderName, TrainingServiceProvider, UcrDeclaration
 from core.admin_pagination import ModelAdmin
 from unfold.admin import StackedInline, TabularInline
 
@@ -63,6 +63,13 @@ class CustomsProcedureCodeAdmin(ModelAdmin):
 
     class Media:
         css = {"all": ("admin/css/customs-procedure-code.css",)}
+
+
+@admin.register(CustomsAreaCode)
+class CustomsAreaCodeAdmin(ModelAdmin):
+    list_display = ("code", "name", "kind", "address", "is_active")
+    search_fields = ("code", "name", "address")
+    list_filter = ("kind", "is_active")
 
 
 @admin.register(PortCode)

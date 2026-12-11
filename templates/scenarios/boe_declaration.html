@@ -110,8 +110,8 @@
               <div class="kv__label"><label for="bl-transport-mode">Transport Mode&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--wide"><select class="select" id="bl-transport-mode"><option>{{ declaration.ucr.transport_mode }}</option></select></div>
               <div class="kv__label">Manifest No. Date</div><div class="kv__field kv__field--left"><input class="input boe-date-input" id="bl-manifest-date" value="{{ bl_values.manifest_date }}" readonly aria-label="Manifest No. date"></div>
               <div class="kv__label">Entry/Exit Office *</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="bl-office-code" class="input boe-code-box" aria-label="Entry/Exit office code"><button class="boe-lookup-btn" type="button" data-boe-lookup="office" data-code-field="bl-office-code" data-name-field="bl-office" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-office" value="{{ general_values.customs_office }}" readonly aria-label="Entry/Exit office name"></span></div>
-              <div class="kv__label">Customs Area</div><div class="kv__field kv__field--left"><span class="boe-compound"><input class="input boe-code-box" id="bl-customs-area" value="{{ bl_values.customs_area }}" aria-label="Customs area code"><button class="boe-lookup-btn" type="button" disabled title="Customs area lookup is not part of this training step"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input boe-name-box" readonly aria-label="Customs area name"></span></div>
-              <div class="kv__label">Location of Goods *</div><div class="kv__field"><span class="boe-compound"><input class="input boe-code-box" id="bl-location-code" value="{{ bl_values.location_code }}" aria-label="Location code"><button class="boe-lookup-btn" type="button" disabled title="Location lookup is not part of this training step"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input boe-name-box" id="bl-location-name" value="{{ bl_values.location_name }}" aria-label="Location name"></span></div>
+              <div class="kv__label">Customs Area</div><div class="kv__field kv__field--left"><span class="boe-compound"><input class="input boe-code-box" id="bl-customs-area" value="{{ bl_values.customs_area }}" aria-label="Customs area code"><button class="boe-lookup-btn" type="button" data-boe-lookup="area" data-code-field="bl-customs-area" data-name-field="bl-customs-area-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input boe-name-box" id="bl-customs-area-name" readonly aria-label="Customs area name"></span></div>
+              <div class="kv__label">Location of Goods *</div><div class="kv__field"><span class="boe-compound"><input class="input boe-code-box" id="bl-location-code" value="{{ bl_values.location_code }}" aria-label="Location code"><button class="boe-lookup-btn" type="button" data-boe-lookup="location" data-code-field="bl-location-code" data-name-field="bl-location-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input boe-name-box" id="bl-location-name" value="{{ bl_values.location_name }}" readonly aria-label="Location name"></span></div>
               <div class="kv__label">Vessel Name</div><div class="kv__field kv__field--left"><input class="input" id="bl-vessel-name" value="{{ bl_values.vessel_name }}" style="width:100%;"></div>
               <div class="kv__label">Voyage/Flight No.</div><div class="kv__field"><input class="input" id="bl-voyage-no" value="{{ bl_values.voyage_no }}" style="width:100%;"></div>
               <div class="kv__label">Manifest Freight</div><div class="kv__field kv__field--left"><span class="boe-compound"><input class="input boe-code-box" id="bl-manifest-freight" value="{{ bl_values.manifest_freight }}" readonly aria-label="Manifest freight"><input class="input boe-name-box" readonly aria-label="Manifest freight currency"></span></div>
@@ -411,15 +411,18 @@
       <label class="kv__label" for="boe-code-filter-name">Code Name</label><div class="kv__field"><input class="input" id="boe-code-filter-name"></div>
     </div>
     <div class="dialog__actions"><button class="btn btn--secondary" id="boe-code-filter-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
-    <div class="table-wrap"><table class="table table--grid port-code-table"><thead><tr><th>No.</th><th>Code</th><th>Code Name</th><th id="boe-code-desc-head">Code Description</th></tr></thead><tbody id="boe-code-results"></tbody></table></div>
+    <div class="table-wrap"><table class="table table--grid port-code-table"><thead><tr><th>No.</th><th id="boe-code-code-head">Code</th><th id="boe-code-name-head">Code Name</th><th id="boe-code-desc-head">Code Description</th></tr></thead><tbody id="boe-code-results"></tbody></table></div>
     <div class="dialog-footer" id="boe-code-pagination"></div>
   </div></dialog>
   <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
   <script>
     window.boePortSearchUrl = "{% url 'application-port-code-search' %}";
     window.boeOfficeSearchUrl = "{% url 'application-customs-office-search' %}";
+    window.boeAreaSearchUrl = "{% url 'customs-area-code-search' 'area' %}";
+    window.boeLocationSearchUrl = "{% url 'customs-area-code-search' 'location' %}";
   </script>
-  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-2" defer></script>
+  <script src="{% static 'js/boe-container-codes.js' %}?v=20261211-1"></script>
+  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261211-3" defer></script>
   <script>
     (() => {
       const tabs = [...document.querySelectorAll(".boe-tab[data-boe-tab]")];
@@ -534,8 +537,8 @@
 
       // --- BL/AWB tab ---
       const containerRows = document.querySelector("#container-rows");
-      const packingOptions = ["PK", "PACKAGE", "PARCEL", "PACKET"];
-      const sizeOptions = ["20", "30", "35", "40", "45"];
+      const packingOptions = window.boePackingTypes || [];
+      const sizeOptions = window.boeContainerSizes || [];
       function addContainerRow(row = {}) {
         if (!containerRows) return;
         const tr = document.createElement("tr");
@@ -544,7 +547,12 @@
           el.className = "select " + (cls || "");
           el.style.width = "100%";
           el.append(new Option("-- Select One --", ""));
-          options.forEach((opt) => el.append(new Option(opt, opt)));
+          options.forEach((opt) => {
+            const [code, label] = Array.isArray(opt) ? opt : [opt, opt];
+            el.append(new Option(label, code));
+          });
+          // A value saved before these ICUMS lists stays selectable.
+          if (value && ![...el.options].some((o) => o.value === value)) el.append(new Option(value, value));
           el.value = value || "";
           return el;
         };

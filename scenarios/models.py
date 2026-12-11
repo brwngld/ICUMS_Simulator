@@ -841,6 +841,30 @@ class CustomsProcedureCode(models.Model):
         return f"{self.code} - {self.description}"
 
 
+class CustomsAreaCode(models.Model):
+    """A company code from ICUMS's Customs Area or Location of Goods list (the
+    BOE BL/AWB tab's "Company" search), read from Bernard's 2026-12-11 PDFs."""
+
+    class Kind(models.TextChoices):
+        AREA = "area", "Customs area"
+        LOCATION = "location", "Location of goods"
+
+    kind = models.CharField(max_length=10, choices=Kind.choices, db_index=True)
+    code = models.CharField(max_length=20, db_index=True)
+    name = models.CharField(max_length=200, db_index=True)
+    address = models.CharField(max_length=300, blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ("kind", "id")
+        constraints = [models.UniqueConstraint(fields=("kind", "code"), name="unique_customs_area_code_per_kind")]
+        verbose_name = "Customs area / goods location code"
+        verbose_name_plural = "Customs area / goods location codes"
+
+    def __str__(self):
+        return f"{self.code} {self.name}"
+
+
 class PortCode(models.Model):
     """Admin-maintained port/city code used by the transport lookup."""
 

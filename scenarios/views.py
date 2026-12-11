@@ -35,6 +35,7 @@ from . import simulator_session
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
 from .models import CUSTOMS_ZONES
 from .models import CustomsOfficeCode as CustomsOfficeCodeModel
+from .models import CustomsAreaCode
 from .models import (BillOfLading, CommercialDocument, ScenarioActionDefinition, ScenarioAttempt, ScenarioDocument,
                      ScenarioVersion, TrainingStakeholder, TrainingServiceProvider, UcrDeclaration, UcrDocumentAttachment,
                      allocate_ucr_number, purge_expired_ucr_drafts)
@@ -1625,6 +1626,22 @@ def application_customs_office_search(request):
         {"code": record.code, "name": record.name}
         for record in page.object_list
     ]
+    return JsonResponse({"results": results, "total": page.paginator.count, "page": page.number, "page_count": page.paginator.num_pages})
+
+
+def customs_area_code_search(request, kind):
+    """Search ICUMS's Customs Area or Location of Goods company list."""
+    if kind not in CustomsAreaCode.Kind.values:
+        raise Http404
+    code = request.GET.get("code", "").strip().upper()[:20]
+    name = request.GET.get("name", "").strip()[:200]
+    records = CustomsAreaCode.objects.filter(kind=kind, is_active=True)
+    if code:
+        records = records.filter(code__icontains=code)
+    if name:
+        records = records.filter(name__icontains=name)
+    page = Paginator(records, 10).get_page(request.GET.get("page", 1))
+    results = [{"code": r.code, "name": r.name, "address": r.address} for r in page.object_list]
     return JsonResponse({"results": results, "total": page.paginator.count, "page": page.number, "page_count": page.paginator.num_pages})
 
 

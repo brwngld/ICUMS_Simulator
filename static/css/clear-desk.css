@@ -664,8 +664,11 @@ img, svg { display: block; }
 .sim-shell .port-code-table :is(th, td) { font-size: var(--fs-13); overflow-wrap: anywhere; }
 .sim-shell .port-code-table th:nth-child(1) { width: 48px; text-align: center; }
 .sim-shell .port-code-table td:nth-child(1) { text-align: center; }
-.sim-shell .port-code-table th:nth-child(2) { width: 96px; }
-.sim-shell .port-code-table th:nth-child(4) { width: 170px; }
+.sim-shell .port-code-table th:nth-child(2) { width: 120px; }
+.sim-shell .port-code-table th:nth-child(4) { width: 34%; }
+.sim-shell .port-code-table td:nth-child(2) { overflow-wrap: normal; white-space: nowrap; }
+/* Code searches are wide, so names and addresses fit on one line where they can (2026-12-11). */
+.sim-shell dialog.dialog:has(.port-code-table), .sim-shell #app-customs-dialog, .sim-shell #ucr-country-dialog { width: min(1100px, calc(100% - 34px)); max-width: none; }
 /* The application and BOE forms keep their List / Save / Submit row clear of
    the last section (2026-12-11). */
 .sim-shell .cargo-content > .btn-row { margin-top: 16px; }

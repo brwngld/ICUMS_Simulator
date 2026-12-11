@@ -23,6 +23,8 @@
     port: { title: "Common Code", description: "Location Name Code", url: () => window.boePortSearchUrl },
     office: { title: "Customs Office", description: "", url: () => window.boeOfficeSearchUrl },
     country: { title: "Common Code", description: "Country Code", url: null },
+    area: { title: "Company", company: true, url: () => window.boeAreaSearchUrl },
+    location: { title: "Company", company: true, url: () => window.boeLocationSearchUrl },
   };
 
   function message(text) {
@@ -53,7 +55,8 @@
       row.tabIndex = 0;
       const shown = kind === "port" && item.country_name ? `${item.name} - ${item.country_name}` : item.name;
       const cells = [String(offset + index + 1), item.code, shown];
-      if (description) cells.push(description);
+      if (sources[kind].company) cells.push(item.address || "");
+      else if (description) cells.push(description);
       cells.forEach((value) => {
         const cell = document.createElement("td");
         cell.textContent = value;
@@ -98,8 +101,14 @@
       name: document.getElementById(button.dataset.nameField),
     };
     if (!target.code || !target.name) return;
+    const company = Boolean(sources[kind].company);
     title.textContent = sources[kind].title;
-    descHead.hidden = !sources[kind].description;
+    dialog.querySelector("#boe-code-code-head").textContent = company ? "Company Code" : "Code";
+    dialog.querySelector("#boe-code-name-head").textContent = company ? "Company Name" : "Code Name";
+    descHead.textContent = company ? "Company Address" : "Code Description";
+    descHead.hidden = !company && !sources[kind].description;
+    dialog.querySelector('label[for="boe-code-filter-code"]').textContent = company ? "Company Code" : "Code";
+    dialog.querySelector('label[for="boe-code-filter-name"]').textContent = company ? "Company Name" : "Code Name";
     codeFilter.value = target.code.value.trim();
     nameFilter.value = "";
     page = 1;
@@ -125,6 +134,10 @@
     const nameField = document.getElementById(button.dataset.nameField);
     if (!codeField || !nameField || codeField.readOnly) return;
     codeField.addEventListener("input", () => { nameField.value = ""; });
+    // A saved code whose name isn't stored (e.g. Customs Area) shows its name on load.
+    if (codeField.value.trim() && !nameField.value.trim()) {
+      resolve(button.dataset.boeLookup, codeField.value.trim().toUpperCase()).then((name) => { if (!nameField.value) nameField.value = name; });
+    }
     codeField.addEventListener("change", async () => {
       const code = codeField.value.trim().toUpperCase();
       codeField.value = code;
