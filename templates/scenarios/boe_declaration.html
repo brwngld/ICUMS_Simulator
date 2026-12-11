@@ -95,9 +95,9 @@
           </div>
           {% if is_draft %}
           <div class="btn-row">
-            <a class="btn btn--secondary" href="{% url 'clearance-workspace' %}">⏮ Back</a>
-            <button class="btn btn--secondary" id="save-general-draft" type="button">💾 Save as Draft</button>
-            <button class="btn btn--secondary" id="go-next-tab" type="button">⏭ Next</button>
+            <a class="btn btn--secondary" href="{% url 'clearance-workspace' %}">Back</a>
+            <button class="btn btn--secondary" id="save-general-draft" type="button">Save as Draft</button>
+            <button class="btn btn--secondary" id="go-next-tab" type="button">Next</button>
           </div>
           {% endif %}
         </section>
@@ -144,9 +144,9 @@
             <div class="table-wrap"><table class="table table--grid boe-container-table"><thead><tr><th>No.</th><th>Packing Type</th><th>Container No. / Chassis No.</th><th>Container Size</th><th>Seal No.</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" id="container-add" type="button">Add</button>{% endif %}</th></tr></thead><tbody id="container-rows"></tbody></table></div></div>
           {% if is_draft %}
           <div class="btn-row">
-            <a class="btn btn--secondary" href="{% url 'clearance-workspace' %}"><svg class="icon icon--sm"><use href="#i-chevleft"></use></svg>Back</a>
-            <button class="btn btn--secondary" id="save-bl-draft" type="button"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Save as Draft</button>
-            <button class="btn btn--secondary" id="go-invoice" type="button">Next<svg class="icon icon--sm"><use href="#i-chevright"></use></svg></button>
+            <a class="btn btn--secondary" href="{% url 'clearance-workspace' %}">Back</a>
+            <button class="btn btn--secondary" id="save-bl-draft" type="button">Save as Draft</button>
+            <button class="btn btn--secondary" id="go-invoice" type="button">Next</button>
           </div>
           {% endif %}
         </section>
@@ -176,9 +176,9 @@
             </div>
           </div>
           <div class="btn-row">
-            <button class="btn btn--secondary" id="inv-back" type="button">⏮ Back</button>
-            {% if is_draft %}<button class="btn btn--secondary" id="save-invoice-draft" type="button">💾 Save as Draft</button>{% endif %}
-            <button class="btn btn--secondary" id="go-documents" type="button">⏭ Next</button>
+            <button class="btn btn--secondary" id="inv-back" type="button">Back</button>
+            {% if is_draft %}<button class="btn btn--secondary" id="save-invoice-draft" type="button">Save as Draft</button>{% endif %}
+            <button class="btn btn--secondary" id="go-documents" type="button">Next</button>
           </div>
         </section>
 
@@ -201,9 +201,9 @@
             </tbody></table></div>
           </div>
           <div class="btn-row">
-            <button class="btn btn--secondary" id="doc-back-invoice" type="button">⏮ Back</button>
-            {% if is_draft %}<button class="btn btn--secondary" id="save-documents-draft" type="button">💾 Save as Draft</button>{% endif %}
-            <button class="btn btn--secondary" id="go-item" type="button">⏭ Next</button>
+            <button class="btn btn--secondary" id="doc-back-invoice" type="button">Back</button>
+            {% if is_draft %}<button class="btn btn--secondary" id="save-documents-draft" type="button">Save as Draft</button>{% endif %}
+            <button class="btn btn--secondary" id="go-item" type="button">Next</button>
           </div>
         </section>
 
@@ -258,8 +258,8 @@
               </tr>{% endif %}
             </tbody></table></div>
             <div class="btn-row">
-              <button class="btn btn--secondary" id="item-back-documents" type="button">⏮ Back</button>
-              <button class="btn btn--secondary" id="go-summary" type="button">⏭ Next</button>
+              <button class="btn btn--secondary" id="item-back-documents" type="button">Back</button>
+              <button class="btn btn--secondary" id="go-summary" type="button">Next</button>
             </div>
           </div>
 
@@ -322,8 +322,8 @@
                   {% endfor %}
                 </tbody></table></div></div>
               <div class="btn-row">
-                <button class="btn btn--secondary" type="button" data-item-action="back-to-list">⏮ Back to Item List</button>
-                <button class="btn btn--secondary" type="button" data-item-action="save-item" data-index="{{ detail.index }}">💾 Save Item</button>
+                <button class="btn btn--secondary" type="button" data-item-action="back-to-list">Back to Item List</button>
+                <button class="btn btn--secondary" type="button" data-item-action="save-item" data-index="{{ detail.index }}">Save Item</button>
               </div>
             </div>
             <div data-item-subpanel="annexed" hidden>
@@ -343,8 +343,8 @@
                   {% endfor %}
                 </tbody></table></div></div>
               <div class="btn-row">
-                <button class="btn btn--secondary" type="button" data-item-action="back-to-list">⏮ Back to Item List</button>
-                <button class="btn btn--secondary" type="button" data-item-action="save-annexed" data-index="{{ detail.index }}">💾 Save Annexed Docs</button>
+                <button class="btn btn--secondary" type="button" data-item-action="back-to-list">Back to Item List</button>
+                <button class="btn btn--secondary" type="button" data-item-action="save-annexed" data-index="{{ detail.index }}">Save Annexed Docs</button>
               </div>
             </div>
           </div>

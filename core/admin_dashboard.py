@@ -848,7 +848,9 @@ def _simulator_navigation(request):
         ]),
     ]
     clearance = [
+        # One Declaration section with five groups, as ICUMS does.
         section("Declaration", [
+          group("Register Declaration", [
             leaf("Create BOE Declaration", reverse("clearance-workspace"), "add"),
             leaf("Search BOE Declaration", reverse("search-boe-declaration"), "search"),
             leaf("Create Simple Amendment", reverse("create-simple-amendment"), "add"),
@@ -871,13 +873,17 @@ def _simulator_navigation(request):
             leaf("Request to allow for Importer Name matching", clearance_ref("request-to-allow-for-importer-name-matching"), "pending"),
             leaf("BOE Annexed Document Registration", clearance_ref("boe-annexed-document-registration")),
             leaf("Request UCL Check Skip before Manifest Matching", clearance_ref("request-ucl-check-skip-before-manifest-matching"), "pending"),
+          ]),
+          # Not in ICUMS's Register Declaration list; kept here until the
+          # Post Declaration list is known.
+          group("Post Declaration", [
             leaf("Transit Conversion Request", clearance_ref("transit-conversion-request"), "swap_horiz"),
             leaf("Exception Request for Chassis No. Restriction", clearance_ref("exception-request-for-chassis-no-restriction"), "pending"),
             leaf("Request to use PMD CL Plan", clearance_ref("request-to-use-pmd-cl-plan"), "pending"),
             leaf("Request to allow Post Entry after BOE Exited", clearance_ref("request-to-allow-post-entry-after-boe-exited"), "pending"),
             leaf("Bill Auto regeneration Stop List", clearance_ref("bill-auto-regeneration-stop-list"), "block"),
-        ]),
-        section("Declaration Report", [
+          ]),
+          group("Declaration Report", [
             leaf("List of Declaration per Importer", clearance_ref("list-of-declaration-per-importer")),
             leaf("List of Declaration per Exporter", clearance_ref("list-of-declaration-per-exporter")),
             leaf("Warehouse BOE Report", clearance_ref("warehouse-boe-report")),
@@ -886,13 +892,13 @@ def _simulator_navigation(request):
             leaf("Stock Balance (Ex)Warehouse Report", clearance_ref("stock-balance-ex-warehouse-report")),
             leaf("List of non-exited BOE", clearance_ref("list-of-non-exited-boe")),
             leaf("BOE Items Report", clearance_ref("boe-items-report")),
-        ]),
-        section("Additional Information", [
+          ]),
+          group("Additional Information", [
             leaf("Declaration Notice", clearance_ref("declaration-notice"), "info"),
             leaf("Declaration Tracking", clearance_ref("declaration-tracking"), "search"),
             leaf("Find User ID of Job No", clearance_ref("find-user-id-of-job-no"), "search"),
-        ]),
-        section("Petroleum Management", [
+          ]),
+          group("Petroleum Management", [
             leaf("Petroleum Lifting Summary", clearance_ref("petroleum-lifting-summary")),
             leaf("Petroleum Unpaid Order", clearance_ref("petroleum-unpaid-order")),
             leaf("Petroleum Depot Transfer", clearance_ref("petroleum-depot-transfer-list"), "swap_horiz"),
@@ -901,6 +907,7 @@ def _simulator_navigation(request):
             leaf("Petroleum Stock BOE Non-Reflection List", clearance_ref("petroleum-stock-boe-non-reflection-list")),
             leaf("Petroleum Stock Transfer Non-Reflection List", clearance_ref("petroleum-stock-transfer-non-reflection-list")),
             leaf("Petroleum Stock Order Non-Reflection List", clearance_ref("petroleum-stock-order-non-reflection-list")),
+          ]),
         ]),
     ]
     single_window = [
