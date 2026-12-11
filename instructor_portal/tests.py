@@ -110,7 +110,7 @@ class CourseBuilderTests(TestCase):
     def test_instructor_dashboard_exposes_the_two_authoring_paths(self):
         response = self.client.get(reverse("instructor-dashboard"))
         self.assertContains(response, "Theory builder")
-        self.assertContains(response, "Practical / Theory builder")
+        self.assertContains(response, "Theory &amp; Practical builder")
 
     def test_admin_without_student_enrolment_does_not_get_student_theory_link(self):
         self.user.is_staff = True
@@ -120,14 +120,11 @@ class CourseBuilderTests(TestCase):
         response = self.client.get(reverse("roadmap"))
         self.assertRedirects(response, f'{reverse("course-builder")}?path=theory')
 
-    def test_complete_course_can_be_published_from_review(self):
+    def test_complete_course_can_be_published_from_the_course_page(self):
         self.test_lesson_is_created_as_a_draft_and_then_built_in_the_editor()
         version = ProgrammeVersion.objects.get(programme__name="Trade Theory")
         module = version.modules.get()
-        self.client.post(
-            reverse("final-exam-create", args=[version.pk]),
-            {"title": "Trade Theory final examination", "pass_percentage": "70", "maximum_attempts": "3"},
-        )
+        # A new course comes with its final exam (2026-12-11); it needs questions.
         final_exam = Assessment.objects.get(programme_version=version, assessment_type=Assessment.Type.FINAL_THEORY)
         self.client.post(
             reverse("assessment-question-add", args=[final_exam.pk]),
@@ -142,8 +139,9 @@ class CourseBuilderTests(TestCase):
                 "correct_position": "1",
             },
         )
-        response = self.client.get(reverse("course-review", args=[version.pk]))
-        self.assertContains(response, "Ready to publish")
+        # The Review page is retired: the course page publishes from a dialog.
+        response = self.client.get(reverse("course-builder-detail", args=[version.pk]))
+        self.assertContains(response, 'id="publish-dialog"')
         response = self.client.post(reverse("course-publish", args=[version.pk]))
         self.assertRedirects(response, reverse("instructor-dashboard"))
         version.refresh_from_db()
