@@ -981,6 +981,13 @@ body.hyb-resizing iframe { pointer-events: none; }
   .lad-panel__foot { display: flex; justify-content: flex-end; gap: 8px; padding: 14px 20px; border-top: 1px solid var(--line); }
   .lad-auto { margin: 0; font-size: var(--fs-12); color: var(--subtle); }
   .lad-panel__body .helptext { order: 1; margin-top: -2px; font-size: var(--fs-12); color: var(--subtle); }  /* under its field, as in the mock-up */
+  dialog.lad-publish { width: min(520px, calc(100vw - 24px)); }
+  .lad-publish .dialog__card { gap: 16px; padding: 22px; }
+  .lad-publish p { margin: 0; }
+  .lad-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .lad-list li { display: flex; align-items: flex-start; gap: 10px; font-size: var(--fs-14); }
+  .lad-list .tp-check { width: 20px; height: 20px; flex: none; }
+  .lad-list__hidden { color: var(--muted); }
   .lad-panel__more { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-12); background: var(--surface); color: var(--ink); text-decoration: none; }
   .lad-panel__more:hover { border-color: var(--primary-200); background: var(--primary-50); }
   .lad-panel__more:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

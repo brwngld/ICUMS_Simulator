@@ -255,11 +255,11 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
     assert [lesson.title for lesson in module_one.lessons.order_by("order")] == ["Lesson One (edited)", "Lesson One B"]
 
     # ---- 13-14 (early pass): review identifies the missing assessments and blocks publish
-    review = client.get(reverse("course-review", args=[version.pk])).content.decode()
-    assert "Not ready to publish" in review
+    review = client.get(reverse("course-builder-detail", args=[version.pk])).content.decode()
+    assert "Finish the parts below first" in review
     # A module and the course come with their assessments; they still need questions.
     assert "The module assessment for “Module One” must include at least one question." in review
-    assert "The final theory examination must include at least one question." in review
+    assert "No questions yet" in review  # the final exam
     client.post(reverse("course-publish", args=[version.pk]))
     version.refresh_from_db()
     assert version.status == ProgrammeVersion.Status.DRAFT  # blocked publish stays draft
@@ -298,8 +298,8 @@ def test_complete_authoring_publish_and_progression_workflow(client, instructor,
         assert "PREVIEW" in preview.content.decode()
 
     # ---- 13-14 (final pass): review is now satisfied ------------------------------
-    review = client.get(reverse("course-review", args=[version.pk])).content.decode()
-    assert "Ready to publish" in review
+    review = client.get(reverse("course-builder-detail", args=[version.pk])).content.decode()
+    assert 'id="publish-dialog"' in review
 
     # ---- 15. publish through the real endpoint ------------------------------------
     response = client.post(reverse("course-publish", args=[version.pk]))

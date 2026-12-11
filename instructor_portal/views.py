@@ -315,14 +315,7 @@ def course_create(request):
     version = ProgrammeVersion.objects.create(programme=programme, version=1, status="draft")
     ensure_levels(version)
     # The final exam is made with the course; the instructor adds its questions.
-    Assessment.objects.create(
-        programme_version=version,
-        title=f"{programme.name} final exam",
-        assessment_type=Assessment.Type.FINAL_THEORY,
-        pass_percentage=70,
-        maximum_attempts=3,
-        time_limit_minutes=60,
-    )
+    _ensure_final_exam(version)
     messages.success(request, "Draft course created. Add its first module next.")
     return redirect("course-builder-detail", version_id=version.pk)
 
@@ -376,6 +369,45 @@ def course_delete(request, version_id):
     return redirect(f'{reverse("course-builder")}?path=theory')
 
 
+def _ensure_final_exam(version):
+    """Every theory course has its final exam, made for it (course builder
+    plan, 2026-12-11): 70% to pass, 3 attempts, 60 minutes. The instructor
+    adds the questions. Courses made before the plan get theirs on first open."""
+    existing = version.assessments.filter(assessment_type=Assessment.Type.FINAL_THEORY).first()
+    if existing is not None:
+        return existing
+    return Assessment.objects.create(
+        programme_version=version,
+        title=f"{version.programme.name} final exam",
+        assessment_type=Assessment.Type.FINAL_THEORY,
+        pass_percentage=70,
+        maximum_attempts=3,
+        time_limit_minutes=60,
+    )
+
+
+def _publish_summary(version, outline):
+    """What the publish dialog lists (approved mock-up, 2026-12-11): what goes
+    live, what stays hidden, and who moves onto this version."""
+    publishable = _publishable_modules(version)
+    final = version.assessments.filter(assessment_type=Assessment.Type.FINAL_THEORY).first()
+    earlier = version.programme.versions.filter(status=ProgrammeVersion.Status.PUBLISHED).exclude(pk=version.pk)
+    held_back = [module for module in version.modules.order_by("order") if module not in publishable]
+    return {
+        "modules": len(publishable),
+        "lessons": sum(len(lessons) for lessons in publishable.values()),
+        "assessments": sum(1 for module in publishable if any(
+            item.assessment_type == Assessment.Type.MODULE for item in module.assessments.all()
+        )),
+        "final_questions": final.items.count() if final else 0,
+        "levels": [rung["label"] for rung in outline["ladder"] if rung["modules"]],
+        "empty_levels": [rung["label"] for rung in outline["ladder"] if not rung["modules"]],
+        "held_back": held_back,
+        "is_update": earlier.exists(),
+        "learners_moving": Enrolment.objects.filter(programme_version__in=earlier).count(),
+    }
+
+
 @login_required
 def course_builder_detail(request, version_id):
     """The theory course page: modules grouped by the course's levels (2026-12-11)."""
@@ -388,6 +420,8 @@ def course_builder_detail(request, version_id):
         status=ProgrammeVersion.Status.DRAFT,
     )
     ensure_levels(version)  # older courses get a row for each level they offer
+    _ensure_final_exam(version)
+    outline = build_outline(version)
     # The side panels (approved 2026-12-11) reuse the editors' forms.
     course_page_form = CourseEditForm(label_suffix="", auto_id="course-page-%s", initial={
         "name": version.programme.name,
@@ -403,7 +437,8 @@ def course_builder_detail(request, version_id):
         "instructor_portal/course_builder_detail.html",
         {
             "version": version,
-            "outline": build_outline(version),
+            "outline": outline,
+            "publish": _publish_summary(version, outline) if outline["can_publish"] else None,
             "learners": version.enrolments.count(),
             "module_form": ModuleCreateForm(version, label_suffix=""),
             "edit_module_form": ModuleCreateForm(version, label_suffix="", auto_id="edit-module-%s"),
@@ -621,29 +656,13 @@ def _course_issues(version):
 
 @login_required
 def course_review(request, version_id):
+    """Retired (2026-12-11): publishing happens in a dialog on the course page,
+    which also lists anything unfinished. Old links land there."""
     _require_instructor(request.user)
-    version = get_object_or_404(
-        ProgrammeVersion.objects.select_related("programme").prefetch_related(
-            "modules__lessons__blocks",
-            "modules__lessons__knowledge_checks__question_version__options",
-            "modules__guided_practicals__scenario",
-            "modules__guided_practicals__states",
-            "modules__guided_practicals__action_definitions",
-            "modules__assessments__items__question_version",
-            "assessments__items__question_version",
-        ),
-        pk=version_id,
-        status="draft",
-    )
-    publishable = _publishable_modules(version)
-    return render_student_page(request, "instructor_portal/course_review.html", {
-        "version": version,
-        "final_exam": version.assessments.filter(assessment_type=Assessment.Type.FINAL_THEORY).first(),
-        "issues": _course_issues(version),
-        "publishable_modules": publishable,
-        "pending_modules": [(module, _module_issues(module)) for module in version.modules.all() if module not in publishable],
-        "publish_blockers": _publish_blockers(version, publishable),
-    })
+    version = get_object_or_404(ProgrammeVersion, pk=version_id)
+    if version.status != ProgrammeVersion.Status.DRAFT:
+        return redirect("course-view-published", version_id=version.pk)
+    return redirect("course-builder-detail", version_id=version.pk)
 
 
 def _publish_blockers(version, publishable=None):
@@ -668,12 +687,12 @@ def course_publish(request, version_id):
     _require_instructor(request.user)
     version = get_object_or_404(ProgrammeVersion, pk=version_id, status="draft")
     if request.method != "POST":
-        return redirect("course-review", version_id=version.pk)
+        return redirect("course-builder-detail", version_id=version.pk)
     publishable = _publishable_modules(version)
     blockers = _publish_blockers(version, publishable)
     if blockers:
         messages.error(request, blockers[0] if len(blockers) == 1 else "The course still has items to resolve before publishing.")
-        return redirect("course-review", version_id=version.pk)
+        return redirect("course-builder-detail", version_id=version.pk)
     ready_modules = list(publishable)
     ready_lessons = [lesson for lessons in publishable.values() for lesson in lessons]
     Module.objects.filter(pk__in=[module.pk for module in ready_modules]).update(is_published=True)

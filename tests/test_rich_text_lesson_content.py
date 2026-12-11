@@ -203,8 +203,8 @@ def test_an_empty_section_is_saved_but_blocks_publishing(client, draft_lesson):
     draft_lesson["block"].refresh_from_db()
     assert draft_lesson["block"].body == "<p></p>"
 
-    review = client.get(reverse("course-review", args=[draft_lesson["version"].pk])).content.decode()
-    assert "Not ready to publish" in review
+    review = client.get(reverse("course-builder-detail", args=[draft_lesson["version"].pk])).content.decode()
+    assert "Finish the parts below first" in review
     assert "Add teaching content to" in review
 
 
@@ -221,7 +221,7 @@ def test_a_written_section_clears_the_teaching_content_blocker(client, draft_les
         order=1,
     )
     client.force_login(draft_lesson["instructor"])
-    review = client.get(reverse("course-review", args=[draft_lesson["version"].pk])).content.decode()
+    review = client.get(reverse("course-builder-detail", args=[draft_lesson["version"].pk])).content.decode()
     assert "Add teaching content to" not in review
 
 

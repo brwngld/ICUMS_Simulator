@@ -76,13 +76,15 @@ def test_module_student_view_links_to_the_read_only_lesson_and_assessment(client
 @pytest.mark.django_db
 def test_review_page_links_to_every_student_view(client, instructor, draft):
     client.force_login(instructor)
-    response = client.get(reverse("course-review", args=[draft["version"].pk]))
+    # The course page (the Review page retired 2026-12-11) links the course,
+    # module and final-exam student views; the module view links its lessons.
+    response = client.get(reverse("course-builder-detail", args=[draft["version"].pk]))
     assert response.status_code == 200
     html = response.content.decode()
     assert reverse("course-preview", args=[draft["version"].pk]) in html
     assert reverse("module-preview", args=[draft["module"].pk]) in html
-    assert reverse("lesson-preview", args=[draft["lesson"].pk]) in html
-    assert reverse("assessment-preview", args=[draft["exam"].pk]) in html
+    module_view = client.get(reverse("module-preview", args=[draft["module"].pk])).content.decode()
+    assert reverse("lesson-preview", args=[draft["lesson"].pk]) in module_view
 
 
 @pytest.mark.django_db

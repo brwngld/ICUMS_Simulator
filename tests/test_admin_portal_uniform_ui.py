@@ -67,21 +67,25 @@ def test_course_review_links_to_the_student_view_of_each_lesson(client):
     )
     AssessmentItem.objects.create(assessment=final_exam, question_version=question_version, order=1)
 
+    from instructor_portal.levels import ensure_levels
+
+    ensure_levels(version)
+    version.modules.update(course=version.courses.order_by("order").first())
     client.force_login(instructor)
-    response = client.get(reverse("course-review", args=(version.pk,)))
+    # The Review page is retired (2026-12-11): old links land on the course
+    # page, which links the student views and publishes in a dialog.
+    assert client.get(reverse("course-review", args=(version.pk,))).url == reverse("course-builder-detail", args=(version.pk,))
+    response = client.get(reverse("course-builder-detail", args=(version.pk,)))
     assert response.status_code == 200
     content = response.content.decode()
-    # Shared-CSS contract and view-mode indication.
     assert SHARED_CSS in content
     assert "cd-page-body" in content
-    assert ">View mode<" in content
-    # The review page hands the read-only content review to the student view,
-    # so every lesson is reachable there in the learner presentation.
-    assert reverse("lesson-preview", args=(lesson.pk,)) in content
     assert reverse("course-preview", args=(version.pk,)) in content
     assert reverse("module-preview", args=(module.pk,)) in content
-    # With no outstanding issues nothing is disabled.
-    assert "disabled" not in content
+    assert reverse("assessment-preview", args=(final_exam.pk,)) in content
+    assert reverse("lesson-preview", args=(lesson.pk,)) in client.get(reverse("module-preview", args=(module.pk,))).content.decode()
+    # With no outstanding issues the publish dialog is offered.
+    assert 'data-open-dialog="publish-dialog"' in content and "Finish the parts below first" not in content
 
 
 @pytest.mark.django_db
@@ -89,14 +93,13 @@ def test_course_review_blocks_publish_while_issues_outstanding(client):
     instructor = make_instructor("blocking-review-instructor")
     version = make_draft_course(module_count=0)
     client.force_login(instructor)
-    response = client.get(reverse("course-review", args=(version.pk,)))
+    response = client.get(reverse("course-builder-detail", args=(version.pk,)))
     assert response.status_code == 200
     content = response.content.decode()
     assert SHARED_CSS in content
-    assert ">View mode<" in content
-    assert "Not ready to publish" in content
-    # Only the publish button is disabled; no controls are greyed by restyle.
-    assert "disabled>Publish course</button>" in content
+    # The publish button is disabled and there is no publish dialog.
+    assert "Finish the parts below first" in content
+    assert 'id="publish-dialog"' not in content
 
 
 @pytest.mark.django_db

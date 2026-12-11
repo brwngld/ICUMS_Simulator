@@ -285,9 +285,9 @@ def _next_step(version, course_rows, loose, rows, modules, final_row):
     if not final_row["ready"]:
         return {"text": "Finish the final exam", "label": "Open the final exam", "href": final_row["href"]}
     return {
-        "text": "Everything is ready. Review the course, then publish it",
-        "label": "Review and publish",
-        "href": reverse("course-review", args=[version.pk]),
+        "text": "Everything is ready to publish",
+        "label": "Publish",
+        "dialog": "publish-dialog",
         "publish": True,
     }
 

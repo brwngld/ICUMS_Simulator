@@ -136,7 +136,12 @@ def test_review_page_shows_what_publishes_and_what_waits(client, db):
     _finished_lesson(course["unfinished"], "waiting", with_check=False)
     client.force_login(_instructor("review-instructor"))
 
-    page = client.get(reverse("course-review", args=[course["version"].pk])).content.decode()
-    assert "Publishes now" in page
-    assert "Stays in draft" in page
-    assert "Ready to publish" in page
+    from instructor_portal.levels import ensure_levels
+
+    ensure_levels(course["version"])
+    course["version"].modules.update(course=course["version"].courses.order_by("order").first())
+    page = client.get(reverse("course-builder-detail", args=[course["version"].pk])).content.decode()
+    # The publish dialog (2026-12-11) says what goes live and what stays hidden.
+    assert 'id="publish-dialog"' in page
+    assert "1 module, 1 lesson, all finished" in page
+    assert f"1 unfinished module stays hidden: {course['unfinished'].title}" in page

@@ -60,9 +60,13 @@ def test_course_page_groups_by_level_and_ticks_finished_work(client, draft):
     assert row["complete"] is True
     # Everything in the module is ready; only the final exam is left.
     assert outline["done"] == outline["parts"] - 1
-    assert outline["next"]["text"] == "Add the final exam"
+    # A course made before the plan gets its final exam on first open
+    # (2026-12-11); it needs its questions.
+    assert outline["next"]["text"] == "Finish the final exam"
+    final = version.assessments.get(assessment_type="final_theory")
+    assert (final.pass_percentage, final.maximum_attempts, final.time_limit_minutes) == (70, 3, 60)
     assert "No questions yet" in html
-    assert reverse("final-exam-create", args=[version.pk]) in html
+    assert reverse("assessment-edit", args=[final.pk]) in html
     assert "Finish the parts below first" in html
 
 
@@ -98,7 +102,9 @@ def test_finished_course_offers_review_and_publish(client, draft):
     assert outline["done"] == outline["parts"]
     assert outline["next"]["publish"] is True
     assert outline["can_publish"] is True
-    assert reverse("course-review", args=[version.pk]) in response.content.decode()
+    html = response.content.decode()
+    assert outline["next"]["dialog"] == "publish-dialog"
+    assert 'id="publish-dialog"' in html and "Publish course" in html
 
 
 def test_removing_a_lesson_from_the_course_page_returns_there(client, draft):

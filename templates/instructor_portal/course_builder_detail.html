@@ -30,7 +30,7 @@ instructor_portal/theory_outline.py.
       <button class="btn btn--secondary" type="button" data-open-dialog="course-panel">Course page for learners</button>
       <a class="btn btn--secondary" href="{% url 'course-preview' version.pk %}">Student view</a>
       {% if outline.can_publish %}
-        <a class="btn btn--primary" href="{% url 'course-review' version.pk %}">Publish</a>
+        <button class="btn btn--primary" type="button" data-open-dialog="publish-dialog">{% if publish.is_update %}Publish changes{% else %}Publish{% endif %}</button>
       {% else %}
         <button class="btn btn--primary" type="button" disabled title="{{ outline.blockers|first }}">Finish the parts below first</button>
       {% endif %}
@@ -111,6 +111,7 @@ instructor_portal/theory_outline.py.
         </span>
         {% if outline.final.exam and outline.final.ready %}
           <span class="tp-check tp-check--done" title="Ready"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg><span class="sr-only">Ready</span></span>
+          <a class="btn btn--quiet" href="{% url 'assessment-preview' outline.final.exam.pk %}">Student view</a>
           <a class="btn btn--quiet" href="{{ outline.final.href }}">Open</a>
         {% elif outline.final.exam %}
           <a class="btn btn--secondary" href="{{ outline.final.href }}">+ Add questions</a>
@@ -125,6 +126,29 @@ instructor_portal/theory_outline.py.
     <div class="tb-level-head"><h2>Not in a level yet</h2></div>
     <p class="small muted">Learners meet a module only through its level. Open a module and choose its level.</p>
     {% for row in outline.loose_modules %}{% include "instructor_portal/_theory_module.html" %}{% endfor %}
+  {% endif %}
+
+  {% if publish %}
+  {# Publish dialog (approved mock-up, 2026-12-11) #}
+  <dialog id="publish-dialog" class="dialog tp-dialog lad-publish" aria-labelledby="publish-dialog-title">
+    <form method="post" action="{% url 'course-publish' version.pk %}" class="dialog__card">
+      {% csrf_token %}
+      <div class="dialog__head"><h2 class="h2" id="publish-dialog-title">{% if publish.is_update %}Publish changes to {{ version.programme.name }}?{% else %}Publish {{ version.programme.name }}?{% endif %}</h2><button class="icon-btn" type="button" data-close-dialog aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+      <ul class="lad-list">
+        <li><span class="tp-check tp-check--done"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>{{ publish.modules }} module{{ publish.modules|pluralize }}, {{ publish.lessons }} lesson{{ publish.lessons|pluralize }}, all finished</li>
+        <li><span class="tp-check tp-check--done"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>{{ publish.assessments }} module assessment{{ publish.assessments|pluralize }}, each with questions</li>
+        <li><span class="tp-check tp-check--done"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>The final exam, with {{ publish.final_questions }} question{{ publish.final_questions|pluralize }}</li>
+        {% if publish.levels %}<li><span class="tp-check tp-check--done"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>Levels learners will see: {{ publish.levels|join:", " }}</li>{% endif %}
+        {% if publish.held_back %}<li class="lad-list__hidden"><span class="tp-check" aria-hidden="true"></span>{{ publish.held_back|length }} unfinished module{{ publish.held_back|length|pluralize }} stay{{ publish.held_back|length|pluralize:"s," }} hidden: {% for module in publish.held_back %}{{ module.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+        {% if publish.empty_levels %}<li class="lad-list__hidden"><span class="tp-check" aria-hidden="true"></span>{{ publish.empty_levels|join:", " }} {{ publish.empty_levels|length|pluralize:"has,have" }} no modules and stay{{ publish.empty_levels|length|pluralize:"s," }} hidden</li>{% endif %}
+      </ul>
+      {% if publish.is_update %}
+        <p class="small">{{ publish.learners_moving }} learner{{ publish.learners_moving|pluralize }} move{{ publish.learners_moving|pluralize:"s," }} onto this version and keep{{ publish.learners_moving|pluralize:"s," }} their progress.</p>
+      {% endif %}
+      <p class="small muted">Publishing locks this version. To change it later, start a new draft.</p>
+      <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-close-dialog>Cancel</button><button class="btn btn--primary" type="submit">{% if publish.is_update %}Publish changes{% else %}Publish course{% endif %}</button></div>
+    </form>
+  </dialog>
   {% endif %}
 
   {# Side panels (approved 2026-12-11, design/prototype/theory-ladder.html) #}

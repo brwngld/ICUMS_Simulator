@@ -11,7 +11,7 @@ button (details.course-module) and the resource search (data-resource-*).
 {% block content %}
 <div class="cd cd-page cd-course">
 <main class="cd-page-body">
-  <nav class="small" aria-label="Breadcrumb">{% if preview_mode %}<a class="cd-card-link" href="{% url 'course-review' version.pk %}">← Course review</a>{% elif course %}<a class="cd-card-link" href="{{ roadmap_url }}">← Learning roadmap</a>{% else %}<a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a>{% endif %}</nav>
+  <nav class="small" aria-label="Breadcrumb">{% if preview_mode %}<a class="cd-card-link" href="{% url 'course-builder-detail' version.pk %}">← Course page</a>{% elif course %}<a class="cd-card-link" href="{{ roadmap_url }}">← Learning roadmap</a>{% else %}<a class="cd-card-link" href="{% url 'dashboard' %}">← Home</a>{% endif %}</nav>
 {% if preview_mode %}<p class="form-status">Preview — this is how enrolled students will see the course. Nothing you do here is saved. <a href="{% url 'course-review' version.pk %}">Back to review →</a></p>{% endif %}
 
 <section class="card card--pad-lg hero" aria-labelledby="course-h">

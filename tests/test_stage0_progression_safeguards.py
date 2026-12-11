@@ -131,7 +131,7 @@ def test_review_page_lists_the_missing_assessment(client):
     instructor = _instructor(None)
     version, _module = _draft_course(module_assessment=False)
     client.force_login(instructor)
-    response = client.get(reverse("course-review", args=[version.pk]))
+    response = client.get(reverse("course-builder-detail", args=[version.pk]))
     html = response.content.decode()
     assert "Add a module assessment" in html
 

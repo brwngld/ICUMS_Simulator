@@ -168,3 +168,35 @@ def test_the_course_page_panel_saves_the_learner_details(client, db):
     assert (programme.name, programme.target_audience, programme.estimated_weeks, programme.difficulty) == (
         "Logistics Training", "New staff.", 6, "beginner",
     )
+
+
+def test_the_publish_dialog_names_what_goes_live_and_who_moves(client, db):
+    """The publish dialog replaces the Review page (2026-12-11)."""
+    from django.contrib.auth.models import Group
+
+    from accounts.models import User
+    from onboarding.models import Enrolment
+    from tests.test_course_hierarchy import _assessment, _final_exam
+
+    client.force_login(_instructor(db, "lvl-dialog"))
+    programme, live = _programme(db, "dialogcourse", status=ProgrammeVersion.Status.PUBLISHED)
+    learner = User.objects.create_user(username="dialog-learner", password="test-password")
+    learner.groups.add(Group.objects.get(name="Student"))
+    Enrolment.objects.create(student=learner, programme_version=live)
+    draft = ProgrammeVersion.objects.create(programme=programme, version=2, status=ProgrammeVersion.Status.DRAFT)
+    module = _module(draft, 1, _course(draft, 1, "beginner", published=False), published=False)
+    _assessment(draft, module, 1)
+    _final_exam(draft)
+
+    html = client.get(reverse("course-builder-detail", args=[draft.pk])).content.decode()
+    assert 'id="publish-dialog"' in html
+    assert "Publish changes to Dialogcourse Programme?" in html
+    assert "1 module, 1 lesson, all finished" in html
+    assert "1 learner moves onto this version and keeps their progress." in html
+    assert "Publishing locks this version." in html
+    assert client.get(reverse("course-review", args=[draft.pk])).url == reverse("course-builder-detail", args=[draft.pk])
+
+    client.post(reverse("course-publish", args=[draft.pk]))
+    draft.refresh_from_db()
+    assert draft.status == ProgrammeVersion.Status.PUBLISHED
+    assert Enrolment.objects.get(student=learner).programme_version == draft

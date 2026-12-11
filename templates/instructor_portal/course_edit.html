@@ -6,7 +6,7 @@
   <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'course-builder-detail' version.pk %}">← {{ version.programme.name }}</a></nav>
   <header class="cd-page-head">
     <div><p class="eyebrow eyebrow--brand">{{ version.programme.name }} · Version {{ version.version }}</p><h1 class="h1">Edit Course</h1><p class="muted">Configure the course name, description, learning outcomes and settings. Changes are saved per section.</p></div>
-    <div class="row row--wrap"><a class="btn btn--primary" href="{% url 'course-review' version.pk %}">Review course</a></div>
+    <div class="row row--wrap"><a class="btn btn--primary" href="{% url 'course-builder-detail' version.pk %}">Course page</a></div>
   </header>
   {% include "instructor_portal/_build_steps.html" %}
 
@@ -16,7 +16,7 @@
       <button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="overview" tabindex="-1"><span class="num-badge">2</span>Course overview</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-authoring-tab="settings" tabindex="-1"><span class="num-badge">3</span>Course settings</button>
       <a class="tab" href="{% url 'course-builder-detail' version.pk %}#modules"><span class="num-badge">4</span>Structure</a>
-      <a class="tab" href="{% url 'course-review' version.pk %}"><span class="num-badge">5</span>Review</a>
+      <a class="tab" href="{% url 'course-builder-detail' version.pk %}"><span class="num-badge">5</span>Publish</a>
     </nav>
   </section>
 
