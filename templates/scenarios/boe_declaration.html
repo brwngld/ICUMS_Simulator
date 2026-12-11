@@ -989,6 +989,7 @@
         const listView = document.querySelector("#item-list-view");
         if (listView) listView.hidden = key !== "list";
         itemPanel?.querySelectorAll("[data-item-detail]").forEach((node) => { node.hidden = node.dataset.itemDetail !== key; });
+        if (key !== "list") shareInvoiceCosts(key);
         itemPanel?.scrollIntoView({ block: "start" });
       };
       itemPanel?.querySelectorAll(".item-open").forEach((button) => button.addEventListener("click", () => showItemView(button.dataset.index)));
@@ -1031,8 +1032,36 @@
         }
         recalcCustomsValue(index);
       };
+      // Freight, Insurance and Other Costs come from the Invoice tab, shared by
+      // gross weight (the last item takes the rounding remainder, as the save
+      // does). Re-read on Tab so a change on the Invoice tab shows straight away.
+      const invoiceAmount = (id) => {
+        const parsed = parseFloat((document.getElementById(id)?.value || "").replace(/,/g, ""));
+        return Number.isNaN(parsed) ? 0 : parsed;
+      };
+      const shareInvoiceCosts = (index) => {
+        if (itemField(index, "manual-calc")?.checked) return;
+        const keys = [...(itemPanel?.querySelectorAll("[data-item-detail]") || [])].map((node) => node.dataset.itemDetail);
+        const weights = keys.map((key) => itemNumber(key, "gross-weight"));
+        const totalWeight = weights.reduce((acc, weight) => acc + weight, 0);
+        const position = keys.indexOf(String(index));
+        if (totalWeight <= 0 || position < 0) return;
+        const rate = invoiceAmount("inv-exchange-rate");
+        [["inv-freight-fcy", "freight"], ["inv-insurance-fcy", "insurance"], ["inv-other-fcy", "other-costs"]].forEach(([id, suffix]) => {
+          const amount = Math.round(invoiceAmount(id) * 100);
+          const shares = weights.map((weight) => Math.round(amount * weight / totalWeight));
+          shares[shares.length - 1] = amount - shares.slice(0, -1).reduce((acc, cents) => acc + cents, 0);
+          const share = shares[position] / 100;
+          setItemValue(index, suffix + "-fcy", share.toFixed(2));
+          setItemValue(index, suffix + "-ncy", (share * rate).toFixed(2));
+        });
+        recalcCustomsValue(index);
+      };
       itemPanel?.querySelectorAll("[data-item-detail]").forEach((node) => {
         const index = node.dataset.itemDetail;
+        ["unit-fob-fcy", "fob-fcy", "freight-fcy", "insurance-fcy", "other-costs-fcy", "gross-weight"].forEach((suffix) => {
+          itemField(index, suffix)?.addEventListener("change", () => shareInvoiceCosts(index));
+        });
         ["item-quantity", "unit-fob-fcy", "fob-fcy", "fob-ncy", "freight-fcy", "freight-ncy",
          "insurance-fcy", "insurance-ncy", "other-costs-fcy", "other-costs-ncy"].forEach((suffix) => {
           itemField(index, suffix)?.addEventListener("input", () => recalcItemAmounts(index));

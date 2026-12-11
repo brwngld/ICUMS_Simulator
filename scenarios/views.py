@@ -3231,8 +3231,40 @@ def _apply_boe_section(declaration, payload):
         if "declaration_form_type" in payload:
             form_type = str(payload.get("declaration_form_type", "G") or "G").strip().upper()[:1]
             data["declaration_form_type"] = form_type if form_type in ("G", "R") else "G"
+    if section in ("invoice", "item", "items_bulk"):
+        _boe_share_invoice_costs(data)
     declaration.form_data = data
     return section, None
+
+
+def _boe_share_invoice_costs(data):
+    """Share the Invoice tab's Freight, Insurance and Other Costs across the
+    items by gross weight: an item's share is its weight over the total
+    weight; the last item takes the rounding remainder so the items add up
+    to the invoice. Customs value is then the sum of the components."""
+    items = [item for item in (data.get("items") or []) if isinstance(item, dict)]
+    weights = [_boe_number(item.get("gross_weight")) or Decimal("0") for item in items]
+    total_weight = sum(weights, Decimal("0"))
+    if not items or total_weight <= 0:
+        return
+    rate = _boe_number(data.get("exchange_rate")) or Decimal("0")
+    cent = Decimal("0.01")
+    for key in ("freight", "insurance", "other_costs"):
+        amount = _boe_number(data.get(f"{key}_fcy"))
+        if amount is None:  # the Invoice tab has no amount yet: keep what the items have
+            continue
+        amount = amount.quantize(cent, rounding=ROUND_HALF_UP)
+        given = Decimal("0")
+        for position, (item, weight) in enumerate(zip(items, weights)):
+            share = amount - given if position == len(items) - 1 else (amount * weight / total_weight).quantize(cent, rounding=ROUND_HALF_UP)
+            given += share
+            item[f"{key}_fcy"] = str(share)
+            item[f"{key}_ncy"] = str((share * rate).quantize(cent, rounding=ROUND_HALF_UP))
+    for item in items:
+        for suffix in ("fcy", "ncy"):
+            total = sum((_boe_number(item.get(f"{key}_{suffix}")) or Decimal("0")
+                         for key in ("fob", "freight", "insurance", "other_costs")), Decimal("0"))
+            item[f"customs_value_{suffix}"] = str(total.quantize(cent, rounding=ROUND_HALF_UP))
 
 
 @simulator_access_required

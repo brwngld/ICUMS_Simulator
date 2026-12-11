@@ -596,3 +596,32 @@ def test_user_defined_documents_start_from_the_ucr_edocuments(client):
     ucr.save(update_fields=("documents",))
     page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
     assert 'class="input doc-user-reference" id="doc-user-ref-2"' not in page
+
+
+@pytest.mark.django_db
+def test_invoice_freight_and_insurance_are_shared_by_item_weight(client):
+    staff = User.objects.create_user(username="share-cost-user", email="share-cost-user@example.test", password="x", is_staff=True)
+    client.force_login(staff)
+    idf = _make_idf(staff, "KGHTESTUCR9900000116")
+    created = client.post(reverse("boe-create"), {
+        "reuse": "IDF", "idf_number": idf.application_no,
+        "regime": "40", "cpc": "40A00", "zone": "ECO",
+    }, content_type="application/json").json()
+    declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
+    declaration.form_data["items"] = [
+        {"item_no": "0001", "gross_weight": "3000", "fob_fcy": "600", "fob_ncy": "6000"},
+        {"item_no": "0002", "gross_weight": "1000", "fob_fcy": "400", "fob_ncy": "4000"},
+        {"item_no": "0003", "gross_weight": "2000", "fob_fcy": "100", "fob_ncy": "1000"},
+    ]
+    declaration.save(update_fields=("form_data",))
+    save_url = reverse("boe-save-draft", args=(declaration.pk,))
+    assert client.post(save_url, {"section": "invoice", "fields": {
+        "currency": "usd", "delivery_term": "CIF", "fob_fcy": "1100", "freight_fcy": "100", "insurance_fcy": "10",
+    }}, content_type="application/json").status_code == 200
+    declaration.refresh_from_db()
+    items = declaration.form_data["items"]
+    # 3000 / 1000 / 2000 kg of 6000: 1/2, 1/6, 1/3; the last item takes the remainder.
+    assert [item["freight_fcy"] for item in items] == ["50.00", "16.67", "33.33"]
+    assert [item["insurance_fcy"] for item in items] == ["5.00", "1.67", "3.33"]
+    assert [item["other_costs_fcy"] for item in items] == ["0.00", "0.00", "0.00"]
+    assert items[0]["customs_value_fcy"] == "655.00"
