@@ -1,4 +1,4 @@
-"""Port-code reference data and the Port Code Help dialog.
+"""Port-code reference data and the Common Code (port) dialog.
 
 Batch 1 seeds 4,000 ports from the ICUMS Common Code list (pages 1-200).
 The lookup dialog follows the ICUMS design: Code/Name/Country filters, a
@@ -85,8 +85,8 @@ def test_port_dialog_follows_the_icums_design(simulator_client, simulator_studen
     )
     response = simulator_client.get(reverse("consignment-application-create") + f"?ucr={ucr.ucr_no}")
     html = response.content.decode()
-    assert "Port Code Help" in html
-    assert "Click a row to select the port code" in html
+    assert ">Common Code</h2>" in html
+    assert "Click a row to select the port code" not in html
     assert 'id="app-port-select"' in html
     assert 'id="app-port-filter-code"' in html
     assert 'id="app-port-filter-name"' in html
