@@ -512,3 +512,34 @@ def test_idf_form_has_mode_of_payment_and_the_boe_takes_it(client):
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
     assert declaration.form_data["mode_of_payment_cd"] == "08"
+
+
+@pytest.mark.django_db
+def test_general_tab_saves_customs_office_and_form_type(client):
+    from scenarios.models import CustomsOfficeCode
+
+    CustomsOfficeCode.objects.update_or_create(code="TMA1", defaults={"name": "CEPS TEMA", "is_active": True})
+    staff = User.objects.create_user(username="gen-office-user", email="gen-office-user@example.test", password="x", is_staff=True)
+    client.force_login(staff)
+    idf = _make_idf(staff, "KGHTESTUCR9900000113")
+    created = client.post(reverse("boe-create"), {
+        "reuse": "IDF", "idf_number": idf.application_no,
+        "regime": "40", "cpc": "40A00", "zone": "ECO",
+    }, content_type="application/json").json()
+    declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
+    save_url = reverse("boe-save-draft", args=(declaration.pk,))
+
+    page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
+    assert 'id="general-office-code"' in page and "R, Release Prior to BOE" in page
+
+    assert client.post(save_url, {"customs_office": "tma1", "declaration_form_type": "R"}, content_type="application/json").status_code == 200
+    declaration.refresh_from_db()
+    assert declaration.form_data["customs_office"] == "TMA1 CEPS TEMA"
+    assert declaration.form_data["declaration_form_type"] == "R"
+    page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
+    assert 'value="TMA1"' in page and '<option value="R" selected>' in page
+
+    refused = client.post(save_url, {"customs_office": "ZZ9"}, content_type="application/json")
+    assert refused.status_code == 400
+    declaration.refresh_from_db()
+    assert declaration.form_data["customs_office"] == "TMA1 CEPS TEMA"

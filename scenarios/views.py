@@ -2632,6 +2632,9 @@ def boe_declaration(request, declaration_id):
         "ucr_no": declaration.ucr.ucr_no,
         "regime": declaration.regime + (f" — {regime_name}" if regime_name else ""),
         "customs_office": data.get("customs_office", ""),
+        "customs_office_code": str(data.get("customs_office", "") or "").replace(",", " ").split(" ", 1)[0].strip(),
+        "customs_office_name": (str(data.get("customs_office", "") or "").replace(",", " ").split(" ", 1)[1:] or [""])[0].strip(),
+        "form_type": data.get("declaration_form_type", "G"),
         "user_reference": data.get("user_reference") or declaration.ucr.user_reference or "",
         "doc_date": doc_date.strftime("%d/%m/%Y"),
         "expiry_date": expiry_date.strftime("%d/%m/%Y"),
@@ -3158,6 +3161,15 @@ def _apply_boe_section(declaration, payload):
         taxpayer = str(payload.get("taxpayer", "importer")).strip().lower()
         data["taxpayer"] = taxpayer if taxpayer in ("importer", "consignee", "declarant") else "importer"
         data["consignee_same"] = bool(payload.get("consignee_same"))
+        if "customs_office" in payload:
+            code = str(payload.get("customs_office", "") or "").strip().upper()[:12]
+            office = CustomsOfficeCodeModel.objects.filter(code=code, is_active=True).first() if code else None
+            if office is None:
+                return None, JsonResponse({"error": "Enter a valid Customs Office code."}, status=400)
+            data["customs_office"] = f"{office.code} {office.name}"
+        if "declaration_form_type" in payload:
+            form_type = str(payload.get("declaration_form_type", "G") or "G").strip().upper()[:1]
+            data["declaration_form_type"] = form_type if form_type in ("G", "R") else "G"
     declaration.form_data = data
     return section, None
 

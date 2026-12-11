@@ -874,8 +874,6 @@ def _simulator_navigation(request):
             leaf("BOE Annexed Document Registration", clearance_ref("boe-annexed-document-registration")),
             leaf("Request UCL Check Skip before Manifest Matching", clearance_ref("request-ucl-check-skip-before-manifest-matching"), "pending"),
           ]),
-          # Not in ICUMS's Register Declaration list; kept here until the
-          # Post Declaration list is known.
           group("Post Declaration", [
             leaf("Transit Conversion Request", clearance_ref("transit-conversion-request"), "swap_horiz"),
             leaf("Exception Request for Chassis No. Restriction", clearance_ref("exception-request-for-chassis-no-restriction"), "pending"),
