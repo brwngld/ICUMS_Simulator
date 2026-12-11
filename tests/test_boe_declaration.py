@@ -436,8 +436,8 @@ def test_invoice_tab_saves_currency_and_typed_amounts(client):
     save_url = reverse("boe-save-draft", args=(declaration.pk,))
 
     saved = client.post(save_url, {"section": "invoice", "fields": {
-        "currency": "eur", "fob_fcy": "1,000", "freight_fcy": "100", "insurance_fcy": "10",
-        "other_costs_fcy": "0", "invoice_fcy": "1110",
+        "currency": "eur", "delivery_term": "CIF", "fob_fcy": "1,000", "freight_fcy": "100", "insurance_fcy": "10",
+        "other_costs_fcy": "0",
     }}, content_type="application/json")
     assert saved.status_code == 200
     declaration.refresh_from_db()
@@ -480,8 +480,14 @@ def test_invoice_amounts_follow_the_delivery_term(client):
     data = declaration.form_data
     assert (data["freight_fcy"], data["insurance_fcy"], data["boe_invoice_fcy"]) == ("100.00", "0.00", "1100.00")
 
-    # Any other term opens every amount, the typed total included.
+    # CIF opens FOB, Freight and Insurance.
     client.post(save_url, {"section": "invoice", "fields": {**amounts, "delivery_term": "CIF"}}, content_type="application/json")
     declaration.refresh_from_db()
     data = declaration.form_data
-    assert (data["insurance_fcy"], data["other_costs_fcy"], data["boe_invoice_fcy"]) == ("10.00", "5.00", "9999.00")
+    assert (data["insurance_fcy"], data["other_costs_fcy"], data["boe_invoice_fcy"]) == ("10.00", "0.00", "1110.00")
+
+    # Any other term opens all four; the typed total is still ignored.
+    client.post(save_url, {"section": "invoice", "fields": {**amounts, "delivery_term": "EXW"}}, content_type="application/json")
+    declaration.refresh_from_db()
+    data = declaration.form_data
+    assert (data["other_costs_fcy"], data["boe_invoice_fcy"]) == ("5.00", "1115.00")

@@ -3002,11 +3002,13 @@ def _apply_boe_section(declaration, payload):
             rate = Decimal(str(data.get("exchange_rate") or "0"))
         except Exception:
             rate = Decimal("0")
-        # FOB opens FOB only, CFR opens FOB and Freight, other terms open all;
-        # a closed amount is 0 and the invoice total is then the open sum.
+        # FOB opens FOB only, CFR FOB and Freight, CIF FOB, Freight and
+        # Insurance, other terms all four; a closed amount is 0. The invoice
+        # total is never typed: it is the sum of the open amounts.
         term = str(data.get("delivery_term", "") or "").upper()
-        open_keys = {"FOB": ("fob_fcy",), "CFR": ("fob_fcy", "freight_fcy")}.get(term)
-        if open_keys is not None and any(key in fields for key in ("fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy", "invoice_fcy")):
+        open_keys = {"FOB": ("fob_fcy",), "CFR": ("fob_fcy", "freight_fcy"), "CIF": ("fob_fcy", "freight_fcy", "insurance_fcy")}.get(
+            term, ("fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy"))
+        if any(key in fields for key in ("fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy", "invoice_fcy")):
             fields = dict(fields)
             for key in ("freight_fcy", "insurance_fcy", "other_costs_fcy"):
                 if key not in open_keys:
