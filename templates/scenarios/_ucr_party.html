@@ -7,10 +7,15 @@ dropdown in the label cell, the search button and the matched-name field are sho
 <section class="card form-section ucr-party" id="ucr-{{ role }}" aria-labelledby="ucr-{{ role }}-h">
   <div class="row row--between row--wrap"><h2 id="ucr-{{ role }}-h" class="form-title">{{ title }}</h2>{% if ucr_mode == 'create' %}<label class="checkbox"><input type="checkbox" data-same-declarant>Same as Declarant</label>{% endif %}</div>
   <div class="kv">
+    {% if ucr_mode == 'create' %}
     <div class="kv__label">
-      <select class="kv__select" data-identity-type="{{ role }}" aria-label="{{ title }} identifier type"{% if not party.tin %} hidden{% endif %}{% if ucr_mode != 'create' %} disabled{% endif %}><option value="TIN" selected>TIN</option><option value="NID">NID</option></select>
+      <select class="kv__select" data-identity-type="{{ role }}" aria-label="{{ title }} identifier type"{% if not party.tin %} hidden{% endif %}><option value="TIN" selected>TIN</option><option value="NID">NID</option></select>
       <label for="ucr-{{ role }}-identity" id="ucr-{{ role }}-label">{% if party.tin %}<span class="sr-only">TIN</span>{% else %}Name{% endif %}&#160;<span class="req">*</span></label>
     </div>
+    {% else %}
+    {# A saved UCR names a TIN-identified party's field "Code", as ICUMS does (2026-12-11). #}
+    <label class="kv__label" for="ucr-{{ role }}-identity" id="ucr-{{ role }}-label">{% if party.tin %}Code{% else %}Name{% endif %}&#160;<span class="req">*</span></label>
+    {% endif %}
     <div class="kv__field kv__field--left">{% if ucr_mode != 'create' %}<input class="input" id="ucr-{{ role }}-identity" value="{{ value_party }}" readonly>{% else %}<div class="lookup lookup--long ucr-identity"><input class="input" id="ucr-{{ role }}-identity" value="{{ party.identity }}"><button type="button" class="icon-btn ucr-party-search" data-party-search="{{ role }}" aria-label="Search {{ role }} TIN" hidden><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="ucr-{{ role }}-name" aria-label="{{ title }} name" value="{{ party.name }}" readonly{% if not party.tin %} hidden{% endif %}></div>{% endif %}</div>
     <label class="kv__label" for="ucr-{{ role }}-country">Country&#160;<span class="req">*</span></label>
     <div class="kv__field">{% if ucr_mode != 'create' %}<input class="input" id="ucr-{{ role }}-country" value="{{ value_country }}" readonly>{% else %}<div class="lookup"><input class="input" id="ucr-{{ role }}-country" maxlength="2" data-country-code value="{{ party_country.code }}"><button class="icon-btn" type="button" data-country-search="ucr-{{ role }}-country" aria-label="Search {{ role }} country"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" data-country-name-for="ucr-{{ role }}-country" aria-label="{{ title }} country name" value="{{ party_country.name }}" readonly></div>{% endif %}</div>

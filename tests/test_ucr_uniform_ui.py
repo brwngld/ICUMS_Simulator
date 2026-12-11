@@ -95,9 +95,10 @@ def test_submitted_ucr_renders_the_create_form_read_only(client):
     assert b'id="add-document"' not in content
     assert b'id="ucr-save"' not in content and b'id="ucr-submit"' not in content
     assert b'<option value="EX" selected>' in content
-    # EX regime: exporter identified by TIN — the TIN-type dropdown fills the label cell.
-    assert b'<select class="kv__select" data-identity-type="exporter"' in content
-    assert b'<span class="sr-only">TIN</span>' in content
+    # EX regime: exporter identified by TIN. The saved UCR labels it "Code", as
+    # ICUMS does; the TIN/NID dropdown belongs to the create form only.
+    assert b'data-identity-type="exporter"' not in content
+    assert b'id="ucr-exporter-label">Code&#160;' in content
     # TIN parties render merged in view mode ("C0012345678, Fictional Exporter Ltd").
     assert b'value="C0012345678, Fictional Exporter Ltd"' in content
     # Countries render as one merged display value in view mode ("GH, Ghana").
