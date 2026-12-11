@@ -578,6 +578,10 @@ img, svg { display: block; }
 .sim-shell .table td .btn { min-height: 30px; height: 30px; padding: 0 12px; font-size: var(--fs-13); }
 /* Every simulator button has the Add button's square-cornered shape (2026-12-11). */
 .sim-shell .btn, .sim-shell .ucr-row-action, .sim-shell input[type="file"]::file-selector-button { border-radius: 4px; }
+/* Simulator buttons are compact, closer to ICUMS's (2026-12-11): 34px tall with
+   13px text; buttons inside a table row stay at 30px. */
+.sim-shell .btn { min-height: 34px; padding: 0 14px; font-size: var(--fs-13); }
+.sim-shell .form-actions .btn { min-height: 34px; min-width: 84px; }
 /* Search UCR results (2026-12-11): the short columns have fixed widths and the
    exporter and importer share what is left, so names wrap onto two lines at most
    on a desktop screen. */
