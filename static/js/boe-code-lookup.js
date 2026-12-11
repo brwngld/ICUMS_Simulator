@@ -24,7 +24,6 @@
     office: { title: "Customs Office", description: "", url: () => window.boeOfficeSearchUrl },
     country: { title: "Common Code", description: "Country Code", url: null },
     currency: { title: "Common Code", description: "Currency Code", url: null, local: () => (window.boeCurrencies || []).map(([code, name]) => ({ code, name })) },
-    ucrdoc: { title: "UCR eDocuments", description: "Document Reference No.", url: null, local: () => (window.boeUcrDocuments || []).map(([code, name, reference]) => ({ code, name, reference })) },
     document: { title: "Common Code", description: "Document Type", url: null, local: () => (window.boeDocumentCodes || []).map(([code, name]) => ({ code, name })) },
     area: { title: "Company", company: true, url: () => window.boeAreaSearchUrl },
     location: { title: "Company", company: true, url: () => window.boeLocationSearchUrl },
@@ -43,14 +42,6 @@
 
   function choose(item) {
     if (!target) return;
-    if (kind === "ucrdoc") {
-      // Picking one of the UCR's eDocuments fills its reference (and, on a
-      // user-defined row, its code and name).
-      target.ref.value = item.reference;
-      if (target.code && target.name) { target.code.value = item.code; target.name.value = item.name; }
-      dialog.close();
-      return;
-    }
     target.code.value = item.code;
     target.name.value = item.name;
     target.name.dispatchEvent(new Event("change", { bubbles: true }));
@@ -66,8 +57,7 @@
       row.tabIndex = 0;
       const shown = kind === "port" && item.country_name ? `${item.name} - ${item.country_name}` : item.name;
       const cells = [String(offset + index + 1), item.code, shown];
-      if (kind === "ucrdoc") cells.push(item.reference || "");
-      else if (sources[kind].company) cells.push(item.address || "");
+      if (sources[kind].company) cells.push(item.address || "");
       else if (description) cells.push(description);
       cells.forEach((value) => {
         const cell = document.createElement("td");
@@ -115,18 +105,17 @@
     target = {
       code: document.getElementById(button.dataset.codeField),
       name: document.getElementById(button.dataset.nameField),
-      ref: document.getElementById(button.dataset.refField),
     };
-    if (kind === "ucrdoc" ? !target.ref : (!target.code || !target.name)) return;
+    if (!target.code || !target.name) return;
     const company = Boolean(sources[kind].company);
     title.textContent = sources[kind].title;
     dialog.querySelector("#boe-code-code-head").textContent = company ? "Company Code" : "Code";
     dialog.querySelector("#boe-code-name-head").textContent = company ? "Company Name" : "Code Name";
-    descHead.textContent = company ? "Company Address" : (kind === "ucrdoc" ? "Document Reference No." : "Code Description");
+    descHead.textContent = company ? "Company Address" : "Code Description";
     descHead.hidden = !company && !sources[kind].description;
     dialog.querySelector('label[for="boe-code-filter-code"]').textContent = company ? "Company Code" : "Code";
     dialog.querySelector('label[for="boe-code-filter-name"]').textContent = company ? "Company Name" : "Code Name";
-    codeFilter.value = kind === "ucrdoc" ? (button.dataset.filterCode || "") : target.code.value.trim();
+    codeFilter.value = target.code.value.trim();
     nameFilter.value = "";
     page = 1;
     search();
@@ -148,7 +137,7 @@
     }
   }
   function bindLookup(button) {
-    if (!button || button.dataset.boeLookup === "ucrdoc") return;
+    if (!button) return;
     const codeField = document.getElementById(button.dataset.codeField);
     const nameField = document.getElementById(button.dataset.nameField);
     if (!codeField || !nameField || codeField.readOnly) return;

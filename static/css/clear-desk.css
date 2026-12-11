@@ -621,6 +621,11 @@ img, svg { display: block; }
 .sim-shell .boe-lookup-btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 34px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line-strong); border-radius: 4px; }
 .sim-shell .app-invoice-extra { margin-top: 18px; }
 /* Documents tab tables, as ICUMS (2026-12-11). */
+.sim-shell #boe-ucrdoc-dialog { width: min(1100px, calc(100% - 34px)); max-width: none; }
+.sim-shell .boe-ucrdoc-table { table-layout: fixed; width: 100%; }
+.sim-shell .boe-ucrdoc-table th:nth-child(1) { width: 70px; }
+.sim-shell .boe-ucrdoc-table td:nth-child(-n+3) { text-align: center !important; }
+.sim-shell .boe-ucrdoc-table tbody tr { cursor: pointer; }
 .sim-shell .boe-doc-table { table-layout: fixed; width: 100%; }
 .sim-shell .boe-doc-table--system th:nth-child(1) { width: 15%; }
 .sim-shell .boe-doc-table--system th:nth-child(3) { width: 15%; }

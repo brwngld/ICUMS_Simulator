@@ -589,3 +589,10 @@ def test_user_defined_documents_start_from_the_ucr_edocuments(client):
     assert 'id="doc-user-code-1" class="input boe-code-box doc-user-code" value="027"' in page
     assert 'value="CD-GSA-9"' in page
     assert '["027", "GHANA STANDARDS AUTHORITY PERMIT", "CD-GSA-9"]' in page
+    assert 'id="boe-ucrdoc-dialog"' in page
+    # Taken when the BOE was created: an eDocument attached later is not added.
+    assert declaration.form_data["user_documents_manual"][0]["reference"] == "CD-GSA-9"
+    ucr.documents = ucr.documents + [{"code": "030", "name": "Later", "reference": "LATE-1"}]
+    ucr.save(update_fields=("documents",))
+    page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
+    assert 'class="input doc-user-reference" id="doc-user-ref-2"' not in page

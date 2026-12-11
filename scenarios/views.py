@@ -1529,6 +1529,22 @@ def boe_document_codes():
     return [[code, name.upper()] for code, name in re.findall(r'data-code="([^"]+)" data-name="([^"]+)"', source)]
 
 
+BOE_SYSTEM_DOCUMENT_CODES = ("003", "005", "017", "021", "025", "UCR")
+
+
+def boe_user_documents_from_ucr(ucr):
+    """User Defined Attached Documents a BOE starts with: every eDocument
+    attached to the UCR that isn't one of the system documents."""
+    names = dict(boe_document_codes())
+    rows = []
+    for doc in ucr.documents or []:
+        code = str(doc.get("code", "") if isinstance(doc, dict) else "").strip().upper()
+        if code and code not in BOE_SYSTEM_DOCUMENT_CODES:
+            rows.append({"code": code, "description": names.get(code, str(doc.get("name", "")).upper()),
+                         "requirement": "Y", "reference": str(doc.get("reference", "") or "")})
+    return rows
+
+
 MDA_DOCUMENT_CODES = {
     "IDF": ("017", "Import Declaration Form"),
     "GSA": ("027", "Ghana Standards Authority Permit"),
@@ -2596,7 +2612,9 @@ def boe_create(request):
     idf_payment = str((idf.form_data or {}).get("mode_of_payment_cd", "") or "")
     if idf_payment in dict(MODE_OF_PAYMENT_OPTIONS):
         declaration.form_data["mode_of_payment_cd"] = idf_payment
-        declaration.save(update_fields=("form_data",))
+    # eDocuments already attached to the UCR start as user-defined documents.
+    declaration.form_data["user_documents_manual"] = boe_user_documents_from_ucr(ucr)
+    declaration.save(update_fields=("form_data",))
     return JsonResponse({"url": reverse("boe-declaration", args=(declaration.pk,)), "job_no": declaration.job_no})
 
 
@@ -2763,18 +2781,16 @@ def boe_declaration(request, declaration_id):
     # system table, every other eDocument starts as a user-defined row until
     # the user saves their own list.
     document_names = dict(boe_document_codes())
-    system_codes = {doc["code"] for doc in system_documents}
     ucr_document_items = [
         [str(doc.get("code", "")).strip(),
          document_names.get(str(doc.get("code", "")).strip(), str(doc.get("name", "")).upper()),
          str(doc.get("reference", "") or "")]
         for doc in (declaration.ucr.documents or []) if isinstance(doc, dict) and str(doc.get("code", "")).strip()
-    ] + [["UCR", "UCR(UNIQUE CONSGN. REF')", declaration.ucr.ucr_no or ""]]
+    ]
     if "user_documents_manual" in data:
         user_rows = [row for row in (data.get("user_documents_manual") or []) if isinstance(row, dict)]
     else:
-        user_rows = [{"code": code, "description": name, "requirement": "Y", "reference": reference}
-                     for code, name, reference in ucr_document_items if code not in system_codes]
+        user_rows = boe_user_documents_from_ucr(declaration.ucr)
     user_documents = [
         {"code": row.get("code", ""), "name": row.get("description", ""), "requirement": row.get("requirement", "Y"),
          "reference": row.get("reference", ""), "manual": True}
