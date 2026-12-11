@@ -943,6 +943,8 @@ body.hyb-resizing iframe { pointer-events: none; }
   /* Lesson quiz result (course builder plan, 2026-12-11) */
   .cd-quiz-result { border-left: 4px solid var(--warn); }
   .cd-quiz-result--done { border-left-color: var(--success); }
+  .cd-bank { border-left: 4px solid var(--primary-700); }
+  .cd-bank--low { border-left-color: var(--warn); }
   /* Level ladder (approved 2026-12-11, design/prototype/theory-ladder.html) */
   .lad { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
   .lad-rung { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }

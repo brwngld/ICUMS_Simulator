@@ -321,6 +321,8 @@ def course_create(request):
         title=f"{programme.name} final exam",
         assessment_type=Assessment.Type.FINAL_THEORY,
         pass_percentage=70,
+        maximum_attempts=3,
+        time_limit_minutes=60,
     )
     messages.success(request, "Draft course created. Add its first module next.")
     return redirect("course-builder-detail", version_id=version.pk)
@@ -1036,6 +1038,7 @@ def module_create(request, version_id):
             assessment_type=Assessment.Type.MODULE,
             pass_percentage=70,
             maximum_attempts=3,
+            time_limit_minutes=30,
         )
         messages.success(request, "Module added. You can now build its first lesson.")
     else:
@@ -1152,6 +1155,7 @@ def module_assessment_create(request, module_id):
             pass_percentage=form.cleaned_data["pass_percentage"],
             maximum_attempts=form.cleaned_data["maximum_attempts"],
             randomize_questions=form.cleaned_data["randomize_questions"],
+            time_limit_minutes=form.cleaned_data["time_limit_minutes"],
         )
         messages.success(request, "Module assessment created. Add its first question.")
         return redirect("assessment-edit", assessment_id=assessment.pk)
@@ -1170,7 +1174,7 @@ def final_exam_create(request, version_id):
     if existing:
         messages.info(request, "This course already has a final theory examination — edit it instead.")
         return redirect("assessment-edit", assessment_id=existing.pk)
-    form = AssessmentSettingsForm(request.POST or None)
+    form = AssessmentSettingsForm(request.POST or None, initial={"time_limit_minutes": 60})
     if request.method == "POST" and form.is_valid():
         assessment = Assessment.objects.create(
             programme_version=version,
@@ -1179,6 +1183,7 @@ def final_exam_create(request, version_id):
             pass_percentage=form.cleaned_data["pass_percentage"],
             maximum_attempts=form.cleaned_data["maximum_attempts"],
             randomize_questions=form.cleaned_data["randomize_questions"],
+            time_limit_minutes=form.cleaned_data["time_limit_minutes"],
         )
         messages.success(request, "Final theory examination created. Add its first question.")
         return redirect("assessment-edit", assessment_id=assessment.pk)
@@ -1200,6 +1205,7 @@ def assessment_edit(request, assessment_id):
             "pass_percentage": assessment.pass_percentage,
             "maximum_attempts": assessment.maximum_attempts,
             "randomize_questions": assessment.randomize_questions,
+            "time_limit_minutes": assessment.time_limit_minutes,
         },
     )
     if request.method == "POST" and form.is_valid():
@@ -1207,18 +1213,39 @@ def assessment_edit(request, assessment_id):
         assessment.pass_percentage = form.cleaned_data["pass_percentage"]
         assessment.maximum_attempts = form.cleaned_data["maximum_attempts"]
         assessment.randomize_questions = form.cleaned_data["randomize_questions"]
-        assessment.save(update_fields=("title", "pass_percentage", "maximum_attempts", "randomize_questions"))
+        assessment.time_limit_minutes = form.cleaned_data["time_limit_minutes"]
+        assessment.save(update_fields=("title", "pass_percentage", "maximum_attempts", "randomize_questions", "time_limit_minutes"))
         messages.success(request, "Assessment updated.")
         return redirect("assessment-edit", assessment_id=assessment.pk)
-    questions = assessment.items.select_related("question_version").order_by("order", "id")
-    return render_student_page(request, "instructor_portal/assessment_edit.html", {"assessment": assessment, "form": form, "questions": questions})
+    questions = assessment.items.select_related("question_version", "source_lesson", "source_module").order_by("order", "id")
+    return render_student_page(request, "instructor_portal/assessment_edit.html", {
+        "assessment": assessment, "form": form, "questions": questions, "bank": _bank_summary(assessment, questions),
+    })
+
+
+def _bank_summary(assessment, items):
+    """How the question bank feeds each sitting's draw (2026-12-11)."""
+    size = assessment.draw_size
+    total = len(items)
+    if size is None:
+        return None
+    recommended = size + size // 2
+    return {
+        "size": size,
+        "total": total,
+        "asks": min(size, total),
+        "recommended": recommended,
+        "too_small": total < recommended,
+        "untagged": sum(1 for item in items if not (item.source_lesson_id or item.source_module_id)),
+        "source_label": "lesson" if assessment.assessment_type == Assessment.Type.MODULE else "module",
+    }
 
 
 @login_required
 def assessment_question_add(request, assessment_id):
     _require_instructor(request.user)
     assessment = _draft_assessment(assessment_id)
-    form = AssessmentQuestionForm(request.POST or None)
+    form = AssessmentQuestionForm(request.POST or None, assessment=assessment)
     if request.method == "POST" and form.is_valid():
         form.save(assessment)
         messages.success(request, "Question added.")
@@ -1241,7 +1268,11 @@ def assessment_question_edit(request, assessment_id, question_version_id):
     correct = next((option for option in options if option.is_correct), None)
     if correct:
         initial["correct_position"] = str(options.index(correct) + 1)
-    form = AssessmentQuestionForm(request.POST or None, initial=initial)
+    item = assessment.items.filter(question_version=question_version).first()
+    if item is not None:
+        initial["source_lesson"] = item.source_lesson_id
+        initial["source_module"] = item.source_module_id
+    form = AssessmentQuestionForm(request.POST or None, initial=initial, assessment=assessment)
     if request.method == "POST" and form.is_valid():
         form.save(assessment, question_version)
         messages.success(request, "Question updated.")
@@ -1803,12 +1834,12 @@ def lesson_practice_add(request, lesson_id):
                 programme_version=module.programme_version,
                 module=module,
                 assessment_type=Assessment.Type.MODULE,
-                defaults={"title": f"{module.title} Module Assessment", "pass_percentage": 70, "maximum_attempts": 3},
+                defaults={"title": f"{module.title} Module Assessment", "pass_percentage": 70, "maximum_attempts": 3, "time_limit_minutes": 30},
             )
             AssessmentItem.objects.get_or_create(
                 assessment=assessment,
                 question_version=question_version,
-                defaults={"order": assessment.items.count() + 1},
+                defaults={"order": assessment.items.count() + 1, "source_lesson": lesson},
             )
         messages.success(request, "Practice question added.")
         return redirect(f'{reverse("lesson-edit", args=[lesson.pk])}?tab=practice')
@@ -2073,3 +2104,50 @@ def enrolment_withdraw(request, enrolment_id):
     else:
         messages.info(request, "This enrolment is no longer active.")
     return redirect("instructor-student-profile", user_id=enrolment.student_id)
+
+
+@login_required
+def resit_requests(request):
+    """Final-exam resit requests from the learners this instructor enrolled
+    (course builder plan, 2026-12-11)."""
+    from assessments.models import ResitRequest
+
+    _require_instructor(request.user)
+    enrolments = _instructor_enrolments(request.user)
+    rows = (
+        ResitRequest.objects.filter(enrolment__in=enrolments)
+        .select_related("enrolment__student", "enrolment__programme_version__programme", "assessment", "granted_by")
+        .order_by("status", "-requested_at")
+    )
+    pending = [row for row in rows if row.status == ResitRequest.Status.PENDING]
+    granted = [row for row in rows if row.status == ResitRequest.Status.GRANTED][:20]
+    return render_student_page(request, "instructor_portal/resit_requests.html", {"pending": pending, "granted": granted})
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def resit_grant(request, request_id):
+    """Allow one more final-exam attempt and tell the learner."""
+    from accounts.models import Notification
+    from assessments.models import ResitRequest
+
+    _require_instructor(request.user)
+    row = get_object_or_404(
+        ResitRequest.objects.select_for_update(of=("self",)).select_related("enrolment__student", "assessment"),
+        pk=request_id,
+        enrolment__in=_instructor_enrolments(request.user),
+    )
+    if row.status == ResitRequest.Status.PENDING:
+        row.status = ResitRequest.Status.GRANTED
+        row.granted_at = timezone.now()
+        row.granted_by = request.user
+        row.save(update_fields=("status", "granted_at", "granted_by"))
+        Notification.objects.create(
+            recipient=row.enrolment.student,
+            title=f"You can resit “{row.assessment.title}”",
+            body="Your instructor has allowed one more attempt.",
+            url=reverse("assessment-take", args=[row.assessment_id]),
+        )
+        messages.success(request, f"{row.enrolment.student.get_full_name() or row.enrolment.student.username} can resit the final exam.")
+    return redirect("resit-requests")

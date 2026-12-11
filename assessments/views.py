@@ -18,9 +18,13 @@ from learning.services import (
 )
 from onboarding.services import enrolment_for_request, needs_disclaimer_acceptance, programme_href, requested_enrolment
 
-from .models import Assessment, TheoryAttempt
+from django.contrib import messages
+from django.db import transaction
+from django.views.decorators.http import require_POST
+
+from .models import Assessment, ResitRequest, TheoryAttempt
 from progress.models import LessonProgress
-from .services import get_or_start_attempt, save_attempt_answers, submit_attempt
+from .services import attempt_window, attempts_left, get_or_start_attempt, save_attempt_answers, submit_attempt, time_is_up
 
 
 def _safe_return_to(request, enrolment=None):
@@ -50,12 +54,21 @@ def assessment_take(request, assessment_id):
         raise PermissionDenied("This assessment is not available.")
     if assessment.assessment_type == Assessment.Type.FINAL_THEORY and not programme_theory_completed(enrolment):
         raise PermissionDenied("Complete all theory modules before starting the final theory examination.")
-    attempt = get_or_start_attempt(enrolment, assessment)
     return_to = _safe_return_to(request, enrolment)
-    remaining_attempts = (
-        max(assessment.maximum_attempts - attempt.attempt_number, 0)
-        if assessment.maximum_attempts is not None else None
-    )
+    in_progress = assessment.attempts.filter(enrolment=enrolment, status=TheoryAttempt.Status.IN_PROGRESS).exists()
+    if not in_progress and not attempt_window(enrolment, assessment)[0]:
+        # Out of attempts for now: the latest result says when (or how) to try again.
+        latest = assessment.attempts.filter(enrolment=enrolment).order_by("-attempt_number").first()
+        if latest is None:
+            raise PermissionDenied("No further attempts are available for this assessment.")
+        return redirect(f"{reverse('assessment-result', args=(latest.pk,))}?{urlencode({'return_to': return_to})}")
+    attempt = get_or_start_attempt(enrolment, assessment)
+    if time_is_up(attempt):
+        # Time ran out while away: the answers saved so far are submitted.
+        attempt = submit_attempt(attempt, {})
+        return redirect(f"{reverse('assessment-result', args=(attempt.pk,))}?{urlencode({'return_to': return_to})}")
+    left = attempts_left(enrolment, assessment)
+    remaining_attempts = max(left - 1, 0) if left is not None else None
     assessment_description = (
         assessment.module.description
         if assessment.module and assessment.module.description
@@ -85,6 +98,7 @@ def assessment_take(request, assessment_id):
             "remaining_attempts": remaining_attempts,
             "attempts_limited": assessment.maximum_attempts is not None,
             "assessment_description": assessment_description,
+            "question_count": attempt.items.count(),
         },
     )
 
@@ -98,11 +112,13 @@ def assessment_result(request, attempt_id):
     )
     assessment = attempt.assessment
     passed = attempt.outcome == TheoryAttempt.Outcome.PASS
-    retake_allowed = assessment.maximum_attempts is None or attempt.attempt_number < assessment.maximum_attempts
-    remaining_attempts = (
-        max(assessment.maximum_attempts - attempt.attempt_number, 0)
-        if assessment.maximum_attempts is not None else None
-    )
+    retake_allowed, blocked_reason, retry_at = attempt_window(attempt.enrolment, assessment)
+    remaining_attempts = attempts_left(attempt.enrolment, assessment)
+    resit = None
+    if blocked_reason == "resit":
+        resit = ResitRequest.objects.filter(
+            enrolment=attempt.enrolment, assessment=assessment, status=ResitRequest.Status.PENDING
+        ).first()
     return_to = _safe_return_to(request, attempt.enrolment)
     # Built here rather than with a {% url %} tag: a plain link drops the programme
     # and the request then resolves the learner's oldest enrolment, 403ing the retake.
@@ -151,8 +167,42 @@ def assessment_result(request, attempt_id):
             "continue_label": continue_label,
             "return_to": return_to,
             "retake_url": retake_url,
+            "blocked_reason": blocked_reason,
+            "retry_at": retry_at,
+            "resit": resit,
             "remaining_attempts": remaining_attempts,
             "attempts_limited": assessment.maximum_attempts is not None,
             "review": review,
         },
     )
+
+
+@login_required
+@require_POST
+@transaction.atomic
+def resit_request(request, assessment_id):
+    """A learner out of final-exam attempts asks for a resit; the instructor
+    who enrolled them is notified (course builder plan, 2026-12-11)."""
+    from accounts.models import Notification
+
+    enrolment = enrolment_for_request(request)
+    assessment = get_object_or_404(Assessment, pk=assessment_id, is_published=True, assessment_type=Assessment.Type.FINAL_THEORY)
+    if assessment.programme_version_id != enrolment.programme_version_id:
+        raise PermissionDenied("This assessment is not available.")
+    latest = assessment.attempts.filter(enrolment=enrolment).order_by("-attempt_number").first()
+    back = reverse("assessment-result", args=(latest.pk,)) if latest else reverse("roadmap")
+    if attempt_window(enrolment, assessment)[1] != "resit":
+        return redirect(back)
+    request_row, created = ResitRequest.objects.get_or_create(
+        enrolment=enrolment, assessment=assessment, status=ResitRequest.Status.PENDING,
+    )
+    if created and enrolment.enrolled_by_id:
+        student = enrolment.student
+        Notification.objects.create(
+            recipient=enrolment.enrolled_by,
+            title=f"{student.get_full_name() or student.username} asks for a resit",
+            body=f"They have used every attempt at “{assessment.title}” in {enrolment.programme_version.programme.name}.",
+            url=reverse("resit-requests"),
+        )
+    messages.success(request, "Your instructor has been asked to allow a resit.")
+    return redirect(back)

@@ -1,0 +1,40 @@
+{% extends "core/base_student.html" %}
+{% block title %}Resit requests · ICUMS Simulator{% endblock %}{% block workspace_name %}Resit requests{% endblock %}
+{% comment %}
+Final-exam resit requests (course builder plan, 2026-12-11): a learner who used
+every attempt asks; the instructor who enrolled them allows one more attempt.
+{% endcomment %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">Students</p><h1 class="h1">Resit requests</h1><p class="muted">Learners who used every final-exam attempt. Allowing a resit gives them one more attempt.</p></div>
+  </header>
+  {% if messages %}{% for message in messages %}<p class="form-status" role="status">{{ message }}</p>{% endfor %}{% endif %}
+
+  <section class="card stack" aria-labelledby="resit-waiting">
+    <h2 class="h2" id="resit-waiting">Waiting for you ({{ pending|length }})</h2>
+    {% for row in pending %}
+      <div class="row row--between row--wrap" style="gap:12px">
+        <span class="stack" style="gap:2px">
+          <strong>{{ row.enrolment.student.get_full_name|default:row.enrolment.student.username }}</strong>
+          <span class="small muted">{{ row.assessment.title }} · {{ row.enrolment.programme_version.programme.name }} · asked {{ row.requested_at|timesince }} ago</span>
+        </span>
+        <form method="post" action="{% url 'resit-grant' row.pk %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Allow a resit</button></form>
+      </div>
+    {% empty %}
+      <p class="small muted">No requests waiting.</p>
+    {% endfor %}
+  </section>
+
+  {% if granted %}
+    <section class="card stack" aria-labelledby="resit-allowed">
+      <h2 class="h2" id="resit-allowed">Allowed recently</h2>
+      {% for row in granted %}
+        <p class="small"><strong>{{ row.enrolment.student.get_full_name|default:row.enrolment.student.username }}</strong> · {{ row.assessment.title }} · allowed {{ row.granted_at|date:"j N Y" }}{% if row.granted_by %} by {{ row.granted_by.get_full_name|default:row.granted_by.username }}{% endif %}</p>
+      {% endfor %}
+    </section>
+  {% endif %}
+</main>
+</div>
+{% endblock %}

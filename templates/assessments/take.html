@@ -21,8 +21,12 @@ the legend, .quiz-option, [data-mark-review], .quiz-progress and the #quiz-* ids
     <h1 id="quiz-h" class="h1">{{ assessment.title }}</h1>
     <p class="muted">{{ assessment_description }}</p>
     <div class="stats cd-stats-4" aria-label="Assessment information">
-      <div><span class="small muted">Questions</span><strong>{{ assessment.items.count }}</strong></div>
-      <div><span class="small muted">Time limit</span><strong>None</strong></div>
+      <div><span class="small muted">Questions</span><strong>{{ question_count }}</strong></div>
+      {% if attempt.deadline_at %}
+        <div><span class="small muted">Time left</span><strong data-deadline="{{ attempt.deadline_at|date:'c' }}" aria-live="off">{{ assessment.time_limit_minutes }}:00</strong></div>
+      {% else %}
+        <div><span class="small muted">Time limit</span><strong>None</strong></div>
+      {% endif %}
       <div><span class="small muted">Pass mark</span><strong>{{ assessment.pass_percentage }}%</strong></div>
       {% if attempts_limited %}<div><span class="small muted">Attempts remaining</span><strong>{{ remaining_attempts }}</strong></div>{% else %}<div><span class="small muted">Attempts</span><strong>Unlimited</strong></div>{% endif %}
     </div>
@@ -87,4 +91,5 @@ the legend, .quiz-option, [data-mark-review], .quiz-progress and the #quiz-* ids
 </main>
 </div>
 <script src="{% static 'js/quiz.js' %}?v=20261203-1" defer></script>
+<script src="{% static 'js/assessment-timer.js' %}?v=20261211-1" defer></script>
 {% endblock %}

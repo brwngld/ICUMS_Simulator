@@ -61,7 +61,22 @@ class Assessment(models.Model):
     pass_percentage = models.DecimalField(max_digits=5, decimal_places=2, default=70)
     maximum_attempts = models.PositiveIntegerField(blank=True, null=True, help_text="Leave blank for unlimited attempts.")
     randomize_questions = models.BooleanField(default=False)
+    time_limit_minutes = models.PositiveIntegerField(
+        blank=True, null=True,
+        help_text="Leave blank for no time limit. When time runs out, the answers given so far are submitted.",
+    )
     is_published = models.BooleanField(default=False)
+
+    # Each sitting draws this many questions at most (course builder plan,
+    # 2026-12-11): enough to check understanding, few enough to stay focused.
+    DRAW_SIZE = {Type.MODULE: 12, Type.FINAL_THEORY: 20}
+    # A module test's attempts come in rounds of ``maximum_attempts``; after a
+    # failed round the learner waits this long for the next one.
+    MODULE_RETRY_WAIT_HOURS = 24
+
+    @property
+    def draw_size(self):
+        return self.DRAW_SIZE.get(self.assessment_type)
 
     def __str__(self):
         return self.title
@@ -78,6 +93,14 @@ class AssessmentItem(models.Model):
     assessment = models.ForeignKey(Assessment, on_delete=models.CASCADE, related_name="items")
     question_version = models.ForeignKey(QuestionVersion, on_delete=models.PROTECT, related_name="assessment_items")
     order = models.PositiveIntegerField(default=1)
+    # Where the question comes from, so each sitting's draw is spread fairly:
+    # a module test's questions carry their lesson, a final exam's their module.
+    source_lesson = models.ForeignKey(
+        "learning.Lesson", blank=True, null=True, on_delete=models.SET_NULL, related_name="assessment_items",
+    )
+    source_module = models.ForeignKey(
+        Module, blank=True, null=True, on_delete=models.SET_NULL, related_name="final_items",
+    )
 
     class Meta:
         ordering = ("order", "id")
@@ -105,6 +128,8 @@ class TheoryAttempt(models.Model):
     maximum_score = models.PositiveIntegerField(default=0)
     percentage = models.DecimalField(max_digits=5, decimal_places=2, default=0)
     outcome = models.CharField(max_length=8, choices=Outcome.choices, blank=True)
+    # Set when a timed sitting starts; answers after it are not accepted.
+    deadline_at = models.DateTimeField(blank=True, null=True)
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=("enrolment", "assessment", "attempt_number"), name="unique_theory_attempt_number")]
@@ -168,3 +193,26 @@ class LessonCheckResponse(models.Model):
     class Meta:
         ordering = ("-responded_at",)
         constraints = [models.UniqueConstraint(fields=("enrolment", "lesson_check", "attempt_number"), name="unique_lesson_check_attempt")]
+
+
+class ResitRequest(models.Model):
+    """A learner who used every final-exam attempt asks for a resit
+    (course builder plan, 2026-12-11). The instructor who enrolled them is
+    notified; granting adds one attempt."""
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Waiting for the instructor"
+        GRANTED = "granted", "Resit allowed"
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    enrolment = models.ForeignKey(Enrolment, on_delete=models.CASCADE, related_name="resit_requests")
+    assessment = models.ForeignKey(Assessment, on_delete=models.CASCADE, related_name="resit_requests")
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.PENDING)
+    requested_at = models.DateTimeField(auto_now_add=True)
+    granted_at = models.DateTimeField(blank=True, null=True)
+    granted_by = models.ForeignKey(
+        "accounts.User", blank=True, null=True, on_delete=models.SET_NULL, related_name="resits_granted",
+    )
+
+    class Meta:
+        ordering = ("-requested_at",)

@@ -15,7 +15,15 @@
     <div class="cd-result__score">{{ attempt.percentage }}%</div>
     <span class="pill {% if passed %}pill--success{% else %}pill--warn{% endif %}">{% if passed %}Passed{% else %}Not passed yet{% endif %}</span>
     <p class="small muted">Required score: {{ pass_mark }}% · {{ attempt.score }} of {{ attempt.maximum_score }} points</p>
-    {% if attempts_limited %}<p class="small muted">{{ remaining_attempts }} attempt{{ remaining_attempts|pluralize }} remaining.</p>{% endif %}
+    {% if attempts_limited and not passed %}
+      {% if blocked_reason == "wait" %}
+        <p class="small muted">You have used this round of attempts. You can try again from {{ retry_at|date:"j N Y, H:i" }}.</p>
+      {% elif blocked_reason == "resit" %}
+        <p class="small muted">You have used every attempt.{% if resit %} Your instructor has been asked to allow a resit.{% else %} Ask your instructor to allow a resit.{% endif %}</p>
+      {% else %}
+        <p class="small muted">{{ remaining_attempts }} attempt{{ remaining_attempts|pluralize }} remaining.</p>
+      {% endif %}
+    {% endif %}
     {% if not passed %}
       <p class="small" style="max-width:560px">You need {{ pass_mark }}% or more to pass. Review the questions below, revisit the lesson sections, and retake the assessment when you are ready.</p>
     {% endif %}
@@ -26,8 +34,12 @@
       {% else %}
         {% if retake_allowed %}
           <a class="btn btn--primary" href="{{ retake_url }}">Retake assessment</a>
+        {% elif blocked_reason == "resit" and not resit %}
+          <form method="post" action="{% url 'assessment-resit-request' attempt.assessment_id %}">{% csrf_token %}<button class="btn btn--primary" type="submit">Request a resit</button></form>
+        {% elif blocked_reason == "resit" %}
+          <span class="btn" aria-disabled="true">Resit requested</span>
         {% else %}
-          <span class="btn" aria-disabled="true">No attempts remaining — ask your instructor</span>
+          <span class="btn" aria-disabled="true">Try again from {{ retry_at|date:"j N, H:i" }}</span>
         {% endif %}
         <a class="btn btn--secondary" href="{{ return_to }}">Return to lessons</a>
       {% endif %}

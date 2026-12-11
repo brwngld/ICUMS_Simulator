@@ -2,7 +2,7 @@ from django import forms
 
 from django.core.exceptions import ValidationError
 
-from assessments.models import AnswerOption, AssessmentItem, Question, QuestionVersion
+from assessments.models import AnswerOption, Assessment, AssessmentItem, Question, QuestionVersion
 from learning.models import ContentBlock, Course, Module
 from onboarding.models import Programme, ProgrammeVersion
 
@@ -315,6 +315,10 @@ class AssessmentSettingsForm(forms.Form):
         help_text="Leave empty for unlimited attempts.",
     )
     randomize_questions = forms.BooleanField(required=False, initial=False, label="Show questions in random order")
+    time_limit_minutes = forms.IntegerField(
+        required=False, min_value=1, max_value=600, initial=30, label="Time limit (minutes)",
+        help_text="When time runs out, the answers given so far are submitted. Leave empty for no time limit.",
+    )
 
 
 class AssessmentQuestionForm(forms.Form):
@@ -337,6 +341,27 @@ class AssessmentQuestionForm(forms.Form):
         choices=(("1", "Answer 1"), ("2", "Answer 2"), ("3", "Answer 3"), ("4", "Answer 4")),
         initial="1",
     )
+
+    def __init__(self, *args, assessment=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        # Where the question comes from, so each sitting's draw is spread
+        # fairly (course builder plan, 2026-12-11): a module test's question
+        # names its lesson, a final exam's its module.
+        self.source_field = None
+        if assessment is not None and assessment.assessment_type == Assessment.Type.MODULE and assessment.module_id:
+            self.fields["source_lesson"] = forms.ModelChoiceField(
+                queryset=assessment.module.lessons.order_by("order", "title"), required=False,
+                label="From lesson", empty_label="— Choose the lesson —",
+                help_text="Each student gets questions spread across the lessons.",
+            )
+            self.source_field = "source_lesson"
+        elif assessment is not None and assessment.assessment_type == Assessment.Type.FINAL_THEORY:
+            self.fields["source_module"] = forms.ModelChoiceField(
+                queryset=assessment.programme_version.modules.order_by("order", "title"), required=False,
+                label="From module", empty_label="— Choose the module —",
+                help_text="Each student gets questions spread across the modules.",
+            )
+            self.source_field = "source_module"
 
     def clean(self):
         cleaned = super().clean()
@@ -366,13 +391,20 @@ class AssessmentQuestionForm(forms.Form):
                 explanation=data.get("explanation", ""), points=data["points"],
             )
             last_order = assessment.items.count()
-            AssessmentItem.objects.create(assessment=assessment, question_version=question_version, order=last_order + 1)
+            AssessmentItem.objects.create(
+                assessment=assessment, question_version=question_version, order=last_order + 1,
+                **({self.source_field: data.get(self.source_field)} if self.source_field else {}),
+            )
         else:
             question_version.prompt = data["prompt"]
             question_version.explanation = data.get("explanation", "")
             question_version.points = data["points"]
             question_version.save(update_fields=("prompt", "explanation", "points"))
             question_version.options.all().delete()
+            if self.source_field:
+                AssessmentItem.objects.filter(assessment=assessment, question_version=question_version).update(
+                    **{self.source_field: data.get(self.source_field)}
+                )
         for order, (position, label) in enumerate(data["completed_options"], start=1):
             AnswerOption.objects.create(
                 question_version=question_version, label=label,

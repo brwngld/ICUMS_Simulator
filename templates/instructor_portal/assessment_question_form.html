@@ -11,6 +11,7 @@
     {% csrf_token %}
     {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
     {{ form.prompt.as_field_group }}
+    {% if form.source_lesson %}{{ form.source_lesson.as_field_group }}{% elif form.source_module %}{{ form.source_module.as_field_group }}{% endif %}
     <div class="cd-fields-grid"><div class="cd-fields">{{ form.points.as_field_group }}</div><div class="cd-fields">{{ form.explanation.as_field_group }}</div></div>
     {{ form.option_1.as_field_group }}
     {{ form.option_2.as_field_group }}
