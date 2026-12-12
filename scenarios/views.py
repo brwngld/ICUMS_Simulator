@@ -2975,6 +2975,44 @@ def boe_declaration(request, declaration_id):
         })
     summary_item_totals = {"item_no": "", "hs_code": "", "cpc": "", "valuation_method": "", **item_totals}
 
+    # Summary tab values written as ICUMS shows them: "CODE, Name" pairs,
+    # amounts with commas, weights to two places.
+    def _code_name(code, name):
+        code, name = str(code or "").strip(), str(name or "").strip()
+        return f"{code}, {name}" if code and name else code or name
+
+    def _pair_from_stored(value, names):
+        text = str(value or "").strip()
+        if not text or "," in text:
+            return text
+        return _code_name(text, names.get(text.upper(), ""))
+
+    office_code, _, office_name = str(data.get("customs_office", "") or "").replace(",", " ").strip().partition(" ")
+    area_code = str(bl_values.get("customs_area", "") or "").strip()
+    area_name = (CustomsAreaCode.objects.filter(kind="area", code=area_code).values_list("name", flat=True).first() or "") if area_code else ""
+    packing_names = {"E": "Empty Container", "C": "Container", "L": "Loose", "O": "Other", "V": "Vehicle"}
+    currency_code = invoice_values["currency_code"]
+    summary_display = {
+        "customs_office": _code_name(office_code, office_name.strip()),
+        "form_type": "R, Release Prior to BOE" if general_values.get("form_type") == "R" else "G, General",
+        "customs_area": _code_name(area_code, area_name),
+        "location": _code_name(bl_values.get("location_code"), bl_values.get("location_name")),
+        "nationality": _pair_from_stored(bl_values.get("nationality"), COUNTRY_DISPLAY_NAMES),
+        "consignment_country": _pair_from_stored(bl_values.get("consignment_country"), COUNTRY_DISPLAY_NAMES),
+        "gross_weight": _boe_fmt_money(bl_values.get("gross_weight")),
+        "net_weight": _boe_fmt_money(bl_values.get("net_weight")),
+        "package_count": str(bl_values.get("package_count") or ""),
+        "package_unit": str(bl_values.get("package_unit") or "").split(",", 1)[0].strip(),
+        "containers": [{**container, "packing_label": _code_name(container.get("packing"), packing_names.get(str(container.get("packing", "")).upper(), ""))}
+                       for container in containers if isinstance(container, dict)],
+        "delivery_term": dict(delivery_term_options).get(str(invoice_values.get("delivery_term") or "").split(",", 1)[0].strip().upper(), invoice_values.get("delivery_term") or ""),
+        "currency": _code_name(currency_code, invoice_values["currency_name"]),
+        "currency_code": currency_code,
+        **{key: _boe_fmt_money(invoice_values.get(key)) for key in (
+            "fob_fcy", "fob_ncy", "freight_fcy", "freight_ncy", "insurance_fcy", "insurance_ncy",
+            "other_fcy", "other_ncy", "invoice_fcy", "invoice_ncy")},
+    }
+
     return render_student_page(request, "scenarios/boe_declaration.html", {
         "declaration": declaration,
         "is_draft": is_draft,
@@ -3018,6 +3056,7 @@ def boe_declaration(request, declaration_id):
         "item_quantity_units": ["KGM", "LTR", "MTR", "NO", "SET"],
         "summary_header": summary_header,
         "user_tax_rows": user_tax_rows,
+        "summary_display": summary_display,
         "summary_items": summary_items,
         "summary_item_totals": summary_item_totals,
         **_boe_tax_panel_context(declaration),

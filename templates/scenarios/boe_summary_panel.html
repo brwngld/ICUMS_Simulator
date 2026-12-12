@@ -1,177 +1,167 @@
-{# BOE Declaration — Summary tab panel content. Included inside <section class="card form-section boe-tab-panel" id="boe-tab-summary">. Inner content only. #}
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Summary</h2>
+{# BOE Declaration — Summary tab panel content, laid out as ICUMS's Summary tab (2026-12-12). Included inside <section class="card form-section boe-tab-panel" id="boe-tab-summary">. Inner content only. #}
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Summary</h2>
   <div class="kv">
-              <div class="kv__label">Job No.</div><div class="kv__field kv__field--left">{{ summary_header.job_no|default:"—" }}</div>
-              <div class="kv__label">Regime</div><div class="kv__field">{{ summary_header.regime|default:"—" }}</div>
-              <div class="kv__label">BoE No.</div><div class="kv__field kv__field--left">{{ summary_header.boe_no|default:"—" }}</div>
-              <div class="kv__label">Submission Date</div><div class="kv__field">{{ summary_header.submission_date|default:"—" }}</div>
-              <div class="kv__label">Status</div><div class="kv__field kv__field--left">{{ summary_header.status|default:"—" }}</div>
-              <div class="kv__label">Processing Status</div><div class="kv__field">{{ summary_header.processing_status|default:"—" }}</div>
-              <div class="kv__label">Manifest No.</div><div class="kv__field kv__field--left">{{ summary_header.manifest_no|default:"—" }}</div>
-              <div class="kv__label">BL/AWB No.</div><div class="kv__field">{{ summary_header.bl_awb_no|default:"—" }}</div>
+              <div class="kv__label">Job No.</div><div class="kv__field kv__field--left">{{ summary_header.job_no }}</div>
+              <div class="kv__label">Regime</div><div class="kv__field">{{ summary_header.regime }}</div>
+              <div class="kv__label">BoE No.</div><div class="kv__field kv__field--left">{{ summary_header.boe_no }}</div>
+              <div class="kv__label">Submission Date</div><div class="kv__field">{{ summary_header.submission_date }}</div>
+              <div class="kv__label">Status</div><div class="kv__field kv__field--left">{{ summary_header.status }}</div>
+              <div class="kv__label">Processing Status</div><div class="kv__field">{{ summary_header.processing_status }}</div>
+              <div class="kv__label">Manifest No.</div><div class="kv__field kv__field--left">{{ summary_header.manifest_no }}</div>
+              <div class="kv__label">BL/AWB No.</div><div class="kv__field">{{ summary_header.bl_awb_no }}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Tax Summary</h2>
-  <div class="table-wrap"><table class="table ucr-search-table"><thead><tr>
-    <th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Payable</th>{% if is_draft %}<th style="width:1%;"><button class="btn btn--secondary ucr-row-action" style="min-height:32px;padding:0 12px;font-size:13px" type="button" disabled title="User defined taxes are managed on the Tax tab">Add</button></th>{% endif %}
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">User Defined Tax Summary</h2>
+  <div class="table-wrap"><table class="table table--grid boe-summary-tax-table"><thead><tr>
+    <th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Payable</th>{% if is_draft %}<th><button class="btn btn--secondary ucr-row-action" type="button" disabled title="User defined taxes are added on each item">Add</button></th>{% endif %}
   </tr></thead><tbody>
-    {% for row in user_tax_rows %}<tr><td class="cell-center">{{ row.item_no }}</td><td class="cell-center">{{ row.code }}</td><td class="cell-left">{{ row.name }}</td><td class="cell-center">{{ row.amount }}</td></tr>{% empty %}<tr><td class="empty-row" colspan="{% if is_draft %}5{% else %}4{% endif %}">No Data.</td></tr>{% endfor %}
+    {% for row in user_tax_rows %}<tr><td class="cell-center">{{ row.item_no }}</td><td class="cell-center">{{ row.code }}</td><td class="cell-left">{{ row.name }}</td><td class="cell-right">{{ row.amount }}</td>{% if is_draft %}<td></td>{% endif %}</tr>{% empty %}<tr><td class="empty-row cell-center" colspan="{% if is_draft %}5{% else %}4{% endif %}">No Data.</td></tr>{% endfor %}
   </tbody></table></div>
   {% if is_draft %}<p class="small c-error">*Please ensure User Defined Taxes(if required) are inserted before submission</p>{% endif %}
 </div>
-
 {% if is_draft %}
-<div class="btn-row">
-  <button class="btn btn--secondary" id="summary-print" type="button">🖨 Print</button>
+<div class="btn-row boe-summary-actions">
+  <button class="btn btn--secondary" id="summary-print" type="button">Print</button>
   <button class="btn btn--secondary" id="summary-back" type="button">Back</button>
   <button class="btn btn--secondary" id="summary-save-draft" type="button">Save as Draft</button>
-  <button class="btn btn--secondary" id="summary-submit" type="button">🔘 Submit</button>
+  <button class="btn btn--primary" id="summary-submit" type="button">Submit</button>
 </div>
 {% endif %}
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">General</h2>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">General</h2>
   <div class="kv">
-              <div class="kv__label">Job No.</div><div class="kv__field kv__field--left">{{ summary_header.job_no|default:"—" }}</div>
-              <div class="kv__label">Status</div><div class="kv__field">{{ summary_header.status|default:"—" }}</div>
-              <div class="kv__label">BoE No.</div><div class="kv__field kv__field--left">{{ summary_header.boe_no|default:"—" }}</div>
-              <div class="kv__label">UCR No.</div><div class="kv__field">{{ general_values.ucr_no|default:"—" }}</div>
-              <div class="kv__label">Regime</div><div class="kv__field kv__field--left">{{ summary_header.regime|default:"—" }}</div>
-              <div class="kv__label">Customs Office</div><div class="kv__field">{{ general_values.customs_office|default:"—" }}</div>
+              <div class="kv__label">Job No.</div><div class="kv__field kv__field--left">{{ summary_header.job_no }}</div>
+              <div class="kv__label">Status</div><div class="kv__field">{{ summary_header.status }}</div>
+              <div class="kv__label">BoE No.</div><div class="kv__field kv__field--left">{{ summary_header.boe_no }}</div>
+              <div class="kv__label">UCR No.</div><div class="kv__field">{{ general_values.ucr_no }}</div>
+              <div class="kv__label">Regime</div><div class="kv__field kv__field--left">{{ summary_header.regime }}</div>
+              <div class="kv__label">Customs Office</div><div class="kv__field">{% firstof summary_display.customs_office general_values.customs_office %}</div>
               <div class="kv__label">CL. Plan</div><div class="kv__field kv__field--left">DPM, Declaration Post-Arrival</div>
-              <div class="kv__label">Declaration Form Type</div><div class="kv__field">G, General</div>
-              <div class="kv__label">User Reference No.</div><div class="kv__field kv__field--wide">{{ general_values.user_reference|default:"—" }}</div>
-              <div class="kv__label">Doc Date</div><div class="kv__field kv__field--left">{{ general_values.doc_date|default:"—" }}</div>
-              <div class="kv__label">Expiry Date For First Payment</div><div class="kv__field">{{ general_values.expiry_date|default:"—" }}</div>
-              <div class="kv__label">Dec Date</div><div class="kv__field kv__field--left">{{ general_values.dec_date|default:"—" }}</div>
-              <div class="kv__label">Post Entry Date</div><div class="kv__field">—</div>
+              <div class="kv__label">Declaration Form Type</div><div class="kv__field">{% firstof summary_display.form_type "G, General" %}</div>
+              <div class="kv__label">User Reference No.</div><div class="kv__field kv__field--wide">{{ general_values.user_reference }}</div>
+              <div class="kv__label">Doc Date</div><div class="kv__field kv__field--left">{{ general_values.doc_date }}</div>
+              <div class="kv__label">Expiry Date For First Payment</div><div class="kv__field">{{ general_values.expiry_date }}</div>
+              <div class="kv__label">Dec Date</div><div class="kv__field kv__field--left">{{ general_values.dec_date }}</div>
+              <div class="kv__label">Post Entry Date</div><div class="kv__field"></div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Exporter</h2>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Exporter</h2>
   <div class="kv">
-              <div class="kv__label">Exporter Name</div><div class="kv__field kv__field--left">{{ general_values.exporter_name|default:"—" }}</div>
-              <div class="kv__label">Country of Exporter</div><div class="kv__field">{{ general_values.exporter_country|default:"—" }}</div>
-              <div class="kv__label">Exporter Address</div><div class="kv__field kv__field--wide">{{ general_values.exporter_address|default:"—" }}</div>
+              <div class="kv__label">Exporter Name</div><div class="kv__field kv__field--left">{{ general_values.exporter_name }}</div>
+              <div class="kv__label">Country of Exporter</div><div class="kv__field">{{ general_values.exporter_country }}</div>
+              <div class="kv__label">Exporter Address</div><div class="kv__field kv__field--wide">{{ general_values.exporter_address }}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Importer</h2>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Importer</h2>
   <div class="kv">
-              <div class="kv__label">Importer Code</div><div class="kv__field kv__field--left"><div>{{ importer_code|default:"—" }}</div><div>{{ importer_name|default:"—" }}</div></div>
-              <div class="kv__label">Country of Importer</div><div class="kv__field">{{ general_values.importer_country|default:"—" }}</div>
-              <div class="kv__label">Importer Address</div><div class="kv__field kv__field--wide">{{ general_values.importer_address|default:"—" }}</div>
+              <div class="kv__label">Importer Code</div><div class="kv__field kv__field--left">{{ importer_code }}{% if importer_code and importer_name %}, {% endif %}{{ importer_name }}</div>
+              <div class="kv__label">Country of Importer</div><div class="kv__field">{{ general_values.importer_country }}</div>
+              <div class="kv__label">Importer Address</div><div class="kv__field kv__field--wide">{{ general_values.importer_address }}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Consignee</h2>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Consignee</h2>
   <div class="kv">
-              <div class="kv__label">Consignee Code</div><div class="kv__field kv__field--wide"><div>{{ consignee_code|default:"—" }}</div><div>{{ consignee_name|default:"—" }}</div></div>
-              <div class="kv__label">Consignee Address</div><div class="kv__field kv__field--wide">{{ general_values.consignee_address|default:"—" }}</div>
+              <div class="kv__label">Consignee Code</div><div class="kv__field kv__field--wide">{{ consignee_code }}{% if consignee_code and consignee_name %}, {% endif %}{{ consignee_name }}</div>
+              <div class="kv__label">Consignee Address</div><div class="kv__field kv__field--wide">{{ general_values.consignee_address }}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Declarant Code</h2>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Declarant Code</h2>
   <div class="kv">
-              <div class="kv__label">Declarant TIN</div><div class="kv__field kv__field--left">{{ general_values.declarant_tin|default:"—" }}</div>
-              <div class="kv__label">Declarant Code</div><div class="kv__field">{{ general_values.declarant_code|default:"—" }}</div>
-              <div class="kv__label">Declarant Name</div><div class="kv__field kv__field--left">{{ general_values.declarant_name|default:"—" }}</div>
-              <div class="kv__label">Declarant Address</div><div class="kv__field">{{ general_values.declarant_address|default:"—" }}</div>
+              <div class="kv__label">Declarant TIN</div><div class="kv__field kv__field--left">{{ general_values.declarant_tin }}</div>
+              <div class="kv__label">Declarant Code</div><div class="kv__field">{{ general_values.declarant_code }}</div>
+              <div class="kv__label">Declarant Name</div><div class="kv__field kv__field--left">{{ general_values.declarant_name }}</div>
+              <div class="kv__label">Declarant Address</div><div class="kv__field">{{ general_values.declarant_address }}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Taxpayer</h2>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Taxpayer</h2>
   <div class="kv">
-              <div class="kv__label">Taxpayer Code</div><div class="kv__field kv__field--left">{{ general_values.taxpayer_code|default:"—" }}</div>
+              <div class="kv__label">Taxpayer Code</div><div class="kv__field kv__field--left">{{ general_values.taxpayer_code }}</div>
               <div class="kv__label">Taxpayer</div><div class="kv__field">{% if taxpayer == 'consignee' %}CN, Consignee{% elif taxpayer == 'declarant' %}CH, Declarant{% else %}IM, Importer{% endif %}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">BL/AWB Details</h2>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">BL/AWB Details</h2>
   <div class="kv">
-              <div class="kv__label">Manifest No.</div><div class="kv__field kv__field--left">{{ bl_values.manifest_no|default:"—" }}</div>
-              <div class="kv__label">BL/AWB No.</div><div class="kv__field">{{ bl_values.bl_awb_no|default:"—" }}</div>
+              <div class="kv__label">Manifest No.</div><div class="kv__field kv__field--left">{{ bl_values.manifest_no }}</div>
+              <div class="kv__label">BL/AWB No.</div><div class="kv__field">{{ bl_values.bl_awb_no }}</div>
               <div class="kv__label">Transport Mode</div><div class="kv__field kv__field--wide">{{ declaration.ucr.transport_mode }}</div>
-              <div class="kv__label">Manifest No. Date</div><div class="kv__field kv__field--left">{{ bl_values.manifest_date|default:"—" }}</div>
-              <div class="kv__label">Entry/Exit Office</div><div class="kv__field">{{ general_values.customs_office|default:"—" }}</div>
-              <div class="kv__label">Customs Area</div><div class="kv__field kv__field--left">{{ bl_values.customs_area|default:"—" }}</div>
-              <div class="kv__label">Location of Goods</div><div class="kv__field">{{ bl_values.location_code|default:"—" }}{% if bl_values.location_name %}, {{ bl_values.location_name }}{% endif %}</div>
-              <div class="kv__label">Vessel Name</div><div class="kv__field kv__field--left">{{ bl_values.vessel_name|default:"—" }}</div>
-              <div class="kv__label">Voyage/Flight No.</div><div class="kv__field">{{ bl_values.voyage_no|default:"—" }}</div>
-              <div class="kv__label">Manifest Freight</div><div class="kv__field kv__field--left" style="text-align:right;">{{ bl_values.manifest_freight|default:"—" }}</div>
-              <div class="kv__label">Nationality</div><div class="kv__field">{{ bl_values.nationality|default:"—" }}</div>
-              <div class="kv__label">Port of Unloading</div><div class="kv__field kv__field--left">{{ bl_values.port_of_loading|default:"—" }}</div>
-              <div class="kv__label">Place of Shipment</div><div class="kv__field">{{ bl_values.place_of_landing|default:"—" }}</div>
-              <div class="kv__label">Gross Weight(Kgs)</div><div class="kv__field kv__field--left" style="text-align:right;">{{ bl_values.gross_weight|default:"—" }}</div>
-              <div class="kv__label">Net Weight(Kgs)</div><div class="kv__field" style="text-align:right;">{{ bl_values.net_weight|default:"—" }}</div>
-              <div class="kv__label">Total Package (CT)</div><div class="kv__field kv__field--left" style="text-align:right;">{{ bl_values.package_count|default:"—" }}</div>
-              <div class="kv__label">Volume (m3)</div><div class="kv__field" style="text-align:right;">{{ bl_values.volume|default:"—" }}</div>
-              <div class="kv__label">Country of Consignment/Destination</div><div class="kv__field kv__field--left">{{ bl_values.consignment_country|default:"—" }}</div>
-              <div class="kv__label">Consignment Date</div><div class="kv__field">{{ bl_values.consignment_date|default:"—" }}</div>
-              <div class="kv__label">Container Indicator (6/F/L)</div><div class="kv__field kv__field--left">{{ bl_values.container_indicator|default:"—" }}</div>
-              <div class="kv__label">Risk Level</div><div class="kv__field">{{ bl_values.risk_level|default:"—" }}</div>
-              <div class="kv__label">Marks and Numbers</div><div class="kv__field kv__field--wide">{{ bl_values.marks_numbers|default:"—" }}</div>
+              <div class="kv__label">Manifest No. Date</div><div class="kv__field kv__field--left">{{ bl_values.manifest_date }}</div>
+              <div class="kv__label">Entry/Exit Office</div><div class="kv__field">{% firstof summary_display.customs_office general_values.customs_office %}</div>
+              <div class="kv__label">Customs Area</div><div class="kv__field kv__field--left">{% firstof summary_display.customs_area bl_values.customs_area %}</div>
+              <div class="kv__label">Location of Goods</div><div class="kv__field">{% if summary_display.location %}{{ summary_display.location }}{% else %}{{ bl_values.location_code }}{% if bl_values.location_name %}, {{ bl_values.location_name }}{% endif %}{% endif %}</div>
+              <div class="kv__label">Vessel Name</div><div class="kv__field kv__field--left">{{ bl_values.vessel_name }}</div>
+              <div class="kv__label">Voyage/Flight No.</div><div class="kv__field">{{ bl_values.voyage_no }}</div>
+              <div class="kv__label">Manifest Freight</div><div class="kv__field kv__field--left">{{ bl_values.manifest_freight }}</div>
+              <div class="kv__label">Nationality</div><div class="kv__field">{% firstof summary_display.nationality bl_values.nationality %}</div>
+              <div class="kv__label">Port of Unloading</div><div class="kv__field kv__field--left">{{ bl_values.port_of_loading }}</div>
+              <div class="kv__label">Place of Shipment</div><div class="kv__field">{{ bl_values.place_of_landing }}</div>
+              <div class="kv__label">Gross Weight(Kgs)</div><div class="kv__field kv__field--left cell-right">{% firstof summary_display.gross_weight bl_values.gross_weight %}</div>
+              <div class="kv__label">Net Weight(Kgs)</div><div class="kv__field cell-right">{% firstof summary_display.net_weight bl_values.net_weight %}</div>
+              <div class="kv__label">Total Package ({% firstof summary_display.package_unit bl_values.package_unit %})</div><div class="kv__field kv__field--left cell-right">{% firstof summary_display.package_count bl_values.package_count %}</div>
+              <div class="kv__label">Volume (m3)</div><div class="kv__field cell-right">{{ bl_values.volume }}</div>
+              <div class="kv__label">Country of Consignment/Destination</div><div class="kv__field kv__field--left">{% firstof summary_display.consignment_country bl_values.consignment_country %}</div>
+              <div class="kv__label">Consignment Date</div><div class="kv__field">{{ bl_values.consignment_date }}</div>
+              <div class="kv__label">Container Indicator (G/F/L)</div><div class="kv__field kv__field--left">{{ bl_values.container_indicator }}</div>
+              <div class="kv__label">Risk Level</div><div class="kv__field">{{ bl_values.risk_level }}</div>
+              <div class="kv__label">Marks and Numbers</div><div class="kv__field kv__field--wide">{{ bl_values.marks_numbers }}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Container / Chassis List</h2>
-  <div style="text-align:right; font-size:.78rem; color:var(--muted); margin-bottom:.3rem;">Total : {{ containers|length }}</div>
-  <table class="table ucr-search-table"><thead><tr><th>No.</th><th>Packing Type</th><th>Container No. / Chassis No.</th><th>Container Size</th><th>Seal No.</th></tr></thead><tbody>
-    {% for container in containers %}<tr><td class="cell-center">{{ forloop.counter }}</td><td class="cell-left">{{ container.packing }}</td><td class="cell-center">{{ container.number }}</td><td class="cell-center">{{ container.size }}</td><td class="cell-center">{{ container.seal }}</td></tr>{% empty %}<tr><td class="empty-row" colspan="5">No data found.</td></tr>{% endfor %}
-  </tbody></table>
-</div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Invoice Details</h2>
-  <div class="kv">
-              <div class="kv__label">Delivery Terms</div><div class="kv__field kv__field--left">{{ invoice_values.delivery_term|default:"—" }}</div>
-              <div class="kv__label">Country of Delivery</div><div class="kv__field">{{ invoice_values.country_of_delivery|default:"—" }}</div>
-              <div class="kv__label">Delivery Place</div><div class="kv__field kv__field--wide">{{ invoice_values.delivery_place|default:"—" }}</div>
-              <div class="kv__label">Currency</div><div class="kv__field kv__field--left">{{ invoice_values.currency|default:"—" }}</div>
-              <div class="kv__label">Exchange Rate</div><div class="kv__field" style="text-align:right;">{{ invoice_values.exchange_rate|default:"—" }}</div>
-              <div class="kv__label">Total FOB FCY</div><div class="kv__field kv__field--left" style="text-align:right;">{{ invoice_values.fob_fcy|default:"—" }}</div>
-              <div class="kv__label">Total FOB NCY (GHS)</div><div class="kv__field" style="text-align:right;">{{ invoice_values.fob_ncy|default:"—" }}</div>
-              <div class="kv__label">Total Freight FCY</div><div class="kv__field kv__field--left" style="text-align:right;">{{ invoice_values.freight_fcy|default:"—" }}</div>
-              <div class="kv__label">Total Freight NCY (GHS)</div><div class="kv__field" style="text-align:right;">{{ invoice_values.freight_ncy|default:"—" }}</div>
-              <div class="kv__label">Total Insurance FCY</div><div class="kv__field kv__field--left" style="text-align:right;">{{ invoice_values.insurance_fcy|default:"—" }}</div>
-              <div class="kv__label">Total Insurance NCY (GHS)</div><div class="kv__field" style="text-align:right;">{{ invoice_values.insurance_ncy|default:"—" }}</div>
-              <div class="kv__label">Total Other Costs FCY</div><div class="kv__field kv__field--left" style="text-align:right;">{{ invoice_values.other_fcy|default:"—" }}</div>
-              <div class="kv__label">Total Other Costs NCY (GHS)</div><div class="kv__field" style="text-align:right;">{{ invoice_values.other_ncy|default:"—" }}</div>
-              <div class="kv__label">Total Invoice FCY</div><div class="kv__field kv__field--left" style="text-align:right;">{{ invoice_values.invoice_fcy|default:"—" }}</div>
-              <div class="kv__label">Total Invoice NCY (GHS)</div><div class="kv__field" style="text-align:right;">{{ invoice_values.invoice_ncy|default:"—" }}</div>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Number Of Containers Status</h2>
+  <div class="kv boe-kv-row4">
+              <div class="kv__label">Container Category</div><div class="kv__field">{{ bl_values.container_category }}</div>
+              <div class="kv__label">Up to 20 feet</div><div class="kv__field">{{ bl_values.containers_20 }}</div>
+              <div class="kv__label">30 feet or more (30/35/40, etc) feet</div><div class="kv__field">{{ bl_values.containers_30 }}</div>
+              <div class="kv__label">Cars and Non-containerised Vehicles</div><div class="kv__field">{{ bl_values.containers_cars }}</div>
             </div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Additional Info.</h2>
-  <div class="kv">
-              <div class="kv__label">Mode of payment</div><div class="kv__field kv__field--wide">{{ mode_of_payment_display|default:"—" }}</div>
-            </div>
-</div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">System Defined Attached Documents</h2>
-  <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
-    {% for doc in system_documents %}<tr><td class="cell-center">{{ doc.code }}</td><td class="cell-left">{{ doc.name }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-left">{{ doc.reference }}</td></tr>{% empty %}<tr><td class="empty-row" colspan="4">No data found.</td></tr>{% endfor %}
+<div class="card form-section boe-section boe-summary-card"><div class="boe-section-head"><h2 class="form-title boe-section-title">Container / Chassis List</h2><span class="small muted">Total : {% if summary_display.containers %}{{ summary_display.containers|length }}{% else %}{{ containers|length }}{% endif %}</span></div>
+  <div class="table-wrap"><table class="table table--grid boe-summary-container-table"><thead><tr><th>No.</th><th>Packing Type</th><th>Container No. / Chassis No.</th><th>Container Size</th><th>Seal No.</th></tr></thead><tbody>
+    {% if summary_display.containers %}{% for container in summary_display.containers %}<tr><td class="cell-center">{{ forloop.counter }}</td><td class="cell-left">{% firstof container.packing_label container.packing %}</td><td class="cell-center">{{ container.number }}</td><td class="cell-center">{{ container.size }}</td><td class="cell-center">{{ container.seal }}</td></tr>{% endfor %}{% else %}{% for container in containers %}<tr><td class="cell-center">{{ forloop.counter }}</td><td class="cell-left">{% firstof container.packing_label container.packing %}</td><td class="cell-center">{{ container.number }}</td><td class="cell-center">{{ container.size }}</td><td class="cell-center">{{ container.seal }}</td></tr>{% empty %}<tr><td class="empty-row cell-center" colspan="5">No data found.</td></tr>{% endfor %}{% endif %}
   </tbody></table></div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Attached Documents</h2>
-  <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>No.</th><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
-    {% for doc in user_documents %}<tr><td class="cell-center">{{ forloop.counter }}</td><td class="cell-center">{{ doc.code }}</td><td class="cell-left">{{ doc.name }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-left">{{ doc.reference }}</td></tr>{% empty %}<tr><td class="empty-row" colspan="5">No data found.</td></tr>{% endfor %}
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Invoice Details</h2>
+  <div class="kv">
+              <div class="kv__label">Delivery Terms</div><div class="kv__field kv__field--left">{% firstof summary_display.delivery_term invoice_values.delivery_term %}</div>
+              <div class="kv__label">Country of Delivery</div><div class="kv__field">{{ invoice_values.country_of_delivery }}</div>
+              <div class="kv__label">Delivery Place</div><div class="kv__field kv__field--wide">{{ invoice_values.delivery_place }}</div>
+              <div class="kv__label">Currency</div><div class="kv__field kv__field--left">{% firstof summary_display.currency invoice_values.currency %}</div>
+              <div class="kv__label">Exchange Rate</div><div class="kv__field cell-right">{{ invoice_values.exchange_rate }}</div>
+              <div class="kv__label">Total FOB FCY ({% firstof summary_display.currency_code invoice_values.currency_code %})</div><div class="kv__field kv__field--left cell-right">{% firstof summary_display.fob_fcy invoice_values.fob_fcy %}</div>
+              <div class="kv__label">Total FOB NCY (GHS)</div><div class="kv__field cell-right">{% firstof summary_display.fob_ncy invoice_values.fob_ncy %}</div>
+              <div class="kv__label">Total Freight FCY ({% firstof summary_display.currency_code invoice_values.currency_code %})</div><div class="kv__field kv__field--left cell-right">{% firstof summary_display.freight_fcy invoice_values.freight_fcy %}</div>
+              <div class="kv__label">Total Freight NCY (GHS)</div><div class="kv__field cell-right">{% firstof summary_display.freight_ncy invoice_values.freight_ncy %}</div>
+              <div class="kv__label">Total Insurance FCY ({% firstof summary_display.currency_code invoice_values.currency_code %})</div><div class="kv__field kv__field--left cell-right">{% firstof summary_display.insurance_fcy invoice_values.insurance_fcy %}</div>
+              <div class="kv__label">Total Insurance NCY (GHS)</div><div class="kv__field cell-right">{% firstof summary_display.insurance_ncy invoice_values.insurance_ncy %}</div>
+              <div class="kv__label">Total Other Costs FCY ({% firstof summary_display.currency_code invoice_values.currency_code %})</div><div class="kv__field kv__field--left cell-right">{% firstof summary_display.other_fcy invoice_values.other_fcy %}</div>
+              <div class="kv__label">Total Other Costs NCY (GHS)</div><div class="kv__field cell-right">{% firstof summary_display.other_ncy invoice_values.other_ncy %}</div>
+              <div class="kv__label">Total Invoice FCY ({% firstof summary_display.currency_code invoice_values.currency_code %})</div><div class="kv__field kv__field--left cell-right">{% firstof summary_display.invoice_fcy invoice_values.invoice_fcy %}</div>
+              <div class="kv__label">Total Invoice NCY (GHS)</div><div class="kv__field cell-right">{% firstof summary_display.invoice_ncy invoice_values.invoice_ncy %}</div>
+            </div>
+</div>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Additional Info.</h2>
+  <div class="kv">
+              <div class="kv__label">Mode of payment</div><div class="kv__field kv__field--wide">{{ mode_of_payment_display }}</div>
+            </div>
+</div>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">System Defined Attached Documents</h2>
+  <div class="table-wrap"><table class="table table--grid boe-summary-doc-table"><thead><tr><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
+    {% for doc in system_documents %}<tr><td class="cell-center">{{ doc.code }}</td><td class="cell-left">{{ doc.name }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-left">{{ doc.reference }}</td></tr>{% empty %}<tr><td class="empty-row cell-center" colspan="4">No data found.</td></tr>{% endfor %}
   </tbody></table></div>
 </div>
-
-<div class="card form-section boe-section"><h2 class="form-title boe-section-title">Item List</h2>
-  <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>Item No.</th><th>HS</th><th>CPC</th><th>Valuation Method</th><th>Gross Weight</th><th>Net Weight</th><th>FOB FCY</th><th>Freight FCY</th><th>Insurance FCY</th><th>Other Costs FCY</th><th>Customs Value FCY</th><th>Customs Value NCY</th></tr></thead><tbody>
-    {% for item in summary_items %}<tr><td class="cell-center">{{ item.item_no }}</td><td class="cell-center">{{ item.hs_code }}</td><td class="cell-center">{{ item.cpc }}</td><td class="cell-left">{{ item.valuation_method }}</td><td class="cell-center">{{ item.gross_weight }}</td><td class="cell-center">{{ item.net_weight }}</td><td class="cell-center">{{ item.fob_fcy }}</td><td class="cell-center">{{ item.freight_fcy }}</td><td class="cell-center">{{ item.insurance_fcy }}</td><td class="cell-center">{{ item.other_costs_fcy }}</td><td class="cell-center">{{ item.customs_value_fcy }}</td><td class="cell-center">{{ item.customs_value_ncy }}</td></tr>{% empty %}<tr><td class="empty-row" colspan="12">No data found.</td></tr>{% endfor %}
-  </tbody><tfoot><tr><th colspan="4">Total</th><th style="text-align:right;">{{ summary_item_totals.gross_weight }}</th><th style="text-align:right;">{{ summary_item_totals.net_weight }}</th><th style="text-align:right;">{{ summary_item_totals.fob_fcy }}</th><th style="text-align:right;">{{ summary_item_totals.freight_fcy }}</th><th style="text-align:right;">{{ summary_item_totals.insurance_fcy }}</th><th style="text-align:right;">{{ summary_item_totals.other_costs_fcy }}</th><th style="text-align:right;">{{ summary_item_totals.customs_value_fcy }}</th><th style="text-align:right;">{{ summary_item_totals.customs_value_ncy }}</th></tr></tfoot></table></div>
-  <div style="display:flex; justify-content:space-between; font-size:.78rem; color:var(--muted);"><span>Total : {{ summary_items|length }}</span><span>Page : 1/1 &nbsp; 10</span></div>
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">User Defined Attached Documents</h2>
+  <div class="table-wrap"><table class="table table--grid boe-summary-userdoc-table"><thead><tr><th>No.</th><th>Document Code</th><th>Description</th><th>Requirement</th><th>Document Reference No.</th></tr></thead><tbody>
+    {% for doc in user_documents %}<tr><td class="cell-center">{{ forloop.counter }}</td><td class="cell-center">{{ doc.code }}</td><td class="cell-left">{{ doc.name }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-left">{{ doc.reference }}</td></tr>{% empty %}<tr><td class="empty-row cell-center" colspan="5">No data found.</td></tr>{% endfor %}
+  </tbody></table></div>
 </div>
-
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Item List</h2>
+  <div class="table-wrap"><table class="table table--grid boe-item-table boe-summary-item-table"><thead><tr><th>Item No.</th><th>HS</th><th>CPC</th><th>Valuation Method</th><th>Gross Weight</th><th>Net Weight</th><th>FOB FCY</th><th>Freight FCY</th><th>Insurance FCY</th><th>Other Costs FCY</th><th>Customs Value FCY</th><th>Customs Value NCY</th></tr></thead><tbody>
+    {% for item in summary_items %}<tr><td class="cell-center">{{ item.item_no }}</td><td class="cell-center">{{ item.hs_code }}</td><td class="cell-center">{{ item.cpc }}</td><td class="cell-center">{{ item.valuation_method }}</td><td class="cell-right">{{ item.gross_weight }}</td><td class="cell-right">{{ item.net_weight }}</td><td class="cell-right">{{ item.fob_fcy }}</td><td class="cell-right">{{ item.freight_fcy }}</td><td class="cell-right">{{ item.insurance_fcy }}</td><td class="cell-right">{{ item.other_costs_fcy }}</td><td class="cell-right">{{ item.customs_value_fcy }}</td><td class="cell-right">{{ item.customs_value_ncy }}</td></tr>{% empty %}<tr><td class="empty-row cell-center" colspan="12">No data found.</td></tr>{% endfor %}
+  </tbody><tfoot><tr class="boe-item-total"><th colspan="4" class="cell-center">Total</th><th class="cell-right">{{ summary_item_totals.gross_weight }}</th><th class="cell-right">{{ summary_item_totals.net_weight }}</th><th class="cell-right">{{ summary_item_totals.fob_fcy }}</th><th class="cell-right">{{ summary_item_totals.freight_fcy }}</th><th class="cell-right">{{ summary_item_totals.insurance_fcy }}</th><th class="cell-right">{{ summary_item_totals.other_costs_fcy }}</th><th class="cell-right">{{ summary_item_totals.customs_value_fcy }}</th><th class="cell-right">{{ summary_item_totals.customs_value_ncy }}</th></tr></tfoot></table></div>
+  <div class="boe-summary-pager small muted"><span>Total : {{ summary_items|length }}</span><span>Page : 1/1 &nbsp; 10</span></div>
+</div>
 {% if is_draft %}
-<div class="btn-row">
-  <button class="btn btn--secondary" id="summary-print-bottom" type="button">🖨 Print</button>
+<div class="btn-row boe-summary-actions">
+  <button class="btn btn--secondary" id="summary-print-bottom" type="button">Print</button>
   <button class="btn btn--secondary" id="summary-back-bottom" type="button">Back</button>
   <button class="btn btn--secondary" id="summary-save-draft-bottom" type="button">Save as Draft</button>
-  <button class="btn btn--secondary" id="summary-submit-bottom" type="button">🔘 Submit</button>
+  <button class="btn btn--primary" id="summary-submit-bottom" type="button">Submit</button>
 </div>
 {% endif %}

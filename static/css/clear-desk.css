@@ -1036,3 +1036,14 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .sim-shell .boe-usertax-table td:nth-child(-n+2) { text-align: center !important; }
 .sim-shell .boe-usertax-table tbody tr { cursor: pointer; }
 .sim-shell [data-item-subpanel] > .btn-row { gap: 12px; justify-content: flex-end; }
+/* BOE Summary tab as ICUMS (2026-12-12): action buttons on the right, grid
+   tables, the container counts in one row. */
+.sim-shell .boe-summary-actions { justify-content: flex-end; gap: 8px; }
+.sim-shell .boe-section.boe-summary-card .boe-section-head { margin-bottom: 8px; }
+.sim-shell .boe-summary-tax-table, .sim-shell .boe-summary-doc-table, .sim-shell .boe-summary-userdoc-table, .sim-shell .boe-summary-container-table { table-layout: fixed; width: 100%; }
+.sim-shell .boe-summary-tax-table th:nth-child(5) { width: 80px; text-align: center; }
+.sim-shell .boe-summary-doc-table th:nth-child(1), .sim-shell .boe-summary-doc-table th:nth-child(3) { width: 130px; }
+.sim-shell .boe-summary-userdoc-table th:nth-child(1) { width: 60px; }
+.sim-shell .boe-summary-userdoc-table th:nth-child(2), .sim-shell .boe-summary-userdoc-table th:nth-child(4) { width: 130px; }
+.sim-shell .boe-summary-container-table th:nth-child(1) { width: 60px; }
+.sim-shell .boe-summary-pager { display: flex; justify-content: space-between; margin-top: 8px; }

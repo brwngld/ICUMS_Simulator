@@ -272,7 +272,7 @@ def test_summary_panel_item_list_totals_and_pagination():
     html = render()
     assert "Item No." in html
     assert "Customs Value NCY" in html
-    assert "<th colspan=\"4\">Total</th>" in html
+    assert "<th colspan=\"4\" class=\"cell-center\">Total</th>" in html
     for total_value in (
         "26,359.7450",
         "7,576.00",
