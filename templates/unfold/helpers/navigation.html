@@ -54,7 +54,7 @@ simulator-access card. /instructor/ pages get the instructor sidebar
       </div>
       {% if item.children %}
         <div class="nav-sub" id="nav-sub-{{ forloop.counter }}"{% if not item.open %} hidden{% endif %}>
-          {% for child in item.children %}<a href="{{ child.link }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a>{% endfor %}
+          {% for child in item.children %}<a href="{{ child.link }}"{% if child.pay_bills %} data-pay-open{% endif %}{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a>{% endfor %}
         </div>
       {% endif %}
     {% else %}
@@ -82,4 +82,5 @@ simulator-access card. /instructor/ pages get the instructor sidebar
     document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
   }));
 </script>
+{% if user.is_authenticated %}{% include "core/_pay_bills.html" %}{% endif %}
 {% endif %}

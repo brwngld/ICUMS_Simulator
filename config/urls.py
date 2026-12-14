@@ -21,7 +21,7 @@ from django.views.generic import RedirectView
 
 from accounts.views import LoginView
 from core import views as core_views
-from scenarios import desk
+from scenarios import desk, payment_views
 
 handler403 = "core.views.permission_denied"
 
@@ -41,6 +41,9 @@ urlpatterns = [
     path("assessments/", include("assessments.urls")),
     path("instructor/", include("instructor_portal.urls")),
     path("practical/", include("scenarios.urls")),
+    # Paying tax bills happens outside the simulator, as it does outside ICUMS.
+    path("bills/check/", payment_views.bills_check, name="bills-check"),
+    path("bills/pay/", payment_views.bills_pay, name="bills-pay"),
     path("practical/assessment/", include("assessment.urls")),
     path("practical-results/", include("evaluations.urls")),
     path("records/", include("reports.urls")),

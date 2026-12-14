@@ -1454,6 +1454,26 @@ class BoeBill(models.Model):
         return "Receipt" if self.received_at else "Issued"
 
 
+class BoePayment(models.Model):
+    """A training payment of one student's bills, in full (scenarios.bill_payments)."""
+
+    reference = models.CharField(max_length=24, unique=True)
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="bill_payments")
+    bills = models.ManyToManyField(BoeBill, related_name="payments")
+    amount = models.DecimalField(max_digits=14, decimal_places=2)
+    paid_at = models.DateTimeField()
+    paid_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    undone_at = models.DateTimeField(null=True, blank=True)
+    undone_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    undo_reason = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        ordering = ("-paid_at", "-pk")
+
+    def __str__(self) -> str:
+        return self.reference
+
+
 class BoeObjection(models.Model):
     """The declarant's objection to an assessment, and customs' reply."""
 

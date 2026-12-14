@@ -1,0 +1,38 @@
+{% load static %}{% comment %}
+The Pay bills popup (2026-12-14), opened from the learning menu. The script
+moves it out of the menu, so a closed or collapsed menu never hides it.
+{% endcomment %}
+<dialog id="pay-bills-dialog" class="dialog cd" style="width:min(820px,calc(100vw - 24px));max-width:none;background:var(--surface)" aria-labelledby="pay-bills-title" data-check-url="{% url 'bills-check' %}" data-pay-url="{% url 'bills-pay' %}">
+  <form class="dialog__card" id="pay-bills-form">{% csrf_token %}
+    <div class="dialog__head"><h2 id="pay-bills-title">Pay bills</h2><button class="icon-btn" type="button" data-pay-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="dialog__help">Training payment. No real money is taken, and you are never asked for card, bank or mobile money details.</p>
+    <div class="stack" style="gap:14px" data-pay-step="enter">
+      <label class="stack" style="gap:4px"><span class="small">Bill numbers</span><textarea class="textarea" name="bills" rows="3" maxlength="1000" required autocomplete="off" spellcheck="false" aria-describedby="pay-bills-hint"></textarea></label>
+      <p class="small muted" id="pay-bills-hint">Copy them from Bill Information on your BOE's Assessment tab. Put each number on its own line.</p>
+    </div>
+    <div class="stack" style="gap:14px" data-pay-step="review" hidden>
+      <div class="table-wrap"><table class="table" style="min-width:0">
+        <thead><tr><th scope="col">Bill No.</th><th scope="col">Type</th><th scope="col">Due Date</th><th scope="col" style="text-align:right">Amount(GHS)</th></tr></thead>
+        <tbody id="pay-bills-rows"></tbody>
+        <tfoot><tr><th scope="row" colspan="3">Total</th><th style="text-align:right" id="pay-bills-total"></th></tr></tfoot>
+      </table></div>
+      <div class="stack" style="gap:14px" id="pay-bills-taxes"></div>
+      <template id="pay-bills-tax-template"><details open><summary class="small" style="cursor:pointer;font-weight:600;margin-bottom:8px"></summary>
+        <div class="table-wrap"><table class="table small" style="min-width:0">
+          <thead><tr><th scope="col">Tax Code</th><th scope="col">Tax</th><th scope="col" style="text-align:right">Base Amount (GHS)</th><th scope="col">TBC</th><th scope="col" style="text-align:right">Rate(%)</th><th scope="col" style="text-align:right">Amount Payable (GHS)</th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><th scope="row" colspan="5">Total</th><th style="text-align:right"></th></tr></tfoot>
+        </table></div></details></template>
+    </div>
+    <div class="stack" style="gap:6px" data-pay-step="done" hidden>
+      <p class="form-status" role="status">Payment made.</p>
+      <dl class="cd-dl small" style="display:grid;grid-template-columns:max-content 1fr;gap:6px 18px"><dt>Payment Reference</dt><dd id="pay-bills-reference"></dd><dt>Amount(GHS)</dt><dd id="pay-bills-amount"></dd><dt>Date</dt><dd id="pay-bills-date"></dd></dl>
+    </div>
+    <p class="form-status is-error" id="pay-bills-error" role="alert" hidden></p>
+    <div class="dialog__actions">
+      <button class="btn btn--secondary" type="button" data-pay-back hidden>Change bills</button>
+      <button class="btn btn--primary" type="submit" id="pay-bills-next">Check bills</button>
+    </div>
+  </form>
+</dialog>
+<script src="{% static 'js/pay-bills.js' %}?v=20261214-4" defer></script>

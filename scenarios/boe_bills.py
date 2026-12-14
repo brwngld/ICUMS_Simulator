@@ -3,7 +3,7 @@
 Accepting the assessment issues a General bill for the payable tax and the
 fixed CHA Levy. Until it is paid, the General bill follows the exchange rate:
 when a new rate changes the duty, the bill is cancelled and its next version
-issued. There is no payment step yet, so no bill has a receipt.
+issued. Payment is in scenarios.bill_payments.
 """
 
 from copy import deepcopy
@@ -11,6 +11,7 @@ from datetime import timedelta
 from decimal import ROUND_HALF_UP, Decimal
 
 from django.db import transaction
+from django.db.models import Max, Q
 from django.utils import timezone
 
 from assessment.service import _tax_decimal, compute_boe_assessment
@@ -109,3 +110,15 @@ def update_bills(declaration):
         declaration.assessment_figures = {**figures, "rates": used}
         declaration.save(update_fields=("assessment_rows", "assessment_total", "assessment_figures", "updated_at"))
         _issue_general(declaration, changed_at)
+
+
+def update_stale_bills(declarations):
+    """update_bills for those of ``declarations`` with no bills yet, or a rate newer than an unpaid General bill."""
+    from .models import BoeBill, BoeDeclaration, CurrencyRate
+
+    latest = CurrencyRate.objects.aggregate(latest=Max("updated_at"))["latest"]
+    due = Q(bills__isnull=True)
+    if latest:
+        due |= Q(bills__kind=BoeBill.Kind.GENERAL, bills__cancelled_at__isnull=True, bills__received_at__isnull=True, bills__issued_at__lt=latest)
+    for declaration in declarations.filter(due, status=BoeDeclaration.Status.ACCEPTED).distinct():
+        update_bills(declaration)

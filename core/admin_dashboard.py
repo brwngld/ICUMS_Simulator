@@ -200,6 +200,7 @@ def _admin_navigation():
                     {"title": "Commercial documents", "link": reverse_lazy("admin:scenarios_commercialdocument_changelist"), "permission": _model_perm("scenarios", "commercialdocument")},
                     {"title": "BOE declarations", "link": reverse_lazy("admin:scenarios_boedeclaration_changelist"), "permission": _model_perm("scenarios", "boedeclaration")},
                     {"title": "Customs desk", "link": reverse_lazy("customs-desk"), "permission": _model_perm("scenarios", "boedeclaration")},
+                    {"title": "Payments", "link": reverse_lazy("instructor-payments"), "permission": _model_perm("scenarios", "boepayment")},
                     {"title": "MDA applications", "link": reverse_lazy("admin:scenarios_mdaapplication_changelist"), "permission": _model_perm("scenarios", "mdaapplication")},
                     {"title": "MDA consignment requests", "link": reverse_lazy("admin:scenarios_mdaconsignmentrequest_changelist"), "permission": _model_perm("scenarios", "mdaconsignmentrequest")},
                 ],
@@ -405,6 +406,8 @@ def learner_sidebar(request):
             [
                 {"title": "Simulator", "link": reverse("simulator-portal")},
                 {"title": "Practical Scenarios", "link": by_title["Practical"]["link"]},
+                # Opens the popup of core/_pay_bills.html; students pay outside the simulator.
+                {"title": "Pay bills", "link": "#pay-bills", "pay_bills": True},
             ],
         ),
         link(
@@ -428,6 +431,7 @@ def learner_sidebar(request):
             {"title": "Students", "link": reverse("instructor-student-list"), "icon": "user"},
             {"title": "Resit requests", "link": reverse("resit-requests"), "icon": "checksq"},
             {"title": "Customs desk", "link": reverse("customs-desk"), "icon": "shield"},
+            {"title": "Payments", "link": reverse("instructor-payments"), "icon": "receipt"},
             {"title": "Currency rates", "link": reverse("currency-rates"), "icon": "coins"},
             {"title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
             {"title": "Theory & Practical builder", "link": reverse("hybrid-builder"), "icon": "layers"},
@@ -454,6 +458,7 @@ def instructor_sidebar(request):
     students = reverse("instructor-student-list")
     resits = reverse("resit-requests")
     customs = reverse("customs-desk")
+    payments = reverse("instructor-payments")
     currency = reverse("currency-rates")
     hybrid = reverse("hybrid-builder")
     library = reverse("hybrid-reference-library-page")
@@ -465,6 +470,8 @@ def instructor_sidebar(request):
         current = "resits"
     elif path.startswith(customs):
         current = "customs"
+    elif path.startswith(payments):
+        current = "payments"
     elif path.startswith(currency):
         current = "currency"
     elif path.startswith(library):
@@ -482,6 +489,7 @@ def instructor_sidebar(request):
         {"key": "resits", "title": "Resit requests", "link": resits, "icon": "checksq"},
         # The customs steps of submitted BOEs (2026-12-14).
         {"key": "customs", "title": "Customs desk", "link": customs, "icon": "shield"},
+        {"key": "payments", "title": "Payments", "link": payments, "icon": "receipt"},
         {"key": "currency", "title": "Currency rates", "link": currency, "icon": "coins"},
         {"key": "library", "title": "Reference Library", "link": library, "icon": "book"},
         {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal"), "icon": "monitor"},
@@ -590,6 +598,7 @@ _BREADCRUMB_BUILDERS = {
     "instructor-student-list": lambda ctx: [_instructor_crumb(), _crumb("Students")],
     "resit-requests": lambda ctx: [_instructor_crumb(), _crumb("Resit requests")],
     "customs-desk": lambda ctx: [_instructor_crumb(), _crumb("Customs desk")],
+    "instructor-payments": lambda ctx: [_instructor_crumb(), _crumb("Payments")],
     "currency-rates": lambda ctx: [_instructor_crumb(), _crumb("Currency rates")],
     "customs-desk-boe": lambda ctx: [
         _instructor_crumb(),

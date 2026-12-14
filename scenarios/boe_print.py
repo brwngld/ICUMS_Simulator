@@ -201,18 +201,21 @@ def build_bill_pdf(context, bill):
     declaration, figures = context["declaration"], context["assessment"]["figures"]
     importer = ", ".join(part for part in (context["importer_code"], context["importer_name"]) if part)
     amount = f"{bill.amount:,.2f}"
+    payment = bill.payments.filter(undone_at__isnull=True).first() if bill.received_at else None
+    paid = [[("Receipt Date", f"{localtime(bill.received_at):%d/%m/%Y}"), ("Payment Reference", payment.reference if payment else "")]] if bill.received_at else []
     story = _section("Bill") + [_fields([
         [("Bill No.", bill.number), ("Bill Type", bill.get_kind_display()), ("Issue Date", f"{localtime(bill.issued_at):%d/%m/%Y}"), ("Due Date", f"{bill.due_date:%d/%m/%Y}")],
         [("BOE No.", declaration.declaration_no), ("UCR No.", declaration.ucr.ucr_no), ("Customs Office", context["summary_display"]["customs_office"]),
          ("Status", bill.status)],
         [("Importer", importer), ("Importer Address", context["general_values"]["importer_address"])],
+        *paid,
     ])]
     if bill.kind == bill.Kind.GENERAL:
         rows = [[row["code"], row["name"], row["payable"]] for row in figures["declaration_rows"]]
         story += _section("Taxes") + [_grid(["Tax Code", "Tax", "Amount Payable(GHS)"], rows, [.12, .63, .25], right=(2,), total=["", "Total", amount])]
     else:
         story += _section("Levy") + [_grid(["Association", "Amount Payable(GHS)"], [[CHA_NAME, amount]], [.75, .25], right=(1,), total=["Total", amount])]
-    return _build(story, declaration, bill.status, "Training Tax Bill")
+    return _build(story, declaration, "Paid" if bill.received_at else bill.status, "Training Tax Bill")
 
 
 def build_assessment_notice_pdf(context):
