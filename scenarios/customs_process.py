@@ -84,11 +84,29 @@ def record_step(declaration_id, user, number, risk=""):
     return step
 
 
+def _paid_rows(declaration):
+    """A "Paid" row for each bill paid. They come from the bills, so an undone payment takes its rows with it."""
+    from .models import BoeBill
+
+    names = {BoeBill.Kind.ASSOCIATION: "CHA Association Levy"}
+    rows = []
+    # Bills list the levy first; reversed, it ends up above the General bill paid with it.
+    for bill in reversed(declaration.bills.filter(received_at__isnull=False).prefetch_related("payments__paid_by")):
+        payment = next(iter(bill.payments.all()), None)
+        amount = f"{bill.amount:,.2f}".removesuffix(".00")
+        rows.append({
+            "at": bill.received_at, "process": "Paid", "action": "",
+            "remarks": f"[{names.get(bill.kind, bill.get_kind_display())}] [{bill.number}] [{amount}]",
+            "by": payment.paid_by if payment else None,
+        })
+    return rows
+
+
 def processing_history(declaration):
-    """Processing History rows, newest first."""
-    events = list(declaration.stage_events.select_related("created_by"))
-    return [
-        {"number": number, "at": event.created_at, "process": event.process or event.name,
-         "action": event.name, "remarks": event.remarks, "by": event.created_by}
-        for number, event in enumerate(events, start=1)
-    ][::-1]
+    """Processing History rows, newest first: the customs steps and the bills paid."""
+    rows = [
+        {"at": event.created_at, "process": event.process or event.name, "action": event.name, "remarks": event.remarks, "by": event.created_by}
+        for event in declaration.stage_events.select_related("created_by")
+    ]
+    rows = sorted(rows + _paid_rows(declaration), key=lambda row: row["at"])
+    return [{"number": number, **row} for number, row in enumerate(rows, start=1)][::-1]

@@ -201,6 +201,37 @@ def test_undo_one_bill_or_the_whole_payment(client, accepted, bills, admin):  # 
 
 
 @pytest.mark.django_db
+def test_paid_bills_show_in_the_customs_response(client, accepted, bills, admin):  # noqa: F811
+    general, levy = bills
+
+    def history():
+        return client.get(_url("boe-declaration", accepted)).context["customs_history"]
+
+    steps = len(history())
+    # Accepting the assessment is recorded once, before any payment.
+    top = history()[0]
+    assert (top["process"], top["action"], top["remarks"], top["by"]) == ("Assessed", "Accept Assessment", "", accepted.owner)
+    assert accepted.stage_events.filter(name="Accept Assessment").count() == 1
+    assert _pay(client, general.number, levy.number).status_code == 200
+    rows = history()
+    assert len(rows) == steps + 2 and [row["number"] for row in rows[:2]] == [steps + 2, steps + 1]
+    assert [(row["process"], row["action"], row["remarks"]) for row in rows[:2]] == [
+        ("Paid", "", f"[CHA Association Levy] [{levy.number}] [30]"),
+        ("Paid", "", f"[General] [{general.number}] [{general.amount:,.2f}]".replace(".00]", "]")),
+    ]
+    client.force_login(admin)
+    assert f"[{general.number}]" in client.get(reverse("customs-desk-boe", args=(accepted.pk,))).content.decode()
+    # Undoing one bill takes its line away; recording it puts a new one in.
+    client.post(reverse("instructor-payment-undo", args=(BoePayment.objects.get().pk,)), {"bill": levy.pk, "reason": "Wrong bill"})
+    client.force_login(accepted.owner)
+    assert len(history()) == steps + 1 and general.number in history()[0]["remarks"]
+    client.force_login(admin)
+    client.post(reverse("instructor-payment-record", args=(levy.pk,)))
+    client.force_login(accepted.owner)
+    assert levy.number in history()[0]["remarks"] and history()[0]["by"] == admin
+
+
+@pytest.mark.django_db
 def test_payments_page_covers_only_the_instructors_students(client, accepted, bills):  # noqa: F811
     general, _ = bills
     url = reverse("instructor-payments")

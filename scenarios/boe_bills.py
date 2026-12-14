@@ -77,7 +77,7 @@ def _issue_general(declaration, issued_at):
 
 def update_bills(declaration):
     """Issue an accepted BOE's bills, and replace an unpaid General bill whose duty a new rate changed."""
-    from .models import BoeBill, BoeDeclaration, CurrencyRate
+    from .models import BoeBill, BoeDeclaration, BoeStageEvent, CurrencyRate
 
     if declaration.status != BoeDeclaration.Status.ACCEPTED:
         return
@@ -86,6 +86,8 @@ def update_bills(declaration):
         declaration.refresh_from_db(fields=("form_data", "assessment_rows", "assessment_total", "assessment_figures"))
         if not declaration.bills.exists():
             now = timezone.now()
+            # The first bills follow the acceptance, so the Customs Response gets it here, however it was accepted.
+            BoeStageEvent.objects.create(declaration=declaration, process="Assessed", name="Accept Assessment", created_by=declaration.owner)
             _issue_general(declaration, now)
             _issue(declaration, BoeBill.Kind.ASSOCIATION, CHA_LEVY, now, now.date().replace(year=CHA_DUE_YEAR, month=12, day=31))
             return
