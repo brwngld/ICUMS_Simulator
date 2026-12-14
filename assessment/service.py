@@ -11,6 +11,7 @@ Formulas follow the training reference (illustrative values, not official duty):
 
 from decimal import Decimal, ROUND_HALF_UP
 
+from scenarios.currency import APPLICATION_CURRENCY_RATES
 from scenarios.models import GhanaHSCode
 
 TWO_PLACES = Decimal("0.01")
@@ -386,3 +387,35 @@ def compute_tax_preview(form_data, hs_cache=None, usd_rate=None):
         "items": item_results,
         "item_total": _money(item_total),
     }
+
+
+def boe_tax_figures(form_data):
+    """The one BOE tax calculation: the Tax tab, the printout and the assessment all use it."""
+    return compute_tax_preview(form_data, usd_rate=APPLICATION_CURRENCY_RATES["USD"])
+
+
+def compute_boe_assessment(form_data):
+    """(rows, total) for an assessed BOE: the Tax tab's figures, one row per tax.
+
+    Bases are added up over the items that pay the tax. The rate is blank when
+    items pay different rates, and for flat and per-container charges.
+    """
+    figures = boe_tax_figures(form_data)
+    by_code = {}
+    for item in figures["items"]:
+        for row in item["rows"]:
+            by_code.setdefault(row["code"], []).append(row)
+    rows = []
+    for tax in figures["declaration_rows"]:
+        parts = by_code.get(tax["code"], [])
+        amount = _tax_decimal(tax["payable"])
+        rates = {row["rate"] for row in parts}
+        rows.append({
+            "code": tax["code"],
+            "name": tax["name"],
+            "base": f"{sum((_tax_decimal(row['base']) for row in parts), Decimal('0')) if parts else amount:.2f}",
+            "tbc": parts[0]["tbc"] if parts else "",
+            "rate": f"{_tax_decimal(rates.pop()):.2f}" if len(rates) == 1 else "",
+            "amount": f"{amount:.2f}",
+        })
+    return rows, _tax_decimal(figures["totals"]["payable"])

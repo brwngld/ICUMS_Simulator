@@ -1,7 +1,10 @@
+from decimal import Decimal
+
 import pytest
 from django.contrib.auth import get_user_model
 from django.urls import reverse
 
+from assessment.service import boe_tax_figures
 from scenarios.models import BoeDeclaration, BoeStageEvent, ConsignmentApplication, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, UcrDeclaration
 
 User = get_user_model()
@@ -133,10 +136,21 @@ def test_boe_tabs_follow_the_declaration_status(client):
 
     # The system assesses once the officers register the Assessment stage.
     declaration = BoeDeclaration.objects.get(pk=declaration.pk)
+    item = {**declaration.form_data["items"][0], "fob_ncy": "1000.00", "customs_value_ncy": "1100.00"}
+    declaration.form_data = {**declaration.form_data, "currency": "USD", "exchange_rate": "12.41", "containers": [{"size": "40G0"}, {"size": "22G1"}],
+                             "items": [{**item, "hs_code": "4015190000"}, {**item, "hs_code": "8703231000", "fob_ncy": "2000.00", "customs_value_ncy": "2200.00"}]}
+    declaration.save(update_fields=("form_data",))
     BoeStageEvent.objects.create(declaration=declaration, name="Assessment")
     refreshed = BoeDeclaration.objects.get(pk=declaration.pk)
     assert refreshed.status == BoeDeclaration.Status.ASSESSED
-    assert refreshed.assessment_total is not None
+    # The assessment is the Tax tab's calculation, tax by tax.
+    tax = boe_tax_figures(refreshed.form_data)
+    assert f"{refreshed.assessment_total:,.2f}" == tax["totals"]["payable"]
+    assert [(row["code"], f"{Decimal(row['amount']):,.2f}") for row in refreshed.assessment_rows] == [(row["code"], row["payable"]) for row in tax["declaration_rows"]]
+    rows = {row["code"]: row for row in refreshed.assessment_rows}
+    assert (rows["32"]["base"], rows["32"]["tbc"], rows["32"]["rate"], rows["32"]["amount"]) == ("3000.00", "25", "0.40", "12.00")
+    assert rows["93"]["base"] == "1100.00"  # vehicles pay no Inspection Fee
+    assert rows["63"]["amount"] == "930.75"  # one 40ft and one 20ft at 12.41
     assessed_page = client.get(page_url)
     assert b">Assessment<" in assessed_page.content
 

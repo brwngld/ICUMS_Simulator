@@ -33,6 +33,7 @@ from .country_codes import COUNTRY_CODES, COUNTRY_CODE_SET
 from . import simulator_session
 
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
+from .currency import APPLICATION_CURRENCY_RATES
 from .models import CUSTOMS_ZONES
 from .models import CustomsOfficeCode as CustomsOfficeCodeModel
 from .models import CustomsAreaCode
@@ -44,7 +45,7 @@ from django.core.files.base import ContentFile
 from .boe_print import build_training_boe_pdf
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
 from assessment.models import TaxCode
-from assessment.service import compute_tax_preview, tax_catalog
+from assessment.service import boe_tax_figures, tax_catalog
 from .services import available_actions, perform_action, practical_is_unlocked, record_hint, start_or_resume_attempt
 from .bindings import SIMULATOR_BINDING_ROUTES
 from . import guides
@@ -1266,9 +1267,6 @@ def ucr_amend(request, record_id):
 APPLICATION_PARTY_FIELDS = ("name", "physical_country", "physical_address", "postal_country", "tel", "fax", "email", "postal_address", "mda_ref", "sector", "warehouse")
 APPLICATION_DECIMAL_FIELDS = ("exchange_rate", "fob_fcy", "fob_ncy", "freight_fcy", "freight_ncy", "insurance_fcy", "insurance_ncy",
                              "other_costs_fcy", "other_costs_ncy", "customs_value_fcy", "customs_value_ncy")
-APPLICATION_CURRENCY_RATES = {"GHS": "1", "USD": "12.41", "GBP": "16.22", "EUR": "14.08", "CAD": "9.02", "CHF": "13.90",
-                              "JPY": "0.085", "SEK": "1.20", "NOK": "1.18", "DKK": "1.89", "AUD": "8.10", "ZAR": "0.71",
-                              "CNY": "1.71", "NZD": "7.35", "NGN": "0.008", "XOF": "0.021"}
 MODE_OF_PAYMENT_OPTIONS = [
     ("01", "01, Cash Payment"), ("02", "02, Telegraphic Transfer"),
     ("03", "03, Money Orders"), ("04", "04, Bill of Exchange"),
@@ -2638,10 +2636,6 @@ def boe_declaration(request, declaration_id):
     return render_student_page(request, "scenarios/boe_declaration.html", _boe_declaration_context(declaration))
 
 
-def _boe_tax_figures(declaration):
-    return compute_tax_preview(declaration.form_data or {}, usd_rate=APPLICATION_CURRENCY_RATES["USD"])
-
-
 @simulator_access_required
 @require_GET
 def boe_print(request, declaration_id):
@@ -2650,7 +2644,7 @@ def boe_print(request, declaration_id):
         BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
         pk=declaration_id, owner=request.user,
     )
-    pdf = build_training_boe_pdf(_boe_declaration_context(declaration), _boe_tax_figures(declaration), declaration.current_state)
+    pdf = build_training_boe_pdf(_boe_declaration_context(declaration), boe_tax_figures(declaration.form_data), declaration.current_state)
     response = HttpResponse(pdf, content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="training-boe-{declaration.declaration_no or declaration.job_no}.pdf"'
     response["Cache-Control"] = "private, no-store"
@@ -3755,4 +3749,4 @@ def _boe_tax_panel_context(declaration):
 def boe_compute_tax(request, declaration_id):
     """Compute the estimated duty preview for a draft BOE (Tax tab's Compute Tax)."""
     declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
-    return JsonResponse({"tax": _boe_tax_figures(declaration)})
+    return JsonResponse({"tax": boe_tax_figures(declaration.form_data)})

@@ -1389,12 +1389,8 @@ class BoeStageEvent(models.Model):
         super().save(*args, **kwargs)
         # The system assesses the declaration once the officers reach the Assessment stage.
         if self.name.strip().lower() == "assessment" and self.declaration.status == BoeDeclaration.Status.SUBMITTED:
-            from assessment.service import compute_from_invoice
+            from assessment.service import compute_boe_assessment
 
-            data = self.declaration.form_data or {}
-            hs_codes = [str(item.get("hs_code", "")).strip() for item in data.get("items") or []]
-            rows, summary = compute_from_invoice(data.get("fob_ncy"), data.get("freight_ncy"), data.get("insurance_ncy"), hs_codes)
-            self.declaration.assessment_rows = rows
-            self.declaration.assessment_total = summary["total"]
+            self.declaration.assessment_rows, self.declaration.assessment_total = compute_boe_assessment(self.declaration.form_data)
             self.declaration.status = BoeDeclaration.Status.ASSESSED
             self.declaration.save(update_fields=("assessment_rows", "assessment_total", "status", "updated_at"))
