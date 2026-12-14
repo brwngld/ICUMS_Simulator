@@ -112,6 +112,25 @@ def update_bills(declaration):
         _issue_general(declaration, changed_at)
 
 
+def bill_taxes(bill):
+    """The taxes behind a General bill, as shown where it is paid.
+
+    The assessment carries its newest bill's figures, so a cancelled bill has
+    none. Fees charged on the whole BOE have no base, TBC or rate.
+    """
+    if bill.kind != bill.Kind.GENERAL or bill.cancelled_at:
+        return []
+
+    def money(value):
+        return f"{_tax_decimal(value):,.2f}"
+
+    return [
+        {"code": row["code"], "name": row["name"], "base": money(row["base"]) if row["tbc"] else "",
+         "tbc": row["tbc"], "rate": row["rate"], "amount": money(row["amount"])}
+        for row in bill.declaration.assessment_rows or []
+    ]
+
+
 def update_stale_bills(declarations):
     """update_bills for those of ``declarations`` with no bills yet, or a rate newer than an unpaid General bill."""
     from .models import BoeBill, BoeDeclaration, CurrencyRate

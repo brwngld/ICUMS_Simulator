@@ -109,6 +109,9 @@ def test_instructor_lists_records_and_undoes_payments(client, accepted, bills, a
         "unpaid": (2, general.amount + levy.amount), "overdue": (1, general.amount), "paid": (0, Decimal("0")),
     }
 
+    by_kind = {bill.kind: bill.taxes for bill in context["page"]}
+    assert sum(Decimal(tax["amount"].replace(",", "")) for tax in by_kind["G"]) == general.amount and by_kind["L"] == []
+
     client.post(reverse("instructor-payment-record", args=(general.pk,)), {"next": f"{url}?status=unpaid"})
     payment = BoePayment.objects.get()
     assert (payment.owner, payment.paid_by) == (accepted.owner, admin)

@@ -14,7 +14,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from core.admin_dashboard import render_student_page
 from scenarios.bill_payments import PaymentError, pay_bills, undo_payment
-from scenarios.boe_bills import update_stale_bills
+from scenarios.boe_bills import bill_taxes, update_stale_bills
 from scenarios.models import BoeBill, BoePayment
 
 from .customs_desk import _boes
@@ -65,6 +65,7 @@ def payments(request):
     today = timezone.localdate()
     for bill in page:
         bill.payment = bill.current_payments[0] if bill.current_payments else None
+        bill.taxes = bill_taxes(bill)
         bill.overdue = not bill.received_at and not bill.cancelled_at and bill.due_date < today
     filters = request.GET.copy()
     filters.pop("page", None)

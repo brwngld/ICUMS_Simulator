@@ -30,13 +30,19 @@ from the Pay bills popup in the learning menu (core/_pay_bills.html).
       <tbody>
         {% for bill in page %}<tr>
           <td>{{ bill.declaration.owner.get_full_name|default:bill.declaration.owner.username }}<br><a class="cd-card-link small" href="{% url 'customs-desk-boe' bill.declaration.pk %}">BOE {{ bill.declaration.declaration_no }}</a></td>
-          <td style="white-space:nowrap"><strong>{{ bill.number }}</strong><br><span class="small c-subtle">{{ bill.get_kind_display }}</span></td>
+          <td style="white-space:nowrap"><strong>{{ bill.number }}</strong><br><span class="small c-subtle">{{ bill.get_kind_display }}</span>{% if bill.taxes %}<br><button class="btn btn--secondary btn--sm" style="margin-top:6px" type="button" data-taxes="bill-taxes-{{ bill.pk }}" aria-controls="bill-taxes-{{ bill.pk }}" aria-expanded="false" aria-label="Tax breakdown of {{ bill.number }}">Breakdown</button>{% endif %}</td>
           <td style="text-align:right">{{ bill.amount|floatformat:"2g" }}</td>
           <td>{{ bill.issued_at|date:"d/m/Y" }}</td><td>{{ bill.due_date|date:"d/m/Y" }}</td>
           <td>{% if bill.cancelled_at %}<span class="pill pill--neutral">Cancelled</span>{% elif bill.received_at %}<span class="pill pill--success">Paid</span>{% elif bill.overdue %}<span class="pill pill--error">Overdue</span>{% else %}<span class="pill pill--warn">Unpaid</span>{% endif %}</td>
           <td>{% if bill.payment %}<span style="white-space:nowrap">{{ bill.payment.reference }}</span><br><span class="small c-subtle">{{ bill.payment.paid_at|date:"d/m/Y H:i" }}{% if bill.payment.paid_by_id != bill.payment.owner_id %}, recorded by {{ bill.payment.paid_by.get_full_name|default:bill.payment.paid_by.username }}{% endif %}</span>{% endif %}</td>
           <td style="text-align:right">{% if bill.payment %}<button class="btn btn--secondary btn--sm" type="button" data-undo="{% url 'instructor-payment-undo' bill.payment.pk %}" data-undo-text="This undoes {{ bill.payment.reference }}. These bills become unpaid: {% for paid in bill.payment.bills.all %}{{ paid.number }}{% if not forloop.last %}, {% endif %}{% endfor %}.">Undo</button>{% elif not bill.cancelled_at and not bill.received_at %}<form method="post" action="{% url 'instructor-payment-record' bill.pk %}" data-record="Record that {{ bill.number }} was paid in full, GHS {{ bill.amount|floatformat:'2g' }}?">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn--secondary btn--sm" type="submit">Record payment</button></form>{% endif %}</td>
         </tr>
+        {% if bill.taxes %}<tr id="bill-taxes-{{ bill.pk }}" hidden><td colspan="8">
+          <table class="table small" style="min-width:0;max-width:860px"><caption class="sr-only">Tax breakdown of {{ bill.number }}</caption>
+            <thead><tr><th scope="col">Tax Code</th><th scope="col">Tax</th><th scope="col" style="text-align:right">Base Amount (GHS)</th><th scope="col">TBC</th><th scope="col" style="text-align:right">Rate(%)</th><th scope="col" style="text-align:right">Amount Payable (GHS)</th></tr></thead>
+            <tbody>{% for tax in bill.taxes %}<tr><td>{{ tax.code }}</td><td>{{ tax.name }}</td><td style="text-align:right">{{ tax.base }}</td><td>{{ tax.tbc }}</td><td style="text-align:right">{{ tax.rate }}</td><td style="text-align:right">{{ tax.amount }}</td></tr>{% endfor %}</tbody>
+            <tfoot><tr><th scope="row" colspan="5">Total</th><th style="text-align:right">{{ bill.amount|floatformat:"2g" }}</th></tr></tfoot>
+          </table></td></tr>{% endif %}
         {% empty %}<tr><td colspan="8" class="muted">No bills found.</td></tr>{% endfor %}
       </tbody>
     </table></div>
@@ -68,6 +74,11 @@ from the Pay bills popup in the learning menu (core/_pay_bills.html).
     undoDialog.querySelector("form").action = button.dataset.undo;
     document.querySelector("#undo-text").textContent = button.dataset.undoText;
     undoDialog.showModal();
+  }));
+  document.querySelectorAll("[data-taxes]").forEach((button) => button.addEventListener("click", () => {
+    const row = document.getElementById(button.dataset.taxes);
+    row.hidden = !row.hidden;
+    button.setAttribute("aria-expanded", String(!row.hidden));
   }));
   document.querySelector("#undo-cancel").addEventListener("click", () => undoDialog.close());
   document.querySelectorAll("[data-record]").forEach((form) => form.addEventListener("submit", (event) => {
