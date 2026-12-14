@@ -65,7 +65,7 @@ def test_a_later_tariff_change_leaves_an_assessed_boe_alone(client, boe):
 
 
 @pytest.mark.django_db
-def test_accept_opens_the_bill_of_tax_once_assessed(client, boe):
+def test_accept_returns_to_the_assessment_tab(client, boe):
     accept = reverse("boe-accept", args=(boe.pk,))
     page = reverse("boe-declaration", args=(boe.pk,))
     assert client.get(accept).status_code == 405
@@ -80,7 +80,7 @@ def test_accept_opens_the_bill_of_tax_once_assessed(client, boe):
     client.force_login(boe.owner)
 
     response = client.post(accept)
-    assert response.url == f"{page}#bill"
+    assert response.url == f"{page}#assessment"
     assert BoeDeclaration.objects.get(pk=boe.pk).status == "accepted"
     html = client.get(page).content
     assert b">Accept</button>" not in html

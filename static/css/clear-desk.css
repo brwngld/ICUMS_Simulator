@@ -1055,6 +1055,8 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .sim-shell .boe-assess-table .is-declared { color: var(--primary-700); }
 .sim-shell .boe-assess-table .is-assessed { color: var(--error); }
 .sim-shell .boe-assess-block { margin-top: 14px; }
+.sim-shell .dialog .table.boe-object-table { min-width: 0; width: 100%; table-layout: fixed; }
+.dialog .table.boe-object-table tbody tr { cursor: default; }
 /* BOE Customs Response tab (2026-12-14). */
 .sim-shell .boe-history-table { table-layout: fixed; width: 100%; }
 .sim-shell .boe-history-table th:nth-child(1) { width: 60px; }

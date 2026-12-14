@@ -7,11 +7,14 @@ order of the simulator's tabs, every page marked as a training sample.
 from io import BytesIO
 from xml.sax.saxutils import escape
 
+from django.utils.timezone import localtime
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.platypus import BaseDocTemplate, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table, TableStyle
+
+from .boe_bills import CHA_NAME
 
 INK = colors.HexColor("#1E1B3A")
 BRAND = colors.HexColor("#4338CA")
@@ -73,7 +76,7 @@ def _grid(headings, rows, widths, right=(), total=None):
     return Table(data, colWidths=[WIDTH * share for share in widths], repeatRows=1, style=TableStyle(style))
 
 
-def _page(declaration, state):
+def _page(declaration, state, title="Training Bill of Entry"):
     is_draft = not declaration.declaration_no
     number = f"Job No. {declaration.job_no}" if is_draft else f"Training BOE No. {declaration.declaration_no}"
 
@@ -86,7 +89,7 @@ def _page(declaration, state):
         pdf.setFont("Helvetica-Bold", 8)
         pdf.drawString(MARGIN, height - 8 * mm, "CUSTOMS TRAINING SIMULATOR")
         pdf.setFont("Helvetica-Bold", 15)
-        pdf.drawString(MARGIN, height - 15.5 * mm, "Training Bill of Entry")
+        pdf.drawString(MARGIN, height - 15.5 * mm, title)
         pdf.setFont("Helvetica-Bold", 10)
         pdf.drawRightString(width - MARGIN, height - 8.5 * mm, "DRAFT COPY" if is_draft else state.upper()[:48])
         pdf.setFont("Helvetica", 8.5)
@@ -181,9 +184,43 @@ def build_training_boe_pdf(context, tax, state):
     story.append(KeepTogether(_section("Documents") + [
         _grid(["Document Code", "Description", "Document Reference No."], documents, [.15, .45, .4])]))
 
+    return _build(story, declaration, state)
+
+
+def _build(story, declaration, state, title="Training Bill of Entry"):
     output = BytesIO()
-    doc = BaseDocTemplate(output, pagesize=A4, title="Training Bill of Entry", author="Customs Training Simulator")
+    doc = BaseDocTemplate(output, pagesize=A4, title=title, author="Customs Training Simulator")
     frame = Frame(MARGIN, 13 * mm, WIDTH, A4[1] - 43 * mm, 0, 0, 0, 0)
-    doc.addPageTemplates(PageTemplate(frames=frame, onPage=_page(declaration, state)))
+    doc.addPageTemplates(PageTemplate(frames=frame, onPage=_page(declaration, state, title)))
     doc.build(story)
     return output.getvalue()
+
+
+def build_assessment_notice_pdf(context):
+    """The simulator's own Assessment Notice: assessed values, taxes and bills of an accepted BOE."""
+    declaration, assessment = context["declaration"], context["assessment"]
+    values, figures = assessment["values"], assessment["figures"]
+    importer = ", ".join(part for part in (context["importer_code"], context["importer_name"]) if part)
+    amounts = ("fob", "freight", "insurance", "other_costs", "customs_value")
+    story = _section("Declaration") + [_fields([
+        [("BOE No.", declaration.declaration_no), ("Job No.", declaration.job_no), ("Regime", context["general_values"]["regime"].replace(" \u2014 ", ", ")),
+         ("Customs Office", context["summary_display"]["customs_office"])],
+        [("UCR No.", declaration.ucr.ucr_no), ("Submission Date", context["summary_header"]["submission_date"]), ("Importer", importer)],
+    ])]
+    story += _section("Assessed Value") + [_grid(
+        ["", "Total FOB", "Total Freight", "Total Insurance", "Total Other Costs", "Total CIF"],
+        [[assessment["currency"] or "FCY"] + [values[f"{key}_fcy"] for key in amounts], ["GHS"] + [values[f"{key}_ncy"] for key in amounts]],
+        [.15, .17, .17, .17, .17, .17], right=(1, 2, 3, 4, 5))]
+    story += _section("Assessed Taxes") + [_grid(
+        ["Tax Code", "Tax", "Amount Exempted(GHS)", "Amount Payable(GHS)"],
+        [[row["code"], row["name"], row["exempted"], row["payable"]] for row in figures["declaration_rows"]],
+        [.1, .46, .22, .22], right=(2, 3), total=["", "Total Taxes", figures["totals"]["exempted"], figures["totals"]["payable"]])]
+    story.append(KeepTogether(_section("Bill Information") + [
+        _grid(["Bill No.", "Payable Amount(GHS)", "Bill Type", "Issue Date", "Due Date", "Status"],
+              [[bill["number"], bill["amount"], bill["type"], f"{localtime(bill['issued_at']):%d/%m/%Y}", f"{bill['due_date']:%d/%m/%Y}", bill["status"]]
+               for bill in assessment["bills"]],
+              [.28, .18, .12, .13, .13, .16], right=(1,)),
+        Spacer(1, 1.5 * mm),
+        _paragraph(f"The CHA Levy is paid to {CHA_NAME}.", CELL),
+    ]))
+    return _build(story, declaration, "Accepted", "Training Assessment Notice")

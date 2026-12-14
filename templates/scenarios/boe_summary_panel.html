@@ -19,14 +19,17 @@
   </tbody></table></div>
   {% if is_draft %}<p class="small c-error">*Please ensure User Defined Taxes(if required) are inserted before submission</p>{% endif %}
 </div>
-{% if is_draft %}
 <div class="btn-row boe-summary-actions">
   <button class="btn btn--secondary" id="summary-print" type="button">Print</button>
+  {% if is_draft %}
   <button class="btn btn--secondary" id="summary-back" type="button">Back</button>
   <button class="btn btn--secondary" id="summary-save-draft" type="button">Save as Draft</button>
   <button class="btn btn--primary" id="summary-submit" type="button">Submit</button>
+  {% else %}
+  <button class="btn btn--secondary" id="summary-back" type="button">Back</button>
+  <button class="btn btn--secondary" id="summary-next" type="button">Next</button>
+  {% endif %}
 </div>
-{% endif %}
 <div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">General</h2>
   <div class="kv">
               <div class="kv__label">Job No.</div><div class="kv__field kv__field--left">{{ summary_header.job_no }}</div>
@@ -157,11 +160,14 @@
   </tbody><tfoot><tr class="boe-item-total"><th colspan="4" class="cell-center">Total</th><th class="cell-right">{{ summary_item_totals.gross_weight }}</th><th class="cell-right">{{ summary_item_totals.net_weight }}</th><th class="cell-right">{{ summary_item_totals.fob_fcy }}</th><th class="cell-right">{{ summary_item_totals.freight_fcy }}</th><th class="cell-right">{{ summary_item_totals.insurance_fcy }}</th><th class="cell-right">{{ summary_item_totals.other_costs_fcy }}</th><th class="cell-right">{{ summary_item_totals.customs_value_fcy }}</th><th class="cell-right">{{ summary_item_totals.customs_value_ncy }}</th></tr></tfoot></table></div>
   <div class="boe-summary-pager small muted"><span>Total : {{ summary_items|length }}</span><span>Page : 1/1 &nbsp; 10</span></div>
 </div>
-{% if is_draft %}
 <div class="btn-row boe-summary-actions">
   <button class="btn btn--secondary" id="summary-print-bottom" type="button">Print</button>
+  {% if is_draft %}
   <button class="btn btn--secondary" id="summary-back-bottom" type="button">Back</button>
   <button class="btn btn--secondary" id="summary-save-draft-bottom" type="button">Save as Draft</button>
   <button class="btn btn--primary" id="summary-submit-bottom" type="button">Submit</button>
+  {% else %}
+  <button class="btn btn--secondary" id="summary-back-bottom" type="button">Back</button>
+  <button class="btn btn--secondary" id="summary-next-bottom" type="button">Next</button>
+  {% endif %}
 </div>
-{% endif %}

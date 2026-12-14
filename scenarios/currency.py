@@ -1,8 +1,9 @@
 """Exchange rates: GHS for one unit of each currency.
 
 Instructors set the rates on the Currency rates page, either by hand (manual)
-or from a public daily feed (automatic). A saved application or BOE keeps the
-rate it was made with, so a change here only reaches new work.
+or from a public feed (automatic). As in ICUMS, the rates change on Tuesdays. A
+saved application or BOE keeps the rate it was made with; an unpaid bill follows
+the new one (scenarios.boe_bills).
 """
 
 import json
@@ -34,7 +35,7 @@ RATE_LIMIT = Decimal("1000000")
 FEED_URL = "https://open.er-api.com/v6/latest/USD"
 FEED_TIMEOUT = 4
 FEED_MAX_BYTES = 200_000
-REFRESH_AFTER = timedelta(hours=24)
+CHANGE_DAY = 1  # Tuesday
 RETRY_AFTER = timedelta(hours=1)
 
 
@@ -98,8 +99,11 @@ def fetch_rates():
 def _store(rates, user):
     from .models import CurrencyRate
 
+    current = current_rates()
     for code, rate in rates.items():
-        CurrencyRate.objects.update_or_create(code=code, defaults={"rate": rate, "updated_by": user})
+        # An unchanged rate keeps its date: unpaid bills follow rates set after them.
+        if rate_text(rate) != current[code]:
+            CurrencyRate.objects.update_or_create(code=code, defaults={"rate": rate, "updated_by": user})
 
 
 def save_manual(rates, user):
@@ -115,7 +119,7 @@ def save_manual(rates, user):
 
 
 def save_automatic(user):
-    """Take today's feed and keep following it. Nothing changes if it cannot be read."""
+    """Take the feed's rates now and keep following it. Nothing changes if it cannot be read."""
     from .models import CurrencySettings
 
     rates, published = fetch_rates()
@@ -129,8 +133,14 @@ def save_automatic(user):
         _store(rates, user)
 
 
+def last_change_day(now):
+    """The start of the latest Tuesday."""
+    today = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0)
+    return today - timedelta(days=(today.weekday() - CHANGE_DAY) % 7)
+
+
 def refresh_if_due():
-    """Follow the feed once a day, on the first page that needs the rates.
+    """Follow the feed every Tuesday, on the first page that needs the rates.
 
     One visitor claims the refresh, so others never wait for it. A feed that
     cannot be read leaves the last rates in force and is tried again in an hour.
@@ -139,7 +149,7 @@ def refresh_if_due():
 
     now = timezone.now()
     automatic = CurrencySettings.objects.filter(pk=CurrencySettings.SINGLETON, mode=CurrencySettings.Mode.AUTOMATIC)
-    claimed = (automatic.filter(Q(fetched_at__isnull=True) | Q(fetched_at__lte=now - REFRESH_AFTER))
+    claimed = (automatic.filter(Q(fetched_at__isnull=True) | Q(fetched_at__lt=last_change_day(now)))
                .filter(Q(attempted_at__isnull=True) | Q(attempted_at__lte=now - RETRY_AFTER))
                .update(attempted_at=now))
     if not claimed:

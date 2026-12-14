@@ -389,12 +389,6 @@
           {% endif %}
         </section>
 
-        {% if declaration.status != 'draft' %}
-        <div class="btn-row">
-          <a class="btn btn--secondary" href="{% url 'boe-print' declaration.pk %}" target="_blank" rel="noopener">Print</a>
-          <a class="btn btn--secondary" href="{% url 'clearance-workspace' %}">Back to Clearance</a>
-        </div>
-        {% endif %}
       </div>
 </div>
 </div>
@@ -1389,6 +1383,9 @@
       const summaryBack = () => document.querySelector('.boe-tab[data-boe-tab="item"]')?.click();
       document.querySelector("#summary-back")?.addEventListener("click", summaryBack);
       document.querySelector("#summary-back-bottom")?.addEventListener("click", summaryBack);
+      const summaryNext = () => document.querySelector('.boe-tab[data-boe-tab="response"]')?.click();
+      document.querySelector("#summary-next")?.addEventListener("click", summaryNext);
+      document.querySelector("#summary-next-bottom")?.addEventListener("click", summaryNext);
       const summarySaveDraft = async (event) => {
         const button = event.currentTarget;
         button.disabled = true;

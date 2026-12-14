@@ -1,0 +1,111 @@
+"""The bills of an accepted BOE (Assessment tab, Bill Information).
+
+Accepting the assessment issues a General bill for the payable tax and the
+fixed CHA Levy. Until it is paid, the General bill follows the exchange rate:
+when a new rate changes the duty, the bill is cancelled and its next version
+issued. There is no payment step yet, so no bill has a receipt.
+"""
+
+from copy import deepcopy
+from datetime import timedelta
+from decimal import ROUND_HALF_UP, Decimal
+
+from django.db import transaction
+from django.utils import timezone
+
+from assessment.service import _tax_decimal, compute_boe_assessment
+
+from .currency import current_rates
+
+#: Every company belongs to a customs house association. This one is made up.
+CHA_NAME = "Harbour Gate Customs House Association"
+CHA_LEVY = Decimal("30.00")
+CHA_DUE_YEAR = 2099
+DUE_AFTER = timedelta(days=99)
+CENT = Decimal("0.01")
+VALUE_COLUMNS = ("fob", "freight", "insurance", "other_costs", "customs_value")
+
+
+def _currency(form_data):
+    return str((form_data or {}).get("currency") or "").split(",", 1)[0].strip().upper()
+
+
+def at_rates(form_data, rates):
+    """The declaration's data with its GHS values worked out at other rates.
+
+    ``rates`` is {"exchange_rate": ..., "usd_rate": ...}; nothing changes
+    without it, or when the declaration already uses that exchange rate.
+    """
+    data = deepcopy(form_data or {})
+    if not rates:
+        return data
+    old, new = _tax_decimal(data.get("exchange_rate")), _tax_decimal(rates["exchange_rate"])
+    data["usd_rate"] = rates["usd_rate"]
+    if not new or new == old:
+        return data
+    data["exchange_rate"] = rates["exchange_rate"]
+    for row in [data, *(item for item in data.get("items") or [] if isinstance(item, dict))]:
+        for column in VALUE_COLUMNS:
+            foreign, cedis = _tax_decimal(row.get(f"{column}_fcy")), _tax_decimal(row.get(f"{column}_ncy"))
+            if foreign:
+                cedis = foreign * new
+            elif cedis and old:
+                cedis = cedis * new / old
+            else:
+                continue
+            row[f"{column}_ncy"] = str(cedis.quantize(CENT, rounding=ROUND_HALF_UP))
+    return data
+
+
+def _issue(declaration, kind, amount, issued_at, due_date):
+    from .models import BoeBill
+
+    office = str((declaration.form_data or {}).get("customs_office") or "").replace(",", " ").split(" ", 1)[0].strip().upper()
+    version = declaration.bills.filter(kind=kind).count() + 1
+    number = "-".join(part for part in (office, kind, declaration.declaration_no, f"{version:02d}") if part)
+    return BoeBill.objects.create(
+        declaration=declaration, kind=kind, version=version, number=number, amount=amount, issued_at=issued_at, due_date=due_date,
+    )
+
+
+def _issue_general(declaration, issued_at):
+    from .models import BoeBill
+
+    _issue(declaration, BoeBill.Kind.GENERAL, declaration.assessment_total or Decimal("0"), issued_at, timezone.localdate(issued_at) + DUE_AFTER)
+
+
+def update_bills(declaration):
+    """Issue an accepted BOE's bills, and replace an unpaid General bill whose duty a new rate changed."""
+    from .models import BoeBill, BoeDeclaration, CurrencyRate
+
+    if declaration.status != BoeDeclaration.Status.ACCEPTED:
+        return
+    with transaction.atomic():
+        BoeDeclaration.objects.select_for_update().get(pk=declaration.pk)
+        declaration.refresh_from_db(fields=("form_data", "assessment_rows", "assessment_total", "assessment_figures"))
+        if not declaration.bills.exists():
+            now = timezone.now()
+            _issue_general(declaration, now)
+            _issue(declaration, BoeBill.Kind.ASSOCIATION, CHA_LEVY, now, now.date().replace(year=CHA_DUE_YEAR, month=12, day=31))
+            return
+        bill = declaration.bills.filter(kind=BoeBill.Kind.GENERAL, cancelled_at__isnull=True, received_at__isnull=True).first()
+        if bill is None:
+            return
+        currency = _currency(declaration.form_data)
+        # Only a rate set after the bill was issued counts: the student accepted the one before it.
+        changed_at = (CurrencyRate.objects.filter(code__in=(currency, "USD"), updated_at__gt=bill.issued_at)
+                      .order_by("-updated_at").values_list("updated_at", flat=True).first())
+        if changed_at is None:
+            return
+        rates = current_rates()
+        used = {"exchange_rate": rates.get(currency) or (declaration.form_data or {}).get("exchange_rate"), "usd_rate": rates["USD"]}
+        rows, total, figures = compute_boe_assessment(at_rates(declaration.form_data, used))
+        if total == bill.amount:
+            return
+        bill.cancelled_at = changed_at
+        bill.save(update_fields=("cancelled_at",))
+        # The assessment now shows the new bill's figures, and the rates behind them.
+        declaration.assessment_rows, declaration.assessment_total = rows, total
+        declaration.assessment_figures = {**figures, "rates": used}
+        declaration.save(update_fields=("assessment_rows", "assessment_total", "assessment_figures", "updated_at"))
+        _issue_general(declaration, changed_at)

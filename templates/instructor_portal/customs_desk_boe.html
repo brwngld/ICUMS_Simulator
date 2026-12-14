@@ -21,6 +21,18 @@
   </section>
   {% endif %}
 
+  {% if objection %}
+  <section class="card stack" aria-labelledby="customs-objection">
+    <div><p class="eyebrow">{{ objection.created_at|date:"d/m/Y H:i:s" }}</p><h2 class="h2" id="customs-objection">Objection to the assessment</h2></div>
+    <dl class="cd-dl small"><dt>Appeal</dt><dd>{{ objection.appealed|join:", " }}</dd><dt>Opinion</dt><dd>{{ objection.opinion|linebreaksbr }}</dd><dt>Attached File</dt><dd>{% for file in objection.files.all %}<a class="cd-card-link" href="{% url 'customs-desk-objection-file' declaration.pk file.pk %}">{{ file.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd></dl>
+    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-reply' declaration.pk %}">{% csrf_token %}
+      <input type="hidden" name="objection" value="{{ objection.pk }}">
+      <label class="stack" style="gap:4px"><span class="small">Reply</span><textarea class="textarea" name="reply" rows="4" maxlength="2000" required></textarea></label>
+      <div><button class="btn btn--primary" type="submit">Reply and issue the assessment again</button></div>
+    </form>
+  </section>
+  {% endif %}
+
   <section class="card stack" aria-labelledby="customs-info">
     <h2 class="h2" id="customs-info">Declaration Info.</h2>
     <dl class="cd-dl small"><dt>Job No.</dt><dd>{{ summary_header.job_no }}</dd><dt>Regime</dt><dd>{{ summary_header.regime }}</dd><dt>UCR No.</dt><dd>{{ declaration.ucr.ucr_no }}</dd><dt>Importer</dt><dd>{{ importer|default:"—" }}</dd><dt>Payable Tax(GHS)</dt><dd>{{ figures.totals.payable }}</dd></dl>

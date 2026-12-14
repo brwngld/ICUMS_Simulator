@@ -2,13 +2,13 @@
 {% block title %}Currency rates · ICUMS Simulator{% endblock %}{% block workspace_name %}Currency rates{% endblock %}
 {% comment %}
 Exchange rates for the simulator (2026-12-14): typed by an instructor, or read
-once a day from a public feed (scenarios/currency.py).
+every Tuesday from a public feed (scenarios/currency.py).
 {% endcomment %}
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
   <header class="cd-page-head">
-    <div><p class="eyebrow eyebrow--brand">Simulator</p><h1 class="h1">Currency rates</h1><p class="muted">The exchange rates all students use. Work already saved keeps its own rate.</p></div>
+    <div><p class="eyebrow eyebrow--brand">Simulator</p><h1 class="h1">Currency rates</h1><p class="muted">The exchange rates all students use. Work already saved keeps its own rate. Unpaid tax bills follow the new rate.</p></div>
   </header>
   {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
 
@@ -16,7 +16,7 @@ once a day from a public feed (scenarios/currency.py).
     <section class="card stack" aria-labelledby="currency-mode">
       <h2 class="h2" id="currency-mode">How the rates are set</h2>
       <label class="row" style="gap:10px;align-items:flex-start"><input type="radio" name="mode" value="manual"{% if not automatic %} checked{% endif %}><span><strong>Manual</strong><br><span class="small muted">You type the rates.</span></span></label>
-      <label class="row" style="gap:10px;align-items:flex-start"><input type="radio" name="mode" value="automatic"{% if automatic %} checked{% endif %}><span><strong>Automatic</strong><br><span class="small muted">The rates are updated once a day from the internet.</span></span></label>
+      <label class="row" style="gap:10px;align-items:flex-start"><input type="radio" name="mode" value="automatic"{% if automatic %} checked{% endif %}><span><strong>Automatic</strong><br><span class="small muted">The rates are updated every Tuesday from the internet.</span></span></label>
       {% if settings.mode == "automatic" and settings.fetched_at %}<p class="small muted">Last updated {{ settings.fetched_at|date:"j N Y, H:i" }}.</p>{% elif settings.changed_at %}<p class="small muted">Last changed {{ settings.changed_at|date:"j N Y, H:i" }}{% if settings.changed_by %} by {{ settings.changed_by.get_full_name|default:settings.changed_by.username }}{% endif %}.</p>{% endif %}
     </section>
 

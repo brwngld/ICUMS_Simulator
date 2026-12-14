@@ -44,11 +44,46 @@
   </div>{% endfor %}
 </div>
 
+{% if declaration.status == 'accepted' %}
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Bill Information</h2>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table"><thead><tr><th>Bill No.</th><th>Payable Amount(GHS)</th><th>Bill Type</th><th>Issue Date</th><th>Due Date</th><th>Receipt Date</th><th>Status</th><th>Print</th></tr></thead><tbody>
+    {% for bill in assessment.bills %}<tr><td>{{ bill.number }}</td><td class="cell-right">{{ bill.amount }}</td><td>{{ bill.type }}</td><td>{{ bill.issued_at|date:"d/m/Y" }}</td><td>{{ bill.due_date|date:"d/m/Y" }}</td><td>{{ bill.received_at|date:"d/m/Y" }}</td><td>{{ bill.status }}</td><td></td></tr>
+    {% endfor %}
+  </tbody></table></div>
+</div>
+{% endif %}
+
+{% if assessment.objected %}<p class="form-status" role="status">Your objection is with customs. You can accept once they reply.</p>{% endif %}
 <form class="btn-row boe-summary-actions" id="assess-form" method="post" action="{% url 'boe-accept' declaration.pk %}">{% csrf_token %}
   <button class="btn btn--secondary" id="assess-back" type="button">Back</button>
-  {% if declaration.status == 'assessed' %}<button class="btn btn--primary" type="submit">Accept</button>
-  <button class="btn btn--secondary" type="button" disabled title="Not available yet">Object</button>{% endif %}
+  {% if declaration.status == 'accepted' %}<a class="btn btn--secondary" href="{% url 'boe-assessment-notice' declaration.pk %}" target="_blank" rel="noopener">Print Assessment Notice</a>
+  {% elif not assessment.objected %}<button class="btn btn--primary" type="submit">Accept</button>
+  <button class="btn btn--secondary" id="assess-object" type="button">Object</button>{% endif %}
 </form>
+
+{% if declaration.status == 'assessed' and not assessment.objected %}
+<dialog id="assess-object-dialog" class="dialog" aria-labelledby="assess-object-title"><form class="dialog__card" id="assess-object-form" method="post" enctype="multipart/form-data" action="{% url 'boe-object' declaration.pk %}">{% csrf_token %}
+  <div class="dialog__head"><h2 id="assess-object-title" class="form-title">Assessment Object</h2><button class="icon-btn" id="assess-object-close" type="button" aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <h3 class="form-title">Total Freight &amp; Total Insurance</h3>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table boe-object-table"><thead><tr><th>Total</th><th>Agree</th><th>Appeal</th></tr></thead><tbody>
+    <tr><td>Freight</td><td><input type="radio" name="freight" value="agree" aria-label="Agree with freight" checked></td><td><input type="radio" name="freight" value="appeal" aria-label="Appeal freight"></td></tr>
+    <tr><td>Insurance</td><td><input type="radio" name="insurance" value="agree" aria-label="Agree with insurance" checked></td><td><input type="radio" name="insurance" value="appeal" aria-label="Appeal insurance"></td></tr>
+  </tbody></table></div>
+  {# An item is listed here only when customs changed its HS code, which officers cannot do yet. #}
+  <h3 class="form-title">Classification</h3>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table boe-object-table"><thead><tr><th>Item No.</th><th>Agree</th><th>Appeal</th></tr></thead></table></div>
+  <h3 class="form-title">Valuation</h3>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table boe-object-table"><thead><tr><th>Item No.</th><th>Agree</th><th>Appeal</th></tr></thead><tbody>
+    {% for item in assessment.items %}<tr><td>{{ forloop.counter }}</td><td><input type="radio" name="valuation_{{ forloop.counter }}" value="agree" aria-label="Agree with item {{ forloop.counter }}" checked></td><td><input type="radio" name="valuation_{{ forloop.counter }}" value="appeal" aria-label="Appeal item {{ forloop.counter }}"></td></tr>
+    {% endfor %}
+  </tbody></table></div>
+  <div class="kv"><label class="kv__label" for="assess-opinion">Opinion&#160;<span class="req">*</span></label><div class="kv__field kv__field--wide"><textarea class="textarea" id="assess-opinion" name="opinion" rows="4" maxlength="2000" required></textarea></div></div>
+  <h3 class="form-title">Attached File</h3>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table boe-object-table"><thead><tr><th>Attached File</th><th style="width:110px"><button class="btn btn--secondary ucr-row-action" id="assess-file-add" type="button">Add</button></th></tr></thead><tbody id="assess-files"></tbody></table></div>
+  <p class="form-status is-error" id="assess-object-error" role="alert" hidden></p>
+  <div class="dialog__actions"><button class="btn btn--primary" type="submit">Submit</button></div>
+</form></dialog>
+{% endif %}
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
@@ -77,7 +112,24 @@
     goTo(1);
     document.querySelector("#assess-back").addEventListener("click", () => document.querySelector('.boe-tab[data-boe-tab="response"]')?.click());
     document.querySelector("#assess-form").addEventListener("submit", (event) => {
-      if (!window.confirm("Accept this assessment? The Bill of Tax opens next.")) event.preventDefault();
+      if (!window.confirm("Accept this assessment? The bills are issued next.")) event.preventDefault();
+    });
+    const dialog = document.querySelector("#assess-object-dialog");
+    if (!dialog) return;
+    document.querySelector("#assess-object").addEventListener("click", () => dialog.showModal());
+    document.querySelector("#assess-object-close").addEventListener("click", () => dialog.close());
+    document.querySelector("#assess-file-add").addEventListener("click", () => {
+      const row = document.querySelector("#assess-files").insertRow();
+      row.innerHTML = '<td class="cell-left"><input type="file" name="files" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" aria-label="Choose a file"></td><td><button class="btn btn--secondary ucr-row-action" type="button">Delete</button></td>';
+      row.querySelector("button").addEventListener("click", () => row.remove());
+      row.querySelector("input").click();
+    });
+    document.querySelector("#assess-object-form").addEventListener("submit", (event) => {
+      const error = document.querySelector("#assess-object-error");
+      const tooBig = [...document.querySelectorAll('#assess-files input')].some((input) => input.files[0] && input.files[0].size > 10 * 1024 * 1024);
+      error.textContent = !dialog.querySelector('input[value="appeal"]:checked') ? "Choose Appeal for at least one line." : tooBig ? "Each file must be under 10 MB." : "";
+      error.hidden = !error.textContent;
+      if (error.textContent) event.preventDefault();
     });
   });
 </script>

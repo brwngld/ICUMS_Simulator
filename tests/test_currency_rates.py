@@ -68,7 +68,7 @@ def test_manual_rates_are_saved_together_or_not_at_all(client, instructor):
 
 
 @pytest.mark.django_db
-def test_automatic_follows_the_feed_once_a_day(client, instructor, monkeypatch):
+def test_automatic_follows_the_feed_every_tuesday(client, instructor, monkeypatch):
     calls = _feed(monkeypatch)
     client.post(reverse(PAGE), {"mode": "automatic", "rate_USD": "99"})
     assert currency.current_rates()["USD"] == "11.5"
@@ -76,7 +76,7 @@ def test_automatic_follows_the_feed_once_a_day(client, instructor, monkeypatch):
 
     client.get(reverse(PAGE))
     assert len(calls) == 1  # fresh rates are not asked for again
-    old = timezone.now() - timedelta(hours=25)
+    old = timezone.now() - timedelta(days=8)
     CurrencySettings.objects.update(fetched_at=old, attempted_at=old)
     _feed(monkeypatch, usd="11.7500")
     client.get(reverse(PAGE))

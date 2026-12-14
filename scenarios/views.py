@@ -41,9 +41,11 @@ from .models import CustomsAreaCode
 from .models import (BillOfLading, CommercialDocument, ScenarioActionDefinition, ScenarioAttempt, ScenarioDocument,
                      ScenarioVersion, TrainingStakeholder, TrainingServiceProvider, UcrDeclaration, UcrDocumentAttachment,
                      allocate_ucr_number, purge_expired_ucr_drafts)
-from .models import BoeDeclaration, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
+from .models import BoeDeclaration, BoeObjectionFile, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
 from django.core.files.base import ContentFile
-from .boe_print import build_training_boe_pdf
+from .boe_bills import at_rates, update_bills
+from .boe_objection import open_objection, submit_objection
+from .boe_print import build_assessment_notice_pdf, build_training_boe_pdf
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
 from assessment.models import TaxCode
 from assessment.service import boe_tax_figures, tax_catalog
@@ -739,18 +741,18 @@ def _content_matches_extension(uploaded):
     return any(head.startswith(signature) for signature in signatures)
 
 
+def upload_is_allowed(uploaded):
+    """A PDF, image or Word file under 10 MB whose content fits its name."""
+    allowed = (".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx")
+    return uploaded.size <= 10 * 1024 * 1024 and uploaded.name.lower().endswith(allowed) and _content_matches_extension(uploaded)
+
+
 def _validate_ucr_attachments(documents, request):
-    allowed = {".pdf", ".png", ".jpg", ".jpeg", ".doc", ".docx"}
     for key, uploaded in request.FILES.items():
         if not key.startswith("file_") or not key[5:].isdigit():
             continue
         index = int(key[5:])
-        if (
-            index >= len(documents)
-            or uploaded.size > 10 * 1024 * 1024
-            or not any(uploaded.name.lower().endswith(ext) for ext in allowed)
-            or not _content_matches_extension(uploaded)
-        ):
+        if index >= len(documents) or not upload_is_allowed(uploaded):
             raise ValidationError("Each attachment needs a document row and must be a PDF, image, or Word file under 10 MB.")
 
 
@@ -2641,6 +2643,7 @@ def boe_declaration(request, declaration_id):
         BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
         pk=declaration_id, owner=request.user,
     )
+    update_bills(declaration)
     return render_student_page(request, "scenarios/boe_declaration.html", _boe_declaration_context(declaration))
 
 
@@ -3088,6 +3091,7 @@ def _boe_declaration_context(declaration):
         "summary_item_totals": summary_item_totals,
         **_boe_tax_panel_context(declaration),
         **_boe_assessment_context(declaration),
+        "objections": list(declaration.objections.select_related("replied_by").prefetch_related("files")),
         "customs_history": [] if is_draft else processing_history(declaration),
     }
 
@@ -3434,17 +3438,59 @@ def boe_submit(request, declaration_id):
 @require_POST
 @transaction.atomic
 def boe_accept(request, declaration_id):
-    """The declarant accepts the customs assessment, which opens the Bill of Tax."""
+    """The declarant accepts the customs assessment, which issues the bills."""
     declaration = get_object_or_404(BoeDeclaration.objects.select_for_update(), pk=declaration_id, owner=request.user)
     page = reverse("boe-declaration", args=(declaration.pk,))
-    if declaration.status == BoeDeclaration.Status.ASSESSED:
+    if open_objection(declaration):
+        messages.error(request, "Customs has not answered your objection yet.")
+    elif declaration.status == BoeDeclaration.Status.ASSESSED:
         declaration.status = BoeDeclaration.Status.ACCEPTED
         declaration.save(update_fields=("status", "updated_at"))
+        update_bills(declaration)
         messages.success(request, f"The assessment of declaration {declaration.declaration_no} was accepted.")
     elif declaration.status != BoeDeclaration.Status.ACCEPTED:
         messages.error(request, "Only an assessed declaration can be accepted.")
         return redirect(page)
-    return redirect(f"{page}#bill")
+    return redirect(f"{page}#assessment")
+
+
+@simulator_access_required
+@require_POST
+def boe_object(request, declaration_id):
+    """The declarant objects to the customs assessment."""
+    declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
+    try:
+        submit_objection(declaration.pk, request.user, request.POST, request.FILES.getlist("files"))
+    except ValidationError as error:
+        messages.error(request, error.messages[0])
+    else:
+        messages.success(request, "Your objection was sent to customs.")
+    return redirect(f"{reverse('boe-declaration', args=(declaration.pk,))}#assessment")
+
+
+@simulator_access_required
+@require_GET
+def boe_objection_file(request, declaration_id, file_id):
+    file = get_object_or_404(
+        BoeObjectionFile, pk=file_id, objection__declaration_id=declaration_id, objection__declaration__owner=request.user,
+    )
+    return FileResponse(file.file.open("rb"), as_attachment=True, filename=file.original_name)
+
+
+@simulator_access_required
+@require_GET
+def boe_assessment_notice(request, declaration_id):
+    """The training Assessment Notice (PDF) of an accepted BOE."""
+    declaration = get_object_or_404(
+        BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
+        pk=declaration_id, owner=request.user, status=BoeDeclaration.Status.ACCEPTED,
+    )
+    update_bills(declaration)
+    context = _boe_declaration_context(declaration)
+    response = HttpResponse(build_assessment_notice_pdf(context), content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="training-assessment-notice-{declaration.declaration_no}.pdf"'
+    response["Cache-Control"] = "private, no-store"
+    return response
 
 
 @simulator_access_required
@@ -3786,9 +3832,9 @@ def _boe_assessment_context(declaration):
     """
     if declaration.status not in (BoeDeclaration.Status.ASSESSED, BoeDeclaration.Status.ACCEPTED):
         return {}
-    data = declaration.form_data or {}
-    items = data.get("items") or []
     figures = _boe_assessed_figures(declaration)
+    data = at_rates(declaration.form_data, figures.get("rates"))
+    items = data.get("items") or []
     columns = ("fob", "freight", "insurance", "other_costs", "customs_value")
     totals = {f"{column}_{side}": Decimal("0") for column in columns for side in ("fcy", "ncy")}
 
@@ -3817,6 +3863,9 @@ def _boe_assessment_context(declaration):
         "currency": str(data.get("currency") or "").split(",", 1)[0].strip().upper(),
         "values": {key: _boe_fmt_money(value) for key, value in totals.items()},
         "items": rows,
+        "bills": [{"number": bill.number, "amount": _boe_fmt_money(bill.amount), "type": bill.get_kind_display(), "issued_at": bill.issued_at,
+                   "due_date": bill.due_date, "received_at": bill.received_at, "status": bill.status} for bill in declaration.bills.all()],
+        "objected": open_objection(declaration) is not None,
     }}
 
 

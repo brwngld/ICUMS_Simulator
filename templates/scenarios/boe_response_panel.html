@@ -17,7 +17,8 @@
 
 <div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Message History</h2>
   <div class="table-wrap"><table class="table table--grid boe-assess-table"><thead><tr><th>No.</th><th>Date/Time</th><th>Declarant Message</th><th>Customs Officer</th><th>Attached Document</th></tr></thead><tbody>
-    <tr class="empty-row"><td colspan="5">No Data.</td></tr>
+    {% for row in objections %}<tr><td>{{ forloop.revcounter }}</td><td>{{ row.created_at|date:"d/m/Y H:i:s" }}</td><td class="cell-left">{{ row.opinion|linebreaksbr }}</td><td class="cell-left">{{ row.reply|linebreaksbr }}</td><td>{% for file in row.files.all %}<a href="{% url 'boe-objection-file' declaration.pk file.pk %}">{{ file.original_name }}</a>{% if not forloop.last %}<br>{% endif %}{% endfor %}</td></tr>
+    {% empty %}<tr class="empty-row"><td colspan="5">No Data.</td></tr>{% endfor %}
   </tbody></table></div>
   <div class="btn-row boe-summary-actions boe-assess-block"><button class="btn btn--secondary" type="button" disabled title="Not available yet">Submit New Message/Response</button></div>
 </div>

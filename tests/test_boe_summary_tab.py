@@ -251,9 +251,11 @@ def test_summary_panel_draft_shows_action_bars_and_add_button():
 
 def test_summary_panel_non_draft_hides_draft_only_controls():
     html = render(is_draft=False)
-    assert 'id="summary-print"' not in html
+    # Print stays after submission; only the draft actions go.
+    assert 'id="summary-print"' in html
     assert 'id="summary-submit"' not in html
-    assert "summary-print-bottom" not in html
+    assert "summary-print-bottom" in html
+    assert "Back to Clearance" not in html
     assert "*Please ensure User Defined Taxes" not in html
     assert ">Add</button>" not in html
     # Read-only content is still rendered

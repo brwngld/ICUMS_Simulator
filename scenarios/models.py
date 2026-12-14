@@ -1422,6 +1422,78 @@ class CurrencySettings(models.Model):
         return cls.objects.select_for_update().get(pk=cls.SINGLETON)
 
 
+class BoeBill(models.Model):
+    """A bill issued on an accepted BOE (scenarios.boe_bills), e.g. TMA1-G-4122600001-01."""
+
+    class Kind(models.TextChoices):
+        GENERAL = "G", "General"
+        ASSOCIATION = "L", "CHA Levy"
+
+    declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="bills")
+    kind = models.CharField(max_length=1, choices=Kind.choices)
+    version = models.PositiveSmallIntegerField()
+    number = models.CharField(max_length=48)
+    amount = models.DecimalField(max_digits=14, decimal_places=2)
+    issued_at = models.DateTimeField()
+    due_date = models.DateField()
+    received_at = models.DateTimeField(null=True, blank=True)
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        # Newest first; the levy sits above the General bill of the same moment.
+        ordering = ("-issued_at", "-kind", "-version")
+        constraints = [models.UniqueConstraint(fields=("declaration", "kind", "version"), name="unique_boe_bill_version")]
+
+    def __str__(self) -> str:
+        return self.number
+
+    @property
+    def status(self):
+        if self.cancelled_at:
+            return "Bill Cancellation"
+        return "Receipt" if self.received_at else "Issued"
+
+
+class BoeObjection(models.Model):
+    """The declarant's objection to an assessment, and customs' reply."""
+
+    TEXT_LIMIT = 2000
+
+    declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="objections")
+    freight = models.BooleanField(default=False, help_text="Total freight is appealed.")
+    insurance = models.BooleanField(default=False, help_text="Total insurance is appealed.")
+    valuation_items = models.JSONField(default=list, blank=True, help_text="Numbers of the items whose valuation is appealed.")
+    opinion = models.TextField()
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    reply = models.TextField(blank=True)
+    replied_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    replied_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+
+    def __str__(self) -> str:
+        return f"Objection to {self.declaration}"
+
+    @property
+    def appealed(self):
+        """What is appealed, in words."""
+        lines = [name for name, chosen in (("Freight", self.freight), ("Insurance", self.insurance)) if chosen]
+        if self.valuation_items:
+            lines.append(f"Valuation of item {', '.join(map(str, self.valuation_items))}")
+        return lines
+
+
+class BoeObjectionFile(models.Model):
+    objection = models.ForeignKey(BoeObjection, on_delete=models.CASCADE, related_name="files")
+    file = models.FileField(upload_to="boe_objections/%Y/%m/")
+    original_name = models.CharField(max_length=255)
+
+    class Meta:
+        ordering = ("pk",)
+
+
 class BoeStageEvent(models.Model):
     """One customs-response stage a submitted BOE has passed through."""
 

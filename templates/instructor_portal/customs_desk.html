@@ -17,7 +17,7 @@ officers and moves each submitted BOE through its steps.
     <div class="table-wrap"><table class="table">
       <thead><tr><th scope="col">BOE No.</th><th scope="col">Student</th><th scope="col">Submitted</th><th scope="col">Next step</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
       <tbody>
-        {% for row in waiting %}<tr><td><strong>{{ row.declaration_no }}</strong></td><td>{{ row.owner.get_full_name|default:row.owner.username }}</td><td>{{ row.submitted_at|date:"j N Y, H:i" }}</td><td>{% if row.next_step %}{{ row.next_step.action|default:row.next_step.process }}<br><span class="small c-subtle">Step {{ row.next_step.number }} of {{ step_total }}</span>{% endif %}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'customs-desk-boe' row.pk %}">Open</a></td></tr>
+        {% for row in waiting %}<tr><td><strong>{{ row.declaration_no }}</strong></td><td>{{ row.owner.get_full_name|default:row.owner.username }}</td><td>{{ row.submitted_at|date:"j N Y, H:i" }}</td><td>{% if row.next_step %}{{ row.next_step.action|default:row.next_step.process }}<br><span class="small c-subtle">Step {{ row.next_step.number }} of {{ step_total }}</span>{% else %}Reply to the objection{% endif %}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'customs-desk-boe' row.pk %}">Open</a></td></tr>
         {% empty %}<tr><td colspan="5" class="muted">No BOEs are waiting.</td></tr>{% endfor %}
       </tbody>
     </table></div>
