@@ -43,7 +43,7 @@ from .models import BoeDeclaration, BoeStageEvent, ConsignmentApplication, Custo
 from django.core.files.base import ContentFile
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
 from assessment.models import TaxCode
-from assessment.service import compute_tax_preview
+from assessment.service import compute_tax_preview, tax_catalog
 from .services import available_actions, perform_action, practical_is_unlocked, record_hint, start_or_resume_attempt
 from .bindings import SIMULATOR_BINDING_ROUTES
 from . import guides
@@ -3697,7 +3697,10 @@ def _boe_tax_panel_context(declaration):
     data = declaration.form_data or {}
     # The zero phase renders the catalog structure only — even the flat fees
     # stay 0.00 until the Compute Tax button fills them on demand.
-    tax_rows = [dict(row, payable="0.00") for row in compute_tax_preview({})["declaration_rows"]]
+    tax_rows = [
+        {"code": entry["code"], "name": entry["name"], "user_defined": "N", "exempted": "0.00", "suspended": "0.00", "payable": "0.00"}
+        for entry in tax_catalog(data.get("items") or [])
+    ]
     tax_items = []
     for index, item in enumerate(data.get("items") or []):
         if not isinstance(item, dict):

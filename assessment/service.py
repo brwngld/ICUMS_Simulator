@@ -153,7 +153,7 @@ FOUR_PLACES = Decimal("0.0001")
 
 # basis: "cv" item customs value (TBC 24); "cv_hs"/"cv_duty_hs" same bases but the
 # rate comes from the item's GhanaHSCode record; "cv_duty" customs value + import
-# duty (TBC 31); "cv_network_base" customs value under TBC 25 (Network Charge);
+# duty (TBC 31); "fob" item FOB (TBC 25, Network Charge);
 # "network" the Network Charge amount (TBC 52); "flat" declaration-level flat
 # amount; "unknown" basis not yet reproduced (stays 0.00).
 TAX_CATALOG = (
@@ -161,7 +161,7 @@ TAX_CATALOG = (
     {"code": "02", "name": "Import VAT", "basis": "cv_duty_hs"},
     {"code": "05", "name": "Processing Fee", "basis": "cv"},
     {"code": "06", "name": "ECOWAS Levy", "basis": "cv"},
-    {"code": "32", "name": "Network Charge", "basis": "cv_network_base"},
+    {"code": "32", "name": "Network Charge", "basis": "fob"},
     {"code": "33", "name": "Network Charge VAT", "basis": "network"},
     {"code": "45", "name": "Ghana Shippers Authority SNF Fee", "basis": "flat"},
     {"code": "47", "name": "Import NHIL", "basis": "cv_duty_hs"},
@@ -177,15 +177,38 @@ TAX_CATALOG = (
     {"code": "98", "name": "African Union Import Levy", "basis": "cv"},
 )
 
+# Motor vehicles also pay these two, and no Inspection Fee. Their rows show only
+# on a declaration that has a vehicle item.
+VEHICLE_TAX_CATALOG = (
+    {"code": "16", "name": "Vehicle Certification", "basis": "fixed"},
+    {"code": "31", "name": "Vehicle Examination Fee", "basis": "cv"},
+)
+VEHICLE_HEADINGS = ("8701", "8702", "8703", "8704", "8705")
+VEHICLE_CERTIFICATION = Decimal("0.50")
+INSPECTION_FEE_CODE = "93"
+GET_FUND_CODE = "88"
+
+
+def is_motor_vehicle(item) -> bool:
+    return str((item or {}).get("hs_code", "") or "").strip().startswith(VEHICLE_HEADINGS)
+
+
+def tax_catalog(items):
+    """The catalogue rows for these items, in code order."""
+    if any(is_motor_vehicle(item) for item in items if isinstance(item, dict)):
+        return tuple(sorted(TAX_CATALOG + VEHICLE_TAX_CATALOG, key=lambda entry: entry["code"]))
+    return TAX_CATALOG
+
+
 _TAX_HS_RATE_FIELDS = {"01": "import_duty", "02": "import_vat", "47": "nhil_rate"}
 _TAX_FIXED_RATES = {
-    "05": Decimal("0"), "06": Decimal("0.5"), "32": Decimal("0.4"),
+    "05": Decimal("0"), "31": Decimal("1"), "06": Decimal("0.5"), "32": Decimal("0.4"),
     "33": Decimal("15"), "48": Decimal("2.5"), "56": Decimal("1"),
-    "78": Decimal("2"), "87": Decimal("0.75"), "88": Decimal("0"),
+    "78": Decimal("2"), "87": Decimal("0.75"), "88": Decimal("2.5"),
     "89": Decimal("2.5"), "93": Decimal("1"), "98": Decimal("0.2"),
 }
 _TAX_FLAT_AMOUNTS = {"45": Decimal("12.00"), "72": Decimal("5.00")}
-_TAX_TBC_BY_BASIS = {"cv": "24", "cv_hs": "24", "cv_duty": "31", "cv_duty_hs": "31", "network": "52", "cv_network_base": "25"}
+_TAX_TBC_BY_BASIS = {"cv": "24", "cv_hs": "24", "cv_duty": "31", "cv_duty_hs": "31", "network": "52", "fob": "25", "fixed": "21"}
 
 
 def _parse_percent(value) -> Decimal:
@@ -234,7 +257,7 @@ def _tax_decimal(value) -> Decimal:
 def compute_tax_preview(form_data, hs_cache=None):
     """Estimated duty preview for the BOE declaration Tax tab's Compute Tax button.
 
-    Returns the full 18-row catalogue (declaration level), the per-item breakdown
+    Returns the full 18-row catalogue, 20 with a vehicle item (declaration level), the per-item breakdown
     with base/TBC/rate detail, and the totals.  Amounts that the rules above do
     not support (currently the GHS Disinfection Fee, code 63) stay "0.00".
     """
@@ -249,6 +272,7 @@ def compute_tax_preview(form_data, hs_cache=None):
                 return _tax_decimal(value)
         return Decimal("0")
 
+    catalog = tax_catalog(raw_items)
     item_amounts = []
     item_results = []
     item_total = Decimal("0")
@@ -257,25 +281,38 @@ def compute_tax_preview(form_data, hs_cache=None):
         customs_value = pick(item.get("customs_value_ncy"), data.get("customs_value_ncy"),
                              item.get("fob_ncy"), data.get("fob_ncy"))
         hs = _tax_hs_record(item.get("hs_code"), cache)
+        vehicle = is_motor_vehicle(item)
+        vat_exempt = not any(_parse_percent(getattr(hs, field, None)) for field in ("import_vat", "nhil_rate"))
         amounts = {}
         rows = []
-        for entry in TAX_CATALOG:
+        for entry in catalog:
             basis = entry["basis"]
             if basis in ("flat", "unknown"):
                 continue  # declaration-level only
             code = entry["code"]
+            if (code == INSPECTION_FEE_CODE) if vehicle else (entry in VEHICLE_TAX_CATALOG):
+                continue
             if code in _TAX_HS_RATE_FIELDS:
                 rate = _parse_percent(getattr(hs, _TAX_HS_RATE_FIELDS[code], None) if hs else None)
+            elif basis == "fixed":
+                rate = VEHICLE_CERTIFICATION
+            elif code == GET_FUND_CODE and vat_exempt:
+                rate = Decimal("0")  # goods free of VAT and NHIL are free of GET Fund too
             else:
                 rate = _TAX_FIXED_RATES[code]
             if basis == "network":
                 base = amounts.get("32", Decimal("0"))
             elif basis.startswith("cv_duty"):
                 base = customs_value + amounts.get("01", Decimal("0"))
+            elif basis == "fob":
+                base = fob
+            elif basis == "fixed":
+                base = Decimal("0")
             else:
                 base = customs_value
-            exact = base * rate / Decimal("100")
-            amounts[code] = exact
+            # Each tax is rounded before it is added up, as ICUMS does.
+            amount = VEHICLE_CERTIFICATION if basis == "fixed" else _percent(base, rate)
+            amounts[code] = amount
             rows.append({
                 "code": code,
                 "name": entry["name"],
@@ -284,7 +321,7 @@ def compute_tax_preview(form_data, hs_cache=None):
                 "rate": _rate4(rate),
                 "exempted": "0.00",
                 "suspended": "0.00",
-                "payable": _money(exact),
+                "payable": _money(amount),
             })
         payable = _q2(sum(amounts.values(), Decimal("0")))
         item_total += payable
@@ -304,7 +341,7 @@ def compute_tax_preview(form_data, hs_cache=None):
 
     declaration_rows = []
     total = item_total + sum(_TAX_FLAT_AMOUNTS.values(), Decimal("0"))
-    for entry in TAX_CATALOG:
+    for entry in catalog:
         basis = entry["basis"]
         if basis == "flat":
             amount = _TAX_FLAT_AMOUNTS[entry["code"]]

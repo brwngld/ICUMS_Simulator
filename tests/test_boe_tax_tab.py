@@ -203,6 +203,38 @@ def test_tax_preview_without_tariff_row_keeps_zero_rates(db):
     assert result["totals"]["payable"] == "5,241.09"
 
 
+@pytest.mark.django_db
+def test_vehicle_and_ordinary_items_follow_the_duty_calculation_sheet(db):
+    GhanaHSCode.objects.filter(code__in=("8703222000", "8712009000")).delete()
+    for code, duty in (("8703222000", "10"), ("8712009000", "20")):
+        GhanaHSCode.objects.create(code=code, description="T", import_duty=duty, import_vat="15", nhil_rate="2.5")
+    result = compute_tax_preview({"items": [
+        {"hs_code": "8703222000", "fob_ncy": "100000.00", "customs_value_ncy": "120000.00"},
+        {"hs_code": "8712009000", "fob_ncy": "10000.00", "customs_value_ncy": "12000.00"},
+    ]})
+    car, bicycle = ({row["code"]: row for row in item["rows"]} for item in result["items"])
+    # Network Charge is on the FOB, and its VAT, NHIL and GET Fund on the charge.
+    assert (car["32"]["base"], car["32"]["payable"], car["33"]["payable"]) == ("100,000.00", "400.00", "60.00")
+    # GET Fund is 2.5% of customs value + import duty.
+    assert (car["88"]["base"], car["88"]["payable"]) == ("132,000.00", "3,300.00")
+    # A motor vehicle pays certification and examination, not the Inspection Fee.
+    assert (car["16"]["tbc"], car["16"]["payable"], car["31"]["payable"]) == ("21", "0.50", "1,200.00")
+    assert "93" not in car
+    # A bicycle is under chapter 87 too, but is not a motor vehicle.
+    assert bicycle["93"]["payable"] == "120.00"
+    assert "16" not in bicycle and "31" not in bicycle
+    codes = [row["code"] for row in result["declaration_rows"]]
+    assert codes == sorted(EXPECTED_CATALOG_CODES + ["16", "31"])
+
+
+def test_boe_tax_panel_context_lists_the_vehicle_rows():
+    from scenarios.views import _boe_tax_panel_context
+
+    declaration = types.SimpleNamespace(pk=7, cpc="40D11", form_data={"items": [{"hs_code": "8703222000"}]})
+    codes = [row["code"] for row in _boe_tax_panel_context(declaration)["tax_rows"]]
+    assert "16" in codes and "31" in codes and len(codes) == 20
+
+
 def test_tax_preview_empty_form_data():
     result = compute_tax_preview({})
     assert [row["code"] for row in result["declaration_rows"]] == EXPECTED_CATALOG_CODES
