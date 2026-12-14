@@ -23,6 +23,7 @@ from hybrid.demonstrations import DemonstrationError, retry_on_contention
 from hybrid.models import DemonstrationEvent
 from hybrid.verification import is_database_contention
 
+from .currency import current_rates
 from .customs_process import receive_boe
 from .models import (
     BoeDeclaration,
@@ -380,6 +381,7 @@ def _scoped_boe_create(request, session):
             form_data=_json.loads(_json.dumps(_application_record_payload(idf.consignment_application), cls=DjangoJSONEncoder)),
             job_no=allocate_job_number(),
         )
+        declaration.form_data["usd_rate"] = current_rates()["USD"]
         declaration.save()
 
         demonstrations.append_record_event(

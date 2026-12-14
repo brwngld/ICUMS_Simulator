@@ -33,7 +33,7 @@ from .country_codes import COUNTRY_CODES, COUNTRY_CODE_SET
 from . import simulator_session
 
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
-from .currency import APPLICATION_CURRENCY_RATES
+from .currency import CURRENCY_NAMES, current_rates, rates_for, refresh_if_due
 from .customs_process import processing_history, receive_boe
 from .models import CUSTOMS_ZONES
 from .models import CustomsOfficeCode as CustomsOfficeCodeModel
@@ -1274,10 +1274,6 @@ MODE_OF_PAYMENT_OPTIONS = [
     ("05", "05, Promissory Notes"), ("06", "06, Cheque"),
     ("07", "07, Bank Draft"), ("08", "08, Letter of Credit"),
 ]
-APPLICATION_CURRENCY_NAMES = {"GHS": "Ghanaian Cedi", "USD": "US $", "GBP": "STD Pound", "EUR": "EURO", "CAD": "Canadian $",
-                              "CHF": "Switz. Franc", "JPY": "Japanese Yen", "SEK": "Swedish Kronor", "NOK": "Norwegian Kronor",
-                              "DKK": "Danish Kronor", "AUD": "Australian $", "ZAR": "South Africa", "CNY": "Chinese Yuan",
-                              "NZD": "New Zealand $", "NGN": "Nigerian naira", "XOF": "franc CFA BCEAO"}
 APPLICATION_DELIVERY_TERMS = {"CFR", "CIF", "CIP", "CPT", "DAF", "DAP", "DDP", "DAT", "DDU", "DEQ", "DES", "EXW", "FAS", "FCA", "FOB", "ZZZ"}
 
 
@@ -1345,6 +1341,7 @@ def _application_record_payload(record):
 @simulator_access_required
 def consignment_application_create(request):
     """Create or resume the Consignment Document application built on an issued UCR."""
+    refresh_if_due()
     owner = _effective_owner(request)
     application = None
     app_id = request.GET.get("app", "")
@@ -1396,6 +1393,7 @@ def consignment_application_create(request):
         "url": reverse("mda-consignment-application", args=(record.pk,)),
     } for record in application.mda_requests.select_related("mda", "application", "process") ] if application else []
     return render_student_page(request, "scenarios/consignment_application.html", {
+        "currency_items": [[code, CURRENCY_NAMES[code], rate] for code, rate in rates_for(initial.get("currency"), initial.get("exchange_rate")).items()],
         "application": application,
         "ucr": ucr,
         "initial": initial,
@@ -1473,6 +1471,7 @@ def mda_consignment_application(request, request_id):
         "application": parent,
         "ucr": parent.ucr,
         "initial": initial,
+        "currency_items": [[code, CURRENCY_NAMES[code], rate] for code, rate in rates_for(initial.get("currency"), initial.get("exchange_rate")).items()],
         "mda_requests": [],
         "approval_parties": record.additional_parties,
         "mda_mode": True,
@@ -1923,10 +1922,15 @@ def _parse_application_payload(request, find_ucr=None):
     data["currency"] = data["currency"].split(",", 1)[0].upper()
     if data["delivery_term"] and data["delivery_term"] not in APPLICATION_DELIVERY_TERMS:
         return None, JsonResponse({"error": "Choose a recognised delivery term."}, status=400)
-    if data["currency"] and data["currency"] not in APPLICATION_CURRENCY_RATES:
+    # A saved application keeps the rate it was made with.
+    app_id = str(payload.get("app_id") or "")
+    saved = (ConsignmentApplication.all_objects.filter(pk=app_id, owner=_effective_owner(request)).values_list("currency", "exchange_rate").first()
+             if app_id.isdigit() else None)
+    rates = rates_for(*(saved or ()))
+    if data["currency"] and data["currency"] not in rates:
         return None, JsonResponse({"error": "Choose a currency from the Common Code search."}, status=400)
     if data["currency"]:
-        rate = Decimal(APPLICATION_CURRENCY_RATES[data["currency"]])
+        rate = Decimal(rates[data["currency"]])
         data["exchange_rate"] = rate
         component_fields = ("fob_fcy", "freight_fcy", "insurance_fcy", "other_costs_fcy")
         for field in component_fields:
@@ -2621,6 +2625,8 @@ def boe_create(request):
     idf_payment = str((idf.form_data or {}).get("mode_of_payment_cd", "") or "")
     if idf_payment in dict(MODE_OF_PAYMENT_OPTIONS):
         declaration.form_data["mode_of_payment_cd"] = idf_payment
+    # The USD rate of the day prices USD charges on a BOE in another currency.
+    declaration.form_data["usd_rate"] = current_rates()["USD"]
     # eDocuments already attached to the UCR start as user-defined documents.
     declaration.form_data["user_documents_manual"] = boe_user_documents_from_ucr(ucr)
     declaration.save(update_fields=("form_data",))
@@ -2630,6 +2636,7 @@ def boe_create(request):
 @simulator_access_required
 def boe_declaration(request, declaration_id):
     """The tabbed BOE declaration; tab visibility follows the declaration status."""
+    refresh_if_due()
     declaration = get_object_or_404(
         BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
         pk=declaration_id, owner=request.user,
@@ -2734,7 +2741,7 @@ def _boe_declaration_context(declaration):
         "delivery_place": data.get("invoice_delivery_place", ""),
         "currency": data.get("currency", ""),
         "currency_code": str(data.get("currency", "") or "").split(",", 1)[0].strip().upper(),
-        "currency_name": APPLICATION_CURRENCY_NAMES.get(str(data.get("currency", "") or "").split(",", 1)[0].strip().upper(), ""),
+        "currency_name": CURRENCY_NAMES.get(str(data.get("currency", "") or "").split(",", 1)[0].strip().upper(), ""),
         "exchange_rate": data.get("exchange_rate", ""),
         "fob_fcy": fob_fcy, "fob_ncy": fob_ncy,
         "freight_fcy": freight_fcy, "freight_ncy": freight_ncy,
@@ -2916,7 +2923,7 @@ def _boe_declaration_context(declaration):
                                .values_list("description", flat=True).first() or "") if str(item.get("hs_code", "") or "").strip() else "",
             "zone_name": dict(CUSTOMS_ZONES).get(str(item.get("zone", "") or declaration.zone or "").upper(), ""),
             "currency_code": (str(item.get("currency", "") or data.get("currency", "") or "USD").split(",", 1)[0].strip().upper()),
-            "currency_name": APPLICATION_CURRENCY_NAMES.get(str(item.get("currency", "") or data.get("currency", "") or "USD").split(",", 1)[0].strip().upper(), ""),
+            "currency_name": CURRENCY_NAMES.get(str(item.get("currency", "") or data.get("currency", "") or "USD").split(",", 1)[0].strip().upper(), ""),
             "state_is_old": state_of_goods.startswith(("02", "OLD", "USED")),
             "zone": str(item.get("zone", "") or declaration.zone or ""),
             "country_of_origin": str(item.get("country_of_origin", "") or item.get("origin_country", "") or ""),
@@ -3046,7 +3053,7 @@ def _boe_declaration_context(declaration):
         "bl_values": bl_values,
         "containers": containers,
         "ports": ports,
-        "currency_items": [[code, APPLICATION_CURRENCY_NAMES.get(code, ""), rate] for code, rate in APPLICATION_CURRENCY_RATES.items()],
+        "currency_items": [[code, CURRENCY_NAMES.get(code, ""), rate] for code, rate in rates_for(data.get("currency"), data.get("exchange_rate")).items()],
         "container_indicators": [
             ("G, G Indicator", "G, G Indicator"),
             ("F, F Indicator", "F, F Indicator"),
@@ -3130,10 +3137,12 @@ def _apply_boe_section(declaration, payload):
             data["delivery_term"] = str(fields.get("delivery_term", "")).strip()[:3].upper()
         if "currency" in fields:
             currency = str(fields.get("currency") or "").strip().upper()[:3]
-            if currency not in APPLICATION_CURRENCY_RATES:
+            # The BOE keeps its own rate until another currency is chosen.
+            rates = rates_for(data.get("currency"), data.get("exchange_rate"))
+            if currency not in rates:
                 return None, JsonResponse({"error": "Choose a currency from the Common Code search."}, status=400)
             data["currency"] = currency
-            data["exchange_rate"] = APPLICATION_CURRENCY_RATES[currency]
+            data["exchange_rate"] = rates[currency]
         # Invoice amounts typed on the BOE (FCY); NCY follows the exchange rate.
         try:
             rate = Decimal(str(data.get("exchange_rate") or "0"))

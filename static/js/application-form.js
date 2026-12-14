@@ -600,14 +600,8 @@
   renderApprovalParties();
 
   // --- Invoice currency lookup and FCY -> GHS conversion ---
-  const currencies = [
-    ["GHS", "Ghanaian Cedi", 1], ["USD", "US $", 12.41], ["GBP", "STD Pound", 16.22],
-    ["EUR", "EURO", 14.08], ["CAD", "Canadian $", 9.02], ["CHF", "Switz. Franc", 13.90],
-    ["JPY", "Japanese Yen", 0.085], ["SEK", "Swedish Kronor", 1.20], ["NOK", "Norwegian Kronor", 1.18],
-    ["DKK", "Danish Kronor", 1.89], ["AUD", "Australian $", 8.10], ["ZAR", "South Africa", 0.71],
-    ["CNY", "Chinese Yuan", 1.71], ["NZD", "New Zealand $", 7.35], ["NGN", "Nigerian naira", 0.008],
-    ["XOF", "franc CFA BCEAO", 0.021],
-  ];
+  // [code, name, GHS for one unit]; a saved application's own currency carries its saved rate.
+  const currencies = window.appCurrencies;
   const currencyCode = document.querySelector('[data-app-field="currency"]');
   const currencyName = document.querySelector("#app-currency-name");
   const exchangeRate = document.querySelector('[data-app-field="exchange_rate"]');

@@ -1374,6 +1374,54 @@ class BoeDeclaration(models.Model):
         return self.declaration_no or f"BOE draft for {self.ucr}"
 
 
+class CurrencyRate(models.Model):
+    """GHS for one unit of a currency (scenarios.currency). GHS itself is always 1."""
+
+    code = models.CharField(max_length=3, unique=True)
+    rate = models.DecimalField(max_digits=14, decimal_places=4)
+    updated_at = models.DateTimeField(auto_now=True)
+    updated_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        ordering = ("code",)
+
+    def __str__(self) -> str:
+        return f"{self.code} {self.rate}"
+
+
+class CurrencySettings(models.Model):
+    """How the exchange rates are set. One row."""
+
+    SINGLETON = 1
+
+    class Mode(models.TextChoices):
+        MANUAL = "manual", "Manual"
+        AUTOMATIC = "automatic", "Automatic"
+
+    mode = models.CharField(max_length=10, choices=Mode.choices, default=Mode.MANUAL)
+    changed_at = models.DateTimeField(null=True, blank=True)
+    changed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    attempted_at = models.DateTimeField(null=True, blank=True, help_text="Last time the automatic feed was asked.")
+    fetched_at = models.DateTimeField(null=True, blank=True, help_text="Last time the automatic feed answered.")
+    published_at = models.DateTimeField(null=True, blank=True, help_text="The feed's own date for those rates.")
+
+    class Meta:
+        verbose_name = verbose_name_plural = "currency settings"
+
+    def __str__(self) -> str:
+        return self.get_mode_display()
+
+    @classmethod
+    def load(cls):
+        return cls.objects.get_or_create(pk=cls.SINGLETON)[0]
+
+    @classmethod
+    def locked(cls):
+        """The row, held until the caller's transaction ends."""
+        cls.load()
+        return cls.objects.select_for_update().get(pk=cls.SINGLETON)
+
+
 class BoeStageEvent(models.Model):
     """One customs-response stage a submitted BOE has passed through."""
 

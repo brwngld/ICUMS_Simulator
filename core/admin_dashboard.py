@@ -211,6 +211,7 @@ def _admin_navigation():
                     {"title": "Customs regimes", "icon": "dataset", "link": reverse_lazy("admin:scenarios_customsregime_changelist"), "permission": _model_perm("scenarios", "customsregime")},
                     {"title": "Procedure codes", "link": reverse_lazy("admin:scenarios_customsprocedurecode_changelist"), "permission": _model_perm("scenarios", "customsprocedurecode")},
                     {"title": "HS codes", "link": reverse_lazy("admin:scenarios_ghanahscode_changelist"), "permission": _model_perm("scenarios", "ghanahscode")},
+                    {"title": "Currency rates", "link": reverse_lazy("currency-rates"), "permission": _model_perm("scenarios", "currencyrate")},
                     {"title": "Port codes", "link": reverse_lazy("admin:scenarios_portcode_changelist"), "permission": _model_perm("scenarios", "portcode")},
                     {"title": "Tax codes", "link": reverse_lazy("admin:assessment_taxcode_changelist"), "permission": _model_perm("assessment", "taxcode")},
                     {"title": "MDA agencies", "link": reverse_lazy("admin:scenarios_mdaagency_changelist"), "permission": _model_perm("scenarios", "mdaagency")},
@@ -427,6 +428,7 @@ def learner_sidebar(request):
             {"title": "Students", "link": reverse("instructor-student-list"), "icon": "user"},
             {"title": "Resit requests", "link": reverse("resit-requests"), "icon": "checksq"},
             {"title": "Customs desk", "link": reverse("customs-desk"), "icon": "shield"},
+            {"title": "Currency rates", "link": reverse("currency-rates"), "icon": "coins"},
             {"title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
             {"title": "Theory & Practical builder", "link": reverse("hybrid-builder"), "icon": "layers"},
             {"title": "Reference Library", "link": reverse("hybrid-reference-library-page"), "icon": "book"},
@@ -452,6 +454,7 @@ def instructor_sidebar(request):
     students = reverse("instructor-student-list")
     resits = reverse("resit-requests")
     customs = reverse("customs-desk")
+    currency = reverse("currency-rates")
     hybrid = reverse("hybrid-builder")
     library = reverse("hybrid-reference-library-page")
     if path == dashboard:
@@ -462,6 +465,8 @@ def instructor_sidebar(request):
         current = "resits"
     elif path.startswith(customs):
         current = "customs"
+    elif path.startswith(currency):
+        current = "currency"
     elif path.startswith(library):
         current = "library"
     elif path.startswith(hybrid):
@@ -477,6 +482,7 @@ def instructor_sidebar(request):
         {"key": "resits", "title": "Resit requests", "link": resits, "icon": "checksq"},
         # The customs steps of submitted BOEs (2026-12-14).
         {"key": "customs", "title": "Customs desk", "link": customs, "icon": "shield"},
+        {"key": "currency", "title": "Currency rates", "link": currency, "icon": "coins"},
         {"key": "library", "title": "Reference Library", "link": library, "icon": "book"},
         {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal"), "icon": "monitor"},
     ]
@@ -584,6 +590,7 @@ _BREADCRUMB_BUILDERS = {
     "instructor-student-list": lambda ctx: [_instructor_crumb(), _crumb("Students")],
     "resit-requests": lambda ctx: [_instructor_crumb(), _crumb("Resit requests")],
     "customs-desk": lambda ctx: [_instructor_crumb(), _crumb("Customs desk")],
+    "currency-rates": lambda ctx: [_instructor_crumb(), _crumb("Currency rates")],
     "customs-desk-boe": lambda ctx: [
         _instructor_crumb(),
         _crumb("Customs desk", reverse("customs-desk")),

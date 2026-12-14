@@ -11,7 +11,7 @@ Formulas follow the training reference (illustrative values, not official duty):
 
 from decimal import Decimal, ROUND_HALF_UP
 
-from scenarios.currency import APPLICATION_CURRENCY_RATES
+from scenarios.currency import current_rates
 from scenarios.models import GhanaHSCode
 
 TWO_PLACES = Decimal("0.01")
@@ -391,7 +391,9 @@ def compute_tax_preview(form_data, hs_cache=None, usd_rate=None):
 
 def boe_tax_figures(form_data):
     """The one BOE tax calculation: the Tax tab, the printout and the assessment all use it."""
-    return compute_tax_preview(form_data, usd_rate=APPLICATION_CURRENCY_RATES["USD"])
+    # The BOE carries the USD rate of the day it was created.
+    usd_rate = (form_data or {}).get("usd_rate") or current_rates()["USD"]
+    return compute_tax_preview(form_data, usd_rate=usd_rate)
 
 
 def compute_boe_assessment(form_data):

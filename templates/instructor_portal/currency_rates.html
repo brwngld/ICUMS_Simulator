@@ -1,0 +1,48 @@
+{% extends "core/base_student.html" %}
+{% block title %}Currency rates · ICUMS Simulator{% endblock %}{% block workspace_name %}Currency rates{% endblock %}
+{% comment %}
+Exchange rates for the simulator (2026-12-14): typed by an instructor, or read
+once a day from a public feed (scenarios/currency.py).
+{% endcomment %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">Simulator</p><h1 class="h1">Currency rates</h1><p class="muted">The exchange rates all students use. Work already saved keeps its own rate.</p></div>
+  </header>
+  {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
+
+  <form class="stack" style="gap:20px" method="post" id="currency-form">{% csrf_token %}
+    <section class="card stack" aria-labelledby="currency-mode">
+      <h2 class="h2" id="currency-mode">How the rates are set</h2>
+      <label class="row" style="gap:10px;align-items:flex-start"><input type="radio" name="mode" value="manual"{% if not automatic %} checked{% endif %}><span><strong>Manual</strong><br><span class="small muted">You type the rates.</span></span></label>
+      <label class="row" style="gap:10px;align-items:flex-start"><input type="radio" name="mode" value="automatic"{% if automatic %} checked{% endif %}><span><strong>Automatic</strong><br><span class="small muted">The rates are updated once a day from the internet.</span></span></label>
+      {% if settings.mode == "automatic" and settings.fetched_at %}<p class="small muted">Last updated {{ settings.fetched_at|date:"j N Y, H:i" }}.</p>{% elif settings.changed_at %}<p class="small muted">Last changed {{ settings.changed_at|date:"j N Y, H:i" }}{% if settings.changed_by %} by {{ settings.changed_by.get_full_name|default:settings.changed_by.username }}{% endif %}.</p>{% endif %}
+    </section>
+
+    <section class="card card--flush" aria-labelledby="currency-rates">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="currency-rates">Rates</h2></div>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">Code</th><th scope="col">Currency</th><th scope="col">GHS for 1 unit</th></tr></thead>
+        <tbody>
+          {% for row in rows %}<tr><td><strong>{{ row.code }}</strong></td><td>{{ row.name }}</td><td>{% if row.base %}1{% else %}<input class="input" style="max-width:180px" name="rate_{{ row.code }}" value="{{ row.rate }}" inputmode="decimal" autocomplete="off" aria-label="GHS for 1 {{ row.code }}"{% if row.invalid %} aria-invalid="true"{% endif %}{% if automatic %} readonly{% endif %}>{% endif %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    </section>
+
+    <div class="row row--between row--wrap" style="gap:12px">
+      <a class="small muted" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a>
+      <button class="btn btn--primary" type="submit" id="currency-save">{% if automatic %}Update now{% else %}Save rates{% endif %}</button>
+    </div>
+  </form>
+</main>
+</div>
+<script>
+  document.querySelectorAll('#currency-form [name="mode"]').forEach((choice) => choice.addEventListener("change", () => {
+    const automatic = document.querySelector('#currency-form [name="mode"]:checked').value === "automatic";
+    document.querySelectorAll('#currency-form [name^="rate_"]').forEach((box) => { box.readOnly = automatic; });
+    document.querySelector("#currency-save").textContent = automatic ? "Update now" : "Save rates";
+  }));
+</script>
+{% endblock %}

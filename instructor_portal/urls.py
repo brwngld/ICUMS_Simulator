@@ -1,6 +1,6 @@
 from django.urls import include, path
 
-from . import customs_desk, views
+from . import currency_rates, customs_desk, views
 
 urlpatterns = [
     path("", views.dashboard, name="instructor-dashboard"),
@@ -46,6 +46,7 @@ urlpatterns = [
     path("assessments-mgmt/<uuid:assessment_id>/questions/<uuid:question_version_id>/delete/", views.assessment_question_delete, name="assessment-question-delete"),
     path("lessons/<uuid:lesson_id>/move/", views.lesson_move, name="lesson-move"),
     path("students/", views.student_list, name="instructor-student-list"),
+    path("currency-rates/", currency_rates.currency_rates, name="currency-rates"),
     path("customs-desk/", customs_desk.customs_desk, name="customs-desk"),
     path("customs-desk/<int:declaration_id>/", customs_desk.customs_desk_boe, name="customs-desk-boe"),
     path("customs-desk/<int:declaration_id>/step/", customs_desk.customs_desk_step, name="customs-desk-step"),
