@@ -155,7 +155,7 @@ FOUR_PLACES = Decimal("0.0001")
 # rate comes from the item's GhanaHSCode record; "cv_duty" customs value + import
 # duty (TBC 31); "fob" item FOB (TBC 25, Network Charge);
 # "network" the Network Charge amount (TBC 52); "flat" declaration-level flat
-# amount; "unknown" basis not yet reproduced (stays 0.00).
+# amount; "containers" a USD charge per container, converted to GHS.
 TAX_CATALOG = (
     {"code": "01", "name": "Import Duty", "basis": "cv_hs"},
     {"code": "02", "name": "Import VAT", "basis": "cv_duty_hs"},
@@ -167,7 +167,7 @@ TAX_CATALOG = (
     {"code": "47", "name": "Import NHIL", "basis": "cv_duty_hs"},
     {"code": "48", "name": "Network Charge NHIL", "basis": "network"},
     {"code": "56", "name": "1% Withholding Tax on Import", "basis": "cv"},
-    {"code": "63", "name": "GHS Disinfection Fee", "basis": "unknown"},
+    {"code": "63", "name": "GHS Disinfection Fee", "basis": "containers"},
     {"code": "72", "name": "MoTI e-IDF Fee", "basis": "flat"},
     {"code": "78", "name": "Special Import Levy (2%)", "basis": "cv"},
     {"code": "87", "name": "Ghana Export-Import Bank (EXIM) Levy", "basis": "cv"},
@@ -207,6 +207,8 @@ _TAX_FIXED_RATES = {
     "78": Decimal("2"), "87": Decimal("0.75"), "88": Decimal("2.5"),
     "89": Decimal("2.5"), "93": Decimal("1"), "98": Decimal("0.2"),
 }
+# GHS Disinfection Fee in USD by container length, the first digit of the size code.
+DISINFECTION_FEE_USD = {"2": Decimal("25"), "4": Decimal("50")}
 _TAX_FLAT_AMOUNTS = {"45": Decimal("12.00"), "72": Decimal("5.00")}
 _TAX_TBC_BY_BASIS = {"cv": "24", "cv_hs": "24", "cv_duty": "31", "cv_duty_hs": "31", "network": "52", "fob": "25", "fixed": "21"}
 
@@ -254,12 +256,24 @@ def _tax_decimal(value) -> Decimal:
         return Decimal("0")
 
 
-def compute_tax_preview(form_data, hs_cache=None):
+def disinfection_fee(form_data, usd_rate=None) -> Decimal:
+    """USD 50 per 40ft and USD 25 per 20ft container, in GHS.
+
+    The declaration's own rate is used when it is in USD, else ``usd_rate``.
+    """
+    containers = [row for row in (form_data.get("containers") or []) if isinstance(row, dict)]
+    usd = sum((DISINFECTION_FEE_USD.get(str(row.get("size") or "").strip()[:1], Decimal("0")) for row in containers), Decimal("0"))
+    if str(form_data.get("currency") or "").strip().upper().startswith("USD"):
+        usd_rate = _tax_decimal(form_data.get("exchange_rate")) or usd_rate
+    return _q2(usd * Decimal(usd_rate or 0))
+
+
+def compute_tax_preview(form_data, hs_cache=None, usd_rate=None):
     """Estimated duty preview for the BOE declaration Tax tab's Compute Tax button.
 
     Returns the full 18-row catalogue, 20 with a vehicle item (declaration level), the per-item breakdown
-    with base/TBC/rate detail, and the totals.  Amounts that the rules above do
-    not support (currently the GHS Disinfection Fee, code 63) stay "0.00".
+    with base/TBC/rate detail, and the totals.  ``usd_rate`` (GHS per USD) prices
+    the Disinfection Fee when the declaration is in another currency.
     """
     data = form_data if isinstance(form_data, dict) else {}
     cache = hs_cache if isinstance(hs_cache, dict) else {}
@@ -287,7 +301,7 @@ def compute_tax_preview(form_data, hs_cache=None):
         rows = []
         for entry in catalog:
             basis = entry["basis"]
-            if basis in ("flat", "unknown"):
+            if basis in ("flat", "containers"):
                 continue  # declaration-level only
             code = entry["code"]
             if (code == INSPECTION_FEE_CODE) if vehicle else (entry in VEHICLE_TAX_CATALOG):
@@ -340,13 +354,14 @@ def compute_tax_preview(form_data, hs_cache=None):
         })
 
     declaration_rows = []
-    total = item_total + sum(_TAX_FLAT_AMOUNTS.values(), Decimal("0"))
+    disinfection = disinfection_fee(data, usd_rate)
+    total = item_total + disinfection + sum(_TAX_FLAT_AMOUNTS.values(), Decimal("0"))
     for entry in catalog:
         basis = entry["basis"]
         if basis == "flat":
             amount = _TAX_FLAT_AMOUNTS[entry["code"]]
-        elif basis == "unknown":
-            amount = Decimal("0")
+        elif basis == "containers":
+            amount = disinfection
         else:
             amount = _q2(sum((amounts.get(entry["code"], Decimal("0")) for amounts in item_amounts), Decimal("0")))
         declaration_rows.append({

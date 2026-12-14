@@ -52,14 +52,14 @@ selected row; the other two searches are not connected yet and always list nothi
   const remove = document.querySelector('#boe-list-delete');
   if (!submit) return;
   const submitUrl = (id) => "{% url 'boe-submit' 0 %}".replace('/0/', '/' + id + '/');
-  const detailUrl = (id) => "{% url 'boe-declaration' 0 %}".replace('/0/', '/' + id + '/');
+  const printUrl = (id) => "{% url 'boe-print' 0 %}".replace('/0/', '/' + id + '/');
   const deleteUrl = "{% url 'boe-delete' %}";
   const selected = () => document.querySelector('.boe-select:checked');
   document.querySelectorAll('.boe-select').forEach((radio) => radio.addEventListener('change', () => {
     const draft = radio.dataset.status === 'draft';
     submit.disabled = !draft;
     remove.disabled = !draft;
-    print.disabled = draft;
+    print.disabled = false;
   }));
   const post = (action, fields) => {
     const form = document.createElement('form');
@@ -86,7 +86,7 @@ selected row; the other two searches are not connected yet and always list nothi
   });
   print.addEventListener('click', () => {
     const row = selected();
-    if (row) location.href = detailUrl(row.value) + '?print=1';
+    if (row) window.open(printUrl(row.value), '_blank', 'noopener');
   });
   remove.addEventListener('click', () => {
     const row = selected();

@@ -41,6 +41,7 @@ from .models import (BillOfLading, CommercialDocument, ScenarioActionDefinition,
                      allocate_ucr_number, purge_expired_ucr_drafts)
 from .models import BoeDeclaration, BoeStageEvent, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
 from django.core.files.base import ContentFile
+from .boe_print import build_training_boe_pdf
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
 from assessment.models import TaxCode
 from assessment.service import compute_tax_preview, tax_catalog
@@ -2634,6 +2635,30 @@ def boe_declaration(request, declaration_id):
         BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
         pk=declaration_id, owner=request.user,
     )
+    return render_student_page(request, "scenarios/boe_declaration.html", _boe_declaration_context(declaration))
+
+
+def _boe_tax_figures(declaration):
+    return compute_tax_preview(declaration.form_data or {}, usd_rate=APPLICATION_CURRENCY_RATES["USD"])
+
+
+@simulator_access_required
+@require_GET
+def boe_print(request, declaration_id):
+    """The training Bill of Entry (PDF): a draft copy, or the BOE in its current state."""
+    declaration = get_object_or_404(
+        BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
+        pk=declaration_id, owner=request.user,
+    )
+    pdf = build_training_boe_pdf(_boe_declaration_context(declaration), _boe_tax_figures(declaration), declaration.current_state)
+    response = HttpResponse(pdf, content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="training-boe-{declaration.declaration_no or declaration.job_no}.pdf"'
+    response["Cache-Control"] = "private, no-store"
+    return response
+
+
+def _boe_declaration_context(declaration):
+    """Everything the declaration page and its printout show."""
     data = declaration.form_data or {}
     items = data.get("items") or []
     hs_codes = [str(item.get("hs_code", "")).strip() for item in items]
@@ -3013,7 +3038,7 @@ def boe_declaration(request, declaration_id):
             "other_fcy", "other_ncy", "invoice_fcy", "invoice_ncy")},
     }
 
-    return render_student_page(request, "scenarios/boe_declaration.html", {
+    return {
         "declaration": declaration,
         "is_draft": is_draft,
         "general_values": general_values,
@@ -3060,7 +3085,7 @@ def boe_declaration(request, declaration_id):
         "summary_items": summary_items,
         "summary_item_totals": summary_item_totals,
         **_boe_tax_panel_context(declaration),
-    })
+    }
 
 
 def _boe_target_item(data, payload):
@@ -3730,4 +3755,4 @@ def _boe_tax_panel_context(declaration):
 def boe_compute_tax(request, declaration_id):
     """Compute the estimated duty preview for a draft BOE (Tax tab's Compute Tax)."""
     declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
-    return JsonResponse({"tax": compute_tax_preview(declaration.form_data or {})})
+    return JsonResponse({"tax": _boe_tax_figures(declaration)})

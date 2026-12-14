@@ -24,6 +24,7 @@ urlpatterns = [
     path("clearance/boe/create/", _creation_transaction(views.boe_create), name="boe-create"),
     path("clearance/boe/<int:declaration_id>/", views.boe_declaration, name="boe-declaration"),
     path("clearance/boe/<int:declaration_id>/save-draft/", views.boe_save_general_draft, name="boe-save-draft"),
+    path("clearance/boe/<int:declaration_id>/print/", views.boe_print, name="boe-print"),
     path("clearance/boe/<int:declaration_id>/submit/", views.boe_submit, name="boe-submit"),
     path("clearance/boe/<int:declaration_id>/compute-tax/", views.boe_compute_tax, name="boe-compute-tax"),
     path("clearance/boe/delete/", views.boe_delete, name="boe-delete"),

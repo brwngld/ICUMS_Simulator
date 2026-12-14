@@ -8,10 +8,8 @@ documented context contract, following tests/test_boe_summary_tab.py.
 Formatting contract: every money value the service returns is a string WITH
 thousands separators (e.g. "17,619.20"); rates use four decimals ("20.0000").
 
-Known product-owner gap (do not "fix" here): the GHS Disinfection Fee (code 63)
-basis is not reproduced, so it stays "0.00".  The reference screenshot's grand
-total (23,441.71) includes 581.42 for that fee; this service therefore totals
-22,860.29 (item subtotal 22,843.29 is unaffected).
+The GHS Disinfection Fee (code 63) depends on the containers, which the
+reference data leaves out; its own test covers it.
 """
 import types
 
@@ -35,7 +33,7 @@ EXPECTED_DECLARATION_PAYABLE = {
     "47": "0.00",
     "48": "8.81",
     "56": "880.96",
-    "63": "0.00",  # GHS Disinfection Fee — basis unknown, stays 0.00 by design
+    "63": "0.00",  # GHS Disinfection Fee: no containers in the reference data
     "72": "5.00",
     "78": "1,761.92",
     "87": "660.72",
@@ -225,6 +223,22 @@ def test_vehicle_and_ordinary_items_follow_the_duty_calculation_sheet(db):
     assert "16" not in bicycle and "31" not in bicycle
     codes = [row["code"] for row in result["declaration_rows"]]
     assert codes == sorted(EXPECTED_CATALOG_CODES + ["16", "31"])
+
+
+@pytest.mark.parametrize("sizes, currency, rate, expected", [
+    (["45G1"], "USD", "11.6283", "581.42"),  # one 40ft, as on the reference BOE
+    (["22G1"], "USD", "12.41", "310.25"),
+    (["40DV", "20GP", "20GP"], "USD", "12.00", "1,200.00"),
+    (["40DV"], "EUR", "14.08", "620.50"),  # still USD 50, at the USD rate given
+    ([""], "USD", "12.41", "0.00"),
+])
+def test_disinfection_fee_is_usd_per_container_in_ghs(sizes, currency, rate, expected):
+    result = compute_tax_preview(
+        {"currency": currency, "exchange_rate": rate, "containers": [{"size": size} for size in sizes]}, usd_rate="12.41")
+    payable = {row["code"]: row["payable"] for row in result["declaration_rows"]}
+    assert payable["63"] == expected
+    total = float(result["totals"]["payable"].replace(",", ""))
+    assert total == pytest.approx(float(expected.replace(",", "")) + 17)
 
 
 def test_boe_tax_panel_context_lists_the_vehicle_rows():
@@ -442,7 +456,7 @@ def test_tax_tab_renders_inside_the_declaration_page_and_computes(client):
     tax = compute.json()["tax"]
     payable = {row["code"]: row["payable"] for row in tax["declaration_rows"]}
     assert payable["01"] == "17,619.20"  # 20% import duty on 88,096.00 (seeded tariff)
-    assert tax["totals"]["tax"] == "22,860.29"  # minus the unreproduced Disinfection Fee
+    assert tax["totals"]["tax"] == "22,860.29"
 
     # HS 4015190000 calls for FDA: submission is blocked until an approved FDA
     # application is attached to the UCR.

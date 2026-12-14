@@ -1332,6 +1332,16 @@ class BoeDeclaration(models.Model):
         codes = {self.Status.DRAFT: "DR - Draft", self.Status.SUBMITTED: "SU - Submitted",
                  self.Status.ASSESSED: "AS - Assessed", self.Status.ACCEPTED: "AC - Accepted"}
         return codes.get(self.status, self.status)
+
+    @property
+    def current_state(self):
+        """Where the BOE stands now: its latest customs stage once submitted."""
+        if self.status == self.Status.SUBMITTED:
+            latest = self.stage_events.order_by("-created_at", "-pk").first()
+            if latest:
+                return latest.name
+        return self.get_status_display()
+
     declaration_no = models.CharField(max_length=24, blank=True, editable=False)
     job_no = models.CharField(max_length=24, unique=True, editable=False)
     idf = models.ForeignKey(MdaConsignmentRequest, on_delete=models.PROTECT, related_name="boe_declarations")

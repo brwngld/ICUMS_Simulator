@@ -397,6 +397,7 @@
 
         {% if declaration.status != 'draft' %}
         <div class="btn-row">
+          <a class="btn btn--secondary" href="{% url 'boe-print' declaration.pk %}" target="_blank" rel="noopener">Print</a>
           <a class="btn btn--secondary" href="{% url 'clearance-workspace' %}">Back to Clearance</a>
         </div>
         {% endif %}
@@ -554,12 +555,6 @@
       tabs.forEach((tab) => tab.addEventListener("click", () => { activate(tab.dataset.boeTab); history.replaceState(null, "", "#" + tab.dataset.boeTab); }));
       const initialTab = location.hash.slice(1).split("-")[0];
       activate(tabs.some((tab) => tab.dataset.boeTab === initialTab) ? initialTab : "general");
-      // The Search BOE list's Print button lands here with ?print=1: show the
-      // summary and open the browser's print dialog for it.
-      if (new URLSearchParams(location.search).get("print") === "1" && tabs.some((tab) => tab.dataset.boeTab === "summary")) {
-        activate("summary");
-        window.addEventListener("load", () => window.print(), { once: true });
-      }
       document.querySelector("#go-next-tab")?.addEventListener("click", () => activate("blawb"));
 
       const partyCodes = JSON.parse(document.querySelector("#importer-code-data").textContent) || "";
@@ -1394,7 +1389,7 @@
       });
 
       // --- Summary tab ---
-      const summaryPrint = () => window.print();
+      const summaryPrint = () => window.open("{% url 'boe-print' declaration.pk %}", "_blank", "noopener");
       document.querySelector("#summary-print")?.addEventListener("click", summaryPrint);
       document.querySelector("#summary-print-bottom")?.addEventListener("click", summaryPrint);
       const summaryBack = () => document.querySelector('.boe-tab[data-boe-tab="item"]')?.click();
