@@ -129,7 +129,7 @@ def test_boe_tabs_follow_the_declaration_status(client):
     assert b'data-boe-tab="tax"' not in submitted.content
     refreshed = BoeDeclaration.objects.get(pk=declaration.pk)
     assert refreshed.status == "submitted"
-    assert refreshed.declaration_no.startswith("BOE")
+    assert refreshed.declaration_no.startswith("4")
 
     # The system assesses once the officers register the Assessment stage.
     declaration = BoeDeclaration.objects.get(pk=declaration.pk)
@@ -202,7 +202,7 @@ def test_search_boe_lists_drafts_and_submitted(client):
     client.post(reverse("boe-submit", args=(declaration.pk,)))
     declaration.refresh_from_db()
     assert declaration.status == BoeDeclaration.Status.SUBMITTED
-    assert declaration.declaration_no.startswith("BOE")
+    assert declaration.declaration_no.startswith("4")
     page = client.get(search_url)
     assert declaration.declaration_no.encode() in page.content
     assert b"SU - Submitted" in page.content
@@ -625,3 +625,24 @@ def test_invoice_freight_and_insurance_are_shared_by_item_weight(client):
     assert [item["insurance_fcy"] for item in items] == ["5.00", "1.67", "3.33"]
     assert [item["other_costs_fcy"] for item in items] == ["0.00", "0.00", "0.00"]
     assert items[0]["customs_value_fcy"] == "655.00"
+
+
+@pytest.mark.django_db
+def test_boe_numbers_follow_the_regime_month_year_and_shared_count(monkeypatch):
+    from datetime import datetime, timezone as dt_timezone
+
+    from django.utils import timezone
+
+    from scenarios.models import allocate_boe_number
+
+    monkeypatch.setattr(timezone, "now", lambda: datetime(2026, 12, 14, 12, tzinfo=dt_timezone.utc))
+    assert allocate_boe_number("40") == "4122600001"
+    # 47 keeps both digits and carries on from the last import number.
+    assert allocate_boe_number("47") == "4712260002"
+    assert allocate_boe_number("40") == "4122600003"
+    # Warehousing runs its own count.
+    assert allocate_boe_number("70") == "7122600001"
+
+    # The count carries on into the next month and year.
+    monkeypatch.setattr(timezone, "now", lambda: datetime(2027, 1, 5, 12, tzinfo=dt_timezone.utc))
+    assert allocate_boe_number("40") == "4012700004"

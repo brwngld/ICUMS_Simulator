@@ -468,7 +468,7 @@ def _scoped_boe_submit(request, session):
         target.status = BoeDeclaration.Status.SUBMITTED
         target.submitted_at = timezone.now()
         if not target.declaration_no:
-            target.declaration_no = allocate_boe_number()
+            target.declaration_no = allocate_boe_number(target.regime)
         target.save(update_fields=("status", "submitted_at", "declaration_no", "updated_at"))
         BoeStageEvent.objects.create(declaration=target, name="BOE Received", created_by=request.user)
 

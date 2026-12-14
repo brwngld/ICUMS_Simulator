@@ -1286,17 +1286,28 @@ def allocate_job_number():
         return f"{date_part}{sequence.current_value % 10000:04d}GCH{sequence.current_value:06d}"
 
 
-def allocate_boe_number():
-    """BOE + two-digit year + a 7-digit sequence, e.g. BOE26000001."""
+BOE_NUMBER_LENGTH = 10  # one short of the real system's 11, so the two are never confused
+
+
+def allocate_boe_number(regime="40"):
+    """Regime + month + year + running number, 10 digits, e.g. 4122600001.
+
+    A regime ending in 0 is written with its first digit (40 -> 4, 70 -> 7);
+    any other keeps both (47 -> 47) and has one digit less to run. Regimes
+    sharing a first digit share one count, so a 47 carries on from the last 40.
+    """
     from django.db import transaction
     from django.utils import timezone
 
-    stem = f"BOE{timezone.localtime():%y}"
+    regime = str(regime or "").strip() or "40"
+    prefix = regime[:1] if regime.endswith("0") else regime[:2]
+    stem = f"{prefix}{timezone.localtime():%m%y}"
+    width = BOE_NUMBER_LENGTH - len(stem)
     with transaction.atomic():
-        sequence, _ = BoeSequence.objects.select_for_update().get_or_create(key="boe")
+        sequence, _ = BoeSequence.objects.select_for_update().get_or_create(key=f"boe-{regime[:1]}")
         sequence.current_value += 1
         sequence.save(update_fields=("current_value",))
-        return f"{stem}{sequence.current_value:07d}"
+        return f"{stem}{sequence.current_value % 10 ** width:0{width}d}"
 
 
 class BoeDeclaration(models.Model):
