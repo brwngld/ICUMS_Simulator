@@ -1047,3 +1047,11 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .sim-shell .boe-summary-userdoc-table th:nth-child(2), .sim-shell .boe-summary-userdoc-table th:nth-child(4) { width: 130px; }
 .sim-shell .boe-summary-container-table th:nth-child(1) { width: 60px; }
 .sim-shell .boe-summary-pager { display: flex; justify-content: space-between; margin-top: 8px; }
+/* BOE Assessment tab as ICUMS (2026-12-14): declared values in blue, assessed in red. */
+.sim-shell .boe-assess-table td { text-align: center; }
+.sim-shell .boe-assess-table td.cell-left { text-align: left; }
+.sim-shell .boe-assess-table td.cell-right, .sim-shell .boe-assess-table tfoot th.cell-right { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sim-shell .boe-assess-table tfoot th { text-align: center; }
+.sim-shell .boe-assess-table .is-declared { color: var(--primary-700); }
+.sim-shell .boe-assess-table .is-assessed { color: var(--error); }
+.sim-shell .boe-assess-block { margin-top: 14px; }

@@ -1,0 +1,83 @@
+{# BOE Declaration — Assessment tab, laid out as ICUMS's Assessment tab (2026-12-14). Assessed and accepted BOEs only; context key: assessment. #}
+<div class="card form-section boe-section boe-summary-card"><div class="boe-section-head"><h2 class="form-title boe-section-title">Total Payable Tax</h2><span class="small c-warn" style="font-weight:600">Illustrative training values</span></div>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table"><thead><tr><th>Total Tax(GHS)</th><th>Exempted Tax(GHS)</th><th>Guarantee(GHS)</th><th>Payable Tax(GHS)</th></tr></thead><tbody>
+    <tr><td class="cell-right">{{ assessment.figures.totals.tax }}</td><td class="cell-right">{{ assessment.figures.totals.exempted }}</td><td class="cell-right">{{ assessment.figures.totals.guarantee }}</td><td class="cell-right">{{ assessment.figures.totals.payable }}</td></tr>
+  </tbody></table></div>
+</div>
+
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Assessment</h2>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table"><thead><tr><th colspan="2">#</th><th>Total FOB</th><th>Total Freight</th><th>Total Insurance</th><th>Total Other Costs</th><th>Total CIF</th></tr></thead><tbody>
+    <tr><th rowspan="2" scope="rowgroup">Declared</th><td>{{ assessment.currency|default:"FCY" }}</td><td class="cell-right is-declared">{{ assessment.values.fob_fcy }}</td><td class="cell-right is-declared">{{ assessment.values.freight_fcy }}</td><td class="cell-right is-declared">{{ assessment.values.insurance_fcy }}</td><td class="cell-right">{{ assessment.values.other_costs_fcy }}</td><td class="cell-right is-declared">{{ assessment.values.customs_value_fcy }}</td></tr>
+    <tr><td>GHS</td><td class="cell-right is-declared">{{ assessment.values.fob_ncy }}</td><td class="cell-right is-declared">{{ assessment.values.freight_ncy }}</td><td class="cell-right is-declared">{{ assessment.values.insurance_ncy }}</td><td class="cell-right">{{ assessment.values.other_costs_ncy }}</td><td class="cell-right is-declared">{{ assessment.values.customs_value_ncy }}</td></tr>
+    <tr><th rowspan="2" scope="rowgroup">Assessed</th><td>{{ assessment.currency|default:"FCY" }}</td><td class="cell-right is-assessed">{{ assessment.values.fob_fcy }}</td><td class="cell-right is-assessed">{{ assessment.values.freight_fcy }}</td><td class="cell-right is-assessed">{{ assessment.values.insurance_fcy }}</td><td class="cell-right">{{ assessment.values.other_costs_fcy }}</td><td class="cell-right is-assessed">{{ assessment.values.customs_value_fcy }}</td></tr>
+    <tr><td>GHS</td><td class="cell-right is-assessed">{{ assessment.values.fob_ncy }}</td><td class="cell-right is-assessed">{{ assessment.values.freight_ncy }}</td><td class="cell-right is-assessed">{{ assessment.values.insurance_ncy }}</td><td class="cell-right">{{ assessment.values.other_costs_ncy }}</td><td class="cell-right is-assessed">{{ assessment.values.customs_value_ncy }}</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap boe-assess-block"><table class="table table--grid boe-assess-table"><thead><tr><th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Exempted (GHS)</th><th>Amount Suspended (GHS)</th><th>Amount Payable(GHS)</th></tr></thead><tbody>
+    {% for row in assessment.figures.declaration_rows %}<tr><td>{{ row.user_defined }}</td><td>{{ row.code }}</td><td class="cell-left">{{ row.name }}</td><td class="cell-right">{{ row.exempted }}</td><td class="cell-right">{{ row.suspended }}</td><td class="cell-right">{{ row.payable }}</td></tr>
+    {% endfor %}
+  </tbody><tfoot><tr><th colspan="3">Total</th><th class="cell-right">{{ assessment.figures.totals.exempted }}</th><th class="cell-right">0.00</th><th class="cell-right">{{ assessment.figures.totals.payable }}</th></tr></tfoot></table></div>
+</div>
+
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Item Assessment</h2>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table"><thead>
+    <tr><th rowspan="2">#</th><th rowspan="2">Item No.</th><th colspan="2">HS Code</th><th colspan="2">CPC</th><th colspan="2">Valuation Method</th><th colspan="2">Country of Origin</th><th rowspan="2">Assessed CIF(GHS)</th></tr>
+    <tr><th>Declared</th><th>Assessed</th><th>Declared</th><th>Assessed</th><th>Declared</th><th>Assessed</th><th>Declared</th><th>Assessed</th></tr>
+  </thead><tbody>
+    {% for item in assessment.items %}<tr data-assess-row="{{ item.index }}"><td><input type="radio" name="assess-item" value="{{ item.index }}" aria-label="Select item {{ item.item_no }}"{% if forloop.first %} checked{% endif %}></td><td>{{ item.item_no }}</td><td>{{ item.hs_code }}</td><td>{{ item.hs_code }}</td><td>{{ item.cpc }}</td><td>{{ item.cpc }}</td><td>{{ item.valuation }}</td><td>{{ item.valuation }}</td><td>{{ item.origin }}</td><td>{{ item.origin }}</td><td class="cell-right">{{ item.values.customs_value_ncy }}</td></tr>
+    {% empty %}<tr class="empty-row"><td colspan="11">No data found.</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="pager" id="assess-pager"><span>Total : {{ assessment.items|length }}</span>
+    <span class="pager__nav"><button type="button" data-assess-page="first" aria-label="First page">«</button><button type="button" data-assess-page="prev" aria-label="Previous page">‹</button><button type="button" aria-current="page" id="assess-page-now">1</button><button type="button" data-assess-page="next" aria-label="Next page">›</button><button type="button" data-assess-page="last" aria-label="Last page">»</button></span>
+    <span>Page : <span id="assess-page-label">1/1</span> <select id="assess-page-size" aria-label="Items per page"><option>10</option><option>20</option><option>50</option></select></span>
+  </div>
+  {% for item in assessment.items %}<div data-assess-detail="{{ item.index }}"{% if not forloop.first %} hidden{% endif %}>
+  <div class="table-wrap boe-assess-block"><table class="table table--grid boe-assess-table"><thead><tr><th colspan="2">#</th><th>HDV</th><th>Vehicle Discount(0%)</th><th>Depreciated(0 % of HDV)</th><th>FOB</th><th>Freight</th><th>Insurance</th><th>Other Costs</th><th>CIF</th></tr></thead><tbody>
+    <tr><th rowspan="2" scope="rowgroup">Declared</th><td>{{ assessment.currency|default:"FCY" }}</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">{{ item.values.fob_fcy }}</td><td class="cell-right is-declared">{{ item.values.freight_fcy }}</td><td class="cell-right is-declared">{{ item.values.insurance_fcy }}</td><td class="cell-right">{{ item.values.other_costs_fcy }}</td><td class="cell-right is-declared">{{ item.values.customs_value_fcy }}</td></tr>
+    <tr><td>GHS</td><td></td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">{{ item.values.fob_ncy }}</td><td class="cell-right is-declared">{{ item.values.freight_ncy }}</td><td class="cell-right is-declared">{{ item.values.insurance_ncy }}</td><td class="cell-right">{{ item.values.other_costs_ncy }}</td><td class="cell-right is-declared">{{ item.values.customs_value_ncy }}</td></tr>
+    <tr><th rowspan="2" scope="rowgroup">Assessed</th><td>{{ assessment.currency|default:"FCY" }}</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-assessed">{{ item.values.fob_fcy }}</td><td class="cell-right is-assessed">{{ item.values.freight_fcy }}</td><td class="cell-right is-assessed">{{ item.values.insurance_fcy }}</td><td class="cell-right">{{ item.values.other_costs_fcy }}</td><td class="cell-right is-assessed">{{ item.values.customs_value_fcy }}</td></tr>
+    <tr><td>GHS</td><td></td><td class="cell-right is-declared">0.00</td><td class="cell-right is-declared">0.00</td><td class="cell-right is-assessed">{{ item.values.fob_ncy }}</td><td class="cell-right is-assessed">{{ item.values.freight_ncy }}</td><td class="cell-right is-assessed">{{ item.values.insurance_ncy }}</td><td class="cell-right">{{ item.values.other_costs_ncy }}</td><td class="cell-right is-assessed">{{ item.values.customs_value_ncy }}</td></tr>
+  </tbody></table></div>
+  <div class="table-wrap boe-assess-block"><table class="table table--grid boe-assess-table"><thead><tr><th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Base Amount (GHS)</th><th>TBC</th><th>Rate(%)</th><th>Amount Exempted (GHS)</th><th>Amount Suspended (GHS)</th><th>Amount Payable (GHS)</th></tr></thead><tbody>
+    {% for row in item.rows %}<tr><td>N</td><td>{{ row.code }}</td><td class="cell-left">{{ row.name }}</td><td class="cell-right">{{ row.base }}</td><td>{{ row.tbc }}</td><td class="cell-right">{{ row.rate }}</td><td class="cell-right">{{ row.exempted }}</td><td class="cell-right">{{ row.suspended }}</td><td class="cell-right">{{ row.payable }}</td></tr>
+    {% endfor %}
+  </tbody><tfoot><tr><th colspan="6">Total</th><th class="cell-right">{{ item.exempted }}</th><th class="cell-right">{{ item.suspended }}</th><th class="cell-right">{{ item.payable }}</th></tr></tfoot></table></div>
+  </div>{% endfor %}
+</div>
+
+<form class="btn-row boe-summary-actions" id="assess-form" method="post" action="{% url 'boe-accept' declaration.pk %}">{% csrf_token %}
+  <button class="btn btn--secondary" id="assess-back" type="button">Back</button>
+  {% if declaration.status == 'assessed' %}<button class="btn btn--primary" type="submit">Accept</button>
+  <button class="btn btn--secondary" type="button" disabled title="Not available yet">Object</button>{% endif %}
+</form>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const rows = [...document.querySelectorAll("[data-assess-row]")];
+    const size = document.querySelector("#assess-page-size");
+    const buttons = [...document.querySelectorAll("[data-assess-page]")];
+    let page = 1;
+    const show = (index) => document.querySelectorAll("[data-assess-detail]").forEach((detail) => { detail.hidden = detail.dataset.assessDetail !== index; });
+    const pages = () => Math.max(1, Math.ceil(rows.length / Number(size.value)));
+    const goTo = (target) => {
+      page = Math.min(Math.max(1, target), pages());
+      const start = (page - 1) * Number(size.value);
+      rows.forEach((row, position) => { row.hidden = position < start || position >= start + Number(size.value); });
+      document.querySelector("#assess-page-now").textContent = page;
+      document.querySelector("#assess-page-label").textContent = `${page}/${pages()}`;
+      buttons.forEach((button) => { button.disabled = ["first", "prev"].includes(button.dataset.assessPage) ? page === 1 : page === pages(); });
+      // The tables below always belong to an item on the page being shown.
+      if (rows[start] && rows.every((row) => row.hidden || !row.querySelector("input").checked)) {
+        rows[start].querySelector("input").checked = true;
+        show(rows[start].dataset.assessRow);
+      }
+    };
+    rows.forEach((row) => row.querySelector("input").addEventListener("change", () => show(row.dataset.assessRow)));
+    buttons.forEach((button) => button.addEventListener("click", () => goTo({ first: 1, prev: page - 1, next: page + 1, last: pages() }[button.dataset.assessPage])));
+    size.addEventListener("change", () => goTo(1));
+    goTo(1);
+    document.querySelector("#assess-back").addEventListener("click", () => document.querySelector('.boe-tab[data-boe-tab="response"]')?.click());
+    document.querySelector("#assess-form").addEventListener("submit", (event) => {
+      if (!window.confirm("Accept this assessment? The Bill of Tax opens next.")) event.preventDefault();
+    });
+  });
+</script>

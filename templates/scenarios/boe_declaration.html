@@ -376,11 +376,8 @@
         {% endif %}
 
         {% if declaration.status == 'assessed' or declaration.status == 'accepted' %}
-        <section class="card form-section boe-tab-panel" id="boe-tab-assessment" hidden>
-          <div class="row row--between row--wrap"><h2 class="form-title">Assessment</h2><span class="small c-warn" style="font-weight:600">Illustrative training values</span></div>
-          <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>Tax</th><th>Code</th><th>Tax base Amt</th><th>TBC</th><th>Rate</th><th>Amount Payable</th></tr></thead><tbody>
-            {% for row in declaration.assessment_rows %}<tr><td class="cell-left">{{ row.name }}</td><td class="cell-center">{{ row.code }}</td><td class="cell-center">{{ row.base }}</td><td class="cell-center">{{ row.tbc }}</td><td class="cell-center">{{ row.rate }}</td><td class="cell-center">{{ row.amount }}</td></tr>{% endfor %}
-          </tbody><tfoot><tr><th colspan="5">Total</th><th>{{ declaration.assessment_total }}</th></tr></tfoot></table></div>
+        <section class="stack boe-tab-panel" id="boe-tab-assessment" hidden>
+          {% include "scenarios/boe_assessment_panel.html" %}
         </section>
 
         {% endif %}

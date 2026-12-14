@@ -2644,7 +2644,7 @@ def boe_print(request, declaration_id):
         BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
         pk=declaration_id, owner=request.user,
     )
-    pdf = build_training_boe_pdf(_boe_declaration_context(declaration), boe_tax_figures(declaration.form_data), declaration.current_state)
+    pdf = build_training_boe_pdf(_boe_declaration_context(declaration), _boe_assessed_figures(declaration), declaration.current_state)
     response = HttpResponse(pdf, content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="training-boe-{declaration.declaration_no or declaration.job_no}.pdf"'
     response["Cache-Control"] = "private, no-store"
@@ -3079,6 +3079,7 @@ def _boe_declaration_context(declaration):
         "summary_items": summary_items,
         "summary_item_totals": summary_item_totals,
         **_boe_tax_panel_context(declaration),
+        **_boe_assessment_context(declaration),
     }
 
 
@@ -3419,6 +3420,23 @@ def boe_submit(request, declaration_id):
 
 @simulator_access_required
 @require_POST
+@transaction.atomic
+def boe_accept(request, declaration_id):
+    """The declarant accepts the customs assessment, which opens the Bill of Tax."""
+    declaration = get_object_or_404(BoeDeclaration.objects.select_for_update(), pk=declaration_id, owner=request.user)
+    page = reverse("boe-declaration", args=(declaration.pk,))
+    if declaration.status == BoeDeclaration.Status.ASSESSED:
+        declaration.status = BoeDeclaration.Status.ACCEPTED
+        declaration.save(update_fields=("status", "updated_at"))
+        messages.success(request, f"The assessment of declaration {declaration.declaration_no} was accepted.")
+    elif declaration.status != BoeDeclaration.Status.ACCEPTED:
+        messages.error(request, "Only an assessed declaration can be accepted.")
+        return redirect(page)
+    return redirect(f"{page}#bill")
+
+
+@simulator_access_required
+@require_POST
 def boe_delete(request):
     """Only draft BOE declarations can be deleted from the Search BOE list."""
     blocked = _review_form_guard(request)
@@ -3742,6 +3760,52 @@ def _boe_tax_panel_context(declaration):
             "ncy": _boe_fmt_money(data.get("customs_value_ncy")) or "0.00",
         },
     }
+
+
+def _boe_assessed_figures(declaration):
+    """The tax figures fixed at assessment, or worked out now before that."""
+    return declaration.assessment_figures or boe_tax_figures(declaration.form_data)
+
+
+def _boe_assessment_context(declaration):
+    """Assessment tab: declared and assessed values for the BOE and each item.
+
+    Officers cannot enter their own values yet, so assessed equals declared.
+    """
+    if declaration.status not in (BoeDeclaration.Status.ASSESSED, BoeDeclaration.Status.ACCEPTED):
+        return {}
+    data = declaration.form_data or {}
+    items = data.get("items") or []
+    figures = _boe_assessed_figures(declaration)
+    columns = ("fob", "freight", "insurance", "other_costs", "customs_value")
+    totals = {f"{column}_{side}": Decimal("0") for column in columns for side in ("fcy", "ncy")}
+
+    def first_number(*values):
+        return next((number for number in map(_boe_number, values) if number is not None), Decimal("0"))
+
+    rows = []
+    for figure in figures["items"]:
+        item = items[figure["index"]]
+        # A lone item saved before it had its own values carries the invoice's.
+        invoice = data if len(figures["items"]) == 1 else {}
+        values = {key: first_number(item.get(key), invoice.get(key)) for key in totals}
+        values["fob_ncy"] = first_number(figure["fob_ncy"])
+        values["customs_value_ncy"] = first_number(figure["customs_value_ncy"])
+        for key, value in values.items():
+            totals[key] += value
+        rows.append({
+            **figure,
+            "cpc": figure["cpc"] or declaration.cpc,
+            "valuation": str(item.get("valuation_method") or BOE_VALUATION_METHODS[0]).strip()[:1],
+            "origin": str(item.get("country_of_origin") or item.get("origin_country") or "").split(",", 1)[0].strip().upper(),
+            "values": {key: _boe_fmt_money(value) for key, value in values.items()},
+        })
+    return {"assessment": {
+        "figures": figures,
+        "currency": str(data.get("currency") or "").split(",", 1)[0].strip().upper(),
+        "values": {key: _boe_fmt_money(value) for key, value in totals.items()},
+        "items": rows,
+    }}
 
 
 @simulator_access_required

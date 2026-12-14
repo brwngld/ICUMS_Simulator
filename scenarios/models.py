@@ -1353,6 +1353,8 @@ class BoeDeclaration(models.Model):
     form_data = models.JSONField(default=dict, blank=True)
     assessment_rows = models.JSONField(null=True, blank=True)
     assessment_total = models.DecimalField(max_digits=14, decimal_places=2, null=True, blank=True)
+    # The full tax figures as assessed, so later tariff changes leave an assessed BOE alone.
+    assessment_figures = models.JSONField(null=True, blank=True, editable=False)
     submitted_at = models.DateTimeField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -1391,6 +1393,7 @@ class BoeStageEvent(models.Model):
         if self.name.strip().lower() == "assessment" and self.declaration.status == BoeDeclaration.Status.SUBMITTED:
             from assessment.service import compute_boe_assessment
 
-            self.declaration.assessment_rows, self.declaration.assessment_total = compute_boe_assessment(self.declaration.form_data)
+            declaration = self.declaration
+            declaration.assessment_rows, declaration.assessment_total, declaration.assessment_figures = compute_boe_assessment(declaration.form_data)
             self.declaration.status = BoeDeclaration.Status.ASSESSED
-            self.declaration.save(update_fields=("assessment_rows", "assessment_total", "status", "updated_at"))
+            self.declaration.save(update_fields=("assessment_rows", "assessment_total", "assessment_figures", "status", "updated_at"))

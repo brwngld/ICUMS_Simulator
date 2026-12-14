@@ -395,7 +395,7 @@ def boe_tax_figures(form_data):
 
 
 def compute_boe_assessment(form_data):
-    """(rows, total) for an assessed BOE: the Tax tab's figures, one row per tax.
+    """(rows, total, figures) for an assessed BOE: the Tax tab's figures, one row per tax.
 
     Bases are added up over the items that pay the tax. The rate is blank when
     items pay different rates, and for flat and per-container charges.
@@ -418,4 +418,4 @@ def compute_boe_assessment(form_data):
             "rate": f"{_tax_decimal(rates.pop()):.2f}" if len(rates) == 1 else "",
             "amount": f"{amount:.2f}",
         })
-    return rows, _tax_decimal(figures["totals"]["payable"])
+    return rows, _tax_decimal(figures["totals"]["payable"]), figures
