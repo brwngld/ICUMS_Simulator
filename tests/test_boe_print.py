@@ -42,7 +42,7 @@ def test_print_is_a_draft_copy_then_shows_the_current_state(client):
     client.post(reverse("boe-submit", args=(declaration.pk,)))
     declaration = BoeDeclaration.objects.get(pk=declaration.pk)
     pages = _pages(client, declaration)
-    assert all("BOE RECEIVED" in page and declaration.declaration_no in page for page in pages)
+    assert all("ACCEPTED BY CUSTOMS" in page and declaration.declaration_no in page for page in pages)
     assert "DRAFT COPY" not in "".join(pages)
 
     # Every stage the officers record becomes the state printed.

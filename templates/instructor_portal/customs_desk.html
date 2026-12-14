@@ -1,0 +1,39 @@
+{% extends "core/base_student.html" %}
+{% block title %}Customs desk · ICUMS Simulator{% endblock %}{% block workspace_name %}Customs desk{% endblock %}
+{% comment %}
+The Customs desk (2026-12-14): the instructor stands in for the customs
+officers and moves each submitted BOE through its steps.
+{% endcomment %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">Students</p><h1 class="h1">Customs desk</h1><p class="muted">Act as the customs officers for your students' submitted BOEs.</p></div>
+  </header>
+  {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
+
+  <section class="card card--flush" aria-labelledby="customs-waiting">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-waiting">Waiting for customs ({{ waiting|length }})</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">BOE No.</th><th scope="col">Student</th><th scope="col">Submitted</th><th scope="col">Next step</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+      <tbody>
+        {% for row in waiting %}<tr><td><strong>{{ row.declaration_no }}</strong></td><td>{{ row.owner.get_full_name|default:row.owner.username }}</td><td>{{ row.submitted_at|date:"j N Y, H:i" }}</td><td>{% if row.next_step %}{{ row.next_step.action|default:row.next_step.process }}<br><span class="small c-subtle">Step {{ row.next_step.number }} of {{ step_total }}</span>{% endif %}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'customs-desk-boe' row.pk %}">Open</a></td></tr>
+        {% empty %}<tr><td colspan="5" class="muted">No BOEs are waiting.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  {% if done %}
+  <section class="card card--flush" aria-labelledby="customs-done">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-done">Assessed recently</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">BOE No.</th><th scope="col">Student</th><th scope="col">Status</th><th scope="col">Payable Tax(GHS)</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+      <tbody>
+        {% for row in done %}<tr><td><strong>{{ row.declaration_no }}</strong></td><td>{{ row.owner.get_full_name|default:row.owner.username }}</td><td>{{ row.get_status_display }}</td><td>{{ row.assessment_figures.totals.payable|default:row.assessment_total }}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'customs-desk-boe' row.pk %}">Open</a></td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  {% endif %}
+</main>
+</div>
+{% endblock %}

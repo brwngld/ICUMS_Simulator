@@ -199,6 +199,7 @@ def _admin_navigation():
                     {"title": "Bills of lading", "link": reverse_lazy("admin:scenarios_billoflading_changelist"), "permission": _model_perm("scenarios", "billoflading")},
                     {"title": "Commercial documents", "link": reverse_lazy("admin:scenarios_commercialdocument_changelist"), "permission": _model_perm("scenarios", "commercialdocument")},
                     {"title": "BOE declarations", "link": reverse_lazy("admin:scenarios_boedeclaration_changelist"), "permission": _model_perm("scenarios", "boedeclaration")},
+                    {"title": "Customs desk", "link": reverse_lazy("customs-desk"), "permission": _model_perm("scenarios", "boedeclaration")},
                     {"title": "MDA applications", "link": reverse_lazy("admin:scenarios_mdaapplication_changelist"), "permission": _model_perm("scenarios", "mdaapplication")},
                     {"title": "MDA consignment requests", "link": reverse_lazy("admin:scenarios_mdaconsignmentrequest_changelist"), "permission": _model_perm("scenarios", "mdaconsignmentrequest")},
                 ],
@@ -425,6 +426,7 @@ def learner_sidebar(request):
             {"title": "Instructor", "link": reverse("instructor-dashboard"), "icon": "grid"},
             {"title": "Students", "link": reverse("instructor-student-list"), "icon": "user"},
             {"title": "Resit requests", "link": reverse("resit-requests"), "icon": "checksq"},
+            {"title": "Customs desk", "link": reverse("customs-desk"), "icon": "shield"},
             {"title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
             {"title": "Theory & Practical builder", "link": reverse("hybrid-builder"), "icon": "layers"},
             {"title": "Reference Library", "link": reverse("hybrid-reference-library-page"), "icon": "book"},
@@ -449,6 +451,7 @@ def instructor_sidebar(request):
     dashboard = reverse("instructor-dashboard")
     students = reverse("instructor-student-list")
     resits = reverse("resit-requests")
+    customs = reverse("customs-desk")
     hybrid = reverse("hybrid-builder")
     library = reverse("hybrid-reference-library-page")
     if path == dashboard:
@@ -457,6 +460,8 @@ def instructor_sidebar(request):
         current = "students"
     elif path.startswith(resits):
         current = "resits"
+    elif path.startswith(customs):
+        current = "customs"
     elif path.startswith(library):
         current = "library"
     elif path.startswith(hybrid):
@@ -470,6 +475,8 @@ def instructor_sidebar(request):
         {"key": "students", "title": "Students", "link": students, "icon": "user"},
         # Final-exam resit requests (course builder plan, 2026-12-11).
         {"key": "resits", "title": "Resit requests", "link": resits, "icon": "checksq"},
+        # The customs steps of submitted BOEs (2026-12-14).
+        {"key": "customs", "title": "Customs desk", "link": customs, "icon": "shield"},
         {"key": "library", "title": "Reference Library", "link": library, "icon": "book"},
         {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal"), "icon": "monitor"},
     ]
@@ -576,6 +583,12 @@ _BREADCRUMB_BUILDERS = {
     ],
     "instructor-student-list": lambda ctx: [_instructor_crumb(), _crumb("Students")],
     "resit-requests": lambda ctx: [_instructor_crumb(), _crumb("Resit requests")],
+    "customs-desk": lambda ctx: [_instructor_crumb(), _crumb("Customs desk")],
+    "customs-desk-boe": lambda ctx: [
+        _instructor_crumb(),
+        _crumb("Customs desk", reverse("customs-desk")),
+        _crumb(f"BOE {ctx['declaration'].declaration_no}"),
+    ],
     "instructor-student-profile": lambda ctx: [
         _instructor_crumb(),
         _crumb("Students", "/instructor/students/"),

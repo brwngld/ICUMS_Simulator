@@ -1,0 +1,34 @@
+{# BOE Declaration — Customs Response tab, laid out as ICUMS's (2026-12-14). Submitted BOEs only; context key: customs_history. #}
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Declaration Info.</h2>
+  <div class="kv">
+              <div class="kv__label">Job No.</div><div class="kv__field kv__field--left">{{ summary_header.job_no }}</div>
+              <div class="kv__label">Regime</div><div class="kv__field">{{ summary_header.regime }}</div>
+              <div class="kv__label">BoE No.</div><div class="kv__field kv__field--left">{{ summary_header.boe_no }}</div>
+              <div class="kv__label">CL. Plan</div><div class="kv__field">DPM, Declaration Post-Arrival</div>
+            </div>
+</div>
+
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Processing History</h2>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table boe-history-table"><thead><tr><th>No.</th><th>Date/Time</th><th>Process</th><th>Action</th><th>Remarks</th></tr></thead><tbody>
+    {% for row in customs_history %}<tr><td>{{ row.number }}</td><td>{{ row.at|date:"d/m/Y H:i:s" }}</td><td>{{ row.process }}</td><td>{{ row.action }}</td><td class="cell-left">{{ row.remarks }}</td></tr>
+    {% empty %}<tr class="empty-row"><td colspan="5">No Data.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div>
+
+<div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Message History</h2>
+  <div class="table-wrap"><table class="table table--grid boe-assess-table"><thead><tr><th>No.</th><th>Date/Time</th><th>Declarant Message</th><th>Customs Officer</th><th>Attached Document</th></tr></thead><tbody>
+    <tr class="empty-row"><td colspan="5">No Data.</td></tr>
+  </tbody></table></div>
+  <div class="btn-row boe-summary-actions boe-assess-block"><button class="btn btn--secondary" type="button" disabled title="Not available yet">Submit New Message/Response</button></div>
+</div>
+
+<div class="btn-row boe-summary-actions">
+  <button class="btn btn--secondary" type="button" data-response-go="summary">Back</button>
+  <button class="btn btn--secondary" type="button" data-response-go="{% if assessment %}assessment{% else %}bill{% endif %}">Next</button>
+</div>
+
+<script>
+  document.querySelectorAll("[data-response-go]").forEach((button) => {
+    button.addEventListener("click", () => document.querySelector(`.boe-tab[data-boe-tab="${button.dataset.responseGo}"]`)?.click());
+  });
+</script>

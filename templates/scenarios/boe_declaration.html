@@ -367,11 +367,8 @@
         {% endif %}
 
         {% if declaration.status != 'draft' %}
-        <section class="card form-section boe-tab-panel" id="boe-tab-response" hidden>
-          <div class="row row--between row--wrap"><h2 class="form-title">Customs Response</h2></div>
-          <div class="table-wrap"><table class="table ucr-search-table"><thead><tr><th>No.</th><th>Stage</th><th>Date &amp; Time</th></tr></thead><tbody>
-            {% for stage in declaration.stage_events.all %}<tr><td class="cell-center">{{ forloop.counter }}</td><td class="cell-left">{{ stage.name }}</td><td class="cell-center">{{ stage.created_at|date:'Y-m-d H:i:s' }}</td></tr>{% empty %}<tr><td class="empty-row" colspan="3">No stages recorded yet.</td></tr>{% endfor %}
-          </tbody></table></div>
+        <section class="stack boe-tab-panel" id="boe-tab-response" hidden>
+          {% include "scenarios/boe_response_panel.html" %}
         </section>
         {% endif %}
 

@@ -143,19 +143,25 @@ class MdaProcessAdmin(ModelAdmin):
 
 
 class BoeStageEventInline(TabularInline):
+    """The customs steps so far. New ones are recorded on the Customs desk, in order."""
+
     model = BoeStageEvent
     extra = 0
-    readonly_fields = ("created_at",)
+    fields = readonly_fields = ("process", "name", "remarks", "created_by", "created_at")
+    can_delete = False
+
+    def has_add_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(BoeDeclaration)
 class BoeDeclarationAdmin(ModelAdmin):
-    """BOE declarations with owner tracing; officers add stage events inline."""
+    """BOE declarations with owner tracing; the Customs desk records their steps."""
 
     list_display = ("declaration_no", "student", "ucr", "idf_no", "regime", "status", "submitted_at")
     search_fields = ("declaration_no", "ucr__ucr_no", "owner__student_id", "owner__first_name", "owner__last_name", "idf__application_no")
     list_filter = ("status", "regime")
-    readonly_fields = ("declaration_no", "ucr", "idf", "status", "assessment_rows", "assessment_total", "submitted_at", "created_at", "updated_at")
+    readonly_fields = ("declaration_no", "customs_desk", "ucr", "idf", "status", "assessment_rows", "assessment_total", "submitted_at", "created_at", "updated_at")
     inlines = (BoeStageEventInline,)
     actions = ("mark_accepted",)
 
@@ -166,6 +172,12 @@ class BoeDeclarationAdmin(ModelAdmin):
     @admin.display(description="IDF")
     def idf_no(self, obj):
         return obj.idf.application_no if obj.idf else "—"
+
+    @admin.display(description="Customs desk")
+    def customs_desk(self, obj):
+        if not obj.pk or obj.status == BoeDeclaration.Status.DRAFT:
+            return "—"
+        return format_html('<a href="{}">Open in Customs desk</a>', reverse("customs-desk-boe", args=(obj.pk,)))
 
     @admin.action(description="Mark selected declarations accepted")
     def mark_accepted(self, request, queryset):

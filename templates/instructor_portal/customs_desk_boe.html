@@ -1,0 +1,54 @@
+{% extends "core/base_student.html" %}
+{% block title %}BOE {{ declaration.declaration_no }} · Customs desk{% endblock %}{% block workspace_name %}Customs desk{% endblock %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'customs-desk' %}">← Customs desk</a></nav>
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">{{ declaration.owner.get_full_name|default:declaration.owner.username }}</p><h1 class="h1">BOE {{ declaration.declaration_no }}</h1><p class="muted">{{ declaration.current_state }}</p></div>
+    <a class="btn btn--secondary" href="{% url 'customs-desk-print' declaration.pk %}" target="_blank" rel="noopener">Print</a>
+  </header>
+  {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
+
+  {% if step %}
+  <section class="card stack" aria-labelledby="customs-next">
+    <div><p class="eyebrow">Step {{ step.number }} of {{ step_total }}</p><h2 class="h2" id="customs-next">{{ step.action|default:step.process }}</h2><p class="muted">{{ step.work }}</p></div>
+    <form class="row row--wrap" style="gap:12px;align-items:flex-end" method="post" action="{% url 'customs-desk-step' declaration.pk %}">{% csrf_token %}
+      <input type="hidden" name="step" value="{{ step.number }}">
+      {% if risk_colours %}<label class="stack" style="gap:4px"><span class="small">Risk colour</span><select class="select" name="risk" required><option value="">Choose</option>{% for colour in risk_colours %}<option>{{ colour }}</option>{% endfor %}</select></label>{% endif %}
+      <button class="btn btn--primary" type="submit">Complete this step</button>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="card stack" aria-labelledby="customs-info">
+    <h2 class="h2" id="customs-info">Declaration Info.</h2>
+    <dl class="cd-dl small"><dt>Job No.</dt><dd>{{ summary_header.job_no }}</dd><dt>Regime</dt><dd>{{ summary_header.regime }}</dd><dt>UCR No.</dt><dd>{{ declaration.ucr.ucr_no }}</dd><dt>Importer</dt><dd>{{ importer|default:"—" }}</dd><dt>Payable Tax(GHS)</dt><dd>{{ figures.totals.payable }}</dd></dl>
+  </section>
+
+  <section class="card card--flush" aria-labelledby="customs-items">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-items">Items ({{ items|length }})</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">Item No.</th><th scope="col">Description</th><th scope="col">HS Code</th><th scope="col">Duty rate(%)</th><th scope="col">FOB(GHS)</th><th scope="col">Customs Value(GHS)</th><th scope="col">Payable Tax(GHS)</th></tr></thead>
+      <tbody>{% for item in items %}<tr><td>{{ item.item_no }}</td><td>{{ item.description|default:"—" }}</td><td><strong>{{ item.hs_code|default:"—" }}</strong>{% if item.tariff %}<br><span class="small c-subtle">{{ item.tariff }}</span>{% endif %}</td><td>{{ item.duty_rate }}</td><td>{{ item.fob_ncy }}</td><td>{{ item.customs_value_ncy }}</td><td>{{ item.payable }}</td></tr>{% empty %}<tr><td colspan="7" class="muted">No items.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+
+  <section class="card card--flush" aria-labelledby="customs-docs">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-docs">Attached documents</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">Document</th><th scope="col">Reference No.</th><th scope="col">File</th></tr></thead>
+      <tbody>{% for document in documents %}<tr><td>{{ document.name }}</td><td>{{ document.reference|default:"—" }}</td><td>{% for file in document.files %}<a class="cd-card-link" href="{% url 'customs-desk-document' declaration.pk file.pk %}">{{ file.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td></tr>{% empty %}<tr><td colspan="3" class="muted">No documents attached.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+
+  <section class="card card--flush" aria-labelledby="customs-history">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-history">Processing History</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">No.</th><th scope="col">Date/Time</th><th scope="col">Process</th><th scope="col">Action</th><th scope="col">Remarks</th><th scope="col">Recorded by</th></tr></thead>
+      <tbody>{% for row in history %}<tr><td>{{ row.number }}</td><td>{{ row.at|date:"d/m/Y H:i:s" }}</td><td>{{ row.process }}</td><td>{{ row.action }}</td><td>{{ row.remarks }}</td><td>{% if row.by %}{{ row.by.get_full_name|default:row.by.username }}{% else %}System{% endif %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+</main>
+</div>
+{% endblock %}

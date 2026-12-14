@@ -34,13 +34,14 @@ from . import simulator_session
 
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
 from .currency import APPLICATION_CURRENCY_RATES
+from .customs_process import processing_history, receive_boe
 from .models import CUSTOMS_ZONES
 from .models import CustomsOfficeCode as CustomsOfficeCodeModel
 from .models import CustomsAreaCode
 from .models import (BillOfLading, CommercialDocument, ScenarioActionDefinition, ScenarioAttempt, ScenarioDocument,
                      ScenarioVersion, TrainingStakeholder, TrainingServiceProvider, UcrDeclaration, UcrDocumentAttachment,
                      allocate_ucr_number, purge_expired_ucr_drafts)
-from .models import BoeDeclaration, BoeStageEvent, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
+from .models import BoeDeclaration, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
 from django.core.files.base import ContentFile
 from .boe_print import build_training_boe_pdf
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
@@ -3080,6 +3081,7 @@ def _boe_declaration_context(declaration):
         "summary_item_totals": summary_item_totals,
         **_boe_tax_panel_context(declaration),
         **_boe_assessment_context(declaration),
+        "customs_history": [] if is_draft else processing_history(declaration),
     }
 
 
@@ -3408,12 +3410,13 @@ def boe_submit(request, declaration_id):
             return JsonResponse({"error": message}, status=400)
         messages.error(request, message)
         return redirect("boe-declaration", declaration_id=declaration.pk)
-    declaration.status = BoeDeclaration.Status.SUBMITTED
-    declaration.submitted_at = timezone.now()
-    if not declaration.declaration_no:
-        declaration.declaration_no = allocate_boe_number(declaration.regime)
-    declaration.save(update_fields=("status", "submitted_at", "declaration_no", "updated_at"))
-    BoeStageEvent.objects.create(declaration=declaration, name="BOE Received", created_by=request.user)
+    with transaction.atomic():
+        declaration.status = BoeDeclaration.Status.SUBMITTED
+        declaration.submitted_at = timezone.now()
+        if not declaration.declaration_no:
+            declaration.declaration_no = allocate_boe_number(declaration.regime)
+        declaration.save(update_fields=("status", "submitted_at", "declaration_no", "updated_at"))
+        receive_boe(declaration, request.user)
     messages.success(request, f"Declaration {declaration.declaration_no} was submitted.")
     return redirect("boe-declaration", declaration_id=declaration.pk)
 

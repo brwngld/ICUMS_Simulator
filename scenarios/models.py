@@ -1339,7 +1339,8 @@ class BoeDeclaration(models.Model):
         if self.status == self.Status.SUBMITTED:
             latest = self.stage_events.order_by("-created_at", "-pk").first()
             if latest:
-                return latest.name
+                # Customs accepting the BOE is not the declarant accepting the assessment.
+                return latest.name or f"{latest.process} by Customs"
         return self.get_status_display()
 
     declaration_no = models.CharField(max_length=24, blank=True, editable=False)
@@ -1377,7 +1378,9 @@ class BoeStageEvent(models.Model):
     """One customs-response stage a submitted BOE has passed through."""
 
     declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="stage_events")
-    name = models.CharField(max_length=120)
+    process = models.CharField(max_length=40, blank=True)
+    name = models.CharField("action", max_length=120, blank=True)
+    remarks = models.CharField(max_length=200, blank=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="boe_stage_events")
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -1385,7 +1388,7 @@ class BoeStageEvent(models.Model):
         ordering = ("created_at", "pk")
 
     def __str__(self) -> str:
-        return f"{self.declaration.declaration_no}: {self.name}"
+        return f"{self.declaration.declaration_no}: {self.name or self.process}"
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)

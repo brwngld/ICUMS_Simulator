@@ -23,9 +23,9 @@ from hybrid.demonstrations import DemonstrationError, retry_on_contention
 from hybrid.models import DemonstrationEvent
 from hybrid.verification import is_database_contention
 
+from .customs_process import receive_boe
 from .models import (
     BoeDeclaration,
-    BoeStageEvent,
     ConsignmentApplication,
     CustomsProcedureCode,
     CustomsRegime,
@@ -470,7 +470,7 @@ def _scoped_boe_submit(request, session):
         if not target.declaration_no:
             target.declaration_no = allocate_boe_number(target.regime)
         target.save(update_fields=("status", "submitted_at", "declaration_no", "updated_at"))
-        BoeStageEvent.objects.create(declaration=target, name="BOE Received", created_by=request.user)
+        receive_boe(target, request.user)
 
         demonstrations.append_record_event(
             request,
