@@ -84,6 +84,25 @@ def test_a_new_rate_replaces_an_unpaid_general_bill(client, accepted):
 
 
 @pytest.mark.django_db
+def test_each_bill_has_a_pdf_until_it_is_cancelled(client, accepted):
+    levy, general = accepted.bills.all()
+    links = [_url("boe-bill-print", accepted, bill.pk) for bill in (levy, general)]
+    html = client.get(_url("boe-declaration", accepted)).content.decode()
+    for link in links:
+        assert link in html
+        response = client.get(link)
+        assert response["Content-Type"] == "application/pdf" and response.content.startswith(b"%PDF")
+
+    _set_rates(accepted.owner, EUR="20")
+    assert client.get(links[1]).status_code == 404  # the new rate cancelled it
+    html = client.get(_url("boe-declaration", accepted)).content.decode()
+    assert links[1] not in html and _url("boe-bill-print", accepted, accepted.bills.get(kind="G", version=2).pk) in html
+
+    client.force_login(User.objects.create_user(username="bill-other", email="bill-other@example.test", password="x", is_staff=True))
+    assert client.get(links[0]).status_code == 404
+
+
+@pytest.mark.django_db
 def test_a_rate_set_before_accepting_does_not_replace_the_bill(client, assessed):
     _set_rates(assessed.owner, EUR="20")
     client.post(_url("boe-accept", assessed))

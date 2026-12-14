@@ -196,6 +196,25 @@ def _build(story, declaration, state, title="Training Bill of Entry"):
     return output.getvalue()
 
 
+def build_bill_pdf(context, bill):
+    """The simulator's own tax bill: the General bill lists its taxes, the CHA Levy its association."""
+    declaration, figures = context["declaration"], context["assessment"]["figures"]
+    importer = ", ".join(part for part in (context["importer_code"], context["importer_name"]) if part)
+    amount = f"{bill.amount:,.2f}"
+    story = _section("Bill") + [_fields([
+        [("Bill No.", bill.number), ("Bill Type", bill.get_kind_display()), ("Issue Date", f"{localtime(bill.issued_at):%d/%m/%Y}"), ("Due Date", f"{bill.due_date:%d/%m/%Y}")],
+        [("BOE No.", declaration.declaration_no), ("UCR No.", declaration.ucr.ucr_no), ("Customs Office", context["summary_display"]["customs_office"]),
+         ("Status", bill.status)],
+        [("Importer", importer), ("Importer Address", context["general_values"]["importer_address"])],
+    ])]
+    if bill.kind == bill.Kind.GENERAL:
+        rows = [[row["code"], row["name"], row["payable"]] for row in figures["declaration_rows"]]
+        story += _section("Taxes") + [_grid(["Tax Code", "Tax", "Amount Payable(GHS)"], rows, [.12, .63, .25], right=(2,), total=["", "Total", amount])]
+    else:
+        story += _section("Levy") + [_grid(["Association", "Amount Payable(GHS)"], [[CHA_NAME, amount]], [.75, .25], right=(1,), total=["Total", amount])]
+    return _build(story, declaration, bill.status, "Training Tax Bill")
+
+
 def build_assessment_notice_pdf(context):
     """The simulator's own Assessment Notice: assessed values, taxes and bills of an accepted BOE."""
     declaration, assessment = context["declaration"], context["assessment"]

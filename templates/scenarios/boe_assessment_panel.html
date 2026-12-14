@@ -47,7 +47,7 @@
 {% if declaration.status == 'accepted' %}
 <div class="card form-section boe-section boe-summary-card"><h2 class="form-title boe-section-title">Bill Information</h2>
   <div class="table-wrap"><table class="table table--grid boe-assess-table"><thead><tr><th>Bill No.</th><th>Payable Amount(GHS)</th><th>Bill Type</th><th>Issue Date</th><th>Due Date</th><th>Receipt Date</th><th>Status</th><th>Print</th></tr></thead><tbody>
-    {% for bill in assessment.bills %}<tr><td>{{ bill.number }}</td><td class="cell-right">{{ bill.amount }}</td><td>{{ bill.type }}</td><td>{{ bill.issued_at|date:"d/m/Y" }}</td><td>{{ bill.due_date|date:"d/m/Y" }}</td><td>{{ bill.received_at|date:"d/m/Y" }}</td><td>{{ bill.status }}</td><td></td></tr>
+    {% for bill in assessment.bills %}<tr><td>{{ bill.number }}</td><td class="cell-right">{{ bill.amount }}</td><td>{{ bill.type }}</td><td>{{ bill.issued_at|date:"d/m/Y" }}</td><td>{{ bill.due_date|date:"d/m/Y" }}</td><td>{{ bill.received_at|date:"d/m/Y" }}</td><td>{{ bill.status }}</td><td>{% if not bill.cancelled %}<a class="btn btn--secondary ucr-row-action" href="{% url 'boe-bill-print' declaration.pk bill.pk %}" target="_blank" rel="noopener" aria-label="Print bill {{ bill.number }}">Print</a>{% endif %}</td></tr>
     {% endfor %}
   </tbody></table></div>
 </div>

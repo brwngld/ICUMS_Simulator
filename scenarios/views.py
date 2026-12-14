@@ -45,7 +45,7 @@ from .models import BoeDeclaration, BoeObjectionFile, ConsignmentApplication, Cu
 from django.core.files.base import ContentFile
 from .boe_bills import at_rates, update_bills
 from .boe_objection import open_objection, submit_objection
-from .boe_print import build_assessment_notice_pdf, build_training_boe_pdf
+from .boe_print import build_assessment_notice_pdf, build_bill_pdf, build_training_boe_pdf
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
 from assessment.models import TaxCode
 from assessment.service import boe_tax_figures, tax_catalog
@@ -3477,20 +3477,38 @@ def boe_objection_file(request, declaration_id, file_id):
     return FileResponse(file.file.open("rb"), as_attachment=True, filename=file.original_name)
 
 
-@simulator_access_required
-@require_GET
-def boe_assessment_notice(request, declaration_id):
-    """The training Assessment Notice (PDF) of an accepted BOE."""
+def _accepted_boe(request, declaration_id):
+    """The student's own accepted BOE, with its bills up to date."""
     declaration = get_object_or_404(
         BoeDeclaration.objects.select_related("ucr", "idf__consignment_application"),
         pk=declaration_id, owner=request.user, status=BoeDeclaration.Status.ACCEPTED,
     )
     update_bills(declaration)
-    context = _boe_declaration_context(declaration)
-    response = HttpResponse(build_assessment_notice_pdf(context), content_type="application/pdf")
-    response["Content-Disposition"] = f'inline; filename="training-assessment-notice-{declaration.declaration_no}.pdf"'
+    return declaration
+
+
+def _private_pdf(content, filename):
+    response = HttpResponse(content, content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="{filename}.pdf"'
     response["Cache-Control"] = "private, no-store"
     return response
+
+
+@simulator_access_required
+@require_GET
+def boe_assessment_notice(request, declaration_id):
+    """The training Assessment Notice (PDF) of an accepted BOE."""
+    declaration = _accepted_boe(request, declaration_id)
+    return _private_pdf(build_assessment_notice_pdf(_boe_declaration_context(declaration)), f"training-assessment-notice-{declaration.declaration_no}")
+
+
+@simulator_access_required
+@require_GET
+def boe_bill_print(request, declaration_id, bill_id):
+    """A bill of an accepted BOE (PDF). A cancelled bill is not printed, as in ICUMS."""
+    declaration = _accepted_boe(request, declaration_id)
+    bill = get_object_or_404(declaration.bills, pk=bill_id, cancelled_at__isnull=True)
+    return _private_pdf(build_bill_pdf(_boe_declaration_context(declaration), bill), f"training-tax-bill-{bill.number}")
 
 
 @simulator_access_required
@@ -3863,7 +3881,7 @@ def _boe_assessment_context(declaration):
         "currency": str(data.get("currency") or "").split(",", 1)[0].strip().upper(),
         "values": {key: _boe_fmt_money(value) for key, value in totals.items()},
         "items": rows,
-        "bills": [{"number": bill.number, "amount": _boe_fmt_money(bill.amount), "type": bill.get_kind_display(), "issued_at": bill.issued_at,
+        "bills": [{"pk": bill.pk, "cancelled": bill.cancelled_at is not None, "number": bill.number, "amount": _boe_fmt_money(bill.amount), "type": bill.get_kind_display(), "issued_at": bill.issued_at,
                    "due_date": bill.due_date, "received_at": bill.received_at, "status": bill.status} for bill in declaration.bills.all()],
         "objected": open_objection(declaration) is not None,
     }}
