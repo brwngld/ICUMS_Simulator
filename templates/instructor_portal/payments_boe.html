@@ -1,0 +1,96 @@
+{% extends "core/base_student.html" %}
+{% block title %}BOE {{ declaration.declaration_no }} · Payments{% endblock %}{% block workspace_name %}Payments{% endblock %}
+{% comment %}
+One BOE's tax bills (2026-12-14), opened from the Payments list (payments.html).
+{% endcomment %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'instructor-payments' %}">← Payments</a></nav>
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">{{ declaration.owner.get_full_name|default:declaration.owner.username }}</p><h1 class="h1">BOE {{ declaration.declaration_no }}</h1><p>{% if declaration.pay_status == "paid" %}<span class="pill pill--success">Paid</span>{% elif declaration.pay_status == "overdue" %}<span class="pill pill--error">Overdue</span>{% elif declaration.pay_status == "part" %}<span class="pill pill--warn">Part paid</span>{% else %}<span class="pill pill--warn">Unpaid</span>{% endif %}</p></div>
+    <a class="btn btn--secondary" href="{% url 'customs-desk-boe' declaration.pk %}">Open in Customs desk</a>
+  </header>
+  {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
+
+  <section class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))" aria-label="Totals">
+    <div><span class="small muted">Billed</span><strong>GHS {{ declaration.billed|floatformat:"2g" }}</strong></div>
+    <div><span class="small muted">Paid</span><strong>GHS {{ declaration.paid|floatformat:"2g" }}</strong></div>
+    <div><span class="small muted">Outstanding</span><strong>GHS {{ declaration.outstanding|floatformat:"2g" }}</strong></div>
+  </section>
+
+  <section class="card card--flush" aria-labelledby="payments-bills">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="payments-bills">Bills ({{ bills|length }})</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">Bill No.</th><th scope="col">Amount(GHS)</th><th scope="col">Issue Date</th><th scope="col">Due Date</th><th scope="col">Status</th><th scope="col">Payment</th><th scope="col">Breakdown</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+      <tbody>
+        {% for bill in bills %}<tr>
+          <td style="white-space:nowrap"><strong>{{ bill.number }}</strong><br><span class="small c-subtle">{{ bill.get_kind_display }}</span></td>
+          <td style="text-align:right">{{ bill.amount|floatformat:"2g" }}</td>
+          <td>{{ bill.issued_at|date:"d/m/Y" }}</td><td>{{ bill.due_date|date:"d/m/Y" }}</td>
+          <td>{% if bill.cancelled_at %}<span class="pill pill--neutral">Cancelled</span>{% elif bill.received_at %}<span class="pill pill--success">Paid</span>{% elif bill.overdue %}<span class="pill pill--error">Overdue</span>{% else %}<span class="pill pill--warn">Unpaid</span>{% endif %}</td>
+          <td>{% if bill.payment %}<span style="white-space:nowrap">{{ bill.payment.reference }}</span><br><span class="small c-subtle">{{ bill.payment.paid_at|date:"d/m/Y H:i" }}{% if bill.payment.paid_by_id != bill.payment.owner_id %}, recorded by {{ bill.payment.paid_by.get_full_name|default:bill.payment.paid_by.username }}{% endif %}</span>{% endif %}</td>
+          <td>{% if bill.taxes %}<button class="btn btn--secondary btn--sm" type="button" data-taxes="bill-taxes-{{ bill.pk }}" aria-haspopup="dialog" aria-label="Tax breakdown of {{ bill.number }}">Breakdown</button>{% endif %}</td>
+          <td style="text-align:right">{% if bill.payment %}<button class="btn btn--secondary btn--sm" type="button" data-undo="{% url 'instructor-payment-undo' bill.payment.pk %}" data-undo-bill="{{ bill.pk }}" data-undo-number="{{ bill.number }}" data-undo-reference="{{ bill.payment.reference }}"{% if bill.paid_together|length > 1 %} data-undo-all="{% for paid in bill.paid_together %}{{ paid.number }}{% if not forloop.last %}, {% endif %}{% endfor %}"{% endif %}{% if bill.other_boes %} data-undo-boes="{{ bill.other_boes|join:', ' }}"{% endif %} aria-label="Undo the payment of {{ bill.number }}">Undo</button>{% elif not bill.cancelled_at and not bill.received_at %}<form method="post" action="{% url 'instructor-payment-record' bill.pk %}" data-record="Record that {{ bill.number }} was paid in full, GHS {{ bill.amount|floatformat:'2g' }}?">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn--secondary btn--sm" type="submit">Record payment</button></form>{% endif %}</td>
+        </tr>
+        {% empty %}<tr><td colspan="8" class="muted">No bills found.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  {% if undone %}
+  <section class="card card--flush" aria-labelledby="payments-undone">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="payments-undone">Undone payments</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">Payment</th><th scope="col">Bill No.</th><th scope="col">Amount(GHS)</th><th scope="col">Undone</th><th scope="col">Reason</th></tr></thead>
+      <tbody>{% for undo in undone %}<tr><td style="white-space:nowrap">{{ undo.payment.reference }}</td><td style="white-space:nowrap">{{ undo.bill.number }}</td><td style="text-align:right">{{ undo.bill.amount|floatformat:"2g" }}</td><td>{{ undo.undone_at|date:"d/m/Y H:i" }}<br><span class="small c-subtle">{{ undo.undone_by.get_full_name|default:undo.undone_by.username }}</span></td><td>{{ undo.reason }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+  {% endif %}
+
+  {% for bill in bills %}{% if bill.taxes %}<dialog id="bill-taxes-{{ bill.pk }}" class="dialog" style="width:min(960px,calc(100vw - 24px));max-width:none" aria-labelledby="bill-taxes-title-{{ bill.pk }}"><div class="dialog__card">
+    <div class="dialog__head"><h2 id="bill-taxes-title-{{ bill.pk }}">Tax breakdown: {{ bill.number }}</h2><button class="icon-btn" type="button" data-taxes-close aria-label="Close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="table-wrap"><table class="table small" style="min-width:0">
+      <thead><tr><th scope="col">Tax Code</th><th scope="col">Tax</th><th scope="col" style="text-align:right">Base Amount (GHS)</th><th scope="col">TBC</th><th scope="col" style="text-align:right">Rate(%)</th><th scope="col" style="text-align:right">Amount Payable (GHS)</th></tr></thead>
+      <tbody>{% for tax in bill.taxes %}<tr style="cursor:default"><td style="padding:5px 10px">{{ tax.code }}</td><td style="padding:5px 10px">{{ tax.name }}</td><td style="padding:5px 10px;text-align:right">{{ tax.base }}</td><td style="padding:5px 10px">{{ tax.tbc }}</td><td style="padding:5px 10px;text-align:right">{{ tax.rate }}</td><td style="padding:5px 10px;text-align:right">{{ tax.amount }}</td></tr>{% endfor %}</tbody>
+      <tfoot><tr><th scope="row" colspan="5">Total</th><th style="text-align:right">{{ bill.amount|floatformat:"2g" }}</th></tr></tfoot>
+    </table></div>
+  </div></dialog>
+  {% endif %}{% endfor %}
+  <dialog id="undo-dialog" class="dialog" aria-labelledby="undo-title"><form class="dialog__card" method="post">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="dialog__head"><h2 id="undo-title">Undo payment</h2></div>
+    <p class="small" id="undo-text"></p>
+    <fieldset class="stack" id="undo-choice" style="gap:10px;border:0;margin:0;padding:0" hidden><legend class="small" style="margin-bottom:8px">What to undo</legend>
+      <label class="row small" style="gap:8px;align-items:flex-start"><input type="radio" name="bill" id="undo-one" value="" checked><span>This bill only<br><span class="c-subtle" id="undo-one-text"></span></span></label>
+      <label class="row small" style="gap:8px;align-items:flex-start"><input type="radio" name="bill" id="undo-all" value=""><span>The whole payment<br><span class="c-subtle" id="undo-all-text"></span></span></label>
+    </fieldset>
+    <label class="stack" style="gap:4px"><span class="small">Reason</span><input class="input" name="reason" maxlength="300" required></label>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="button" id="undo-cancel">Cancel</button><button class="btn btn--primary" type="submit">Undo payment</button></div>
+  </form></dialog>
+</main>
+</div>
+<script>
+  const undoDialog = document.querySelector("#undo-dialog");
+  document.querySelectorAll("[data-undo]").forEach((button) => button.addEventListener("click", () => {
+    undoDialog.querySelector("form").action = button.dataset.undo;
+    const { undoBill, undoNumber, undoReference, undoAll, undoBoes } = button.dataset;
+    const one = document.querySelector("#undo-one");
+    one.value = undoBill;
+    one.checked = true;
+    document.querySelector("#undo-text").textContent = undoAll
+      ? `${undoReference} paid more than one bill.`
+      : `This undoes ${undoReference}. ${undoNumber} becomes unpaid.`;
+    document.querySelector("#undo-choice").hidden = !undoAll;
+    document.querySelector("#undo-one-text").textContent = `${undoNumber} becomes unpaid. The others stay paid.`;
+    document.querySelector("#undo-all-text").textContent = `These become unpaid: ${undoAll}.${undoBoes ? ` This includes bills of BOE ${undoBoes}.` : ""}`;
+    undoDialog.showModal();
+  }));
+  document.querySelectorAll("[data-taxes]").forEach((button) => button.addEventListener("click", () => document.getElementById(button.dataset.taxes).showModal()));
+  document.querySelectorAll("[data-taxes-close]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+  document.querySelector("#undo-cancel").addEventListener("click", () => undoDialog.close());
+  document.querySelectorAll("[data-record]").forEach((form) => form.addEventListener("submit", (event) => {
+    if (!window.confirm(form.dataset.record)) event.preventDefault();
+  }));
+</script>
+{% endblock %}

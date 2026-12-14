@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from audit.models import AuditEvent
 from scenarios.bill_payments import bill_numbers
-from scenarios.models import BoeBill, BoePayment
+from scenarios.models import BoeBill, BoeDeclaration, BoePayment, UcrDeclaration
 from tests.test_boe_assessment_tab import boe  # noqa: F401
 from tests.test_boe_bills import _set_rates, _url, accepted, assessed  # noqa: F401
 
@@ -99,40 +99,105 @@ def test_pay_bills_is_in_the_learning_menu_only(client, accepted):  # noqa: F811
 
 
 @pytest.mark.django_db
-def test_instructor_lists_records_and_undoes_payments(client, accepted, bills, admin):  # noqa: F811
+def test_instructor_opens_a_boe_from_the_list(client, accepted, bills, admin):  # noqa: F811
     general, levy = bills
-    url = reverse("instructor-payments")
+    url, page = reverse("instructor-payments"), reverse("instructor-payments-boe", args=(accepted.pk,))
     client.force_login(admin)
+
+    def listed(**filters):
+        return [row.pk for row in client.get(url, filters).context["page"]]
+
+    def row():
+        return client.get(url).context["page"][0]
+
+    total = general.amount + levy.amount
+    assert (row().bill_count, row().billed, row().paid, row().outstanding, row().pay_status) == (2, total, 0, total, "unpaid")
     BoeBill.objects.filter(pk=general.pk).update(due_date=timezone.localdate() - timedelta(days=1))
     context = client.get(url).context
     assert {row["key"]: (row["count"], row["amount"]) for row in context["totals"]} == {
-        "unpaid": (2, general.amount + levy.amount), "overdue": (1, general.amount), "paid": (0, Decimal("0")),
+        "unpaid": (2, total), "overdue": (1, general.amount), "paid": (0, Decimal("0")),
     }
+    assert listed(status="overdue") == [accepted.pk] and not listed(status="unpaid")
 
-    by_kind = {bill.kind: bill.taxes for bill in context["page"]}
-    assert sum(Decimal(tax["amount"].replace(",", "")) for tax in by_kind["G"]) == general.amount and by_kind["L"] == []
-
-    client.post(reverse("instructor-payment-record", args=(general.pk,)), {"next": f"{url}?status=unpaid"})
+    html = client.get(page).content.decode()
+    assert general.number in html and levy.number in html and html.count('class="dialog"') == 2  # one breakdown, one undo
+    client.post(reverse("instructor-payment-record", args=(general.pk,)), {"next": page})
     payment = BoePayment.objects.get()
     assert (payment.owner, payment.paid_by) == (accepted.owner, admin)
-    rows = client.get(url, {"status": "paid", "q": "-g-", "student": accepted.owner_id})
-    assert [bill.pk for bill in rows.context["page"]] == [general.pk] and payment.reference in rows.content.decode()
-    assert not client.get(url, {"status": "overdue"}).context["page"].paginator.count
+    assert row().pay_status == "part" and (row().paid, row().outstanding) == (general.amount, levy.amount)
+    assert payment.reference in client.get(page).content.decode()
+    client.post(reverse("instructor-payment-record", args=(levy.pk,)), {"next": page})
+    assert row().pay_status == "paid"
 
-    undo = reverse("instructor-payment-undo", args=(payment.pk,))
-    client.post(undo, {"reason": " "})
-    general.refresh_from_db()
-    assert general.received_at
-    back = client.post(undo, {"reason": "Wrong bill", "next": "https://example.com/"})
-    assert back.url == url
-    general.refresh_from_db()
-    assert general.received_at is None and AuditEvent.objects.filter(action_code="simulator.payment.undone", actor=admin).count() == 1
-    assert "Wrong bill" in client.get(url).content.decode()
-    client.post(undo, {"reason": "Again"})
-    assert AuditEvent.objects.filter(action_code="simulator.payment.undone").count() == 1
+    # Another student's BOE, to tell the filters apart.
+    other = User.objects.create_user(username="pay-other", email="pay-other@example.test", password="x")
+    ucr, second = UcrDeclaration.objects.get(pk=accepted.ucr_id), BoeDeclaration.objects.get(pk=accepted.pk)
+    ucr.pk, ucr.ucr_no, ucr.temp_no = None, f"{ucr.ucr_no}X", "TEMP-OTHER"
+    ucr.save()
+    second.pk, second.ucr, second.owner, second.job_no, second.declaration_no = None, ucr, other, "JOB-OTHER", "4199999999"
+    second.save()
+    assert set(listed()) == {accepted.pk, second.pk} and listed(student=other.pk) == listed(q="4199999999") == [second.pk]
 
-    client.force_login(accepted.owner)  # the bill can be paid again
-    assert _pay(client, general.number).status_code == 200
+    # Found by BOE number, by a bill's number and by student.
+    assert listed(q=accepted.declaration_no, status="paid") == listed(q=levy.number.lower()) == listed(student=accepted.owner_id) == [accepted.pk]
+    assert not listed(q="TMA1-G-9-01") and f'value="{accepted.owner_id}" selected' in client.get(url, {"student": accepted.owner_id}).content.decode()
+
+
+@pytest.mark.django_db
+def test_cancelled_bills_stay_on_the_boe_but_out_of_its_totals(client, accepted, bills, admin):  # noqa: F811
+    general, levy = bills
+    _set_rates(accepted.owner, EUR="20")
+    client.force_login(admin)
+    row = client.get(reverse("instructor-payments")).context["page"][0]
+    newer = accepted.bills.get(kind="G", version=2)
+    assert (row.bill_count, row.billed) == (2, newer.amount + levy.amount)
+    page = client.get(reverse("instructor-payments-boe", args=(accepted.pk,)))
+    assert {bill.number for bill in page.context["bills"]} == {general.number, newer.number, levy.number}
+
+
+@pytest.mark.django_db
+def test_undo_one_bill_or_the_whole_payment(client, accepted, bills, admin):  # noqa: F811
+    general, levy = bills
+    page = reverse("instructor-payments-boe", args=(accepted.pk,))
+    events = AuditEvent.objects.filter(action_code="simulator.payment.undone", actor=admin)
+
+    def paid():
+        return set(BoeBill.objects.filter(received_at__isnull=False).values_list("pk", flat=True))
+
+    assert _pay(client, general.number, levy.number).status_code == 200
+    first = BoePayment.objects.get()
+    undo = reverse("instructor-payment-undo", args=(first.pk,))
+    client.force_login(admin)
+    assert f'data-undo-all="{levy.number}, {general.number}"' in client.get(page).content.decode()
+    client.post(undo, {"bill": levy.pk, "reason": " "})
+    assert paid() == {general.pk, levy.pk}
+    assert client.post(undo, {"bill": "x", "reason": "Wrong"}).status_code == 400
+
+    # One bill: the other stays paid, and there is no longer a group to choose.
+    assert client.post(undo, {"bill": levy.pk, "reason": "Wrong bill", "next": "https://example.com/"}).url == reverse("instructor-payments")
+    assert paid() == {general.pk} and events.get().metadata["bills"] == [levy.number]
+    html = client.get(page).content.decode()
+    assert "Wrong bill" in html and "data-undo-all=" not in html
+    client.post(undo, {"bill": levy.pk, "reason": "Again"})
+    assert events.count() == 1
+
+    # Paid again on a new payment, undoing the rest of the first leaves it alone.
+    client.force_login(accepted.owner)
+    assert _pay(client, levy.number).status_code == 200
+    client.force_login(admin)
+    by_number = {bill.number: bill.payment for bill in client.get(page).context["bills"]}
+    assert by_number[general.number] == first and by_number[levy.number] != first
+    client.post(undo, {"reason": "Wrong student"})
+    assert paid() == {levy.pk}
+
+    second = by_number[levy.number]
+    client.post(reverse("instructor-payment-undo", args=(second.pk,)), {"reason": "Wrong student"})
+    client.force_login(accepted.owner)
+    assert not paid() and _pay(client, general.number, levy.number).status_code == 200
+    # The whole payment at once.
+    client.force_login(admin)
+    client.post(reverse("instructor-payment-undo", args=(BoePayment.objects.first().pk,)), {"reason": "All of it"})
+    assert not paid() and sorted(len(event.metadata["bills"]) for event in events) == [1, 1, 1, 2]
 
 
 @pytest.mark.django_db
@@ -145,5 +210,6 @@ def test_payments_page_covers_only_the_instructors_students(client, accepted, bi
     stranger.groups.add(Group.objects.get_or_create(name="Instructor")[0])
     client.force_login(stranger)
     assert not client.get(url).context["page"].paginator.count
+    assert client.get(reverse("instructor-payments-boe", args=(accepted.pk,))).status_code == 404
     assert client.post(reverse("instructor-payment-record", args=(general.pk,))).status_code == 404
     assert not BoePayment.objects.exists()

@@ -47,6 +47,7 @@ urlpatterns = [
     path("lessons/<uuid:lesson_id>/move/", views.lesson_move, name="lesson-move"),
     path("students/", views.student_list, name="instructor-student-list"),
     path("payments/", payments.payments, name="instructor-payments"),
+    path("payments/boe/<int:declaration_id>/", payments.payments_boe, name="instructor-payments-boe"),
     path("payments/bills/<int:bill_id>/record/", payments.payment_record, name="instructor-payment-record"),
     path("payments/<int:payment_id>/undo/", payments.payment_undo, name="instructor-payment-undo"),
     path("currency-rates/", currency_rates.currency_rates, name="currency-rates"),

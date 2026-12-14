@@ -201,7 +201,7 @@ def build_bill_pdf(context, bill):
     declaration, figures = context["declaration"], context["assessment"]["figures"]
     importer = ", ".join(part for part in (context["importer_code"], context["importer_name"]) if part)
     amount = f"{bill.amount:,.2f}"
-    payment = bill.payments.filter(undone_at__isnull=True).first() if bill.received_at else None
+    payment = bill.payments.first() if bill.received_at else None
     paid = [[("Receipt Date", f"{localtime(bill.received_at):%d/%m/%Y}"), ("Payment Reference", payment.reference if payment else "")]] if bill.received_at else []
     story = _section("Bill") + [_fields([
         [("Bill No.", bill.number), ("Bill Type", bill.get_kind_display()), ("Issue Date", f"{localtime(bill.issued_at):%d/%m/%Y}"), ("Due Date", f"{bill.due_date:%d/%m/%Y}")],

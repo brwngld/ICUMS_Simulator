@@ -2,7 +2,7 @@
 
 Payment happens outside the simulator, as it does outside ICUMS. It is training
 money: nothing asks for, or stores, a card, bank or mobile money detail. Bills
-are paid in full. A payment can be undone, which makes its bills unpaid again.
+are paid in full. A payment can be undone, for one of its bills or for all.
 """
 
 import re
@@ -77,25 +77,33 @@ def pay_bills(owner, numbers, paid_by):
     raise PaymentError(problem)
 
 
-def undo_payment(payment_id, user, reason):
-    """Undo a payment: every bill it paid is unpaid again."""
+def undo_payment(payment_id, user, reason, bill_id=None):
+    """Make the bills of a payment unpaid again: one of them, or all still paid by it."""
     from audit.models import AuditEvent
 
-    from .models import BoeBill, BoeDeclaration, BoePayment
+    from .models import BoeBill, BoeDeclaration, BoePayment, BoePaymentUndo
 
     reason = str(reason or "").strip()[:300]
     if not reason:
         raise PaymentError("Enter the reason for undoing this payment.")
     with transaction.atomic():
-        list(BoeDeclaration.objects.filter(bills__payments=payment_id).select_for_update(of=("self",)).order_by("pk"))
+        list(BoeDeclaration.objects.filter(pk__in=BoeBill.objects.filter(payments=payment_id).values("declaration")).select_for_update(of=("self",)).order_by("pk"))
         payment = BoePayment.objects.select_for_update(of=("self",)).get(pk=payment_id)
-        if payment.undone_at:
+        bills = payment.bills.exclude(undos__payment=payment)
+        if bill_id is not None:
+            bills = bills.filter(pk=bill_id)
+        bills = list(bills)
+        if not bills:
             raise PaymentError("This payment was already undone.")
-        payment.undone_at, payment.undone_by, payment.undo_reason = timezone.now(), user, reason
-        payment.save(update_fields=("undone_at", "undone_by", "undo_reason"))
-        BoeBill.objects.filter(payments=payment).update(received_at=None)
+        now = timezone.now()
+        BoePaymentUndo.objects.bulk_create(
+            BoePaymentUndo(payment=payment, bill=bill, undone_at=now, undone_by=user, reason=reason) for bill in bills
+        )
+        BoeBill.objects.filter(pk__in=[bill.pk for bill in bills]).update(received_at=None)
+        numbers = [bill.number for bill in bills]
         AuditEvent.objects.create(
             actor=user, action_code="simulator.payment.undone", target_type="scenarios.BoePayment", target_id=str(payment.pk),
-            summary=f"Payment {payment.reference} was undone.", metadata={"reason": reason},
+            summary=f"Payment {payment.reference} was undone for {len(bills)} bill{'' if len(bills) == 1 else 's'}.",
+            metadata={"reason": reason, "bills": numbers},
         )
-    return payment
+    return payment, numbers

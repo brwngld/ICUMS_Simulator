@@ -599,6 +599,11 @@ _BREADCRUMB_BUILDERS = {
     "resit-requests": lambda ctx: [_instructor_crumb(), _crumb("Resit requests")],
     "customs-desk": lambda ctx: [_instructor_crumb(), _crumb("Customs desk")],
     "instructor-payments": lambda ctx: [_instructor_crumb(), _crumb("Payments")],
+    "instructor-payments-boe": lambda ctx: [
+        _instructor_crumb(),
+        _crumb("Payments", reverse("instructor-payments")),
+        _crumb(f"BOE {ctx['declaration'].declaration_no}"),
+    ],
     "currency-rates": lambda ctx: [_instructor_crumb(), _crumb("Currency rates")],
     "customs-desk-boe": lambda ctx: [
         _instructor_crumb(),
