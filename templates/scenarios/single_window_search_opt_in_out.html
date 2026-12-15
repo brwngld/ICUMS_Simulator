@@ -1,45 +1,32 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
-{% comment %} Search Opt In/Out: the Search UCR pattern. Search shows the learner's last submitted opt request (kept in this browser). {% endcomment %}
+{% comment %} Search Opt In/Out: the Search UCR pattern. Search lists the student's own Opt In/Out requests that match (2026-12-15). {% endcomment %}
 {% block title %}Search Opt In/Out · ICUMS Simulator{% endblock %}
 {% block sim_wrap_class %}sim-page stack{% endblock %}
 {% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="opt-search-h">
   <h2 id="opt-search-h" class="form-title">Opt In/Out Reporting Search</h2>
-  <form class="stack" onsubmit="return false" data-needs-criteria>
+  <form class="stack" method="get" data-needs-criteria>
     <div class="kv">
-      <label class="kv__label" for="search-opt-no">Opt No.</label><div class="kv__field kv__field--left"><input class="input" id="search-opt-no"></div>
-      <label class="kv__label" for="opt-mda">MDA</label><div class="kv__field"><select class="select" id="opt-mda"><option>-- Select One --</option><option>GSA, Ghana Standards Authority</option><option>GFZA, Ghana Free Zone Authority</option></select></div>
-      <label class="kv__label" for="opt-imp-code">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="opt-imp-code"></div>
-      <label class="kv__label" for="opt-imp-name">Importer Name</label><div class="kv__field"><input class="input" id="opt-imp-name"></div>
-      <label class="kv__label" for="opt-status">Processing Status</label><div class="kv__field kv__field--left"><select class="select" id="opt-status"><option>-- Select One --</option><option>AP, Approval</option><option>DR, Draft</option><option>RJ, Reject</option><option>SU, Submit</option><option>VF, First Verification</option></select></div>
+      <label class="kv__label" for="search-opt-no">Opt No.</label><div class="kv__field kv__field--left"><input class="input" id="search-opt-no" name="opt_no" value="{{ query.opt_no }}" maxlength="24"></div>
+      <label class="kv__label" for="opt-mda">MDA</label><div class="kv__field"><select class="select" id="opt-mda" name="mda"><option value="">-- Select One --</option>{% for code, label in mdas.items %}<option value="{{ code }}"{% if query.mda == code %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <label class="kv__label" for="opt-imp-code">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="opt-imp-code" name="importer_code" value="{{ query.importer_code }}" maxlength="40"></div>
+      <label class="kv__label" for="opt-imp-name">Importer Name</label><div class="kv__field"><input class="input" id="opt-imp-name" name="importer_name" value="{{ query.importer_name }}" maxlength="200"></div>
+      <label class="kv__label" for="opt-status">Processing Status</label><div class="kv__field kv__field--left"><select class="select" id="opt-status" name="status"><option value="">-- Select One --</option>{% for code, label in statuses %}<option value="{{ code }}"{% if query.status == code %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
       <span class="kv__label" id="opt-date-l">Register Date</span>
-      <div class="kv__field"><div class="date-range" role="group" aria-labelledby="opt-date-l"><label class="sr-only" for="opt-from">From</label><input class="input" id="opt-from" type="date"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="opt-to">To</label><input class="input" id="opt-to" type="date"><div class="presets" data-press-group role="group" aria-label="Quick date ranges"><button type="button" data-press aria-pressed="false">1D</button><button type="button" data-press aria-pressed="false">-1W</button><button type="button" data-press aria-pressed="false">-1M</button><button type="button" data-press aria-pressed="false">-3M</button><button type="button" data-press aria-pressed="false">-6M</button></div></div></div>
+      <div class="kv__field"><div class="date-range" role="group" aria-labelledby="opt-date-l"><label class="sr-only" for="opt-from">From</label><input class="input" id="opt-from" name="from" type="date" value="{{ query.from }}"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="opt-to">To</label><input class="input" id="opt-to" name="to" type="date" value="{{ query.to }}"><div class="presets" data-press-group role="group" aria-label="Quick date ranges"><button type="button" data-press aria-pressed="false">1D</button><button type="button" data-press aria-pressed="false">-1W</button><button type="button" data-press aria-pressed="false">-1M</button><button type="button" data-press aria-pressed="false">-3M</button><button type="button" data-press aria-pressed="false">-6M</button></div></div></div>
     </div>
     <div class="btn-row">
-      <button class="btn btn--secondary" id="reset-opt" type="button"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
-      <button class="btn btn--secondary" id="search-opt" type="button" data-criteria-search><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+      <a class="btn btn--secondary" id="reset-opt" href="{% url 'single-window-search-opt-in-out' %}"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</a>
+      <button class="btn btn--secondary" id="search-opt" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
     </div>
   </form>
 </section>
 <section class="card card--flush" aria-labelledby="opt-list-h">
   <div style="padding:16px 18px 10px"><h2 id="opt-list-h" class="form-title">Search Opt In/Out Records</h2></div>
-  <div class="table-wrap"><table class="table table--grid sim-results-table" style="min-width:820px"><thead><tr><th scope="col">No.</th><th scope="col">MDA</th><th scope="col">MDA Branch</th><th scope="col">Opt No.</th><th scope="col">Importer Code</th><th scope="col">Importer Name</th><th scope="col">Processing Status</th><th scope="col">Register Date</th><th scope="col">Amend</th></tr></thead><tbody id="opt-search-results"><tr class="empty-row"><td colspan="9">No data found.</td></tr></tbody></table></div>
+  <div class="table-wrap"><table class="table table--grid sim-results-table" style="min-width:820px"><thead><tr><th scope="col">No.</th><th scope="col">MDA</th><th scope="col">MDA Branch</th><th scope="col">Opt No.</th><th scope="col">Importer Code</th><th scope="col">Importer Name</th><th scope="col">Processing Status</th><th scope="col">Register Date</th><th scope="col">Amend</th></tr></thead>
+    <tbody id="opt-search-results">{% for row in rows %}<tr><td>{{ forloop.counter }}</td><td>{{ row.mda }}</td><td>{{ row.branch_name }}</td><td class="nowrap"><a class="ucr-result-link" href="{% url 'single-window-opt-in-out-detail' row.pk %}">{{ row.opt_no }}</a></td><td>{{ row.importer_code }}</td><td>{{ row.importer_name }}</td><td>{{ row.status }}</td><td>{{ row.submitted_at|date:"d/m/Y" }}</td><td></td></tr>{% empty %}<tr class="empty-row"><td colspan="9">No data found.</td></tr>{% endfor %}</tbody>
+  </table></div>
 </section>
-<script>
-  (() => {
-    const result = document.querySelector('#opt-search-results');
-    const empty = '<tr class="empty-row"><td colspan="9">No data found.</td></tr>';
-    document.querySelector('#search-opt').addEventListener('click', () => {
-      const saved = JSON.parse(localStorage.getItem('icumsSimulatorOptRecord') || 'null');
-      const number = saved?.optNo || 'OPTGSA-SIM-00028158';
-      result.innerHTML = `<tr><td>1</td><td>GSA</td><td>TEMA</td><td class="nowrap"><a class="ucr-result-link" href="{% url 'single-window-opt-in-out-detail' %}">${number}</a></td><td>SIM-IMP-001</td><td>FICTIONAL IMPORTER LTD</td><td>SU</td><td>07/09/2026</td><td><button type="button" class="btn btn--secondary" style="min-height:32px;padding:0 12px;font-size:13px">Amend</button></td></tr>`;
-    });
-    document.querySelector('#reset-opt').addEventListener('click', () => {
-      document.querySelectorAll('#main-content input').forEach((input) => { input.value = ''; });
-      result.innerHTML = empty;
-    });
-  })();
-</script>
 {% endblock %}

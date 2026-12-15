@@ -79,6 +79,11 @@ def _grid(headings, rows, widths, right=(), total=None):
 def _page(declaration, state, title="Training Bill of Entry"):
     is_draft = not declaration.declaration_no
     number = f"Job No. {declaration.job_no}" if is_draft else f"Training BOE No. {declaration.declaration_no}"
+    return _page_frame(number, declaration.job_no, state, title, is_draft)
+
+
+def _page_frame(number, footer, state, title, is_draft=False):
+    """Every page: the title band, the training notice, the footer and the watermark."""
 
     def draw(pdf, doc):
         width, height = A4
@@ -102,7 +107,7 @@ def _page(declaration, state, title="Training Bill of Entry"):
         pdf.setFillColor(MUTED)
         pdf.setFont("Helvetica", 7)
         pdf.drawString(MARGIN, 8 * mm, "Every party, shipment, value and number shown is fictitious.")
-        pdf.drawRightString(width - MARGIN, 8 * mm, f"{declaration.job_no}   |   Page {doc.page}")
+        pdf.drawRightString(width - MARGIN, 8 * mm, f"{footer}   |   Page {doc.page}")
         pdf.setFillColor(colors.Color(0.26, 0.22, 0.79, alpha=0.06))
         pdf.translate(width / 2, height / 2)
         pdf.rotate(45)
@@ -187,13 +192,39 @@ def build_training_boe_pdf(context, tax, state):
     return _build(story, declaration, state)
 
 
-def _build(story, declaration, state, title="Training Bill of Entry"):
+def _build(story, declaration, state, title="Training Bill of Entry", page=None):
     output = BytesIO()
     doc = BaseDocTemplate(output, pagesize=A4, title=title, author="Customs Training Simulator")
     frame = Frame(MARGIN, 13 * mm, WIDTH, A4[1] - 43 * mm, 0, 0, 0, 0)
-    doc.addPageTemplates(PageTemplate(frames=frame, onPage=_page(declaration, state, title)))
+    doc.addPageTemplates(PageTemplate(frames=frame, onPage=page or _page(declaration, state, title)))
     doc.build(story)
     return output.getvalue()
+
+
+def build_opt_in_out_pdf(request, receipt=False):
+    """The Product Group Fee bill of an Opt In/Out request, or its payment receipt once paid."""
+    bill = request.bills.first()
+    payment = bill.payments.first() if bill and bill.received_at else None
+    title = "Training Payment Receipt" if receipt else "Training Product Group Fee Bill"
+    state = "Paid" if bill and bill.received_at else "Issued"
+    rows = [
+        [("Bill No.", bill.number if bill else ""), ("Bill Type", "Product Group Fee"), ("Issue Date", f"{localtime(bill.issued_at):%d/%m/%Y}" if bill else ""),
+         ("Due Date", f"{bill.due_date:%d/%m/%Y}" if bill else "")],
+        [("Opt No.", request.opt_no), ("MDA", "GSA, Ghana Standards Authority" if request.mda == "GSA" else request.mda),
+         ("MDA Branch", f"{request.branch_code}, {request.branch_name}"), ("Status", state)],
+        [("Importer", f"{request.importer_code}, {request.importer_name}"), ("Importer Address", request.importer_address)],
+    ]
+    if receipt and bill and bill.received_at:
+        rows.append([("Receipt Date", f"{localtime(bill.received_at):%d/%m/%Y}"), ("Payment Reference", payment.reference if payment else ""),
+                     ("Amount Paid(GHS)", f"{bill.amount:,.2f}"), ("Expiry Date", f"{request.expiry_date:%d/%m/%Y}" if request.expiry_date else "")])
+    story = _section("Payment Receipt" if receipt else "Bill") + [_fields(rows)]
+    items = [[item.code, item.name, f"{item.fee:,.2f}", "GHS", f"{item.fee:,.2f}"] for item in request.items.all()]
+    story += _section("Product Groups") + [_grid(
+        ["Product Group Code", "Product Group Name", "Product Group Fee", "Currency", "Product Group Fee(GHS)"], items,
+        [.16, .44, .15, .1, .15], right=(2, 4), total=["", "Total Product Group Fee", f"{bill.amount:,.2f}" if bill else "", "GHS", ""])]
+    story += [Spacer(1, 1.5 * mm), _paragraph("The total is the highest product group fee, once.", CELL),
+              _paragraph("FOR PERSONAL EFFECTS SEE THE DIRECTOR GENERAL OR HIS REPRESENTATIVE", CELL)]
+    return _build(story, None, state, title, page=_page_frame(f"Training Opt No. {request.opt_no}", request.opt_no, state, title))
 
 
 def build_bill_pdf(context, bill):

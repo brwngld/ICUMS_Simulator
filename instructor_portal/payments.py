@@ -1,4 +1,5 @@
-"""The Payments pages: the BOEs of an instructor's students that have tax bills, and the bills of each one."""
+"""The Payments pages: the BOEs of an instructor's students that have tax bills, the bills of each one,
+and their Opt In/Out Product Group Fee bills."""
 
 from decimal import Decimal
 
@@ -17,13 +18,56 @@ from django.views.decorators.http import require_GET, require_POST
 from core.admin_dashboard import render_student_page
 from scenarios.bill_payments import PaymentError, pay_bills, undo_payment
 from scenarios.boe_bills import bill_taxes, update_stale_bills
-from scenarios.models import BoeBill, BoePayment, BoePaymentUndo
+from scenarios.models import BoeBill, BoePayment, BoePaymentUndo, OptInOutRequest
 
 from .customs_desk import _boes
-from .views import _require_instructor
+from .views import _instructor_enrolments, _require_instructor
 
 PAGE_SIZE = 25
 STATUSES = (("unpaid", "Unpaid"), ("part", "Part paid"), ("overdue", "Overdue"), ("paid", "Paid"))
+
+
+def _opt_requests(user):
+    """The Opt In/Out requests of this person's students, and their own."""
+    rows = OptInOutRequest.objects.select_related("owner")
+    if user.is_superuser or user.groups.filter(name="Administrator").exists():
+        return rows
+    return rows.filter(Q(owner=user) | Q(owner__in=_instructor_enrolments(user).order_by().values("student_id")))
+
+
+def _scoped_bills(user):
+    """Bills this person may record and undo payments of."""
+    return Q(declaration__in=_boes(user).order_by().values("pk")) | Q(opt_request__in=_opt_requests(user).order_by().values("pk"))
+
+
+def _opt_bills(requests, status):
+    """The Product Group Fee bills of these requests, with their standing payment."""
+    bills = BoeBill.objects.filter(opt_request__in=requests.order_by().values("pk")).select_related("opt_request__owner")
+    today = timezone.localdate()
+    if status == "paid":
+        bills = bills.filter(received_at__isnull=False)
+    elif status == "overdue":
+        bills = bills.filter(received_at__isnull=True, due_date__lt=today)
+    elif status == "unpaid":
+        bills = bills.filter(received_at__isnull=True)
+    elif status:
+        bills = bills.none()
+    bills = list(bills.prefetch_related("payments__paid_by", "payments__undos", "payments__bills__declaration", "payments__bills__opt_request")
+                 .order_by("-issued_at", "-pk")[:200])
+    for bill in bills:
+        _payment_of(bill)
+        bill.overdue = not bill.received_at and bill.due_date < today
+    return bills
+
+
+def _payment_of(bill):
+    """A paid bill's standing payment, and the other bills it still pays."""
+    # A bill is paid again only after an undo, so a paid bill's newest payment is the one that stands.
+    bill.payment = bill.payments.all()[0] if bill.received_at and bill.payments.all() else None
+    if bill.payment:
+        undone = {undo.bill_id for undo in bill.payment.undos.all()}
+        bill.paid_together = [paid for paid in bill.payment.bills.all() if paid.pk not in undone]
+        bill.other_boes = sorted({paid.source_no for paid in bill.paid_together if paid.pk != bill.pk and paid.source_no != bill.source_no})
 
 
 def _billed(boes):
@@ -81,15 +125,18 @@ def payments(request):
     _require_instructor(request.user)
     boes = _boes(request.user)
     update_stale_bills(boes)
+    opts = _opt_requests(request.user).filter(bills__isnull=False).distinct()
     students = get_user_model().objects.filter(
-        pk__in=BoeBill.objects.filter(declaration__in=boes.order_by().values("pk")).order_by().values("declaration__owner"),
+        Q(pk__in=BoeBill.objects.filter(declaration__in=boes.order_by().values("pk")).order_by().values("declaration__owner"))
+        | Q(pk__in=opts.order_by().values("owner")),
     ).order_by("first_name", "last_name", "username")
     student, status, query = (request.GET.get(name, "").strip() for name in ("student", "status", "q"))
     if student in {str(person.pk) for person in students}:
-        boes = boes.filter(owner_id=student)
+        boes, opts = boes.filter(owner_id=student), opts.filter(owner_id=student)
     if query:
         boes = boes.filter(Q(declaration_no__icontains=query) | Q(pk__in=BoeBill.objects.filter(number__icontains=query).order_by().values("declaration")))
-    totals = _totals(BoeBill.objects.filter(declaration__in=boes.order_by().values("pk")))
+        opts = opts.filter(Q(opt_no__icontains=query) | Q(bills__number__icontains=query))
+    totals = _totals(BoeBill.objects.filter(Q(declaration__in=boes.order_by().values("pk")) | Q(opt_request__in=opts.order_by().values("pk"))))
     rows = _billed(boes)
     if status in dict(STATUSES):
         rows = rows.filter(pay_status=status)
@@ -97,6 +144,7 @@ def payments(request):
     filters.pop("page", None)
     return render_student_page(request, "instructor_portal/payments.html", {
         "page": Paginator(rows, PAGE_SIZE).get_page(request.GET.get("page")), "totals": totals, "students": students,
+        "opt_bills": _opt_bills(opts, status if status in dict(STATUSES) else ""),
         "statuses": STATUSES, "student": student, "status": status, "query": query, "filters": filters.urlencode(),
     })
 
@@ -110,17 +158,12 @@ def payments_boe(request, declaration_id):
     update_stale_bills(boes)
     declaration = get_object_or_404(_billed(boes))
     bills = list(declaration.bills.select_related("declaration").prefetch_related(
-        "payments__paid_by", "payments__undos", "payments__bills__declaration"))
+        "payments__paid_by", "payments__undos", "payments__bills__declaration", "payments__bills__opt_request"))
     today = timezone.localdate()
     for bill in bills:
-        # A bill is paid again only after an undo, so a paid bill's newest payment is the one that stands.
-        bill.payment = bill.payments.all()[0] if bill.received_at and bill.payments.all() else None
+        _payment_of(bill)
         bill.taxes = bill_taxes(bill)
         bill.overdue = not bill.received_at and not bill.cancelled_at and bill.due_date < today
-        if bill.payment:
-            undone = {undo.bill_id for undo in bill.payment.undos.all()}
-            bill.paid_together = [paid for paid in bill.payment.bills.all() if paid.pk not in undone]
-            bill.other_boes = sorted({paid.declaration.declaration_no for paid in bill.paid_together if paid.declaration_id != declaration.pk})
     return render_student_page(request, "instructor_portal/payments_boe.html", {
         "declaration": declaration, "bills": bills,
         "undone": BoePaymentUndo.objects.filter(bill__declaration=declaration).select_related("payment", "bill", "undone_by"),
@@ -132,9 +175,9 @@ def payments_boe(request, declaration_id):
 def payment_record(request, bill_id):
     """Record a student's payment of one bill."""
     _require_instructor(request.user)
-    bill = get_object_or_404(BoeBill.objects.select_related("declaration__owner"), pk=bill_id, declaration__in=_boes(request.user).order_by().values("pk"))
+    bill = get_object_or_404(BoeBill.objects.select_related("declaration__owner", "opt_request__owner").filter(_scoped_bills(request.user)), pk=bill_id)
     try:
-        payment = pay_bills(bill.declaration.owner, [bill.number], request.user)
+        payment = pay_bills(bill.owner, [bill.number], request.user)
     except PaymentError as error:
         messages.error(request, str(error))
     else:
@@ -151,7 +194,7 @@ def payment_undo(request, payment_id):
     if bill and not bill.isdecimal():
         return HttpResponseBadRequest("Unknown bill.")
     payment = get_object_or_404(
-        BoePayment.objects.filter(bills__declaration__in=_boes(request.user).order_by().values("pk")).distinct(), pk=payment_id,
+        BoePayment.objects.filter(bills__in=BoeBill.objects.filter(_scoped_bills(request.user))).distinct(), pk=payment_id,
     )
     try:
         _, numbers = undo_payment(payment.pk, request.user, request.POST.get("reason", ""), int(bill) if bill else None)

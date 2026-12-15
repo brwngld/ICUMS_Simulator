@@ -292,17 +292,10 @@ def test_create_master_application_frontend_preview(client):
 
 
 @pytest.mark.django_db
-def test_opt_in_out_search_and_submitted_detail_previews(client):
+def test_opt_in_out_search_page(client):
     login_simulator_author(client)
     search = client.get(reverse("single-window-search-opt-in-out"))
     assert search.status_code == 200
     assert_page_landmarks(search)
     for item in (b"Opt In/Out Reporting Search", b"Search Opt In/Out Records", b"Processing Status", b"Opt No."):
         assert item in search.content
-    assert reverse("single-window-opt-in-out-detail").encode() in search.content
-
-    detail = client.get(reverse("single-window-opt-in-out-detail"))
-    assert detail.status_code == 200
-    assert_page_landmarks(detail)
-    for item in (b"Opt In/Out General", b"Product Group Fee (GHS)", b"Payment Bill", b"highest applicable fee", b"FOR PERSONAL EFFECTS"):
-        assert item in detail.content

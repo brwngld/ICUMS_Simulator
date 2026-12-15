@@ -40,7 +40,7 @@ branches, and for GFZA an empty list until its branches are known (2026-12-15).
 <div class="form-actions">
   <a class="btn btn--secondary" href="{% url 'single-window-search-opt-in-out' %}"><svg class="icon icon--sm"><use href="#i-list"></use></svg>List</a>
   <button class="btn btn--secondary" type="button" id="save-opt"><svg class="icon icon--sm"><use href="#i-pencil"></use></svg>Save</button>
-  <button class="btn btn--secondary" type="button" id="submit-opt" data-detail-url="{% url 'single-window-opt-in-out-detail' %}"><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button>
+  <button class="btn btn--secondary" type="button" id="submit-opt" data-submit-url="{% url 'single-window-submit-opt-in-out' %}" data-csrf="{{ csrf_token }}"><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button>
 </div>
 {% include 'scenarios/_mda_branch_dialog.html' %}{% include 'scenarios/_gsa_product_dialog.html' %}
 {# Importer Code search: the UCR's training directory lookup (ucr_create.html). #}
@@ -60,7 +60,7 @@ branches, and for GFZA an empty list until its branches are known (2026-12-15).
 </dialog>
 <script>window.optStakeholderLookupUrl = "{% url 'ucr-stakeholder-lookup' %}";</script>
 <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1"></script>
-<script src="{% static 'js/opt-in-out.js' %}?v=20261215-1"></script>
+<script src="{% static 'js/opt-in-out.js' %}?v=20261215-2"></script>
 <script src="{% static 'js/opt-in-out-branches.js' %}?v=20261215-1"></script>
 <script src="{% static 'js/opt-in-out-gsa-products.js' %}?v=20261203-1"></script>
 {% endblock %}

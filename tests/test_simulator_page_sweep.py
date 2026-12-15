@@ -63,7 +63,6 @@ def test_every_simulator_page_renders_without_server_error(simulator_client, sim
         reverse("single-window-create-master-application"),
         reverse("single-window-create-opt-in-out"),
         reverse("single-window-search-opt-in-out"),
-        reverse("single-window-opt-in-out-detail"),
         reverse("single-window-search-exporter"),
         reverse("single-window-create-exporter"),
         reverse("single-window-create-preparation-application"),

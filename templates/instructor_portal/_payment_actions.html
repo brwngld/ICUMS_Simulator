@@ -1,0 +1,33 @@
+{% comment %} The Undo payment dialog and the Record payment confirmation, shared by the Payments pages. {% endcomment %}
+  <dialog id="undo-dialog" class="dialog" aria-labelledby="undo-title"><form class="dialog__card" method="post">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <div class="dialog__head"><h2 id="undo-title">Undo payment</h2></div>
+    <p class="small" id="undo-text"></p>
+    <fieldset class="stack" id="undo-choice" style="gap:10px;border:0;margin:0;padding:0" hidden><legend class="small" style="margin-bottom:8px">What to undo</legend>
+      <label class="row small" style="gap:8px;align-items:flex-start"><input type="radio" name="bill" id="undo-one" value="" checked><span>This bill only<br><span class="c-subtle" id="undo-one-text"></span></span></label>
+      <label class="row small" style="gap:8px;align-items:flex-start"><input type="radio" name="bill" id="undo-all" value=""><span>The whole payment<br><span class="c-subtle" id="undo-all-text"></span></span></label>
+    </fieldset>
+    <label class="stack" style="gap:4px"><span class="small">Reason</span><input class="input" name="reason" maxlength="300" required></label>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="button" id="undo-cancel">Cancel</button><button class="btn btn--primary" type="submit">Undo payment</button></div>
+  </form></dialog>
+<script>
+  const undoDialog = document.querySelector("#undo-dialog");
+  document.querySelectorAll("[data-undo]").forEach((button) => button.addEventListener("click", () => {
+    undoDialog.querySelector("form").action = button.dataset.undo;
+    const { undoBill, undoNumber, undoReference, undoAll, undoBoes } = button.dataset;
+    const one = document.querySelector("#undo-one");
+    one.value = undoBill;
+    one.checked = true;
+    document.querySelector("#undo-text").textContent = undoAll
+      ? `${undoReference} paid more than one bill.`
+      : `This undoes ${undoReference}. ${undoNumber} becomes unpaid.`;
+    document.querySelector("#undo-choice").hidden = !undoAll;
+    document.querySelector("#undo-one-text").textContent = `${undoNumber} becomes unpaid. The others stay paid.`;
+    document.querySelector("#undo-all-text").textContent = `These become unpaid: ${undoAll}.${undoBoes ? ` This includes bills of BOE ${undoBoes}.` : ""}`;
+    undoDialog.showModal();
+  }));
+  document.querySelector("#undo-cancel").addEventListener("click", () => undoDialog.close());
+  document.querySelectorAll("[data-record]").forEach((form) => form.addEventListener("submit", (event) => {
+    if (!window.confirm(form.dataset.record)) event.preventDefault();
+  }));
+</script>

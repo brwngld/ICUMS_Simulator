@@ -99,18 +99,34 @@ document.querySelector("#save-opt").addEventListener("click", () => {
   message.textContent = "Frontend preview saved for review only. No Opt In/Out request was submitted.";
 });
 
-document.querySelector("#submit-opt").addEventListener("click", () => {
-  const products = [...document.querySelectorAll(".gsa-product-row")].map((row) => ({
-    name: row.querySelector(".gsa-product-name").value,
-    fee: row.querySelector(".gsa-product-fee").value,
-  })).filter((product) => product.name && product.fee);
+// Submit saves the request and issues its Product Group Fee bill; the page then shows the submitted request.
+const submitButton = document.querySelector("#submit-opt");
+submitButton.addEventListener("click", async () => {
+  const message = document.querySelector("#opt-message");
+  const products = [...document.querySelectorAll(".gsa-product-row .gsa-product-name")].map((input) => input.value).filter(Boolean);
   if (mda.value !== "GSA" || !products.length) {
-    const message = document.querySelector("#opt-message");
     message.hidden = false;
     message.textContent = "Select GSA and choose at least one Product Group before submitting.";
     return;
   }
-  const record = {optNo: `OPTGSA-SIM-${Date.now().toString().slice(-8)}`, products};
-  localStorage.setItem("icumsSimulatorOptRecord", JSON.stringify(record));
-  window.location.href = document.querySelector("#submit-opt").dataset.detailUrl;
+  const value = (selector) => document.querySelector(selector).value;
+  submitButton.disabled = true;
+  try {
+    const response = await fetch(submitButton.dataset.submitUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRFToken": submitButton.dataset.csrf },
+      body: JSON.stringify({
+        mda: mda.value, branch: branch.value, importer_code: value("#opt-importer"), importer_name: value("#opt-importer-name"),
+        type_code: value("#opt-type"), importer_tel: value("#opt-tel"), importer_fax: value("#opt-fax"),
+        importer_address: value("#opt-address"), products,
+      }),
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.url) throw Object.assign(new Error(), { shown: data.error });
+    window.location.href = data.url;
+  } catch (error) {
+    message.hidden = false;
+    message.textContent = error.shown || "The request could not be submitted. Please try again.";
+    submitButton.disabled = false;
+  }
 });

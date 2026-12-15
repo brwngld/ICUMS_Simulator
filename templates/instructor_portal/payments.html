@@ -2,7 +2,7 @@
 {% block title %}Payments · ICUMS Simulator{% endblock %}{% block workspace_name %}Payments{% endblock %}
 {% comment %}
 Payments (2026-12-14): the BOEs of the instructor's students that have tax bills;
-a BOE opens its bills (payments_boe.html). Students pay from the Pay bills popup in the learning menu (core/_pay_bills.html).
+a BOE opens its bills (payments_boe.html). Opt In/Out bills are listed below them (2026-12-15). Students pay from the Pay bills popup in the learning menu (core/_pay_bills.html).
 {% endcomment %}
 {# The page shows its own messages; the layout's copy would repeat them. #}
 {% block messages %}{% endblock %}
@@ -36,6 +36,27 @@ a BOE opens its bills (payments_boe.html). Students pay from the Pay bills popup
     </table></div>
     {% if page.paginator.num_pages > 1 %}<nav class="pager" aria-label="Pages"><span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span><span class="row" style="gap:8px">{% if page.has_previous %}<a class="btn btn--secondary btn--sm" href="?{% if filters %}{{ filters }}&amp;{% endif %}page={{ page.previous_page_number }}">Previous</a>{% endif %}{% if page.has_next %}<a class="btn btn--secondary btn--sm" href="?{% if filters %}{{ filters }}&amp;{% endif %}page={{ page.next_page_number }}">Next</a>{% endif %}</span></nav>{% endif %}
   </section>
+
+  <section class="card card--flush" aria-labelledby="payments-opt">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="payments-opt">Opt In/Out bills ({{ opt_bills|length }})</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">Bill No.</th><th scope="col">Opt No.</th><th scope="col">Student</th><th scope="col" style="text-align:right">Amount(GHS)</th><th scope="col">Issue Date</th><th scope="col">Status</th><th scope="col">Payment</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+      <tbody>
+        {% for bill in opt_bills %}<tr>
+          <td style="white-space:nowrap"><strong>{{ bill.number }}</strong><br><span class="small c-subtle">{{ bill.get_kind_display }}</span></td>
+          <td style="white-space:nowrap">{{ bill.opt_request.opt_no }}</td>
+          <td>{{ bill.opt_request.owner.get_full_name|default:bill.opt_request.owner.username }}</td>
+          <td style="text-align:right">{{ bill.amount|floatformat:"2g" }}</td>
+          <td>{{ bill.issued_at|date:"d/m/Y" }}</td>
+          <td>{% if bill.received_at %}<span class="pill pill--success">Paid</span>{% elif bill.overdue %}<span class="pill pill--error">Overdue</span>{% else %}<span class="pill pill--warn">Unpaid</span>{% endif %}</td>
+          <td>{% if bill.payment %}<span style="white-space:nowrap">{{ bill.payment.reference }}</span><br><span class="small c-subtle">{{ bill.payment.paid_at|date:"d/m/Y H:i" }}{% if bill.payment.paid_by_id != bill.payment.owner_id %}, recorded by {{ bill.payment.paid_by.get_full_name|default:bill.payment.paid_by.username }}{% endif %}</span>{% endif %}</td>
+          <td style="text-align:right">{% if bill.payment %}<button class="btn btn--secondary btn--sm" type="button" data-undo="{% url 'instructor-payment-undo' bill.payment.pk %}" data-undo-bill="{{ bill.pk }}" data-undo-number="{{ bill.number }}" data-undo-reference="{{ bill.payment.reference }}"{% if bill.paid_together|length > 1 %} data-undo-all="{% for paid in bill.paid_together %}{{ paid.number }}{% if not forloop.last %}, {% endif %}{% endfor %}"{% endif %}{% if bill.other_boes %} data-undo-boes="{{ bill.other_boes|join:', ' }}"{% endif %} aria-label="Undo the payment of {{ bill.number }}">Undo</button>{% elif not bill.received_at %}<form method="post" action="{% url 'instructor-payment-record' bill.pk %}" data-record="Record that {{ bill.number }} was paid in full, GHS {{ bill.amount|floatformat:'2g' }}?">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn--secondary btn--sm" type="submit">Record payment</button></form>{% endif %}</td>
+        </tr>
+        {% empty %}<tr><td colspan="8" class="muted">No Opt In/Out bills found.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+  {% include 'instructor_portal/_payment_actions.html' %}
 </main>
 </div>
 {% endblock %}

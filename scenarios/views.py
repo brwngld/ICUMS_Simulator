@@ -45,7 +45,8 @@ from .models import BoeDeclaration, BoeObjectionFile, ConsignmentApplication, Cu
 from django.core.files.base import ContentFile
 from .boe_bills import at_rates, update_bills
 from .boe_objection import open_objection, submit_objection
-from .boe_print import build_assessment_notice_pdf, build_bill_pdf, build_training_boe_pdf
+from .boe_print import build_assessment_notice_pdf, build_bill_pdf, build_opt_in_out_pdf, build_training_boe_pdf
+from . import opt_in_out
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
 from assessment.models import TaxCode
 from assessment.service import boe_tax_figures, tax_catalog
@@ -2072,13 +2073,80 @@ def single_window_create_opt_in_out(request):
 
 
 @simulator_access_required
-def single_window_search_opt_in_out(request):
-    return render_student_page(request, "scenarios/single_window_search_opt_in_out.html")
+@require_POST
+def single_window_submit_opt_in_out(request):
+    """Submit the Create Opt In/Out form (JSON); the reply names the submitted request's page."""
+    if _review_target(request) is not None:
+        return JsonResponse({"error": "Review access is view-only. Exit student review to make changes."}, status=403)
+    try:
+        data = json.loads(request.body or b"{}")
+    except ValueError:
+        data = None
+    if not isinstance(data, dict):
+        return JsonResponse({"error": "The request could not be read. Please try again."}, status=400)
+    try:
+        record = opt_in_out.submit(request.user, data)
+    except opt_in_out.OptInOutError as error:
+        return JsonResponse({"error": str(error)}, status=400)
+    return JsonResponse({"opt_no": record.opt_no, "url": reverse("single-window-opt-in-out-detail", args=[record.pk])})
+
+
+OPT_SEARCH_STATUSES = (("AP", "AP, Approval"), ("DR", "DR, Draft"), ("RJ", "RJ, Reject"), ("SU", "SU, Submit"), ("VF", "VF, First Verification"))
 
 
 @simulator_access_required
-def single_window_opt_in_out_detail(request):
-    return render_student_page(request, "scenarios/single_window_opt_in_out_detail.html")
+def single_window_search_opt_in_out(request):
+    """The student's Opt In/Out requests that match the search; nothing is listed before a search."""
+    from .models import OptInOutRequest
+
+    query = {name: request.GET.get(name, "").strip() for name in ("opt_no", "mda", "importer_code", "importer_name", "status", "from", "to")}
+    rows = None
+    if any(query.values()):
+        rows = OptInOutRequest.objects.filter(owner=request.user)
+        for name, lookup in (("opt_no", "opt_no__icontains"), ("mda", "mda"), ("importer_code", "importer_code__icontains"),
+                             ("importer_name", "importer_name__icontains"), ("status", "status")):
+            if query[name]:
+                rows = rows.filter(**{lookup: query[name].upper() if name in ("mda", "status") else query[name]})
+        for name, lookup in (("from", "submitted_at__date__gte"), ("to", "submitted_at__date__lte")):
+            try:
+                rows = rows.filter(**{lookup: date.fromisoformat(query[name])}) if query[name] else rows
+            except ValueError:
+                pass
+        rows = list(rows[:200])
+    return render_student_page(request, "scenarios/single_window_search_opt_in_out.html", {
+        "query": query, "rows": rows, "statuses": OPT_SEARCH_STATUSES, "mdas": opt_in_out.MDAS,
+    })
+
+
+def _opt_request(request, request_id):
+    from .models import OptInOutRequest
+
+    return get_object_or_404(OptInOutRequest.objects.prefetch_related("items", "bills__payments"), pk=request_id, owner=request.user)
+
+
+@simulator_access_required
+@require_GET
+def single_window_opt_in_out_detail(request, request_id):
+    record = _opt_request(request, request_id)
+    bill = record.bills.first()
+    return render_student_page(request, "scenarios/single_window_opt_in_out_detail.html", {
+        "record": record, "bill": bill, "items": record.items.all(), "mda_name": opt_in_out.MDAS.get(record.mda, record.mda),
+        "approved": record.status == record.Status.APPROVAL, "note": opt_in_out.PERSONAL_EFFECTS_NOTE,
+    })
+
+
+@simulator_access_required
+@require_GET
+def single_window_opt_in_out_pdf(request, request_id, document):
+    """The Product Group Fee bill (PDF), or the payment receipt once the bill is paid."""
+    if document not in ("bill", "receipt"):
+        raise Http404("Unknown document.")
+    record = _opt_request(request, request_id)
+    receipt = document == "receipt"
+    if receipt and record.status != record.Status.APPROVAL:
+        raise Http404("This request is not paid yet.")
+    name = "training-payment-receipt" if receipt else "training-product-group-fee-bill"
+    return _private_pdf(build_opt_in_out_pdf(record, receipt=receipt), f"{name}-{record.opt_no}")
 
 
 @simulator_access_required

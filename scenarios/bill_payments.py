@@ -1,4 +1,4 @@
-"""Paying the tax bills of an accepted BOE.
+"""Paying the tax bills of an accepted BOE, and the Product Group Fee bills of Opt In/Out requests.
 
 Payment happens outside the simulator, as it does outside ICUMS. It is training
 money: nothing asks for, or stores, a card, bank or mobile money detail. Bills
@@ -9,9 +9,11 @@ import re
 import secrets
 
 from django.db import transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from .boe_bills import update_bills
+from .opt_in_out import set_paid
 
 MAX_BILLS = 20
 
@@ -32,7 +34,8 @@ def check_bills(owner, numbers):
     # A rate may have replaced a bill since its owner last looked at the BOE.
     for declaration in BoeDeclaration.objects.filter(owner=owner, bills__number__in=numbers).distinct().order_by("pk"):
         update_bills(declaration)
-    found = {bill.number: bill for bill in BoeBill.objects.filter(declaration__owner=owner, number__in=numbers)}
+    found = {bill.number: bill for bill in BoeBill.objects.filter(Q(declaration__owner=owner) | Q(opt_request__owner=owner), number__in=numbers)
+             .select_related("declaration", "opt_request")}
     rows = []
     for number in numbers:
         bill = found.get(number)
@@ -51,7 +54,7 @@ def check_bills(owner, numbers):
 
 def pay_bills(owner, numbers, paid_by):
     """Pay the owner's bills in full, all together or not at all."""
-    from .models import BoeBill, BoeDeclaration, BoePayment
+    from .models import BoeBill, BoeDeclaration, BoePayment, OptInOutRequest
 
     if not numbers:
         raise PaymentError("Enter a bill number.")
@@ -61,6 +64,7 @@ def pay_bills(owner, numbers, paid_by):
         # Declarations first, as update_bills does, so the two never wait on each other.
         declarations = BoeDeclaration.objects.filter(owner=owner, pk__in=BoeBill.objects.filter(number__in=numbers).values("declaration"))
         list(declarations.select_for_update().order_by("pk"))
+        list(OptInOutRequest.objects.filter(owner=owner, bills__number__in=numbers).select_for_update().order_by("pk"))
         rows = check_bills(owner, numbers)
         problem = next((f"{number}: {problem}" for number, _, problem in rows if problem), "")
         if not problem:
@@ -72,6 +76,7 @@ def pay_bills(owner, numbers, paid_by):
             )
             payment.bills.set(bills)
             BoeBill.objects.filter(pk__in=[bill.pk for bill in bills]).update(received_at=now)
+            set_paid(bills, now)
             return payment
     # Raised outside the transaction, so a bill replaced by the check stays replaced.
     raise PaymentError(problem)
@@ -81,13 +86,14 @@ def undo_payment(payment_id, user, reason, bill_id=None):
     """Make the bills of a payment unpaid again: one of them, or all still paid by it."""
     from audit.models import AuditEvent
 
-    from .models import BoeBill, BoeDeclaration, BoePayment, BoePaymentUndo
+    from .models import BoeBill, BoeDeclaration, BoePayment, BoePaymentUndo, OptInOutRequest
 
     reason = str(reason or "").strip()[:300]
     if not reason:
         raise PaymentError("Enter the reason for undoing this payment.")
     with transaction.atomic():
         list(BoeDeclaration.objects.filter(pk__in=BoeBill.objects.filter(payments=payment_id).values("declaration")).select_for_update(of=("self",)).order_by("pk"))
+        list(OptInOutRequest.objects.filter(pk__in=BoeBill.objects.filter(payments=payment_id).values("opt_request")).select_for_update().order_by("pk"))
         payment = BoePayment.objects.select_for_update(of=("self",)).get(pk=payment_id)
         bills = payment.bills.exclude(undos__payment=payment)
         if bill_id is not None:
@@ -100,6 +106,7 @@ def undo_payment(payment_id, user, reason, bill_id=None):
             BoePaymentUndo(payment=payment, bill=bill, undone_at=now, undone_by=user, reason=reason) for bill in bills
         )
         BoeBill.objects.filter(pk__in=[bill.pk for bill in bills]).update(received_at=None)
+        set_paid(bills, None)
         numbers = [bill.number for bill in bills]
         AuditEvent.objects.create(
             actor=user, action_code="simulator.payment.undone", target_type="scenarios.BoePayment", target_id=str(payment.pk),

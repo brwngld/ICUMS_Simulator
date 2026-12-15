@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 from django.db.models.functions import Lower
+from django.utils import timezone
 
 from .country_codes import COUNTRY_CODE_SET
 
@@ -1422,14 +1423,69 @@ class CurrencySettings(models.Model):
         return cls.objects.select_for_update().get(pk=cls.SINGLETON)
 
 
+class OptInOutRequest(models.Model):
+    """A student's Opt In/Out request (scenarios.opt_in_out): submitted with a Product Group Fee bill,
+    approved when the bill is paid."""
+
+    class Status(models.TextChoices):
+        SUBMIT = "SU", "Submit"
+        APPROVAL = "AP", "Approval"
+
+    owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="opt_in_out_requests")
+    opt_no = models.CharField("Opt No.", max_length=24, unique=True)
+    mda = models.CharField("MDA", max_length=8)
+    branch_code = models.CharField(max_length=12)
+    branch_name = models.CharField(max_length=120)
+    importer_code = models.CharField(max_length=40)
+    importer_name = models.CharField(max_length=200)
+    type_code = models.CharField(max_length=8, default="IMP")
+    importer_tel = models.CharField(max_length=40, blank=True)
+    importer_fax = models.CharField(max_length=40, blank=True)
+    importer_address = models.TextField()
+    status = models.CharField(max_length=2, choices=Status.choices, default=Status.SUBMIT)
+    submitted_at = models.DateTimeField()
+    approved_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("-submitted_at", "-pk")
+
+    def __str__(self) -> str:
+        return self.opt_no
+
+    @property
+    def expiry_date(self):
+        """An approved request's product groups run to 31 December of the year it was approved."""
+        return timezone.localtime(self.approved_at).date().replace(month=12, day=31) if self.approved_at else None
+
+
+class OptInOutItem(models.Model):
+    """One product group of an Opt In/Out request, with its fee as it was when submitted."""
+
+    request = models.ForeignKey(OptInOutRequest, on_delete=models.CASCADE, related_name="items")
+    position = models.PositiveSmallIntegerField()
+    code = models.CharField(max_length=12)
+    name = models.CharField(max_length=200)
+    fee = models.DecimalField(max_digits=12, decimal_places=2)
+
+    class Meta:
+        ordering = ("request", "position")
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class BoeBill(models.Model):
-    """A bill issued on an accepted BOE (scenarios.boe_bills), e.g. TMA1-G-4122600001-01."""
+    """A bill issued on an accepted BOE (scenarios.boe_bills), e.g. TMA1-G-4122600001-01,
+    or the Product Group Fee bill of an Opt In/Out request (scenarios.opt_in_out)."""
 
     class Kind(models.TextChoices):
         GENERAL = "G", "General"
         ASSOCIATION = "L", "CHA Levy"
+        OPT_IN_OUT = "O", "Product Group Fee"
 
-    declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="bills")
+    # A bill belongs to a BOE or to an Opt In/Out request.
+    declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="bills", null=True, blank=True)
+    opt_request = models.ForeignKey(OptInOutRequest, on_delete=models.CASCADE, related_name="bills", null=True, blank=True)
     kind = models.CharField(max_length=1, choices=Kind.choices)
     version = models.PositiveSmallIntegerField()
     number = models.CharField(max_length=48)
@@ -1446,6 +1502,15 @@ class BoeBill(models.Model):
 
     def __str__(self) -> str:
         return self.number
+
+    @property
+    def owner(self):
+        return (self.declaration or self.opt_request).owner
+
+    @property
+    def source_no(self):
+        """The BOE No. or Opt No. the bill was issued on."""
+        return self.declaration.declaration_no if self.declaration_id else self.opt_request.opt_no
 
     @property
     def status(self):
