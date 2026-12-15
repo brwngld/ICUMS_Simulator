@@ -1,0 +1,39 @@
+{% load static %}
+{# Search lists for the BL & Manifests forms: the BOE's Common Code dialog and script. A field with data-lookup gets a Search button; with data-name-field it fills a code and a name, otherwise "[CODE] Name". #}
+<div class="cd"><dialog id="boe-code-dialog" class="dialog" style="width:min(1100px,calc(100vw - 24px));max-width:none" aria-labelledby="boe-code-title"><div class="dialog__card">
+  <div class="dialog__head"><h2 id="boe-code-title" class="form-title">Common Code</h2><button class="btn btn--secondary btn--sm" id="boe-code-close" type="button">Close</button></div>
+  <div class="kv">
+    <label class="kv__label" for="boe-code-filter-code">Code</label><div class="kv__field kv__field--left"><input class="input" id="boe-code-filter-code"></div>
+    <label class="kv__label" for="boe-code-filter-name">Code Name</label><div class="kv__field"><input class="input" id="boe-code-filter-name"></div>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--secondary" id="boe-code-filter-submit" type="button">Search</button></div>
+  <div class="table-wrap"><table class="table table--grid port-code-table"><thead><tr><th>No.</th><th id="boe-code-code-head">Code</th><th id="boe-code-name-head">Code Name</th><th id="boe-code-desc-head">Code Description</th></tr></thead><tbody id="boe-code-results"></tbody></table></div>
+  <div class="dialog-footer" id="boe-code-pagination"></div>
+</div></dialog></div>
+<datalist id="country-options">{% for code, name in country_codes %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</datalist>
+<script>
+  window.boePortSearchUrl = "{% url 'application-port-code-search' %}";
+  window.boeOfficeSearchUrl = "{% url 'application-customs-office-search' %}";
+  window.boeLocationSearchUrl = "{% url 'customs-area-code-search' 'location' %}";
+  document.querySelectorAll("input[data-lookup]").forEach((input) => {
+    if (input.disabled || input.readOnly) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn btn--secondary btn--sm";
+    button.textContent = "Search";
+    button.dataset.boeLookup = input.dataset.lookup;
+    if (input.dataset.nameField) {
+      button.dataset.codeField = input.id;
+      button.dataset.nameField = input.dataset.nameField;
+    } else {
+      button.dataset.combinedField = input.id;
+    }
+    const row = document.createElement("span");
+    row.style.cssText = "display:flex;gap:6px;align-items:center";
+    input.replaceWith(row);
+    input.style.flex = "1";
+    row.append(input, button);
+  });
+</script>
+<script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
+<script src="{% static 'js/boe-code-lookup.js' %}?v=20261215-1" defer></script>

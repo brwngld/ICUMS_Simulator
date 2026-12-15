@@ -50,6 +50,13 @@
 
   function choose(item) {
     if (!target) return;
+    if (target.combined) {
+      // One box holding "[CODE] Name" (BL & Manifests).
+      target.combined.value = `[${item.code}] ${item.name}`;
+      target.combined.dispatchEvent(new Event("change", { bubbles: true }));
+      dialog.close();
+      return;
+    }
     target.code.value = item.code;
     target.name.value = item.name;
     target.name.dispatchEvent(new Event("change", { bubbles: true }));
@@ -111,11 +118,12 @@
     const button = event.target.closest("[data-boe-lookup]");
     if (!button || button.disabled) return;
     kind = button.dataset.boeLookup;
-    target = {
+    const combined = button.dataset.combinedField ? document.getElementById(button.dataset.combinedField) : null;
+    target = combined ? { combined } : {
       code: document.getElementById(button.dataset.codeField),
       name: document.getElementById(button.dataset.nameField),
     };
-    if (!target.code || !target.name) return;
+    if (!combined && (!target.code || !target.name)) return;
     const company = Boolean(sources[kind].company);
     title.textContent = sources[kind].title;
     dialog.querySelector("#boe-code-code-head").textContent = company ? "Company Code" : "Code";
@@ -124,7 +132,7 @@
     descHead.hidden = !company && !sources[kind].description;
     dialog.querySelector('label[for="boe-code-filter-code"]').textContent = company ? "Company Code" : "Code";
     dialog.querySelector('label[for="boe-code-filter-name"]').textContent = company ? "Company Name" : "Code Name";
-    codeFilter.value = target.code.value.trim();
+    codeFilter.value = combined ? (combined.value.match(/^\[([^\]]*)\]/)?.[1] || "") : target.code.value.trim();
     nameFilter.value = "";
     page = 1;
     search();

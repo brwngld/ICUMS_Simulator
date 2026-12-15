@@ -1,6 +1,8 @@
 {% extends "core/base_student.html" %}
 {% block title %}Manifest {{ manifest.number }} · BL & Manifests{% endblock %}{% block workspace_name %}BL & Manifests{% endblock %}
 {% comment %} One training manifest (2026-12-15): its details, its BLs and a new BL. {% endcomment %}
+{# The page shows its own messages; the layout's copy would repeat them. #}
+{% block messages %}{% endblock %}
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
@@ -11,12 +13,23 @@
   </header>
   {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
 
+  {% include "instructor_portal/_cargo_stage_form.html" with position=next_stage.number total=stage_total %}
+
+  <section class="card card--flush" aria-labelledby="cargo-dates">
+    <div class="row row--between" style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="cargo-dates">Manifest and discharge dates</h2>
+      {% if last_stage %}<form method="post" action="{{ stage_url }}" onsubmit="return window.confirm('Remove {{ last_stage.name }}?')">{% csrf_token %}<input type="hidden" name="stage" value="{{ last_stage.number }}"><input type="hidden" name="undo" value="1"><button class="btn btn--secondary btn--sm" type="submit">Remove latest stage</button></form>{% endif %}
+    </div>
+    <div class="table-wrap"><table class="table">
+      <tbody>{% for stage, event in stage_rows %}<tr><th scope="row" style="font-weight:500">{{ stage.name }}</th><td>{% if event %}{{ event.at|date:"d/m/Y H:i" }}{% else %}<span class="muted">Not yet</span>{% endif %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+
   <section class="card card--flush" aria-labelledby="cargo-bls">
     <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="cargo-bls">BLs ({{ bls|length }})</h2></div>
     <div class="table-wrap"><table class="table">
       <thead><tr><th scope="col">BL No.</th><th scope="col">Cargo Reference No.</th><th scope="col">Description of Goods</th><th scope="col">Current Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
       <tbody>
-        {% for bl in bls %}<tr><td><strong>{{ bl.number }}</strong><br><span class="small c-subtle">{{ bl.bl_type }}</span></td><td style="white-space:nowrap">{{ bl.cargo_reference }}</td><td>{{ bl.description|truncatechars:70 }}</td><td>{{ bl.status|default:"Not started" }}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'instructor-cargo-bl' bl.pk %}" aria-label="Open BL {{ bl.number }}">Open</a></td></tr>
+        {% for bl in bls %}<tr><td><strong>{{ bl.number }}</strong><br><span class="small c-subtle">{{ bl.bl_type }}{% if bl.has_master %} · master {{ bl.master_number }}{% endif %}</span></td><td style="white-space:nowrap">{{ bl.cargo_reference }}</td><td>{{ bl.description|truncatechars:70 }}</td><td>{{ bl.status|default:"Not started" }}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'instructor-cargo-bl' bl.pk %}" aria-label="Open BL {{ bl.number }}">Open</a></td></tr>
         {% empty %}<tr><td colspan="5" class="muted">No BLs yet.</td></tr>{% endfor %}
       </tbody>
     </table></div>
@@ -24,7 +37,7 @@
 
   <form class="card stack" style="gap:16px" method="post" id="new-bl" aria-labelledby="cargo-new-bl">{% csrf_token %}
     <h2 class="h2" id="cargo-new-bl">Add BL</h2>
-    {% include "instructor_portal/_cargo_fields.html" with form=bl_form %}
+    {% include "instructor_portal/_cargo_fields.html" with form=bl_form packing_types=packing_types %}
     <div class="row" style="justify-content:flex-end"><button class="btn btn--primary" type="submit">Add BL</button></div>
   </form>
 
@@ -37,4 +50,15 @@
   </details>
 </main>
 </div>
+<script>
+  // Master BL details only apply to House and Console BLs.
+  document.querySelectorAll("[data-cargo-fields]").forEach((grid) => {
+    const type = grid.querySelector('[name="bl_type"]');
+    if (!type) return;
+    const show = () => grid.querySelectorAll('[data-field^="master_"]').forEach((field) => { field.hidden = type.value === "Master"; });
+    type.addEventListener("change", show);
+    show();
+  });
+</script>
+{% include "instructor_portal/_cargo_lookup.html" %}
 {% endblock %}

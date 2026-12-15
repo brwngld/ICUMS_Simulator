@@ -1,0 +1,11 @@
+{# Record the next stage, or remove the latest (BL & Manifests). Context: next_stage, last_stage, stage_url, now, and position/total. #}
+{% if next_stage %}
+<section class="card stack" aria-labelledby="cargo-next">
+  <div><p class="eyebrow">Stage {{ position }} of {{ total }}</p><h2 class="h2" id="cargo-next">{{ next_stage.name }}</h2></div>
+  <form class="row row--wrap" style="gap:12px;align-items:flex-end" method="post" action="{{ stage_url }}">{% csrf_token %}
+    <input type="hidden" name="stage" value="{{ next_stage.number }}">
+    <label class="stack" style="gap:4px"><span class="small">Date and time</span><input class="input" type="datetime-local" name="at" value="{{ now }}" max="{{ now }}"></label>
+    <button class="btn btn--primary" type="submit">Record this stage</button>
+  </form>
+</section>
+{% endif %}

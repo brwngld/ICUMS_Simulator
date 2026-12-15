@@ -1589,6 +1589,11 @@ class CargoBl(models.Model):
         HOUSE = "House", "House"
         CONSOLE = "Console", "Console"
 
+    # A house BL follows its master BL, which the shipping line submits first.
+    master_number = models.CharField("master BL number", max_length=40, blank=True)
+    master_packages = models.PositiveIntegerField(null=True, blank=True)
+    master_gross_weight = models.DecimalField("master gross weight", max_digits=12, decimal_places=2, null=True, blank=True)
+
     class CargoType(models.TextChoices):
         IMPORT = "IM", "[IM] IMPORT"
         EXPORT = "EX", "[EX] EXPORT"
@@ -1602,7 +1607,7 @@ class CargoBl(models.Model):
     package_unit = models.CharField(max_length=8, default="PK")
     packing_type = models.CharField(max_length=80, blank=True)
     gross_weight = models.DecimalField(max_digits=12, decimal_places=2)
-    net_weight = models.DecimalField(max_digits=12, decimal_places=2)
+    net_weight = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     description = models.TextField("description of goods")
     terminal_code = models.CharField(max_length=20)
     terminal_name = models.CharField(max_length=120)
@@ -1621,6 +1626,26 @@ class CargoBl(models.Model):
     @property
     def cargo_reference(self):
         return f"{self.manifest.number}-{self.sequence:04d}-000"
+
+    @property
+    def has_master(self):
+        return self.bl_type != self.BlType.MASTER
+
+
+class CargoManifestEvent(models.Model):
+    """One manifest or discharge declaration stage of a vessel (scenarios.cargo_tracking.MANIFEST_STAGES)."""
+
+    manifest = models.ForeignKey(CargoManifest, on_delete=models.CASCADE, related_name="events")
+    stage = models.PositiveSmallIntegerField()
+    at = models.DateTimeField()
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        ordering = ("manifest", "stage")
+        constraints = [models.UniqueConstraint(fields=("manifest", "stage"), name="unique_cargo_manifest_stage")]
+
+    def __str__(self) -> str:
+        return f"{self.manifest}: stage {self.stage}"
 
 
 class CargoTrackingEvent(models.Model):

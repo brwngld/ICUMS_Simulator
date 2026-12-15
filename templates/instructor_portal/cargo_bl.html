@@ -1,45 +1,49 @@
 {% extends "core/base_student.html" %}
 {% block title %}BL {{ bl.number }} · BL & Manifests{% endblock %}{% block workspace_name %}BL & Manifests{% endblock %}
 {% comment %} One training BL (2026-12-15): its stages, recorded in order, and its details. {% endcomment %}
+{# The page shows its own messages; the layout's copy would repeat them. #}
+{% block messages %}{% endblock %}
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
   <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'instructor-cargo-manifest' bl.manifest_id %}">← Manifest {{ bl.manifest.number }}</a></nav>
   <header class="cd-page-head">
-    <div><p class="eyebrow eyebrow--brand">{{ bl.cargo_reference }}</p><h1 class="h1">BL {{ bl.number }}</h1><p class="muted">{{ tracking.current_status|default:"Not started" }}</p></div>
+    <div><p class="eyebrow eyebrow--brand">{{ bl.cargo_reference }}</p><h1 class="h1">BL {{ bl.number }}</h1>{% if bl.has_master %}<p class="small muted">{{ bl.bl_type }} BL of master BL {{ bl.master_number }}</p>{% endif %}<p class="muted">{{ tracking.current_status|default:"Not started" }}</p></div>
     <a class="btn btn--secondary" href="{% url 'cargo-tracking' %}?bl={{ bl.number|urlencode }}" target="_blank" rel="noopener">View in Cargo Tracking</a>
   </header>
   {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
 
-  {% if next_stage %}
-  <section class="card stack" aria-labelledby="cargo-next">
-    <div><p class="eyebrow">Stage {{ next_stage.number }} of {{ stage_total }}</p><h2 class="h2" id="cargo-next">{{ next_stage.name }}</h2></div>
-    <form class="row row--wrap" style="gap:12px;align-items:flex-end" method="post" action="{% url 'instructor-cargo-bl-stage' bl.pk %}">{% csrf_token %}
-      <input type="hidden" name="stage" value="{{ next_stage.number }}">
-      <label class="stack" style="gap:4px"><span class="small">Date and time</span><input class="input" type="datetime-local" name="at" value="{{ now }}" max="{{ now }}"></label>
-      <button class="btn btn--primary" type="submit">Record this stage</button>
-    </form>
-  </section>
-  {% endif %}
+  {% include "instructor_portal/_cargo_stage_form.html" with position=stage_position total=stage_total %}
 
   <section class="card card--flush" aria-labelledby="cargo-stages">
     <div class="row row--between" style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="cargo-stages">Tracking List</h2>
-      {% if last_stage %}<form method="post" action="{% url 'instructor-cargo-bl-stage' bl.pk %}" onsubmit="return window.confirm('Remove {{ last_stage.name }}?')">{% csrf_token %}<input type="hidden" name="stage" value="{{ last_stage.number }}"><input type="hidden" name="undo" value="1"><button class="btn btn--secondary btn--sm" type="submit">Remove latest stage</button></form>{% endif %}
+      {% if last_stage %}<form method="post" action="{{ stage_url }}" onsubmit="return window.confirm('Remove {{ last_stage.name }}?')">{% csrf_token %}<input type="hidden" name="stage" value="{{ last_stage.number }}"><input type="hidden" name="undo" value="1"><button class="btn btn--secondary btn--sm" type="submit">Remove latest stage</button></form>{% endif %}
     </div>
     <div class="table-wrap"><table class="table">
-      <thead><tr><th scope="col">No.</th><th scope="col">Processing Status</th><th scope="col">Date/Time</th><th scope="col">Location</th></tr></thead>
-      <tbody>{% for row in tracking.rows %}<tr><td>{{ row.number }}</td><td>{{ row.status }}</td><td>{{ row.at|date:"d/m/Y H:i" }}</td><td>{{ row.code }}<br><span class="small c-subtle">{{ row.name }}</span></td></tr>
-        {% empty %}<tr><td colspan="4" class="muted">No stages recorded yet.</td></tr>{% endfor %}</tbody>
+      <thead><tr><th scope="col">No.</th><th scope="col">Processing Status</th><th scope="col">Date/Time</th><th scope="col">Location</th><th scope="col" style="text-align:right">Package / Weight</th></tr></thead>
+      <tbody>{% for row in tracking.rows %}<tr><td>{{ row.number }}</td><td>{{ row.status }}</td><td>{{ row.at|date:"d/m/Y H:i" }}</td><td>{{ row.code }}<br><span class="small c-subtle">{{ row.name }}</span></td><td style="text-align:right">{{ row.package }}<br><span class="small c-subtle">{% if row.weight is not None %}{{ row.weight|floatformat:"2g" }} KG{% endif %}</span></td></tr>
+        {% empty %}<tr><td colspan="5" class="muted">No stages recorded yet.</td></tr>{% endfor %}</tbody>
     </table></div>
   </section>
 
   <details class="card stack" style="gap:16px"{% if form.errors %} open{% endif %}>
     <summary class="h2" style="cursor:pointer">BL details</summary>
     <form class="stack" style="gap:16px;margin-top:16px" method="post">{% csrf_token %}
-      {% include "instructor_portal/_cargo_fields.html" with form=form %}
+      {% include "instructor_portal/_cargo_fields.html" with form=form packing_types=packing_types %}
       <div class="row" style="justify-content:flex-end"><button class="btn btn--primary" type="submit">Save BL</button></div>
     </form>
   </details>
 </main>
 </div>
+<script>
+  // Master BL details only apply to House and Console BLs.
+  document.querySelectorAll("[data-cargo-fields]").forEach((grid) => {
+    const type = grid.querySelector('[name="bl_type"]');
+    if (!type) return;
+    const show = () => grid.querySelectorAll('[data-field^="master_"]').forEach((field) => { field.hidden = type.value === "Master"; });
+    type.addEventListener("change", show);
+    show();
+  });
+</script>
+{% include "instructor_portal/_cargo_lookup.html" %}
 {% endblock %}

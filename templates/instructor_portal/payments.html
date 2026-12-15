@@ -4,6 +4,8 @@
 Payments (2026-12-14): the BOEs of the instructor's students that have tax bills;
 a BOE opens its bills (payments_boe.html). Students pay from the Pay bills popup in the learning menu (core/_pay_bills.html).
 {% endcomment %}
+{# The page shows its own messages; the layout's copy would repeat them. #}
+{% block messages %}{% endblock %}
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">

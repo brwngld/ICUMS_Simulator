@@ -4,6 +4,8 @@
 The Customs desk (2026-12-14): the instructor stands in for the customs
 officers and moves each submitted BOE through its steps.
 {% endcomment %}
+{# The page shows its own messages; the layout's copy would repeat them. #}
+{% block messages %}{% endblock %}
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">

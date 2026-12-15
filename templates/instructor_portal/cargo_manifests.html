@@ -4,6 +4,8 @@
 BL & Manifests (2026-12-15): training manifests and their BLs, which the
 instructor's students find in the simulator's Cargo Tracking.
 {% endcomment %}
+{# The page shows its own messages; the layout's copy would repeat them. #}
+{% block messages %}{% endblock %}
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
@@ -31,4 +33,5 @@ instructor's students find in the simulator's Cargo Tracking.
   </form>
 </main>
 </div>
+{% include "instructor_portal/_cargo_lookup.html" %}
 {% endblock %}

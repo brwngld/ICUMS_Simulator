@@ -1,5 +1,7 @@
 {% extends "core/base_student.html" %}
 {% block title %}BOE {{ declaration.declaration_no }} · Customs desk{% endblock %}{% block workspace_name %}Customs desk{% endblock %}
+{# The page shows its own messages; the layout's copy would repeat them. #}
+{% block messages %}{% endblock %}
 {% block content %}
 <div class="cd cd-page cd-instructor">
 <main class="cd-page-body">
