@@ -29,7 +29,8 @@
   <details class="card stack" style="gap:16px"{% if form.errors %} open{% endif %}>
     <summary class="h2" style="cursor:pointer">BL details</summary>
     <form class="stack" style="gap:16px;margin-top:16px" method="post">{% csrf_token %}
-      {% include "instructor_portal/_cargo_fields.html" with form=form packing_types=packing_types %}
+      {% include "instructor_portal/_cargo_fields.html" with form=form %}
+{% include "instructor_portal/_cargo_units.html" with form=form %}
       <div class="row" style="justify-content:flex-end"><button class="btn btn--primary" type="submit">Save BL</button></div>
     </form>
   </details>

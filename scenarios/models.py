@@ -1598,6 +1598,11 @@ class CargoBl(models.Model):
         IMPORT = "IM", "[IM] IMPORT"
         EXPORT = "EX", "[EX] EXPORT"
 
+    class PackingType(models.TextChoices):
+        CONTAINER = "C", "[C] Container"
+        VEHICLE_IN_CONTAINER = "M", "[M] Vehicle in Container"
+        VEHICLE = "V", "[V] Vehicle"
+
     manifest = models.ForeignKey(CargoManifest, on_delete=models.CASCADE, related_name="bls")
     sequence = models.PositiveSmallIntegerField()
     number = models.CharField("BL number", max_length=40, unique=True)
@@ -1605,7 +1610,12 @@ class CargoBl(models.Model):
     cargo_type = models.CharField(max_length=2, choices=CargoType.choices, default=CargoType.IMPORT)
     packages = models.PositiveIntegerField(default=1)
     package_unit = models.CharField(max_length=8, default="PK")
-    packing_type = models.CharField(max_length=80, blank=True)
+    # Blank only on BLs saved before packing types were fixed (2026-12-15).
+    packing_type = models.CharField(max_length=80, blank=True, choices=PackingType.choices)
+    # Containers: [{"number", "size", "seal"}] for C; [{"number", "vins": [...]}] for M.
+    containers = models.JSONField(default=list, blank=True)
+    # VIN/chassis numbers of a V (Vehicle) BL.
+    vins = models.JSONField(default=list, blank=True)
     gross_weight = models.DecimalField(max_digits=12, decimal_places=2)
     net_weight = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     description = models.TextField("description of goods")
@@ -1630,6 +1640,19 @@ class CargoBl(models.Model):
     @property
     def has_master(self):
         return self.bl_type != self.BlType.MASTER
+
+    @property
+    def container_list(self):
+        return self.containers if self.packing_type in (self.PackingType.CONTAINER, self.PackingType.VEHICLE_IN_CONTAINER) else []
+
+    @property
+    def vehicle_list(self):
+        """Each vehicle's VIN and, in a container, the container's number."""
+        if self.packing_type == self.PackingType.VEHICLE_IN_CONTAINER:
+            return [{"vin": vin, "container": row["number"]} for row in self.containers for vin in row.get("vins", [])]
+        if self.packing_type == self.PackingType.VEHICLE:
+            return [{"vin": vin, "container": ""} for vin in self.vins]
+        return []
 
 
 class CargoManifestEvent(models.Model):

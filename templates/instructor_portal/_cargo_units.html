@@ -1,0 +1,132 @@
+{% load static %}
+{# A BL's containers and VINs, by its packing type: Container (number, size, seal), Vehicle in Container (number and its VINs) or Vehicle (VINs). The script keeps them in the form's hidden JSON fields; the sizes are the BOE's list. #}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+<div class="stack" style="gap:10px" data-cargo-units hidden>
+  <h3 class="h3" data-units-title></h3>
+  <div class="table-wrap"><table class="table"><thead><tr data-units-head></tr></thead><tbody data-units-rows></tbody></table></div>
+  <div><button type="button" class="btn btn--secondary btn--sm" data-units-add></button></div>
+</div>
+<script src="{% static 'js/boe-container-codes.js' %}?v=20261211-1"></script>
+<script>
+  (() => {
+    const sizes = window.boeContainerSizes || [];
+    document.querySelectorAll("[data-cargo-units]:not([data-bound])").forEach((box) => {
+      box.dataset.bound = "1";
+      const form = box.closest("form");
+      const type = form.querySelector('[name="packing_type"]');
+      const containersField = form.querySelector('[name="containers_data"]');
+      const vinsField = form.querySelector('[name="vins_data"]');
+      const parse = (field) => { try { const value = JSON.parse(field.value || "[]"); return Array.isArray(value) ? value : []; } catch (_error) { return []; } };
+      const containers = parse(containersField).filter((row) => row && typeof row === "object");
+      const vins = parse(vinsField).map(String);
+      const head = box.querySelector("[data-units-head]");
+      const rows = box.querySelector("[data-units-rows]");
+      const title = box.querySelector("[data-units-title]");
+      const add = box.querySelector("[data-units-add]");
+
+      const input = (value, label, onInput) => {
+        const field = document.createElement("input");
+        field.className = "input";
+        field.value = value || "";
+        field.setAttribute("aria-label", label);
+        field.addEventListener("input", () => onInput(field.value));
+        return field;
+      };
+      const button = (text, onClick) => {
+        const element = document.createElement("button");
+        element.type = "button";
+        element.className = "btn btn--secondary btn--sm";
+        element.textContent = text;
+        element.addEventListener("click", onClick);
+        return element;
+      };
+      const sizeSelect = (row) => {
+        const select = document.createElement("select");
+        select.className = "select";
+        select.setAttribute("aria-label", "Size");
+        select.append(new Option("-- Select One --", ""));
+        sizes.forEach((size) => select.append(new Option(size, size)));
+        if (row.size && !sizes.includes(row.size)) select.append(new Option(row.size, row.size));
+        select.value = row.size || "";
+        select.addEventListener("change", () => { row.size = select.value; });
+        return select;
+      };
+      const addRow = (cells) => {
+        const tr = document.createElement("tr");
+        cells.forEach((content) => {
+          const td = document.createElement("td");
+          td.append(content);
+          tr.append(td);
+        });
+        rows.append(tr);
+      };
+
+      function draw() {
+        const kind = type.value;
+        box.hidden = !kind;
+        head.replaceChildren();
+        rows.replaceChildren();
+        if (!kind) return;
+        const columns = kind === "V" ? ["No.", "VIN / Chassis No.", ""]
+          : kind === "C" ? ["No.", "Container No.", "Size", "Seal No.", ""] : ["No.", "Container No.", "VIN / Chassis No.", ""];
+        columns.forEach((text) => {
+          const th = document.createElement("th");
+          th.scope = "col";
+          th.textContent = text;
+          head.append(th);
+        });
+        if (kind === "V") {
+          title.textContent = "Vehicles";
+          add.textContent = "Add VIN";
+          if (!vins.length) vins.push("");
+          vins.forEach((vin, index) => addRow([
+            String(index + 1),
+            input(vin, "VIN / Chassis No.", (value) => { vins[index] = value; }),
+            button("Remove", () => { vins.splice(index, 1); draw(); }),
+          ]));
+          return;
+        }
+        title.textContent = "Containers";
+        add.textContent = "Add container";
+        if (!containers.length) containers.push({});
+        containers.forEach((row, index) => {
+          const number = input(row.number, "Container No.", (value) => { row.number = value; });
+          const remove = button("Remove", () => { containers.splice(index, 1); draw(); });
+          if (kind === "C") {
+            addRow([String(index + 1), number, sizeSelect(row), input(row.seal, "Seal No.", (value) => { row.seal = value; }), remove]);
+            return;
+          }
+          // Vehicle in Container: a VIN slot for each vehicle in this container.
+          row.vins = Array.isArray(row.vins) && row.vins.length ? row.vins : [""];
+          const slots = document.createElement("div");
+          slots.className = "stack";
+          slots.style.gap = "6px";
+          row.vins.forEach((vin, slot) => {
+            const line = document.createElement("div");
+            line.style.cssText = "display:flex;gap:6px;align-items:center";
+            const field = input(vin, `VIN ${slot + 1} of container ${index + 1}`, (value) => { row.vins[slot] = value; });
+            field.style.flex = "1";
+            line.append(field);
+            if (row.vins.length > 1) line.append(button("Remove VIN", () => { row.vins.splice(slot, 1); draw(); }));
+            slots.append(line);
+          });
+          const more = document.createElement("div");
+          more.append(button("Add VIN", () => { row.vins.push(""); draw(); }));
+          slots.append(more);
+          addRow([String(index + 1), number, slots, remove]);
+        });
+      }
+
+      add.addEventListener("click", () => {
+        if (type.value === "V") vins.push(""); else containers.push({});
+        draw();
+      });
+      type.addEventListener("change", draw);
+      form.addEventListener("submit", () => {
+        containersField.value = JSON.stringify(containers);
+        vinsField.value = JSON.stringify(vins);
+      });
+      draw();
+    });
+  })();
+</script>

@@ -33,7 +33,7 @@ their stages (BL & Manifests). Containers and vehicles come later.
       <tr><th scope="row" style="{{ label }}">Vessel Name(Flight) / Voyage No.</th><td>{{ bl.manifest.vessel_name }} / {{ bl.manifest.voyage_no }}</td><th scope="row" style="{{ label }}">Estimated Date of Arrival</th><td>{{ bl.manifest.estimated_arrival|date:"d/m/Y" }}</td><th scope="row" style="{{ label }}">Customs Office</th><td>{{ bl.manifest.customs_office }}</td></tr>
       <tr><th scope="row" style="{{ label }}">Nationality of Vessel (Aircraft)</th><td>{{ bl.manifest.vessel_nationality }}</td><th scope="row" style="{{ label }}">Carrier</th><td>{{ bl.manifest.carrier }}</td><th scope="row" style="{{ label }}">Shipping Agent</th><td>{{ bl.manifest.shipping_agent }}</td></tr>
       <tr><th scope="row" style="{{ label }}">Cargo Type</th><td>{{ bl.get_cargo_type_display }}</td><th scope="row" style="{{ label }}">BL(AWB)Type / Rotation No.</th><td>{{ bl.bl_type }}{% if bl.manifest.rotation_no %} / {{ bl.manifest.rotation_no }}{% endif %}</td><th scope="row" style="{{ label }}">Forwarder</th><td>{{ bl.forwarder }}</td></tr>
-      <tr><th scope="row" style="{{ label }}">Port of Loading</th><td>{{ bl.manifest.port_of_loading }}</td><th scope="row" style="{{ label }}">Port of Discharge</th><td>{{ bl.manifest.port_of_discharge }}</td><th scope="row" style="{{ label }}">Packing Type</th><td>{{ bl.packing_type }}</td></tr>
+      <tr><th scope="row" style="{{ label }}">Port of Loading</th><td>{{ bl.manifest.port_of_loading }}</td><th scope="row" style="{{ label }}">Port of Discharge</th><td>{{ bl.manifest.port_of_discharge }}</td><th scope="row" style="{{ label }}">Packing Type</th><td>{{ bl.get_packing_type_display }}</td></tr>
       <tr><th scope="row" style="{{ label }}">Package</th><td style="text-align:right">{{ bl.packages }} {{ bl.package_unit }}</td><th scope="row" style="{{ label }}">Gross Weight</th><td style="text-align:right">{{ bl.gross_weight|floatformat:"2g" }} KG</td><th scope="row" style="{{ label }}">Net Weight</th><td style="text-align:right">{% if bl.net_weight is not None %}{{ bl.net_weight|floatformat:"2g" }} {% endif %}KG</td></tr>
       <tr><th scope="row" style="{{ label }}">Description of Goods</th><td colspan="3">{{ bl.description|linebreaksbr }}</td><th scope="row" style="{{ label }}">Terminal</th><td>{{ bl.terminal_code }}</td></tr>
       <tr><th scope="row" style="{{ label }}">Last Location</th><td>{{ tracking.last_location }}</td><th scope="row" style="{{ label }}">D/O No.</th><td></td><th scope="row" style="{{ label }}">Place of Delivery / Final Destination</th><td>[{{ bl.delivery_code }}] {{ bl.delivery_name }}</td></tr>
@@ -49,8 +49,8 @@ their stages (BL & Manifests). Containers and vehicles come later.
 <section class="card form-section boe-section card--flush" aria-label="Tracking">
   <div class="tabs" role="tablist" aria-label="Cargo lists">
     <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="ct-tracking" id="ct-tab-tracking">Tracking List</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ct-containers" id="ct-tab-containers">Container List (0)</button>
-    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ct-vehicles" id="ct-tab-vehicles">Vehicle List (0)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ct-containers" id="ct-tab-containers">Container List ({{ bl.container_list|length }})</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ct-vehicles" id="ct-tab-vehicles">Vehicle List ({{ bl.vehicle_list|length }})</button>
   </div>
   <div id="ct-tracking" role="tabpanel" aria-labelledby="ct-tab-tracking" class="table-wrap"><table class="table table--grid boe-assess-table" style="min-width:0">
     <thead>
@@ -62,8 +62,16 @@ their stages (BL & Manifests). Containers and vehicles come later.
       <tr><td class="cell-left">{{ row.at|date:"d/m/Y H:i" }}</td><td class="cell-left">{{ row.name }}</td><td style="text-align:right">{% if row.weight is not None %}{{ row.weight|floatformat:"2g" }} KG{% endif %}</td><td class="cell-left">{{ row.carry_date|date:"d/m/Y" }}</td><td></td></tr>
       {% empty %}<tr class="empty-row"><td colspan="6">No Data.</td></tr>{% endfor %}</tbody>
   </table></div>
-  <div id="ct-containers" role="tabpanel" aria-labelledby="ct-tab-containers" class="table-wrap" hidden><table class="table table--grid boe-assess-table"><tbody><tr class="empty-row"><td>No Data.</td></tr></tbody></table></div>
-  <div id="ct-vehicles" role="tabpanel" aria-labelledby="ct-tab-vehicles" class="table-wrap" hidden><table class="table table--grid boe-assess-table"><tbody><tr class="empty-row"><td>No Data.</td></tr></tbody></table></div>
+  <div id="ct-containers" role="tabpanel" aria-labelledby="ct-tab-containers" class="table-wrap" hidden><table class="table table--grid boe-assess-table" style="min-width:0">
+    <thead><tr><th>No.</th><th>Container No.</th><th>Size</th><th>Seal No.</th></tr></thead>
+    <tbody>{% for row in bl.container_list %}<tr><td>{{ forloop.counter }}</td><td class="cell-left">{{ row.number }}</td><td class="cell-left">{{ row.size }}</td><td class="cell-left">{{ row.seal }}</td></tr>
+      {% empty %}<tr class="empty-row"><td colspan="4">No Data.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div id="ct-vehicles" role="tabpanel" aria-labelledby="ct-tab-vehicles" class="table-wrap" hidden><table class="table table--grid boe-assess-table" style="min-width:0">
+    <thead><tr><th>No.</th><th>VIN / Chassis No.</th><th>Container No.</th></tr></thead>
+    <tbody>{% for row in bl.vehicle_list %}<tr><td>{{ forloop.counter }}</td><td class="cell-left">{{ row.vin }}</td><td class="cell-left">{{ row.container }}</td></tr>
+      {% empty %}<tr class="empty-row"><td colspan="3">No Data.</td></tr>{% endfor %}</tbody>
+  </table></div>
 </section>
 <script>
   document.querySelectorAll('[aria-label="Cargo lists"] .tab').forEach((tab, _, tabs) => tab.addEventListener("click", () => {

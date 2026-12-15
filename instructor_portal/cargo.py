@@ -1,5 +1,6 @@
 """BL & Manifests: the training manifests and BLs students find in Cargo Tracking (scenarios/cargo_tracking.py)."""
 
+import json
 from datetime import datetime
 
 from django import forms
@@ -12,7 +13,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from core.admin_dashboard import render_student_page
 from scenarios.cargo_tracking import (
-    MANIFEST_STAGES, PACKING_TYPES, CargoError, add_bl, bl_stages, manifest_number, progress, record_manifest_stage, record_stage,
+    MANIFEST_STAGES, CargoError, add_bl, clean_units, bl_stages, manifest_number, progress, record_manifest_stage, record_stage,
     save_with_number, tracking, undo_manifest_stage, undo_stage,
 )
 from scenarios.country_codes import COUNTRY_CODES
@@ -69,12 +70,16 @@ class ManifestForm(_Form):
 
 
 class BlForm(_Form):
+    # The containers and VINs, kept as JSON by the page's script (_cargo_units.html).
+    containers_data = forms.CharField(widget=forms.HiddenInput, required=False)
+    vins_data = forms.CharField(widget=forms.HiddenInput, required=False)
+
     class Meta:
         model = CargoBl
         fields = ("number", "bl_type", "master_number", "master_packages", "master_gross_weight", "cargo_type", "packages", "package_unit", "packing_type", "gross_weight", "net_weight",
                   "description", "terminal_code", "terminal_name", "delivery_code", "delivery_name", "forwarder")
         # The terminal and the place of delivery come from the Location of Goods list.
-        widgets = {"description": forms.Textarea(attrs={"rows": 3}), "packing_type": forms.TextInput(attrs={"list": "packing-types"}),
+        widgets = {"description": forms.Textarea(attrs={"rows": 3}),
                    "terminal_code": forms.TextInput(attrs={"data-lookup": "location", "data-name-field": "id_terminal_name"}),
                    "delivery_code": forms.TextInput(attrs={"data-lookup": "location", "data-name-field": "id_delivery_name"})}
         labels = {"number": "BL No.", "bl_type": "BL Type", "master_number": "Master BL No.", "master_packages": "Master packages",
@@ -84,6 +89,9 @@ class BlForm(_Form):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["number"].required = False
+        self.fields["packing_type"].required = True
+        self.fields["containers_data"].initial = json.dumps(self.instance.containers)
+        self.fields["vins_data"].initial = json.dumps(self.instance.vins)
         if self.instance.pk:
             self.fields["number"].disabled = True
             # The stages a BL goes through depend on its type.
@@ -105,7 +113,19 @@ class BlForm(_Form):
                     self.add_error(name, "Enter the master BL's figure for a House or Console BL.")
         if data.get("net_weight") is not None and data.get("gross_weight") is not None and data["net_weight"] > data["gross_weight"]:
             self.add_error("net_weight", "The net weight cannot be more than the gross weight.")
+        if data.get("packing_type"):
+            containers, vins, errors = clean_units(data["packing_type"], _json(data.get("containers_data")), _json(data.get("vins_data")))
+            for error in errors:
+                self.add_error(None, error)
+            self.instance.containers, self.instance.vins = containers, vins
         return data
+
+
+def _json(value):
+    try:
+        return json.loads(value or "[]")
+    except ValueError:
+        return []
 
 
 def _manifests(user):
@@ -167,7 +187,7 @@ def cargo_manifest(request, manifest_id):
     next_stage, last_stage = progress(MANIFEST_STAGES, events)
     return render_student_page(request, "instructor_portal/cargo_manifest.html", {
         "country_codes": COUNTRY_CODES,
-        "manifest": manifest, "form": form, "bl_form": bl_form, "bls": bls, "editing": editing, "packing_types": PACKING_TYPES,
+        "manifest": manifest, "form": form, "bl_form": bl_form, "bls": bls, "editing": editing,
         "stage_rows": [(stage, next((event for event in events if event.stage == stage.number), None)) for stage in MANIFEST_STAGES],
         "next_stage": next_stage, "last_stage": last_stage, "stage_total": len(MANIFEST_STAGES), "now": _now(),
         "stage_url": reverse("instructor-cargo-manifest-stage", args=(manifest.pk,)),
@@ -189,7 +209,7 @@ def cargo_bl(request, bl_id):
     next_stage, last_stage = progress(stages, bl.events.all())
     return render_student_page(request, "instructor_portal/cargo_bl.html", {
         "country_codes": COUNTRY_CODES,
-        "bl": bl, "form": form, "tracking": tracking(bl), "packing_types": PACKING_TYPES,
+        "bl": bl, "form": form, "tracking": tracking(bl),
         "next_stage": next_stage, "last_stage": last_stage, "stage_total": len(stages),
         "stage_position": stages.index(next_stage) + 1 if next_stage else None, "now": _now(),
         "stage_url": reverse("instructor-cargo-bl-stage", args=(bl.pk,)),

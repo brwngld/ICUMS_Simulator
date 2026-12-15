@@ -1,6 +1,5 @@
-{# Form fields in a grid, for the BL & Manifests pages. Context: form, and packing_types for the BL form. #}
+{# Form fields in a grid, for the BL & Manifests pages. Context: form. #}
 <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 18px" data-cargo-fields>
-  {% for field in form %}<label class="stack" style="gap:4px{% if field.name == 'description' %};grid-column:1/-1{% endif %}" data-field="{{ field.name }}"><span class="small">{{ field.label }}{% if field.field.required %} <span class="req">*</span>{% endif %}</span>{{ field }}{% if field.help_text %}<span class="small c-subtle">{{ field.help_text }}</span>{% endif %}{% for error in field.errors %}<span class="small c-error">{{ error }}</span>{% endfor %}</label>{% endfor %}
+  {% for field in form.visible_fields %}<label class="stack" style="gap:4px{% if field.name == 'description' %};grid-column:1/-1{% endif %}" data-field="{{ field.name }}"><span class="small">{{ field.label }}{% if field.field.required %} <span class="req">*</span>{% endif %}</span>{{ field }}{% if field.help_text %}<span class="small c-subtle">{{ field.help_text }}</span>{% endif %}{% for error in field.errors %}<span class="small c-error">{{ error }}</span>{% endfor %}</label>{% endfor %}
 </div>
 {% for error in form.non_field_errors %}<p class="form-status is-error">{{ error }}</p>{% endfor %}
-{% if packing_types %}<datalist id="packing-types">{% for kind in packing_types %}<option value="{{ kind }}">{% endfor %}</datalist>{% endif %}

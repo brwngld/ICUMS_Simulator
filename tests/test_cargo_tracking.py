@@ -19,7 +19,8 @@ MANIFEST = {
     "estimated_arrival": "2026-11-01", "carrier": "Training Line", "shipping_agent": "Training Agency",
 }
 BL = {
-    "number": "", "bl_type": "Console", "cargo_type": "IM", "packages": "1", "package_unit": "PK", "packing_type": "[M] Vehicle in Container",
+    "number": "", "bl_type": "Console", "cargo_type": "IM", "packages": "1", "package_unit": "PK", "packing_type": "M",
+    "containers_data": '[{"number": "trnu1234565", "vins": ["trnvin0000000001"]}]', "vins_data": "[]",
     "master_number": "", "master_packages": "3", "master_gross_weight": "4900", "gross_weight": "2300", "net_weight": "", "description": "1 X 40FT CONTAINER STC 1 USED SALOON CAR", "terminal_code": "TRNTERM1",
     "terminal_name": "TRAINING TERMINAL", "delivery_code": "TRNICD01", "delivery_name": "TRAINING ICD", "forwarder": "Training Forwarders",
 }
@@ -165,6 +166,41 @@ def test_students_of_the_instructor_find_the_bl(client, people):
         assert client.get(url, {"bl": bl.number}).context["bl"] is None
     client.logout()
     assert client.get(url, {"bl": bl.number}).status_code == 302
+
+
+def test_packing_type_sets_containers_and_vins(client, people):
+    instructor, student = people[:2]
+    client.force_login(instructor)
+    manifest = _manifest(client)
+    url = reverse("instructor-cargo-manifest", args=(manifest.pk,))
+    errors = lambda data: client.post(url, {**BL, **data}).context["bl_form"].non_field_errors()
+    containers = lambda rows: __import__("json").dumps(rows)
+    # Container: number, size and seal for each container.
+    assert errors({"packing_type": "C", "containers_data": "[]"}) == ["Enter at least one container."]
+    assert errors({"packing_type": "C", "containers_data": containers([{"number": "TRN12", "size": "99ZZ", "seal": ""}])}) == [
+        "Choose the size of container TRN12.", "Enter the seal number of container TRN12.",
+        "Container number TRN12 must be four letters and seven digits, e.g. TRNU1234567."]
+    assert errors({"packing_type": "C", "containers_data": containers([{"number": "TRNU1234565", "size": "40HC", "seal": "S1"}] * 2)}) == [
+        "A container number is entered twice."]
+    bl = _bl(client, manifest, packing_type="C", containers_data=containers(
+        [{"number": " trnu1234565 ", "size": "40HC", "seal": "sl001", "vins": ["X"]}, {"number": "", "size": "", "seal": ""}]))
+    assert (bl.containers, bl.vins, bl.vehicle_list) == ([{"number": "TRNU1234565", "size": "40HC", "seal": "SL001"}], [], [])
+    # Vehicle in Container: each container needs its VINs.
+    assert errors({"packing_type": "M", "containers_data": containers([{"number": "TRNU1234565", "vins": []}])}) == [
+        "Enter at least one VIN for container TRNU1234565."]
+    in_container = _bl(client, manifest)
+    assert in_container.vehicle_list == [{"vin": "TRNVIN0000000001", "container": "TRNU1234565"}]
+    # Vehicle: VINs only; containers are dropped.
+    assert errors({"packing_type": "V", "vins_data": '["", " "]'}) == ["Enter at least one VIN."]
+    assert errors({"packing_type": "V", "vins_data": '["ab"]'}) == ["VIN AB must be 5 to 30 letters and digits."]
+    assert errors({"packing_type": "V", "vins_data": '["TRNVIN01", "trnvin01"]'}) == ["A VIN is entered twice."]
+    vehicle = _bl(client, manifest, packing_type="V", vins_data='["trnvin01", "trnvin02"]')
+    assert (vehicle.containers, vehicle.container_list, [row["vin"] for row in vehicle.vehicle_list]) == ([], [], ["TRNVIN01", "TRNVIN02"])
+    client.force_login(student)
+    page = client.get(reverse("cargo-tracking"), {"bl": bl.number}).content.decode()
+    assert "Container List (1)" in page and "Vehicle List (0)" in page and "SL001" in page and "[C] Container" in page
+    page = client.get(reverse("cargo-tracking"), {"bl": in_container.number}).content.decode()
+    assert "Container List (1)" in page and "Vehicle List (1)" in page and "TRNVIN0000000001" in page
 
 
 def test_instructors_reach_only_their_own_manifests(client, people):

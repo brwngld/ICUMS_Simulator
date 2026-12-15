@@ -37,7 +37,8 @@
 
   <form class="card stack" style="gap:16px" method="post" id="new-bl" aria-labelledby="cargo-new-bl">{% csrf_token %}
     <h2 class="h2" id="cargo-new-bl">Add BL</h2>
-    {% include "instructor_portal/_cargo_fields.html" with form=bl_form packing_types=packing_types %}
+    {% include "instructor_portal/_cargo_fields.html" with form=bl_form %}
+{% include "instructor_portal/_cargo_units.html" with form=bl_form %}
     <div class="row" style="justify-content:flex-end"><button class="btn btn--primary" type="submit">Add BL</button></div>
   </form>
 

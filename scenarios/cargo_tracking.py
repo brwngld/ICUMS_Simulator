@@ -14,8 +14,11 @@ Place of Delivery = Location of Goods, Package = Total Package, and the
 UCR's Regime = Cargo Type.
 """
 
+import functools
+import re
 from dataclasses import dataclass
 
+from django.conf import settings
 from django.db import IntegrityError, transaction
 from django.db.models import Q
 from django.utils import timezone
@@ -54,7 +57,66 @@ STAGES = _numbered(
     ("Gate In Confirm", "delivery", "[11] ICD Transfer Declaration"),
 )
 ARRIVAL_STAGE = 6  # Tally Approved gives the Actual Date of Arrival.
-PACKING_TYPES = ("[C] Container", "[M] Vehicle in Container")
+CONTAINER_NUMBER = re.compile(r"[A-Z]{4}\d{7}")
+VIN = re.compile(r"[A-Z0-9]{5,30}")
+
+
+@functools.cache
+def container_sizes():
+    """The ICUMS container sizes, from the BOE's list (static/js/boe-container-codes.js)."""
+    text = (settings.BASE_DIR / "static" / "js" / "boe-container-codes.js").read_text(encoding="utf-8")
+    match = re.search(r"boeContainerSizes = `([^`]*)`", text)
+    return frozenset(match.group(1).split()) if match else frozenset()
+
+
+def clean_units(packing_type, containers, vins):
+    """Check a BL's containers and VINs for its packing type; returns (containers, vins, errors)."""
+    from .models import CargoBl
+
+    kinds = CargoBl.PackingType
+    errors = []
+    text = lambda value: str(value or "").strip().upper()
+    rows = [row for row in containers if isinstance(row, dict)] if isinstance(containers, list) else []
+    vins = [text(vin) for vin in vins if text(vin)] if isinstance(vins, list) else []
+    clean_rows, seen_vins = [], []
+    if packing_type in (kinds.CONTAINER, kinds.VEHICLE_IN_CONTAINER):
+        vins = []
+        for row in rows:
+            number = text(row.get("number"))
+            row_vins = [text(vin) for vin in row.get("vins") or [] if text(vin)] if isinstance(row.get("vins"), list) else []
+            if packing_type == kinds.CONTAINER:
+                size, seal = text(row.get("size")), text(row.get("seal"))
+                if not (number or size or seal):
+                    continue
+                if size not in container_sizes():
+                    errors.append(f"Choose the size of container {number or len(clean_rows) + 1}.")
+                if not seal:
+                    errors.append(f"Enter the seal number of container {number or len(clean_rows) + 1}.")
+                clean_rows.append({"number": number, "size": size, "seal": seal})
+            else:
+                if not (number or row_vins):
+                    continue
+                if not row_vins:
+                    errors.append(f"Enter at least one VIN for container {number or len(clean_rows) + 1}.")
+                seen_vins += row_vins
+                clean_rows.append({"number": number, "vins": row_vins})
+            if not CONTAINER_NUMBER.fullmatch(number):
+                errors.append(f"Container number {number or '(blank)'} must be four letters and seven digits, e.g. TRNU1234567.")
+        if not clean_rows:
+            errors.append("Enter at least one container.")
+        numbers = [row["number"] for row in clean_rows]
+        if len(set(numbers)) != len(numbers):
+            errors.append("A container number is entered twice.")
+    elif packing_type == kinds.VEHICLE:
+        seen_vins = vins
+        if not vins:
+            errors.append("Enter at least one VIN.")
+    for vin in seen_vins:
+        if not VIN.fullmatch(vin):
+            errors.append(f"VIN {vin} must be 5 to 30 letters and digits.")
+    if len(set(seen_vins)) != len(seen_vins):
+        errors.append("A VIN is entered twice.")
+    return clean_rows, vins, errors
 
 
 class CargoError(Exception):
