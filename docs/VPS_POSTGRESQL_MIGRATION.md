@@ -2,6 +2,26 @@
 
 Run these commands from the ICUMS Simulator project directory on the VPS.
 
+## Before PostgreSQL is set up
+
+`config.settings.vps` uses the SQLite database (`local_data/db.sqlite3`)
+while no `POSTGRES_*` value is in `.env`, so the site can be updated and
+run before PostgreSQL is ready:
+
+```bash
+cp local_data/db.sqlite3 local_data/db.sqlite3.backup   # keep a copy first
+git pull
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python manage.py migrate
+python manage.py collectstatic --noinput
+```
+
+Then restart the service. Once any `POSTGRES_*` value is added, all four
+(`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`) are
+required and the site uses PostgreSQL; follow the steps below to move the
+SQLite data across.
+
 ## 1. Confirm `.env`
 
 The project `.env` file must contain:

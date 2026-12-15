@@ -1,4 +1,4 @@
-"""VPS deployment settings: PostgreSQL, Waitress, external binding.
+"""VPS deployment settings: PostgreSQL (SQLite until it is set up), Waitress, external binding.
 
 Intended for training runs on a single Ubuntu server.
 """
@@ -27,18 +27,26 @@ def required_environment_value(name):
     return value
 
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": required_environment_value("POSTGRES_DB"),
-        "USER": required_environment_value("POSTGRES_USER"),
-        "PASSWORD": required_environment_value("POSTGRES_PASSWORD"),
-        "HOST": required_environment_value("POSTGRES_HOST"),
-        "PORT": os.environ.get("POSTGRES_PORT", "5432"),
-        "CONN_MAX_AGE": 60,
-        "CONN_HEALTH_CHECKS": True,
+POSTGRES_SETTINGS = ("POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD", "POSTGRES_HOST")
+
+# PostgreSQL once it is set up on the server; until then the SQLite database
+# from local.py (local_data/db.sqlite3), so the site runs while it is being set
+# up. Setting any POSTGRES_* value means all are needed: a half-finished .env
+# stops the server instead of quietly carrying on with SQLite.
+# docs/VPS_POSTGRESQL_MIGRATION.md moves the SQLite data across.
+if any(os.environ.get(name) for name in POSTGRES_SETTINGS):
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": required_environment_value("POSTGRES_DB"),
+            "USER": required_environment_value("POSTGRES_USER"),
+            "PASSWORD": required_environment_value("POSTGRES_PASSWORD"),
+            "HOST": required_environment_value("POSTGRES_HOST"),
+            "PORT": os.environ.get("POSTGRES_PORT", "5432"),
+            "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
+        }
     }
-}
 
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if origin.strip()]
 
