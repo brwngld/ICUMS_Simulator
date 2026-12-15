@@ -2,8 +2,10 @@
 {% load static %}
 {% comment %}
 Single Window › Registration › Opt In/Out Request › Create Opt In/Out — approved simulator design.
-opt-in-out.js (MDA → branch, save / submit), opt-in-out-branches.js (GFZA terminal lookup) and
-opt-in-out-gsa-products.js (GSA product groups) address the ids below.
+opt-in-out.js (MDA → branch, importer search, save / submit), opt-in-out-branches.js (customs office
+lookup for MDA Branch before an MDA is chosen) and opt-in-out-gsa-products.js (GSA product groups)
+address the ids below. MDA Branch is a code search until an MDA is chosen, then a dropdown: GSA's
+branches, and for GFZA an empty list until its branches are known (2026-12-15).
 {% endcomment %}
 {% block title %}Create Opt In/Out · ICUMS Simulator{% endblock %}
 {% block sim_wrap_class %}sim-page stack{% endblock %}
@@ -13,8 +15,8 @@ opt-in-out-gsa-products.js (GSA product groups) address the ids below.
   <h2 id="opt-general-h" class="form-title">Opt In/Out General</h2>
   <div class="kv">
     <label class="kv__label" for="opt-mda">MDA&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><select class="select" id="opt-mda" name="mdaCd"><option value="">-- Select One --</option><option value="GFZA">GFZA, Ghana Free Zone Authority</option><option value="GSA">GSA, Ghana Standards Authority</option></select></div>
-    <label class="kv__label" for="opt-branch">MDA Branch&#160;<span class="req">*</span></label><div class="kv__field kv__field--stack"><select class="select" id="opt-branch" disabled><option value="">-- Select MDA first --</option></select><div id="gfza-branch-search" class="lookup lookup--name-first" hidden><input class="input" aria-label="GFZA terminal or company" placeholder="Search terminal/company" readonly><button class="icon-btn" type="button" id="gfza-search-button" aria-label="Search GFZA terminal or company"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
-    <label class="kv__label" for="opt-importer">Importer Code&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="input-search" style="width:100%"><input class="input" id="opt-importer"><button type="button" aria-label="Search importer"><svg class="icon"><use href="#i-search"></use></svg></button></div></div>
+    <label class="kv__label" for="opt-branch-code" id="opt-branch-label">MDA Branch&#160;<span class="req">*</span></label><div class="kv__field kv__field--stack"><div id="branch-lookup" class="lookup"><input class="input" id="opt-branch-code" aria-label="MDA Branch code" autocomplete="off"><button class="icon-btn" type="button" id="branch-search-button" aria-label="Search MDA Branch"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="opt-branch-name" aria-label="MDA Branch name" readonly></div><select class="select" id="opt-branch" hidden><option value="">-- Select One --</option></select></div>
+    <label class="kv__label" for="opt-importer">Importer Code&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="lookup lookup--long"><input class="input" id="opt-importer" autocomplete="off"><button type="button" class="icon-btn" id="opt-importer-search" aria-label="Search importer"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="opt-importer-name" aria-label="Importer name" readonly></div></div>
     <label class="kv__label" for="opt-type">Type Code&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="opt-type"><option value="">-- Select One --</option><option value="IM">Importer</option></select></div>
     <label class="kv__label" for="opt-tel">Importer Tel. No.</label><div class="kv__field kv__field--left"><input class="input" id="opt-tel" type="tel"></div>
     <label class="kv__label" for="opt-fax">Importer Fax No.</label><div class="kv__field"><input class="input" id="opt-fax" type="tel"></div>
@@ -41,8 +43,24 @@ opt-in-out-gsa-products.js (GSA product groups) address the ids below.
   <button class="btn btn--secondary" type="button" id="submit-opt" data-detail-url="{% url 'single-window-opt-in-out-detail' %}"><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button>
 </div>
 {% include 'scenarios/_mda_branch_dialog.html' %}{% include 'scenarios/_gsa_product_dialog.html' %}
+{# Importer Code search: the UCR's training directory lookup (ucr_create.html). #}
+<dialog id="opt-party-dialog" class="dialog" aria-labelledby="opt-party-title">
+  <div class="dialog__card">
+    <div class="dialog__head"><h2 id="opt-party-title" class="form-title">ICUMS training directory</h2><button class="icon-btn" id="opt-party-close" type="button" aria-label="Close importer search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="table-wrap"><table class="table" style="min-width:520px"><thead><tr><th scope="col">Select</th><th scope="col">TIN</th><th scope="col">Description</th><th scope="col">Name</th></tr></thead><tbody id="opt-party-results"></tbody></table></div>
+    <div class="dialog__actions"><button class="btn btn--primary" id="opt-party-choose" type="button">Choose</button></div>
+  </div>
+</dialog>
+<dialog id="opt-lookup-error" class="dialog" aria-labelledby="opt-lookup-error-title" style="width:min(440px, calc(100vw - 24px))">
+  <div class="dialog__card">
+    <div class="dialog__head"><h2 id="opt-lookup-error-title" class="form-title">TIN / NID search</h2><button class="icon-btn" id="opt-error-close" type="button" aria-label="Close error"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <p id="opt-error-message" class="small" style="white-space:pre-line"></p>
+    <div class="dialog__actions"><button class="btn btn--primary" id="opt-error-ok" type="button">OK</button></div>
+  </div>
+</dialog>
+<script>window.optStakeholderLookupUrl = "{% url 'ucr-stakeholder-lookup' %}";</script>
 <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1"></script>
-<script src="{% static 'js/opt-in-out.js' %}?v=20261203-1"></script>
-<script src="{% static 'js/opt-in-out-branches.js' %}?v=20261203-1"></script>
+<script src="{% static 'js/opt-in-out.js' %}?v=20261215-1"></script>
+<script src="{% static 'js/opt-in-out-branches.js' %}?v=20261215-1"></script>
 <script src="{% static 'js/opt-in-out-gsa-products.js' %}?v=20261203-1"></script>
 {% endblock %}

@@ -1,26 +1,82 @@
 const mda = document.querySelector("#opt-mda");
 const branch = document.querySelector("#opt-branch");
-const gfzaSearch = document.querySelector("#gfza-branch-search");
+const branchLookup = document.querySelector("#branch-lookup");
+const branchLabel = document.querySelector("#opt-branch-label");
 const branchMessage = document.querySelector("#branch-message");
+// GSA's branches. GFZA's are not known yet, so its dropdown has only "-- Select One --".
+const mdaBranchOptions = {
+  GSA: [["AFO1", "AFLAO"], ["CUHQ", "CUSTOMS HEADQUARTERS"], ["ELU1", "ELUBO"], ["KIA1", "KIA"], ["KMS1", "KUMASI"], ["TKD1", "TAKORADI"], ["TMA1", "TEMA"]],
+  GFZA: [],
+};
 
+// MDA Branch is a customs office search until an MDA is chosen, then that MDA's dropdown.
 mda.addEventListener("change", () => {
   branchMessage.hidden = true;
-  if (mda.value === "GSA") {
-    gfzaSearch.hidden = true;
-    branch.hidden = false;
-    branch.disabled = false;
-    branch.innerHTML = `<option value="">-- Select One --</option><option value="AFO1">AFLAO</option><option value="CUHQ">CUSTOMS HEADQUARTERS</option><option value="ELU1">ELUBO</option><option value="KIA1">KIA</option><option value="KMS1">KUMASI</option><option value="TKD1">TAKORADI</option><option value="TMA1">TEMA</option>`;
-  } else if (mda.value === "GFZA") {
-    branch.hidden = true;
-    branch.disabled = true;
-    gfzaSearch.hidden = false;
-  } else {
-    gfzaSearch.hidden = true;
-    branch.hidden = false;
-    branch.disabled = true;
-    branch.innerHTML = `<option value="">-- Select MDA first --</option>`;
+  const options = mdaBranchOptions[mda.value];
+  branchLookup.hidden = Boolean(options);
+  branch.hidden = !options;
+  branchLabel.htmlFor = options ? "opt-branch" : "opt-branch-code";
+  branch.replaceChildren(new Option("-- Select One --", ""), ...(options || []).map(([code, name]) => new Option(name, code)));
+});
+
+// Importer Code search, as on the UCR: a TIN of at least 11 characters, looked up in the training directory.
+const partyDialog = document.querySelector("#opt-party-dialog");
+const partyResults = document.querySelector("#opt-party-results");
+const errorDialog = document.querySelector("#opt-lookup-error");
+let partyMatches = [];
+function showLookupError(message) {
+  document.querySelector("#opt-error-message").textContent = message;
+  errorDialog.showModal();
+}
+function chooseImporter() {
+  const record = partyMatches[Number(partyResults.querySelector("input:checked")?.value)];
+  if (!record) return;
+  document.querySelector("#opt-importer").value = record.code;
+  document.querySelector("#opt-importer-name").value = record.name;
+  document.querySelector("#opt-address").value = record.address;
+  partyDialog.close();
+}
+document.querySelector("#opt-importer").addEventListener("input", () => { document.querySelector("#opt-importer-name").value = ""; });
+document.querySelector("#opt-importer-search").addEventListener("click", async () => {
+  const code = document.querySelector("#opt-importer").value.trim().toUpperCase();
+  if (code.length < 11) {
+    showLookupError("The code entered is an invalid code.( input at least 11 characters)");
+    return;
+  }
+  try {
+    const response = await fetch(`${window.optStakeholderLookupUrl}?code=${encodeURIComponent(code)}`, { headers: { Accept: "application/json" } });
+    const data = await response.json();
+    if (!response.ok) { showLookupError(data.error); return; }
+    partyMatches = data.results;
+    partyResults.replaceChildren();
+    partyMatches.forEach((record, index) => {
+      const row = document.createElement("tr");
+      row.className = "is-pickable";
+      const pick = document.createElement("td");
+      const radio = document.createElement("input");
+      radio.type = "radio";
+      radio.name = "opt-party-choice";
+      radio.value = String(index);
+      radio.checked = index === 0;
+      pick.append(radio);
+      row.append(pick);
+      [record.code, record.description, record.name].forEach((value) => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.append(cell);
+      });
+      row.addEventListener("click", () => { radio.checked = true; chooseImporter(); });
+      partyResults.append(row);
+    });
+    partyDialog.showModal();
+  } catch {
+    showLookupError("The training directory could not be reached. Please try again.");
   }
 });
+document.querySelector("#opt-party-choose").addEventListener("click", chooseImporter);
+document.querySelector("#opt-party-close").addEventListener("click", () => partyDialog.close());
+document.querySelector("#opt-error-close").addEventListener("click", () => errorDialog.close());
+document.querySelector("#opt-error-ok").addEventListener("click", () => errorDialog.close());
 
 const productRows = document.querySelector("#product-group-rows");
 let productCount = 0;

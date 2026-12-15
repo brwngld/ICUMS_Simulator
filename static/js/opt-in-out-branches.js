@@ -12,7 +12,8 @@ const mdaBranches = [
 const mdaDialog = document.querySelector("#mda-branch-dialog");
 const mdaList = document.querySelector("#mda-code-list");
 const mdaPagination = document.querySelector("#mda-code-pagination");
-const gfzaBranchInput = document.querySelector("#gfza-branch-search input");
+const branchCodeInput = document.querySelector("#opt-branch-code");
+const branchNameInput = document.querySelector("#opt-branch-name");
 let filteredBranches = mdaBranches;
 let mdaPage = 1;
 
@@ -26,11 +27,24 @@ function renderMdaBranches() {
   window.drawDialogPager(mdaPagination, { total: filteredBranches.length, page: mdaPage, pageCount, onPage: (page) => { mdaPage = page; renderMdaBranches(); } });
 }
 
-document.querySelector("#gfza-search-button").addEventListener("click", () => { filteredBranches = mdaBranches; mdaPage = 1; renderMdaBranches(); mdaDialog.showModal(); });
+document.querySelector("#branch-search-button").addEventListener("click", () => {
+  const code = branchCodeInput.value.trim().toLowerCase();
+  document.querySelector("#mda-code-filter").value = branchCodeInput.value.trim();
+  document.querySelector("#mda-name-filter").value = "";
+  filteredBranches = mdaBranches.filter(([itemCode]) => itemCode.toLowerCase().includes(code));
+  mdaPage = 1; renderMdaBranches(); mdaDialog.showModal();
+});
+// A typed office code fills its name when it exists; anything else clears it.
+branchCodeInput.addEventListener("input", () => { branchNameInput.value = ""; });
+branchCodeInput.addEventListener("change", () => {
+  const code = branchCodeInput.value.trim().toUpperCase();
+  branchCodeInput.value = code;
+  branchNameInput.value = (mdaBranches.find(([itemCode]) => itemCode === code) || [])[1] || "";
+});
 document.querySelector("#filter-mda-codes").addEventListener("click", () => {
   const code = document.querySelector("#mda-code-filter").value.trim().toLowerCase();
   const name = document.querySelector("#mda-name-filter").value.trim().toLowerCase();
   filteredBranches = mdaBranches.filter(([itemCode, itemName]) => itemCode.toLowerCase().includes(code) && itemName.toLowerCase().includes(name));
   mdaPage = 1; renderMdaBranches();
 });
-mdaList.addEventListener("click", (event) => { const row = event.target.closest("tr[data-code]"); if (!row) return; gfzaBranchInput.value = `${row.dataset.code} — ${row.dataset.name}`; mdaDialog.close(); gfzaBranchInput.focus(); });
+mdaList.addEventListener("click", (event) => { const row = event.target.closest("tr[data-code]"); if (!row) return; branchCodeInput.value = row.dataset.code; branchNameInput.value = row.dataset.name; mdaDialog.close(); branchCodeInput.focus(); });
