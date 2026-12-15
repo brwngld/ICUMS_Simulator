@@ -1,0 +1,77 @@
+{% extends "core/base_simulator.html" %}
+{% comment %}
+Cargo Tracking (2026-12-15): a training BL found by its BL number or Cargo
+Reference No. (scenarios/cargo_views.py). Instructors make the BLs and record
+their stages (BL & Manifests). Containers and vehicles come later.
+{% endcomment %}
+{% block title %}Cargo Tracking · ICUMS Simulator{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
+{% block simulator_content %}
+<section class="card form-section boe-section" aria-labelledby="ct-search">
+  <h2 class="form-title boe-section-title" id="ct-search">Cargo Tracking</h2>
+  <form class="row row--wrap" style="gap:16px;align-items:flex-end" method="get">
+    <label class="stack" style="gap:4px;flex:1 1 220px"><span class="small">BL Number</span><input class="input" name="bl" value="{{ bl_no }}" maxlength="40" autocomplete="off"></label>
+    <span class="small muted" style="padding-bottom:10px">or</span>
+    <fieldset class="row" style="gap:6px;border:0;margin:0;padding:0;flex:2 1 320px;align-items:flex-end"><legend class="small" style="margin-bottom:4px">Cargo Reference No.</legend>
+      <label class="stack" style="gap:4px;flex:3 1 0"><span class="small muted">MN</span><input class="input" name="mn" value="{{ manifest_no }}" maxlength="24" autocomplete="off" aria-label="Manifest number"></label>
+      <label class="stack" style="gap:4px;flex:1 1 0"><span class="small muted">MSN</span><input class="input" name="msn" value="{{ sequence }}" maxlength="4" inputmode="numeric" autocomplete="off" aria-label="Master sequence number"></label>
+      <label class="stack" style="gap:4px;flex:1 1 0"><span class="small muted">HSN</span><input class="input" value="000" disabled aria-label="House sequence number"></label>
+    </fieldset>
+    <button class="btn btn--primary" type="submit">Search</button>
+  </form>
+  {% if searched and not bl %}<p class="form-status is-error" role="alert">No cargo was found for this number.</p>{% endif %}
+</section>
+
+{% if bl %}
+<section class="card form-section boe-section" aria-label="Cargo information">
+  <div class="table-wrap"><table class="table table--grid" style="min-width:0;table-layout:fixed">
+    <colgroup><col style="width:16%"><col style="width:17%"><col style="width:16%"><col style="width:18%"><col style="width:15%"><col style="width:18%"></colgroup>
+    <tbody>
+      {% with label="background:var(--surface-2);font-weight:600" %}
+      <tr><th scope="row" style="{{ label }}">Cargo Reference No.</th><td>[S] {{ bl.cargo_reference }}</td><th scope="row" style="{{ label }}">BL(AWB) No.</th><td>{{ bl.number }}</td><th scope="row" style="{{ label }}">Current Status</th><td>{{ tracking.current_status }}</td></tr>
+      <tr><th scope="row" style="{{ label }}">Vessel Name(Flight) / Voyage No.</th><td>{{ bl.manifest.vessel_name }} / {{ bl.manifest.voyage_no }}</td><th scope="row" style="{{ label }}">Estimated Date of Arrival</th><td>{{ bl.manifest.estimated_arrival|date:"d/m/Y" }}</td><th scope="row" style="{{ label }}">Customs Office</th><td>{{ bl.manifest.customs_office }}</td></tr>
+      <tr><th scope="row" style="{{ label }}">Nationality of Vessel (Aircraft)</th><td>{{ bl.manifest.vessel_nationality }}</td><th scope="row" style="{{ label }}">Carrier</th><td>{{ bl.manifest.carrier }}</td><th scope="row" style="{{ label }}">Shipping Agent</th><td>{{ bl.manifest.shipping_agent }}</td></tr>
+      <tr><th scope="row" style="{{ label }}">Cargo Type</th><td>{{ bl.get_cargo_type_display }}</td><th scope="row" style="{{ label }}">BL(AWB)Type / Rotation No.</th><td>{{ bl.bl_type }}{% if bl.manifest.rotation_no %} / {{ bl.manifest.rotation_no }}{% endif %}</td><th scope="row" style="{{ label }}">Forwarder</th><td>{{ bl.forwarder }}</td></tr>
+      <tr><th scope="row" style="{{ label }}">Port of Loading</th><td>{{ bl.manifest.port_of_loading }}</td><th scope="row" style="{{ label }}">Port of Discharge</th><td>{{ bl.manifest.port_of_discharge }}</td><th scope="row" style="{{ label }}">Packing Type</th><td>{{ bl.packing_type }}</td></tr>
+      <tr><th scope="row" style="{{ label }}">Package</th><td style="text-align:right">{{ bl.packages }} {{ bl.package_unit }}</td><th scope="row" style="{{ label }}">Gross Weight</th><td style="text-align:right">{{ bl.gross_weight|floatformat:"2g" }} KG</td><th scope="row" style="{{ label }}">Net Weight</th><td style="text-align:right">{{ bl.net_weight|floatformat:"2g" }} KG</td></tr>
+      <tr><th scope="row" style="{{ label }}">Description of Goods</th><td colspan="3">{{ bl.description|linebreaksbr }}</td><th scope="row" style="{{ label }}">Terminal</th><td>{{ bl.terminal_code }}</td></tr>
+      <tr><th scope="row" style="{{ label }}">Last Location</th><td>{{ tracking.last_location }}</td><th scope="row" style="{{ label }}">D/O No.</th><td></td><th scope="row" style="{{ label }}">Place of Delivery / Final Destination</th><td>[{{ bl.delivery_code }}] {{ bl.delivery_name }}</td></tr>
+      {% endwith %}
+    </tbody>
+  </table></div>
+
+  <div class="table-wrap" style="margin-top:16px"><table class="table table--grid" style="min-width:0;table-layout:fixed">
+    <tbody>{% for label, at in tracking.dates %}{% if forloop.counter0|divisibleby:2 %}<tr>{% endif %}<th scope="row" style="background:var(--surface-2);font-weight:600;width:28%">{{ label }}</th><td style="width:22%">{{ at|date:"d/m/Y H:i:s" }}</td>{% if forloop.counter|divisibleby:2 %}</tr>{% endif %}{% endfor %}</tbody>
+  </table></div>
+</section>
+
+<section class="card form-section boe-section card--flush" aria-label="Tracking">
+  <div class="tabs" role="tablist" aria-label="Cargo lists">
+    <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="ct-tracking" id="ct-tab-tracking">Tracking List</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ct-containers" id="ct-tab-containers">Container List (0)</button>
+    <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="ct-vehicles" id="ct-tab-vehicles">Vehicle List (0)</button>
+  </div>
+  <div id="ct-tracking" role="tabpanel" aria-labelledby="ct-tab-tracking" class="table-wrap"><table class="table table--grid boe-assess-table" style="min-width:0">
+    <thead>
+      <tr><th rowspan="2">No.</th><th>Processing Status</th><th>Location Code</th><th>Processing Package</th><th>Carry In-Out Type</th><th>Reference No.</th></tr>
+      <tr><th>Manufacturing Date</th><th>Location Name</th><th>Processing Weight</th><th>Carry In-Out Date</th><th>Declaration No.</th></tr>
+    </thead>
+    <tbody>{% for row in tracking.rows %}
+      <tr><td rowspan="2">{{ row.number }}</td><td class="cell-left">{{ row.status }}</td><td class="cell-left">{{ row.code }}</td><td style="text-align:right">{{ bl.packages }} {{ bl.package_unit }}</td><td class="cell-left">{{ row.carry_type }}</td><td></td></tr>
+      <tr><td class="cell-left">{{ row.at|date:"d/m/Y H:i" }}</td><td class="cell-left">{{ row.name }}</td><td style="text-align:right">{{ bl.gross_weight|floatformat:"2g" }} KG</td><td class="cell-left">{{ row.carry_date|date:"d/m/Y" }}</td><td></td></tr>
+      {% empty %}<tr class="empty-row"><td colspan="6">No Data.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div id="ct-containers" role="tabpanel" aria-labelledby="ct-tab-containers" class="table-wrap" hidden><table class="table table--grid boe-assess-table"><tbody><tr class="empty-row"><td>No Data.</td></tr></tbody></table></div>
+  <div id="ct-vehicles" role="tabpanel" aria-labelledby="ct-tab-vehicles" class="table-wrap" hidden><table class="table table--grid boe-assess-table"><tbody><tr class="empty-row"><td>No Data.</td></tr></tbody></table></div>
+</section>
+<script>
+  document.querySelectorAll('[aria-label="Cargo lists"] .tab').forEach((tab, _, tabs) => tab.addEventListener("click", () => {
+    tabs.forEach((other) => {
+      other.setAttribute("aria-selected", String(other === tab));
+      document.getElementById(other.getAttribute("aria-controls")).hidden = other !== tab;
+    });
+  }));
+</script>
+{% endif %}
+{% endblock %}

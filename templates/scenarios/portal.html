@@ -241,6 +241,23 @@ the cargo and BOE status search dialogs behind their tiles. All data shown is fi
       form.addEventListener('submit', (event) => { event.preventDefault(); status.hidden = false; status.textContent = message; });
       form.addEventListener('reset', () => { status.hidden = false; status.textContent = 'Search fields reset.'; });
     };
+    // BL numbers and Cargo Reference Nos. open Cargo Tracking; the other searches are not connected yet.
+    const trackingUrl = '{% url "cargo-tracking" %}';
+    const track = (params) => { window.location.href = `${trackingUrl}?${new URLSearchParams(params)}`; };
+    document.getElementById('cargo-search-form').addEventListener('submit', (event) => {
+      const form = event.currentTarget;
+      const type = form.elements.cargo_search_type.value;
+      if (type === 'bl' && form.elements.bl_number.value.trim()) { event.stopImmediatePropagation(); track({ bl: form.elements.bl_number.value.trim() }); }
+      if (type === 'cargo_reference' && form.elements.manifest_number.value.trim()) {
+        event.stopImmediatePropagation();
+        track({ mn: form.elements.manifest_number.value.trim(), msn: form.elements.master_sequence_number.value.trim() });
+      }
+    }, true);
+    document.querySelector('.track-form__box [data-open-cargo-search]').addEventListener('click', (event) => {
+      const reference = document.getElementById('tracking-reference').value.trim();
+      const checked = document.querySelector('.track-form__types input:checked');
+      if (reference && checked && checked.parentElement.textContent.trim() === 'BL No') { event.stopImmediatePropagation(); track({ bl: reference }); }
+    }, true);
     configureDialog({ dialogId: 'cargo-search-dialog', formId: 'cargo-search-form', statusId: 'cargo-search-status', openSelector: '[data-open-cargo-search]', closeSelector: '[data-close-cargo-search]', message: 'Training search only: cargo results are not connected yet.' });
     configureDialog({ dialogId: 'boe-search-dialog', formId: 'boe-search-form', statusId: 'boe-search-status', openSelector: '[data-open-boe-search]', closeSelector: '[data-close-boe-search]', message: 'Training search only: BOE status results are not connected yet.' });
   })();

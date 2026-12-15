@@ -1,0 +1,40 @@
+{% extends "core/base_student.html" %}
+{% block title %}Manifest {{ manifest.number }} · BL & Manifests{% endblock %}{% block workspace_name %}BL & Manifests{% endblock %}
+{% comment %} One training manifest (2026-12-15): its details, its BLs and a new BL. {% endcomment %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'instructor-cargo' %}">← BL &amp; Manifests</a></nav>
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">{{ manifest.vessel_name }} / {{ manifest.voyage_no }}</p><h1 class="h1">Manifest {{ manifest.number }}</h1><p class="muted">Estimated arrival {{ manifest.estimated_arrival|date:"d/m/Y" }} · {{ manifest.port_of_discharge }}</p></div>
+    <a class="btn btn--primary" href="#new-bl">Add BL</a>
+  </header>
+  {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
+
+  <section class="card card--flush" aria-labelledby="cargo-bls">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="cargo-bls">BLs ({{ bls|length }})</h2></div>
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">BL No.</th><th scope="col">Cargo Reference No.</th><th scope="col">Description of Goods</th><th scope="col">Current Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+      <tbody>
+        {% for bl in bls %}<tr><td><strong>{{ bl.number }}</strong><br><span class="small c-subtle">{{ bl.bl_type }}</span></td><td style="white-space:nowrap">{{ bl.cargo_reference }}</td><td>{{ bl.description|truncatechars:70 }}</td><td>{{ bl.status|default:"Not started" }}</td><td style="text-align:right"><a class="cd-card-link" style="font-weight:600" href="{% url 'instructor-cargo-bl' bl.pk %}" aria-label="Open BL {{ bl.number }}">Open</a></td></tr>
+        {% empty %}<tr><td colspan="5" class="muted">No BLs yet.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+
+  <form class="card stack" style="gap:16px" method="post" id="new-bl" aria-labelledby="cargo-new-bl">{% csrf_token %}
+    <h2 class="h2" id="cargo-new-bl">Add BL</h2>
+    {% include "instructor_portal/_cargo_fields.html" with form=bl_form %}
+    <div class="row" style="justify-content:flex-end"><button class="btn btn--primary" type="submit">Add BL</button></div>
+  </form>
+
+  <details class="card stack" style="gap:16px"{% if editing %} open{% endif %}>
+    <summary class="h2" style="cursor:pointer">Manifest details</summary>
+    <form class="stack" style="gap:16px;margin-top:16px" method="post">{% csrf_token %}<input type="hidden" name="form" value="manifest">
+      {% include "instructor_portal/_cargo_fields.html" with form=form %}
+      <div class="row" style="justify-content:flex-end"><button class="btn btn--primary" type="submit">Save manifest</button></div>
+    </form>
+  </details>
+</main>
+</div>
+{% endblock %}

@@ -200,6 +200,7 @@ def _admin_navigation():
                     {"title": "Commercial documents", "link": reverse_lazy("admin:scenarios_commercialdocument_changelist"), "permission": _model_perm("scenarios", "commercialdocument")},
                     {"title": "BOE declarations", "link": reverse_lazy("admin:scenarios_boedeclaration_changelist"), "permission": _model_perm("scenarios", "boedeclaration")},
                     {"title": "Customs desk", "link": reverse_lazy("customs-desk"), "permission": _model_perm("scenarios", "boedeclaration")},
+                    {"title": "BL & Manifests", "link": reverse_lazy("instructor-cargo"), "permission": _model_perm("scenarios", "cargomanifest")},
                     {"title": "Payments", "link": reverse_lazy("instructor-payments"), "permission": _model_perm("scenarios", "boepayment")},
                     {"title": "MDA applications", "link": reverse_lazy("admin:scenarios_mdaapplication_changelist"), "permission": _model_perm("scenarios", "mdaapplication")},
                     {"title": "MDA consignment requests", "link": reverse_lazy("admin:scenarios_mdaconsignmentrequest_changelist"), "permission": _model_perm("scenarios", "mdaconsignmentrequest")},
@@ -431,6 +432,7 @@ def learner_sidebar(request):
             {"title": "Students", "link": reverse("instructor-student-list"), "icon": "user"},
             {"title": "Resit requests", "link": reverse("resit-requests"), "icon": "checksq"},
             {"title": "Customs desk", "link": reverse("customs-desk"), "icon": "shield"},
+            {"title": "BL & Manifests", "link": reverse("instructor-cargo"), "icon": "file"},
             {"title": "Payments", "link": reverse("instructor-payments"), "icon": "receipt"},
             {"title": "Currency rates", "link": reverse("currency-rates"), "icon": "coins"},
             {"title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
@@ -459,6 +461,7 @@ def instructor_sidebar(request):
     resits = reverse("resit-requests")
     customs = reverse("customs-desk")
     payments = reverse("instructor-payments")
+    cargo = reverse("instructor-cargo")
     currency = reverse("currency-rates")
     hybrid = reverse("hybrid-builder")
     library = reverse("hybrid-reference-library-page")
@@ -470,6 +473,8 @@ def instructor_sidebar(request):
         current = "resits"
     elif path.startswith(customs):
         current = "customs"
+    elif path.startswith(cargo):
+        current = "cargo"
     elif path.startswith(payments):
         current = "payments"
     elif path.startswith(currency):
@@ -489,6 +494,8 @@ def instructor_sidebar(request):
         {"key": "resits", "title": "Resit requests", "link": resits, "icon": "checksq"},
         # The customs steps of submitted BOEs (2026-12-14).
         {"key": "customs", "title": "Customs desk", "link": customs, "icon": "shield"},
+        # Training manifests and BLs for Cargo Tracking (2026-12-15).
+        {"key": "cargo", "title": "BL & Manifests", "link": cargo, "icon": "file"},
         {"key": "payments", "title": "Payments", "link": payments, "icon": "receipt"},
         {"key": "currency", "title": "Currency rates", "link": currency, "icon": "coins"},
         {"key": "library", "title": "Reference Library", "link": library, "icon": "book"},
@@ -604,6 +611,18 @@ _BREADCRUMB_BUILDERS = {
         _crumb("Payments", reverse("instructor-payments")),
         _crumb(f"BOE {ctx['declaration'].declaration_no}"),
     ],
+    "instructor-cargo": lambda ctx: [_instructor_crumb(), _crumb("BL & Manifests")],
+    "instructor-cargo-manifest": lambda ctx: [
+        _instructor_crumb(),
+        _crumb("BL & Manifests", reverse("instructor-cargo")),
+        _crumb(f"Manifest {ctx['manifest'].number}"),
+    ],
+    "instructor-cargo-bl": lambda ctx: [
+        _instructor_crumb(),
+        _crumb("BL & Manifests", reverse("instructor-cargo")),
+        _crumb(f"Manifest {ctx['bl'].manifest.number}", reverse("instructor-cargo-manifest", args=(ctx["bl"].manifest_id,))),
+        _crumb(f"BL {ctx['bl'].number}"),
+    ],
     "currency-rates": lambda ctx: [_instructor_crumb(), _crumb("Currency rates")],
     "customs-desk-boe": lambda ctx: [
         _instructor_crumb(),
@@ -675,6 +694,7 @@ def _reference_crumbs(area, area_url, section, title):
 # rather than from a fixed screen.
 _SIMULATOR_PAGE_HEADS = {key.removeprefix("templates/"): value for key, value in {
     "templates/scenarios/cargo_direct_delivery.html": {"title": 'Direct Delivery', "crumbs": [('Cargo', 'simulator-portal'), ('Sea Import', None), ('Discharge', None), ('Direct Delivery', None)]},
+    "templates/scenarios/cargo_tracking.html": {"title": 'Cargo Tracking', "crumbs": [('Cargo', 'simulator-portal'), ('Tracking', None), ('Cargo Tracking', None)]},
     "templates/scenarios/cargo_service_request.html": {"title": 'Service Request', "crumbs": [('Cargo', 'simulator-portal'), ('Sea Import', None), ('Service Request', None)]},
     "templates/scenarios/clearance_workspace.html": {"title": 'Create BOE Declaration', "crumbs": [('Clearance', 'clearance-workspace'), ('Declaration', None), ('Register Declaration', None), ('Create BOE Declaration', None)]},
     "templates/scenarios/consignment_application.html": {"title": 'Search Application', "crumbs": [('Workspace', 'simulator-portal'), ('Application', None), ('Preparation Application', None), ('Consignment Document', None)]},
@@ -878,7 +898,7 @@ def _simulator_navigation(request):
             leaf("Release of Blocking", cargo_ref("release-of-blocking"), "lock_open"),
         ]),
         section("Tracking", [
-            leaf("Cargo Tracking", reverse("simulator-portal"), "search"),
+            leaf("Cargo Tracking", reverse("cargo-tracking"), "search"),
         ]),
     ]
     clearance = [

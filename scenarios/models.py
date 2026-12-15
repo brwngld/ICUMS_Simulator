@@ -1554,3 +1554,86 @@ class BoeStageEvent(models.Model):
             declaration.assessment_rows, declaration.assessment_total, declaration.assessment_figures = compute_boe_assessment(declaration.form_data)
             self.declaration.status = BoeDeclaration.Status.ASSESSED
             self.declaration.save(update_fields=("assessment_rows", "assessment_total", "assessment_figures", "status", "updated_at"))
+
+
+class CargoManifest(models.Model):
+    """A vessel's training manifest, made by an instructor (instructor_portal/cargo.py)."""
+
+    number = models.CharField(max_length=24, unique=True)
+    carrier_code = models.CharField(max_length=3)
+    vessel_name = models.CharField(max_length=120)
+    voyage_no = models.CharField(max_length=40)
+    vessel_nationality = models.CharField("nationality of vessel", max_length=80, blank=True)
+    rotation_no = models.CharField(max_length=40, blank=True)
+    port_of_loading = models.CharField(max_length=120)
+    port_of_discharge = models.CharField(max_length=120)
+    customs_office = models.CharField(max_length=120)
+    estimated_arrival = models.DateField("estimated date of arrival")
+    carrier = models.CharField(max_length=180)
+    shipping_agent = models.CharField(max_length=180, blank=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="cargo_manifests")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+
+    def __str__(self) -> str:
+        return self.number
+
+
+class CargoBl(models.Model):
+    """A BL on a training manifest; students find it in Cargo Tracking (scenarios/cargo_tracking.py)."""
+
+    class BlType(models.TextChoices):
+        MASTER = "Master", "Master"
+        HOUSE = "House", "House"
+        CONSOLE = "Console", "Console"
+
+    class CargoType(models.TextChoices):
+        IMPORT = "IM", "[IM] IMPORT"
+        EXPORT = "EX", "[EX] EXPORT"
+
+    manifest = models.ForeignKey(CargoManifest, on_delete=models.CASCADE, related_name="bls")
+    sequence = models.PositiveSmallIntegerField()
+    number = models.CharField("BL number", max_length=40, unique=True)
+    bl_type = models.CharField("BL type", max_length=8, choices=BlType.choices, default=BlType.MASTER)
+    cargo_type = models.CharField(max_length=2, choices=CargoType.choices, default=CargoType.IMPORT)
+    packages = models.PositiveIntegerField(default=1)
+    package_unit = models.CharField(max_length=8, default="PK")
+    packing_type = models.CharField(max_length=80, blank=True)
+    gross_weight = models.DecimalField(max_digits=12, decimal_places=2)
+    net_weight = models.DecimalField(max_digits=12, decimal_places=2)
+    description = models.TextField("description of goods")
+    terminal_code = models.CharField(max_length=20)
+    terminal_name = models.CharField(max_length=120)
+    delivery_code = models.CharField("place of delivery code", max_length=20)
+    delivery_name = models.CharField("place of delivery name", max_length=120)
+    forwarder = models.CharField(max_length=180, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("manifest", "sequence")
+        constraints = [models.UniqueConstraint(fields=("manifest", "sequence"), name="unique_cargo_bl_sequence")]
+
+    def __str__(self) -> str:
+        return self.number
+
+    @property
+    def cargo_reference(self):
+        return f"{self.manifest.number}-{self.sequence:04d}-000"
+
+
+class CargoTrackingEvent(models.Model):
+    """One stage a BL has reached (scenarios.cargo_tracking.STAGES)."""
+
+    bl = models.ForeignKey(CargoBl, on_delete=models.CASCADE, related_name="events")
+    stage = models.PositiveSmallIntegerField()
+    at = models.DateTimeField()
+    recorded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+
+    class Meta:
+        ordering = ("bl", "stage")
+        constraints = [models.UniqueConstraint(fields=("bl", "stage"), name="unique_cargo_tracking_stage")]
+
+    def __str__(self) -> str:
+        return f"{self.bl}: stage {self.stage}"

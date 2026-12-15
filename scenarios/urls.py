@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.urls import path
 
-from . import desk, views
+from . import cargo_views, desk, views
 
 
 def _creation_transaction(view):
@@ -16,6 +16,7 @@ urlpatterns = [
     path("roadmap/", desk.practical_roadmap, name="practical-roadmap"),
     path("cargo/direct-delivery/", views.cargo_direct_delivery, name="cargo-direct-delivery"),
     path("cargo/service-request/", views.cargo_service_request, name="cargo-service-request"),
+    path("cargo/tracking/", cargo_views.cargo_tracking, name="cargo-tracking"),
     path("cargo/reference/<slug:page_key>/", views.cargo_reference_page, name="cargo-reference-page"),
     path("clearance/", views.clearance_workspace, name="clearance-workspace"),
     path("clearance/cpcs/", views.clearance_cpc_search, name="clearance-cpc-search"),
