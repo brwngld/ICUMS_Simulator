@@ -49,6 +49,7 @@ urlpatterns = [
     path("cargo/", cargo.cargo_manifests, name="instructor-cargo"),
     path("cargo/<int:manifest_id>/", cargo.cargo_manifest, name="instructor-cargo-manifest"),
     path("cargo/<int:manifest_id>/stage/", cargo.cargo_manifest_stage, name="instructor-cargo-manifest-stage"),
+    path("cargo/masters/", cargo.cargo_master_search, name="instructor-cargo-master-search"),
     path("cargo/bls/<int:bl_id>/", cargo.cargo_bl, name="instructor-cargo-bl"),
     path("cargo/bls/<int:bl_id>/stage/", cargo.cargo_bl_stage, name="instructor-cargo-bl-stage"),
     path("payments/", payments.payments, name="instructor-payments"),

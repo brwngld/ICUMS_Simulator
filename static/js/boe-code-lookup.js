@@ -35,6 +35,7 @@
       map: (row) => ({ code: row.code, name: row.description }) },
     area: { title: "Company", company: true, url: () => window.boeAreaSearchUrl },
     location: { title: "Company", company: true, url: () => window.boeLocationSearchUrl },
+    master: { title: "Master BL", description: "", url: () => window.cargoMasterSearchUrl },
   };
 
   function message(text) {
@@ -50,6 +51,13 @@
 
   function choose(item) {
     if (!target) return;
+    if (target.codeOnly) {
+      // Only the code is filled (a master BL number on BL & Manifests).
+      target.codeOnly.value = item.code;
+      target.codeOnly.dispatchEvent(new Event("change", { bubbles: true }));
+      dialog.close();
+      return;
+    }
     if (target.combined) {
       // One box holding "[CODE] Name" (BL & Manifests).
       target.combined.value = `[${item.code}] ${item.name}`;
@@ -119,11 +127,12 @@
     if (!button || button.disabled) return;
     kind = button.dataset.boeLookup;
     const combined = button.dataset.combinedField ? document.getElementById(button.dataset.combinedField) : null;
-    target = combined ? { combined } : {
+    const codeOnly = button.dataset.codeOnlyField ? document.getElementById(button.dataset.codeOnlyField) : null;
+    target = codeOnly ? { codeOnly } : combined ? { combined } : {
       code: document.getElementById(button.dataset.codeField),
       name: document.getElementById(button.dataset.nameField),
     };
-    if (!combined && (!target.code || !target.name)) return;
+    if (!combined && !codeOnly && (!target.code || !target.name)) return;
     const company = Boolean(sources[kind].company);
     title.textContent = sources[kind].title;
     dialog.querySelector("#boe-code-code-head").textContent = company ? "Company Code" : "Code";
@@ -132,7 +141,7 @@
     descHead.hidden = !company && !sources[kind].description;
     dialog.querySelector('label[for="boe-code-filter-code"]').textContent = company ? "Company Code" : "Code";
     dialog.querySelector('label[for="boe-code-filter-name"]').textContent = company ? "Company Name" : "Code Name";
-    codeFilter.value = combined ? (combined.value.match(/^\[([^\]]*)\]/)?.[1] || "") : target.code.value.trim();
+    codeFilter.value = codeOnly ? codeOnly.value.trim() : combined ? (combined.value.match(/^\[([^\]]*)\]/)?.[1] || "") : target.code.value.trim();
     nameFilter.value = "";
     page = 1;
     search();

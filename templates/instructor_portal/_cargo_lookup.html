@@ -15,6 +15,7 @@
   window.boePortSearchUrl = "{% url 'application-port-code-search' %}";
   window.boeOfficeSearchUrl = "{% url 'application-customs-office-search' %}";
   window.boeLocationSearchUrl = "{% url 'customs-area-code-search' 'location' %}";
+  window.cargoMasterSearchUrl = "{% url 'instructor-cargo-master-search' %}";
   document.querySelectorAll("input[data-lookup]").forEach((input) => {
     if (input.disabled || input.readOnly) return;
     const button = document.createElement("button");
@@ -22,7 +23,9 @@
     button.className = "btn btn--secondary btn--sm";
     button.textContent = "Search";
     button.dataset.boeLookup = input.dataset.lookup;
-    if (input.dataset.nameField) {
+    if (input.dataset.lookupFill === "code") {
+      button.dataset.codeOnlyField = input.id;
+    } else if (input.dataset.nameField) {
       button.dataset.codeField = input.id;
       button.dataset.nameField = input.dataset.nameField;
     } else {
@@ -36,4 +39,4 @@
   });
 </script>
 <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
-<script src="{% static 'js/boe-code-lookup.js' %}?v=20261215-1" defer></script>
+<script src="{% static 'js/boe-code-lookup.js' %}?v=20261215-2" defer></script>

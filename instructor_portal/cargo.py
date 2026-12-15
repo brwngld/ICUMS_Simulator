@@ -2,10 +2,14 @@
 
 import json
 from datetime import datetime
+from decimal import Decimal
 
 from django import forms
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
+from django.db.models import Q
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import timezone
@@ -13,7 +17,7 @@ from django.views.decorators.http import require_http_methods, require_POST
 
 from core.admin_dashboard import render_student_page
 from scenarios.cargo_tracking import (
-    MANIFEST_STAGES, CargoError, add_bl, clean_units, bl_stages, manifest_number, progress, record_manifest_stage, record_stage,
+    MANIFEST_STAGES, CargoError, add_bl, clean_units, house_problems, master_problems, update_bl, bl_stages, manifest_number, progress, record_manifest_stage, record_stage,
     save_with_number, tracking, undo_manifest_stage, undo_stage,
 )
 from scenarios.country_codes import COUNTRY_CODES
@@ -73,52 +77,92 @@ class BlForm(_Form):
     # The containers and VINs, kept as JSON by the page's script (_cargo_units.html).
     containers_data = forms.CharField(widget=forms.HiddenInput, required=False)
     vins_data = forms.CharField(widget=forms.HiddenInput, required=False)
+    # A house or console BL picks a master BL already in the system.
+    master_number = forms.CharField(label="Master BL No.", required=False, max_length=40,
+                                    help_text="House and Console BLs only.",
+                                    widget=forms.TextInput(attrs={"data-lookup": "master", "data-lookup-fill": "code", "autocomplete": "off"}))
 
     class Meta:
         model = CargoBl
-        fields = ("number", "bl_type", "master_number", "master_packages", "master_gross_weight", "cargo_type", "packages", "package_unit", "packing_type", "gross_weight", "net_weight",
-                  "description", "terminal_code", "terminal_name", "delivery_code", "delivery_name", "forwarder")
+        fields = ("number", "bl_type", "master_number", "cargo_type", "packages", "package_unit", "packing_type", "gross_weight", "net_weight",
+                  "description", "shipper_name", "shipper_address", "importer_name", "importer_address",
+                  "terminal_code", "terminal_name", "delivery_code", "delivery_name", "forwarder")
         # The terminal and the place of delivery come from the Location of Goods list.
         widgets = {"description": forms.Textarea(attrs={"rows": 3}),
+                   "shipper_address": forms.Textarea(attrs={"rows": 2}), "importer_address": forms.Textarea(attrs={"rows": 2}),
                    "terminal_code": forms.TextInput(attrs={"data-lookup": "location", "data-name-field": "id_terminal_name"}),
                    "delivery_code": forms.TextInput(attrs={"data-lookup": "location", "data-name-field": "id_delivery_name"})}
-        labels = {"number": "BL No.", "bl_type": "BL Type", "master_number": "Master BL No.", "master_packages": "Master packages",
-                  "master_gross_weight": "Master gross weight (KG)", "gross_weight": "Gross weight (KG)", "net_weight": "Net weight (KG)"}
-        help_texts = {"number": GENERATED, "master_number": "House and Console BLs only. " + GENERATED}
+        labels = {"number": "BL No.", "bl_type": "BL Type", "gross_weight": "Gross weight (KG)", "net_weight": "Net weight (KG)"}
+        help_texts = {"number": GENERATED}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["number"].required = False
-        self.fields["packing_type"].required = True
+        # A house BL takes its master's packing type, so it is checked in clean().
+        self.fields["packing_type"].required = False
+        for name in ("shipper_name", "shipper_address", "importer_name", "importer_address"):
+            self.fields[name].required = True
+        self.fields["master_number"].initial = self.instance.master_number
         self.fields["containers_data"].initial = json.dumps(self.instance.containers)
         self.fields["vins_data"].initial = json.dumps(self.instance.vins)
         if self.instance.pk:
             self.fields["number"].disabled = True
-            # The stages a BL goes through depend on its type.
-            self.fields["bl_type"].disabled = self.instance.events.exists()
+            # The stages a BL goes through depend on its type, and its house BLs need it to stay a master.
+            self.fields["bl_type"].disabled = self.instance.events.exists() or self.instance.houses.exists()
 
     def clean_number(self):
         return self.cleaned_data["number"].strip().upper()
 
-    def clean_master_number(self):
-        return self.cleaned_data["master_number"].strip().upper()
-
     def clean(self):
         data = super().clean()
-        if data.get("bl_type") == CargoBl.BlType.MASTER:
-            data["master_number"], data["master_packages"], data["master_gross_weight"] = "", None, None
-        else:
-            for name in ("master_packages", "master_gross_weight"):
-                if data.get(name) is None and name not in self.errors:
-                    self.add_error(name, "Enter the master BL's figure for a House or Console BL.")
+        master = None
+        if data.get("bl_type") in (CargoBl.BlType.HOUSE, CargoBl.BlType.CONSOLE):
+            number = (data.get("master_number") or "").strip().upper()
+            master = CargoBl.objects.filter(number=number, bl_type=CargoBl.BlType.MASTER).first() if number else None
+            if not number:
+                self.add_error("master_number", "Choose the master BL of a House or Console BL.")
+            elif not master or master.pk == self.instance.pk:
+                self.add_error("master_number", "No master BL has this number.")
+            elif not master.packing_type:
+                self.add_error("master_number", f"Master BL {master.number} has no packing type yet.")
+                master = None
+            else:
+                data["packing_type"] = master.packing_type
+        elif data.get("bl_type") and not data.get("packing_type") and "packing_type" not in self.errors:
+            self.add_error("packing_type", "This field is required.")
+        self.instance.master = master
         if data.get("net_weight") is not None and data.get("gross_weight") is not None and data["net_weight"] > data["gross_weight"]:
             self.add_error("net_weight", "The net weight cannot be more than the gross weight.")
         if data.get("packing_type"):
-            containers, vins, errors = clean_units(data["packing_type"], _json(data.get("containers_data")), _json(data.get("vins_data")))
+            rows = _json(data.get("containers_data"))
+            if master:
+                # A house BL's containers carry their master's sizes and seals.
+                on_master = {row["number"]: row for row in master.container_list}
+                missing = []
+                for row in rows:
+                    number = str(row.get("number") or "").strip().upper() if isinstance(row, dict) else ""
+                    if number in on_master:
+                        row.update({key: on_master[number][key] for key in ("size", "seal") if key in on_master[number]})
+                    elif number:
+                        missing.append(f"Container {number} is not on master BL {master.number}.")
+                if missing:
+                    for error in missing:
+                        self.add_error(None, error)
+                    return data
+            containers, vins, errors = clean_units(data["packing_type"], rows, _json(data.get("vins_data")))
             for error in errors:
                 self.add_error(None, error)
             self.instance.containers, self.instance.vins = containers, vins
         return data
+
+    def _post_clean(self):
+        super()._post_clean()
+        # With the instance filled in, check it against its master or its house BLs.
+        if self.errors:
+            return
+        bl = self.instance
+        for error in house_problems(bl) if bl.has_master else master_problems(bl):
+            self.add_error(None, error)
 
 
 def _json(value):
@@ -138,9 +182,14 @@ def _manifests(user):
 def _saved(request, form, instance, make_number, label):
     """Save a form whose number may be generated; a clash is shown on the number field."""
     try:
-        save_with_number(instance, "number", make_number) if make_number else add_bl(instance)
+        if make_number:
+            save_with_number(instance, "number", make_number)
+        elif instance.pk:
+            update_bl(instance)
+        else:
+            add_bl(instance)
     except CargoError as error:
-        form.add_error("number", str(error))
+        form.add_error(error.field, str(error))
         return False
     messages.success(request, f"{label} {instance.number} was saved.")
     return True
@@ -201,9 +250,7 @@ def cargo_bl(request, bl_id):
     _require_instructor(request.user)
     bl = get_object_or_404(CargoBl.objects.filter(manifest__in=_manifests(request.user)).select_related("manifest"), pk=bl_id)
     form = BlForm(request.POST or None, instance=bl)
-    if request.method == "POST" and form.is_valid():
-        form.save()
-        messages.success(request, f"BL {bl.number} was saved.")
+    if request.method == "POST" and form.is_valid() and _saved(request, form, form.instance, None, "BL"):
         return redirect("instructor-cargo-bl", bl.pk)
     stages = bl_stages(bl)
     next_stage, last_stage = progress(stages, bl.events.all())
@@ -214,6 +261,37 @@ def cargo_bl(request, bl_id):
         "stage_position": stages.index(next_stage) + 1 if next_stage else None, "now": _now(),
         "stage_url": reverse("instructor-cargo-bl-stage", args=(bl.pk,)),
     })
+
+
+@login_required
+@require_http_methods(["GET"])
+def cargo_master_search(request):
+    """Master BLs in the system for a house BL's Search button, with what the BL form fills in from them."""
+    _require_instructor(request.user)
+    code = request.GET.get("code", "").strip().upper()[:40]
+    name = request.GET.get("name", "").strip()[:120]
+    rows = CargoBl.objects.filter(bl_type=CargoBl.BlType.MASTER).select_related("manifest").prefetch_related("houses").order_by("-created_at")
+    if request.GET.get("exact"):
+        rows = rows.filter(number=code)
+    elif code:
+        rows = rows.filter(number__icontains=code)
+    if name:
+        rows = rows.filter(Q(manifest__number__icontains=name) | Q(manifest__vessel_name__icontains=name))
+    exclude = request.GET.get("exclude", "")
+    page = Paginator(rows, 10).get_page(request.GET.get("page", 1))
+    results = []
+    for master in page.object_list:
+        others = [house for house in master.houses.all() if str(house.pk) != exclude]
+        results.append({
+            "code": master.number, "name": f"{master.manifest.number} · {master.manifest.vessel_name}",
+            "packing_type": master.packing_type, "packing_label": master.get_packing_type_display(),
+            "packages": master.packages, "package_unit": master.package_unit, "gross_weight": str(master.gross_weight),
+            "used_packages": sum(house.packages for house in others), "used_weight": str(sum((house.gross_weight for house in others), Decimal(0))),
+            "containers": master.container_list, "vins": master.vins if master.packing_type == CargoBl.PackingType.VEHICLE else [],
+            "cargo_type": master.cargo_type, "shipper_name": master.shipper_name, "shipper_address": master.shipper_address,
+            "terminal_code": master.terminal_code, "terminal_name": master.terminal_name,
+        })
+    return JsonResponse({"results": results, "total": page.paginator.count, "page": page.number, "page_count": page.paginator.num_pages})
 
 
 def _now():

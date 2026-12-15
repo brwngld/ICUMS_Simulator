@@ -1589,10 +1589,10 @@ class CargoBl(models.Model):
         HOUSE = "House", "House"
         CONSOLE = "Console", "Console"
 
-    # A house BL follows its master BL, which the shipping line submits first.
-    master_number = models.CharField("master BL number", max_length=40, blank=True)
-    master_packages = models.PositiveIntegerField(null=True, blank=True)
-    master_gross_weight = models.DecimalField("master gross weight", max_digits=12, decimal_places=2, null=True, blank=True)
+    # A house (or console) BL follows its master BL, which the shipping line submits first;
+    # its packages, weight and containers come out of the master's.
+    master = models.ForeignKey("self", null=True, blank=True, on_delete=models.PROTECT, related_name="houses",
+                               limit_choices_to={"bl_type": "Master"})
 
     class CargoType(models.TextChoices):
         IMPORT = "IM", "[IM] IMPORT"
@@ -1612,7 +1612,7 @@ class CargoBl(models.Model):
     package_unit = models.CharField(max_length=8, default="PK")
     # Blank only on BLs saved before packing types were fixed (2026-12-15).
     packing_type = models.CharField(max_length=80, blank=True, choices=PackingType.choices)
-    # Containers: [{"number", "size", "seal"}] for C; [{"number", "vins": [...]}] for M.
+    # Containers: [{"number", "size", "seal"}] for C; [{"number", "seal", "vins": [...]}] for M.
     containers = models.JSONField(default=list, blank=True)
     # VIN/chassis numbers of a V (Vehicle) BL.
     vins = models.JSONField(default=list, blank=True)
@@ -1624,6 +1624,11 @@ class CargoBl(models.Model):
     delivery_code = models.CharField("place of delivery code", max_length=20)
     delivery_name = models.CharField("place of delivery name", max_length=120)
     forwarder = models.CharField(max_length=180, blank=True)
+    # Blank only on BLs saved before they were asked for (2026-12-15).
+    shipper_name = models.CharField(max_length=180, blank=True)
+    shipper_address = models.TextField(blank=True)
+    importer_name = models.CharField(max_length=180, blank=True)
+    importer_address = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -1640,6 +1645,10 @@ class CargoBl(models.Model):
     @property
     def has_master(self):
         return self.bl_type != self.BlType.MASTER
+
+    @property
+    def master_number(self):
+        return self.master.number if self.master_id else ""
 
     @property
     def container_list(self):

@@ -17,6 +17,7 @@ UCR's Regime = Cargo Type.
 import functools
 import re
 from dataclasses import dataclass
+from decimal import Decimal
 
 from django.conf import settings
 from django.db import IntegrityError, transaction
@@ -94,12 +95,15 @@ def clean_units(packing_type, containers, vins):
                     errors.append(f"Enter the seal number of container {number or len(clean_rows) + 1}.")
                 clean_rows.append({"number": number, "size": size, "seal": seal})
             else:
-                if not (number or row_vins):
+                seal = text(row.get("seal"))
+                if not (number or seal or row_vins):
                     continue
+                if not seal:
+                    errors.append(f"Enter the seal number of container {number or len(clean_rows) + 1}.")
                 if not row_vins:
                     errors.append(f"Enter at least one VIN for container {number or len(clean_rows) + 1}.")
                 seen_vins += row_vins
-                clean_rows.append({"number": number, "vins": row_vins})
+                clean_rows.append({"number": number, "seal": seal, "vins": row_vins})
             if not CONTAINER_NUMBER.fullmatch(number):
                 errors.append(f"Container number {number or '(blank)'} must be four letters and seven digits, e.g. TRNU1234567.")
         if not clean_rows:
@@ -120,12 +124,118 @@ def clean_units(packing_type, containers, vins):
 
 
 class CargoError(Exception):
-    """The change cannot be made; the message is shown to the instructor."""
+    """The change cannot be made; the message is shown to the instructor (on ``field``, or the form)."""
+
+    def __init__(self, message, field=None):
+        super().__init__(message)
+        self.field = field
 
 
 def bl_stages(bl):
-    """The stages this BL goes through: a master BL skips the house stages."""
-    return [stage for stage in STAGES if bl.has_master or not stage.house]
+    """The stages this BL records itself: a master BL its master stages, a house BL its house stages
+    (it shows its master's), and both the terminal and delivery stages."""
+    return [stage for stage in STAGES if not (stage.house if not bl.has_master else stage.master)]
+
+
+def _figures(rows):
+    return sum(row.packages for row in rows), sum((row.gross_weight for row in rows), Decimal(0))
+
+
+def _kg(value):
+    return f"{value:,.2f} KG"
+
+
+def house_problems(bl):
+    """What stops a house BL fitting its master: packages and weight beyond what is left, containers
+    or VINs not on the master, or VINs already on another house BL. Copies the master's sizes and seals."""
+    master = bl.master
+    others = list(master.houses.exclude(pk=bl.pk)) if bl.pk else list(master.houses.all())
+    packages, weight = _figures(others)
+    errors = []
+    if packages + (bl.packages or 0) > master.packages:
+        errors.append(f"Master BL {master.number} has {master.packages} {master.package_unit}; its other house BLs have "
+                      f"{packages}, so this one can have at most {master.packages - packages}.")
+    if bl.gross_weight is not None and weight + bl.gross_weight > master.gross_weight:
+        errors.append(f"Master BL {master.number} weighs {_kg(master.gross_weight)}; its other house BLs weigh "
+                      f"{_kg(weight)}, so this one can weigh at most {_kg(master.gross_weight - weight)}.")
+    on_master = {row["number"]: row for row in master.container_list}
+    for row in bl.containers:
+        source = on_master.get(row["number"])
+        if not source:
+            errors.append(f"Container {row['number']} is not on master BL {master.number}.")
+            continue
+        row["seal"] = source.get("seal", "")
+        if "size" in row:
+            row["size"] = source.get("size", "")
+        for vin in row.get("vins", []):
+            if vin not in source.get("vins", []):
+                errors.append(f"VIN {vin} is not in container {row['number']} on master BL {master.number}.")
+    if bl.packing_type == master.PackingType.VEHICLE:
+        errors += [f"VIN {vin} is not on master BL {master.number}." for vin in bl.vins if vin not in master.vins]
+    taken = {row["vin"]: other.number for other in others for row in other.vehicle_list}
+    errors += [f"VIN {row['vin']} is already on house BL {taken[row['vin']]}." for row in bl.vehicle_list if row["vin"] in taken]
+    return errors
+
+
+def master_problems(bl):
+    """What a change to a master BL would break for the house BLs under it."""
+    houses = list(bl.houses.all()) if bl.pk else []
+    if not houses:
+        return []
+    errors = []
+    if bl.bl_type != bl.BlType.MASTER:
+        errors.append("This BL has house BLs, so it stays a Master BL.")
+    if any(house.packing_type != bl.packing_type for house in houses):
+        # Its containers and VINs would not match either; this says why.
+        return errors + ["Its house BLs use its packing type, so it cannot change."]
+    packages, weight = _figures(houses)
+    if bl.packages < packages:
+        errors.append(f"Its house BLs have {packages} {bl.package_unit} together, so it needs at least that many.")
+    if bl.gross_weight is not None and bl.gross_weight < weight:
+        errors.append(f"Its house BLs weigh {_kg(weight)} together, so it must weigh at least that.")
+    on_master = {row["number"]: row for row in bl.container_list}
+    vins = {row["vin"] for row in bl.vehicle_list}
+    for house in houses:
+        errors += [f"Container {row['number']} is on house BL {house.number}." for row in house.container_list if row["number"] not in on_master]
+        errors += [f"VIN {row['vin']} is on house BL {house.number}." for row in house.vehicle_list if row["vin"] not in vins]
+    return errors
+
+
+def _check(bl):
+    """Check a BL against its master, or its house BLs, with the master locked."""
+    from .models import CargoBl
+
+    if bl.has_master:
+        bl.master = CargoBl.objects.select_for_update().get(pk=bl.master_id)
+        problems = house_problems(bl)
+    else:
+        bl.master = None
+        problems = master_problems(bl)
+    if problems:
+        raise CargoError(problems[0])
+
+
+def _copy_to_houses(bl):
+    """House BLs show their master's container sizes and seals."""
+    if bl.has_master or not bl.pk:
+        return
+    for house in bl.houses.all():
+        before = [dict(row) for row in house.containers]
+        house_problems(house)
+        if house.containers != before:
+            house.save(update_fields=["containers"])
+
+
+def update_bl(bl):
+    """Save an edited BL after checking it against its master or house BLs."""
+    from .models import CargoBl
+
+    with transaction.atomic():
+        CargoBl.objects.select_for_update().get(pk=bl.pk)
+        _check(bl)
+        bl.save()
+        _copy_to_houses(bl)
+    return bl
 
 
 def next_number(prefix, taken, width):
@@ -147,8 +257,8 @@ def save_with_number(instance, field, make_number):
             return instance
         except IntegrityError:
             if typed:
-                raise CargoError("This number is already used.")
-    raise CargoError("No free number was found. Try again.")
+                raise CargoError("This number is already used.", "number")
+    raise CargoError("No free number was found. Try again.", "number")
 
 
 def manifest_number(manifest):
@@ -163,8 +273,7 @@ def bl_number(manifest, also=()):
     from .models import CargoBl
 
     prefix = f"{manifest.carrier_code}U{timezone.localdate():%y}"
-    taken = CargoBl.objects.filter(Q(number__startswith=prefix) | Q(master_number__startswith=prefix))
-    return next_number(prefix, [*taken.values_list("number", flat=True), *taken.values_list("master_number", flat=True), *also], 6)
+    return next_number(prefix, [*CargoBl.objects.filter(number__startswith=prefix).values_list("number", flat=True), *also], 6)
 
 
 def add_bl(bl):
@@ -174,9 +283,8 @@ def add_bl(bl):
     with transaction.atomic():
         type(bl.manifest).objects.select_for_update().get(pk=bl.manifest_id)
         bl.sequence = (CargoBl.objects.filter(manifest_id=bl.manifest_id).order_by("-sequence").values_list("sequence", flat=True).first() or 0) + 1
-        if bl.has_master and not bl.master_number:
-            bl.master_number = bl_number(bl.manifest)
-        return save_with_number(bl, "number", lambda: bl_number(bl.manifest, [bl.master_number]))
+        _check(bl)
+        return save_with_number(bl, "number", lambda: bl_number(bl.manifest))
 
 
 def _record(owner, stages, user, number, at, event_model, owner_field):
@@ -205,14 +313,27 @@ def record_stage(bl_id, user, number, at=None):
 
     with transaction.atomic():
         bl = CargoBl.objects.select_for_update().get(pk=bl_id)
+        first_house = next(stage.number for stage in STAGES if stage.house)
+        if bl.has_master and number == first_house:
+            # A house BL is submitted after its master BL.
+            if not bl.master_id:
+                raise CargoError("Choose this BL's master BL first.")
+            submitted = bl.master.events.filter(stage=STAGES[0].number).first()
+            if not submitted:
+                raise CargoError(f"Record {STAGES[0].name} on master BL {bl.master.number} first.")
+            if (at or timezone.now()) < submitted.at:
+                raise CargoError("A house BL cannot be submitted before its master BL.")
         return _record(bl, bl_stages(bl), user, number, at, CargoTrackingEvent, "bl")
 
 
 def undo_stage(bl_id, number):
-    from .models import CargoBl
+    from .models import CargoBl, CargoTrackingEvent
 
     with transaction.atomic():
-        _undo(CargoBl.objects.select_for_update().get(pk=bl_id), number)
+        bl = CargoBl.objects.select_for_update().get(pk=bl_id)
+        if number == STAGES[0].number and CargoTrackingEvent.objects.filter(bl__master=bl).exists():
+            raise CargoError("Its house BLs are already submitted, so this stage stays.")
+        _undo(bl, number)
 
 
 def record_manifest_stage(manifest_id, user, number, at=None):
@@ -258,16 +379,19 @@ def tracking(bl):
     """What the Cargo Tracking page shows for a BL."""
     place = {"": ("", ""), "terminal": (bl.terminal_code, bl.terminal_name), "delivery": (bl.delivery_code, bl.delivery_name)}
     own = (f"{bl.packages} {bl.package_unit}", bl.gross_weight)
-    master = (f"{bl.master_packages} {bl.package_unit}" if bl.master_packages is not None else "", bl.master_gross_weight) if bl.has_master else own
+    # A house BL shows its master's stages, with the master's packages and weight.
+    events = [(event, own) for event in bl.events.all()]
+    if bl.has_master and bl.master_id:
+        master = (f"{bl.master.packages} {bl.master.package_unit}", bl.master.gross_weight)
+        events += [(event, master) for event in bl.master.events.all() if stage_by_number(STAGES, event.stage).master]
     rows = []
-    for event in bl.events.all():
+    for event, (package, weight) in sorted(events, key=lambda pair: pair[0].stage):
         stage = stage_by_number(STAGES, event.stage)
         code, name = place[stage.place]
-        package, weight = master if stage.master else own
-        rows.append({"status": stage.name, "at": event.at, "code": code, "name": name, "package": package, "weight": weight,
-                     "carry_type": stage.carry_type, "carry_date": event.at if stage.carry_type else None})
+        rows.append({"stage": stage.number, "status": stage.name, "at": event.at, "code": code, "name": name, "package": package,
+                     "weight": weight, "carry_type": stage.carry_type, "carry_date": event.at if stage.carry_type else None})
     manifest_dates = {event.stage: event.at for event in bl.manifest.events.all()}
-    arrival = next((row["at"] for row, event in zip(rows, bl.events.all()) if event.stage == ARRIVAL_STAGE), None)
+    arrival = next((row["at"] for row in rows if row["stage"] == ARRIVAL_STAGE), None)
     latest = rows[-1] if rows else None
     return {
         "rows": [{"number": number, **row} for number, row in enumerate(rows, start=1)][::-1],
