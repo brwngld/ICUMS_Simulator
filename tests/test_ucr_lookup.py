@@ -724,8 +724,9 @@ def test_consignment_application_lifecycle(client):
     mda_options = client.get(reverse("application-mda-options"))
     assert mda_options.status_code == 200
     fda_option = next(item for item in mda_options.json()["results"] if item["code"] == "FDA")
-    assert fda_option["applications"][0]["name"] == "Import Permit"
-    assert [process["code"] for process in fda_option["applications"][0]["processes"]] == ["NEW", "REN"]
+    # The FDA's own applications (FD01-FD16, migration 0079) are listed too.
+    import_permit = next(item for item in fda_option["applications"] if item["name"] == "Import Permit")
+    assert [process["code"] for process in import_permit["processes"]] == ["NEW", "REN"]
     assert b'<option value="C">Container</option>' in page.content
     assert b'<option value="V">Vehicle</option>' in page.content
     assert b'<option value="B">Bulk</option>' in page.content
