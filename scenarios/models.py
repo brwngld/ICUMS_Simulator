@@ -1202,6 +1202,8 @@ class MdaConsignmentRequest(models.Model):
     process = models.ForeignKey(MdaProcess, on_delete=models.PROTECT, related_name="consignment_requests")
     consignment_type = models.CharField(max_length=2, choices=ConsignmentType.choices)
     master_no = models.CharField(max_length=30, blank=True)
+    # The customs collection the request is for; asked only for CUST, GRA Customs Division (scenarios.views.MDA_LOCATIONS).
+    location = models.CharField(max_length=8, blank=True)
     application_no = models.CharField(max_length=25, unique=True, editable=False)
     sequence_month = models.CharField(max_length=6, blank=True, null=True, editable=False)
     monthly_sequence = models.PositiveIntegerField(blank=True, null=True, editable=False)

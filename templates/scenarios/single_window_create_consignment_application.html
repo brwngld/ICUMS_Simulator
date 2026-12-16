@@ -14,6 +14,8 @@
     <label class="kv__label" for="consignment-mdas">MDA&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="consignment-mdas" required><option value="">-- Select One --</option></select></div>
     <label class="kv__label" for="consignment-applications">Application&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><select class="select" id="consignment-applications" required><option value="">-- Select One --</option></select></div>
     <label class="kv__label" for="consignment-processes">Process&#160;<span class="req">*</span></label><div class="kv__field"><select class="select" id="consignment-processes" required><option value="">-- Select One --</option></select></div>
+    {# Location: only for CUST, GRA Customs Division (2026-12-16). #}
+    <label class="kv__label" for="consignment-location" data-location hidden>Location&#160;<span class="req">*</span></label><div class="kv__field kv__field--left" data-location hidden><select class="select" id="consignment-location"><option value="">-- Select One --</option></select></div>
   </div>
   <p class="form-status" id="consignment-status" role="status" hidden></p>
   <div class="btn-row">
@@ -78,6 +80,10 @@
       resetSelect(applicationSelect); resetSelect(processSelect);
       const agency = mdaOptions.find((item) => String(item.id) === mdaSelect.value);
       (agency?.applications || []).forEach((item) => applicationSelect.add(new Option(`${item.code}, ${item.name}`, item.id)));
+      // Location is asked only for some MDAs (CUST).
+      const asks = locationMdas.includes(agency?.code);
+      document.querySelectorAll("[data-location]").forEach((element) => { element.hidden = !asks; });
+      if (!asks) locationSelect.value = "";
     };
     const fillProcesses = () => {
       resetSelect(processSelect);
@@ -85,11 +91,18 @@
       const application = agency?.applications.find((item) => String(item.id) === applicationSelect.value);
       (application?.processes || []).forEach((item) => processSelect.add(new Option(`${item.code}, ${item.name}`, item.id)));
     };
+    const locationSelect = document.querySelector("#consignment-location");
+    let locationMdas = [];
     mdaSelect.addEventListener("change", fillApplications);
     applicationSelect.addEventListener("change", fillProcesses);
     fetch("{% url 'application-mda-options' %}", { headers: { Accept: "application/json" } })
       .then((response) => response.json())
-      .then((data) => { mdaOptions = data.results || []; mdaOptions.forEach((item) => mdaSelect.add(new Option(`${item.code}, ${item.name}`, item.id))); })
+      .then((data) => {
+        mdaOptions = data.results || [];
+        mdaOptions.forEach((item) => mdaSelect.add(new Option(`${item.code}, ${item.name}`, item.id)));
+        locationMdas = data.location_mdas || [];
+        (data.locations || []).forEach((item) => locationSelect.add(new Option(`${item.code}, ${item.name}`, item.code)));
+      })
       .catch(() => { resetSelect(mdaSelect, "-- Configuration unavailable --"); });
 
     // --- Master No. only applies to Sub Consignment ---
@@ -186,6 +199,7 @@
       if (typeSelect.value === "SB" && !masterInput.value.trim()) { report("Enter the Master No. for a Sub Consignment.", true); masterInput.focus(); return false; }
       if (!document.querySelector("#consignment-ucr").value.trim()) { report("Search and choose an issued UCR number first.", true); return false; }
       if (!mdaSelect.value || !applicationSelect.value || !processSelect.value) { report("Select the MDA, Application, and Process.", true); return false; }
+      if (!locationSelect.closest("[data-location]").hidden && !locationSelect.value) { report("Select the Location.", true); locationSelect.focus(); return false; }
       return true;
     };
     const selectionPayload = () => ({
@@ -195,6 +209,7 @@
       mda_id: mdaSelect.value,
       application_id: applicationSelect.value,
       process_id: processSelect.value,
+      location: locationSelect.value,
     });
     document.querySelector("#consignment-create").addEventListener("click", () => {
       clear();

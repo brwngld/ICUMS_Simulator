@@ -397,8 +397,17 @@
   const mdaType = document.querySelector("#app-mda-type");
   const mdaMaster = document.querySelector("#app-mda-master");
   const mdaRows = document.querySelector("#app-mda-rows");
+  const mdaLocation = document.querySelector("#app-mda-location");
   let mdaOptions = [];
+  let locationMdas = [];
   let activeMdaRow = null;
+  // Location is asked only for some MDAs (CUST).
+  function updateMdaLocation() {
+    const agency = mdaOptions.find((item) => String(item.id) === mdaAgency.value);
+    const asks = locationMdas.includes(agency?.code);
+    document.querySelectorAll("[data-mda-location]").forEach((element) => { element.hidden = !asks; });
+    if (!asks) mdaLocation.value = "";
+  }
   function resetSelect(select, label = "-- Select One --") {
     select.replaceChildren(new Option(label, ""));
   }
@@ -407,6 +416,7 @@
     resetSelect(mdaProcess);
     const agency = mdaOptions.find((item) => String(item.id) === mdaAgency.value);
     (agency?.applications || []).forEach((item) => mdaApplication.add(new Option(`${item.code}, ${item.name}`, item.id)));
+    updateMdaLocation();
   }
   function fillMdaProcesses() {
     resetSelect(mdaProcess);
@@ -422,7 +432,12 @@
     try {
       const response = await fetch(window.appMdaOptionsUrl, { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("MDA configuration could not be loaded");
-      mdaOptions = (await response.json()).results;
+      const options = await response.json();
+      mdaOptions = options.results;
+      locationMdas = options.location_mdas || [];
+      resetSelect(mdaLocation);
+      (options.locations || []).forEach((item) => mdaLocation.add(new Option(`${item.code}, ${item.name}`, item.code)));
+      updateMdaLocation();
       resetSelect(mdaAgency);
       mdaOptions.forEach((item) => mdaAgency.add(new Option(`${item.code}, ${item.name}`, item.id)));
       const preferred = mdaOptions.find((item) => item.code === preferredCode);
@@ -526,7 +541,8 @@
     const agency = mdaOptions.find((item) => String(item.id) === mdaAgency.value);
     const application = agency?.applications.find((item) => String(item.id) === mdaApplication.value);
     const process = application?.processes.find((item) => String(item.id) === mdaProcess.value);
-    if (!type || !agency || !application || !process || (type === "SB" && !mdaMaster.value.trim())) {
+    const needsLocation = locationMdas.includes(agency?.code);
+    if (!type || !agency || !application || !process || (type === "SB" && !mdaMaster.value.trim()) || (needsLocation && !mdaLocation.value)) {
       mdaStatus.textContent = "Complete all required fields before creating the application form.";
       mdaStatus.hidden = false;
       return;
@@ -546,6 +562,7 @@
         process_id: process.id,
         consignment_type: type,
         master_no: mdaMaster.value.trim(),
+        location: needsLocation ? mdaLocation.value : "",
       });
       (window.appMdaRequests || (window.appMdaRequests = [])).push(record);
       renderMdaRows();

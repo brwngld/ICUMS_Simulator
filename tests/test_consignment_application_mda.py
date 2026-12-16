@@ -173,3 +173,32 @@ def test_gsa_needs_the_importers_opt_in_out_registration(client):
     register_gsa(owner, ucr)
     assert client.post(reverse("consignment-application-mda-create"), selection, content_type="application/json").status_code == 200
     assert client.post(reverse("mda-consignment-application-save", args=(record.pk,)), {"items": []}, content_type="application/json").status_code == 200
+
+
+@pytest.mark.django_db
+def test_customs_division_needs_a_location(client):
+    """CUST, GRA Customs Division asks for the Location, at Create Application Form and at the Confirmation tab; other MDAs do not."""
+    owner, source, gsa, gsa_application = _seed_world()
+    client.force_login(owner)
+    cust = MdaAgency.objects.get_or_create(code="CUST", defaults={"name": "GRA Customs Division"})[0]
+    concession = MdaApplication.objects.create(mda=cust, code="CU01", name="Customs Concession")
+    process = MdaProcess.objects.create(application=concession, code="CU0101", name="CU01 Concession Sub consignment")
+    selection = {"ucr_no": "KGHTESTUCR9900000299", "consignment_type": "SG", "mda_id": cust.pk, "application_id": concession.pk, "process_id": process.pk}
+
+    options = client.get(reverse("application-mda-options")).json()
+    assert options["location_mdas"] == ["CUST"] and {"code": "WAC1", "name": "GRA CUSTOMS WA COLLECTION"} in options["locations"]
+
+    for url, extra in ((reverse("consignment-application-mda-create"), {}),
+                       (reverse("application-mda-request-create"), {"consignment_application_id": source.consignment_application_id})):
+        for location in ("", "XXX1"):
+            refused = client.post(url, {**selection, **extra, "location": location}, content_type="application/json")
+            assert refused.status_code == 400 and refused.json()["error"] == "Select the Location."
+        made = client.post(url, {**selection, **extra, "location": "wac1"}, content_type="application/json")
+        assert made.status_code in (200, 201), made.content
+        assert MdaConsignmentRequest.objects.get(application_no=made.json()["application_no"]).location == "WAC1"
+
+    # Other MDAs keep no Location, whatever is sent.
+    other = client.post(reverse("consignment-application-mda-create"), {**selection, "mda_id": source.mda_id, "application_id": source.application_id,
+                                                                         "process_id": source.process_id, "location": "WAC1"}, content_type="application/json")
+    assert other.status_code == 200
+    assert MdaConsignmentRequest.objects.get(application_no=other.json()["application_no"]).location == ""

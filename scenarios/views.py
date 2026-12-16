@@ -1752,7 +1752,8 @@ def application_mda_options(request):
                 ],
             })
         results.append({"id": agency.pk, "code": agency.code, "name": agency.name, "applications": applications})
-    return JsonResponse({"results": results})
+    return JsonResponse({"results": results, "location_mdas": LOCATION_MDAS,
+                         "locations": [{"code": code, "name": name} for code, name in MDA_LOCATIONS]})
 
 
 #: A concurrent creation can read the same highest month sequence before either
@@ -1815,6 +1816,9 @@ def application_mda_request_create(request):
         mda = get_object_or_404(MdaAgency, pk=payload.get("mda_id"), is_active=True)
         application = get_object_or_404(MdaApplication, pk=payload.get("application_id"), mda=mda, is_active=True)
         process = get_object_or_404(MdaProcess, pk=payload.get("process_id"), application=application, is_active=True)
+        location, error = _mda_location(mda, payload)
+        if error:
+            return error
         warning = _gsa_warning(consignment_application.owner, mda, consignment_application.ucr)
         if warning:
             return warning
@@ -1834,6 +1838,7 @@ def application_mda_request_create(request):
                     process=process,
                     consignment_type=payload.get("consignment_type", ""),
                     master_no=str(payload.get("master_no", "")).strip(),
+                    location=location,
                     application_no=number,
                     sequence_month=sequence_month,
                     monthly_sequence=monthly_sequence,
@@ -2252,6 +2257,27 @@ def consignment_application_copy_search(request):
     })
 
 
+#: Location choices of the New Consignment Request, asked only for these MDAs (2026-12-16).
+LOCATION_MDAS = ("CUST",)
+MDA_LOCATIONS = [
+    ("AFO1", "CEPS AFLAO"), ("BLG1", "GRA (CUSTOMS) BOLGATANGA COLLECTION"), ("DAM1", "DAMBAI COLLECTION"),
+    ("DMG1", "GRA CUSTOMS DAMONGO COLLECTION"), ("ELU1", "CEPS ELUBO"), ("HOC1", "GRA (CUSTOMS) HO COLLECTION"),
+    ("JMT1", "JAMES TOWN"), ("KFD1", "GRA CUSTOMS KOFORIDUA"), ("KIA1", "KIA"), ("KMS1", "KUMASI"), ("OKK1", "OSEIKOJOKROM"),
+    ("SUN1", "SUNYANI CUSTOMS POST"), ("TKD1", "TAKORADI"), ("TMA1", "TEMA"), ("TML1", "GRA CUSTOMS TAMALE COLLECTION"),
+    ("WAC1", "GRA CUSTOMS WA COLLECTION"),
+]
+
+
+def _mda_location(mda, payload):
+    """The request's Location: required for the MDAs that ask for one, blank for the rest; returns (code, error)."""
+    if (mda.code or "").upper() not in LOCATION_MDAS:
+        return "", None
+    code = str(payload.get("location", "")).strip().upper()
+    if code not in dict(MDA_LOCATIONS):
+        return "", JsonResponse({"error": "Select the Location."}, status=400)
+    return code, None
+
+
 def _resolve_mda_selection(payload):
     """Validate the page's MDA / Application / Process selection; returns (mda, application, process, error)."""
     mda = MdaAgency.objects.filter(pk=payload.get("mda_id"), is_active=True).first()
@@ -2287,6 +2313,9 @@ def _target_mda_request(request, payload, ucr, form_data, check_gsa=False):
     mda, application, process, error = _resolve_mda_selection(payload)
     if error:
         return None, error
+    location, error = _mda_location(mda, payload)
+    if error:
+        return None, error
     if check_gsa:
         warning = _gsa_warning(_effective_owner(request), mda, ucr)
         if warning:
@@ -2301,7 +2330,7 @@ def _target_mda_request(request, payload, ucr, form_data, check_gsa=False):
         number, sequence_month, monthly_sequence = _allocate_mda_application_number(mda.code, application.code)
         record = MdaConsignmentRequest(
             consignment_application=application_record, owner=application_record.owner, mda=mda, application=application, process=process,
-            consignment_type=consignment_type, master_no=master_no,
+            consignment_type=consignment_type, master_no=master_no, location=location,
             application_no=number, sequence_month=sequence_month, monthly_sequence=monthly_sequence,
             form_data=form_data,
         )
