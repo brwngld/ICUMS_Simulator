@@ -27,5 +27,28 @@ def student_group_added(sender, instance, action, reverse, model, pk_set, **kwar
 
 @receiver(post_save, sender="onboarding.Enrolment")
 def enrolled(sender, instance, created, **kwargs):
+    """A new enrolment gives the student their ID and tells them (2026-12-16)."""
     if created:
+        from django.urls import reverse
+
+        from .models import Notification
+
         ensure_student_id(instance.student)
+        Notification.objects.create(
+            recipient=instance.student,
+            title=f"You are enrolled in {instance.programme_version.programme.name}",
+            body="Open your dashboard to start learning.",
+            url=reverse("dashboard"),
+        )
+
+
+from django.contrib.auth.signals import user_logged_in  # noqa: E402
+
+
+@receiver(user_logged_in)
+def start_idle_clock(sender, request, user, **kwargs):
+    """A fresh sign-in starts a fresh 30 minutes (accounts.idle_session)."""
+    if request is not None and hasattr(request, "session"):
+        from .idle_session import _touch
+
+        _touch(request)

@@ -71,7 +71,7 @@ def test_giving_another_try_unlocks_and_tells_the_learner(db):
     assert finals.tries_left(world["enrolment"], world["course_final"]) == 1
     grant = FinalGrant.objects.get()
     assert (grant.granted_by, grant.note) == (world["instructor"], "Read module 1 again.")
-    notice = Notification.objects.get(recipient=world["learner"])
+    notice = Notification.objects.exclude(title__startswith="You are enrolled in").get(recipient=world["learner"])
     assert notice.title == "You have another try at the course final"
     assert "Read module 1 again." in notice.body
     html = world["learner_client"].get(reverse("hybrid-final", args=[world["course_final"].pk])).content.decode()

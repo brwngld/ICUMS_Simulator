@@ -68,6 +68,6 @@ def test_publishing_changes_moves_learners_and_keeps_their_work():
     assert TheoryAttempt.objects.get(enrolment=enrolment).assessment == new_test
     assert attempts_left(enrolment, new_test) == 2, "attempts used before the update still count"
     assert ResitRequest.objects.get(enrolment=enrolment).assessment.programme_version == v2
-    note = Notification.objects.get(recipient=student)
+    note = Notification.objects.exclude(title__startswith="You are enrolled in").get(recipient=student)
     assert note.title == "Transit Basics was updated"
     assert "Your progress and results are kept. 1 new lesson." in note.body

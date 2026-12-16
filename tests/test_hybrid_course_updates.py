@@ -111,7 +111,7 @@ def test_publishing_moves_learners_and_keeps_their_work(client, db):
     assert attempt.final.module.course == course
     assert attempt.question_ids == [str(new_question.pk)] and attempt.answers == {str(new_question.pk): 0}
     assert FinalGrant.objects.get(enrolment=enrolment).final == attempt.final
-    note = Notification.objects.get(recipient=world["learner"])
+    note = Notification.objects.exclude(title__startswith="You are enrolled in").get(recipient=world["learner"])
     assert note.title == f"{course.title} was updated"
     assert "1 new and 1 updated" in note.body
 
@@ -153,7 +153,7 @@ def test_no_change_means_no_notice(client, db):
     response, _course = _publish(client, draft)
 
     assert Enrolment.objects.get(pk=world["enrolment"].pk).programme_version == draft
-    assert not Notification.objects.filter(recipient=world["learner"]).exists()
+    assert not Notification.objects.exclude(title__startswith="You are enrolled in").filter(recipient=world["learner"]).exists()
     assert "1 learner moved" in response.content.decode()
 
 

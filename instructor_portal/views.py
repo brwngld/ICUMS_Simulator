@@ -195,9 +195,24 @@ def simulator_credential_issue(request, user_id):
         ).distinct(),
         pk=user_id,
     )
+    from accounts.models import Notification
+
     credential, _ = SimulatorCredential.objects.get_or_create(user=student)
     credential = SimulatorCredential.objects.select_for_update().get(pk=credential.pk)
+    if not credential.issued_at:
+        title = "Your simulator access is ready"
+    elif not credential.is_current:
+        title = "Your simulator access was renewed"
+    else:
+        title = "Your simulator password was reset"
     raw_password = credential.issue()
+    # Tell the student (2026-12-16): the new password is theirs to view once.
+    Notification.objects.create(
+        recipient=student,
+        title=title,
+        body="View your new password once on your simulator access page.",
+        url=reverse("account-credential"),
+    )
     # The student views the password once on their own credential page;
     # revealed_at is theirs to set. The instructor's screen shows it too so
     # a seated student can be talked through a sign-in.
