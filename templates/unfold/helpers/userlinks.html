@@ -12,11 +12,13 @@ The menu is toggled by static/js/clear-desk.js ([data-menu-toggle]).
         {% if environment %}{% include "unfold/helpers/label.html" with text=environment.0 type=environment.1 %}{% endif %}
         {% action_list %}
         {% if nav_global_side %}{{ nav_global_side }}{% endif %}
+        <span class="cd cd-header-tools">{% include "core/_session_timer.html" with light=True %}</span>
     </div>
   {% else %}
     <div class="cd cd-header-tools">
       <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
       <a class="icon-btn" href="{% url 'account-notifications' %}" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}">{% include "core/_cd_icon.html" with name="bell" %}{% if unread_notifications %}<span class="count-badge" aria-hidden="true">{{ unread_notifications }}</span>{% endif %}</a>
+      {% include "core/_session_timer.html" with light=True %}
       <div class="menu-anchor">
         <button type="button" class="avatar-btn" data-menu-toggle="account-menu" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu for {{ request.user.get_full_name|default:request.user.get_username }}"><span class="avatar">{% firstof request.user.first_name|slice:":1"|upper request.user.get_username|slice:":1"|upper %}{{ request.user.last_name|slice:":1"|upper }}</span></button>
         <div id="account-menu" class="menu" role="menu" aria-label="Account">

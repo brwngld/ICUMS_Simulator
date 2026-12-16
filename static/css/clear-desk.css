@@ -478,6 +478,10 @@ img, svg { display: block; }
 .sim-tools { display: flex; align-items: center; gap: 4px; padding-right: 10px; margin-left: auto; }
 @media (max-width: 1023px) { .sim-top .nav-toggle { order: -1; } }
 .session { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 4px 0 10px; border-radius: var(--r-pill); background: rgba(255, 255, 255, .14); font-size: var(--fs-12); white-space: nowrap; }
+/* The sign-in countdown on the white app header (templates/core/_session_timer.html, 2026-12-16). */
+.session.session--light { background: var(--surface-2); border: 1px solid var(--line); color: var(--text); }
+.session.session--light button { background: var(--primary); color: #fff; }
+.session .icon { width: 14px; height: 14px; }
 .session button { min-height: 24px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: #fff; color: var(--primary-700); font-size: 11px; font-weight: 600; cursor: pointer; }
 .sim-top .notice-chip { align-self: center; margin: 0 10px; }
 .sim-logout { min-height: 34px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .4); border-radius: var(--r-8); background: transparent; color: #fff; font-size: var(--fs-12); font-weight: 600; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }

@@ -1,0 +1,5 @@
+{% load static %}{% comment %}
+Sign-in idle countdown, right after the notifications bell (2026-12-16; accounts.idle_session).
+30 minutes without activity signs you out; Reset gives 60 minutes once. `light` styles it for the
+white app header; on the simulator's coloured bar it keeps the simulator chip's look.
+{% endcomment %}{% if request.user.is_authenticated %}<span class="session{% if light %} session--light{% endif %}" data-account-session data-seconds="{{ account_seconds_left }}" data-extend-url="{% url 'account-session-extend' %}" data-status-url="{% url 'account-session-status' %}" data-csrf="{{ csrf_token }}" title="You are signed out after 30 minutes without activity. Reset gives you 60 minutes.">{% include "core/_cd_icon.html" with name="clock" %}<span data-session-left aria-label="Time left before you are signed out">{% widthratio account_seconds_left 60 1 %}:00</span><button type="button" data-session-reset>Reset</button></span><script src="{% static 'js/session-timer.js' %}?v=20261216-2" defer></script>{% endif %}

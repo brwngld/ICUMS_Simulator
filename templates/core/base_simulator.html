@@ -62,7 +62,7 @@ body (block base); Unfold still supplies the <head>.
         {% if simulator_seconds_left is not None %}
           <span class="session hide-sm" data-session-seconds="{{ simulator_seconds_left }}" data-session-reset-url="{% url 'simulator-keepalive' %}" title="Your simulator session ends after 30 minutes without activity"><svg class="icon icon--sm"><use href="#i-clock"></use></svg><span data-session-left aria-label="Time left in your simulator session">{% widthratio simulator_seconds_left 60 1 %}:00</span><button type="button" data-session-reset>Reset</button></span>
         {% endif %}
-        <a class="icon-btn" href="{% url 'account-notifications' %}" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}"><svg class="icon"><use href="#i-bell"></use></svg>{% if unread_notifications %}<span class="count-badge" aria-hidden="true">{{ unread_notifications }}</span>{% endif %}</a>
+        <a class="icon-btn" href="{% url 'account-notifications' %}" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}"><svg class="icon"><use href="#i-bell"></use></svg>{% if unread_notifications %}<span class="count-badge" aria-hidden="true">{{ unread_notifications }}</span>{% endif %}</a>{% include "core/_session_timer.html" %}
         <button type="button" class="icon-btn hide-sm" data-share aria-label="Share this page"><svg class="icon"><use href="#i-share"></use></svg></button>
         {% if user.is_staff %}
           {# Staff end a student review from the portal's review dialog. #}
