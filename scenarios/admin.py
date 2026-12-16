@@ -112,7 +112,9 @@ class MdaAgencyAdmin(ModelAdmin):
 
     @admin.display(description="Applications")
     def application_count(self, obj):
-        return obj.applications.count()
+        """Links to this MDA's applications only."""
+        url = reverse("admin:scenarios_mdaapplication_changelist") + f"?mda__id__exact={obj.pk}"
+        return format_html('<a href="{}">{}</a>', url, obj.applications.count())
 
 
 class MdaProcessInline(TabularInline):
@@ -126,12 +128,16 @@ class MdaApplicationAdmin(ModelAdmin):
     list_display = ("code", "name", "mda", "is_active", "process_count")
     search_fields = ("code", "name", "mda__code", "mda__name")
     list_filter = ("is_active", "mda")
+    # Each MDA's applications together.
+    ordering = ("mda__code", "code")
     autocomplete_fields = ("mda",)
     inlines = (MdaProcessInline,)
 
     @admin.display(description="Processes")
     def process_count(self, obj):
-        return obj.processes.count()
+        """Links to this application's processes only."""
+        url = reverse("admin:scenarios_mdaprocess_changelist") + f"?application__id__exact={obj.pk}"
+        return format_html('<a href="{}">{}</a>', url, obj.processes.count())
 
 
 @admin.register(MdaProcess)
@@ -139,6 +145,7 @@ class MdaProcessAdmin(ModelAdmin):
     list_display = ("code", "name", "application", "is_active")
     search_fields = ("code", "name", "application__code", "application__name", "application__mda__code")
     list_filter = ("is_active", "application__mda")
+    ordering = ("application__mda__code", "application__code", "code")
     autocomplete_fields = ("application",)
 
 
