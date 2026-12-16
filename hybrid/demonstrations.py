@@ -160,6 +160,9 @@ DEMONSTRATION_ROUTE_PERMISSIONS = {
     "boe-submit": frozenset({"POST"}),
     "clearance-cpcs": frozenset({"GET"}),
     "boe-idf-lookup": frozenset({"GET"}),
+    # 2026-12-16: Opt In/Out, served by scenarios.demonstration_opt_in_out.
+    "single-window-submit-opt-in-out": frozenset({"POST"}),
+    "single-window-opt-in-out-demo-pay": frozenset({"POST"}),
 }
 
 #: Named ``action_code`` per navigable route. Routes the conversion knows by a
@@ -884,9 +887,11 @@ def expire_demonstrations(now=None):
 
 
 def _delete_demonstration_records(session):
+    from scenarios.demonstration_opt_in_out import delete_demonstration_opt_requests
     from scenarios.demonstration_ucr import delete_demonstration_ucrs
 
     delete_demonstration_ucrs(session)
+    delete_demonstration_opt_requests(session)
 
 
 # --- Event capture -----------------------------------------------------------

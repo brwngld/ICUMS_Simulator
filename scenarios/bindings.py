@@ -15,7 +15,7 @@ saved columns can be pinned to an exact value.
 from django.core.exceptions import ValidationError
 from django.db.models import BooleanField, CharField, IntegerField, TextField
 
-from .models import BoeDeclaration, ConsignmentApplication, MdaConsignmentRequest, UcrDeclaration
+from .models import BoeDeclaration, ConsignmentApplication, MdaConsignmentRequest, OptInOutRequest, UcrDeclaration
 
 #: Route names that a guided step may open. Keys are URL names registered in
 #: scenarios/urls.py; values are the labels shown to instructors.
@@ -33,6 +33,23 @@ SIMULATOR_BINDING_ROUTES = {
     "single-window-create-preparation-application": "Create a preparation application",
     "single-window-search-preparation-application": "Search preparation applications",
     "single-window-create-consignment-application": "Request a consignment application",
+    # 2026-12-16: screens the simulator gained after the studio was paused, so steps recorded on them
+    # are filed under their own screen rather than the one before.
+    "single-window-transfer-ucr": "Transfer a UCR",
+    "single-window-received-ucr": "Received UCRs",
+    "single-window-create-exporter": "Register an exporter",
+    "single-window-search-exporter": "Search exporter registrations",
+    "single-window-create-opt-in-out": "Create an Opt In/Out request",
+    "single-window-search-opt-in-out": "Search Opt In/Out requests",
+    "single-window-create-master-application": "Create a master application",
+    "single-window-search-master-application": "Search master applications",
+    "create-simple-amendment": "Create a simple amendment",
+    "search-simple-amendment": "Search simple amendments",
+    "create-post-entry-declaration": "Create a post entry",
+    "search-post-entry-declaration": "Search post entries",
+    "cargo-tracking": "Cargo tracking",
+    "cargo-direct-delivery": "Direct delivery",
+    "cargo-service-request": "Service request",
 }
 
 #: Screens that belong to one record, so a learner reaches them from an
@@ -43,6 +60,8 @@ STEP_RECORD_SCREENS = {
     "ucr-detail": "UCR details",
     "mda-consignment-application": "MDA application",
     "boe-declaration": "BOE declaration",
+    "ucr-amend": "Amend a UCR",
+    "single-window-opt-in-out-detail": "Opt In/Out request",
 }
 
 #: Every screen a lesson step can be on.
@@ -54,6 +73,7 @@ VERIFY_RECORDS = {
     "boe": (BoeDeclaration, "BOE declaration"),
     "consignment": (ConsignmentApplication, "consignment application"),
     "mda": (MdaConsignmentRequest, "MDA application"),
+    "opt": (OptInOutRequest, "Opt In/Out request"),
 }
 
 _VERIFY_STATUS_CHOICES = None

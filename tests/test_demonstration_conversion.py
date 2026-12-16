@@ -1167,3 +1167,22 @@ def test_a_close_with_no_popup_opener_removes_nothing(db):
     titles = [p["title"] for p in conversion.proposals_for(world["session"])][1:]
 
     assert titles == ["Click Transport"]
+
+
+# --- 2026-12-16: screens added to the simulator after the studio was paused ----
+
+
+@pytest.mark.django_db
+@enabled
+def test_steps_on_a_newer_screen_are_filed_under_it(db):
+    world = recording("conv-opt")
+    drive(world, route_name=CREATE)
+    drive(world, route_name="single-window-create-opt-in-out")
+    act(world, chose("MDA *", "GSA", "#opt-mda", section="Opt In/Out"), route="single-window-create-opt-in-out")
+    stop(world)
+
+    proposals = conversion.proposals_for(world["session"])
+
+    assert kinds(proposals) == [("open", CREATE), ("open", "single-window-create-opt-in-out"),
+                                ("choose", "single-window-create-opt-in-out")]
+    assert proposals[1]["title"] == "Open Create an Opt In/Out request"

@@ -61,6 +61,7 @@ urlpatterns = [
     path("single-window/opt-in-out/search/", views.single_window_search_opt_in_out, name="single-window-search-opt-in-out"),
     path("single-window/opt-in-out/submit/", views.single_window_submit_opt_in_out, name="single-window-submit-opt-in-out"),
     path("single-window/opt-in-out/<int:request_id>/", views.single_window_opt_in_out_detail, name="single-window-opt-in-out-detail"),
+    path("single-window/opt-in-out/<int:request_id>/demo-pay/", views.single_window_opt_in_out_demo_pay, name="single-window-opt-in-out-demo-pay"),
     path("single-window/opt-in-out/<int:request_id>/<str:document>.pdf", views.single_window_opt_in_out_pdf, name="single-window-opt-in-out-pdf"),
     path("single-window/application/preparation/create/", views.single_window_preparation_application, {"mode": "create"}, name="single-window-create-preparation-application"),
     path("single-window/application/preparation/search/", views.single_window_preparation_application, {"mode": "search"}, name="single-window-search-preparation-application"),

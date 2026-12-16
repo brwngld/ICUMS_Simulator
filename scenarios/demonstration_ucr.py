@@ -114,6 +114,12 @@ def demonstration_record_in_session(session, *, record_kind, record_id):
         return BoeDeclaration._base_manager.filter(
             owner=session.instructor, demonstration_session__isnull=False, pk=record_id,
         ).exists()
+    if record_kind == "opt":
+        from .models import OptInOutRequest
+
+        return OptInOutRequest.all_objects.filter(
+            owner=session.instructor, demonstration_session__isnull=False, pk=record_id,
+        ).exists()
     return False
 
 

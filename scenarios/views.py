@@ -2104,6 +2104,10 @@ def single_window_submit_opt_in_out(request):
     """Submit the Create Opt In/Out form (JSON); the reply names the submitted request's page."""
     if _review_target(request) is not None:
         return JsonResponse({"error": "Review access is view-only. Exit student review to make changes."}, status=403)
+    from .demonstration_opt_in_out import demonstration_opt_in_out_applies, submit_demonstration_opt_in_out
+
+    if demonstration_opt_in_out_applies(request):
+        return submit_demonstration_opt_in_out(request)
     try:
         data = json.loads(request.body or b"{}")
     except ValueError:
@@ -2128,7 +2132,7 @@ def single_window_search_opt_in_out(request):
     query = {name: request.GET.get(name, "").strip() for name in ("opt_no", "mda", "importer_code", "importer_name", "status", "from", "to")}
     rows = None
     if any(query.values()):
-        rows = OptInOutRequest.objects.filter(owner=request.user)
+        rows = _opt_requests_for(request)
         for name, lookup in (("opt_no", "opt_no__icontains"), ("mda", "mda"), ("importer_code", "importer_code__icontains"),
                              ("importer_name", "importer_name__icontains"), ("status", "status")):
             if query[name]:
@@ -2144,10 +2148,18 @@ def single_window_search_opt_in_out(request):
     })
 
 
-def _opt_request(request, request_id):
+def _opt_requests_for(request):
+    """The requests this browser may see: while recording, every recording's of this instructor; else its own."""
+    from .demonstration_opt_in_out import demonstration_opt_in_out_applies, demonstration_opt_requests
     from .models import OptInOutRequest
 
-    return get_object_or_404(OptInOutRequest.objects.prefetch_related("items", "bills__payments"), pk=request_id, owner=request.user)
+    if demonstration_opt_in_out_applies(request):
+        return demonstration_opt_requests(request)
+    return OptInOutRequest.objects.filter(owner=request.user)
+
+
+def _opt_request(request, request_id):
+    return get_object_or_404(_opt_requests_for(request).prefetch_related("items", "bills__payments"), pk=request_id)
 
 
 @simulator_access_required
@@ -2159,6 +2171,17 @@ def single_window_opt_in_out_detail(request, request_id):
         "record": record, "bill": bill, "items": record.items.all(), "mda_name": opt_in_out.MDAS.get(record.mda, record.mda),
         "approved": record.status == record.Status.APPROVAL, "note": opt_in_out.PERSONAL_EFFECTS_NOTE,
     })
+
+
+@simulator_access_required
+@require_POST
+def single_window_opt_in_out_demo_pay(request, request_id):
+    """Pay a demonstration request's bill (recordings only; real bills are paid on the Payments page)."""
+    from .demonstration_opt_in_out import demonstration_opt_in_out_applies, pay_demonstration_opt_in_out
+
+    if not demonstration_opt_in_out_applies(request):
+        raise Http404("Only a demonstration recording can pay here.")
+    return pay_demonstration_opt_in_out(request, request_id)
 
 
 @simulator_access_required
@@ -2307,9 +2330,9 @@ def _resolve_request_ucr(request, payload):
     return ucr, None
 
 
-def _gsa_warning(owner, mda, ucr):
+def _gsa_warning(owner, mda, ucr, demonstration=False):
     """The Warning reply when a GSA application's importer has no current GSA Opt In/Out registration."""
-    if (mda.code or "").upper() != "GSA" or opt_in_out.gsa_registered(owner, ucr.importer_identity):
+    if (mda.code or "").upper() != "GSA" or opt_in_out.gsa_registered(owner, ucr.importer_identity, demonstration):
         return None
     return JsonResponse({"error": opt_in_out.GSA_WARNING, "warning": True}, status=400)
 

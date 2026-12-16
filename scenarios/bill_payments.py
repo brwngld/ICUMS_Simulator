@@ -34,8 +34,9 @@ def check_bills(owner, numbers):
     # A rate may have replaced a bill since its owner last looked at the BOE.
     for declaration in BoeDeclaration.objects.filter(owner=owner, bills__number__in=numbers).distinct().order_by("pk"):
         update_bills(declaration)
+    # A demonstration's Opt In/Out bill is never paid as an ordinary bill.
     found = {bill.number: bill for bill in BoeBill.objects.filter(Q(declaration__owner=owner) | Q(opt_request__owner=owner), number__in=numbers)
-             .select_related("declaration", "opt_request")}
+             .exclude(opt_request__demonstration_session__isnull=False).select_related("declaration", "opt_request")}
     rows = []
     for number in numbers:
         bill = found.get(number)

@@ -140,11 +140,14 @@ def _scoped_mda_create(request, session):
     """Create the demonstration MDA request from the consignment document's
     MDA dialog payload, mirroring ``application_mda_request_create``."""
     from hybrid import demonstrations
+    from .middleware import UNRECORDABLE_WRITE_MESSAGE
     from .views import (
         MDA_SEQUENCE_RETRY_ATTEMPTS,
         _allocate_mda_application_number,
         _application_record_payload,
+        _gsa_warning,
         _is_monthly_sequence_collision,
+        _mda_location,
     )
 
     demonstrations.assert_route_authorized("application-mda-request-create", "POST")
@@ -173,6 +176,16 @@ def _scoped_mda_create(request, session):
             "Choose the agency, application and process before creating the request.",
             "mda_options_invalid", 400,
         )
+    # The same rules as the ordinary create (2026-12-16): CUST's Location, then GSA's registration.
+    location, error = _mda_location(mda, payload)
+    if error:
+        return error
+    warning = _gsa_warning(consignment.owner, mda, consignment.ucr, demonstration=True)
+    if warning:
+        return warning
+    if payload.get("job_no"):
+        # Create Application By BOE Info reads an assessed BOE; recordings have no such step yet.
+        raise DemonstrationError(UNRECORDABLE_WRITE_MESSAGE, "route_not_recordable", 403)
 
     snapshot = _application_record_payload(consignment)
     snapshot["ucr_no"] = consignment.ucr.ucr_no
@@ -184,6 +197,7 @@ def _scoped_mda_create(request, session):
         mda=mda, application=application, process=process,
         consignment_type=str(payload.get("consignment_type", "")).strip(),
         master_no=str(payload.get("master_no", "")).strip(),
+        location=location,
         form_data=snapshot,
     )
     try:
@@ -237,6 +251,11 @@ def _scoped_mda_save(request, session):
     target = _scoped_mda_request(request, session)
     if target is None:
         raise DemonstrationError("No demonstration MDA request found.", "mda_not_found", 400)
+    from .views import _gsa_warning
+
+    warning = _gsa_warning(target.consignment_application.owner, target.mda, target.consignment_application.ucr, demonstration=True)
+    if warning:
+        return warning
 
     payload = _json.loads(request.body.decode("utf-8"))
     if not isinstance(payload, dict):
@@ -281,6 +300,11 @@ def _scoped_mda_submit(request, session):
         raise DemonstrationError("No demonstration MDA request found.", "mda_not_found", 400)
     if target.status not in (MdaStatus.DRAFT, "PP"):
         raise DemonstrationError("This MDA request has already been submitted.", "already_submitted", 400)
+    from .views import _gsa_warning
+
+    warning = _gsa_warning(target.consignment_application.owner, target.mda, target.consignment_application.ucr, demonstration=True)
+    if warning:
+        return warning
 
     with transaction.atomic():
         application_code = (target.application.code or "").upper()

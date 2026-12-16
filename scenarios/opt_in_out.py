@@ -141,8 +141,8 @@ def _clean(data):
     }, codes
 
 
-def submit(owner, data):
-    """Submit an Opt In/Out request and issue its Product Group Fee bill."""
+def submit(owner, data, session=None):
+    """Submit an Opt In/Out request and issue its Product Group Fee bill (``session``: a recording's)."""
     from .models import BoeBill, OptInOutItem, OptInOutRequest
 
     fields, codes = _clean(data)
@@ -152,9 +152,10 @@ def submit(owner, data):
         try:
             with transaction.atomic():
                 prefix = f"OPT{fields['mda']}{year}"
-                request = OptInOutRequest.objects.create(
-                    owner=owner, submitted_at=now,
-                    opt_no=_next(prefix, OptInOutRequest.objects.filter(opt_no__startswith=prefix).values_list("opt_no", flat=True)),
+                # Numbers are counted across demonstration requests too, which the ordinary manager hides.
+                request = OptInOutRequest.all_objects.create(
+                    owner=owner, submitted_at=now, demonstration_session=session,
+                    opt_no=_next(prefix, OptInOutRequest.all_objects.filter(opt_no__startswith=prefix).values_list("opt_no", flat=True)),
                     **fields)
                 items = OptInOutItem.objects.bulk_create(
                     OptInOutItem(request=request, position=position, code=code, name=PRODUCTS[code][0], fee=PRODUCTS[code][1])
@@ -174,15 +175,17 @@ def submit(owner, data):
 GSA_WARNING = "This TIN can not be issued with the GSA's Inspection Report."
 
 
-def gsa_registered(owner, tin):
-    """Has this importer TIN a paid GSA Opt In/Out request of this year, among the student's own?"""
+def gsa_registered(owner, tin, demonstration=False):
+    """Has this importer TIN a paid GSA Opt In/Out request of this year, among the student's own?
+    (``demonstration``: a recording's check, where the instructor's paid demonstration requests count too.)"""
     from .models import OptInOutRequest
 
     tin = str(tin or "").strip().upper()
     if not tin:
         return False
     today = timezone.localdate()
-    return OptInOutRequest.objects.filter(
+    rows = OptInOutRequest.all_objects if demonstration else OptInOutRequest.objects
+    return rows.filter(
         owner=owner, mda="GSA", importer_code__iexact=tin, status=OptInOutRequest.Status.APPROVAL,
         approved_at__date__gte=today.replace(month=1, day=1),
     ).exists()

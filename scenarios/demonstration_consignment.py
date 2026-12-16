@@ -249,6 +249,15 @@ def create_demonstration_consignment_mda(request):
         ).first() if application else None
         if mda is None or application is None or process is None:
             raise DemonstrationError("Select the MDA, Application, and Process.", "mda_options_invalid", 400)
+        # The same rules as the ordinary create (2026-12-16): CUST's Location, then GSA's registration.
+        from .views import _gsa_warning, _mda_location
+
+        location, error = _mda_location(mda, payload)
+        if error:
+            return error
+        warning = _gsa_warning(request.user, mda, ucr, demonstration=True)
+        if warning:
+            return warning
 
         initial = _initial_to_model_fields(_application_initial_from_ucr(ucr))
         with transaction.atomic():
@@ -280,7 +289,7 @@ def create_demonstration_consignment_mda(request):
                 consignment_application=application_record, owner=application_record.owner,
                 demonstration_session=session,
                 mda=mda, application=application, process=process,
-                consignment_type=consignment_type, master_no=master_no,
+                consignment_type=consignment_type, master_no=master_no, location=location,
                 form_data=_json.loads(_json.dumps(_application_initial_from_ucr(ucr), cls=DjangoJSONEncoder)),
             )
             number, sequence_month, monthly_sequence = _allocate_mda_application_number(mda.code, application.code)

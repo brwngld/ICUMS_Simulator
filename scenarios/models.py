@@ -1425,6 +1425,13 @@ class CurrencySettings(models.Model):
         return cls.objects.select_for_update().get(pk=cls.SINGLETON)
 
 
+class OrdinaryOptInOutRequestManager(models.Manager):
+    """Every Opt In/Out request that is a real learner or instructor record — and no demonstration records."""
+
+    def get_queryset(self):
+        return super().get_queryset().filter(demonstration_session__isnull=True)
+
+
 class OptInOutRequest(models.Model):
     """A student's Opt In/Out request (scenarios.opt_in_out): submitted with a Product Group Fee bill,
     approved when the bill is paid."""
@@ -1434,6 +1441,12 @@ class OptInOutRequest(models.Model):
         APPROVAL = "AP", "Approval"
 
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="opt_in_out_requests")
+    demonstration_session = models.ForeignKey(
+        "hybrid.DemonstrationSession",
+        null=True, blank=True, on_delete=models.CASCADE,
+        related_name="opt_in_out_requests", editable=False,
+        help_text="Server-set scope for a demonstration record. Null means an ordinary record; the ordinary manager never returns these rows.",
+    )
     opt_no = models.CharField("Opt No.", max_length=24, unique=True)
     mda = models.CharField("MDA", max_length=8)
     branch_code = models.CharField(max_length=12)
@@ -1447,9 +1460,15 @@ class OptInOutRequest(models.Model):
     status = models.CharField(max_length=2, choices=Status.choices, default=Status.SUBMIT)
     submitted_at = models.DateTimeField()
     approved_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    objects = OrdinaryOptInOutRequestManager()
+    all_objects = models.Manager()
 
     class Meta:
         ordering = ("-submitted_at", "-pk")
+        base_manager_name = "all_objects"
 
     def __str__(self) -> str:
         return self.opt_no

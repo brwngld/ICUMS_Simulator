@@ -3,7 +3,8 @@
 import logging
 
 from django.conf import settings
-from django.http import HttpResponseForbidden, HttpResponseNotAllowed
+from django.http import HttpResponseForbidden, HttpResponseNotAllowed, JsonResponse
+from django.urls import Resolver404, resolve
 
 from .guides import active_attempt
 from .verification import record_step_open, step_opened_at
@@ -38,6 +39,36 @@ class GuidedStepOpenMiddleware:
         record_step_open(attempt, attempt.current_state)
 
 
+#: Shown when a browser holding a recording tries a simulator save that has no recording-only version.
+UNRECORDABLE_WRITE_MESSAGE = "This action can't be recorded in a demonstration yet."
+
+
+def _unrecordable_write(request):
+    """Refuse a simulator write the recording cannot own (2026-12-16).
+
+    While a browser holds a demonstration recording, a save with no recording-only service would
+    run the ordinary view and leave a real record in the instructor's own account, which the
+    recording does not own and Discard cannot remove. Only the writes the route manifest approves
+    (each served by a recording-only service) may pass; lesson attempts and simulator sign-in sit
+    outside the service areas and are untouched.
+    """
+    if request.method in ("GET", "HEAD", "OPTIONS"):
+        return None
+    if not any(request.path.startswith(prefix) for prefix in DemonstrationFrameSafetyMiddleware.APPROVED_PATH_PREFIXES):
+        return None
+    from hybrid import demonstrations
+
+    if not demonstrations.recording_enabled() or not request.session.get(demonstrations.ACTIVE_SESSION_KEY):
+        return None
+    try:
+        route_name = resolve(request.path_info).url_name
+    except Resolver404:
+        return None
+    if request.method in demonstrations.DEMONSTRATION_ROUTE_PERMISSIONS.get(route_name or "", ()):
+        return None
+    return JsonResponse({"error": UNRECORDABLE_WRITE_MESSAGE, "code": "route_not_recordable"}, status=403)
+
+
 class DemonstrationFrameSafetyMiddleware:
     """Make instructor-owned simulator iframes read-only in development, and
     record the screens a live demonstration drives (Stage 1C).
@@ -65,6 +96,9 @@ class DemonstrationFrameSafetyMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
+        refused = _unrecordable_write(request)
+        if refused is not None:
+            return refused
         if not self._is_development_instructor_frame(request):
             return self.get_response(request)
         if not any(request.path.startswith(prefix) for prefix in self.APPROVED_PATH_PREFIXES):
