@@ -170,6 +170,24 @@ def submit(owner, data):
     raise OptInOutError("The request could not be numbered. Please try again.")
 
 
+#: Shown when a GSA application is made for an importer without a current GSA Opt In/Out registration.
+GSA_WARNING = "This TIN can not be issued with the GSA's Inspection Report."
+
+
+def gsa_registered(owner, tin):
+    """Has this importer TIN a paid GSA Opt In/Out request of this year, among the student's own?"""
+    from .models import OptInOutRequest
+
+    tin = str(tin or "").strip().upper()
+    if not tin:
+        return False
+    today = timezone.localdate()
+    return OptInOutRequest.objects.filter(
+        owner=owner, mda="GSA", importer_code__iexact=tin, status=OptInOutRequest.Status.APPROVAL,
+        approved_at__date__gte=today.replace(month=1, day=1),
+    ).exists()
+
+
 def set_paid(bills, paid_at):
     """Approve the Opt In/Out requests of bills just paid, or (paid_at None) send them back to Submit."""
     from .models import OptInOutRequest

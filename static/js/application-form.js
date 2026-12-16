@@ -554,8 +554,12 @@
       mdaDialog.close();
       window.alert(`Application ${record.application_no} created successfully.`);
     } catch (error) {
-      mdaStatus.textContent = error.message;
-      mdaStatus.hidden = false;
+      // A GSA application for an importer without a current GSA Opt In/Out registration.
+      if (error.warning) window.showSimWarning(error.message);
+      else {
+        mdaStatus.textContent = error.message;
+        mdaStatus.hidden = false;
+      }
     } finally {
       button.disabled = false;
     }
@@ -1165,7 +1169,7 @@
       body: JSON.stringify(payload),
     });
     const data = await response.json().catch(() => ({}));
-    if (!response.ok) throw new Error(data.error || "The simulator could not complete this request.");
+    if (!response.ok) throw Object.assign(new Error(data.error || "The simulator could not complete this request."), { warning: data.warning });
     return data;
   }
   document.querySelector("#app-save").addEventListener("click", async (event) => {
@@ -1203,8 +1207,11 @@ Click OK to continue to the next tab.`);
         history.replaceState(null, "", `#${nextTab}`);
       }
     } catch (error) {
-      report(error.message, true);
-      window.alert(`Save failed. ${error.message}`);
+      if (error.warning) window.showSimWarning(error.message);
+      else {
+        report(error.message, true);
+        window.alert(`Save failed. ${error.message}`);
+      }
     } finally {
       button.disabled = false;
     }
@@ -1218,8 +1225,11 @@ Click OK to continue to the next tab.`);
         window.alert(`Submitted successfully. ${data.application_no} — status ${data.status}.`);
         window.location.reload();
       } catch (error) {
-        report(error.message, true);
-        window.alert(`Submit failed. ${error.message}`);
+        if (error.warning) window.showSimWarning(error.message);
+        else {
+          report(error.message, true);
+          window.alert(`Submit failed. ${error.message}`);
+        }
         submitButton.disabled = false;
       }
     });

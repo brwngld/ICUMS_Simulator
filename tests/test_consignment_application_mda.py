@@ -129,3 +129,47 @@ def test_copy_application_clones_source_data_onto_the_selected_mda(client):
     # The source's data was cloned onto the new request.
     assert (record.form_data or {}).get("exporter.name") == "EXPORT EXPERTS"
     assert (record.form_data or {}).get("fob_fcy") == "5000"
+
+
+@pytest.mark.django_db
+def test_gsa_needs_the_importers_opt_in_out_registration(client):
+    """The GSA refuses an importer TIN without a paid GSA Opt In/Out of this year: at Create Application
+    Form and at the Confirmation tab; a copy is created, then refused on save and on submit."""
+    from datetime import timedelta
+
+    from django.utils import timezone
+
+    from scenarios.opt_in_out import GSA_WARNING
+    from tests.test_opt_in_out import register_gsa
+
+    owner, source, gsa, gsa_application = _seed_world()
+    client.force_login(owner)
+    ucr = source.consignment_application.ucr
+    ucr.importer_identity = "C00GSAREG01"
+    ucr.save(update_fields=("importer_identity",))
+    selection = {"ucr_no": ucr.ucr_no, "consignment_type": "SG", "mda_id": gsa.pk, "application_id": gsa_application.pk,
+                 "process_id": MdaProcess.objects.filter(application=gsa_application).first().pk}
+    warning = {"error": GSA_WARNING, "warning": True}
+
+    created = client.post(reverse("consignment-application-mda-create"), selection, content_type="application/json")
+    assert created.status_code == 400 and created.json() == warning
+    confirmation = client.post(reverse("application-mda-request-create"), {
+        "consignment_application_id": source.consignment_application_id, **selection}, content_type="application/json")
+    assert confirmation.status_code == 400 and confirmation.json() == warning
+
+    copied = client.post(reverse("consignment-application-copy"), {"source_no": source.application_no, **selection}, content_type="application/json")
+    assert copied.status_code == 200
+    record = MdaConsignmentRequest.objects.get(application_no=copied.json()["application_no"])
+    saved = client.post(reverse("mda-consignment-application-save", args=(record.pk,)), {"items": []}, content_type="application/json")
+    assert saved.status_code == 400 and saved.json() == warning
+    submitted = client.post(reverse("mda-consignment-application-submit", args=(record.pk,)), {})
+    assert submitted.status_code == 400 and submitted.json() == warning
+    assert MdaConsignmentRequest.objects.filter(mda=gsa).count() == 1
+
+    # Last year's registration has expired; this year's lets it through.
+    stale = register_gsa(owner, ucr, approved_at=timezone.now() - timedelta(days=400))
+    assert client.post(reverse("consignment-application-mda-create"), selection, content_type="application/json").status_code == 400
+    stale.delete()
+    register_gsa(owner, ucr)
+    assert client.post(reverse("consignment-application-mda-create"), selection, content_type="application/json").status_code == 200
+    assert client.post(reverse("mda-consignment-application-save", args=(record.pk,)), {"items": []}, content_type="application/json").status_code == 200

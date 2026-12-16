@@ -24,6 +24,18 @@ def student(db):
     return user
 
 
+def register_gsa(owner, ucr, approved_at=None):
+    """A paid GSA Opt In/Out request for the UCR's importer (given a TIN when it has none)."""
+    if not ucr.importer_identity:
+        ucr.importer_identity = "C00GSAREG01"
+        ucr.save(update_fields=("importer_identity",))
+    return OptInOutRequest.objects.create(
+        owner=owner, opt_no=f"OPTGSA-TEST-{ucr.pk}", mda="GSA", branch_code="TMA1", branch_name="TEMA",
+        importer_code=ucr.importer_identity, importer_name="Training Imports Ltd", importer_address="Tema",
+        status=OptInOutRequest.Status.APPROVAL, submitted_at=timezone.now(), approved_at=approved_at or timezone.now(),
+    )
+
+
 def _submit(client, **changes):
     return client.post(reverse("single-window-submit-opt-in-out"), json.dumps({**FORM, **changes}), content_type="application/json")
 

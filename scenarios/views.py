@@ -1500,7 +1500,11 @@ def mda_consignment_application_save(request, request_id):
 
     if demonstration_mda_boe_applies(request):
         return save_demonstration_mda(request)
-    record = get_object_or_404(MdaConsignmentRequest, pk=request_id, consignment_application__owner=_effective_owner(request))
+    record = get_object_or_404(MdaConsignmentRequest.objects.select_related("mda", "consignment_application__ucr"),
+                               pk=request_id, consignment_application__owner=_effective_owner(request))
+    warning = _gsa_warning(record.consignment_application.owner, record.mda, record.consignment_application.ucr)
+    if warning:
+        return warning
     try:
         payload = json.loads(request.body.decode("utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError):
@@ -1595,7 +1599,11 @@ def mda_consignment_application_submit(request, request_id):
 
     if demonstration_mda_boe_applies(request):
         return submit_demonstration_mda(request)
-    record = get_object_or_404(MdaConsignmentRequest, pk=request_id, consignment_application__owner=request.user)
+    record = get_object_or_404(MdaConsignmentRequest.objects.select_related("mda", "application", "consignment_application__ucr"),
+                               pk=request_id, consignment_application__owner=request.user)
+    warning = _gsa_warning(record.consignment_application.owner, record.mda, record.consignment_application.ucr)
+    if warning:
+        return warning
     application_code = (record.application.code or "").upper()
     mda_code = (record.mda.code or "").upper()
     record.status = MdaStatus.SUBMITTED
@@ -1805,6 +1813,9 @@ def application_mda_request_create(request):
         mda = get_object_or_404(MdaAgency, pk=payload.get("mda_id"), is_active=True)
         application = get_object_or_404(MdaApplication, pk=payload.get("application_id"), mda=mda, is_active=True)
         process = get_object_or_404(MdaProcess, pk=payload.get("process_id"), application=application, is_active=True)
+        warning = _gsa_warning(consignment_application.owner, mda, consignment_application.ucr)
+        if warning:
+            return warning
         snapshot = _application_record_payload(consignment_application)
         snapshot["ucr_no"] = consignment_application.ucr.ucr_no
         snapshot = json.loads(json.dumps(snapshot, cls=DjangoJSONEncoder))
@@ -2260,13 +2271,24 @@ def _resolve_request_ucr(request, payload):
     return ucr, None
 
 
-def _target_mda_request(request, payload, ucr, form_data):
+def _gsa_warning(owner, mda, ucr):
+    """The Warning reply when a GSA application's importer has no current GSA Opt In/Out registration."""
+    if (mda.code or "").upper() != "GSA" or opt_in_out.gsa_registered(owner, ucr.importer_identity):
+        return None
+    return JsonResponse({"error": opt_in_out.GSA_WARNING, "warning": True}, status=400)
+
+
+def _target_mda_request(request, payload, ucr, form_data, check_gsa=False):
     """Create the MdaConsignmentRequest for the page selection; returns (record, error)."""
     consignment_type = str(payload.get("consignment_type", "")).strip().upper()
     master_no = str(payload.get("master_no", "")).strip()
     mda, application, process, error = _resolve_mda_selection(payload)
     if error:
         return None, error
+    if check_gsa:
+        warning = _gsa_warning(_effective_owner(request), mda, ucr)
+        if warning:
+            return None, warning
     application_record = ConsignmentApplication.objects.filter(
         owner=_effective_owner(request), ucr=ucr, status=ConsignmentApplication.Status.DRAFT
     ).first() or ConsignmentApplication.objects.create(
@@ -2306,7 +2328,7 @@ def consignment_application_mda_create(request):
     if error:
         return error
     initial = json.loads(json.dumps(_application_initial_from_ucr(ucr), cls=DjangoJSONEncoder))
-    record, error = _target_mda_request(request, payload, ucr, initial)
+    record, error = _target_mda_request(request, payload, ucr, initial, check_gsa=True)
     if error:
         return error
     return JsonResponse({"url": reverse("mda-consignment-application", args=(record.pk,)), "application_no": record.application_no})

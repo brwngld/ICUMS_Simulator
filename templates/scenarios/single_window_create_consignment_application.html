@@ -208,11 +208,16 @@
       })
         .then(async (response) => {
           const data = await response.json().catch(() => ({}));
-          if (!response.ok) throw new Error(data.error || "The application could not be created.");
+          if (!response.ok) throw Object.assign(new Error(data.error || "The application could not be created."), { warning: data.warning });
           window.alert(`Application ${data.application_no} created successfully.`);
           location.href = data.url;
         })
-        .catch((error) => { report(error.message, true); window.alert(`Create failed. ${error.message}`); button.disabled = false; });
+        .catch((error) => {
+          // A GSA application for an importer without a current GSA Opt In/Out registration.
+          if (error.warning) window.showSimWarning(error.message);
+          else { report(error.message, true); window.alert(`Create failed. ${error.message}`); }
+          button.disabled = false;
+        });
     });
     document.querySelector("#consignment-copy-apply").addEventListener("click", () => {
       clear();
@@ -236,4 +241,5 @@
   })();
 </script>
 <script src="{% static 'js/dialog-pagination.js' %}?v=20261010-1"></script>
+<script src="{% static 'js/sim-warning.js' %}?v=20261216-1"></script>
 {% endblock %}

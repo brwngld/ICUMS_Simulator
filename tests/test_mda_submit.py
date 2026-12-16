@@ -3,6 +3,8 @@ from django.contrib.auth import get_user_model
 from django.test import Client
 from django.urls import reverse
 
+from scenarios.opt_in_out import GSA_WARNING
+from tests.test_opt_in_out import register_gsa
 from scenarios.models import (
     ConsignmentApplication,
     MdaAgency,
@@ -140,7 +142,12 @@ def test_gsa_submit_auto_approves():
     )
     client = Client()
     client.force_login(owner)
-    response = client.post(reverse("mda-consignment-application-submit", args=(record.pk,)), {})
+    submit = reverse("mda-consignment-application-submit", args=(record.pk,))
+    # The importer needs a paid GSA Opt In/Out registration of this year first.
+    refused = client.post(submit, {})
+    assert refused.status_code == 400 and refused.json() == {"error": GSA_WARNING, "warning": True}
+    register_gsa(owner, record.consignment_application.ucr)
+    response = client.post(submit, {})
     assert response.status_code == 200
     assert response.json()["status"] == "AP, Approved"
 
