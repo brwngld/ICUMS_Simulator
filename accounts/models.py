@@ -51,6 +51,17 @@ def allocate_student_id(first_name):
         return f"{letters}{sequence.current_value:05d}/{timezone.localdate():%y}"
 
 
+def ensure_student_id(user):
+    """Give a student their Student ID now, however they were created (2026-12-16): registration
+    already did; a student added in Admin or enrolled by an instructor used to wait for their first
+    simulator password."""
+    if user is None or user.student_id:
+        return user
+    user.student_id = allocate_student_id(user.first_name or user.username)
+    type(user).objects.filter(pk=user.pk, student_id__isnull=True).update(student_id=user.student_id)
+    return user
+
+
 class RenewalReason(models.TextChoices):
     EXPIRED = "expired", "My credential has expired"
     EXPIRING = "expiring", "It's about to expire"
