@@ -1,4 +1,4 @@
-"""Shared settings for every ICUMS Simulator environment."""
+"""Shared settings for every Customs Training Simulator environment."""
 
 import os
 from pathlib import Path
@@ -132,8 +132,8 @@ LOGGING = {
 # models for the sidebar and sets the admin brand. The links reuse the
 # standard admin changelist URLs, so permissions and behaviour are unchanged.
 UNFOLD = {
-    "SITE_TITLE": "ICUMS Simulator admin",
-    "SITE_HEADER": "ICUMS Simulator",
+    "SITE_TITLE": "Customs Training Simulator admin",
+    "SITE_HEADER": "Customs Training Simulator",
     "SITE_SUBHEADER": "Training administration",
     "SITE_URL": "/",
     "SITE_FAVICONS": [

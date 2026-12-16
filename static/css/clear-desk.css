@@ -192,6 +192,8 @@ img, svg { display: block; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: var(--fs-15); }
 .brand__mark { width: 32px; height: 32px; border-radius: 9px; background: var(--primary); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
 .brand__mark .icon { width: 18px; height: 18px; }
+/* The CTS (Customs Training Simulator) mark, as on the simulator's logo (2026-12-16). */
+.brand__mark--text { font-size: 11px; font-weight: 800; letter-spacing: 0.02em; }
 
 .nav-link {
   min-height: var(--tap); display: flex; align-items: center; gap: 10px;

@@ -23,7 +23,7 @@ def test_register_page_matches_the_unfold_login_design(client):
     assert static("unfold/css/styles.css") in body
     assert "unfold-theme-colors" in body
     assert "app.css" not in body
-    assert "ICUMS Simulator" in body
+    assert "Customs Training Simulator" in body
     assert "Training administration" in body
     assert "Sign in" in body  # footnote back to login
 

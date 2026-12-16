@@ -26,7 +26,7 @@ simulator-access card. /instructor/ pages get the instructor sidebar
 {% instructor_nav as nav %}
 <nav id="nav-sidebar-inner" class="cd cd-learner-nav cd-instructor-nav" aria-label="Instructor">
   <div class="row cd-learner-nav__brand">
-    <a class="brand" href="{% url 'instructor-dashboard' %}"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+    <a class="brand" href="{% url 'instructor-dashboard' %}"><span class="brand__mark brand__mark--text" aria-hidden="true">CTS</span><span>Customs Training Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
     <button type="button" class="nav-drawer-close" x-on:click="sidebarOpen = false" aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
   </div>
   {% for item in nav.items %}
@@ -43,7 +43,7 @@ simulator-access card. /instructor/ pages get the instructor sidebar
 {% learner_nav as nav %}
 <nav id="nav-sidebar-inner" class="cd cd-learner-nav" aria-label="Main">
   <div class="row cd-learner-nav__brand">
-    <a class="brand" href="{% url 'dashboard' %}"><span class="brand__mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg></span>ICUMS Simulator</a>
+    <a class="brand" href="{% url 'dashboard' %}"><span class="brand__mark brand__mark--text" aria-hidden="true">CTS</span>Customs Training Simulator</a>
     <button type="button" class="nav-drawer-close" x-on:click="sidebarOpen = false" aria-label="Close navigation"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
   </div>
   {% for item in nav.items %}

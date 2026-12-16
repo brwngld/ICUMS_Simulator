@@ -8,7 +8,7 @@
 <main class="cd-page-body">
   <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'completion-detail' certificate.completion_record.pk %}">← Training record</a></nav>
 <article class="card cd-certificate">
-  <p class="eyebrow eyebrow--brand">ICUMS Simulator</p>
+  <p class="eyebrow eyebrow--brand">Customs Training Simulator</p>
   <h1 class="h1">Certificate of Simulator Training Completion</h1>
   <p>This certifies that</p>
   <p class="cd-certificate__name">{{ certificate.completion_record.enrolment.student.get_full_name|default:certificate.completion_record.enrolment.student.username }}</p>

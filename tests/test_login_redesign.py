@@ -1,7 +1,7 @@
 """Login-page redesign regression tests.
 
 The page is a standalone Unfold-design-system document: sidebar-identical
-branding (indigo gear square, "ICUMS Simulator / Training administration"),
+branding (indigo gear square, "Customs Training Simulator / Training administration"),
 Unfold field/button components, its own accessibility contract (lang, one
 main, one h1, skip link) — and none of the legacy app-shell chrome or
 marketing copy. The authentication mechanism, validation copy, redirects
@@ -27,7 +27,7 @@ def test_login_page_is_built_on_the_unfold_design_system(client):
     assert "app-shell.js" not in body
     # Sidebar-identical branding: gear square + exact wording.
     assert "material-symbols-outlined md-18\">settings" in body
-    assert "ICUMS Simulator" in body
+    assert "Customs Training Simulator" in body
     assert "Training administration" in body
     # Inputs carry Unfold's BASE_INPUT_CLASSES (same as the admin login).
     assert "rounded-default" in body and "focus:outline-primary-600" in body

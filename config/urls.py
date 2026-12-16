@@ -54,6 +54,6 @@ urlpatterns = [
     path("", include("core.urls")),
 ]
 
-admin.site.site_header = "ICUMS Simulator Administration"
-admin.site.site_title = "ICUMS Simulator Admin"
+admin.site.site_header = "Customs Training Simulator Administration"
+admin.site.site_title = "Customs Training Simulator Admin"
 admin.site.index_title = "Training platform administration"
