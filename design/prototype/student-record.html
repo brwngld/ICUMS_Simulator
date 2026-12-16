@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student record · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-who="hybrid">
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html" aria-current="page"><svg class="icon"><use href="#i-grid"></use></svg>Student progress</a>
+    <a class="nav-link" href="theory-builder.html"><svg class="icon"><use href="#i-file"></use></svg>Theory builder</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-layers"></use></svg>Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-user"></use></svg>Students</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-book"></use></svg>Reference Library</a>
+    <a class="nav-link" href="simulator-portal.html"><svg class="icon"><use href="#i-monitor"></use></svg>Open simulator</a>
+    <p class="nav-label">Administration</p>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-cog"></use></svg>Advanced Admin</a>
+    <div class="nav-spacer"></div>
+    <a class="nav-link nav-back" href="student-dashboard.html"><svg class="icon"><use href="#i-chevleft"></use></svg>Back to learning</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong><span data-when="who:hybrid who:multi">Kwame Boateng</span><span data-when="who:theory" hidden>Efua Owusu</span></strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page tb">
+      <a class="tb-back" href="instructor-dashboard.html">← Student progress</a>
+
+      <header class="tb-head">
+        <div class="row" style="gap:14px;align-items:center">
+          <span class="avatar sr-avatar" aria-hidden="true"><span data-when="who:hybrid who:multi">KB</span><span data-when="who:theory" hidden>EO</span></span>
+          <div>
+            <p class="eyebrow eyebrow--brand">Student record</p>
+            <h1 class="h1"><span data-when="who:hybrid who:multi">Kwame Boateng</span><span data-when="who:theory" hidden>Efua Owusu</span></h1>
+            <p class="small muted"><span data-when="who:hybrid who:multi">STU-0388 · Customs Clearance — Hybrid</span><span data-when="who:theory" hidden>STU-0351 · Customs Clearance — Theory</span> · <span class="c-success" style="font-weight:600">Active</span></p>
+          </div>
+        </div>
+      </header>
+
+      <div class="seg" role="group" aria-label="Programme" data-when="who:multi" hidden>
+        <button type="button" aria-pressed="true">Customs Clearance — Hybrid</button>
+        <button type="button" aria-pressed="false">Export Procedures — Theory</button>
+      </div>
+
+      <div class="tl-editor">
+        <div class="tl-main">
+
+          <section class="card sr-where" aria-labelledby="sr-where-h">
+            <h2 class="sr-only" id="sr-where-h">Where they are</h2>
+            <div class="sr-where__row">
+              <span class="tile-icon tile-icon--brand" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+              <div class="stack" style="gap:2px">
+                <span class="small muted">Last worked on</span>
+                <strong><span data-when="who:hybrid who:multi">Practical · Create UCR</span><span data-when="who:theory" hidden>Assessment · Module 3</span></strong>
+                <span class="small c-subtle"><span data-when="who:hybrid who:multi">Yesterday, 16:40</span><span data-when="who:theory" hidden>Today, 08:12</span></span>
+              </div>
+            </div>
+            <div class="sr-where__row">
+              <span class="tile-icon tile-icon--sim" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-chevright"></use></svg></span>
+              <div class="stack" style="gap:2px">
+                <span class="small muted">Next up</span>
+                <strong><span data-when="who:hybrid who:multi">Module 3 · Lesson 3.1</span><span data-when="who:theory" hidden>Module 3 · Lesson 3.1</span></strong>
+                <span class="small c-subtle"><span data-when="who:hybrid who:multi">Declaring goods for warehousing</span><span data-when="who:theory" hidden>Declaring goods for warehousing</span></span>
+              </div>
+            </div>
+            <div class="sr-where__progress">
+              <div class="row row--between small"><span class="muted">Overall</span><strong><span data-when="who:hybrid who:multi">8 of 12 lessons · 67%</span><span data-when="who:theory" hidden>8 of 12 lessons · 67%</span></strong></div>
+              <div class="progress"><span style="width:67%" data-when="who:hybrid who:multi"></span><span style="width:67%" data-when="who:theory" hidden></span></div>
+            </div>
+          </section>
+
+          <section class="stats sr-stats" aria-label="Summary">
+            <div><span class="small muted">Modules completed</span><strong><span data-when="who:hybrid who:multi">2 / 4</span><span data-when="who:theory" hidden>2 / 4</span></strong></div>
+            <div><span class="small muted">Lessons completed</span><strong><span data-when="who:hybrid who:multi">8 / 12</span><span data-when="who:theory" hidden>8 / 12</span></strong></div>
+            <div><span class="small muted">Assessments passed</span><strong><span data-when="who:hybrid who:multi">2 / 3</span><span data-when="who:theory" hidden>2 / 3</span></strong></div>
+            <div data-when="who:hybrid who:multi"><span class="small muted">Practicals completed</span><strong>2 / 3</strong></div>
+          </section>
+
+          <section class="card tl-card" aria-labelledby="sr-mod-h">
+            <div class="tl-card__head"><h2 class="h3" id="sr-mod-h">Modules &amp; lessons</h2><span class="small muted">Open a module to see its lessons</span></div>
+            <ul class="list-plain sr-modules">
+              <li><details><summary><span class="path__node path__node--done" aria-hidden="true">✓</span><span class="sr-mod__body"><strong>Module 1 · Introduction to customs</strong><span class="small muted">4 lessons · passed 14 Nov</span></span><span class="pill pill--success">Passed</span></summary></details></li>
+              <li><details><summary><span class="path__node path__node--done" aria-hidden="true">✓</span><span class="sr-mod__body"><strong>Module 2 · Unique Consignment Reference</strong><span class="small muted">4 lessons · passed 2 Dec</span></span><span class="pill pill--success">Passed</span></summary></details></li>
+              <li><details open><summary><span class="path__node path__node--now" aria-hidden="true"></span><span class="sr-mod__body"><strong>Module 3 · Warehousing</strong><span class="small muted">0 of 2 lessons</span></span><span class="pill pill--brand">In progress</span></summary>
+                <ul class="list-plain sr-lessons">
+                  <li><span>3.1 Declaring goods for warehousing</span><span class="pill pill--brand">Started</span></li>
+                  <li><span>3.2 Releasing warehoused goods</span><span class="pill pill--neutral">Not started</span></li>
+                </ul></details></li>
+              <li><details><summary><span class="path__node path__node--todo" aria-hidden="true">4</span><span class="sr-mod__body"><strong>Module 4 · Duties and taxes</strong><span class="small muted">2 lessons</span></span><span class="pill pill--neutral">Locked</span></summary></details></li>
+            </ul>
+          </section>
+
+          <section class="card card--flush" aria-labelledby="sr-att-h">
+            <div class="sr-bar"><h2 class="h3" id="sr-att-h">Assessment attempts</h2><span class="small muted">4 attempts</span></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th scope="col">Assessment</th><th scope="col">Attempt</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col">Date</th></tr></thead>
+                <tbody>
+                  <tr><td>Module 1 assessment</td><td>#1</td><td><span class="pill pill--success">Pass</span></td><td>85%</td><td>14 Nov, 10:20</td></tr>
+                  <tr><td>Module 2 assessment</td><td>#1</td><td><span class="pill pill--error">Fail</span></td><td>55%</td><td>29 Nov, 15:05</td></tr>
+                  <tr><td>Module 2 assessment</td><td>#2</td><td><span class="pill pill--success">Pass</span></td><td>80%</td><td>2 Dec, 09:41</td></tr>
+                  <tr><td>Module 3 assessment</td><td>#1</td><td><span class="pill pill--brand">In progress</span></td><td>—</td><td>Today, 08:12</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card card--flush" aria-labelledby="sr-prac-h" data-when="who:hybrid who:multi">
+            <div class="sr-bar"><h2 class="h3" id="sr-prac-h">Practical attempts</h2><span class="small muted">Work done in the simulator</span></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th scope="col">Practical</th><th scope="col">Attempt</th><th scope="col">Status</th><th scope="col">Last saved</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+                <tbody>
+                  <tr><td>Create UCR</td><td>#2</td><td><span class="pill pill--brand">In progress</span></td><td>Yesterday, 16:40</td><td style="text-align:right"></td></tr>
+                  <tr><td>Create UCR</td><td>#1</td><td><span class="pill pill--success">Completed</span></td><td>1 Dec, 14:02</td><td style="text-align:right"><a class="btn btn--secondary btn--sm" href="#">Evaluation</a></td></tr>
+                  <tr><td>Search UCR</td><td>#1</td><td><span class="pill pill--success">Completed</span></td><td>27 Nov, 11:30</td><td style="text-align:right"><a class="btn btn--secondary btn--sm" href="#">Evaluation</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <aside class="tl-aside stack" style="gap:16px">
+          <section class="card tl-card" aria-labelledby="sr-acc-h" data-when="who:hybrid who:multi">
+            <div class="tl-card__head"><h2 class="h3" id="sr-acc-h">Simulator access</h2><span class="pill pill--success">Active</span></div>
+            <dl class="sr-dl small">
+              <dt>Student ID</dt><dd>STU-0388</dd>
+              <dt>Password</dt><dd>Viewed 3 Dec</dd>
+              <dt>Valid until</dt><dd>1 Jan 2027</dd>
+            </dl>
+            <a class="btn btn--secondary" href="simulator-access-issued.html">Reset password</a>
+            <p class="tiny muted">Resetting replaces the password straight away. The student signs in with the new one.</p>
+          </section>
+          <section class="card tl-card" aria-labelledby="sr-acc2-h" data-when="who:theory" hidden>
+            <div class="tl-card__head"><h2 class="h3" id="sr-acc2-h">Simulator access</h2><span class="pill pill--neutral">Not needed</span></div>
+            <p class="small muted">Theory programmes don't use the simulator, so this student has no simulator login.</p>
+          </section>
+          <section class="card tl-card" aria-labelledby="sr-prog-h" data-when="who:multi" hidden>
+            <div class="tl-card__head"><h2 class="h3" id="sr-prog-h">Programmes</h2><span class="pill pill--neutral">2 enrolled</span></div>
+            <ul class="list-plain stack" style="gap:12px">
+              <li class="stack" style="gap:4px"><div class="row row--between small"><strong>Customs Clearance — Hybrid</strong><span class="c-brand" style="font-weight:600">Viewing</span></div><div class="progress progress--thin"><span style="width:67%"></span></div><span class="tiny muted">67% · active</span></li>
+              <li class="stack" style="gap:4px"><div class="row row--between small"><strong>Export Procedures — Theory</strong><span class="muted">20%</span></div><div class="progress progress--thin"><span style="width:20%"></span></div><span class="tiny muted">20% · active</span></li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Student:
+      <button type="button" data-demo-set="who:hybrid">Theory &amp; Practical (View work)</button>
+      <button type="button" data-demo-set="who:theory">Theory only (View)</button>
+      <button type="button" data-demo-set="who:multi">Two programmes</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

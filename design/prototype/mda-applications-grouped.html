@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prototype · Mda applications grouped by MDA</title>
+<!-- Prototype only (2026-12-16): option 3, a heading row for each MDA on the admin's
+     Mda applications list. Click a heading to fold its applications away. -->
+<style>
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; font-size: 13px; color: #1f2937; background: #fff; }
+  .bar { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid #e5e7eb; }
+  .bar b { font-weight: 600; }
+  .tag { margin-left: auto; background: #fef3c7; color: #b45309; font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 4px; }
+  .page { padding: 16px 20px; max-width: 800px; }
+  .tools { display: flex; gap: 12px; align-items: center; border: 1px solid #e5e7eb; border-bottom: 0; border-radius: 6px 6px 0 0; padding: 10px; }
+  .tools input { flex: 1; border: 1px solid #e5e7eb; border-radius: 6px; padding: 7px 10px; font: inherit; }
+  table { width: 100%; border-collapse: collapse; border: 1px solid #e5e7eb; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #f1f2f4; }
+  th { font-weight: 600; background: #fff; }
+  td.n, th.n { text-align: right; }
+  tr.group td { background: #f3f4ff; font-weight: 600; color: #3730a3; cursor: pointer; user-select: none; }
+  tr.group td span { color: #6b7280; font-weight: 500; margin-left: 6px; }
+  tr.group .caret { display: inline-block; width: 14px; transition: transform .15s; }
+  tr.group.closed .caret { transform: rotate(-90deg); }
+  a { color: #4f46e5; text-decoration: none; }
+  .ok { color: #16a34a; }
+</style>
+</head>
+<body>
+<div class="bar"><span>Scenarios</span>›<b>Mda applications</b><span class="tag">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span></div>
+<div class="page">
+  <div class="tools"><input placeholder="Type to search"><span>Filters</span></div>
+  <table>
+    <thead><tr><th style="width:24px"><input type="checkbox"></th><th>Code</th><th>Name</th><th>Is active</th><th class="n">Processes</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<script>
+  const groups = [
+    ["GSA, Ghana Standards Authority", [
+      ["GS01", "GSA Insp Report High Risk Goods"], ["GS02", "GSA Insp Report Food Products"], ["GS03", "GSA Insp Report For Pharmaceuticals"],
+      ["GS04", "GSA Insp Rep Electrical Applliances"], ["GS05", "GSA Insp Report Electrical Products"], ["GS06", "GSA Insp Report Electrical Cables"],
+      ["GS07", "GSA Insp Report Electronic Products"], ["GS08", "GSA Insp Rep LPG Cylinders Or Acce"], ["GS09", "GSA Inspection Report Toys"],
+      ["GS10", "GSA Insp Rep Chemical and Allied Products"], ["GS11", "GSA Insp Report Building Materials"], ["GS12", "GSA Inspection Report Used Goods"],
+      ["GS13", "GSA Insp Report Petroleum Products"], ["GS14", "GSA Insp Report Pyrotechnic Products"], ["GS15", "GSA Insp Report Motor Vehicles Batteries"],
+      ["GS16", "GSA Insp Rep Alcohol or Non Alcohols"], ["GS17", "GSA Insp Report African Textiles"], ["GS18", "GSA Insp Report Arms and Ammutions"],
+      ["GS19", "GSA Insp Rep Agricultural Implement"], ["GS20", "GSA Insp Report Vehicle Spares"], ["GS21", "GSA Insp Rep Industrial Machinery"],
+      ["GS22", "GSA Insp Report Vehicles"]].map((row) => [...row, 1])],
+    ["MOTI, Ministry of Trade and Industry", [["IDF1", "Import Declaration Form", 1]]],
+  ];
+  const body = document.querySelector("#rows");
+  groups.forEach(([mda, apps]) => {
+    const head = document.createElement("tr");
+    head.className = "group";
+    head.innerHTML = `<td colspan="5"><span class="caret">▾</span>${mda}<span>(${apps.length} application${apps.length === 1 ? "" : "s"})</span></td>`;
+    body.append(head);
+    const rows = apps.map(([code, name, processes]) => {
+      const row = document.createElement("tr");
+      row.innerHTML = `<td><input type="checkbox"></td><td><a href="#">${code}</a></td><td>${name}</td><td class="ok">✔</td><td class="n"><a href="#">${processes}</a></td>`;
+      body.append(row);
+      return row;
+    });
+    head.addEventListener("click", () => {
+      const closed = head.classList.toggle("closed");
+      rows.forEach((row) => { row.hidden = closed; });
+    });
+  });
+</script>
+</body>
+</html>

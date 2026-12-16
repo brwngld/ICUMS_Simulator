@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final exam questions · Theory builder · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<!-- Question bank and Add question redesign (2026-12-11, in review).
+     States: page (list / add), filter (all / m1), open (none / q1). -->
+<body data-page="list" data-filter="all" data-open="q1">
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html">Student progress</a>
+    <a class="nav-link" href="theory-builder.html" aria-current="page">Theory builder</a>
+    <a class="nav-link" href="#">Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#">Students</a>
+    <a class="nav-link" href="#">Resit requests</a>
+    <a class="nav-link" href="#">Reference Library</a>
+    <a class="nav-link" href="simulator-portal.html">Open simulator</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Theory builder</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <!-- ================= Questions page ================= -->
+    <main class="page qb" data-when="page:list">
+      <a class="tb-back" href="theory-ladder.html">← Logistics and Supply Chain Management</a>
+
+      <header class="tb-head">
+        <div>
+          <p class="eyebrow eyebrow--brand">Final exam · Draft</p>
+          <h1 class="h1">Logistics and Supply Chain Management final exam</h1>
+          <p class="tb-meta"><span>45 questions</span><span>Each student gets 20</span><span>60 minutes</span><span>Pass mark 70%</span><span>3 attempts</span></p>
+        </div>
+        <div class="tb-actions">
+          <a class="btn btn--secondary" href="#">Student view</a>
+          <button type="button" class="btn btn--primary" data-demo-set="page:add">+ Add question</button>
+        </div>
+      </header>
+
+      <nav class="tabs qb-tabs" role="tablist" aria-label="Final exam">
+        <button class="tab" type="button" role="tab" aria-selected="true">Questions <span class="count-badge">45</span></button>
+        <button class="tab" type="button" role="tab" aria-selected="false">Settings</button>
+      </nav>
+
+      <div class="qb-layout">
+        <!-- Coverage: where the questions come from -->
+        <aside class="card qb-cover" aria-label="Questions by module">
+          <h2 class="h3">By module</h2>
+          <p class="small muted">Each student gets 20 questions, drawn at random and spread across the modules.</p>
+          <label class="qb-cover__pick"><span class="sr-only">Show questions from</span><select class="input select"><option>All modules (45)</option><option>1 · Introduction to Logistics (3)</option><option>2 · The Logistics Ecosystem (3)</option><option>3 · Fundamentals of Goods Movement (3)</option></select></label>
+          <ul class="qb-cover__list">
+            <li><button type="button" class="qb-cover__row" data-demo-set="filter:all"><span>All modules</span><span class="qb-cover__n">45</span></button></li>
+            <li><button type="button" class="qb-cover__row" data-demo-set="filter:m1"><span><span class="qb-cover__num">1</span>Introduction to Logistics</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row" data-demo-set="filter:m2"><span><span class="qb-cover__num">2</span>The Logistics Ecosystem</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">3</span>Fundamentals of Goods Movement</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">4</span>International Trade Fundamentals</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">5</span>Freight Forwarding Fundamentals</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">6</span>Logistics Documentation</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">7</span>Transport and Shipping Operations</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">8</span>Warehousing and Inventory Management</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">9</span>Port and Terminal Operations</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">10</span>Logistics Costing and Pricing</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">11</span>Logistics Risk and Compliance</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">12</span>Cross-Border Logistics and Coordination</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">13</span>Supply Chain Planning and Optimisation</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">14</span>Digital Logistics and Technology</span><span class="qb-cover__n">3</span></button></li>
+            <li><button type="button" class="qb-cover__row"><span><span class="qb-cover__num">15</span>Strategic Logistics Management</span><span class="qb-cover__n">3</span></button></li>
+          </ul>
+        </aside>
+
+        <div class="qb-main">
+          <div class="qb-tools">
+            <label class="qb-search"><svg class="icon icon--sm c-subtle" aria-hidden="true"><use href="#i-search"></use></svg><input class="input" type="search" placeholder="Search questions" aria-label="Search questions"></label>
+            <button type="button" class="btn btn--quiet btn--sm" data-demo-set="open:all">Show all answers</button>
+          </div>
+
+          <!-- Module group 1 -->
+          <section class="qb-group" data-when="filter:all filter:m1">
+            <h2 class="qb-group__head"><span>Module 1 · Introduction to Logistics</span><span class="small muted">3 questions</span></h2>
+            <ol class="qb-list">
+              <li class="qb-q" data-when="open:q1 open:all">
+                <div class="qb-q__top">
+                  <span class="num-badge num-badge--brand">1</span>
+                  <div class="qb-q__body">
+                    <p class="qb-q__prompt">A manager at a food-processing company in Tema lists four tasks for the coming month. Which task belongs to supply chain management as a whole, rather than to logistics alone?</p>
+                    <ol class="qb-answers">
+                      <li class="is-correct"><span class="qb-answers__mark"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>Agreeing a joint demand forecast and production plan with the company's main suppliers and distributors.<span class="sr-only"> (correct answer)</span></li>
+                      <li><span class="qb-answers__mark">2</span>Scheduling trucks to deliver finished cartons to distributors in Kumasi.</li>
+                      <li><span class="qb-answers__mark">3</span>Arranging pallet storage for incoming raw materials in the company warehouse.</li>
+                      <li><span class="qb-answers__mark">4</span>Tracking the progress of an outbound delivery and confirming its arrival with the customer.</li>
+                    </ol>
+                    <div class="qb-feedback"><p class="tiny qb-feedback__label">Feedback</p><p class="small">The correct answer is Answer 1. Supply chain management covers sourcing, procurement, production and logistics, together with coordination with supply chain partners… Answers 2, 3 and 4 are transport, storage and shipment tracking: activities within logistics.</p></div>
+                  </div>
+                  <div class="qb-q__actions">
+                    <button type="button" class="btn btn--secondary btn--sm" data-demo-set="page:add">Edit</button>
+                    <button type="button" class="icon-btn" aria-label="Hide answers" data-demo-set="open:none"><svg class="icon qb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></button>
+                  </div>
+                </div>
+                <div class="qb-q__foot"><span class="pill pill--neutral">1 point</span><button type="button" class="btn btn--quiet btn--sm qb-remove">Remove</button></div>
+              </li>
+              <li class="qb-q qb-q--closed" data-when="open:none open:q2 open:q3">
+                <div class="qb-q__top">
+                  <span class="num-badge num-badge--brand">1</span>
+                  <div class="qb-q__body">
+                    <p class="qb-q__prompt">A manager at a food-processing company in Tema lists four tasks for the coming month. Which task belongs to supply chain management as a whole, rather than to logistics alone?</p>
+                    <p class="qb-q__right"><svg class="icon icon--sm c-success" aria-hidden="true"><use href="#i-check"></use></svg>Agreeing a joint demand forecast and production plan with the company's main suppliers and distributors.</p>
+                  </div>
+                  <div class="qb-q__actions">
+                    <button type="button" class="btn btn--secondary btn--sm" data-demo-set="page:add">Edit</button>
+                    <button type="button" class="icon-btn" aria-label="Show answers" data-demo-set="open:q1"><svg class="icon" aria-hidden="true"><use href="#i-chevdown"></use></svg></button>
+                  </div>
+                </div>
+              </li>
+              <li class="qb-q qb-q--closed" data-when="open:none open:q1 open:q3">
+                <div class="qb-q__top">
+                  <span class="num-badge num-badge--brand">2</span>
+                  <div class="qb-q__body">
+                    <p class="qb-q__prompt">A distributor in Accra delivers a routine order of bottled water to a supermarket in Cape Coast. The correct product and quantity arrive in good condition, at the right shop, on the agreed day. However, the dispatcher hired a special express truck at three times the normal rate…</p>
+                    <p class="qb-q__right"><svg class="icon icon--sm c-success" aria-hidden="true"><use href="#i-check"></use></svg>Right cost, because the delivery was not achieved at an appropriate and economically sustainable cost.</p>
+                  </div>
+                  <div class="qb-q__actions">
+                    <button type="button" class="btn btn--secondary btn--sm" data-demo-set="page:add">Edit</button>
+                    <button type="button" class="icon-btn" aria-label="Show answers" data-demo-set="open:q2"><svg class="icon" aria-hidden="true"><use href="#i-chevdown"></use></svg></button>
+                  </div>
+                </div>
+              </li>
+              <li class="qb-q" data-when="open:q2 open:all">
+                <div class="qb-q__top">
+                  <span class="num-badge num-badge--brand">2</span>
+                  <div class="qb-q__body">
+                    <p class="qb-q__prompt">A distributor in Accra delivers a routine order of bottled water to a supermarket in Cape Coast. The correct product and quantity arrive in good condition, at the right shop, on the agreed day. However, the dispatcher hired a special express truck at three times the normal rate, so the distributor made a loss on the order. Which of the seven rights of logistics was missed?</p>
+                    <ol class="qb-answers">
+                      <li><span class="qb-answers__mark">1</span>Right time, because express transport was not needed for a routine order.</li>
+                      <li><span class="qb-answers__mark">2</span>Right place, because the truck used was not the distributor's usual vehicle.</li>
+                      <li><span class="qb-answers__mark">3</span>None, because the customer received everything it ordered as agreed.</li>
+                      <li class="is-correct"><span class="qb-answers__mark"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"></use></svg></span>Right cost, because the delivery was not achieved at an appropriate and economically sustainable cost.</li>
+                    </ol>
+                    <div class="qb-feedback"><p class="tiny qb-feedback__label">Feedback</p><p class="small">The correct answer is Answer 4. The right cost means achieving delivery at an appropriate and economically sustainable cost…</p></div>
+                  </div>
+                  <div class="qb-q__actions">
+                    <button type="button" class="btn btn--secondary btn--sm" data-demo-set="page:add">Edit</button>
+                    <button type="button" class="icon-btn" aria-label="Hide answers" data-demo-set="open:none"><svg class="icon qb-chev" aria-hidden="true"><use href="#i-chevdown"></use></svg></button>
+                  </div>
+                </div>
+                <div class="qb-q__foot"><span class="pill pill--neutral">1 point</span><button type="button" class="btn btn--quiet btn--sm qb-remove">Remove</button></div>
+              </li>
+              <li class="qb-q qb-q--closed">
+                <div class="qb-q__top">
+                  <span class="num-badge num-badge--brand">3</span>
+                  <div class="qb-q__body">
+                    <p class="qb-q__prompt">A kettle manufacturer reviews three activities: (A) trucks bring steel and electrical parts into its factory; (B) retailers send back faulty kettles for repair or recycling; (C) an outside company runs the manufacturer's finished-goods warehouse…</p>
+                    <p class="qb-q__right"><svg class="icon icon--sm c-success" aria-hidden="true"><use href="#i-check"></use></svg>A is inbound logistics, B is reverse logistics, C is third-party logistics.</p>
+                  </div>
+                  <div class="qb-q__actions">
+                    <button type="button" class="btn btn--secondary btn--sm" data-demo-set="page:add">Edit</button>
+                    <button type="button" class="icon-btn" aria-label="Show answers"><svg class="icon" aria-hidden="true"><use href="#i-chevdown"></use></svg></button>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Module group 2 -->
+          <section class="qb-group" data-when="filter:all filter:m2">
+            <h2 class="qb-group__head"><span>Module 2 · The Logistics Ecosystem</span><span class="small muted">3 questions</span></h2>
+            <ol class="qb-list" start="4">
+              <li class="qb-q qb-q--closed">
+                <div class="qb-q__top">
+                  <span class="num-badge num-badge--brand">4</span>
+                  <div class="qb-q__body">
+                    <p class="qb-q__prompt">An exporter of shea butter in Tamale hires a company that books space with a shipping line, arranges trucking to Tema, prepares the shipping documents, and keeps the exporter informed. The company owns no ships or trucks. What is this company?</p>
+                    <p class="qb-q__right"><svg class="icon icon--sm c-success" aria-hidden="true"><use href="#i-check"></use></svg>A freight forwarder, because it organises and coordinates the transportation of goods on behalf of the shipper.</p>
+                  </div>
+                  <div class="qb-q__actions">
+                    <button type="button" class="btn btn--secondary btn--sm" data-demo-set="page:add">Edit</button>
+                    <button type="button" class="icon-btn" aria-label="Show answers"><svg class="icon" aria-hidden="true"><use href="#i-chevdown"></use></svg></button>
+                  </div>
+                </div>
+              </li>
+              <li class="qb-q qb-q--closed">
+                <div class="qb-q__top">
+                  <span class="num-badge num-badge--brand">5</span>
+                  <div class="qb-q__body">
+                    <p class="qb-q__prompt">An importer in Kumasi buys a small consignment of spare parts that fills only part of a container. The container also carries goods for several other importers. At which kind of facility is this shared container normally unpacked…</p>
+                    <p class="qb-q__right"><svg class="icon icon--sm c-success" aria-hidden="true"><use href="#i-check"></use></svg>A container freight station, where less-than-container-load cargo is consolidated and deconsolidated.</p>
+                  </div>
+                  <div class="qb-q__actions">
+                    <button type="button" class="btn btn--secondary btn--sm" data-demo-set="page:add">Edit</button>
+                    <button type="button" class="icon-btn" aria-label="Show answers"><svg class="icon" aria-hidden="true"><use href="#i-chevdown"></use></svg></button>
+                  </div>
+                </div>
+              </li>
+            </ol>
+          </section>
+          <p class="small muted qb-more" data-when="filter:all">Modules 3 to 15 follow in the same way.</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= Add / edit question page ================= -->
+    <main class="page qb" data-when="page:add" hidden>
+      <a class="tb-back" href="#" data-demo-set="page:list">← Logistics and Supply Chain Management final exam</a>
+      <header class="tb-head">
+        <div>
+          <p class="eyebrow eyebrow--brand">Final exam · Question 46</p>
+          <h1 class="h1">Add a question</h1>
+        </div>
+      </header>
+
+      <form class="qf-layout" onsubmit="return false">
+        <div class="qf-main">
+          <section class="card qf-card">
+            <h2 class="h3">Question</h2>
+            <label class="field"><span class="sr-only">Question</span><textarea class="textarea" rows="4" placeholder="Write the question. A short situation followed by one clear question works best."></textarea></label>
+          </section>
+
+          <section class="card qf-card">
+            <div class="row row--between"><h2 class="h3">Answers</h2><span class="small muted">Tick the correct answer</span></div>
+            <ol class="qf-answers">
+              <li><label class="qf-answer__pick"><input type="radio" name="correct" checked><span class="sr-only">Answer 1 is correct</span></label><span class="qf-answer__num">1</span><input class="input" type="text" aria-label="Answer 1" placeholder="Answer 1"></li>
+              <li><label class="qf-answer__pick"><input type="radio" name="correct"><span class="sr-only">Answer 2 is correct</span></label><span class="qf-answer__num">2</span><input class="input" type="text" aria-label="Answer 2" placeholder="Answer 2"></li>
+              <li><label class="qf-answer__pick"><input type="radio" name="correct"><span class="sr-only">Answer 3 is correct</span></label><span class="qf-answer__num">3</span><input class="input" type="text" aria-label="Answer 3" placeholder="Answer 3 (optional)"></li>
+              <li><label class="qf-answer__pick"><input type="radio" name="correct"><span class="sr-only">Answer 4 is correct</span></label><span class="qf-answer__num">4</span><input class="input" type="text" aria-label="Answer 4" placeholder="Answer 4 (optional)"></li>
+            </ol>
+            <p class="small muted">At least two answers. The correct one doesn't have to be first; students see the answers in this order.</p>
+          </section>
+
+          <section class="card qf-card">
+            <h2 class="h3">Feedback</h2>
+            <label class="field"><span class="sr-only">Feedback</span><textarea class="textarea" rows="4" placeholder="Explain why the correct answer is right and why the others are wrong."></textarea></label>
+            <p class="small muted">Students see this after they answer.</p>
+          </section>
+        </div>
+
+        <aside class="qf-side">
+          <section class="card qf-card">
+            <label class="field"><span class="label">From module</span>
+              <select class="input select"><option>— Choose the module —</option><option>1 · Introduction to Logistics</option><option>2 · The Logistics Ecosystem</option><option>3 · Fundamentals of Goods Movement</option></select>
+            </label>
+            <p class="small muted">Each student gets questions spread across the modules.</p>
+            <label class="field"><span class="label">Points</span><input class="input" type="number" value="1" min="1" style="max-width:96px"></label>
+          </section>
+          <div class="qf-actions">
+            <button type="submit" class="btn btn--primary btn--block" data-demo-set="page:list">Save question</button>
+            <button type="submit" class="btn btn--secondary btn--block">Save and add another</button>
+            <button type="button" class="btn btn--quiet btn--block" data-demo-set="page:list">Cancel</button>
+          </div>
+        </aside>
+      </form>
+    </main>
+  </div>
+</div>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Page:
+      <button type="button" data-demo-set="page:list">Questions</button>
+      <button type="button" data-demo-set="page:add">Add a question</button>
+    </div>
+    <div class="demo__row">Filter:
+      <button type="button" data-demo-set="filter:all">All modules</button>
+      <button type="button" data-demo-set="filter:m1">Module 1</button>
+    </div>
+    <div class="demo__row">Answers:
+      <button type="button" data-demo-set="open:q1">Question 1 open</button>
+      <button type="button" data-demo-set="open:none">All closed</button>
+      <button type="button" data-demo-set="open:all">All open</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

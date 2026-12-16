@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator access issued · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+</head>
+<body data-kind="issue">
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html" aria-current="page"><svg class="icon"><use href="#i-grid"></use></svg>Student progress</a>
+    <a class="nav-link" href="theory-builder.html"><svg class="icon"><use href="#i-file"></use></svg>Theory builder</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-layers"></use></svg>Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-user"></use></svg>Students</a>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-book"></use></svg>Reference Library</a>
+    <a class="nav-link" href="simulator-portal.html"><svg class="icon"><use href="#i-monitor"></use></svg>Open simulator</a>
+    <p class="nav-label">Administration</p>
+    <a class="nav-link" href="#"><svg class="icon"><use href="#i-cog"></use></svg>Advanced Admin</a>
+    <div class="nav-spacer"></div>
+    <a class="nav-link nav-back" href="student-dashboard.html"><svg class="icon"><use href="#i-chevleft"></use></svg>Back to learning</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Simulator access</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page tb ai">
+      <a class="tb-back" href="instructor-dashboard.html" data-when="kind:issue kind:renew">← Student progress</a>
+      <a class="tb-back" href="student-record.html" data-when="kind:reset" hidden>← Kwame Boateng</a>
+
+      <header class="ai-done">
+        <span class="tile-icon tile-icon--ok" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+        <div>
+          <p class="eyebrow eyebrow--brand">Simulator access</p>
+          <h1 class="h1"><span data-when="kind:issue">Access issued</span><span data-when="kind:renew" hidden>Access renewed</span><span data-when="kind:reset" hidden>Password reset</span></h1>
+          <p class="muted"><span data-when="kind:issue">Ama Mensah can now sign in to the simulator.</span><span data-when="kind:renew" hidden>Yaw Asante can sign in again until 9 Jan 2027.</span><span data-when="kind:reset" hidden>Kwame Boateng signs in with this new password from now on.</span></p>
+        </div>
+      </header>
+
+      <section class="card tl-card" aria-labelledby="ai-login-h">
+        <div class="tl-card__head"><h2 class="h3" id="ai-login-h">Sign-in details</h2><span class="small muted">Valid until <span data-when="kind:issue">9 Jan 2027</span><span data-when="kind:renew" hidden>9 Jan 2027</span><span data-when="kind:reset" hidden>1 Jan 2027</span></span></div>
+        <div class="ai-login">
+          <div class="ai-field"><span class="label">Student ID</span>
+            <div class="value-copy"><code><span data-when="kind:issue">STU-0412</span><span data-when="kind:renew" hidden>STU-0297</span><span data-when="kind:reset" hidden>STU-0388</span></code><button type="button" class="btn btn--secondary">Copy</button></div>
+            <span class="tiny muted" data-when="kind:issue">Given to Ama with this first login.</span>
+          </div>
+          <div class="ai-field"><span class="label">Password</span>
+            <div class="value-copy"><code>Ic!7QK-M4TR-2WXP</code><button type="button" class="btn btn--secondary">Copy</button></div>
+          </div>
+        </div>
+        <p class="access access--warn small" style="margin:0"><span><strong>Shown once.</strong> Copy it now or read it out to the student. If it's lost, reset the password to make a new one.</span></p>
+        <p class="small muted" data-when="kind:renew kind:reset" hidden>The old password stopped working when this one was made.</p>
+      </section>
+
+      <section class="card tl-card" aria-labelledby="ai-next-h">
+        <h2 class="h3" id="ai-next-h">What the student does next</h2>
+        <ol class="ai-steps">
+          <li>Open the simulator and choose <strong>Sign in</strong>.</li>
+          <li>Enter their Student ID and this password.</li>
+          <li>If they weren't here to see it, they can view the password once on their own account page.</li>
+        </ol>
+      </section>
+
+      <div class="tb-actions">
+        <a class="btn btn--primary" href="instructor-dashboard.html">Back to Student progress</a>
+        <a class="btn btn--secondary" href="student-record.html">View work</a>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="demo" aria-label="Prototype controls">
+  <div class="row row--between"><strong>Prototype</strong><button type="button" class="demo__toggle" data-demo-min>–</button></div>
+  <div class="demo__body">
+    <div class="demo__row">Came from:
+      <button type="button" data-demo-set="kind:issue">Issue access</button>
+      <button type="button" data-demo-set="kind:renew">Renew</button>
+      <button type="button" data-demo-set="kind:reset">Reset password</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
