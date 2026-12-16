@@ -297,12 +297,46 @@ def test_students_cannot_open_the_settings(ready, student, client):
     assert response.status_code in (302, 403)
 
 
+@pytest.mark.django_db
 def test_editor_notes_in_the_guide_are_not_sent():
-    """Notes for whoever reviews the guide stay in the file, not in what the AI reads (2026-12-16)."""
+    """Notes for whoever edits the guide stay in it, not in what the AI reads (2026-12-16)."""
     from assistant import knowledge
 
-    knowledge.app_guide.cache_clear()
     sent = knowledge.app_guide()
     assert "<!--" not in sent and "DRAFT" not in sent and "Bernard" not in sent
     assert sent.startswith("# Customs Training Simulator")
     assert "TRAINING SIMULATOR, NOT OFFICIAL ICUMS" in sent
+
+
+@pytest.mark.django_db
+def test_the_assistant_uses_the_app_name():
+    from assistant import knowledge
+
+    prompt = knowledge.system_prompt("student", False, "", "/", "")
+    assert "Customs Training Simulator" in prompt and "ICUMS Training Simulator" not in prompt
+
+
+@pytest.mark.django_db
+def test_the_guide_is_edited_in_admin_and_keeps_what_it_replaced(client):
+    """The guide lives in Advanced Admin (2026-12-16): an edit applies to the next question at
+    once, and the replaced text is kept."""
+    from accounts.models import User
+    from assistant import knowledge
+    from assistant.models import AssistantGuide, AssistantGuideRevision
+
+    guide = AssistantGuide.load()
+    assert guide.text.startswith("# Customs Training Simulator")  # started from the file
+    before = guide.text
+    client.force_login(User.objects.create_superuser(username="guide-admin", email="guide-admin@example.test", password="x"))
+    url = reverse("admin:assistant_assistantguide_change", args=[guide.pk])
+    assert client.get(reverse("admin:assistant_assistantguide_changelist")).url == url
+    new_text = "# Customs Training Simulator\n\n<!-- editor note -->\nThe Customs desk is for instructors.\n"
+    assert client.post(url, {"text": new_text, "_save": "Save"}).status_code == 302
+    sent = knowledge.app_guide()
+    assert "The Customs desk is for instructors." in sent and "editor note" not in sent
+    revision = AssistantGuideRevision.objects.get()
+    assert revision.text == before and revision.replaced_by.username == "guide-admin"
+    assert AssistantGuide.load().updated_by.username == "guide-admin"
+    # Saving without changing the text keeps no extra copy.
+    client.post(url, {"text": new_text, "_save": "Save"})
+    assert AssistantGuideRevision.objects.count() == 1

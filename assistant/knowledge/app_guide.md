@@ -1,6 +1,8 @@
 # Customs Training Simulator — guide for the help assistant
 
 <!--
+This file is only the starting text. The guide the assistant uses is edited in
+Advanced Admin > Help assistant guide (2026-12-16); changes here are not picked up.
 Notes for editors are kept in comments like this one: they are removed before the
 guide is sent (assistant/knowledge.py, app_guide).
 DRAFT (2026-12-16) for review. Everything else here is sent to the AI service with

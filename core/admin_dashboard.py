@@ -181,6 +181,8 @@ def _admin_navigation():
                 "collapsible": True,
                 "items": [
                     {"title": "Help assistant settings", "icon": "smart_toy", "link": reverse_lazy("admin:assistant_assistantsettings_changelist"), "permission": _model_perm("assistant", "assistantsettings")},
+                    {"title": "Help assistant guide", "link": reverse_lazy("admin:assistant_assistantguide_changelist"), "permission": _model_perm("assistant", "assistantguide")},
+                    {"title": "Earlier guides", "link": reverse_lazy("admin:assistant_assistantguiderevision_changelist"), "permission": _model_perm("assistant", "assistantguiderevision")},
                     {"title": "Questions asked", "link": reverse_lazy("admin:assistant_assistantmessage_changelist"), "permission": _model_perm("assistant", "assistantmessage")},
                 ],
             },

@@ -95,6 +95,58 @@ class AssistantSettings(models.Model):
         return ""
 
 
+class AssistantGuide(models.Model):
+    """The guide the help assistant answers from, edited in Advanced Admin (2026-12-16).
+
+    One row. The whole text is sent with every question, except notes in
+    <!-- comments -->, which are for whoever edits it. It started as
+    assistant/knowledge/app_guide.md; every save keeps the text it replaced in
+    AssistantGuideRevision."""
+
+    SINGLETON = 1
+
+    text = models.TextField(
+        "Guide",
+        blank=True,
+        help_text=(
+            "Everything the help assistant knows about the app, sent with every question. "
+            "Notes in &lt;!-- comments --&gt; are not sent. Keep personal details out."
+        ),
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+    updated_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+", editable=False,
+    )
+
+    class Meta:
+        verbose_name = verbose_name_plural = "help assistant guide"
+
+    def __str__(self) -> str:
+        return "Help assistant guide"
+
+    @classmethod
+    def load(cls):
+        return cls.objects.get_or_create(pk=cls.SINGLETON)[0]
+
+
+class AssistantGuideRevision(models.Model):
+    """The guide as it was before one save: who replaced it and when."""
+
+    text = models.TextField()
+    replaced_at = models.DateTimeField(auto_now_add=True, db_index=True)
+    replaced_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+",
+    )
+
+    class Meta:
+        ordering = ("-replaced_at", "-id")
+        verbose_name = "earlier guide"
+        verbose_name_plural = "earlier guides"
+
+    def __str__(self) -> str:
+        return f"Guide replaced {self.replaced_at:%d %b %Y %H:%M}"
+
+
 class AssistantMessage(models.Model):
     """One question and its answer. Kept so staff can see where people get
     stuck. Holds no names or emails beyond the link to the user."""

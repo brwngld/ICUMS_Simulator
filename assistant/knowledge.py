@@ -12,15 +12,12 @@ from __future__ import annotations
 
 import re
 from datetime import timedelta
-from functools import lru_cache
-from pathlib import Path
 
 from django.db.models import Q
 from django.urls import Resolver404, resolve
 from django.utils import timezone
 from django.utils.html import strip_tags
 
-GUIDE_PATH = Path(__file__).resolve().parent / "knowledge" / "app_guide.md"
 LESSON_TEXT_LIMIT = 12000
 # An untimed attempt left open counts as "in an assessment" for this long.
 UNTIMED_WINDOW = timedelta(hours=3)
@@ -33,11 +30,13 @@ ASSESSMENT_URL_NAMES = {
 }
 
 
-@lru_cache(maxsize=1)
 def app_guide() -> str:
-    """The guide as sent to the AI: editors' notes in <!-- comments --> are removed (2026-12-16),
-    so a note meant for whoever reviews the guide never reaches the people chatting."""
-    text = re.sub(r"<!--.*?-->\s*", "", GUIDE_PATH.read_text(encoding="utf-8"), flags=re.S)
+    """The guide as sent to the AI, read fresh for every question so an edit in Advanced Admin
+    applies at once (2026-12-16). Editors' notes in <!-- comments --> are removed, so a note
+    meant for whoever edits the guide never reaches the people chatting."""
+    from .models import AssistantGuide
+
+    text = re.sub(r"<!--.*?-->\s*", "", AssistantGuide.load().text, flags=re.S)
     return text.strip() + "\n"
 
 
@@ -144,7 +143,7 @@ def _hybrid_lesson(lesson_id):
     return (f"Lesson: {lesson.title}", "\n\n".join(parts)[:LESSON_TEXT_LIMIT])
 
 
-RULES = """You are the help assistant inside the ICUMS Training Simulator, a training \
+RULES = """You are the help assistant inside the Customs Training Simulator, a training \
 platform for customs clearance in Ghana. You help students, instructors and \
 administrators who are stuck: you explain the current lesson or step, customs \
 terms, the trade documents, and how to use this app and its simulator.

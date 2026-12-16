@@ -15,7 +15,7 @@ from unfold.widgets import UnfoldAdminSelectWidget, UnfoldAdminTextInputWidget
 
 from core.admin_pagination import ModelAdmin
 
-from .models import AssistantMessage, AssistantSettings
+from .models import AssistantGuide, AssistantGuideRevision, AssistantMessage, AssistantSettings
 from .providers import ProviderError, connector_for
 
 
@@ -164,6 +164,56 @@ class AssistantSettingsAdmin(ModelAdmin):
             return self._back(object_id)
         messages.success(request, f"Connected. {cfg.model} replied: {reply.strip()[:120] or '(empty reply)'}")
         return self._back(object_id)
+
+
+@admin.register(AssistantGuide)
+class AssistantGuideAdmin(ModelAdmin):
+    """The help assistant's guide, edited here (2026-12-16). Saving keeps the replaced text."""
+
+    fields = ("text", "updated_at", "updated_by")
+    readonly_fields = ("updated_at", "updated_by")
+
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name == "text":
+            field.widget.attrs["rows"] = 40
+        return field
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def changelist_view(self, request, extra_context=None):
+        obj = AssistantGuide.load()
+        return HttpResponseRedirect(reverse("admin:assistant_assistantguide_change", args=[obj.pk]))
+
+    def save_model(self, request, obj, form, change):
+        if change and "text" in form.changed_data:
+            before = AssistantGuide.objects.filter(pk=obj.pk).values_list("text", flat=True).first() or ""
+            AssistantGuideRevision.objects.create(text=before, replaced_by=request.user)
+        obj.updated_by = request.user
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(AssistantGuideRevision)
+class AssistantGuideRevisionAdmin(ModelAdmin):
+    """Read only: the guide as it was before each save."""
+
+    list_display = ("replaced_at", "replaced_by", "length")
+    fields = ("replaced_at", "replaced_by", "text")
+    readonly_fields = fields
+
+    @admin.display(description="Length")
+    def length(self, obj):
+        return f"{len(obj.text):,} characters"
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
 
 
 @admin.register(AssistantMessage)
