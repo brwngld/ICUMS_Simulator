@@ -19,6 +19,7 @@ class AssistantSettings(models.Model):
     class ApiStyle(models.TextChoices):
         OPENAI = "openai", "OpenAI-compatible"
         ANTHROPIC = "anthropic", "Anthropic"
+        OPENROUTER = "openrouter", "OpenRouter"
 
     enabled = models.BooleanField(
         default=False,
@@ -31,7 +32,8 @@ class AssistantSettings(models.Model):
         default=ApiStyle.OPENAI,
         help_text=(
             "OpenAI-compatible covers most services and gateways (OpenAI, DeepSeek, Qwen, GLM, Kimi, "
-            "OpenRouter, Ollama and similar). Anthropic is for an Anthropic key used directly."
+            "Ollama and similar). Anthropic is for an Anthropic key used directly. OpenRouter is for an "
+            "OpenRouter key."
         ),
     )
     base_url = models.CharField(
@@ -40,7 +42,7 @@ class AssistantSettings(models.Model):
         blank=True,
         help_text=(
             "The service's address, e.g. https://api.openai.com/v1 for OpenAI-compatible services. "
-            "Leave blank for Anthropic's own address."
+            "Leave blank for Anthropic's or OpenRouter's own address."
         ),
     )
     api_key_env = models.CharField(

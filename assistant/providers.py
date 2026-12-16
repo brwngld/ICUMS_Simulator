@@ -130,7 +130,27 @@ class Anthropic:
             raise ProviderError(_reason(exc)) from exc
 
 
-CONNECTORS = {"openai": OpenAICompatible, "anthropic": Anthropic}
+class OpenRouter(OpenAICompatible):
+    """OpenRouter (2026-12-16): its OpenAI-compatible Chat Completions API, at its own
+    address unless Base URL says otherwise. The app names itself with OpenRouter's
+    optional X-OpenRouter-Title header; no site address is sent."""
+
+    label = "OpenRouter"
+    BASE_URL = "https://openrouter.ai/api/v1"
+
+    def _client(self, cfg):
+        import openai
+
+        return openai.OpenAI(
+            api_key=cfg.api_key(),
+            base_url=cfg.base_url.strip() or self.BASE_URL,
+            timeout=TIMEOUT_SECONDS,
+            max_retries=1,
+            default_headers={"X-OpenRouter-Title": "Customs Training Simulator"},
+        )
+
+
+CONNECTORS = {"openai": OpenAICompatible, "anthropic": Anthropic, "openrouter": OpenRouter}
 
 
 def connector_for(cfg):
