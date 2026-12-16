@@ -114,3 +114,28 @@ def test_demonstration_pay_approves_and_then_gsa_passes_in_the_recording(client,
     with enabled:
         assert client.post(pay).status_code == 404
     assert not opt_in_out.gsa_registered(world["instructor"], "C00OPTDEMO1")
+
+
+@pytest.mark.django_db
+def test_the_bill_offers_pay_demonstration_only_while_recording(client, world):
+    """The Product Group Fee Bill popup shows "Pay (Demonstration)" for a recording's own unpaid
+    request, and never for an ordinary one (2026-12-16)."""
+    client.force_login(world["instructor"])
+    ordinary = client.post(reverse("single-window-submit-opt-in-out"), json.dumps(FORM), content_type="application/json").json()
+    plain = OptInOutRequest.objects.get(opt_no=ordinary["opt_no"])
+    page = client.get(reverse("single-window-opt-in-out-detail", args=[plain.pk])).content.decode()
+    assert "Product Group Fee Bill" in page and "Pay (Demonstration)" not in page
+
+    _bind(client, world)
+    with enabled:
+        made = client.post(reverse("single-window-submit-opt-in-out"), json.dumps(FORM), content_type="application/json").json()
+        record = OptInOutRequest.all_objects.get(opt_no=made["opt_no"])
+        detail = reverse("single-window-opt-in-out-detail", args=[record.pk])
+        page = client.get(detail).content.decode()
+        assert ">Pay (Demonstration)</button>" in page
+        assert reverse("single-window-opt-in-out-demo-pay", args=[record.pk]) in page
+        assert page.index("Print</a>") < page.index("Pay (Demonstration)")
+        # The ordinary request, opened while recording, still has no button.
+        assert "Pay (Demonstration)" not in client.get(reverse("single-window-opt-in-out-detail", args=[plain.pk])).content.decode()
+        client.post(reverse("single-window-opt-in-out-demo-pay", args=[record.pk]))
+        assert "Pay (Demonstration)" not in client.get(detail).content.decode()  # paid: no bill to pay

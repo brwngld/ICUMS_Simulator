@@ -48,9 +48,22 @@ each product group is opted in until 31 December, and Payment Receipt opens the 
     <div class="dialog__actions">
       <button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-x"></use></svg>Close</button>
       <a class="btn btn--secondary" id="print-bill" href="{% url 'single-window-opt-in-out-pdf' record.pk 'bill' %}" target="_blank" rel="noopener"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Print</a>
+      {% if demo_pay %}<button class="btn btn--primary" type="button" id="demo-pay" data-url="{% url 'single-window-opt-in-out-demo-pay' record.pk %}" data-csrf="{{ csrf_token }}">Pay (Demonstration)</button>{% endif %}
     </div>
   </form>
 </dialog>
 <script>document.querySelector("#payment-bill").addEventListener("click", () => document.querySelector("#payment-dialog").showModal());</script>
+{% if demo_pay %}<script>
+  // Recording only (2026-12-16): pay this demonstration's bill, as Payments would for a real one.
+  document.querySelector("#demo-pay").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    const response = await fetch(button.dataset.url, { method: "POST", headers: { "X-CSRFToken": button.dataset.csrf, Accept: "application/json" }, credentials: "same-origin" }).catch(() => null);
+    const data = response ? await response.json().catch(() => ({})) : {};
+    if (response && response.ok && data.url) { window.location.href = data.url; return; }
+    button.disabled = false;
+    window.alert("Payment failed. " + (data.error || "Please try again."));
+  });
+</script>{% endif %}
 {% endif %}
 {% endblock %}

@@ -2165,11 +2165,15 @@ def _opt_request(request, request_id):
 @simulator_access_required
 @require_GET
 def single_window_opt_in_out_detail(request, request_id):
+    from .demonstration_opt_in_out import demonstration_opt_in_out_applies
+
     record = _opt_request(request, request_id)
     bill = record.bills.first()
     return render_student_page(request, "scenarios/single_window_opt_in_out_detail.html", {
         "record": record, "bill": bill, "items": record.items.all(), "mda_name": opt_in_out.MDAS.get(record.mda, record.mda),
         "approved": record.status == record.Status.APPROVAL, "note": opt_in_out.PERSONAL_EFFECTS_NOTE,
+        # A recording's own request can be paid here (2026-12-16); real bills are paid on the Payments page.
+        "demo_pay": record.demonstration_session_id is not None and demonstration_opt_in_out_applies(request),
     })
 
 
