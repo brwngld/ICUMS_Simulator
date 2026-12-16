@@ -10,9 +10,8 @@ from django.contrib import admin, messages
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.html import format_html, format_html_join
 from unfold.decorators import action
-from unfold.widgets import UnfoldAdminTextInputWidget
+from unfold.widgets import UnfoldAdminSelectWidget, UnfoldAdminTextInputWidget
 
 from core.admin_pagination import ModelAdmin
 
@@ -20,28 +19,46 @@ from .models import AssistantMessage, AssistantSettings
 from .providers import ProviderError, connector_for
 
 
-class ModelNameWidget(UnfoldAdminTextInputWidget):
-    """A text box with the service's model names as suggestions, so a model
-    can be picked from the list or typed in."""
-
-    def __init__(self, choices=(), attrs=None):
-        self.choices = list(choices)
-        super().__init__(attrs={"list": "assistant-models", "autocomplete": "off", **(attrs or {})})
-
-    def render(self, name, value, attrs=None, renderer=None):
-        box = super().render(name, value, attrs, renderer)
-        options = format_html_join("", '<option value="{}">', ((choice,) for choice in self.choices))
-        return format_html('{}<datalist id="assistant-models">{}</datalist>', box, options)
-
-
 class AssistantSettingsForm(forms.ModelForm):
+    """Model is a dropdown of the service's models once the list has been refreshed
+    (2026-12-16); a name the list lacks can still be typed in the box under it."""
+
+    other_model = forms.CharField(
+        label="Or type a model name",
+        required=False,
+        max_length=200,
+        widget=UnfoldAdminTextInputWidget,
+        help_text="Only if the model you want isn't in the list.",
+    )
+
     class Meta:
         model = AssistantSettings
         fields = ("enabled", "api_style", "base_url", "api_key_env", "model", "max_answer_tokens")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["model"].widget = ModelNameWidget(choices=self.instance.available_models or [])
+        names = list(self.instance.available_models or [])
+        if not names:
+            return
+        choices = [("", "Choose a model")] + [(name, name) for name in names]
+        current = (self.instance.model or "").strip()
+        if current and current not in names:
+            choices.append((current, f"{current} (not in the service's list)"))
+        self.fields["model"] = forms.ChoiceField(
+            label="Model",
+            choices=choices,
+            required=False,
+            widget=UnfoldAdminSelectWidget,
+            help_text="Use Refresh model list to update the choices.",
+        )
+
+    def clean(self):
+        cleaned = super().clean()
+        typed = (cleaned.get("other_model") or "").strip()
+        if typed:
+            cleaned["model"] = typed
+            self.instance.model = typed
+        return cleaned
 
 
 @admin.register(AssistantSettings)
@@ -55,6 +72,16 @@ class AssistantSettingsAdmin(ModelAdmin):
     )
     readonly_fields = ("key_status", "models_list", "updated_at", "updated_by")
     actions_detail = ("refresh_models", "test_connection")
+
+    def get_fieldsets(self, request, obj=None):
+        """The typed-name box only shows beside the dropdown, once there is a list."""
+        if obj is not None and obj.available_models:
+            return (
+                self.fieldsets[0], self.fieldsets[1],
+                ("Model", {"fields": ("model", "other_model", "models_list", "max_answer_tokens")}),
+                self.fieldsets[3],
+            )
+        return self.fieldsets
 
     def has_add_permission(self, request):
         return False
@@ -80,7 +107,7 @@ class AssistantSettingsAdmin(ModelAdmin):
         if not obj.available_models:
             return "None yet. Save the connection, then use Refresh model list."
         when = timezone.localtime(obj.models_refreshed_at).strftime("%d %b %Y %H:%M") if obj.models_refreshed_at else ""
-        return f"{len(obj.available_models)} models, refreshed {when}. Start typing in Model to pick one."
+        return f"{len(obj.available_models)} models, refreshed {when}. Choose one in Model."
 
     def save_model(self, request, obj, form, change):
         obj.updated_by = request.user
