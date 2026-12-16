@@ -4,7 +4,6 @@ import re
 
 TEMPLATE_DIR = pathlib.Path(__file__).resolve().parent.parent / "templates"
 VERSIONS = {
-    "simulator-portal.css": "20261010-1",
     "cargo-page.css": "20261010-1",
     "ucr-create.css": "20261010-1",
     "ucr-document-codes.js": "20261010-1",

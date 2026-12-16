@@ -10,7 +10,6 @@ REQUIRED_ASSETS = (
     "css/app.css",
     "css/dash.css",
     "css/admin-dashboard.css",
-    "css/simulator-portal.css",
     "css/cargo-page.css",
     "js/theme.js",
 )

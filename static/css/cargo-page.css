@@ -23,7 +23,7 @@
 .secondary-button, .reset-button { color: #475569; border: 1px solid #cbd5e1; background: #fff; }
 .cargo-table-wrap { overflow-x: auto; }
 .cargo-panel table { min-width: 38rem; }
-/* Cell sizes come from the simulator type scale (simulator-portal.css); this
+/* Cell sizes come from the simulator type scale; this
    sheet only owns the panel's padding, ink and rules. */
 .cargo-panel th { padding: .7rem .58rem; color: #475569; border-bottom: 2px solid #e2e8f0; background: #eef0fd; text-align: left; }
 .cargo-panel td { padding: .62rem .58rem; color: #64748b; background: #fff; }
@@ -445,7 +445,7 @@ html[data-theme="dark"] .dialog-page-indicator { color: #aab4ca; }
 }
 
 /* ── BOE and UCR roles on the shared type scale ──────────────────────────────
-   Measures come from the simulator type scale (simulator-portal.css); the tabs
+   Measures come from the simulator type scale; the tabs
    and command buttons there already cover these pages. What is BOE/UCR's own is
    the ink of its value boxes and the bare <label> that heads a search or
    summary grid instead of a table header. */
