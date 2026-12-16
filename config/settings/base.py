@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "reports.apps.ReportsConfig",
     "assessment.apps.AssessmentConfig",
     "hybrid.apps.HybridConfig",
+    "assistant.apps.AssistantConfig",
 ]
 
 MIDDLEWARE = [

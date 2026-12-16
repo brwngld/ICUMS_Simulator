@@ -176,6 +176,15 @@ def _admin_navigation():
                 ],
             },
             {
+                # Help assistant chat (2026-12-16): connection, model, and the question log.
+                "title": "Help assistant",
+                "collapsible": True,
+                "items": [
+                    {"title": "Help assistant settings", "icon": "smart_toy", "link": reverse_lazy("admin:assistant_assistantsettings_changelist"), "permission": _model_perm("assistant", "assistantsettings")},
+                    {"title": "Questions asked", "link": reverse_lazy("admin:assistant_assistantmessage_changelist"), "permission": _model_perm("assistant", "assistantmessage")},
+                ],
+            },
+            {
                 "title": "Simulator",
                 "collapsible": True,
                 "items": [

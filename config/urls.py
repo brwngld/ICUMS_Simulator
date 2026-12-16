@@ -50,6 +50,8 @@ urlpatterns = [
     # Theory & Practical (hybrid) system: namespace mounted in Stage 1, pages
     # arrive stage by stage under their own prefix.
     path("hybrid/", include("hybrid.urls")),
+    # Help assistant chat (2026-12-16).
+    path("assistant/", include("assistant.urls")),
     path("media/<path:path>", core_views.media_file, name="media"),
     path("", include("core.urls")),
 ]
