@@ -295,3 +295,14 @@ def test_students_cannot_open_the_settings(ready, student, client):
     client.force_login(student)
     response = client.get(reverse("admin:assistant_assistantsettings_changelist"))
     assert response.status_code in (302, 403)
+
+
+def test_editor_notes_in_the_guide_are_not_sent():
+    """Notes for whoever reviews the guide stay in the file, not in what the AI reads (2026-12-16)."""
+    from assistant import knowledge
+
+    knowledge.app_guide.cache_clear()
+    sent = knowledge.app_guide()
+    assert "<!--" not in sent and "DRAFT" not in sent and "Bernard" not in sent
+    assert sent.startswith("# Customs Training Simulator")
+    assert "TRAINING SIMULATOR, NOT OFFICIAL ICUMS" in sent

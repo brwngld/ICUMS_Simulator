@@ -1,7 +1,11 @@
-# ICUMS Training Simulator — guide for the help assistant
+# Customs Training Simulator — guide for the help assistant
 
-DRAFT (2026-12-16) for Bernard to review. Everything here is sent to the AI
-service with each question, so keep it accurate and keep personal details out.
+<!--
+Notes for editors are kept in comments like this one: they are removed before the
+guide is sent (assistant/knowledge.py, app_guide).
+DRAFT (2026-12-16) for review. Everything else here is sent to the AI service with
+each question, so keep it accurate and keep personal details out.
+-->
 
 ## What this app is
 
@@ -100,7 +104,106 @@ number, version). Letters: G general duty, L association (CHA) fee, P penalty.
 - TIN: taxpayer identification number.
 - Reefer: refrigerated container.
 
+## Instructor tools
+
+<!-- DRAFT (2026-12-16): instructor section, written from the app's screens. Check before relying on it. -->
+
+The instructor side opens from "Instructor" in the sidebar. Administrators have
+it too.
+
+### Student progress (the instructor home)
+
+A table of the instructor's students: programme, latest training activity and
+simulator access. Search by name, Student ID or programme, and filter by
+programme and status. Students on several programmes show one row with
+"N programmes".
+
+Every student gets a Student ID (like ABCD00012/26) as soon as they register,
+are added as a student, or are enrolled. The Simulator access column and its
+button:
+- Not issued → Issue access.
+- Active → View work (opens the student's training details).
+- Expired → Renew.
+- Reset requested (the student asked) → Reset.
+Issue, Renew and Reset create a new simulator password. The student views it
+once, on their own simulator access page; the instructor's screen shows it once
+too, so a seated student can be talked through signing in. Access ends at the
+start of the next month and is then renewed. The student gets a notification
+each time. A Reset is also on the student's Training details page.
+
+### Resit requests
+
+Learners who used every final-exam attempt can ask for a resit. "Allow a resit"
+gives one more attempt and tells the learner.
+
+### Theory builder
+
+Builds theory-only courses in four steps: add courses by level (Beginner to
+Advanced), add modules and lessons, add the final exam, then publish. Learners
+see a course only once it is published.
+
+### Theory & Practical builder
+
+Builds courses that mix theory with simulator practice: add modules, add
+lessons, then publish. A lesson is either:
+- Guided Material Study: reading, materials and knowledge checks. There is no
+  simulator walkthrough, so it has no Demonstration Studio.
+- Interactive Practical: theory plus a guided practical in the simulator. It
+  opens in the Demonstration Studio.
+
+### Demonstration Studio
+
+Where an instructor builds an Interactive Practical by doing the task once in
+the simulator while it records. It has three stages: Record, Review and Done.
+The lesson has parts: Reading, Documents (the trade documents learners take
+values from: PDF or image, up to 25 MB), the Guided practical and the Task
+(the assessment).
+
+Recording the guided practical ("Record the practical"):
+1. Choose where to start: "A new UCR" or "A UCR I made before".
+2. Press "Start recording" and work in the simulator shown in the studio (or
+   "Open in a new tab" / "Wider simulator" for more room). "Pause" stops
+   recording; saving in the simulator waits until "Resume". "Stop" ends it.
+3. The studio turns what was done into numbered Lesson steps: open a screen,
+   click, type a value, choose an option, tick, pick from a lookup, attach a
+   document. Values the page fills in by itself become notes, not steps.
+4. Review the steps: edit the wording ("Learners follow these one at a time.
+   Say exactly what to click or type, and where."), add a hint, move steps up
+   or down, or remove them. "Add these steps to the lesson" keeps them.
+5. "Discard recording" throws a recording away, with everything it saved.
+Records saved while recording (UCRs, applications and so on) belong to the
+demonstration only; learners never see them in their own lists.
+
+Recording the assessment ("Record the task"): do the task once with the values
+learners must enter, then "Mark these values": tick the values learners must
+get right. A learner's score is the share they match, and 70% or more passes.
+Record again to change the marked values.
+
+"Preview as learner" shows the lesson as a learner sees it. "Next: check the
+lesson" moves to Done.
+
+Things to know:
+- Recording may be switched off on a site; the studio then says nothing is
+  recorded.
+- Some simulator actions can't be recorded yet. The simulator then says "This
+  action can't be recorded in a demonstration yet." and nothing is saved.
+- Learners follow the steps beside the reading: each step highlights the field
+  in the simulator, and "Check my step" confirms it.
+
+### Simulator support pages
+
+- Customs desk: act as the customs officers for students' submitted BOEs
+  (the steps after Submit described above).
+- BL & Manifests: the manifests and BLs students can find in Cargo Tracking.
+- Payments: students' tax bills. Payments are for training; no real money is
+  taken.
+- Currency rates: the exchange rates all students use, updated every Tuesday.
+  Saved work keeps its own rate; unpaid tax bills follow the new rate.
+- Reference Library: instructor reference UCRs (Working → Approved → Retired).
+  A UCR saved in the Demonstration Studio can be promoted into it.
+
 ## Where to get more help
 
 If something in the app seems broken or a value on the documents looks wrong,
-the learner should tell their instructor.
+the learner should tell their instructor. Instructors should tell their site
+administrator.

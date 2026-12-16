@@ -35,7 +35,10 @@ ASSESSMENT_URL_NAMES = {
 
 @lru_cache(maxsize=1)
 def app_guide() -> str:
-    return GUIDE_PATH.read_text(encoding="utf-8")
+    """The guide as sent to the AI: editors' notes in <!-- comments --> are removed (2026-12-16),
+    so a note meant for whoever reviews the guide never reaches the people chatting."""
+    text = re.sub(r"<!--.*?-->\s*", "", GUIDE_PATH.read_text(encoding="utf-8"), flags=re.S)
+    return text.strip() + "\n"
 
 
 def role_for(user) -> str:
