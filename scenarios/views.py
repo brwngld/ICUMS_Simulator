@@ -1752,7 +1752,7 @@ def application_mda_options(request):
                 ],
             })
         results.append({"id": agency.pk, "code": agency.code, "name": agency.name, "applications": applications})
-    return JsonResponse({"results": results, "location_mdas": LOCATION_MDAS,
+    return JsonResponse({"results": results, "location_mdas": LOCATION_MDAS, "boe_info_mdas": BOE_INFO_MDAS,
                          "locations": [{"code": code, "name": name} for code, name in MDA_LOCATIONS]})
 
 
@@ -1822,7 +1822,15 @@ def application_mda_request_create(request):
         warning = _gsa_warning(consignment_application.owner, mda, consignment_application.ucr)
         if warning:
             return warning
-        snapshot = _application_record_payload(consignment_application)
+        if payload.get("job_no"):
+            if (mda.code or "").upper() not in BOE_INFO_MDAS:
+                return JsonResponse({"error": "Create Application By BOE Info is for " + ", ".join(BOE_INFO_MDAS) + " only."}, status=400)
+            declaration, error = _assessed_boe(request, payload.get("job_no"), consignment_application.ucr)
+            if error:
+                return error
+            snapshot = _form_data_from_boe(declaration)
+        else:
+            snapshot = _application_record_payload(consignment_application)
         snapshot["ucr_no"] = consignment_application.ucr.ucr_no
         snapshot = json.loads(json.dumps(snapshot, cls=DjangoJSONEncoder))
         with transaction.atomic():
@@ -2360,6 +2368,82 @@ def consignment_application_mda_create(request):
         return error
     initial = json.loads(json.dumps(_application_initial_from_ucr(ucr), cls=DjangoJSONEncoder))
     record, error = _target_mda_request(request, payload, ucr, initial, check_gsa=True)
+    if error:
+        return error
+    return JsonResponse({"url": reverse("mda-consignment-application", args=(record.pk,)), "application_no": record.application_no})
+
+
+#: MDAs whose New Consignment Request has "Create Application By BOE Info" (2026-12-16). The DTRD's
+#: application removes the upfront VAT of an unregistered VAT importer from the BOE, by a post entry once
+#: approved; that step comes later.
+BOE_INFO_MDAS = ("DTRD",)
+
+
+def _application_fields():
+    """The application form's own field names ([data-app-field] in consignment_application.html)."""
+    import re
+    from django.template.loader import get_template
+
+    source = get_template("scenarios/consignment_application.html").template.source
+    return set(re.findall(r'data-app-field="([^"]+)"', source))
+
+
+def _assessed_boe(request, job_no, ucr=None):
+    """The student's assessed (or accepted) BOE with this Job No.; returns (declaration, error)."""
+    job_no = str(job_no or "").strip()
+    if not job_no:
+        return None, JsonResponse({"error": "Enter the Job No."}, status=400)
+    declaration = (BoeDeclaration.objects.select_related("ucr")
+                   .filter(owner=_effective_owner(request), job_no__iexact=job_no, demonstration_session__isnull=True,
+                           status__in=(BoeDeclaration.Status.ASSESSED, BoeDeclaration.Status.ACCEPTED))
+                   .first())
+    if declaration is None:
+        return None, JsonResponse({"error": "No assessed BOE found with that Job No."}, status=400)
+    if ucr is not None and declaration.ucr_id != ucr.pk:
+        return None, JsonResponse({"error": f"This BOE is not for UCR {ucr.ucr_no}."}, status=400)
+    return declaration, None
+
+
+def _form_data_from_boe(declaration):
+    """The application form filled from the BOE: the UCR's data, then the BOE's values for the same fields."""
+    data = _application_initial_from_ucr(declaration.ucr)
+    fields = _application_fields() | {"items", "consignor_same", "consignee_same"}
+    data.update({key: value for key, value in (declaration.form_data or {}).items() if key in fields})
+    data.update({"boe_no": declaration.declaration_no, "job_no": declaration.job_no})
+    return json.loads(json.dumps(data, cls=DjangoJSONEncoder))
+
+
+@simulator_access_required
+@require_GET
+def consignment_application_boe_search(request):
+    """Find the student's assessed BOE by Job No. for Create Application By BOE Info."""
+    declaration, error = _assessed_boe(request, request.GET.get("job_no"))
+    if error:
+        return error
+    return JsonResponse({"job_no": declaration.job_no, "boe_no": declaration.declaration_no, "ucr_no": declaration.ucr.ucr_no,
+                         "status": declaration.get_status_display()})
+
+
+@simulator_access_required
+@require_POST
+def consignment_application_from_boe(request):
+    """Create Application By BOE Info: the MDA request for the BOE's UCR, filled from the assessed BOE."""
+    blocked = _review_json_guard(request)
+    if blocked:
+        return blocked
+    try:
+        payload = json.loads(request.body.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "The request body is not valid JSON."}, status=400)
+    if not isinstance(payload, dict):
+        return JsonResponse({"error": "The request body must be a JSON object."}, status=400)
+    mda = MdaAgency.objects.filter(pk=payload.get("mda_id"), is_active=True).first()
+    if mda is None or (mda.code or "").upper() not in BOE_INFO_MDAS:
+        return JsonResponse({"error": "Create Application By BOE Info is for " + ", ".join(BOE_INFO_MDAS) + " only."}, status=400)
+    declaration, error = _assessed_boe(request, payload.get("job_no"))
+    if error:
+        return error
+    record, error = _target_mda_request(request, payload, declaration.ucr, _form_data_from_boe(declaration))
     if error:
         return error
     return JsonResponse({"url": reverse("mda-consignment-application", args=(record.pk,)), "application_no": record.application_no})

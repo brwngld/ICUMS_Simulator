@@ -400,6 +400,7 @@
   const mdaLocation = document.querySelector("#app-mda-location");
   let mdaOptions = [];
   let locationMdas = [];
+  let boeInfoMdas = [];
   let activeMdaRow = null;
   // Location is asked only for some MDAs (CUST).
   function updateMdaLocation() {
@@ -407,6 +408,8 @@
     const asks = locationMdas.includes(agency?.code);
     document.querySelectorAll("[data-mda-location]").forEach((element) => { element.hidden = !asks; });
     if (!asks) mdaLocation.value = "";
+    // Create Application By BOE Info only for some MDAs (DTRD).
+    document.querySelector("#app-mda-create-boe").hidden = !boeInfoMdas.includes(agency?.code);
   }
   function resetSelect(select, label = "-- Select One --") {
     select.replaceChildren(new Option(label, ""));
@@ -435,6 +438,7 @@
       const options = await response.json();
       mdaOptions = options.results;
       locationMdas = options.location_mdas || [];
+      boeInfoMdas = options.boe_info_mdas || [];
       resetSelect(mdaLocation);
       (options.locations || []).forEach((item) => mdaLocation.add(new Option(`${item.code}, ${item.name}`, item.code)));
       updateMdaLocation();
@@ -536,7 +540,14 @@
       if (requests.length) fillMdaRow(row, requests[requests.length - 1]);
     });
   }
-  document.querySelector("#app-mda-create").addEventListener("click", async (event) => {
+  document.querySelector("#app-mda-create-boe").addEventListener("click", (event) => {
+    // The BOE must be for this application's UCR; its data fills the new application.
+    const job = window.prompt("Enter the Job No. of the assessed BOE.");
+    if (!job || !job.trim()) return;
+    createMdaRequest(event.currentTarget, job.trim());
+  });
+  document.querySelector("#app-mda-create").addEventListener("click", (event) => createMdaRequest(event.currentTarget, ""));
+  async function createMdaRequest(button, jobNo) {
     const type = mdaType.value;
     const agency = mdaOptions.find((item) => String(item.id) === mdaAgency.value);
     const application = agency?.applications.find((item) => String(item.id) === mdaApplication.value);
@@ -552,10 +563,10 @@
       mdaStatus.hidden = false;
       return;
     }
-    const button = event.currentTarget;
     button.disabled = true;
     try {
       const record = await post(window.appMdaRequestCreateUrl, {
+        job_no: jobNo,
         consignment_application_id: appId,
         mda_id: agency.id,
         application_id: application.id,
@@ -580,7 +591,7 @@
     } finally {
       button.disabled = false;
     }
-  });
+  }
 
   // --- MDA Approval tab ---
   let approvalParties = Array.isArray(window.appApprovalParties) ? [...window.appApprovalParties] : [];

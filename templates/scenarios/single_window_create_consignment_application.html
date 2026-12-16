@@ -19,6 +19,8 @@
   </div>
   <p class="form-status" id="consignment-status" role="status" hidden></p>
   <div class="btn-row">
+    {# Create Application By BOE Info: only for DTRD (2026-12-16). #}
+    <button class="btn btn--secondary" id="consignment-boe" type="button" hidden><svg class="icon icon--sm"><use href="#i-file"></use></svg>Create Application By BOE Info</button>
     <button class="btn btn--secondary" id="consignment-copy" type="button"><svg class="icon icon--sm"><use href="#i-copy"></use></svg>Copy Application</button>
     <button class="btn btn--secondary" id="consignment-create" type="button"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Create Application Form</button>
   </div>
@@ -37,6 +39,24 @@
     <h3 class="form-title">Search Unique Consignment Reference Records</h3>
     <div class="table-wrap"><table class="table" style="min-width:560px"><thead><tr><th scope="col">UCR No.</th><th scope="col">Regime Type</th><th scope="col">Exporter</th><th scope="col">Importer</th></tr></thead><tbody id="consignment-ucr-results"><tr class="empty-row"><td colspan="4">No data found.</td></tr></tbody></table></div>
     <div class="dialog-footer" id="consignment-ucr-pagination"></div>
+  </form>
+</dialog>
+
+<dialog id="consignment-boe-dialog" class="dialog" aria-labelledby="consignment-boe-title" style="width:min(560px, calc(100vw - 24px))">
+  <form class="dialog__card" onsubmit="return false">
+    <div class="dialog__head"><h2 id="consignment-boe-title" class="form-title">Create Application By BOE Info</h2><button class="icon-btn" type="button" id="consignment-boe-close" aria-label="Close create application by BOE info"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv">
+      <label class="kv__label" for="consignment-boe-job">Job No.</label><div class="kv__field kv__field--wide"><input class="input" id="consignment-boe-job" maxlength="24"></div>
+    </div>
+    <div class="dialog__actions"><button class="btn btn--secondary" id="consignment-boe-search" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+    <h3 class="form-title">BOE Found</h3>
+    <div class="kv">
+      <span class="kv__label">BOE No.</span><div class="kv__field kv__field--left" id="consignment-boe-no">—</div>
+      <span class="kv__label">Status</span><div class="kv__field" id="consignment-boe-status">—</div>
+      <span class="kv__label">UCR No.</span><div class="kv__field kv__field--wide" id="consignment-boe-ucr">—</div>
+    </div>
+    <p class="dialog__help">The application is created for the BOE's UCR and filled from the assessed BOE.</p>
+    <div class="dialog__actions"><button class="btn btn--primary" id="consignment-boe-apply" type="button" disabled>Create Application</button></div>
   </form>
 </dialog>
 
@@ -84,6 +104,8 @@
       const asks = locationMdas.includes(agency?.code);
       document.querySelectorAll("[data-location]").forEach((element) => { element.hidden = !asks; });
       if (!asks) locationSelect.value = "";
+      // Create Application By BOE Info only for some MDAs (DTRD).
+      document.querySelector("#consignment-boe").hidden = !boeInfoMdas.includes(agency?.code);
     };
     const fillProcesses = () => {
       resetSelect(processSelect);
@@ -93,6 +115,7 @@
     };
     const locationSelect = document.querySelector("#consignment-location");
     let locationMdas = [];
+    let boeInfoMdas = [];
     mdaSelect.addEventListener("change", fillApplications);
     applicationSelect.addEventListener("change", fillProcesses);
     fetch("{% url 'application-mda-options' %}", { headers: { Accept: "application/json" } })
@@ -101,6 +124,7 @@
         mdaOptions = data.results || [];
         mdaOptions.forEach((item) => mdaSelect.add(new Option(`${item.code}, ${item.name}`, item.id)));
         locationMdas = data.location_mdas || [];
+        boeInfoMdas = data.boe_info_mdas || [];
         (data.locations || []).forEach((item) => locationSelect.add(new Option(`${item.code}, ${item.name}`, item.code)));
       })
       .catch(() => { resetSelect(mdaSelect, "-- Configuration unavailable --"); });
@@ -234,6 +258,48 @@
           button.disabled = false;
         });
     });
+    // --- Create Application By BOE Info (DTRD): the BOE found by Job No. gives the UCR and the data ---
+    const boeDialog = document.querySelector("#consignment-boe-dialog");
+    const boeApply = document.querySelector("#consignment-boe-apply");
+    let boeJob = null;
+    document.querySelector("#consignment-boe").addEventListener("click", () => boeDialog.showModal());
+    document.querySelector("#consignment-boe-close").addEventListener("click", () => boeDialog.close());
+    document.querySelector("#consignment-boe-search").addEventListener("click", () => {
+      const job = document.querySelector("#consignment-boe-job").value.trim();
+      if (!job) { window.alert("Enter the Job No."); return; }
+      fetch(`{% url 'consignment-application-boe-search' %}?job_no=${encodeURIComponent(job)}`, { headers: { Accept: "application/json" } })
+        .then(async (response) => {
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || "The search failed.");
+          document.querySelector("#consignment-boe-no").textContent = data.boe_no;
+          document.querySelector("#consignment-boe-status").textContent = data.status;
+          document.querySelector("#consignment-boe-ucr").textContent = data.ucr_no;
+          boeJob = data.job_no;
+          boeApply.disabled = false;
+        })
+        .catch((error) => { boeJob = null; boeApply.disabled = true; window.alert(`BOE search failed. ${error.message}`); });
+    });
+    boeApply.addEventListener("click", () => {
+      clear();
+      if (!boeJob) { window.alert("Search the Job No. first."); return; }
+      if (!typeSelect.value) { boeDialog.close(); report("Select the consignment Type first.", true); typeSelect.focus(); return; }
+      if (typeSelect.value === "SB" && !masterInput.value.trim()) { boeDialog.close(); report("Enter the Master No. for a Sub Consignment.", true); masterInput.focus(); return; }
+      if (!mdaSelect.value || !applicationSelect.value || !processSelect.value) { boeDialog.close(); report("Select the MDA, Application, and Process.", true); return; }
+      boeApply.disabled = true;
+      fetch("{% url 'consignment-application-from-boe' %}", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRFToken": "{{ csrf_token }}" },
+        body: JSON.stringify({ ...selectionPayload(), job_no: boeJob }),
+      })
+        .then(async (response) => {
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || "The application could not be created.");
+          window.alert(`Application ${data.application_no} created successfully.`);
+          location.href = data.url;
+        })
+        .catch((error) => { window.alert(`Create failed. ${error.message}`); boeApply.disabled = false; });
+    });
+
     document.querySelector("#consignment-copy-apply").addEventListener("click", () => {
       clear();
       if (!copiedSource) { window.alert("Search the application number to copy first."); return; }
