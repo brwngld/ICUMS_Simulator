@@ -130,6 +130,10 @@ class MdaApplicationAdmin(ModelAdmin):
     list_filter = ("is_active", "mda")
     # Each MDA's applications together.
     ordering = ("mda__code", "code")
+
+    class Media:
+        # A heading row above each MDA's applications on the list.
+        js = ("js/admin-mda-groups.js",)
     autocomplete_fields = ("mda",)
     inlines = (MdaProcessInline,)
 
