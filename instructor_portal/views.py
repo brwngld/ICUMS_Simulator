@@ -2121,9 +2121,9 @@ def student_detail(request, enrolment_id):
         "instructor_portal/student_detail.html",
         {
             "enrolment": enrolment,
-            # Simulator access moved here from the roster rows (2026-12-10):
-            # its dates, and Reset password. Theory-only students have none.
-            "needs_simulator": _instructor_enrolments(request.user).filter(student=enrolment.student, programme_version__programme__learning_track=Programme.Track.HYBRID).exists(),
+            # Simulator access moved here from the roster rows (2026-12-10): its dates, and
+            # Reset password. Every student has it, whatever their programme (2026-12-16).
+            "needs_simulator": True,
             "credential": getattr(enrolment.student, "simulator_credential", None),
             "module_rows": module_rows,
             "attempt_rows": attempt_rows,

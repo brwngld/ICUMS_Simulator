@@ -106,6 +106,10 @@ def test_the_dialog_lists_every_programme_with_its_own_review(client, roster):
 
 @pytest.mark.django_db
 def test_a_single_programme_student_keeps_the_plain_row(client, roster):
+    from accounts.models import SimulatorCredential
+
+    # An active login, so the row's action is View work (the link to the training details).
+    SimulatorCredential.objects.create(user=roster["single_enrolment"].student).issue()
     client.force_login(roster["instructor"])
     content = client.get(reverse("instructor-dashboard")).content
     assert reverse("instructor-student-detail", args=[roster["single_enrolment"].pk]).encode() in content
@@ -143,9 +147,11 @@ def test_a_student_id_shown_once_is_not_repeated_per_enrolment(client, roster):
     """The credential is the student's, so its state appears once for the row."""
     client.force_login(roster["instructor"])
     content = client.get(reverse("instructor-dashboard")).content
-    # Both students are on Theory programmes: one badge per student in the
-    # table and one on their phone card, never one per enrolment.
-    assert content.count(b'<span class="pill pill--neutral">Not needed</span>') == 4
+    # Neither student has a login yet: one badge per student in the table and
+    # one on their phone card, never one per enrolment. Theory-only students get
+    # simulator access too (2026-12-16).
+    assert content.count(b'<span class="pill pill--warn">Not issued</span>') == 2
+    assert content.count(b'<span class="pill pill--warn">Access not issued</span>') == 2
 
 
 # --- Student progress redesign (design/prototype/instructor-dashboard.html, approved 2026-12-10)
@@ -175,7 +181,7 @@ def _enrolments(*tracks):
 def test_access_badge_and_action_follow_the_credential():
     hybrid = _enrolments(Programme.Track.HYBRID)
     nobody = SimpleNamespace()
-    assert access_state(nobody, _enrolments(Programme.Track.THEORY))["label"] == "Not needed"
+    assert access_state(nobody, _enrolments(Programme.Track.THEORY))["label"] == "Not issued"
     state = access_state(nobody, hybrid)
     assert (state["label"], state["action"], state["post"]) == ("Not issued", "Issue access", True)
     soon = timezone.now() + timedelta(days=3)

@@ -11,7 +11,6 @@ from django.utils import timezone
 
 from assessments.models import TheoryAttempt
 from hybrid.models import AssessmentAttempt, FinalAttempt, LessonAttempt
-from onboarding.models import Programme
 from progress.models import LessonProgress
 from scenarios.models import ScenarioAttempt
 
@@ -67,12 +66,10 @@ def when_labels(moment, now=None):
 def access_state(student, enrolments):
     """The simulator access badge and the row's one action.
 
-    Theory-only students never use the simulator, so theirs is "Not needed".
-    Otherwise: no login yet → Issue access; a current login → View work, or
+    Every student may use the simulator, whatever their programme (2026-12-16; theory-only
+    students were "Not needed" before): no login yet → Issue access; a current login → View work, or
     Reset when the student asked for a new password; a lapsed login → Renew.
     ``post`` marks actions that issue a password rather than open a page."""
-    if all(enrolment.programme_version.programme.learning_track == Programme.Track.THEORY for enrolment in enrolments):
-        return {"key": "not_needed", "pill": "pill--neutral", "label": "Not needed", "card_label": "Not needed", "action": "View", "card_action": "View", "post": False}
     credential = getattr(student, "simulator_credential", None)
     if not credential or not credential.issued_at:
         return {"key": "not_issued", "pill": "pill--warn", "label": "Not issued", "card_label": "Access not issued", "action": "Issue access", "card_action": "Issue simulator access", "post": True}
