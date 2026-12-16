@@ -44,6 +44,8 @@ class OpenAICompatible:
 
     def __init__(self):
         self.usage = (None, None)
+        # Filled by list_models where the service says which models cost nothing.
+        self.free = []
 
     def _client(self, cfg):
         import openai
@@ -90,6 +92,7 @@ class Anthropic:
 
     def __init__(self):
         self.usage = (None, None)
+        self.free = []
 
     def _client(self, cfg):
         import anthropic
@@ -148,6 +151,32 @@ class OpenRouter(OpenAICompatible):
             max_retries=1,
             default_headers={"X-OpenRouter-Title": "Customs Training Simulator"},
         )
+
+    def list_models(self, cfg):
+        """All model names; ``self.free`` gets those OpenRouter prices at nothing."""
+        import openai
+
+        try:
+            listed = list(self._client(cfg).models.list())
+        except openai.OpenAIError as exc:
+            raise ProviderError(_reason(exc)) from exc
+        self.free = sorted({m.id for m in listed if is_free(getattr(m, "pricing", None))})
+        return sorted({m.id for m in listed})
+
+
+def is_free(pricing):
+    """Free only when every price OpenRouter lists is 0: per token, per request, per image and
+    the rest. A model priced 0 per token but charged per request is paid; tiered prices
+    (lists), variable routers (-1) and anything unreadable count as paid."""
+    if not isinstance(pricing, dict) or not pricing:
+        return False
+    for value in pricing.values():
+        try:
+            if float(value) != 0:
+                return False
+        except (TypeError, ValueError):
+            return False
+    return True
 
 
 CONNECTORS = {"openai": OpenAICompatible, "anthropic": Anthropic, "openrouter": OpenRouter}

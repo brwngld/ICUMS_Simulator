@@ -40,7 +40,16 @@ class AssistantSettingsForm(forms.ModelForm):
         names = list(self.instance.available_models or [])
         if not names:
             return
-        choices = [("", "Choose a model")] + [(name, name) for name in names]
+        free = set(self.instance.free_models or []) & set(names)
+        if free:
+            # OpenRouter: free models first, in their own group (2026-12-16).
+            choices = [
+                ("", "Choose a model"),
+                ("Free", [(name, name) for name in names if name in free]),
+                ("Paid", [(name, name) for name in names if name not in free]),
+            ]
+        else:
+            choices = [("", "Choose a model")] + [(name, name) for name in names]
         current = (self.instance.model or "").strip()
         if current and current not in names:
             choices.append((current, f"{current} (not in the service's list)"))
@@ -107,7 +116,9 @@ class AssistantSettingsAdmin(ModelAdmin):
         if not obj.available_models:
             return "None yet. Save the connection, then use Refresh model list."
         when = timezone.localtime(obj.models_refreshed_at).strftime("%d %b %Y %H:%M") if obj.models_refreshed_at else ""
-        return f"{len(obj.available_models)} models, refreshed {when}. Choose one in Model."
+        free = len(obj.free_models or [])
+        counted = f"{len(obj.available_models)} models ({free} free)" if free else f"{len(obj.available_models)} models"
+        return f"{counted}, refreshed {when}. Choose one in Model."
 
     def save_model(self, request, obj, form, change):
         obj.updated_by = request.user
@@ -120,14 +131,19 @@ class AssistantSettingsAdmin(ModelAdmin):
     def refresh_models(self, request, object_id):
         cfg = AssistantSettings.objects.get(pk=object_id)
         try:
-            names = connector_for(cfg).list_models(cfg)
+            connector = connector_for(cfg)
+            names = connector.list_models(cfg)
         except ProviderError as exc:
             messages.error(request, f"Could not get the model list: {exc}")
             return self._back(object_id)
         cfg.available_models = names
+        free = list(getattr(connector, "free", []) or [])
+        cfg.free_models = free
         cfg.models_refreshed_at = timezone.now()
-        cfg.save(update_fields=["available_models", "models_refreshed_at", "updated_at"])
-        if names:
+        cfg.save(update_fields=["available_models", "free_models", "models_refreshed_at", "updated_at"])
+        if names and free:
+            messages.success(request, f"Found {len(names)} models, {len(free)} of them free.")
+        elif names:
             messages.success(request, f"Found {len(names)} models.")
         else:
             messages.warning(request, "The service listed no models. Type the model name instead.")

@@ -61,6 +61,8 @@ class AssistantSettings(models.Model):
         help_text="Upper limit on the length of one answer.",
     )
     available_models = models.JSONField(default=list, blank=True, editable=False)
+    # The models among them the service lists at no cost (OpenRouter only, 2026-12-16).
+    free_models = models.JSONField(default=list, blank=True, editable=False)
     models_refreshed_at = models.DateTimeField(null=True, blank=True, editable=False)
     updated_at = models.DateTimeField(auto_now=True)
     updated_by = models.ForeignKey(
