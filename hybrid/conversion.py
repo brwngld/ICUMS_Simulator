@@ -93,7 +93,7 @@ def _condition_label(condition):
         return "The step's simulator screen has been opened"
     record_model, record_label = VERIFY_RECORDS[condition["record_kind"]]
     statuses = dict(record_model._meta.get_field("status").choices)
-    return f"A {record_label} saved as “{statuses[condition['required_status']]}”"
+    return f"A {record_label} saved as “{statuses.get(condition['required_status'], condition['required_status'])}”"
 
 
 def _issued_numbers(session):
@@ -127,6 +127,10 @@ def _record_condition(session, event):
 
         record = MdaConsignmentRequest.all_objects.filter(demonstration_session=session).first()
         required = (record.status if record else "SU") if submitted else "DR"
+    elif kind == "opt":
+        # An Opt In/Out request is SU once submitted and AP once its bill is
+        # paid (recorded as "updated"); it has no draft.
+        required = "SU" if submitted else "AP"
     else:
         required = "submitted" if submitted else "draft"
     return {"kind": "saved_record", "record_kind": kind, "required_status": required, "expected_fields": {}}

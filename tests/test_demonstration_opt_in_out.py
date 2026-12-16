@@ -139,3 +139,25 @@ def test_the_bill_offers_pay_demonstration_only_while_recording(client, world):
         assert "Pay (Demonstration)" not in client.get(reverse("single-window-opt-in-out-detail", args=[plain.pk])).content.decode()
         client.post(reverse("single-window-opt-in-out-demo-pay", args=[record.pk]))
         assert "Pay (Demonstration)" not in client.get(detail).content.decode()  # paid: no bill to pay
+
+@pytest.mark.django_db
+def test_a_recording_with_an_opt_in_out_submit_and_payment_can_be_reviewed(client, world):
+    """Regression: the review crashed (KeyError 'submitted') because an Opt In/Out
+    request's statuses are SU/AP, not submitted/draft."""
+    from test_demonstration_conversion import act, clicked
+    from hybrid import conversion
+
+    _bind(client, world)
+    with enabled:
+        act(world, clicked("Submit", "#submit-opt"), route="single-window-create-opt-in-out")
+        made = client.post(reverse("single-window-submit-opt-in-out"), json.dumps(FORM), content_type="application/json").json()
+        record = OptInOutRequest.all_objects.get(opt_no=made["opt_no"])
+        act(world, clicked("Pay (Demonstration)", "#demo-pay"), route="single-window-opt-in-out-detail")
+        assert client.post(reverse("single-window-opt-in-out-demo-pay", args=[record.pk])).status_code == 200
+
+    proposals = conversion.proposals_for(world["session"])
+    opt = [p for p in proposals if (p["condition"] or {}).get("record_kind") == "opt"]
+    assert [p["condition"]["required_status"] for p in opt] == ["SU", "AP"]
+    assert [p["condition_label"] for p in opt] == [
+        "A Opt In/Out request saved as “Submit”", "A Opt In/Out request saved as “Approval”",
+    ]
