@@ -1,4 +1,4 @@
-"""The GSA's inspection report applications (GS01-GS22), each with one process (GS0101 "GS01 Process", ...).
+"""The GSA's inspection report applications (GS01-GS22), each with one process (GS0101 "GS01 Process 01", ...).
 
 Added for every database, so the VPS has what was set up locally. Existing rows are left as they are.
 """
@@ -41,7 +41,7 @@ def add_applications(apps, schema_editor):
         application = MdaApplication.objects.filter(mda=gsa, code__iexact=code).first() or MdaApplication.objects.create(
             mda=gsa, code=code, name=name)
         if not MdaProcess.objects.filter(application=application, code__iexact=f"{code}01").exists():
-            MdaProcess.objects.create(application=application, code=f"{code}01", name=f"{code} Process")
+            MdaProcess.objects.create(application=application, code=f"{code}01", name=f"{code} Process 01")
 
 
 class Migration(migrations.Migration):
