@@ -1569,8 +1569,10 @@ MDA_DOCUMENT_CODES = {
 def _attach_generated_mda_document(record):
     """Generate the approved MDA application's document and attach it to the UCR
     eDocuments list, so the submitted view can serve and display it."""
-    document_code, document_name = MDA_DOCUMENT_CODES.get(
-        record.application.code.upper(), ("017", "Import Declaration Form"))
+    # IDF by its application code; the GSA by its MDA, whose applications are GS01-GS22.
+    document_code, document_name = (MDA_DOCUMENT_CODES.get(record.application.code.upper())
+                                    or MDA_DOCUMENT_CODES.get(record.mda.code.upper())
+                                    or ("017", "Import Declaration Form"))
     ucr = record.consignment_application.ucr
     documents = [dict(item) for item in (ucr.documents or [])]
     if any(str(doc.get("reference", "")) == record.application_no for doc in documents):

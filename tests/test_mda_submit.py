@@ -150,6 +150,9 @@ def test_gsa_submit_auto_approves():
     response = client.post(submit, {})
     assert response.status_code == 200
     assert response.json()["status"] == "AP, Approved"
+    # Its applications are GS01-GS22, so the permit is found by the MDA, not the application code.
+    ucr = UcrDeclaration.objects.get(pk=record.consignment_application.ucr_id)
+    assert ucr.documents[-1] == {"code": "027", "name": "GHANA STANDARDS AUTHORITY PERMIT", "reference": record.application_no}
 
 
 @pytest.mark.django_db
