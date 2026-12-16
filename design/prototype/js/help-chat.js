@@ -235,13 +235,22 @@
     busy = false; syncSend();
   }
 
+  /* Signed out since the page opened (approved 2026-12-16). */
+  function showSignedOut(msg) {
+    msg.classList.add("msg--error");
+    msg.querySelector(".msg__bubble").innerHTML = 'You\'ve been signed out. <a href="#">Sign in again</a> to keep chatting.';
+    busy = false; syncSend(); scroll();
+  }
+
   function answerTo(q) {
     busy = true; syncSend();
     var msg = addBot();
     var my = ++runId;
     setTimeout(function () {
       if (my !== runId) return;
-      if (document.body.getAttribute("data-help-fail") === "on") { showError(msg, q); return; }
+      var fail = document.body.getAttribute("data-help-fail");
+      if (fail === "signedout") { showSignedOut(msg); return; }
+      if (fail === "on") { showError(msg, q); return; }
       stream(msg, pick(q, mode()), function () { busy = false; syncSend(); });
     }, 700);
   }
@@ -318,7 +327,8 @@
     ]);
     addDemoRow("Network", "fail", [
       ["ok", "Working", function () { document.body.removeAttribute("data-help-fail"); }],
-      ["fail", "Failing", function () { document.body.setAttribute("data-help-fail", "on"); }]
+      ["fail", "Failing", function () { document.body.setAttribute("data-help-fail", "on"); }],
+      ["signedout", "Signed out", function () { document.body.setAttribute("data-help-fail", "signedout"); }]
     ]);
   });
 })();

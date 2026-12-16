@@ -40,7 +40,7 @@ becomes static and collapsible; below it the same sidebar is a drawer).
 | Simulator access issued (2026-12-10) | In review |
 | Theory builder · level ladder (2026-12-10) | Approved 2026-12-11 |
 | Dark theme, every app page (2026-12-10) | Approved — implemented 2026-12-10 |
-| Help assistant chat (2026-12-16) — `help-assistant.html`, `css/help-chat.css`, `js/help-chat.js` | Approved 2026-12-16 — look and copy; answers are canned until the Claude backend is built |
+| Help assistant chat (2026-12-16) — `help-assistant.html`, `css/help-chat.css`, `js/help-chat.js` | Approved 2026-12-16 — look and copy; answers are canned until the Claude backend is built; signed-out message added 2026-12-16 |
 
 ## States
 

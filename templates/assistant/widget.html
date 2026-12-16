@@ -1,5 +1,5 @@
 {% load static %}{% if show %}
   {# Help assistant chat (approved 2026-12-16, design/prototype/help-assistant.html). #}
-  <link rel="stylesheet" href="{% static 'css/help-chat.css' %}?v=20261216-2">
-  <script src="{% static 'js/help-chat.js' %}?v=20261216-1" defer data-ask-url="{% url 'assistant-ask' %}" data-csrf="{{ csrf }}" data-assessment="{{ assessment|yesno:'1,0' }}"></script>
+  <link rel="stylesheet" href="{% static 'css/help-chat.css' %}?v=20261216-3">
+  <script src="{% static 'js/help-chat.js' %}?v=20261216-2" defer data-ask-url="{% url 'assistant-ask' %}" data-login-url="{% url 'login' %}" data-csrf="{{ csrf }}" data-assessment="{{ assessment|yesno:'1,0' }}"></script>
 {% endif %}

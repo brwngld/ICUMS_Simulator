@@ -1,13 +1,14 @@
 /* Help assistant chat — approved 2026-12-16 (design/prototype/help-assistant.html,
    js/help-chat.js). Same markup and copy as the prototype; answers come from
    /assistant/ask/ (assistant/views.py), streamed as newline-delimited JSON.
-   The script tag carries data-ask-url, data-csrf and data-assessment. */
+   The script tag carries data-ask-url, data-login-url, data-csrf and data-assessment. */
 (function () {
   "use strict";
 
   var script = document.currentScript;
   var ASK_URL = script.getAttribute("data-ask-url");
   var CSRF = script.getAttribute("data-csrf");
+  var LOGIN_URL = script.getAttribute("data-login-url") || "/accounts/login/";
   var IN_ASSESSMENT = script.getAttribute("data-assessment") === "1";
   var STORE = "help-assistant";
 
@@ -206,6 +207,14 @@
     busy = false; syncSend(); scroll();
   }
 
+  /* Signed out since the page opened (approved 2026-12-16). */
+  function showSignedOut(msg) {
+    msg.classList.add("msg--error");
+    var href = LOGIN_URL + "?next=" + encodeURIComponent(location.pathname + location.search);
+    msg.querySelector(".msg__bubble").innerHTML = "You've been signed out. <a href=\"" + esc(href) + "\">Sign in again</a> to keep chatting.";
+    busy = false; syncSend(); scroll();
+  }
+
   function answerTo(q) {
     busy = true; syncSend();
     var msg = addBot(null);
@@ -238,6 +247,7 @@
       body: JSON.stringify({ question: q, conversation: state.conversation, page_path: location.pathname, page_title: pageTitle() }),
       signal: controller ? controller.signal : undefined
     }).then(function (res) {
+      if (res.status === 401) { var out = new Error("signed out"); out.signedOut = true; throw out; }
       if (!res.ok || !res.body) throw new Error("HTTP " + res.status);
       var reader = res.body.getReader(), decoder = new TextDecoder();
       function pump() {
@@ -260,6 +270,7 @@
       busy = false; syncSend(); scroll();
     }).catch(function (err) {
       if (err && err.name === "AbortError") return;
+      if (err && err.signedOut) { showSignedOut(msg); return; }
       showError(msg, q);
     });
   }

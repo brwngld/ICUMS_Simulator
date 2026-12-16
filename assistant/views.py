@@ -17,7 +17,6 @@ import time
 import uuid
 from datetime import timedelta
 
-from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse, StreamingHttpResponse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -45,9 +44,12 @@ def _body(request) -> dict:
     return data if isinstance(data, dict) else {}
 
 
-@login_required
 @require_POST
 def ask(request):
+    # A signed-out browser gets 401, not the sign-in page, so the chat can say
+    # it was signed out rather than blame the connection.
+    if not request.user.is_authenticated:
+        return JsonResponse({"error": "signed out"}, status=401)
     data = _body(request)
     question = str(data.get("question") or "").strip()
     if not question or len(question) > MAX_QUESTION_CHARS:

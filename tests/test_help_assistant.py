@@ -133,6 +133,10 @@ def test_widget_for_every_role(ready, who, request):
     assert "help-chat.js" in html and 'data-assessment="0"' in html
 
 
+def test_widget_knows_where_to_sign_in_again(ready, student):
+    assert f'data-login-url="{reverse("login")}"' in _widget(student)
+
+
 def test_widget_not_for_visitors_or_inside_advanced_admin(ready, admin_user):
     assert "help-chat.js" not in _widget(AnonymousUser())
     assert "help-chat.js" not in _widget(admin_user, "/admin/")
@@ -214,7 +218,7 @@ def test_too_many_questions_in_a_minute(ready, student, client):
 
 
 def test_signed_out_and_bad_requests(ready, student, client):
-    assert client.post(reverse("assistant-ask"), data="{}", content_type="application/json").status_code == 302
+    assert client.post(reverse("assistant-ask"), data="{}", content_type="application/json").status_code == 401
     client.force_login(student)
     assert client.get(reverse("assistant-ask")).status_code == 405
     response, _ = _ask(client, question="   ")

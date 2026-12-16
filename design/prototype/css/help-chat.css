@@ -80,6 +80,7 @@
 
 .msg--error .msg__bubble { background: var(--error-50); border-color: var(--error-200); color: var(--error); }
 .msg--error button { align-self: flex-start; }
+.msg--error .msg__bubble a { color: inherit; font-weight: 600; text-decoration: underline; }
 
 .typing { display: inline-flex; gap: 4px; padding: 4px 0; }
 .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); animation: help-dot 1.2s infinite ease-in-out; }
