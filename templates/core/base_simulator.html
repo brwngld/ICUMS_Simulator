@@ -60,7 +60,7 @@ body (block base); Unfold still supplies the <head>.
     {% if simulator_access %}
       <div class="sim-tools">
         {% if simulator_seconds_left is not None %}
-          <span class="session hide-sm" data-session-seconds="{{ simulator_seconds_left }}" data-session-reset-url="{% url 'simulator-keepalive' %}" title="Your simulator session ends after 30 minutes without activity"><svg class="icon icon--sm"><use href="#i-clock"></use></svg><span data-session-left aria-label="Time left in your simulator session">{% widthratio simulator_seconds_left 60 1 %}:00</span><button type="button" data-session-reset>Reset</button></span>
+          <span class="session hide-sm" data-session-seconds="{{ simulator_seconds_left }}" data-session-reset-url="{% url 'simulator-keepalive' %}" data-csrf="{{ csrf_token }}" title="Your simulator session ends after 30 minutes without activity"><svg class="icon icon--sm"><use href="#i-clock"></use></svg><span data-session-left aria-label="Time left in your simulator session">{% widthratio simulator_seconds_left 60 1 %}:00</span><button type="button" data-session-reset>Reset</button></span>
         {% endif %}
         <a class="icon-btn" href="{% url 'account-notifications' %}" aria-label="Notifications{% if unread_notifications %}, {{ unread_notifications }} unread{% endif %}"><svg class="icon"><use href="#i-bell"></use></svg>{% if unread_notifications %}<span class="count-badge" aria-hidden="true">{{ unread_notifications }}</span>{% endif %}</a>{% include "core/_session_timer.html" %}
         <button type="button" class="icon-btn hide-sm" data-share aria-label="Share this page"><svg class="icon"><use href="#i-share"></use></svg></button>
@@ -199,8 +199,8 @@ body (block base); Unfold still supplies the <head>.
       const timer = setInterval(draw, 1000);
       draw();
       chip.querySelector('[data-session-reset]').addEventListener('click', async () => {
-        const csrf = document.cookie.split('; ').find((c) => c.startsWith('csrftoken='))?.split('=')[1] || '';
-        const response = await fetch(chip.dataset.sessionResetUrl, { method: 'POST', headers: { 'X-CSRFToken': csrf, 'Accept': 'application/json' } });
+        // The CSRF cookie is HttpOnly, so the token comes from the chip.
+        const response = await fetch(chip.dataset.sessionResetUrl, { method: 'POST', headers: { 'X-CSRFToken': chip.dataset.csrf, 'Accept': 'application/json' } });
         const data = await response.json().catch(() => ({ seconds_left: 0 }));
         deadline = Date.now() + (data.seconds_left || 0) * 1000;
         draw();

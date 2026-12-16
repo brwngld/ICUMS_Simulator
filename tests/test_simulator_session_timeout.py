@@ -77,3 +77,18 @@ def test_the_icums_service_centre_is_labelled_for_the_real_system_only(client, d
     html = client.get(reverse("simulator-portal")).content.decode()
     assert "030-275-0140" in html and "059-692-1182" in html and "info@icums.gov.gh" in html
     assert html.count("For the real ICUMS system only") == html.count("ICUMS Service Centre")
+
+
+def test_reset_works_with_the_token_the_chip_carries(db, learner):
+    """The CSRF cookie is HttpOnly, so the page sends the token from the chip (2026-12-16)."""
+    import re
+
+    from django.test import Client
+
+    client = _signed_in(Client(enforce_csrf_checks=True), learner, idle_seconds=SIMULATOR_IDLE_SECONDS - 60)
+    html = client.get(reverse("simulator-portal")).content.decode()
+    chip = re.search(r'<span class="session[^>]*data-session-seconds=[^>]*>', html).group(0)
+    token = re.search(r'data-csrf="([^"]+)"', chip).group(1)
+    assert client.post(reverse("simulator-keepalive")).status_code == 403
+    response = client.post(reverse("simulator-keepalive"), HTTP_X_CSRFTOKEN=token)
+    assert response.status_code == 200 and response.json()["seconds_left"] > SIMULATOR_IDLE_SECONDS - 5
