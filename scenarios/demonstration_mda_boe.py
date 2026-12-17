@@ -450,7 +450,7 @@ def _scoped_boe_save(request, session):
         action_code=BOE_SAVE_ACTION_CODE,
         payload={"job_no": target.job_no, "result_status": "saved"},
     )
-    return JsonResponse({"saved": True, "section": section})
+    return JsonResponse({"saved": True, "section": section, "rate_updated": getattr(target, "rate_updated", False)})
 
 
 def _scoped_boe_submit(request, session):
@@ -488,6 +488,13 @@ def _scoped_boe_submit(request, session):
         if request.headers.get("Accept", "").startswith("application/json"):
             return JsonResponse({"error": message}, status=400)
         messages.error(request, message)
+        return redirect("boe-declaration", target.pk)
+    from .views import BOE_RATE_CHANGED, boe_rate_out_of_date
+
+    if boe_rate_out_of_date(target):
+        if request.headers.get("Accept", "").startswith("application/json"):
+            return JsonResponse({"error": BOE_RATE_CHANGED}, status=400)
+        messages.error(request, BOE_RATE_CHANGED)
         return redirect("boe-declaration", target.pk)
 
     with transaction.atomic():

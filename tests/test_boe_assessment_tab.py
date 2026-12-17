@@ -31,7 +31,20 @@ def boe(client):
     return declaration
 
 
+def rate_in_force(declaration):
+    """Make the BOE's own exchange rate the rate in force, so Submit accepts it (2026-12-17)."""
+    from decimal import Decimal
+
+    from scenarios.models import CurrencyRate
+
+    data = BoeDeclaration.objects.get(pk=declaration.pk).form_data or {}
+    code = str(data.get("currency") or "").split(",", 1)[0].strip().upper()
+    if code and code != "GHS" and data.get("exchange_rate"):
+        CurrencyRate.objects.update_or_create(code=code, defaults={"rate": Decimal(str(data["exchange_rate"]))})
+
+
 def _assess(client, declaration):
+    rate_in_force(declaration)
     client.post(reverse("boe-submit", args=(declaration.pk,)))
     BoeStageEvent.objects.create(declaration=BoeDeclaration.objects.get(pk=declaration.pk), name="Assessment")
     return BoeDeclaration.objects.get(pk=declaration.pk)

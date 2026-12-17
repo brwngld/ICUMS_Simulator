@@ -997,6 +997,7 @@
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRFToken": "{{ csrf_token }}" },
             body: JSON.stringify({
+              refresh_rate: true,
               user_reference: document.querySelector("#general-user-reference")?.value || "",
               customs_office: document.querySelector("#general-office-code")?.value || "",
               declaration_form_type: document.querySelector("#general-form-type")?.value || "G",
@@ -1018,6 +1019,12 @@
             if (!cargoResponse.ok) throw new Error(cargoData.error || "The draft could not be saved.");
           }
           const moveOn = window.confirm("Saved as draft. Your General tab entries are stored.\n\nClick OK to continue to BL/AWB.");
+          if (data.rate_updated) {
+            // The amounts were worked out again at today's rate: show them.
+            location.hash = moveOn ? "blawb" : "general";
+            location.reload();
+            return;
+          }
           if (moveOn) document.querySelector('.boe-tab[data-boe-tab="blawb"]')?.click();
         } catch (error) {
           window.alert(`Save failed. ${error.message}`);
@@ -1439,7 +1446,10 @@
             method: "POST",
             headers: { Accept: "application/json", "X-CSRFToken": "{{ csrf_token }}" },
           });
-          if (!response.ok) throw new Error("The declaration could not be submitted.");
+          if (!response.ok) {
+            const payload = await response.json().catch(() => ({}));
+            throw new Error(payload.error || "The declaration could not be submitted.");
+          }
           window.alert("Declaration submitted. The customs response stages are now open.");
           location.reload();
         } catch (error) {

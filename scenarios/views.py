@@ -33,7 +33,7 @@ from .country_codes import COUNTRY_CODES, COUNTRY_CODE_SET
 from . import simulator_session
 
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
-from .currency import CURRENCY_NAMES, current_rates, rates_for, refresh_if_due
+from .currency import CURRENCY_NAMES, current_rates, rate_valid_until, rates_for, refresh_if_due
 from .customs_process import processing_history, receive_boe
 from .models import CUSTOMS_ZONES
 from .models import CustomsOfficeCode as CustomsOfficeCodeModel
@@ -41,7 +41,7 @@ from .models import CustomsAreaCode
 from .models import (BillOfLading, CommercialDocument, ScenarioActionDefinition, ScenarioAttempt, ScenarioDocument,
                      ScenarioVersion, TrainingStakeholder, TrainingServiceProvider, UcrDeclaration, UcrDocumentAttachment,
                      allocate_ucr_number, purge_expired_ucr_drafts)
-from .models import BoeDeclaration, BoeObjectionFile, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
+from .models import BoeBill, BoeDeclaration, BoeObjectionFile, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
 from django.core.files.base import ContentFile
 from .boe_bills import at_rates, update_bills
 from .boe_objection import open_objection, submit_objection
@@ -2924,7 +2924,12 @@ def _boe_declaration_context(declaration):
         "declarant": declaration.ucr.provider_code,
     }
     doc_date = timezone.localtime(declaration.created_at)
-    expiry_date = doc_date + timedelta(days=90)
+    # The first payment falls due when the exchange rate in force runs out
+    # (the Monday before the next Tuesday's rates). Until the BOE is paid the
+    # date moves on each week; once paid it stays at the week it was paid in.
+    paid_at = (declaration.bills.filter(kind=BoeBill.Kind.GENERAL, received_at__isnull=False)
+               .order_by("received_at").values_list("received_at", flat=True).first())
+    expiry_date = rate_valid_until(paid_at or timezone.now())
     general_values = {
         "job_no": declaration.job_no,
         "boe_no": declaration.declaration_no,
@@ -3342,6 +3347,49 @@ def _boe_target_item(data, payload):
     return items, index, None
 
 
+BOE_RATE_CHANGED = ("The exchange rate has changed. Click Save as Draft to update this declaration "
+                    "to the current exchange rate, then submit again.")
+
+
+def _boe_current_rate(data):
+    """(stored, current) exchange rates for the BOE's currency, as Decimals; None when it has none."""
+    code = str((data or {}).get("currency") or "").split(",", 1)[0].strip().upper()
+    current = current_rates().get(code)
+    if not code or current is None:
+        return None
+    return _boe_number((data or {}).get("exchange_rate")), Decimal(current)
+
+
+def boe_rate_out_of_date(declaration):
+    """True when the draft's exchange rate is no longer the rate in force."""
+    refresh_if_due()
+    rates = _boe_current_rate(declaration.form_data)
+    return bool(rates) and rates[0] != rates[1]
+
+
+def _boe_to_current_rate(data):
+    """The draft's values at the exchange rate in force (General tab's Save as Draft, 2026-12-17)."""
+    refresh_if_due()
+    rates = _boe_current_rate(data)
+    if not rates:
+        return data
+    current = rates[1]
+    data = at_rates(data, {"exchange_rate": str(current), "usd_rate": current_rates()["USD"]})
+    cent = Decimal("0.01")
+    invoice_fcy = _boe_number(data.get("boe_invoice_fcy"))
+    if invoice_fcy is not None:
+        data["boe_invoice_ncy"] = str((invoice_fcy * current).quantize(cent, rounding=ROUND_HALF_UP))
+    for item in data.get("items") or []:
+        if not isinstance(item, dict):
+            continue
+        if item.get("exchange_rate"):
+            item["exchange_rate"] = str(current)
+        unit_fcy = _boe_number(item.get("unit_fob_fcy"))
+        if unit_fcy is not None:
+            item["unit_fob_ncy"] = str((unit_fcy * current).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP))
+    return data
+
+
 def _apply_boe_section(declaration, payload):
     """Apply one saved BOE tab (general, BL/AWB, invoice, documents, item)
     to the declaration's form data. Returns ``(section, None)`` on success
@@ -3532,6 +3580,12 @@ def _apply_boe_section(declaration, payload):
         _boe_renumber_items(items)
         data["items"] = items
     else:
+        # Only the General tab's Save as Draft (it sends refresh_rate) brings the
+        # draft to today's exchange rate; the Summary tab's save does not.
+        if payload.get("refresh_rate"):
+            before = data.get("exchange_rate")
+            data = _boe_to_current_rate(data)
+            declaration.rate_updated = str(before or "") != str(data.get("exchange_rate") or "")
         data["user_reference"] = str(payload.get("user_reference", "")).strip()[:200]
         taxpayer = str(payload.get("taxpayer", "importer")).strip().lower()
         data["taxpayer"] = taxpayer if taxpayer in ("importer", "consignee", "declarant") else "importer"
@@ -3609,7 +3663,7 @@ def boe_save_general_draft(request, declaration_id):
     if error:
         return error
     declaration.save(update_fields=("form_data", "updated_at"))
-    return JsonResponse({"saved": True, "section": section})
+    return JsonResponse({"saved": True, "section": section, "rate_updated": getattr(declaration, "rate_updated", False)})
 
 
 def required_mda_agencies(hs_codes):
@@ -3654,6 +3708,11 @@ def boe_submit(request, declaration_id):
         if request.headers.get("Accept", "").startswith("application/json"):
             return JsonResponse({"error": message}, status=400)
         messages.error(request, message)
+        return redirect("boe-declaration", declaration_id=declaration.pk)
+    if boe_rate_out_of_date(declaration):
+        if request.headers.get("Accept", "").startswith("application/json"):
+            return JsonResponse({"error": BOE_RATE_CHANGED}, status=400)
+        messages.error(request, BOE_RATE_CHANGED)
         return redirect("boe-declaration", declaration_id=declaration.pk)
     with transaction.atomic():
         declaration.status = BoeDeclaration.Status.SUBMITTED

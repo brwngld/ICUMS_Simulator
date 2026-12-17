@@ -41,6 +41,11 @@ def _make_idf(owner, ucr_no, idf_no="CD202609MOTIIDF0000001"):
         items=[{"hs_code": "8703240000", "description": "MOTOR CAR", "quantity": "1"}],
     )
     enrolment.delete()  # only the consignment linkage is needed for this test
+    # The consignment's rate is the one in force, so a BOE made from it can be submitted
+    # (a BOE whose rate has changed is refused until it is saved again, 2026-12-17).
+    from scenarios.models import CurrencyRate
+
+    CurrencyRate.objects.update_or_create(code="JPY", defaults={"rate": Decimal("0.0696")})
     return MdaConsignmentRequest.objects.create(
         consignment_application=consignment,
         owner=consignment.owner,

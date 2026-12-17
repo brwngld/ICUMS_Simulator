@@ -139,6 +139,11 @@ def last_change_day(now):
     return today - timedelta(days=(today.weekday() - CHANGE_DAY) % 7)
 
 
+def rate_valid_until(now):
+    """The last day the rates in force at ``now`` apply: the Monday before the next Tuesday."""
+    return last_change_day(now) + timedelta(days=6)
+
+
 def refresh_if_due():
     """Follow the feed every Tuesday, on the first page that needs the rates.
 
