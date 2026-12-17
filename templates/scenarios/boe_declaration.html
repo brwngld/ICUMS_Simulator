@@ -613,7 +613,14 @@
         if (!main || !codeBox) return;
         const sep = wrap.dataset.sep || ", ";
         const cut = main.value.indexOf(sep);
-        if (cut >= 0) { codeBox.value = main.value.slice(0, cut); main.value = main.value.slice(cut + sep.length); }
+        // Split a saved "CODE, NAME" only when the code box is empty or holds
+        // that same code. A name with a comma of its own (an HS description
+        // such as "Rice, semi-milled …") must never replace the code (2026-12-17).
+        const head = cut >= 0 ? main.value.slice(0, cut).trim() : "";
+        const current = codeBox.value.trim();
+        if (cut >= 0 && (!current || current.toUpperCase() === head.toUpperCase())) {
+          codeBox.value = head; main.value = main.value.slice(cut + sep.length);
+        }
         else if (!codeBox.value && main.value.trim().includes(" ")) {
           // "CODE NAME" saved without a comma (e.g. "ELU1 CEPS ELUBO"): codes have no spaces.
           const text = main.value.trim(), space = text.indexOf(" ");
@@ -1032,7 +1039,25 @@
         itemPanel?.querySelectorAll("[data-item-detail]").forEach((node) => { node.hidden = node.dataset.itemDetail !== key; });
         if (scroll) itemPanel?.scrollIntoView({ block: "start" });
       };
-      itemPanel?.querySelectorAll(".item-open").forEach((button) => button.addEventListener("click", () => showItemView(button.dataset.index)));
+      const bindItemOpen = (scope) => scope?.querySelectorAll(".item-open").forEach((button) => button.addEventListener("click", () => showItemView(button.dataset.index)));
+      bindItemOpen(itemPanel);
+      // After an item is saved the Item List is redrawn from the server (2026-12-17),
+      // so it shows the saved HS code and values without a page reload that
+      // would drop what is unsaved on the other tabs.
+      const refreshItemList = async () => {
+        const table = document.querySelector("#item-list-table");
+        if (!table) return;
+        try {
+          const response = await fetch(location.pathname, { headers: { Accept: "text/html" }, credentials: "same-origin" });
+          if (!response.ok) return;
+          const fresh = new DOMParser().parseFromString(await response.text(), "text/html").querySelector("#item-list-table tbody");
+          if (!fresh) return;
+          table.tBodies[0].replaceWith(document.importNode(fresh, true));
+          bindItemOpen(table);
+        } catch (_error) {
+          // The saved data is safe; the list catches up on the next reload.
+        }
+      };
       // Clicking the Item tab shows the Item List; a refresh while editing an
       // item reopens that item.
       document.querySelector('.boe-tab[data-boe-tab="item"]')?.addEventListener("click", () => showItemView("list", false));
@@ -1353,6 +1378,7 @@
           try {
             await postItemDraft({ section: "item", index: Number(index), fields: collectItemFields(index) });
             await postItemDraft({ section: "item_taxes", index: Number(index), taxes: collectTaxRows(index) });
+            await refreshItemList();
             const moveOn = window.confirm("Saved as draft. Your item entries are stored.\n\nClick OK to return to the Item List.");
             if (moveOn) showItemView("list");
           } catch (error) {
