@@ -15,7 +15,7 @@ from unfold.widgets import UnfoldAdminSelectWidget, UnfoldAdminTextInputWidget
 
 from core.admin_pagination import ModelAdmin
 
-from .models import AssistantGuide, AssistantGuideRevision, AssistantMessage, AssistantSettings
+from .models import KEY_NAME_RULE, AssistantGuide, AssistantGuideRevision, AssistantMessage, AssistantSettings, key_name_allowed
 from .providers import ProviderError, connector_for
 
 
@@ -34,6 +34,12 @@ class AssistantSettingsForm(forms.ModelForm):
     class Meta:
         model = AssistantSettings
         fields = ("enabled", "api_style", "base_url", "api_key_env", "model", "max_answer_tokens")
+
+    def clean_api_key_env(self):
+        name = (self.cleaned_data.get("api_key_env") or "").strip()
+        if not key_name_allowed(name):
+            raise forms.ValidationError(KEY_NAME_RULE)
+        return name
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -107,6 +113,8 @@ class AssistantSettingsAdmin(ModelAdmin):
     def key_status(self, obj):
         if not obj.api_key_env.strip():
             return "No variable named."
+        if not obj.key_name_allowed():
+            return KEY_NAME_RULE
         if obj.api_key():
             return f"Found in {obj.api_key_env} (hidden)."
         return f"{obj.api_key_env} is not set on this server. Add it to the .env file and restart."
@@ -127,7 +135,7 @@ class AssistantSettingsAdmin(ModelAdmin):
     def _back(self, object_id):
         return HttpResponseRedirect(reverse("admin:assistant_assistantsettings_change", args=[object_id]))
 
-    @action(description="Refresh model list", url_path="refresh-models", icon="refresh")
+    @action(description="Refresh model list", url_path="refresh-models", icon="refresh", permissions=["change"])
     def refresh_models(self, request, object_id):
         cfg = AssistantSettings.objects.get(pk=object_id)
         try:
@@ -149,7 +157,7 @@ class AssistantSettingsAdmin(ModelAdmin):
             messages.warning(request, "The service listed no models. Type the model name instead.")
         return self._back(object_id)
 
-    @action(description="Test connection", url_path="test-connection", icon="network_check")
+    @action(description="Test connection", url_path="test-connection", icon="network_check", permissions=["change"])
     def test_connection(self, request, object_id):
         cfg = AssistantSettings.objects.get(pk=object_id)
         missing = [p for p in (cfg.problem(),) if p and p != "The help assistant is switched off."]

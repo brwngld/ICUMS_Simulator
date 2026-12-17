@@ -15,7 +15,7 @@ from assistant import knowledge, views
 from assistant.models import AssistantMessage, AssistantSettings
 from assistant.providers import ProviderError
 
-KEY_VAR = "HELP_ASSISTANT_TEST_KEY"
+KEY_VAR = "HELP_ASSISTANT_TEST_API_KEY"
 SECRET = "sk-test-not-a-real-key-123"
 
 
@@ -102,8 +102,8 @@ def test_settings_explain_what_is_missing(db, monkeypatch):
     cfg.model = "model-a"
     assert cfg.problem() == "No base URL has been set."
     cfg.base_url = "https://gateway.example.test/v1"
-    cfg.api_key_env = "HELP_ASSISTANT_MISSING_VAR"
-    assert "HELP_ASSISTANT_MISSING_VAR is not set" in cfg.problem()
+    cfg.api_key_env = "HELP_ASSISTANT_MISSING_API_KEY"
+    assert "HELP_ASSISTANT_MISSING_API_KEY is not set" in cfg.problem()
     cfg.api_key_env = KEY_VAR
     assert cfg.problem() == ""
     # Anthropic's own address is the default, so no base URL is needed there.

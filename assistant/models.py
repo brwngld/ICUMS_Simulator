@@ -5,10 +5,20 @@ The assistant works with any AI service. Advanced Admin picks the API style,
 the service's address, the name of the environment variable that holds the
 key, and the model. The key itself is never stored in the database."""
 import os
+import re
 import uuid
 
 from django.conf import settings
 from django.db import models
+
+
+#: The only environment variables the assistant may read a key from (2026-12-17).
+KEY_NAME_PATTERN = re.compile(r"[A-Z][A-Z0-9_]*_API_KEY")
+KEY_NAME_RULE = "The API key variable must be a name ending in _API_KEY, e.g. AI_MODEL_API_KEY."
+
+
+def key_name_allowed(name) -> bool:
+    return bool(KEY_NAME_PATTERN.fullmatch((name or "").strip()))
 
 
 class AssistantSettings(models.Model):
@@ -79,8 +89,16 @@ class AssistantSettings(models.Model):
     def load(cls):
         return cls.objects.get_or_create(pk=cls.SINGLETON)[0]
 
+    def key_name_allowed(self) -> bool:
+        return key_name_allowed(self.api_key_env)
+
     def api_key(self) -> str:
-        return os.environ.get(self.api_key_env.strip(), "").strip() if self.api_key_env.strip() else ""
+        # Only a variable named *_API_KEY is ever read, so the settings can
+        # never be used to send another server secret (DJANGO_SECRET_KEY,
+        # POSTGRES_PASSWORD …) to the base URL (2026-12-17).
+        if not self.key_name_allowed():
+            return ""
+        return os.environ.get(self.api_key_env.strip(), "").strip()
 
     def problem(self) -> str:
         """Why the assistant cannot answer yet, or "" when it can."""
@@ -90,6 +108,8 @@ class AssistantSettings(models.Model):
             return "No model has been chosen."
         if self.api_style == self.ApiStyle.OPENAI and not self.base_url.strip():
             return "No base URL has been set."
+        if not self.key_name_allowed():
+            return KEY_NAME_RULE
         if not self.api_key():
             return f"The environment variable {self.api_key_env or '(none)'} is not set."
         return ""
