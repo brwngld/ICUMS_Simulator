@@ -96,6 +96,8 @@ AUTH_PASSWORD_VALIDATORS = [
 
 AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "login"
+# The public address search engines index (homepage canonical link, sitemap, robots.txt).
+SITE_ORIGIN = os.environ.get("SITE_ORIGIN", "https://www.customstrainingsimulator.tech").rstrip("/")
 LOGIN_REDIRECT_URL = "dashboard"
 LOGOUT_REDIRECT_URL = "login"
 

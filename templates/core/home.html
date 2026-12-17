@@ -1,0 +1,207 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}
+The public homepage (2026-12-17). Shown at / to anyone signed out; signed-in
+users get their dashboard there instead (core.views.dashboard). Its own
+document, like the sign-in page, so it loads no app shell. SEO: title,
+description, canonical, Open Graph and structured data (WebSite,
+EducationalOrganization, FAQPage) all point at settings.SITE_ORIGIN.
+{% endcomment %}
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customs Training Simulator · Learn ICUMS customs clearance in Ghana</title>
+  <meta name="description" content="Learn customs clearance in Ghana hands-on. Practise UCR, IDF, BOE declarations, duty, payment and Opt In/Out on ICUMS-style screens with fictional data, guided lessons and assessments.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{ site_origin }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Customs Training Simulator">
+  <meta property="og:title" content="Customs Training Simulator · Learn ICUMS customs clearance in Ghana">
+  <meta property="og:description" content="Practise real customs clearance workflows on ICUMS-style screens, safely, with fictional data. For learners, training schools and clearing firms.">
+  <meta property="og:url" content="{{ site_origin }}/">
+  <meta property="og:image" content="{{ site_origin }}{% static 'image/brand-lockup.png' %}">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Customs Training Simulator">
+  <meta name="twitter:description" content="Learn customs clearance in Ghana on ICUMS-style training screens, with fictional data.">
+  <meta name="twitter:image" content="{{ site_origin }}{% static 'image/brand-lockup.png' %}">
+  {% include "components/favicons.html" %}
+  <link href="{% static 'unfold/fonts/inter/styles.css' %}" rel="stylesheet">
+  <link href="{% static 'unfold/fonts/material-symbols/styles.css' %}" rel="stylesheet">
+  <link href="{% static 'css/home.css' %}?v=20261217-2" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "{{ site_origin }}/#website",
+        "url": "{{ site_origin }}/",
+        "name": "Customs Training Simulator",
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "EducationalOrganization",
+        "@id": "{{ site_origin }}/#organization",
+        "name": "Customs Training Simulator",
+        "url": "{{ site_origin }}/",
+        "logo": "{{ site_origin }}{% static 'image/web-app-manifest-192x192.png' %}",
+        "description": "An independent training simulator for learning customs clearance in Ghana on ICUMS-style screens with fictional data.",
+        "areaServed": {"@type": "Country", "name": "Ghana"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Is this the official ICUMS system?",
+           "acceptedAnswer": {"@type": "Answer", "text": "No. It is an independent training simulator. Nothing you do here is sent to ICUMS or the Ghana Revenue Authority."}},
+          {"@type": "Question", "name": "Do I need customs experience to start?",
+           "acceptedAnswer": {"@type": "Answer", "text": "No. Lessons start from the basics, and guided practicals walk you through each screen step by step."}},
+          {"@type": "Question", "name": "Is the data real?",
+           "acceptedAnswer": {"@type": "Answer", "text": "No. Every importer, consignment, declaration and payment in the simulator is fictional, so you can practise without risk."}},
+          {"@type": "Question", "name": "Can my school or firm use it for a group?",
+           "acceptedAnswer": {"@type": "Answer", "text": "Yes. Instructors can run courses, record demonstrations that become guided steps, and follow each learner's progress and assessments."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="home" data-public-home>
+  <a class="home-skip" href="#main">Skip to main content</a>
+
+  <header class="home-header">
+    <div class="home-wrap home-header__inner">
+      <a class="home-brand" href="/" aria-label="Customs Training Simulator home">
+        <span class="home-brand__mark" aria-hidden="true"><span class="material-symbols-outlined">settings</span></span>
+        <span class="home-brand__name">Customs Training Simulator</span>
+      </a>
+      <nav class="home-nav" aria-label="Homepage sections">
+        <a href="#practise">What you practise</a>
+        <a href="#how">How it works</a>
+        <a href="#organisations">For organisations</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="home-header__actions">
+        <a class="home-btn home-btn--ghost" href="{% url 'login' %}">Sign in</a>
+        <a class="home-btn home-btn--primary" href="{% url 'register' %}">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="home-hero">
+      <div class="home-wrap home-hero__inner">
+        <div class="home-hero__copy">
+          <p class="home-chip">Independent training simulator · not official ICUMS</p>
+          <h1>Learn customs clearance in Ghana on ICUMS-style screens</h1>
+          <p class="home-lead">Practise the full clearance journey, from the UCR to the BOE, duty and payment, with fictional data, guided lessons and assessments. Make your mistakes here, not on a live declaration.</p>
+          <div class="home-hero__actions">
+            <a class="home-btn home-btn--primary home-btn--lg" href="{% url 'register' %}">Create your account</a>
+            <a class="home-btn home-btn--ghost home-btn--lg" href="#how">See how it works</a>
+          </div>
+        </div>
+        <div class="home-journey" aria-label="The clearance journey you practise">
+          <div class="home-journey__bar"><span></span><span></span><span></span><span class="home-journey__title">Clearance journey</span></div>
+          <ol>
+            <li><span class="material-symbols-outlined" aria-hidden="true">badge</span><div><strong>UCR</strong><small>Unique Consignment Reference</small></div><em>Submitted</em></li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">description</span><div><strong>IDF application</strong><small>Import Declaration Form</small></div><em>Approved</em></li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">receipt_long</span><div><strong>BOE declaration</strong><small>Items, HS codes, values</small></div><em>Assessed</em></li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">calculate</span><div><strong>Duty and taxes</strong><small>At the exchange rate in force</small></div><em>Accepted</em></li>
+            <li><span class="material-symbols-outlined" aria-hidden="true">payments</span><div><strong>Bill payment</strong><small>Pay and track receipts</small></div><em class="is-done">Paid</em></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="practise" aria-labelledby="practise-title">
+      <div class="home-wrap">
+        <h2 id="practise-title">What you practise</h2>
+        <p class="home-section__lead">The screens and steps a declarant works through every day, rebuilt for training.</p>
+        <div class="home-grid">
+          <article class="home-card"><span class="material-symbols-outlined" aria-hidden="true">badge</span><h3>UCR</h3><p>Create and submit the Unique Consignment Reference with exporter, importer and service provider details.</p></article>
+          <article class="home-card"><span class="material-symbols-outlined" aria-hidden="true">assignment</span><h3>Applications and IDF</h3><p>Prepare the consignment application and the MDA permits it needs, including the IDF.</p></article>
+          <article class="home-card"><span class="material-symbols-outlined" aria-hidden="true">receipt_long</span><h3>BOE declaration</h3><p>Fill in the General, BL/AWB, Invoice, Documents and Item tabs, with HS codes and values.</p></article>
+          <article class="home-card"><span class="material-symbols-outlined" aria-hidden="true">calculate</span><h3>Duty and assessment</h3><p>See how duty and taxes are worked out, follow the officer stages and accept the assessment.</p></article>
+          <article class="home-card"><span class="material-symbols-outlined" aria-hidden="true">payments</span><h3>Bills and payment</h3><p>Pay bills, follow exchange-rate changes and keep track of receipts.</p></article>
+          <article class="home-card"><span class="material-symbols-outlined" aria-hidden="true">sync_alt</span><h3>Opt In/Out</h3><p>Register an importer's Opt In/Out request and pay its product group fee.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section--tint" id="how" aria-labelledby="how-title">
+      <div class="home-wrap">
+        <h2 id="how-title">How it works</h2>
+        <ol class="home-steps">
+          <li><span class="home-steps__num">1</span><h3>Learn</h3><p>Short lessons explain each procedure and the terms you meet on the screens.</p></li>
+          <li><span class="home-steps__num">2</span><h3>Watch</h3><p>Instructor demonstrations show the procedure done step by step.</p></li>
+          <li><span class="home-steps__num">3</span><h3>Practise</h3><p>Guided practicals point to each field until you can do it on your own.</p></li>
+          <li><span class="home-steps__num">4</span><h3>Get assessed</h3><p>Assessments check your work, and your progress is tracked to completion.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="home-section" id="organisations" aria-labelledby="org-title">
+      <div class="home-wrap home-split">
+        <div class="home-panel">
+          <span class="material-symbols-outlined" aria-hidden="true">school</span>
+          <h2>For learners</h2>
+          <ul>
+            <li>Start from the basics; no customs experience needed.</li>
+            <li>Practise as often as you like, with fictional data.</li>
+            <li>Ask the built-in help assistant when you are stuck.</li>
+            <li>Build the confidence to work on live declarations.</li>
+          </ul>
+          <a class="home-btn home-btn--primary" href="{% url 'register' %}">Register</a>
+        </div>
+        <div class="home-panel">
+          <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+          <h2 id="org-title">For organisations</h2>
+          <ul>
+            <li>Training schools, clearing firms and agencies can train whole groups.</li>
+            <li>Instructors build courses and record demonstrations that become guided steps.</li>
+            <li>Follow each learner's progress, practicals and assessments.</li>
+            <li>Train new staff without touching a live system.</li>
+          </ul>
+          <a class="home-btn home-btn--ghost" href="{% url 'register' %}">Get started</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section--tint" aria-labelledby="safe-title">
+      <div class="home-wrap home-safe">
+        <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+        <div>
+          <h2 id="safe-title">Safe to make mistakes</h2>
+          <p>Every importer, consignment, declaration and payment here is fictional. Nothing you do is sent to ICUMS or the Ghana Revenue Authority.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="faq" aria-labelledby="faq-title">
+      <div class="home-wrap home-faq">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <details><summary>Is this the official ICUMS system?</summary><p>No. It is an independent training simulator. Nothing you do here is sent to ICUMS or the Ghana Revenue Authority.</p></details>
+        <details><summary>Do I need customs experience to start?</summary><p>No. Lessons start from the basics, and guided practicals walk you through each screen step by step.</p></details>
+        <details><summary>Is the data real?</summary><p>No. Every importer, consignment, declaration and payment in the simulator is fictional, so you can practise without risk.</p></details>
+        <details><summary>Can my school or firm use it for a group?</summary><p>Yes. Instructors can run courses, record demonstrations that become guided steps, and follow each learner's progress and assessments.</p></details>
+      </div>
+    </section>
+
+    <section class="home-cta" aria-labelledby="cta-title">
+      <div class="home-wrap">
+        <h2 id="cta-title">Start practising customs clearance today</h2>
+        <p>Create your account and take your first lesson in minutes.</p>
+        <a class="home-btn home-btn--light home-btn--lg" href="{% url 'register' %}">Create your account</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <div class="home-wrap home-footer__inner">
+      <p><strong>Customs Training Simulator</strong> is an independent training product. It is not affiliated with, endorsed by or connected to the Ghana Revenue Authority or ICUMS.</p>
+      <nav aria-label="Footer"><a href="{% url 'register' %}">Register</a><a href="{% url 'login' %}">Sign in</a><a href="#faq">FAQ</a></nav>
+      <p class="home-footer__copy">© {% now "Y" %} Customs Training Simulator</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -24,9 +24,11 @@ def test_user_can_hold_multiple_roles():
 
 @pytest.mark.django_db
 def test_dashboard_requires_authentication(client):
+    # Signed out, / is the public homepage (2026-12-17): no dashboard content.
     response = client.get(reverse("dashboard"))
-    assert response.status_code == 302
-    assert response.url.startswith(reverse("login"))
+    assert response.status_code == 200
+    assert b"data-public-home" in response.content
+    assert "enrolment" not in (response.context or {})
 
 
 @pytest.mark.django_db

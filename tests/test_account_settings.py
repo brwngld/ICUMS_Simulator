@@ -221,7 +221,8 @@ def test_sign_out_everywhere_keeps_this_session_only(client, db):
     assert response.status_code == 302
     assert Session.objects.count() == 1
     assert staying.get(reverse("account-settings")).status_code == 200
-    assert leaving.get(reverse("dashboard")).status_code == 302
+    # Signed out: the public homepage, not the dashboard.
+    assert b"data-public-home" in leaving.get(reverse("dashboard")).content
 
 
 def test_preferences_save_and_reload_their_selection(client, student):

@@ -8,7 +8,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import redirect_to_login
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
-from django.http import FileResponse, Http404
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -29,8 +29,38 @@ from scenarios.models import UcrDocumentAttachment
 from .admin_dashboard import dashboard_callback, render_student_page
 
 
-@login_required
+def home(request):
+    """The public homepage (2026-12-17): what the simulator is, for search engines and visitors."""
+    return render(request, "core/home.html", {"site_origin": settings.SITE_ORIGIN})
+
+
+def robots_txt(request):
+    lines = [
+        "User-agent: *",
+        "Allow: /$",
+        "Allow: /accounts/register/",
+        "Allow: /accounts/login/",
+        "Allow: /static/",
+        "Disallow: /",
+        f"Sitemap: {settings.SITE_ORIGIN}/sitemap.xml",
+    ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
+
+
+def sitemap_xml(request):
+    pages = [("/", "weekly", "1.0"), (reverse("register"), "monthly", "0.8"), (reverse("login"), "monthly", "0.5")]
+    urls = "".join(
+        f"<url><loc>{settings.SITE_ORIGIN}{path}</loc><changefreq>{freq}</changefreq><priority>{priority}</priority></url>"
+        for path, freq, priority in pages
+    )
+    body = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
+    return HttpResponse(body, content_type="application/xml")
+
+
 def dashboard(request):
+    # Signed-out visitors see the public homepage; everyone else their dashboard.
+    if not request.user.is_authenticated:
+        return home(request)
     if needs_disclaimer_acceptance(request.user):
         return redirect("disclaimer")
     enrolment = requested_enrolment(request)
