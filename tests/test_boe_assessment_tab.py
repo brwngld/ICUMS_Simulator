@@ -18,7 +18,7 @@ def boe(client):
     client.force_login(owner)
     idf = _make_idf(owner, "KGHTESTUCR9900000888")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
     GhanaHSCode.objects.update_or_create(code=HS, defaults={"description": "Bolts", "import_duty": "20", "import_vat": "0", "nhil_rate": "0"})

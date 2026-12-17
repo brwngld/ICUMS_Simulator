@@ -36,6 +36,9 @@ class Stage:
     house: bool = False
     # Rows for the master BL show the master's packages and weight.
     master: bool = False
+    # Only BLs at this terminal go through it; or every BL except those at this terminal.
+    terminal: str = ""
+    not_terminal: str = ""
 
 
 def _numbered(*stages):
@@ -53,10 +56,18 @@ STAGES = _numbered(
     ("BL Approved(House)", "", "", True),
     ("Tally Submitted", "terminal"),
     ("Tally Approved", "terminal"),
-    ("Gate Out Confirm", "terminal", "[56] ICD Transfer"),
-    ("Auto Carry In Report Approved", "delivery", "[11] ICD Transfer Declaration"),
-    ("Gate In Confirm", "delivery", "[11] ICD Transfer Declaration"),
+    ("Gate Out Confirm", "terminal", "[56] ICD Transfer", False, False, "", "WTTMA1MPS3"),
+    ("Auto Carry In Report Approved", "delivery", "[11] ICD Transfer Declaration", False, False, "", "WTTMA1MPS3"),
+    ("Gate In Confirm", "delivery", "[11] ICD Transfer Declaration", False, False, "", "WTTMA1MPS3"),
+    # Added 2026-12-17 as the last number so stages already recorded keep theirs;
+    # a WTTMA1MPS3 BL goes from Tally Approved straight to it.
+    ("Carry In Terminal", "terminal", "", False, False, "WTTMA1MPS3"),
 )
+CARRY_IN_TERMINAL = "WTTMA1MPS3"
+# The stage that shows a BL's manifest has reached the BOE (2026-12-17): Carry
+# In Terminal at WTTMA1MPS3, Gate In Confirm at every other terminal.
+CARRY_IN_STAGE = 10
+GATE_IN_STAGE = 9
 ARRIVAL_STAGE = 6  # Tally Approved gives the Actual Date of Arrival.
 CONTAINER_NUMBER = re.compile(r"[A-Z]{4}\d{7}")
 VIN = re.compile(r"[A-Z0-9]{5,30}")
@@ -134,7 +145,20 @@ class CargoError(Exception):
 def bl_stages(bl):
     """The stages this BL records itself: a master BL its master stages, a house BL its house stages
     (it shows its master's), and both the terminal and delivery stages."""
-    return [stage for stage in STAGES if not (stage.house if not bl.has_master else stage.master)]
+    terminal = (bl.terminal_code or "").strip().upper()
+    return [stage for stage in STAGES
+            if not (stage.house if not bl.has_master else stage.master)
+            and (not stage.terminal or stage.terminal == terminal)
+            and (not stage.not_terminal or stage.not_terminal != terminal)]
+
+
+def manifested_stage(bl):
+    """The stage after which a BOE must give this BL's manifest number."""
+    return CARRY_IN_STAGE if (bl.terminal_code or "").strip().upper() == CARRY_IN_TERMINAL else GATE_IN_STAGE
+
+
+def is_manifested(bl):
+    return bl.events.filter(stage=manifested_stage(bl)).exists()
 
 
 def _figures(rows):

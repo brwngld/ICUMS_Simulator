@@ -38,7 +38,7 @@
               <div class="kv__label">UCR No.</div><div class="kv__field">{{ general_values.ucr_no }}</div>
               <div class="kv__label">Regime</div><div class="kv__field kv__field--left">{{ summary_header.regime }}</div>
               <div class="kv__label">Customs Office</div><div class="kv__field">{% firstof summary_display.customs_office general_values.customs_office %}</div>
-              <div class="kv__label">CL. Plan</div><div class="kv__field kv__field--left">DPM, Declaration Post-Arrival</div>
+              <div class="kv__label">CL. Plan</div><div class="kv__field kv__field--left">{{ general_values.cl_plan_name }}</div>
               <div class="kv__label">Declaration Form Type</div><div class="kv__field">{% firstof summary_display.form_type "G, General" %}</div>
               <div class="kv__label">User Reference No.</div><div class="kv__field kv__field--wide">{{ general_values.user_reference }}</div>
               <div class="kv__label">Doc Date</div><div class="kv__field kv__field--left">{{ general_values.doc_date }}</div>

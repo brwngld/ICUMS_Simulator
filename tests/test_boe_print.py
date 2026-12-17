@@ -20,7 +20,7 @@ def _declaration(client, owner):
     client.force_login(owner)
     idf = _make_idf(owner, "KGHTESTUCR9900000777")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     return BoeDeclaration.objects.get(job_no=created["job_no"])
 

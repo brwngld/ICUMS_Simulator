@@ -133,7 +133,7 @@ def build_training_boe_pdf(context, tax, state):
         [("Job No.", declaration.job_no), ("BOE No.", declaration.declaration_no or "Issued on Submit"),
          ("Status", state), ("Submission Date", header["submission_date"])],
         [("Regime", general["regime"].replace(" \u2014 ", ", ")), ("Customs Office", shown["customs_office"]),
-         ("CL. Plan", "DPM, Declaration Post-Arrival"), ("UCR No.", general["ucr_no"])],
+         ("CL. Plan", general["cl_plan_name"]), ("UCR No.", general["ucr_no"])],
     ])]
     story += _section("Parties") + [_fields([
         [("Importer", party(context["importer_code"], context["importer_name"])), ("Importer Address", general["importer_address"])],

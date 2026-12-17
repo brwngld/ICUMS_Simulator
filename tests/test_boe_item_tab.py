@@ -16,7 +16,7 @@ def _make_draft_boe(client, ucr_no, username="item-tab-user"):
     client.force_login(user)
     idf = _make_idf(user, ucr_no)
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "GEN",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])

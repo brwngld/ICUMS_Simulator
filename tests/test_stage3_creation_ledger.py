@@ -350,7 +350,7 @@ def test_boe_create_route_commits_declaration_and_evidence(client, db):
     response = client.post(
         "/practical/clearance/boe/create/",
         data=json.dumps({
-            "reuse": "IDF",
+            "reuse": "IDF", "clearance_plan": "PMD",
             "idf_number": mda.application_no,
             "regime": "IM",
             "cpc": "IM40",
@@ -389,7 +389,7 @@ def test_boe_create_route_rolls_back_declaration_and_evidence_on_capture_failure
         client.post(
             "/practical/clearance/boe/create/",
             data=json.dumps({
-                "reuse": "IDF", "idf_number": mda.application_no,
+                "reuse": "IDF", "clearance_plan": "PMD", "idf_number": mda.application_no,
                 "regime": "IM", "cpc": "IM4000", "zone": "GEN",
             }),
             content_type="application/json",

@@ -393,6 +393,11 @@ def _scoped_boe_create(request, session):
         raise DemonstrationError("The CPC code is not valid for the selected regime. Check it and try again.", "cpc_invalid", 400)
     if not zone or zone not in dict(CUSTOMS_ZONES):
         raise DemonstrationError("Select the zone before creating the declaration.", "zone_invalid", 400)
+    from .views import CL_PLANS
+
+    clearance_plan = str(payload.get("clearance_plan", "")).strip().upper()
+    if clearance_plan not in CL_PLANS:
+        raise DemonstrationError("Select the CL. Plan before creating the declaration.", "cl_plan_missing", 400)
 
     ucr = idf.consignment_application.ucr
     if BoeDeclaration.all_objects.filter(ucr=ucr).exists():
@@ -406,6 +411,7 @@ def _scoped_boe_create(request, session):
             job_no=allocate_job_number(),
         )
         declaration.form_data["usd_rate"] = current_rates()["USD"]
+        declaration.form_data["clearance_plan"] = clearance_plan
         declaration.save()
 
         demonstrations.append_record_event(
@@ -489,13 +495,14 @@ def _scoped_boe_submit(request, session):
             return JsonResponse({"error": message}, status=400)
         messages.error(request, message)
         return redirect("boe-declaration", target.pk)
-    from .views import BOE_RATE_CHANGED, boe_rate_out_of_date
+    from .views import BOE_RATE_CHANGED, boe_manifest_problem, boe_rate_out_of_date
 
-    if boe_rate_out_of_date(target):
-        if request.headers.get("Accept", "").startswith("application/json"):
-            return JsonResponse({"error": BOE_RATE_CHANGED}, status=400)
-        messages.error(request, BOE_RATE_CHANGED)
-        return redirect("boe-declaration", target.pk)
+    for problem in (boe_manifest_problem(target), BOE_RATE_CHANGED if boe_rate_out_of_date(target) else ""):
+        if problem:
+            if request.headers.get("Accept", "").startswith("application/json"):
+                return JsonResponse({"error": problem}, status=400)
+            messages.error(request, problem)
+            return redirect("boe-declaration", target.pk)
 
     with transaction.atomic():
         target.status = BoeDeclaration.Status.SUBMITTED

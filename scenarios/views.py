@@ -2843,6 +2843,9 @@ def boe_create(request):
         return JsonResponse({"error": "Select the zone before creating the declaration."}, status=400)
     if zone not in dict(CUSTOMS_ZONES):
         return JsonResponse({"error": "The zone is not valid. Check it and try again."}, status=400)
+    clearance_plan = str(payload.get("clearance_plan", "")).strip().upper()
+    if clearance_plan not in CL_PLANS:
+        return JsonResponse({"error": "Select the CL. Plan before creating the declaration."}, status=400)
     ucr = idf.consignment_application.ucr
     if BoeDeclaration.objects.filter(ucr=ucr).exists():
         return JsonResponse({"error": "This UCR has already been used in a BOE declaration."}, status=400)
@@ -2856,6 +2859,7 @@ def boe_create(request):
         form_data=json.loads(json.dumps(_application_record_payload(idf.consignment_application), cls=DjangoJSONEncoder)),
         job_no=allocate_job_number(),
     )
+    declaration.form_data["clearance_plan"] = clearance_plan
     idf_payment = str((idf.form_data or {}).get("mode_of_payment_cd", "") or "")
     if idf_payment in dict(MODE_OF_PAYMENT_OPTIONS):
         declaration.form_data["mode_of_payment_cd"] = idf_payment
@@ -2941,6 +2945,8 @@ def _boe_declaration_context(declaration):
         "form_type": data.get("declaration_form_type", "G"),
         "user_reference": data.get("user_reference") or declaration.ucr.user_reference or "",
         "doc_date": doc_date.strftime("%d/%m/%Y"),
+        "cl_plan": boe_cl_plan(data) or "DPM",
+        "cl_plan_name": CL_PLANS[boe_cl_plan(data) or "DPM"],
         "expiry_date": expiry_date.strftime("%d/%m/%Y"),
         "dec_date": timezone.localtime(declaration.submitted_at).strftime("%d/%m/%Y") if declaration.submitted_at else "",
         "exporter_name": data.get("exporter.name", ""),
@@ -3347,6 +3353,55 @@ def _boe_target_item(data, payload):
     return items, index, None
 
 
+#: The clearance plans a BOE can be created under, as the Create BOE screen names them (2026-12-17).
+CL_PLANS = {
+    "PMD": "PMD, Pre-Manifest Declaration",
+    "DPM": "DPM, Declaration Post-Manifest",
+    "NBD": "NBD, Non BL(AWB) Declaration",
+    "CGD": "CGD, Courier Goods Declaration",
+}
+
+
+def boe_cl_plan(data):
+    """The BOE's clearance plan code. BOEs created before it was stored show DPM and are not checked."""
+    return str((data or {}).get("clearance_plan") or "")
+
+
+def boe_manifest_problem(declaration, data=None):
+    """Why the BL/AWB tab can't be saved (or the BOE submitted) under its CL. Plan, or "" (2026-12-17).
+
+    A BL is manifested for the BOE once Cargo Tracking has Carry In Terminal
+    (terminal WTTMA1MPS3) or Gate In Confirm (every other terminal). DPM needs
+    a manifested BL; PMD goes ahead without one. Once the BL is manifested,
+    either plan needs its Manifest No.: the Cargo Reference No.'s first part,
+    e.g. 26MAE000001. A BL/AWB No. not on any manifest counts as not manifested.
+    """
+    from .cargo_tracking import is_manifested, visible_bls
+
+    data = declaration.form_data if data is None else data
+    plan = boe_cl_plan(data)
+    if plan not in ("DPM", "PMD"):
+        return ""
+    bl_values = (data or {}).get("bl") or {}
+    bl_no = str(bl_values.get("bl_awb_no", (data or {}).get("bl_awb_no", "")) or "").strip()
+    manifest_no = str(bl_values.get("manifest_no", (data or {}).get("manifest_no", "")) or "").strip().upper()
+    if not bl_no:
+        return ""
+    bl = visible_bls(declaration.owner).filter(number__iexact=bl_no).first()
+    if bl is None or not is_manifested(bl):
+        if plan == "DPM":
+            return (f"BL/AWB {bl_no} has not been manifested, so this declaration can't use DPM. Use PMD instead: "
+                    "delete this draft in Search BOE and create the declaration again with CL. Plan PMD, Pre-Manifest Declaration.")
+        return ""
+    if not manifest_no:
+        return (f"The manifest for BL/AWB {bl_no} has been submitted. Enter its Manifest No. on the BL/AWB tab "
+                "(the first part of the Cargo Reference No., e.g. 26MAE000001).")
+    if manifest_no != bl.manifest.number.upper():
+        return (f"Manifest No. {manifest_no} is not the manifest of BL/AWB {bl_no}. Enter the first part of its "
+                "Cargo Reference No., e.g. 26MAE000001.")
+    return ""
+
+
 BOE_RATE_CHANGED = ("The exchange rate has changed. Click Save as Draft to update this declaration "
                     "to the current exchange rate, then submit again.")
 
@@ -3412,6 +3467,9 @@ def _apply_boe_section(declaration, payload):
         containers = payload.get("containers")
         if isinstance(containers, list):
             data["containers"] = [row for row in containers if isinstance(row, dict)][:100]
+        problem = boe_manifest_problem(declaration, data)
+        if problem:
+            return None, JsonResponse({"error": problem}, status=400)
     elif section == "invoice":
         fields = payload.get("fields") or {}
         data["invoice_country_of_delivery"] = str(fields.get("country_of_delivery", "")).strip()[:80]
@@ -3709,11 +3767,12 @@ def boe_submit(request, declaration_id):
             return JsonResponse({"error": message}, status=400)
         messages.error(request, message)
         return redirect("boe-declaration", declaration_id=declaration.pk)
-    if boe_rate_out_of_date(declaration):
-        if request.headers.get("Accept", "").startswith("application/json"):
-            return JsonResponse({"error": BOE_RATE_CHANGED}, status=400)
-        messages.error(request, BOE_RATE_CHANGED)
-        return redirect("boe-declaration", declaration_id=declaration.pk)
+    for problem in (boe_manifest_problem(declaration), BOE_RATE_CHANGED if boe_rate_out_of_date(declaration) else ""):
+        if problem:
+            if request.headers.get("Accept", "").startswith("application/json"):
+                return JsonResponse({"error": problem}, status=400)
+            messages.error(request, problem)
+            return redirect("boe-declaration", declaration_id=declaration.pk)
     with transaction.atomic():
         declaration.status = BoeDeclaration.Status.SUBMITTED
         declaration.submitted_at = timezone.now()

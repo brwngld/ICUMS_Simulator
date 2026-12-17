@@ -32,7 +32,7 @@ def boe(client, instructor):
     idf = _make_idf(student, "KGHTESTUCR9900000999")
     Enrolment.objects.create(student=student, programme_version=ProgrammeVersion.objects.get(programme__code="p-KGHTESTUCR9900000999"), enrolled_by=instructor)
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
     declaration.form_data = {**declaration.form_data, "items": [{"hs_code": "7318150000", "description": "STEEL BOLTS", "fob_ncy": "1000.00", "customs_value_ncy": "1100.00"}]}

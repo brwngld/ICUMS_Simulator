@@ -111,6 +111,7 @@
       zone: zoneCode.value.trim(),
       reuse: document.querySelector('input[name="reuse-document"]:checked')?.value || "NONE",
       idf_number: idfNumber.value.trim(),
+      clearance_plan: document.querySelector("#clearancePlanCd")?.value || "",
     };
     const needsCpcAndZone = !document.querySelector("#boe-reuse-extra").hidden;
     if (needsCpcAndZone && !payload.cpc) {

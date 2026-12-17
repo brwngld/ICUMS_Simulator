@@ -82,7 +82,7 @@ def test_boe_create_enforces_single_ucr_use(client):
     assert blocked.status_code == 400
 
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json")
     assert created.status_code == 200
@@ -96,7 +96,7 @@ def test_boe_create_enforces_single_ucr_use(client):
 
     # The same UCR can never be declared twice.
     again = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json")
     assert again.status_code == 400
@@ -105,7 +105,7 @@ def test_boe_create_enforces_single_ucr_use(client):
     # A second draft BOE (different UCR/IDF) is created without a number clash.
     idf_two = _make_idf(staff, "KGHTESTUCR9900000029", idf_no="CD202609MOTIIDF0000029")
     second = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf_two.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf_two.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json")
     assert second.status_code == 200
@@ -119,7 +119,7 @@ def test_boe_tabs_follow_the_declaration_status(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000029")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -177,7 +177,7 @@ def test_search_boe_lists_drafts_and_submitted(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000039")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -308,7 +308,7 @@ def test_bl_awb_tab_edits_and_saves(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000059")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -359,7 +359,7 @@ def test_invoice_and_documents_draft_sections_persist_new_fields(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000109")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -399,7 +399,7 @@ def test_boe_create_requires_cpc_and_zone(client):
     idf = _make_idf(staff, "KGHTESTUCR9900000099")
 
     blank_cpc = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "", "zone": "ECO",
     }, content_type="application/json")
     assert blank_cpc.status_code == 400
@@ -407,7 +407,7 @@ def test_boe_create_requires_cpc_and_zone(client):
     assert not BoeDeclaration.objects.exists()
 
     blank_zone = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "",
     }, content_type="application/json")
     assert blank_zone.status_code == 400
@@ -415,28 +415,28 @@ def test_boe_create_requires_cpc_and_zone(client):
     assert not BoeDeclaration.objects.exists()
 
     wrong_cpc = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "9999999", "zone": "ECO",
     }, content_type="application/json")
     assert wrong_cpc.status_code == 400
     assert "not valid for the selected regime" in wrong_cpc.json()["error"]
 
     wrong_zone = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ZZZ",
     }, content_type="application/json")
     assert wrong_zone.status_code == 400
     assert "zone is not valid" in wrong_zone.json()["error"]
 
     unknown_regime = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "IM", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json")
     assert unknown_regime.status_code == 400
     assert "regime" in unknown_regime.json()["error"].lower()
 
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json")
     assert created.status_code == 200
@@ -448,7 +448,7 @@ def test_invoice_tab_saves_currency_and_typed_amounts(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000110")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -480,7 +480,7 @@ def test_invoice_amounts_follow_the_delivery_term(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000111")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -526,7 +526,7 @@ def test_idf_form_has_mode_of_payment_and_the_boe_takes_it(client):
     idf.form_data = {**(idf.form_data or {}), "mode_of_payment_cd": "08"}
     idf.save(update_fields=("form_data",))
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -542,7 +542,7 @@ def test_general_tab_saves_customs_office_and_form_type(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000113")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -570,7 +570,7 @@ def test_documents_tab_saves_references_and_user_documents(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000114")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -599,7 +599,7 @@ def test_user_defined_documents_start_from_the_ucr_edocuments(client):
                      {"code": "027", "name": "Ghana Standards Authority Permit", "reference": "CD-GSA-9"}]
     ucr.save(update_fields=("documents",))
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
@@ -623,7 +623,7 @@ def test_invoice_freight_and_insurance_are_shared_by_item_weight(client):
     client.force_login(staff)
     idf = _make_idf(staff, "KGHTESTUCR9900000116")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no,
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no,
         "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])

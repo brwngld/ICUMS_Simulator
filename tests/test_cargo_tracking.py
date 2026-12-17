@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from onboarding.models import Enrolment, Programme, ProgrammeVersion
-from scenarios.cargo_tracking import STAGES
+from scenarios.cargo_tracking import STAGES, bl_stages
 from scenarios.models import CargoBl, CargoManifest, CargoTrackingEvent
 
 User = get_user_model()
@@ -95,7 +95,7 @@ def test_stages_are_recorded_in_order(client, people):
     instructor = people[0]
     client.force_login(instructor)
     bl = _bl(client, _manifest(client), bl_type="Master")
-    master_stages = [stage.number for stage in STAGES if not stage.house]
+    master_stages = [stage.number for stage in bl_stages(bl)]  # TRNTERM1: Gate In, not Carry In Terminal
     _stage(client, bl, 2)
     assert not bl.events.exists()
     earlier = timezone.localtime() - timedelta(hours=2)

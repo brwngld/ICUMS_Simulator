@@ -163,7 +163,7 @@ def test_a_saved_application_keeps_its_rate_until_its_currency_changes(client, i
 def test_a_boe_keeps_the_rates_of_the_day_it_was_created(client, instructor):
     idf = _make_idf(instructor, "KGHTESTUCR9900000662")
     created = client.post(reverse("boe-create"), {
-        "reuse": "IDF", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
+        "reuse": "IDF", "clearance_plan": "PMD", "idf_number": idf.application_no, "regime": "40", "cpc": "40A00", "zone": "ECO",
     }, content_type="application/json").json()
     declaration = BoeDeclaration.objects.get(job_no=created["job_no"])
     own_rate = declaration.form_data["exchange_rate"]
