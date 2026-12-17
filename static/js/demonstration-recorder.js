@@ -107,7 +107,10 @@
 
   function isLabelNode(node) {
     var tag = tagName(node);
-    return tag === "label" || tag === "th" || tag === "dt";
+    /* The BOE screens name a field with <div class="kv__label"> beside its
+       <div class="kv__field">, not a <label>. */
+    return tag === "label" || tag === "th" || tag === "dt"
+      || Boolean(node.classList && node.classList.contains("kv__label"));
   }
 
   function layoutLabel(element) {
