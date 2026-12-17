@@ -71,6 +71,8 @@ def test_create_needs_a_cl_plan_and_the_boe_shows_it(client):
 @pytest.mark.django_db
 def test_dpm_needs_a_manifested_bl(client):
     user, declaration = _boe(client, "DPM", "KGHTESTUCR9902000002")
+    page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
+    assert 'id="boe-bl-filter-mn" style="width:100%;" required>' in page  # the pop-up needs the Manifest No. under DPM
     bl = _cargo_bl(user)
     _reach(bl, 1, 2, 5, 6)
     for number in (bl.number, "NOT-ON-ANY-MANIFEST"):
@@ -175,6 +177,8 @@ def test_click_to_select_lists_submitted_bls_and_what_they_fill(client):
     [row] = lookup(bl="maeu26", mn="26MAE")
     assert (row["bl_no"], row["manifest_no"], row["warehouse"]) == ("MAEU26000001", "26MAE000001", "WITMA1GVHE, Delivery place")
     assert row["fill"]["port_of_loading"][0] == "CNSHA" and row["fill"]["location"] == ["WITMA1GVHE", "Delivery place"]
-    assert lookup() == [] and lookup(bl="NOPE") == []
+    assert lookup() == [] and lookup(mn="26MAE") == [] and lookup(bl="NOPE") == []
     page = client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
-    assert 'id="boe-bl-select" type="button"  title' in page and "Transportation Information List" in page
+    # PMD: only BL No. is required in the pop-up; DPM needs the Manifest No. too.
+    assert 'id="boe-bl-select" type="button" >' in page and "Transportation Information List" in page
+    assert 'id="boe-bl-filter-bl" style="width:100%;" required>' in page and 'id="boe-bl-filter-mn" style="width:100%;">' in page

@@ -106,7 +106,7 @@
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">BL/AWB Details</h2>
             <div class="kv">
               <div class="kv__label">Manifest No.</div><div class="kv__field kv__field--left"><input class="input" id="bl-manifest-no" value="{{ bl_values.manifest_no }}" style="width:100%;"></div>
-              <div class="kv__label">BL/AWB No. *</div><div class="kv__field"><span class="boe-bl-select"><input class="input" id="bl-bl-awb-no" value="{{ bl_values.bl_awb_no }}" style="flex:1 1 0; min-width:0;"><button class="btn btn--secondary boe-select-btn" id="boe-bl-select" type="button" {% if not is_draft %}disabled{% endif %} title="Select from the attached documents"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Click to select</button></span></div>
+              <div class="kv__label">BL/AWB No. *</div><div class="kv__field"><span class="boe-bl-select"><input class="input" id="bl-bl-awb-no" value="{{ bl_values.bl_awb_no }}" style="flex:1 1 0; min-width:0;"><button class="btn btn--secondary boe-select-btn" id="boe-bl-select" type="button" {% if not is_draft %}disabled{% endif %}><svg class="icon icon--sm"><use href="#i-search"></use></svg>Click to select</button></span></div>
               <div class="kv__label"><label for="bl-transport-mode">Transport Mode&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--wide"><select class="select" id="bl-transport-mode"><option>{{ declaration.ucr.transport_mode }}</option></select></div>
               <div class="kv__label">Manifest No. Date</div><div class="kv__field kv__field--left"><input class="input boe-date-input" id="bl-manifest-date" value="{{ bl_values.manifest_date }}" readonly aria-label="Manifest No. date"></div>
               <div class="kv__label">Entry/Exit Office *</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="bl-office-code" class="input boe-code-box" aria-label="Entry/Exit office code"><button class="boe-lookup-btn" type="button" data-boe-lookup="office" data-code-field="bl-office-code" data-name-field="bl-office" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-office" value="{{ general_values.customs_office }}" readonly aria-label="Entry/Exit office name"></span></div>
@@ -409,8 +409,8 @@
   <dialog id="boe-bl-dialog" class="dialog" aria-labelledby="boe-bl-title"><div class="dialog__card">
     <div class="dialog__head"><h2 id="boe-bl-title" class="form-title">Transportation Information List</h2><button class="icon-btn" type="button" data-bl-close aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
     <div class="kv">
-      <div class="kv__label"><label for="boe-bl-filter-bl">BL No.&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--left"><input class="input" id="boe-bl-filter-bl" style="width:100%;"></div>
-      <div class="kv__label"><label for="boe-bl-filter-mn">Manifest No.&#160;<span class="req boe-req">*</span></label></div><div class="kv__field"><input class="input" id="boe-bl-filter-mn" style="width:100%;"></div>
+      <div class="kv__label"><label for="boe-bl-filter-bl">BL No.&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--left"><input class="input" id="boe-bl-filter-bl" style="width:100%;" required></div>
+      <div class="kv__label"><label for="boe-bl-filter-mn">Manifest No.{% if general_values.cl_plan == "DPM" %}&#160;<span class="req boe-req">*</span>{% endif %}</label></div><div class="kv__field"><input class="input" id="boe-bl-filter-mn" style="width:100%;"{% if general_values.cl_plan == "DPM" %} required{% endif %}></div>
     </div>
     <div class="dialog__actions"><button class="btn btn--secondary" type="button" id="boe-bl-search"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button><button class="btn btn--secondary" type="button" id="boe-bl-reset">Reset</button></div>
     <div class="table-wrap"><table class="table table--grid"><thead><tr><th>BL No.</th><th>Manifest No.</th><th>Manifest No. Date</th><th>Transport Mode</th><th>Vessel Name</th><th>Port of Loading/Unloading</th><th>Warehouse</th><th>UCL Y/N</th></tr></thead><tbody id="boe-bl-results"><tr><td colspan="8" class="empty-row">No data found.</td></tr></tbody></table></div>
@@ -813,7 +813,9 @@
             updateContainerTotal();
           }
         }
+        // BL No. is always needed; Manifest No. too under DPM (PMD may have no manifest yet).
         async function search() {
+          if (!blFilter.reportValidity() || !mnFilter.reportValidity()) return;
           const params = new URLSearchParams({ bl: blFilter.value.trim(), mn: mnFilter.value.trim() });
           const response = await fetch(`{% url 'boe-bl-lookup' %}?${params}`, { headers: { Accept: "application/json" } });
           const rows = response.ok ? (await response.json()).results || [] : [];
@@ -833,7 +835,7 @@
           mnFilter.value = document.querySelector("#bl-manifest-no")?.value.trim() || "";
           empty();
           dialog.showModal();
-          if (blFilter.value || mnFilter.value) search();
+          if (blFilter.value.trim() && (mnFilter.value.trim() || !mnFilter.required)) search();
         });
         dialog.querySelector("#boe-bl-search").addEventListener("click", search);
         [blFilter, mnFilter].forEach((input) => input.addEventListener("keydown", (event) => {

@@ -2675,7 +2675,7 @@ def boe_bl_lookup(request):
 
     bl_no = request.GET.get("bl", "").strip().upper()[:40]
     manifest_no = request.GET.get("mn", "").strip().upper()[:24]
-    if not bl_no and not manifest_no:
+    if not bl_no:  # BL No. is always needed (Manifest No. too under DPM, checked on the page)
         return JsonResponse({"results": []})
     # A BL is listed once it is submitted (master or house).
     bls = visible_bls(request.user).filter(events__stage__in=(1, 3)).distinct().select_related("manifest")
