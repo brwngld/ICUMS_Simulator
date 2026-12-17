@@ -2619,6 +2619,73 @@ def boe_idf_lookup(request):
     return JsonResponse({"valid": True, "ucr_no": ucr.ucr_no, "idf_no": idf.application_no})
 
 
+def _code_and_name(value, names):
+    """(code, name) from a stored "[CODE] Name", "CODE, Name" or bare "CODE"; ``names`` gives a bare code's name."""
+    value = str(value or "").strip()
+    if value.startswith("[") and "]" in value:
+        code, name = value[1:].split("]", 1)
+        return code.strip(), name.strip()
+    if ", " in value:
+        code, name = value.split(", ", 1)
+        return code.strip(), name.strip()
+    return value, names(value) if value else ""
+
+
+def _bl_lookup_row(bl):
+    """One row of the BL/AWB tab's Transportation Information List, and the values it fills."""
+    from .country_codes import COUNTRY_CODES
+    from .models import CargoBl, CargoManifestEvent
+
+    manifest = bl.manifest
+    port = lambda code: getattr(PortCode.objects.filter(code__iexact=code).first(), "name", "")
+    office = lambda code: getattr(CustomsOfficeCodeModel.objects.filter(code__iexact=code).first(), "name", "")
+    country = lambda code: dict(COUNTRY_CODES).get(code.upper(), "")
+    loading, discharge = _code_and_name(manifest.port_of_loading, port), _code_and_name(manifest.port_of_discharge, port)
+    submitted = CargoManifestEvent.objects.filter(manifest=manifest, stage=1).first()
+    manifest_date = timezone.localtime(submitted.at).strftime("%d/%m/%Y") if submitted else ""
+    if bl.packing_type == CargoBl.PackingType.VEHICLE:
+        containers = [{"packing": "V", "number": vin, "size": "", "seal": ""} for vin in bl.vins]
+    else:
+        containers = [{"packing": "C", "number": row.get("number", ""), "size": row.get("size", ""), "seal": row.get("seal", "")}
+                      for row in bl.container_list]
+    return {
+        "bl_no": bl.number, "manifest_no": manifest.number, "manifest_date": manifest_date,
+        "transport_mode": "10, Sea Transport", "vessel_name": manifest.vessel_name,
+        "ports": f"{loading[0]} / {discharge[0]}",
+        "warehouse": f"{bl.delivery_code}, {bl.delivery_name}" if bl.delivery_name else bl.delivery_code,
+        "fill": {
+            "manifest_no": manifest.number, "bl_awb_no": bl.number, "manifest_date": manifest_date,
+            "office": _code_and_name(manifest.customs_office, office),
+            "location": [bl.delivery_code, bl.delivery_name],
+            "vessel_name": manifest.vessel_name, "voyage_no": manifest.voyage_no,
+            "nationality": _code_and_name(manifest.vessel_nationality, country),
+            "port_of_loading": loading, "place_of_landing": discharge,
+            "gross_weight": str(bl.gross_weight), "net_weight": str(bl.net_weight or ""),
+            "package_unit": bl.package_unit, "package_count": bl.packages,
+            "containers": containers,
+        },
+    }
+
+
+@simulator_access_required
+@require_GET
+def boe_bl_lookup(request):
+    """The BL/AWB tab's Click to select list: submitted BLs by BL No. and Manifest No. (2026-12-17)."""
+    from .cargo_tracking import visible_bls
+
+    bl_no = request.GET.get("bl", "").strip().upper()[:40]
+    manifest_no = request.GET.get("mn", "").strip().upper()[:24]
+    if not bl_no and not manifest_no:
+        return JsonResponse({"results": []})
+    # A BL is listed once it is submitted (master or house).
+    bls = visible_bls(request.user).filter(events__stage__in=(1, 3)).distinct().select_related("manifest")
+    if bl_no:
+        bls = bls.filter(number__icontains=bl_no)
+    if manifest_no:
+        bls = bls.filter(manifest__number__icontains=manifest_no)
+    return JsonResponse({"results": [_bl_lookup_row(bl) for bl in bls.order_by("manifest__number", "sequence")[:50]]})
+
+
 BOE_VALUATION_METHODS = (
     "1. Transaction Value",
     "2. Transaction Value of Identical Goods",
@@ -3371,7 +3438,7 @@ def boe_manifest_problem(declaration, data=None):
     """Why the BL/AWB tab can't be saved (or the BOE submitted) under its CL. Plan, or "" (2026-12-17).
 
     A BL is manifested for the BOE once Cargo Tracking has Carry In Terminal
-    (terminal WTTMA1MPS3) or Gate In Confirm (every other terminal). DPM needs
+    (final destination WTTMA1MPS3) or Gate In Confirm (every other one). DPM needs
     a manifested BL; PMD goes ahead without one. Once the BL is manifested,
     either plan needs its Manifest No.: the Cargo Reference No.'s first part,
     e.g. 26MAE000001. A BL/AWB No. not on any manifest counts as not manifested.
@@ -3388,18 +3455,36 @@ def boe_manifest_problem(declaration, data=None):
     if not bl_no:
         return ""
     bl = visible_bls(declaration.owner).filter(number__iexact=bl_no).first()
+    # Every message gives the BL's Cargo Reference No. when the BL is on a manifest (2026-12-17).
+    reference = f" (Cargo Reference No. {bl.cargo_reference})" if bl else ""
     if bl is None or not is_manifested(bl):
         if plan == "DPM":
-            return (f"BL/AWB {bl_no} has not been manifested, so this declaration can't use DPM. Use PMD instead: "
+            return (f"BL/AWB {bl_no}{reference} has not been manifested, so this declaration can't use DPM. Use PMD instead: "
                     "delete this draft in Search BOE and create the declaration again with CL. Plan PMD, Pre-Manifest Declaration.")
         return ""
     if not manifest_no:
-        return (f"The manifest for BL/AWB {bl_no} has been submitted. Enter its Manifest No. on the BL/AWB tab "
-                "(the first part of the Cargo Reference No., e.g. 26MAE000001).")
+        return (f"The manifest for BL/AWB {bl_no} has been submitted. Its Cargo Reference No. is {bl.cargo_reference}: "
+                f"enter {bl.manifest.number} as the Manifest No. on the BL/AWB tab.")
     if manifest_no != bl.manifest.number.upper():
-        return (f"Manifest No. {manifest_no} is not the manifest of BL/AWB {bl_no}. Enter the first part of its "
-                "Cargo Reference No., e.g. 26MAE000001.")
+        return (f"Manifest No. {manifest_no} is not the manifest of BL/AWB {bl_no}. Its Cargo Reference No. is "
+                f"{bl.cargo_reference}: enter {bl.manifest.number} as the Manifest No.")
     return ""
+
+
+def release_on_cargo_tracking(declaration):
+    """BOE Declaration Release on the BL, once the BOE has its BOE number (2026-12-17).
+    Only a BOE created with the BL's manifest (its Manifest No. given) releases it."""
+    from .cargo_tracking import record_boe_release, visible_bls
+
+    data = declaration.form_data or {}
+    bl_values = data.get("bl") or {}
+    bl_no = str(bl_values.get("bl_awb_no", data.get("bl_awb_no", "")) or "").strip()
+    manifest_no = str(bl_values.get("manifest_no", data.get("manifest_no", "")) or "").strip().upper()
+    if not bl_no or not manifest_no:
+        return
+    bl = visible_bls(declaration.owner).filter(number__iexact=bl_no, manifest__number__iexact=manifest_no).first()
+    if bl is not None:
+        record_boe_release(bl)
 
 
 BOE_RATE_CHANGED = ("The exchange rate has changed. Click Save as Draft to update this declaration "
@@ -3780,6 +3865,7 @@ def boe_submit(request, declaration_id):
             declaration.declaration_no = allocate_boe_number(declaration.regime)
         declaration.save(update_fields=("status", "submitted_at", "declaration_no", "updated_at"))
         receive_boe(declaration, request.user)
+        release_on_cargo_tracking(declaration)
     messages.success(request, f"Declaration {declaration.declaration_no} was submitted.")
     return redirect("boe-declaration", declaration_id=declaration.pk)
 

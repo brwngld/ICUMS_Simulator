@@ -95,7 +95,8 @@ def test_stages_are_recorded_in_order(client, people):
     instructor = people[0]
     client.force_login(instructor)
     bl = _bl(client, _manifest(client), bl_type="Master")
-    master_stages = [stage.number for stage in bl_stages(bl)]  # TRNTERM1: Gate In, not Carry In Terminal
+    # The instructor records every stage but the automatic ones (Auto Carry In, BOE Release).
+    master_stages = [stage.number for stage in bl_stages(bl) if not stage.automatic]
     _stage(client, bl, 2)
     assert not bl.events.exists()
     earlier = timezone.localtime() - timedelta(hours=2)
@@ -111,11 +112,12 @@ def test_stages_are_recorded_in_order(client, people):
     assert list(bl.events.values_list("stage", flat=True)) == [1, 2]
     for number in master_stages[2:]:
         _stage(client, bl, number)
-    assert list(bl.events.values_list("stage", flat=True)) == master_stages
+    # Gate Out Confirm (7) reported the carry in at the final destination (8) itself.
+    assert list(bl.events.values_list("stage", flat=True)) == sorted(master_stages + [8])
     assert client.get(reverse("instructor-cargo-bl", args=(bl.pk,))).context["next_stage"] is None
     _stage(client, bl, 3, undo="1")
     _stage(client, bl, master_stages[-1], undo="1")
-    assert bl.events.count() == len(master_stages) - 1
+    assert bl.events.count() == len(master_stages)  # the last stage gone; the automatic 8 stays
     # Its type is fixed once a stage is recorded.
     client.post(reverse("instructor-cargo-bl", args=(bl.pk,)), {**BL, "bl_type": "House", "master_number": "X"})
     bl.refresh_from_db()

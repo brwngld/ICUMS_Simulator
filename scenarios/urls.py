@@ -22,6 +22,7 @@ urlpatterns = [
     path("clearance/cpcs/", views.clearance_cpc_search, name="clearance-cpc-search"),
     path("clearance/reference/<slug:page_key>/", views.clearance_reference_page, name="clearance-reference-page"),
     path("clearance/boe/idf-lookup/", views.boe_idf_lookup, name="boe-idf-lookup"),
+    path("clearance/boe/bl-lookup/", views.boe_bl_lookup, name="boe-bl-lookup"),
     path("clearance/boe/create/", _creation_transaction(views.boe_create), name="boe-create"),
     path("clearance/boe/<int:declaration_id>/", views.boe_declaration, name="boe-declaration"),
     path("clearance/boe/<int:declaration_id>/save-draft/", views.boe_save_general_draft, name="boe-save-draft"),

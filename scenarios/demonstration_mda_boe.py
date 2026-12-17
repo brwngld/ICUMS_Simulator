@@ -495,7 +495,7 @@ def _scoped_boe_submit(request, session):
             return JsonResponse({"error": message}, status=400)
         messages.error(request, message)
         return redirect("boe-declaration", target.pk)
-    from .views import BOE_RATE_CHANGED, boe_manifest_problem, boe_rate_out_of_date
+    from .views import BOE_RATE_CHANGED, boe_manifest_problem, boe_rate_out_of_date, release_on_cargo_tracking
 
     for problem in (boe_manifest_problem(target), BOE_RATE_CHANGED if boe_rate_out_of_date(target) else ""):
         if problem:
@@ -511,6 +511,7 @@ def _scoped_boe_submit(request, session):
             target.declaration_no = allocate_boe_number(target.regime)
         target.save(update_fields=("status", "submitted_at", "declaration_no", "updated_at"))
         receive_boe(target, request.user)
+        release_on_cargo_tracking(target)
 
         demonstrations.append_record_event(
             request,

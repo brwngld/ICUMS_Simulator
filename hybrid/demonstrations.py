@@ -160,6 +160,7 @@ DEMONSTRATION_ROUTE_PERMISSIONS = {
     "boe-submit": frozenset({"POST"}),
     "clearance-cpcs": frozenset({"GET"}),
     "boe-idf-lookup": frozenset({"GET"}),
+    "boe-bl-lookup": frozenset({"GET"}),
     # 2026-12-16: Opt In/Out, served by scenarios.demonstration_opt_in_out.
     "single-window-submit-opt-in-out": frozenset({"POST"}),
     "single-window-opt-in-out-demo-pay": frozenset({"POST"}),

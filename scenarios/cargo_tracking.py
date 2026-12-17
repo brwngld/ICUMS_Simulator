@@ -36,19 +36,26 @@ class Stage:
     house: bool = False
     # Rows for the master BL show the master's packages and weight.
     master: bool = False
-    # Only BLs at this terminal go through it; or every BL except those at this terminal.
-    terminal: str = ""
-    not_terminal: str = ""
+    # Only BLs whose final destination (place of delivery) is this terminal go
+    # through it; or every BL except those (2026-12-17).
+    destination: str = ""
+    not_destination: str = ""
+    # Recorded by the system, never with the instructor's stage button.
+    automatic: bool = False
 
 
 def _numbered(*stages):
     return tuple(Stage(number, *stage) for number, stage in enumerate(stages, start=1))
 
 
+MPS3 = "WTTMA1MPS3"
+IMPORT_CLEARANCE = "[50] Import Clearance(IM4/IM5/IM6)"
 MANIFEST_STAGES = _numbered(
     ("Manifest Submission Date",), ("Manifest Approval Date",), ("Discharge Declaration Submission Date",),
     ("Discharge Declaration Confirmation Date",), ("Discharge Declaration Approval Date",),
 )
+# Numbers are stored with each recorded stage, so new stages are only ever
+# added at the end; their order on a BL comes from the numbers.
 STAGES = _numbered(
     ("BL Submitted(Master)", "", "", False, True),
     ("BL Approved(Master)", "", "", False, True),
@@ -56,18 +63,23 @@ STAGES = _numbered(
     ("BL Approved(House)", "", "", True),
     ("Tally Submitted", "terminal"),
     ("Tally Approved", "terminal"),
-    ("Gate Out Confirm", "terminal", "[56] ICD Transfer", False, False, "", "WTTMA1MPS3"),
-    ("Auto Carry In Report Approved", "delivery", "[11] ICD Transfer Declaration", False, False, "", "WTTMA1MPS3"),
-    ("Gate In Confirm", "delivery", "[11] ICD Transfer Declaration", False, False, "", "WTTMA1MPS3"),
-    # Added 2026-12-17 as the last number so stages already recorded keep theirs;
-    # a WTTMA1MPS3 BL goes from Tally Approved straight to it.
-    ("Carry In Terminal", "terminal", "", False, False, "WTTMA1MPS3"),
+    # Leaving the terminal for the final destination; the arrival there is
+    # reported automatically (2026-12-17).
+    ("Gate Out Confirm", "terminal", "[56] ICD Transfer", False, False, "", MPS3),
+    ("Auto Carry In Report Approved", "delivery", "[11] ICD Transfer Declaration", False, False, "", MPS3, True),
+    ("Gate In Confirm", "delivery", "[11] ICD Transfer Declaration", False, False, "", MPS3),
+    # Final destination MPS3: Tally Approved, then Carry In Terminal (2026-12-17).
+    ("Carry In Terminal", "terminal", "", False, False, MPS3),
+    # Recorded when a BOE carrying the BL's manifest gets its BOE number.
+    ("BOE Declaration Release", "delivery", "", False, False, "", MPS3, True),
+    ("Gate Out Confirm", "delivery", IMPORT_CLEARANCE, False, False, "", MPS3),
+    ("Gate Out Confirm End", "delivery", IMPORT_CLEARANCE, False, False, "", MPS3),
 )
-CARRY_IN_TERMINAL = "WTTMA1MPS3"
-# The stage that shows a BL's manifest has reached the BOE (2026-12-17): Carry
-# In Terminal at WTTMA1MPS3, Gate In Confirm at every other terminal.
-CARRY_IN_STAGE = 10
+GATE_OUT_STAGE = 7
+AUTO_CARRY_IN_STAGE = 8
 GATE_IN_STAGE = 9
+CARRY_IN_STAGE = 10
+BOE_RELEASE_STAGE = 11
 ARRIVAL_STAGE = 6  # Tally Approved gives the Actual Date of Arrival.
 CONTAINER_NUMBER = re.compile(r"[A-Z]{4}\d{7}")
 VIN = re.compile(r"[A-Z0-9]{5,30}")
@@ -142,23 +154,48 @@ class CargoError(Exception):
         self.field = field
 
 
+def destination(bl):
+    return (bl.delivery_code or "").strip().upper()
+
+
 def bl_stages(bl):
-    """The stages this BL records itself: a master BL its master stages, a house BL its house stages
-    (it shows its master's), and both the terminal and delivery stages."""
-    terminal = (bl.terminal_code or "").strip().upper()
+    """The stages this BL goes through: a master BL its master stages, a house BL its house stages
+    (it shows its master's), and the terminal and delivery stages of its final destination."""
+    final = destination(bl)
     return [stage for stage in STAGES
             if not (stage.house if not bl.has_master else stage.master)
-            and (not stage.terminal or stage.terminal == terminal)
-            and (not stage.not_terminal or stage.not_terminal != terminal)]
+            and (not stage.destination or stage.destination == final)
+            and (not stage.not_destination or stage.not_destination != final)]
 
 
 def manifested_stage(bl):
     """The stage after which a BOE must give this BL's manifest number."""
-    return CARRY_IN_STAGE if (bl.terminal_code or "").strip().upper() == CARRY_IN_TERMINAL else GATE_IN_STAGE
+    return CARRY_IN_STAGE if destination(bl) == MPS3 else GATE_IN_STAGE
 
 
 def is_manifested(bl):
     return bl.events.filter(stage=manifested_stage(bl)).exists()
+
+
+def _auto(bl, number, at):
+    """Record an automatic stage once, if this BL goes through it."""
+    from .models import CargoTrackingEvent
+
+    if any(stage.number == number for stage in bl_stages(bl)) and not bl.events.filter(stage=number).exists():
+        CargoTrackingEvent.objects.create(bl=bl, stage=number, at=at)
+
+
+def carry_in_after_gate_out(bl, at=None):
+    """Auto Carry In Report Approved: once the BL has left its terminal (Gate Out Confirm) for a
+    final destination elsewhere, its arrival there is reported automatically."""
+    if bl.events.filter(stage=GATE_OUT_STAGE).exists():
+        _auto(bl, AUTO_CARRY_IN_STAGE, at or timezone.now())
+
+
+def record_boe_release(bl, at=None):
+    """BOE Declaration Release, when a BOE carrying this BL's manifest gets its BOE number."""
+    if is_manifested(bl):
+        _auto(bl, BOE_RELEASE_STAGE, at or timezone.now())
 
 
 def _figures(rows):
@@ -255,10 +292,14 @@ def update_bl(bl):
     from .models import CargoBl
 
     with transaction.atomic():
-        CargoBl.objects.select_for_update().get(pk=bl.pk)
+        before = CargoBl.objects.select_for_update().get(pk=bl.pk)
         _check(bl)
         bl.save()
         _copy_to_houses(bl)
+        # A new final destination keeps the stages so far (2026-12-17); if the
+        # BL has already left its terminal, its carry in there is reported.
+        if destination(before) != destination(bl):
+            carry_in_after_gate_out(bl)
     return bl
 
 
@@ -312,9 +353,10 @@ def add_bl(bl):
 
 
 def _record(owner, stages, user, number, at, event_model, owner_field):
-    """Record the next of ``stages`` for a locked owner. ``number`` is the stage the page showed."""
+    """Record the next of ``stages`` for a locked owner. ``number`` is the stage the page showed.
+    Automatic stages are skipped: the system records them."""
     last = owner.events.order_by("-stage").first()
-    later = [stage for stage in stages if not last or stage.number > last.stage]
+    later = [stage for stage in stages if (not last or stage.number > last.stage) and not stage.automatic]
     if not later or later[0].number != number:
         raise CargoError("This stage was already recorded. The page now shows where it is.")
     at = at or timezone.now()
@@ -347,7 +389,10 @@ def record_stage(bl_id, user, number, at=None):
                 raise CargoError(f"Record {STAGES[0].name} on master BL {bl.master.number} first.")
             if (at or timezone.now()) < submitted.at:
                 raise CargoError("A house BL cannot be submitted before its master BL.")
-        return _record(bl, bl_stages(bl), user, number, at, CargoTrackingEvent, "bl")
+        event = _record(bl, bl_stages(bl), user, number, at, CargoTrackingEvent, "bl")
+        if number == GATE_OUT_STAGE:
+            carry_in_after_gate_out(bl, event.at)
+        return event
 
 
 def undo_stage(bl_id, number):
@@ -357,6 +402,9 @@ def undo_stage(bl_id, number):
         bl = CargoBl.objects.select_for_update().get(pk=bl_id)
         if number == STAGES[0].number and CargoTrackingEvent.objects.filter(bl__master=bl).exists():
             raise CargoError("Its house BLs are already submitted, so this stage stays.")
+        # Undoing Gate Out Confirm takes back the carry in it reported.
+        if number == GATE_OUT_STAGE:
+            bl.events.filter(stage=AUTO_CARRY_IN_STAGE).delete()
         _undo(bl, number)
 
 
@@ -376,10 +424,13 @@ def undo_manifest_stage(manifest_id, number):
 
 
 def progress(stages, events):
-    """(next stage or None, latest stage or None) for an owner's recorded events."""
+    """(next stage to record or None, latest stage the instructor recorded or None) for an owner's events."""
     done = {event.stage for event in events}
     latest = max(done, default=0)
-    return next((stage for stage in stages if stage.number > latest), None), (stage_by_number(stages, latest) if latest else None)
+    by_hand = [stage.number for stage in stages if stage.number in done and not stage.automatic]
+    last = max(by_hand, default=0)
+    return (next((stage for stage in stages if stage.number > latest and not stage.automatic), None),
+            stage_by_number(stages, last) if last else None)
 
 
 def stage_by_number(stages, number):

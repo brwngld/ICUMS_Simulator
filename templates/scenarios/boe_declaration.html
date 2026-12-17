@@ -106,7 +106,7 @@
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">BL/AWB Details</h2>
             <div class="kv">
               <div class="kv__label">Manifest No.</div><div class="kv__field kv__field--left"><input class="input" id="bl-manifest-no" value="{{ bl_values.manifest_no }}" style="width:100%;"></div>
-              <div class="kv__label">BL/AWB No. *</div><div class="kv__field"><span class="boe-bl-select"><input class="input" id="bl-bl-awb-no" value="{{ bl_values.bl_awb_no }}" style="flex:1 1 0; min-width:0;"><button class="btn btn--secondary boe-select-btn" type="button" disabled title="Select from the attached documents"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Click to select</button></span></div>
+              <div class="kv__label">BL/AWB No. *</div><div class="kv__field"><span class="boe-bl-select"><input class="input" id="bl-bl-awb-no" value="{{ bl_values.bl_awb_no }}" style="flex:1 1 0; min-width:0;"><button class="btn btn--secondary boe-select-btn" id="boe-bl-select" type="button" {% if not is_draft %}disabled{% endif %} title="Select from the attached documents"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Click to select</button></span></div>
               <div class="kv__label"><label for="bl-transport-mode">Transport Mode&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--wide"><select class="select" id="bl-transport-mode"><option>{{ declaration.ucr.transport_mode }}</option></select></div>
               <div class="kv__label">Manifest No. Date</div><div class="kv__field kv__field--left"><input class="input boe-date-input" id="bl-manifest-date" value="{{ bl_values.manifest_date }}" readonly aria-label="Manifest No. date"></div>
               <div class="kv__label">Entry/Exit Office *</div><div class="kv__field"><span class="boe-compound boe-compound-split"><input id="bl-office-code" class="input boe-code-box" aria-label="Entry/Exit office code"><button class="boe-lookup-btn" type="button" data-boe-lookup="office" data-code-field="bl-office-code" data-name-field="bl-office" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="bl-office" value="{{ general_values.customs_office }}" readonly aria-label="Entry/Exit office name"></span></div>
@@ -405,6 +405,16 @@
     <div class="dialog__actions"><button class="btn btn--secondary" id="boe-code-filter-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
     <div class="table-wrap"><table class="table table--grid port-code-table"><thead><tr><th>No.</th><th id="boe-code-code-head">Code</th><th id="boe-code-name-head">Code Name</th><th id="boe-code-desc-head">Code Description</th></tr></thead><tbody id="boe-code-results"></tbody></table></div>
     <div class="dialog-footer" id="boe-code-pagination"></div>
+  </div></dialog>
+  <dialog id="boe-bl-dialog" class="dialog" aria-labelledby="boe-bl-title"><div class="dialog__card">
+    <div class="dialog__head"><h2 id="boe-bl-title" class="form-title">Transportation Information List</h2><button class="icon-btn" type="button" data-bl-close aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv">
+      <div class="kv__label"><label for="boe-bl-filter-bl">BL No.&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--left"><input class="input" id="boe-bl-filter-bl" style="width:100%;"></div>
+      <div class="kv__label"><label for="boe-bl-filter-mn">Manifest No.&#160;<span class="req boe-req">*</span></label></div><div class="kv__field"><input class="input" id="boe-bl-filter-mn" style="width:100%;"></div>
+    </div>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="button" id="boe-bl-search"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button><button class="btn btn--secondary" type="button" id="boe-bl-reset">Reset</button></div>
+    <div class="table-wrap"><table class="table table--grid"><thead><tr><th>BL No.</th><th>Manifest No.</th><th>Manifest No. Date</th><th>Transport Mode</th><th>Vessel Name</th><th>Port of Loading/Unloading</th><th>Warehouse</th><th>UCL Y/N</th></tr></thead><tbody id="boe-bl-results"><tr><td colspan="8" class="empty-row">No data found.</td></tr></tbody></table></div>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="button" id="boe-bl-tracking">Cargo Tracking Info</button><button class="btn btn--secondary" type="button" data-bl-close>Close</button></div>
   </div></dialog>
   <dialog id="boe-usertax-dialog" class="dialog" aria-labelledby="boe-usertax-title"><div class="dialog__card">
     <div class="dialog__head"><h2 id="boe-usertax-title" class="form-title">User Defined Tax</h2><button class="icon-btn" type="button" data-usertax-close aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
@@ -762,6 +772,80 @@
         JSON.parse(document.querySelector("#containers-data").textContent).forEach((row) => addContainerRow(row));
       } catch (_error) { /* no saved containers */ }
       if (containerRows) updateContainerTotal();
+
+      // Click to select on the BL/AWB tab (2026-12-17): the Transportation
+      // Information List shows submitted BLs; clicking one fills the BL/AWB tab
+      // from its manifest and BL, as in ICUMS. Warehouse is the BL's place of
+      // delivery (final destination).
+      (() => {
+        const opener = document.querySelector("#boe-bl-select");
+        const dialog = document.querySelector("#boe-bl-dialog");
+        if (!opener || !dialog) return;
+        const results = dialog.querySelector("#boe-bl-results");
+        const blFilter = dialog.querySelector("#boe-bl-filter-bl");
+        const mnFilter = dialog.querySelector("#boe-bl-filter-mn");
+        const empty = () => { results.innerHTML = '<tr><td colspan="8" class="empty-row">No data found.</td></tr>'; };
+        const set = (id, value) => {
+          const input = document.getElementById(id);
+          if (!input) return;
+          input.value = value ?? "";
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        };
+        const setPair = (codeId, nameId, pair) => { set(codeId, (pair || [])[0]); set(nameId, (pair || [])[1]); };
+        function fill(values) {
+          set("bl-manifest-no", values.manifest_no);
+          set("bl-bl-awb-no", values.bl_awb_no);
+          set("bl-manifest-date", values.manifest_date);
+          setPair("bl-office-code", "bl-office", values.office);
+          setPair("bl-location-code", "bl-location-name", values.location);
+          set("bl-vessel-name", values.vessel_name);
+          set("bl-voyage-no", values.voyage_no);
+          setPair("bl-nationality-code", "bl-nationality", values.nationality);
+          setPair("bl-port-of-loading-code", "bl-port-of-loading", values.port_of_loading);
+          setPair("bl-place-of-landing-code", "bl-place-of-landing", values.place_of_landing);
+          set("bl-gross-weight", formatBoeAmount(values.gross_weight));
+          set("bl-net-weight", values.net_weight ? formatBoeAmount(values.net_weight) : "");
+          set("bl-package-unit", values.package_unit);
+          set("bl-package-count", String(values.package_count ?? ""));
+          if (containerRows && values.containers.length) {
+            containerRows.innerHTML = "";
+            values.containers.forEach((row) => addContainerRow(row));
+            updateContainerTotal();
+          }
+        }
+        async function search() {
+          const params = new URLSearchParams({ bl: blFilter.value.trim(), mn: mnFilter.value.trim() });
+          const response = await fetch(`{% url 'boe-bl-lookup' %}?${params}`, { headers: { Accept: "application/json" } });
+          const rows = response.ok ? (await response.json()).results || [] : [];
+          if (!rows.length) { empty(); return; }
+          results.innerHTML = "";
+          rows.forEach((row) => {
+            const tr = document.createElement("tr");
+            tr.style.cursor = "pointer";
+            [row.bl_no, row.manifest_no, row.manifest_date, row.transport_mode, row.vessel_name, row.ports, row.warehouse, ""]
+              .forEach((text) => tr.append(Object.assign(document.createElement("td"), { textContent: text })));
+            tr.addEventListener("click", () => { fill(row.fill); dialog.close(); });
+            results.append(tr);
+          });
+        }
+        opener.addEventListener("click", () => {
+          blFilter.value = document.querySelector("#bl-bl-awb-no")?.value.trim() || "";
+          mnFilter.value = document.querySelector("#bl-manifest-no")?.value.trim() || "";
+          empty();
+          dialog.showModal();
+          if (blFilter.value || mnFilter.value) search();
+        });
+        dialog.querySelector("#boe-bl-search").addEventListener("click", search);
+        [blFilter, mnFilter].forEach((input) => input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") { event.preventDefault(); search(); }
+        }));
+        dialog.querySelector("#boe-bl-reset").addEventListener("click", () => { blFilter.value = ""; mnFilter.value = ""; empty(); });
+        dialog.querySelector("#boe-bl-tracking").addEventListener("click", () => {
+          const bl = blFilter.value.trim();
+          window.open(`{% url 'cargo-tracking' %}${bl ? `?bl=${encodeURIComponent(bl)}` : ""}`, "_blank", "noopener");
+        });
+        dialog.querySelectorAll("[data-bl-close]").forEach((button) => button.addEventListener("click", () => dialog.close()));
+      })();
 
       function collectBlFields() {
         const value = (id) => document.getElementById(id)?.value || "";
