@@ -964,7 +964,10 @@ dialog.modal-dialog .modal__card { max-width: none; }
 
 .app-money-field, .app-unit-field { display: flex; gap: 8px; width: 100%; }
 .app-money-field > :first-child, .app-unit-field > :first-child { flex: 0 0 96px; }
-.app-unit-field > :first-child { flex-basis: 200px; }
+/* The unit list gives way on narrow screens so the quantity box keeps its width (2026-12-18). */
+.app-unit-field { flex-wrap: wrap; }
+.app-unit-field > :first-child { flex: 1 1 140px; min-width: 0; }
+.app-unit-field > input { flex: 1 0 96px; min-width: 0; }
 
 .app-tabs, .boe-tabs { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--line); }
 /* Application tabs are folder tabs, as in ICUMS (2026-12-09): each tab is
@@ -1034,6 +1037,13 @@ dialog.modal-dialog .modal__card { max-width: none; }
 .sim-shell .boe-tax-table .item-tax-amount { text-align: right; }
 .sim-shell .boe-annexed-table { table-layout: fixed; width: 100%; }
 .sim-shell #boe-usertax-dialog { width: min(900px, calc(100% - 34px)); max-width: none; }
+/* Wide search lists (2026-12-18): the HS Code list and the BOE's Transportation
+   Information List get the wide dialog; short columns stay on one line and the
+   description keeps a readable width, the table scrolling sideways if needed. */
+.sim-shell #app-hs-dialog, .sim-shell #boe-bl-dialog { width: min(1100px, calc(100% - 34px)); max-width: none; }
+#app-hs-dialog .table-wrap, #boe-bl-dialog .table-wrap { max-height: 54vh; overflow: auto; }
+.app-hs-table th, .app-hs-table td, #boe-bl-dialog .table th, #boe-bl-dialog .table td { white-space: nowrap; }
+.app-hs-table th:nth-child(3), .app-hs-table td:nth-child(3) { white-space: normal; min-width: 280px; }
 .sim-shell .boe-usertax-hs { margin-bottom: 14px; }
 .sim-shell .boe-usertax-table { table-layout: fixed; width: 100%; }
 .sim-shell .boe-usertax-table th:nth-child(1) { width: 70px; }

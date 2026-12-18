@@ -657,7 +657,7 @@ def test_consignment_application_lifecycle(client):
     assert GhanaHSCode.objects.filter(code="0101210000", description__icontains="horses").exists()
     assert GhanaHSCode.objects.filter(code="8476890000", description__icontains="other").exists()
     assert GhanaHSCode.objects.filter(code="9801200000", import_duty__isnull=False).exists()
-    PortCode.objects.create(code="ghtem", name="Tema", country_code="gh", country_name="Ghana")
+    assert PortCode.objects.filter(code="GHTEM", name="Tema", country_code="GH").exists()  # migration 0082
     PortCode.objects.get_or_create(code="CAMTR", defaults={"name": "Montreal", "country_code": "CA", "country_name": "Canada"})
     PortCode.objects.create(code="OLDPT", name="Inactive Port", country_code="GH", country_name="Ghana", is_active=False)
     fda = MdaAgency.objects.get(code="FDA")
@@ -765,6 +765,14 @@ def test_consignment_application_lifecycle(client):
     assert record.items[0]["state_of_goods"] == "02"
     assert record.items[0]["price_fcy"] == "10.00"
     assert record.items[0]["fob_fcy"] == "10.00"
+    # Same as Importer copied the importer; a detail the learner then changed is kept (2026-12-18).
+    assert record.consignee_code == "Fictional Importer Ltd" and record.consignee_physical_address == "Fictional importer address"
+    edited = client.post(reverse("application-save"), {**payload, "app_id": first["id"], "consignee": {
+        "same": True, "code": "Fictional Importer Ltd", "physical_country": "CN", "physical_address": "Edited consignee address", "tel": "233"}},
+        content_type="application/json")
+    assert edited.status_code == 200
+    record.refresh_from_db()
+    assert record.consignee_physical_address == "Edited consignee address" and record.consignee_same is True
 
     mda_create_url = reverse("application-mda-request-create")
     missing_master = client.post(mda_create_url, {

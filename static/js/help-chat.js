@@ -91,7 +91,9 @@
   launcher.setAttribute("aria-controls", "help-panel");
   launcher.setAttribute("aria-expanded", "false");
   launcher.setAttribute("aria-label", "Ask for help");
-  launcher.innerHTML = icon("help") + '<span class="help-launcher__text">Ask for help</span>';
+  launcher.setAttribute("title", "Ask for help");
+  // An icon only (2026-12-18): faint until pointed at, and draggable so it never sits on a button.
+  launcher.innerHTML = icon("help");
 
   var panel = document.createElement("section");
   panel.id = "help-panel";
@@ -299,7 +301,51 @@
   function syncSend() { sendBtn.disabled = busy || !input.value.trim(); }
   function grow() { input.style.height = "auto"; input.style.height = Math.min(input.scrollHeight, 140) + "px"; }
 
-  launcher.addEventListener("click", open);
+  // Dragging moves the button; a press without movement opens the chat.
+  // The spot is remembered on this device.
+  var POS_KEY = "help-launcher-pos";
+  var drag = null, dragged = false;
+  function place(x, y) {
+    var w = launcher.offsetWidth, h = launcher.offsetHeight;
+    x = Math.max(4, Math.min(window.innerWidth - w - 4, x));
+    y = Math.max(4, Math.min(window.innerHeight - h - 4, y));
+    launcher.style.left = x + "px"; launcher.style.top = y + "px";
+    launcher.style.right = "auto"; launcher.style.bottom = "auto";
+    return { x: x, y: y };
+  }
+  try {
+    var saved = JSON.parse(localStorage.getItem(POS_KEY) || "null");
+    if (saved && typeof saved.x === "number") place(saved.x, saved.y);
+  } catch (e) { /* no saved spot */ }
+  window.addEventListener("resize", function () {
+    if (launcher.style.left) place(parseFloat(launcher.style.left), parseFloat(launcher.style.top));
+  });
+  launcher.addEventListener("pointerdown", function (event) {
+    if (event.button !== 0) return;
+    var rect = launcher.getBoundingClientRect();
+    drag = { id: event.pointerId, dx: event.clientX - rect.left, dy: event.clientY - rect.top, sx: event.clientX, sy: event.clientY };
+    dragged = false;
+  });
+  launcher.addEventListener("pointermove", function (event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (!dragged && Math.abs(event.clientX - drag.sx) + Math.abs(event.clientY - drag.sy) < 6) return;
+    if (!dragged) { dragged = true; launcher.setPointerCapture(event.pointerId); launcher.classList.add("is-dragging"); }
+    place(event.clientX - drag.dx, event.clientY - drag.dy);
+  });
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    drag = null;
+    launcher.classList.remove("is-dragging");
+    if (dragged) {
+      try { localStorage.setItem(POS_KEY, JSON.stringify({ x: parseFloat(launcher.style.left), y: parseFloat(launcher.style.top) })); } catch (e) { /* not saved */ }
+    }
+  }
+  launcher.addEventListener("pointerup", endDrag);
+  launcher.addEventListener("pointercancel", endDrag);
+  launcher.addEventListener("click", function (event) {
+    if (dragged) { dragged = false; event.preventDefault(); return; }
+    open();
+  });
   panel.querySelector("[data-help-close]").addEventListener("click", close);
   panel.querySelector("[data-help-new]").addEventListener("click", newChat);
   panel.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });

@@ -87,7 +87,7 @@ def test_submitted_mda_renders_uniform_form_with_view_mode_badge():
     assert "window.appReadOnly = true" in html
     assert 'class="view-mode-badge"' in html
     assert "View mode" in html
-    assert f'{static("js/application-form.js")}?v=20261216-3' in html
+    assert f'{static("js/application-form.js")}?v=20261218-2' in html
     for marker in SHARED_FIELD_MARKERS:
         assert marker in html
 

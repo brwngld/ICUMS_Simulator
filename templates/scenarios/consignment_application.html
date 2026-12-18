@@ -179,7 +179,7 @@
             document.querySelectorAll(".app-tab-panel").forEach((panel) => { panel.hidden = panel.id !== `app-tab-${target}`; });
           })();
         </script>
-        <div class="btn-row"><a class="btn btn--secondary" href="{% url 'single-window-search-preparation-application' %}">List</a><button class="btn btn--secondary" id="app-save" type="button">Save</button>{% if mda_mode %}<button class="btn btn--secondary" id="app-submit" type="button">Submit</button>{% endif %}</div>
+        <div class="btn-row"><a class="btn btn--secondary" id="app-list" href="{% url 'single-window-search-preparation-application' %}">List</a><button class="btn btn--secondary" id="app-save" type="button">Save</button>{% if mda_mode %}<button class="btn btn--secondary" id="app-submit" type="button">Submit</button>{% endif %}</div>
         <p id="app-status" role="status" class="form-status" hidden></p>
       </div>
 </div>
@@ -204,5 +204,5 @@
   <script src="{% static 'js/ucr-country-codes.js' %}?v=20260918-1" defer></script>
   <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
   <script src="{% static 'js/sim-warning.js' %}?v=20261216-1" defer></script>
-  <script src="{% static 'js/application-form.js' %}?v=20261216-3" defer></script>
+  <script src="{% static 'js/application-form.js' %}?v=20261218-2" defer></script>
 {% endblock %}

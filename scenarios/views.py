@@ -1914,20 +1914,26 @@ def _parse_application_payload(request, find_ucr=None):
         for key in APPLICATION_PARTY_FIELDS:
             source_key = "code" if key == "name" and role in ("importer", "consignee") else key
             data[f"{role}_{key}"] = str(section.get(source_key, "") or "").strip()[:2000]
-    if data["consignor_same"]:
-        for key in APPLICATION_PARTY_FIELDS:
-            data[f"consignor_{key}"] = data[f"exporter_{key}"]
-    if data["consignee_same"]:
-        for key in APPLICATION_PARTY_FIELDS:
-            data[f"consignee_{key}"] = data[f"importer_{key}"]
+    # Same as Exporter/Importer copies the details on the page and they stay
+    # editable (2026-12-18): what the learner typed is kept, and only a blank
+    # field is filled from the exporter or importer.
+    for role, source in (("consignor", "exporter"), ("consignee", "importer")):
+        if data[f"{role}_same"]:
+            for key in APPLICATION_PARTY_FIELDS:
+                if not data[f"{role}_{key}"]:
+                    data[f"{role}_{key}"] = data[f"{source}_{key}"]
+    # The importer and consignee have a Code, stored as {role}_code (2026-12-18:
+    # it was kept under {role}_name, which the record does not have, so it was lost).
+    for role in ("importer", "consignee"):
+        data[f"{role}_code"] = data.pop(f"{role}_name")
     required_general = {
         "Exporter name": data["exporter_name"], "Exporter physical country": data["exporter_physical_country"],
         "Exporter physical address": data["exporter_physical_address"], "Exporter telephone": data["exporter_tel"],
         "Consignor name": data["consignor_name"], "Consignor physical country": data["consignor_physical_country"],
         "Consignor physical address": data["consignor_physical_address"], "Consignor telephone": data["consignor_tel"],
-        "Importer code": data["importer_name"], "Importer physical country": data["importer_physical_country"],
+        "Importer code": data["importer_code"], "Importer physical country": data["importer_physical_country"],
         "Importer physical address": data["importer_physical_address"], "Importer telephone": data["importer_tel"],
-        "Consignee code": data["consignee_name"], "Consignee physical country": data["consignee_physical_country"],
+        "Consignee code": data["consignee_code"], "Consignee physical country": data["consignee_physical_country"],
         "Consignee physical address": data["consignee_physical_address"], "Consignee telephone": data["consignee_tel"],
     }
     missing_general = [label for label, value in required_general.items() if not value]

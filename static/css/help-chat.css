@@ -19,6 +19,10 @@ html.dark .help-launcher:hover { background: var(--primary-300); }
 /* Phones: sit above the sticky step sheet on lesson pages. */
 @media (max-width: 1023px) { .has-step-sheet .help-launcher { bottom: 150px; } }
 @media (max-width: 767px) { .help-launcher__text { display: none; } .help-launcher { padding: 0; width: 52px; justify-content: center; } }
+/* An icon only, see-through until pointed at, and draggable (2026-12-18). */
+.help-launcher { width: 48px; padding: 0; justify-content: center; opacity: .45; touch-action: none; transition: opacity .15s; }
+.help-launcher:hover, .help-launcher:focus-visible, .help-launcher.is-dragging { opacity: 1; }
+.help-launcher.is-dragging { cursor: grabbing; }
 
 /* ---------- Panel ---------- */
 .help-panel {

@@ -41,6 +41,9 @@
   function updateActionButtons(activeTab) {
     // The Item tab saves through its own Save Item; its footer has List only.
     const onItems = activeTab === "item";
+    // While an item is open, Back to Item List is the way out, so List is hidden (2026-12-18).
+    const listLink = document.querySelector("#app-list");
+    if (listLink) listLink.hidden = onItems && !document.querySelector("#app-item-editor")?.hidden;
     if (!window.appMdaMode) { if (saveButton) saveButton.hidden = onItems; return; }
     if (onItems) {
       if (saveButton) saveButton.hidden = true;
@@ -56,28 +59,21 @@
     history.replaceState(null, "", `#${tab.dataset.appTab}`);
   }));
   // --- Same-as consignor/consignee ---
+  // Ticking copies the exporter's or importer's details once; the fields stay
+  // editable (Bernard, 2026-12-18).
   function applySame(role) {
-    const box = document.querySelector(`[data-app-same="${role}"]`);
     const fields = document.querySelectorAll(`[data-app-field^="${role}."]`);
     const sourceRole = role === "consignor" ? "exporter" : "importer";
     const sourceKey = role === "consignor" ? "name" : "code";
     fields.forEach((field) => {
       const key = field.dataset.appField.split(".")[1];
-      field.disabled = box.checked;
-      if (box.checked) field.value = document.querySelector(`[data-app-field="${sourceRole}.${key === "name" ? sourceKey : key}"]`)?.value || "";
+      field.value = document.querySelector(`[data-app-field="${sourceRole}.${key === "name" ? sourceKey : key}"]`)?.value || "";
     });
     syncCountryNames();
   }
   ["consignor", "consignee"].forEach((role) => {
     const box = document.querySelector(`[data-app-same="${role}"]`);
-    box.addEventListener("change", () => applySame(role));
-    applySame(role);
-  });
-  ["exporter", "importer"].forEach((sourceRole) => {
-    document.querySelectorAll(`[data-app-field^="${sourceRole}."]`).forEach((field) => field.addEventListener("input", () => {
-      const targetRole = sourceRole === "exporter" ? "consignor" : "consignee";
-      if (document.querySelector(`[data-app-same="${targetRole}"]`).checked) applySame(targetRole);
-    }));
+    box.addEventListener("change", () => { if (box.checked) applySame(role); });
   });
 
   // --- Required General fields and cargo-type-specific transport fields ---
@@ -941,9 +937,10 @@
     itemStatus.hidden = true;
     itemList.hidden = true;
     itemEditor.hidden = false;
+    updateActionButtons(document.querySelector(".app-tab[aria-current=\"tab\"]")?.dataset.appTab || "item");
     document.querySelector("#app-item-save").textContent = editing ? "▣ Update Item" : "▣ Save Item";
   }
-  function closeItemEditor() { editingIndex = null; itemEditor.hidden = true; itemList.hidden = false; }
+  function closeItemEditor() { editingIndex = null; itemEditor.hidden = true; itemList.hidden = false; updateActionButtons(document.querySelector(".app-tab[aria-current=\"tab\"]")?.dataset.appTab || "item"); }
   document.querySelector("#app-item-add").addEventListener("click", () => openItemEditor());
   document.querySelector("#app-item-back").addEventListener("click", closeItemEditor);
   ["quantity", "unit_fob_fcy"].forEach((key) => document.querySelector(`[data-item-field="${key}"]`).addEventListener("input", () => calculateItem("unit")));
