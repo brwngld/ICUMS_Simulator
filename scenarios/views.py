@@ -1515,7 +1515,8 @@ def mda_consignment_application_save(request, request_id):
     if approval_save:
         missing = _missing_ucr_documents(record)
         if missing:
-            return JsonResponse({"error": "Attach " + ", ".join(missing) + " to the UCR before requesting approval."}, status=400)
+            # Shown in the Warning pop-up (Bernard, 2026-12-18).
+            return JsonResponse({"error": "Attach " + ", ".join(missing) + " to the UCR before requesting approval.", "warning": True}, status=400)
     record.approval_terms = bool(payload.pop("approval_terms", False))
     record.approval_purpose = str(payload.pop("approval_purpose", "")).strip()[:2000]
     record.approval_remarks = str(payload.pop("approval_remarks", "")).strip()[:5000]

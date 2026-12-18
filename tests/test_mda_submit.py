@@ -52,6 +52,7 @@ def test_idf_approval_save_requires_invoice_or_proforma_on_the_ucr():
     assert response.status_code == 400
     assert b"Proforma Invoice (104)" in response.content
     assert b"before requesting approval" in response.content
+    assert response.json()["warning"] is True  # shown in the Warning pop-up
     record.refresh_from_db()
     assert record.status == MdaStatus.DRAFT
 

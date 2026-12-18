@@ -266,7 +266,7 @@ def _scoped_mda_save(request, session):
         missing = _missing_ucr_documents(target)
         if missing:
             return JsonResponse(
-                {"error": "Attach " + ", ".join(missing) + " to the UCR before requesting approval."},
+                {"error": "Attach " + ", ".join(missing) + " to the UCR before requesting approval.", "warning": True},
                 status=400,
             )
     target.approval_terms = bool(payload.pop("approval_terms", False))
