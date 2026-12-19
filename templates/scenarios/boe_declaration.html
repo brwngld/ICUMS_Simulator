@@ -39,6 +39,9 @@
               <div class="kv__label">Expiry Date For First Payment&#160;<span class="req boe-req">*</span></div><div class="kv__field"><span class="boe-box boe-date-box">{{ general_values.expiry_date }}</span></div>
               <div class="kv__label">Dec Date</div><div class="kv__field kv__field--left"><span class="boe-text">{{ general_values.dec_date|default:"" }}</span></div>
               <div class="kv__label">Post Entry Date</div><div class="kv__field"><span class="boe-text"></span></div>
+              {% if amendment %}{# Simple Amendment (2026-12-19): why the declarant amends the BOE. #}
+              <div class="kv__label"><label for="amendment-remark">Modification Request Remark&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--wide"><textarea class="textarea" id="amendment-remark" rows="3" maxlength="5000" style="width:100%;" {% if not amendment_editable %}readonly{% endif %}>{{ amendment.remark }}</textarea></div>
+              {% endif %}
             </div>
           </div>
           <div class="card form-section boe-section"><h2 class="form-title boe-section-title">Exporter</h2>
@@ -99,6 +102,19 @@
             <button class="btn btn--secondary" id="save-general-draft" type="button">Save as Draft</button>
             <button class="btn btn--secondary" id="go-next-tab" type="button">Next</button>
           </div>
+          {% elif amendment %}
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="{% url 'search-simple-amendment' %}">Back</a>
+            {% if amendment_editable %}<button class="btn btn--secondary" id="amendment-save" type="button">Save</button>
+            <button class="btn btn--secondary" id="amendment-submit" type="button">Submit</button>{% endif %}
+            <button class="btn btn--secondary" id="go-next-tab" type="button">Next</button>
+          </div>
+          {% else %}
+          {# A submitted BOE is read through tab by tab, General to Item (2026-12-18). #}
+          <div class="btn-row">
+            <a class="btn btn--secondary" href="{% url 'search-boe-declaration' %}">Back</a>
+            <button class="btn btn--secondary" id="go-next-tab" type="button">Next</button>
+          </div>
           {% endif %}
         </section>
 
@@ -146,6 +162,11 @@
           <div class="btn-row">
             <a class="btn btn--secondary" href="{% url 'clearance-workspace' %}">Back</a>
             <button class="btn btn--secondary" id="save-bl-draft" type="button">Save as Draft</button>
+            <button class="btn btn--secondary" id="go-invoice" type="button">Next</button>
+          </div>
+          {% else %}
+          <div class="btn-row">
+            <button class="btn btn--secondary" id="bl-back-general" type="button">Back</button>
             <button class="btn btn--secondary" id="go-invoice" type="button">Next</button>
           </div>
           {% endif %}
@@ -237,7 +258,7 @@
             </tr></thead><tbody>
               {% for row in item_rows %}<tr>
                 {% if is_draft %}<td class="cell-center"><input type="checkbox" class="item-row-check" data-index="{{ row.index }}" aria-label="Select item {{ row.item_no }}"></td>{% endif %}
-                <td class="cell-center">{% if is_draft %}<button type="button" class="boe-item-link item-open" data-index="{{ row.index }}">{{ row.item_no }}</button>{% else %}{{ row.item_no }}{% endif %}</td>
+                <td class="cell-center"><button type="button" class="boe-item-link item-open" data-index="{{ row.index }}">{{ row.item_no }}</button></td>
                 <td class="cell-center">{{ row.hs_code }}</td>
                 <td class="cell-center">{{ row.cpc }}</td>
                 <td class="cell-center">{{ row.valuation_method }}</td>
@@ -268,7 +289,7 @@
             </div>
           </div>
 
-          {% if is_draft %}
+          {# Every BOE shows its items; a submitted one read only (2026-12-18). #}
           {% for detail in item_details %}
           <div data-item-detail="{{ detail.index }}" hidden>
             <div class="boe-tabs item-subtabs" role="tablist" aria-label="Item sub sections">
@@ -280,8 +301,8 @@
                 <div class="kv">
               <div class="kv__label">Item No.</div><div class="kv__field kv__field--left">{{ detail.item_no }}<input type="hidden" id="item-{{ detail.index }}-item-no" value="{{ detail.item_no }}"></div>
               <div class="kv__label">Regime</div><div class="kv__field">{{ detail.regime }}</div>
-              <div class="kv__label">HS *</div><div class="kv__field kv__field--wide"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-hs-code" class="input boe-code-box" value="{{ detail.hs_code }}" aria-label="HS code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="hs" data-code-field="item-{{ detail.index }}-hs-code" data-name-field="item-{{ detail.index }}-hs-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-hs-name" value="{{ detail.hs_description }}" readonly aria-label="HS name"></span></div>
-              <div class="kv__label">Item Description *</div><div class="kv__field kv__field--wide"><textarea class="textarea" id="item-{{ detail.index }}-description" rows="4" style="width:100%;" {% if not is_draft %}readonly{% endif %}>{{ detail.description }}</textarea></div>
+              <div class="kv__label">HS *</div><div class="kv__field kv__field--wide"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-hs-code" class="input boe-code-box" value="{{ detail.hs_code }}" aria-label="HS code" autocomplete="off" {% if not is_draft and not amendment_editable %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="hs" data-code-field="item-{{ detail.index }}-hs-code" data-name-field="item-{{ detail.index }}-hs-name" aria-label="Search" {% if not is_draft and not amendment_editable %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-hs-name" value="{{ detail.hs_description }}" readonly aria-label="HS name"></span></div>
+              <div class="kv__label">Item Description *</div><div class="kv__field kv__field--wide"><textarea class="textarea" id="item-{{ detail.index }}-description" rows="4" style="width:100%;" {% if not is_draft and not amendment_editable %}readonly{% endif %}>{{ detail.description }}</textarea></div>
               <div class="kv__label">CPC *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-cpc" class="input boe-code-box" value="{{ detail.cpc }}" aria-label="CPC code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="cpc" data-code-field="item-{{ detail.index }}-cpc" data-name-field="item-{{ detail.index }}-cpc-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-cpc-name" value="{{ detail.cpc_description }}" readonly aria-label="CPC name"></span></div>
               <div class="kv__label">State of Goods *</div><div class="kv__field"><select class="select item-state-select" id="item-{{ detail.index }}-state-of-goods" {% if not is_draft %}disabled{% endif %}><option value="01, NEW" {% if not detail.state_is_old %}selected{% endif %}>01, NEW</option><option value="02, USED" {% if detail.state_is_old %}selected{% endif %}>02, USED</option></select></div>
               <div class="kv__label">Zone *</div><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-zone" class="input boe-code-box" value="{{ detail.zone }}" aria-label="Zone code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="zone" data-code-field="item-{{ detail.index }}-zone" data-name-field="item-{{ detail.index }}-zone-name" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="item-{{ detail.index }}-zone-name" value="{{ detail.zone_name }}" readonly aria-label="Zone name"></span></div>
@@ -317,16 +338,17 @@
               <div class="kv__label">Valuation Method *</div><div class="kv__field kv__field--left"><select class="select" id="item-{{ detail.index }}-valuation-method" style="width:100%;">{% for method in valuation_methods %}<option value="{{ method }}" {% if detail.valuation_method == method %}selected{% endif %}>{{ method }}</option>{% endfor %}</select></div>
               <div class="kv__label">Vehicle Indicator</div><div class="kv__field"><input class="input item-vehicle-box" id="item-{{ detail.index }}-vehicle-indicator" value="{{ detail.vehicle_indicator }}" readonly maxlength="1"></div>
             </div></div>
+              {% if detail.is_vehicle %}{% include "scenarios/_vehicle_information.html" with values_json=detail.vehicle_json %}{% else %}{% include "scenarios/_vehicle_information.html" with values_json=detail.vehicle_json hidden=True %}{% endif %}
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Tax Item</h2>
-                <div class="table-wrap"><table class="table table--grid boe-tax-table"><thead><tr><th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Payable</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-add" data-index="{{ detail.index }}">Add</button>{% endif %}</th></tr></thead>
+                <div class="table-wrap"><table class="table table--grid boe-tax-table"><thead><tr><th>User Defined</th><th>Tax Code</th><th>Tax</th><th>Amount Payable</th><th>{% if is_draft %}{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-add" data-index="{{ detail.index }}">Add</button>{% endif %}{% endif %}</th></tr></thead>
                 <tbody id="item-{{ detail.index }}-tax-rows">
-                  {% for tax in detail.taxes %}<tr><td class="cell-center"><input type="checkbox" checked disabled aria-label="User defined tax"></td><td><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" class="input boe-code-box item-tax-code" value="{{ tax.code }}" aria-label="Tax code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" data-name-field="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button></span></td><td><input class="input item-tax-name" id="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" value="{{ tax.name }}" readonly aria-label="Tax"></td><td><input class="input item-tax-amount" value="{{ tax.amount }}" inputmode="decimal" aria-label="Amount payable" {% if not is_draft %}readonly{% endif %}></td><td>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button>{% endif %}</td></tr>
+                  {% for tax in detail.taxes %}<tr><td class="cell-center"><input type="checkbox" checked disabled aria-label="User defined tax"></td><td><span class="boe-compound boe-compound-split"><input id="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" class="input boe-code-box item-tax-code" value="{{ tax.code }}" aria-label="Tax code" autocomplete="off" {% if not is_draft %}readonly{% endif %}><button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="item-{{ detail.index }}-tax-code-{{ forloop.counter }}" data-name-field="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" aria-label="Search" {% if not is_draft %}disabled{% endif %}><svg class="icon"><use href="#i-search"></use></svg></button></span></td><td><input class="input item-tax-name" id="item-{{ detail.index }}-tax-name-{{ forloop.counter }}" value="{{ tax.name }}" readonly aria-label="Tax"></td><td><input class="input item-tax-amount" value="{{ tax.amount }}" inputmode="decimal" aria-label="Amount payable" {% if not is_draft %}readonly{% endif %}></td><td>{% if is_draft %}{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button>{% endif %}{% endif %}</td></tr>
                   {% empty %}<tr class="item-empty-row"><td colspan="5" class="empty-row">No Data.</td></tr>
                   {% endfor %}
                 </tbody></table></div></div>
               <div class="btn-row">
                 <button class="btn btn--secondary" type="button" data-item-action="back-to-list">Back to Item List</button>
-                <button class="btn btn--secondary" type="button" data-item-action="save-item" data-index="{{ detail.index }}">Save Item</button>
+                {% if is_draft or amendment_editable %}<button class="btn btn--secondary" type="button" data-item-action="save-item" data-index="{{ detail.index }}">Save Item</button>{% endif %}
               </div>
             </div>
             <div data-item-subpanel="annexed" class="stack" hidden>
@@ -337,23 +359,22 @@
                   {% endfor %}
                 </tbody></table></div></div>
               <div class="card form-section boe-section"><h2 class="form-title boe-section-title">User Defined Annexed Document</h2>
-                <div class="table-wrap"><table class="table table--grid boe-annexed-table"><thead><tr><th>Description</th><th>Requirement</th><th>Document Reference No.</th><th><button class="btn btn--secondary ucr-row-action" type="button" data-item-action="annexed-add" data-index="{{ detail.index }}">Add</button></th></tr></thead>
+                <div class="table-wrap"><table class="table table--grid boe-annexed-table"><thead><tr><th>Description</th><th>Requirement</th><th>Document Reference No.</th><th>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="annexed-add" data-index="{{ detail.index }}">Add</button>{% endif %}</th></tr></thead>
                 <tbody id="item-{{ detail.index }}-annexed-rows">
                   {% for doc in detail.annexed_user %}
-                  {% if doc.manual %}<tr class="annexed-manual-row" data-code="{{ doc.code }}"><td><input class="input annexed-description" value="{{ doc.description }}" style="width:100%;"></td><td class="cell-center">{{ doc.requirement }}</td><td><input class="input annexed-reference" value="{{ doc.reference }}" style="width:100%;"></td><td><button class="btn btn--secondary ucr-row-action" type="button" data-item-action="annexed-del">Del</button></td></tr>
+                  {% if doc.manual %}<tr class="annexed-manual-row" data-code="{{ doc.code }}"><td><input class="input annexed-description" value="{{ doc.description }}" style="width:100%;"></td><td class="cell-center">{{ doc.requirement }}</td><td><input class="input annexed-reference" value="{{ doc.reference }}" style="width:100%;"></td><td>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="annexed-del">Del</button>{% endif %}</td></tr>
                   {% else %}<tr><td class="cell-left">{{ doc.description }}</td><td class="cell-center">{{ doc.requirement }}</td><td class="cell-center">{{ doc.reference }}</td><td></td></tr>{% endif %}
                   {% empty %}<tr class="item-empty-row"><td colspan="4" class="empty-row">No data found.</td></tr>
                   {% endfor %}
                 </tbody></table></div></div>
               <div class="btn-row">
                 <button class="btn btn--secondary" type="button" data-item-action="back-to-list">Back to Item List</button>
-                <button class="btn btn--secondary" type="button" data-item-action="save-annexed" data-index="{{ detail.index }}">Save Annexed Docs</button>
+                {% if is_draft %}<button class="btn btn--secondary" type="button" data-item-action="save-annexed" data-index="{{ detail.index }}">Save Annexed Docs</button>{% endif %}
               </div>
             </div>
           </div>
           {% endfor %}
           <datalist id="country-options">{% for code, name in country_display_items %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</datalist>
-          {% endif %}
         </section>
 
         <section class="stack boe-tab-panel" id="boe-tab-summary" hidden>
@@ -406,6 +427,16 @@
     <div class="table-wrap"><table class="table table--grid port-code-table"><thead><tr><th>No.</th><th id="boe-code-code-head">Code</th><th id="boe-code-name-head">Code Name</th><th id="boe-code-desc-head">Code Description</th></tr></thead><tbody id="boe-code-results"></tbody></table></div>
     <div class="dialog-footer" id="boe-code-pagination"></div>
   </div></dialog>
+  {% if can_request_cancellation %}
+  <dialog id="boe-cancel-dialog" class="dialog" aria-labelledby="boe-cancel-title"><div class="dialog__card">
+    <div class="dialog__head"><h2 id="boe-cancel-title" class="form-title">Register Cancellation</h2><button class="icon-btn" type="button" data-cancel-close aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+    <div class="kv">
+      <div class="kv__label"><label for="cancelReasonCd">Cancellation Code&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--wide"><select class="select" id="cancelReasonCd" required style="width:100%;"><option value="">-- Select One --</option>{% for code, name in cancellation_codes %}<option value="{{ code }}">{{ code }}, {{ name }}</option>{% endfor %}</select></div>
+      <div class="kv__label"><label for="boe-cancel-reason">Reason for Cancellation&#160;<span class="req boe-req">*</span></label></div><div class="kv__field kv__field--wide"><textarea class="textarea" id="boe-cancel-reason" rows="4" maxlength="5000" required style="width:100%;"></textarea></div>
+    </div>
+    <div class="dialog__actions"><button class="btn btn--secondary" type="button" data-cancel-close><svg class="icon icon--sm"><use href="#i-x"></use></svg>Close</button><button class="btn btn--secondary" type="button" id="boe-cancel-save">Save</button></div>
+  </div></dialog>
+  {% endif %}
   <dialog id="boe-bl-dialog" class="dialog" aria-labelledby="boe-bl-title"><div class="dialog__card">
     <div class="dialog__head"><h2 id="boe-bl-title" class="form-title">Transportation Information List</h2><button class="icon-btn" type="button" data-bl-close aria-label="Close"><svg class="icon"><use href="#i-x"></use></svg></button></div>
     <div class="kv">
@@ -542,7 +573,7 @@
     window.boeTaxCodes = {{ tax_code_items|safe }};
   </script>
   <script src="{% static 'js/boe-container-codes.js' %}?v=20261211-1"></script>
-  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261215-2" defer></script>
+  <script src="{% static 'js/boe-code-lookup.js' %}?v=20261219-1" defer></script>
   <script>
     (() => {
       const tabs = [...document.querySelectorAll(".boe-tab[data-boe-tab]")];
@@ -1071,7 +1102,7 @@
         }
       });
       document.querySelector("#go-invoice")?.addEventListener("click", () => {
-        if (!blTabReady()) return;
+        if ({{ is_draft|yesno:"true,false" }} && !blTabReady()) return;
         document.querySelector('.boe-tab[data-boe-tab="invoice"]')?.click();
       });
 
@@ -1121,7 +1152,8 @@
 
       // --- Item tab: list <-> per-item detail <-> annexed document sub-views ---
       const itemPanel = document.querySelector("#boe-tab-item");
-      const itemSaveUrl = "{% url 'boe-save-draft' declaration.pk %}";
+      const itemSaveUrl = "{% if amendment %}{% url 'boe-amendment-save' amendment.pk %}{% else %}{% url 'boe-save-draft' declaration.pk %}{% endif %}";
+      const amendmentMode = {{ amendment_editable|yesno:"true,false" }};
       const hsSearchUrl = "{% url 'application-hs-code-search' %}";
       const itemHeaders = { "Content-Type": "application/json", Accept: "application/json", "X-CSRFToken": "{{ csrf_token }}" };
       const showItemView = (target, scroll = true) => {
@@ -1134,6 +1166,18 @@
       };
       const bindItemOpen = (scope) => scope?.querySelectorAll(".item-open").forEach((button) => button.addEventListener("click", () => showItemView(button.dataset.index)));
       bindItemOpen(itemPanel);
+      {% if not is_draft %}// A submitted BOE's items are read only: only Back to Item List is left (2026-12-18).
+      // A Simple Amendment draft (2026-12-19) leaves HS, Item Description and the weights open.
+      const amendable = /-(hs-code|description|gross-weight|net-weight)$/;
+      itemPanel?.querySelectorAll("[data-item-detail]").forEach((detail) => {
+        detail.querySelectorAll("input, textarea").forEach((field) => { if (!(amendmentMode && (amendable.test(field.id) || field.dataset.vehicleField))) field.readOnly = true; });
+        detail.querySelectorAll("select, button.boe-lookup-btn, input[type=checkbox]").forEach((control) => {
+          if (!(amendmentMode && control.dataset.boeLookup === "hs")) control.disabled = true;
+        });
+        detail.querySelectorAll("[data-item-action]").forEach((button) => {
+          if (button.dataset.itemAction !== "back-to-list" && !(amendmentMode && button.dataset.itemAction === "save-item")) button.hidden = true;
+        });
+      });{% endif %}
       // After an item is saved the Item List is redrawn from the server (2026-12-17),
       // so it shows the saved HS code and values without a page reload that
       // would drop what is unsaved on the other tabs.
@@ -1316,7 +1360,7 @@
           + '<button class="boe-lookup-btn" type="button" data-boe-lookup="tax" data-code-field="' + codeId + '" data-name-field="' + nameId + '" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button></span></td>'
           + '<td><input class="input item-tax-name" id="' + nameId + '" readonly aria-label="Tax"></td>'
           + '<td><input class="input item-tax-amount" inputmode="decimal" aria-label="Amount payable"></td>'
-          + '<td><button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button></td>';
+          + '<td>{% if is_draft %}<button class="btn btn--secondary ucr-row-action" type="button" data-item-action="tax-del">Del</button>{% endif %}</td>';
         tbody.append(tr);
         window.boeBindLookup?.(tr.querySelector("[data-boe-lookup]"));
         tr.querySelector(".item-tax-code")?.focus();
@@ -1355,7 +1399,26 @@
           reference: tr.querySelector(".annexed-reference")?.value.trim() || "",
         }))
         .filter((row) => row.description || row.reference);
+      // Vehicle Information (2026-12-19): saved values, and the section follows the HS code.
+      const vehicleHeadings = ["8702", "8703", "8704", "8705", "8711"];
+      itemPanel?.querySelectorAll("[data-item-detail]").forEach((detail) => {
+        const section = detail.querySelector("[data-vehicle-section]");
+        if (!section) return;
+        const values = JSON.parse(section.dataset.vehicleValues || "{}");
+        section.querySelectorAll("[data-vehicle-field]").forEach((field) => { field.value = values[field.dataset.vehicleField] || ""; });
+        const hs = detail.querySelector('[id$="-hs-code"]');
+        const follow = () => { section.hidden = !vehicleHeadings.includes((hs?.value || "").replace(/\D/g, "").slice(0, 4)); };
+        hs?.addEventListener("input", follow);
+        hs?.addEventListener("change", follow);
+      });
+      const collectVehicleFields = (index) => {
+        const section = itemPanel?.querySelector(`[data-item-detail="${index}"] [data-vehicle-section]`);
+        const fields = {};
+        section?.querySelectorAll("[data-vehicle-field]").forEach((field) => { fields[field.dataset.vehicleField] = section.hidden ? "" : field.value.trim(); });
+        return fields;
+      };
       const collectItemFields = (index) => ({
+        ...collectVehicleFields(index),
         hs_code: itemValue(index, "hs-code"),
         description: itemValue(index, "description"),
         cpc: itemValue(index, "cpc"),
@@ -1470,7 +1533,7 @@
           button.disabled = true;
           try {
             await postItemDraft({ section: "item", index: Number(index), fields: collectItemFields(index) });
-            await postItemDraft({ section: "item_taxes", index: Number(index), taxes: collectTaxRows(index) });
+            if (!amendmentMode) await postItemDraft({ section: "item_taxes", index: Number(index), taxes: collectTaxRows(index) });
             await refreshItemList();
             const moveOn = window.confirm("Saved as draft. Your item entries are stored.\n\nClick OK to return to the Item List.");
             if (moveOn) showItemView("list");
@@ -1503,6 +1566,70 @@
       document.querySelector("#summary-back")?.addEventListener("click", summaryBack);
       document.querySelector("#summary-back-bottom")?.addEventListener("click", summaryBack);
       const summaryNext = () => document.querySelector('.boe-tab[data-boe-tab="response"]')?.click();
+      // Simple Amendment (2026-12-19): Save keeps the remark; Submit sends the amendment to Customs.
+      {% if amendment_editable %}(() => {
+        const remark = document.querySelector("#amendment-remark");
+        const saveRemark = async () => {
+          const response = await fetch("{% url 'boe-amendment-save' amendment.pk %}", {
+            method: "POST", headers: itemHeaders, body: JSON.stringify({ section: "remark", remark: remark.value }),
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || "The Simple Amendment could not be saved.");
+        };
+        document.querySelector("#amendment-save")?.addEventListener("click", async () => {
+          try { await saveRemark(); window.alert("Saved."); } catch (error) { window.alert(error.message); }
+        });
+        document.querySelector("#amendment-submit")?.addEventListener("click", async () => {
+          if (!remark.value.trim()) { remark.focus(); remark.reportValidity?.(); window.alert("Enter the Modification Request Remark on the General tab."); return; }
+          if (!window.confirm("Submit this Simple Amendment to Customs?")) return;
+          try { await saveRemark(); } catch (error) { window.alert(error.message); return; }
+          const form = document.createElement("form");
+          form.method = "post";
+          form.action = "{% url 'boe-amendment-action' amendment.pk 'submit' %}";
+          const csrf = document.createElement("input");
+          csrf.type = "hidden"; csrf.name = "csrfmiddlewaretoken"; csrf.value = "{{ csrf_token }}";
+          form.append(csrf);
+          document.body.append(form);
+          form.submit();
+        });
+      })();{% endif %}
+      // Back/Next on a submitted BOE's General, BL/AWB and Item tabs (2026-12-18).
+      const openTab = (name) => () => document.querySelector(`.boe-tab[data-boe-tab="${name}"]`)?.click();
+      document.querySelector("#bl-back-general")?.addEventListener("click", openTab("general"));
+      // A submitted BOE's BL/AWB tab is read only, as its other tabs are.
+      {% if not is_draft %}document.querySelectorAll("#boe-tab-blawb :is(input, textarea)").forEach((field) => { field.readOnly = true; });
+      document.querySelectorAll("#boe-tab-blawb select, #boe-tab-blawb #container-rows button, #boe-tab-blawb #container-add").forEach((control) => { control.disabled = true; });{% endif %}
+      // Cancellation Request (2026-12-18): Register Cancellation sends the request to Customs.
+      (() => {
+        const dialog = document.querySelector("#boe-cancel-dialog");
+        if (!dialog) return;
+        const code = dialog.querySelector("#cancelReasonCd");
+        const reason = dialog.querySelector("#boe-cancel-reason");
+        document.querySelectorAll("[data-cancel-request]").forEach((button) => button.addEventListener("click", () => {
+          code.value = ""; reason.value = "";
+          dialog.showModal();
+        }));
+        dialog.querySelectorAll("[data-cancel-close]").forEach((button) => button.addEventListener("click", () => dialog.close()));
+        dialog.querySelector("#boe-cancel-save").addEventListener("click", async (event) => {
+          if (!code.reportValidity() || !reason.reportValidity()) return;
+          const button = event.currentTarget;
+          button.disabled = true;
+          try {
+            const response = await fetch("{% url 'boe-cancellation-request' declaration.pk %}", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRFToken": "{{ csrf_token }}" },
+              body: JSON.stringify({ code: code.value, reason: reason.value }),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || "The request could not be saved.");
+            window.location.href = data.url;
+          } catch (error) {
+            window.showSimWarning ? window.showSimWarning(error.message) : window.alert(error.message);
+          } finally {
+            button.disabled = false;
+          }
+        });
+      })();
       document.querySelector("#summary-next")?.addEventListener("click", summaryNext);
       document.querySelector("#summary-next-bottom")?.addEventListener("click", summaryNext);
       const summarySaveDraft = async (event) => {

@@ -33,6 +33,55 @@ AUTOMATIC_STEPS = CUSTOMS_STEPS[:3]
 RISK_STEP = 8
 RISK_COLOURS = ("Green", "Yellow", "Red")
 
+# Simple Amendment (2026-12-19, from Bernard's ICUMS Processing History).
+# Any officer may send a Correction Query once the BOE is accepted; the declarant
+# answers with a Simple Amendment, which Customs approves or rejects. The
+# verification approval supervisor may call the work back (Pick) after Risk
+# Selectivity; a query after that makes the officers register their results
+# again once the amendment is approved, ending in a new Risk Selectivity.
+VERIFIED = "Verified"
+QUERY_ACTION = "Correction Query"
+AMENDMENT_RECEIVED = "Simple Amendment Received"
+APPROVE_ACTION = "Approve Simple Amendment"
+REJECT_ACTION = "Reject Simple Amendment"
+PICK_ACTION = "Pick Verification Approval Supervisor"
+ACCEPTED_STEP, CLASSIFICATION_STEP, ASSESSMENT_STEP = 3, 4, 9
+REDO_STEPS = (4, 6, 7, 8)
+_SPECIAL_ACTIONS = (QUERY_ACTION, AMENDMENT_RECEIVED, APPROVE_ACTION, REJECT_ACTION, PICK_ACTION)
+
+
+def process_state(declaration):
+    """Where the BOE stands, read from its Processing History in order.
+
+    ``done``: the step numbers recorded since the last re-registration;
+    ``query_open``: a Correction Query waits for an approved Simple Amendment;
+    ``amendment_waiting``: a Simple Amendment waits for Customs' answer;
+    ``picked``: the supervisor called the work back and no amendment has been approved since.
+    """
+    done, picked, query_open, waiting = set(), False, False, False
+    events = sorted(declaration.stage_events.all(), key=lambda event: (event.created_at, event.pk))
+    for event in events:
+        if event.name == PICK_ACTION:
+            picked = True
+        elif event.name == QUERY_ACTION:
+            query_open = True
+        elif event.name == AMENDMENT_RECEIVED:
+            waiting = True
+        elif event.name == APPROVE_ACTION:
+            waiting = query_open = False
+            if picked:
+                done.difference_update(REDO_STEPS)
+                picked = False
+        elif event.name == REJECT_ACTION:
+            waiting = False
+        else:
+            for step in CUSTOMS_STEPS:
+                # Events from before the process was stored carry the action alone.
+                if event.name == step.action and event.process in ("", step.process):
+                    done.add(step.number)
+                    break
+    return {"done": done, "picked": picked, "query_open": query_open, "amendment_waiting": waiting}
+
 
 class CustomsStepError(Exception):
     """The step cannot be recorded; the message is shown to the instructor."""
@@ -50,15 +99,54 @@ def receive_boe(declaration, user):
 
 
 def next_step(declaration):
-    """The first step not recorded yet, or None once the BOE is assessed."""
+    """The first step not recorded yet; None once the BOE is assessed or while a query or amendment waits."""
     if declaration.status != declaration.Status.SUBMITTED:
         return None
-    events = list(declaration.stage_events.all())
-    for step in CUSTOMS_STEPS:
-        # Events from before the process was stored carry the action alone.
-        if not any(event.name == step.action and event.process in ("", step.process) for event in events):
-            return step
-    return None
+    state = process_state(declaration)
+    if state["query_open"] or state["amendment_waiting"]:
+        return None
+    return next((step for step in CUSTOMS_STEPS if step.number not in state["done"]), None)
+
+
+def can_query(declaration, state=None):
+    """An officer may send a Correction Query once the BOE is accepted, until it is assessed."""
+    if declaration.status != declaration.Status.SUBMITTED:
+        return False
+    state = state or process_state(declaration)
+    return ACCEPTED_STEP in state["done"] and not state["query_open"] and not state["amendment_waiting"]
+
+
+def can_pick(declaration, state=None):
+    """The supervisor may call the work back after Risk Selectivity, before Assessment."""
+    if declaration.status != declaration.Status.SUBMITTED:
+        return False
+    state = state or process_state(declaration)
+    return (RISK_STEP in state["done"] and not state["picked"]
+            and not state["query_open"] and not state["amendment_waiting"])
+
+
+def send_query(declaration_id, user, remarks):
+    from .models import BoeDeclaration, BoeStageEvent
+
+    remarks = str(remarks or "").strip()
+    if not remarks:
+        raise CustomsStepError("Write the correction the declarant must make.")
+    with transaction.atomic():
+        declaration = BoeDeclaration.objects.select_for_update().get(pk=declaration_id)
+        if not can_query(declaration):
+            raise CustomsStepError("A Correction Query can't be sent now. The page now shows where the BOE is.")
+        BoeStageEvent.objects.create(declaration=declaration, process=VERIFIED, name=QUERY_ACTION,
+                                     remarks=remarks[:5000], created_by=user)
+
+
+def pick_supervisor(declaration_id, user):
+    from .models import BoeDeclaration, BoeStageEvent
+
+    with transaction.atomic():
+        declaration = BoeDeclaration.objects.select_for_update().get(pk=declaration_id)
+        if not can_pick(declaration):
+            raise CustomsStepError("The work can't be called back now. The page now shows where the BOE is.")
+        BoeStageEvent.objects.create(declaration=declaration, process=VERIFIED, name=PICK_ACTION, created_by=user)
 
 
 def record_step(declaration_id, user, number, risk=""):
@@ -76,10 +164,15 @@ def record_step(declaration_id, user, number, risk=""):
             raise CustomsStepError("This step was already recorded. The page now shows where the BOE is.")
         if step.number == RISK_STEP and risk not in RISK_COLOURS:
             raise CustomsStepError("Choose the risk colour first.")
+        remarks = ""
+        if step.number == RISK_STEP:
+            # A second Risk Selectivity, after an amendment, is marked as in ICUMS.
+            again = declaration.stage_events.filter(name=step.action).exists()
+            remarks = f"[Re-Selectivity] {risk}" if again else risk
         # Saving the Assessment step assesses the declaration (BoeStageEvent.save).
         BoeStageEvent.objects.create(
             declaration=declaration, process=step.process, name=step.action,
-            remarks=risk if step.number == RISK_STEP else "", created_by=user,
+            remarks=remarks, created_by=user,
         )
     return step
 

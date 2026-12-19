@@ -7,6 +7,10 @@
 (() => {
   const dialog = document.querySelector("#search-criteria-dialog");
   if (!dialog) return;
+  // Inside the page's content, where the simulator's dialog and button styles
+  // apply, at the Warning pop-up's width (2026-12-18).
+  (document.querySelector("#main-content") || document.querySelector("main") || document.body).append(dialog);
+  dialog.style.width = "min(440px, calc(100vw - 24px))";
   dialog.querySelector("[data-close-criteria]")?.addEventListener("click", () => dialog.close());
   const fields = "input:not([type=hidden]):not([type=button]):not([type=submit]):not([type=radio]):not([type=checkbox]):not([readonly]), select, textarea:not([readonly])";
   // A dropdown left on its "-- Select One --" choice is empty, whatever its value.

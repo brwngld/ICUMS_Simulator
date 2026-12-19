@@ -229,4 +229,5 @@ def test_submitted_declaration_item_tab_readonly(client):
     assert b"Save Item" not in content
     assert b"Save Annexed Docs" not in content
     assert b">Excel Upload</button>" not in content
-    assert b"data-item-detail=" not in content
+    # Item No. opens the item read only (2026-12-18).
+    assert b"data-item-detail=" in content and b"A submitted BOE's items are read only" in content

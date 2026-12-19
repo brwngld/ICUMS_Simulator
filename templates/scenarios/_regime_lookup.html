@@ -1,0 +1,16 @@
+{% load static %}{# The Regime search pop-up (Common Code) for search pages (2026-12-19): a button with data-boe-lookup="regime" opens it. Needs boe_regimes in the context. #}
+<dialog id="boe-code-dialog" class="dialog" aria-labelledby="boe-code-title"><div class="dialog__card">
+  <div class="dialog__head"><h2 id="boe-code-title" class="form-title">Common Code</h2><button class="icon-btn" id="boe-code-close" type="button" aria-label="Close search"><svg class="icon"><use href="#i-x"></use></svg></button></div>
+  <div class="kv">
+    <label class="kv__label" for="boe-code-filter-code">Code</label><div class="kv__field kv__field--left"><input class="input" id="boe-code-filter-code"></div>
+    <label class="kv__label" for="boe-code-filter-name">Code Name</label><div class="kv__field"><input class="input" id="boe-code-filter-name"></div>
+  </div>
+  <div class="dialog__actions"><button class="btn btn--secondary" id="boe-code-filter-submit" type="button"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button></div>
+  <div class="table-wrap"><table class="table table--grid port-code-table"><thead><tr><th>No.</th><th id="boe-code-code-head">Code</th><th id="boe-code-name-head">Code Name</th><th id="boe-code-desc-head">Code Description</th></tr></thead><tbody id="boe-code-results"></tbody></table></div>
+  <div class="dialog-footer" id="boe-code-pagination"></div>
+</div></dialog>
+{{ boe_regimes|json_script:"regime-lookup-data" }}
+<script>window.boeRegimes = JSON.parse(document.getElementById("regime-lookup-data").textContent);</script>
+<script src="{% static 'js/sim-warning.js' %}?v=20261216-1" defer></script>
+<script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
+<script src="{% static 'js/boe-code-lookup.js' %}?v=20261219-1" defer></script>

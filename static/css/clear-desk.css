@@ -1041,6 +1041,13 @@ dialog.modal-dialog .modal__card { max-width: none; }
    Information List get the wide dialog; short columns stay on one line and the
    description keeps a readable width, the table scrolling sideways if needed. */
 .sim-shell #app-hs-dialog, .sim-shell #boe-bl-dialog { width: min(1100px, calc(100% - 34px)); max-width: none; }
+/* Every search pop-up in the simulator (2026-12-19): a pop-up that holds a list opens
+   as wide as the HS Code list, its list scrolls inside it, headings and the No./Code
+   columns stay on one line, and rows get a little more room. */
+.sim-shell dialog.dialog:has(.table) { width: min(1100px, calc(100% - 34px)); max-width: none; }
+.sim-shell dialog.dialog:has(.table) .table-wrap { max-height: 56vh; overflow: auto; }
+.sim-shell dialog.dialog .table th, .sim-shell dialog.dialog .table td:nth-child(-n+2) { white-space: nowrap; }
+.sim-shell dialog.dialog .table td { padding-top: 9px; padding-bottom: 9px; }
 #app-hs-dialog .table-wrap, #boe-bl-dialog .table-wrap { max-height: 54vh; overflow: auto; }
 .app-hs-table th, .app-hs-table td, #boe-bl-dialog .table th, #boe-bl-dialog .table td { white-space: nowrap; }
 .app-hs-table th:nth-child(3), .app-hs-table td:nth-child(3) { white-space: normal; min-width: 280px; }

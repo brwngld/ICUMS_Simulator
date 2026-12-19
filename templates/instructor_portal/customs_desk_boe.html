@@ -12,6 +12,21 @@
   </header>
   {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
 
+  {% if amendment %}
+  <section class="card stack" aria-labelledby="customs-amendment">
+    <div><p class="eyebrow">{{ amendment.submitted_at|date:"d/m/Y H:i:s" }} · Ver. {{ amendment.version }}</p><h2 class="h2" id="customs-amendment">Simple Amendment</h2></div>
+    <dl class="cd-dl small"><dt>Modification Request Remark</dt><dd>{{ amendment.remark|linebreaksbr }}</dd></dl>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Item No.</th><th>Field</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>{% for change in amendment_changes %}<tr><td>{{ change.item }}</td><td>{{ change.field }}</td><td>{{ change.before|default:"—" }}</td><td><strong>{{ change.after|default:"—" }}</strong></td></tr>{% empty %}<tr><td colspan="4" class="muted">No item was changed.</td></tr>{% endfor %}</tbody></table></div>
+    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-amendment' declaration.pk %}">{% csrf_token %}
+      <label class="stack" style="gap:4px"><span class="small">Remarks</span><textarea class="textarea" name="remarks" rows="3" maxlength="5000"></textarea></label>
+      <div class="btn-row"><button class="btn btn--primary" type="submit" name="decision" value="approve">Approve Simple Amendment</button><button class="btn btn--secondary" type="submit" name="decision" value="reject">Reject</button></div>
+    </form>
+  </section>
+  {% elif query_open %}
+  <section class="card stack"><p class="muted">A Correction Query was sent. The BOE waits for the student's Simple Amendment.</p></section>
+  {% endif %}
+
   {% if step %}
   <section class="card stack" aria-labelledby="customs-next">
     <div><p class="eyebrow">Step {{ step.number }} of {{ step_total }}</p><h2 class="h2" id="customs-next">{{ step.action|default:step.process }}</h2><p class="muted">{{ step.work }}</p></div>
@@ -19,6 +34,17 @@
       <input type="hidden" name="step" value="{{ step.number }}">
       {% if risk_colours %}<label class="stack" style="gap:4px"><span class="small">Risk colour</span><select class="select" name="risk" required><option value="">Choose</option>{% for colour in risk_colours %}<option>{{ colour }}</option>{% endfor %}</select></label>{% endif %}
       <button class="btn btn--primary" type="submit">Complete this step</button>
+    </form>
+    {% if can_pick %}<form method="post" action="{% url 'customs-desk-pick' declaration.pk %}">{% csrf_token %}<button class="btn btn--secondary" type="submit">Pick Verification Approval Supervisor</button><p class="small muted" style="margin-top:6px">The supervisor calls the work back to check it again.</p></form>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if can_query %}
+  <section class="card stack" aria-labelledby="customs-query">
+    <h2 class="h2" id="customs-query">Correction Query</h2>
+    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-query' declaration.pk %}">{% csrf_token %}
+      <label class="stack" style="gap:4px"><span class="small">The correction the declarant must make</span><textarea class="textarea" name="remarks" rows="3" maxlength="5000" required></textarea></label>
+      <div><button class="btn btn--secondary" type="submit">Send Correction Query</button></div>
     </form>
   </section>
   {% endif %}
@@ -31,6 +57,17 @@
       <input type="hidden" name="objection" value="{{ objection.pk }}">
       <label class="stack" style="gap:4px"><span class="small">Reply</span><textarea class="textarea" name="reply" rows="4" maxlength="2000" required></textarea></label>
       <div><button class="btn btn--primary" type="submit">Reply and issue the assessment again</button></div>
+    </form>
+  </section>
+  {% endif %}
+
+  {% if cancellation %}
+  <section class="card stack" aria-labelledby="customs-cancellation">
+    <div><p class="eyebrow">{{ cancellation.requested_at|date:"d/m/Y H:i:s" }}</p><h2 class="h2" id="customs-cancellation">Cancellation request</h2></div>
+    <dl class="cd-dl small"><dt>Cancellation Code</dt><dd>{{ cancellation.code }}{% for code, name in cancellation_codes.items %}{% if code == cancellation.code %}, {{ name }}{% endif %}{% endfor %}</dd><dt>Reason for Cancellation</dt><dd>{{ cancellation.reason|linebreaksbr }}</dd></dl>
+    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-cancellation' declaration.pk %}">{% csrf_token %}
+      <label class="stack" style="gap:4px"><span class="small">Remarks</span><textarea class="textarea" name="remarks" rows="3" maxlength="5000"></textarea></label>
+      <div class="btn-row"><button class="btn btn--primary" type="submit" name="decision" value="approve">Approve the cancellation</button><button class="btn btn--secondary" type="submit" name="decision" value="reject">Reject</button></div>
     </form>
   </section>
   {% endif %}

@@ -151,7 +151,8 @@
             <label class="kv__label">FOB FCY&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><div class="app-money-field"><input class="input" data-item-currency readonly><input class="input" data-item-field="fob_fcy" readonly></div></div>
             <label class="kv__label">FOB NCY&#160;<span class="req">*</span></label><div class="kv__field"><div class="app-money-field"><input class="input" value="GHS" readonly><input class="input" data-item-field="fob_ncy" readonly></div></div>
             <label class="kv__label">Remarks</label><div class="kv__field kv__field--wide"><textarea class="textarea" data-item-field="remarks" rows="4" ></textarea></div>
-          </div><div class="btn-row"><button class="btn btn--secondary" id="app-item-back" type="button">Back to Item List</button><button class="btn btn--secondary" id="app-item-save" type="button">Save Item</button></div><p id="app-item-status" class="form-status" role="status" hidden></p></div>
+          </div>
+          {% include "scenarios/_vehicle_information.html" with app=True hidden=True %}<div class="btn-row"><button class="btn btn--secondary" id="app-item-back" type="button">Back to Item List</button><button class="btn btn--secondary" id="app-item-save" type="button">Save Item</button></div><p id="app-item-status" class="form-status" role="status" hidden></p></div>
         </section>
 
         {% if mda_mode %}<section class="app-tab-panel app-general-sections" id="app-tab-approval" hidden>
@@ -204,5 +205,5 @@
   <script src="{% static 'js/ucr-country-codes.js' %}?v=20260918-1" defer></script>
   <script src="{% static 'js/dialog-pagination.js' %}?v=20260918-1" defer></script>
   <script src="{% static 'js/sim-warning.js' %}?v=20261216-1" defer></script>
-  <script src="{% static 'js/application-form.js' %}?v=20261218-2" defer></script>
+  <script src="{% static 'js/application-form.js' %}?v=20261219-1" defer></script>
 {% endblock %}

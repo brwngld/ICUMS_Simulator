@@ -18,10 +18,10 @@ selected row; the other two searches are not connected yet and always list nothi
       <label class="kv__label" for="ds-boe">BoE No.</label><div class="kv__field kv__field--left"><input class="input" id="ds-boe" name="boe" value="{{ filters.boe }}"></div>
       <label class="kv__label" for="ds-ucr">UCR No.</label><div class="kv__field"><input class="input" id="ds-ucr" name="ucr" value="{{ filters.ucr }}"></div>
       <label class="kv__label" for="ds-chassis">Chassis No.</label><div class="kv__field kv__field--left"><input class="input" id="ds-chassis" name="chassis"></div>
-      <label class="kv__label" for="ds-regime">Regime</label><div class="kv__field"><input class="input" id="ds-regime" name="regime" value="{{ filters.regime }}"></div>
+      <label class="kv__label" for="ds-regime">Regime</label><div class="kv__field"><span class="boe-compound boe-compound-split"><input class="input boe-code-box" id="ds-regime" name="regime" value="{{ filters.regime }}" maxlength="2" autocomplete="off"><button class="boe-lookup-btn" type="button" data-boe-lookup="regime" data-code-field="ds-regime" data-name-field="ds-regime-name" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="ds-regime-name" value="{{ regime_name }}" readonly aria-label="Regime name"></span></div>
       <label class="kv__label" for="ds-importer">Importer Code or Name</label><div class="kv__field kv__field--left"><input class="input" id="ds-importer" name="importer" value="{{ filters.importer }}"></div>
       <label class="kv__label" for="ds-exporter">Exporter Code or Name</label><div class="kv__field"><input class="input" id="ds-exporter" name="exporter" value="{{ filters.exporter }}"></div>
-      <label class="kv__label" for="ds-cl-plan">CL. Plan</label><div class="kv__field kv__field--left"><select class="select" id="ds-cl-plan" name="cl_plan"><option value="">-- Select One --</option><option {% if filters.cl_plan == 'PMD' %}selected{% endif %}>PMD</option></select></div>
+      <label class="kv__label" for="ds-cl-plan">CL. Plan</label><div class="kv__field kv__field--left"><select class="select" id="ds-cl-plan" name="cl_plan"><option value="">-- Select One --</option>{% for value, label in cl_plan_options %}<option value="{{ value }}" {% if filters.cl_plan == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
       <label class="kv__label" for="ds-user-ref">User Reference No.</label><div class="kv__field"><input class="input" id="ds-user-ref" name="user_reference" value="{{ filters.user_reference }}"></div>
       <label class="kv__label" for="ds-form-type">Declaration Form Type</label><div class="kv__field kv__field--left"><select class="select" id="ds-form-type" name="form_type"><option value="">-- Select One --</option><option {% if filters.form_type == 'G' %}selected{% endif %}>G</option></select></div>
       <label class="kv__label" for="ds-status">Status</label><div class="kv__field"><select class="select" id="ds-status" name="status"><option value="">-- Select One --</option>{% for value, label in status_options %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
@@ -37,14 +37,43 @@ selected row; the other two searches are not connected yet and always list nothi
 <section class="card card--flush" aria-labelledby="ds-list-h">
   <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px">
     <h2 id="ds-list-h" class="form-title">{{ page_title }} Records</h2>
+    {% if amendment_search %}<div class="row" style="gap:8px"><button class="btn btn--secondary" id="sa-resubmit" type="button" disabled>Re-Submit</button><button class="btn btn--secondary" id="sa-submit" type="button" disabled><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button><button class="btn btn--secondary" type="button" disabled><svg class="icon icon--sm"><use href="#i-file"></use></svg>Print</button><button class="btn btn--secondary" id="sa-delete" type="button" disabled><svg class="icon icon--sm"><use href="#i-x"></use></svg>Delete</button></div>
+    {% elif page_title != "Search BOE Declaration" %}<div class="row" style="gap:8px"><button class="btn btn--secondary" type="button" disabled>Re-Submit</button><button class="btn btn--secondary" type="button" disabled><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button><button class="btn btn--secondary" type="button" disabled><svg class="icon icon--sm"><use href="#i-file"></use></svg>Print</button><button class="btn btn--secondary" type="button" disabled><svg class="icon icon--sm"><use href="#i-x"></use></svg>Delete</button></div>{% endif %}
     {% if boe_search %}<div class="row" style="gap:8px"><button class="btn btn--secondary" id="boe-list-submit" type="button" disabled><svg class="icon icon--sm"><use href="#i-send"></use></svg>Submit</button><button class="btn btn--secondary" id="boe-list-print" type="button" disabled><svg class="icon icon--sm"><use href="#i-file"></use></svg>Print</button><button class="btn btn--secondary" id="boe-list-delete" type="button" disabled><svg class="icon icon--sm"><use href="#i-x"></use></svg>Delete</button></div>{% endif %}
   </div>
   <div class="table-wrap"><table class="table table--grid sim-results-table" style="min-width:860px">
-    <thead><tr><th scope="col">#</th><th scope="col">Job No.</th><th scope="col">BoE No.</th><th scope="col">BL/AWB No.</th><th scope="col">IMP. CODE/EXP. CODE</th><th scope="col">Regime</th><th scope="col">CL. Plan</th><th scope="col">Status</th><th scope="col">User Ref. No.</th><th scope="col">Submission Date</th><th scope="col">Created By</th></tr></thead>
-    <tbody>{% if boe_search %}{% for record in records %}<tr><td><input type="radio" name="boe-select" class="boe-select" value="{{ record.pk }}" data-status="{{ record.status }}" data-job="{{ record.job_no }}" aria-label="Select {{ record.job_no }}"></td><td class="nowrap"><a class="ucr-result-link" href="{% url 'boe-declaration' record.pk %}">{{ record.job_no }}</a></td><td class="nowrap">{{ record.declaration_no|default:"—" }}</td><td class="nowrap">{{ record.form_data.bl_awb_no|default:"—" }}</td><td>{{ record.form_data.importer.code|default:"—" }}</td><td>{{ record.regime }}</td><td>PMD</td><td>{{ record.status_code_display }}</td><td>{{ record.ucr.user_reference|default:"—" }}</td><td class="nowrap">{{ record.submitted_at|date:'Y-m-d H:i:s'|default:"—" }}</td><td>{{ record.owner.get_full_name|default:record.owner.username }}</td></tr>{% empty %}<tr class="empty-row"><td colspan="11">No data found.</td></tr>{% endfor %}{% else %}<tr class="empty-row"><td colspan="11">No data found.</td></tr>{% endif %}</tbody>
+    <thead><tr><th scope="col">#</th><th scope="col">Job No.</th><th scope="col">BoE No.</th><th scope="col">BL/AWB No.</th>{% if not boe_search %}<th scope="col">Ver.</th>{% endif %}<th scope="col">IMP. CODE/EXP. CODE</th><th scope="col">Regime</th><th scope="col">CL. Plan</th><th scope="col">Status</th><th scope="col">User Ref. No.</th><th scope="col">Submission Date</th><th scope="col">Created By</th></tr></thead>
+    <tbody>{% if boe_search %}{% for record in records %}<tr><td><input type="radio" name="boe-select" class="boe-select" value="{{ record.pk }}" data-status="{{ record.status }}" data-job="{{ record.job_no }}" aria-label="Select {{ record.job_no }}"></td><td class="nowrap"><a class="ucr-result-link" href="{% url 'boe-declaration' record.pk %}">{{ record.job_no }}</a></td><td class="nowrap">{{ record.declaration_no|default:"—" }}</td><td class="nowrap">{{ record.form_data.bl_awb_no|default:"—" }}</td><td>{{ record.form_data.importer.code|default:"—" }}</td><td>{{ record.regime }}</td><td>{{ record.form_data.clearance_plan|default:"DPM" }}</td><td>{{ record.status_code_display }}</td><td>{{ record.ucr.user_reference|default:"—" }}</td><td class="nowrap">{{ record.submitted_at|date:'Y-m-d H:i:s'|default:"—" }}</td><td>{{ record.owner.get_full_name|default:record.owner.username }}</td></tr>{% empty %}<tr class="empty-row"><td colspan="11">No data found.</td></tr>{% endfor %}{% elif amendment_search %}{% for row in amendments %}<tr><td><input type="radio" name="sa-select" class="sa-select" value="{{ row.pk }}" data-status="{{ row.status }}" data-job="{{ row.declaration.job_no }}" aria-label="Select {{ row.declaration.job_no }}"></td><td class="nowrap"><a class="ucr-result-link" href="{% url 'boe-amendment' row.declaration.pk row.pk %}">{{ row.declaration.job_no }}</a></td><td class="nowrap">{{ row.declaration.declaration_no|default:"—" }}</td><td class="nowrap">{{ row.declaration.form_data.bl_awb_no|default:"—" }}</td><td class="cell-center">{{ row.version|default_if_none:"" }}</td><td>{{ row.declaration.form_data.importer.code|default:"—" }}</td><td>{{ row.declaration.regime }}</td><td>{{ row.cl_plan }}</td><td>{{ row.status_code_display }}</td><td>{{ row.declaration.ucr.user_reference|default:"—" }}</td><td class="nowrap">{{ row.submitted_at|date:'Y-m-d H:i:s'|default:"—" }}</td><td>{{ row.declaration.owner.get_full_name|default:row.declaration.owner.username }}</td></tr>{% empty %}<tr class="empty-row"><td colspan="12">No data found.</td></tr>{% endfor %}{% else %}<tr class="empty-row"><td colspan="12">No data found.</td></tr>{% endif %}</tbody>
   </table></div>
-  <div class="pager"><span>Total: <strong style="color:var(--ink)">{% if boe_search %}{{ records|length }}{% else %}0{% endif %}</strong></span><span>Page 1 / 1</span></div>
+  <div class="pager"><span>Total: <strong style="color:var(--ink)">{% if boe_search %}{{ records|length }}{% elif amendment_search %}{{ amendments|length }}{% else %}0{% endif %}</strong></span><span>Page 1 / 1</span></div>
 </section>
+{% if amendment_search %}<script>
+(() => {
+  const buttons = { resubmit: document.querySelector("#sa-resubmit"), submit: document.querySelector("#sa-submit"), delete: document.querySelector("#sa-delete") };
+  const selected = () => document.querySelector(".sa-select:checked");
+  const actionUrl = (id, action) => "{% url 'boe-amendment-action' 0 'submit' %}".replace("/0/submit/", `/${id}/${action}/`);
+  document.querySelectorAll(".sa-select").forEach((radio) => radio.addEventListener("change", () => {
+    buttons.resubmit.disabled = radio.dataset.status !== "rejected";
+    buttons.submit.disabled = buttons.delete.disabled = radio.dataset.status !== "draft";
+  }));
+  const post = (action) => {
+    const row = selected();
+    if (!row) return;
+    const form = document.createElement("form");
+    form.method = "post";
+    form.action = actionUrl(row.value, action);
+    const csrf = document.createElement("input");
+    csrf.type = "hidden"; csrf.name = "csrfmiddlewaretoken"; csrf.value = "{{ csrf_token }}";
+    form.append(csrf);
+    document.body.append(form);
+    form.submit();
+  };
+  buttons.resubmit.addEventListener("click", () => post("resubmit"));
+  buttons.submit.addEventListener("click", () => { const row = selected(); if (row && window.confirm(`Submit the Simple Amendment of ${row.dataset.job}?`)) post("submit"); });
+  buttons.delete.addEventListener("click", () => { const row = selected(); if (row && window.confirm(`Delete the draft Simple Amendment of ${row.dataset.job}? This cannot be undone.`)) post("delete"); });
+})();
+</script>{% endif %}
+{% include "scenarios/_regime_lookup.html" %}
 {% if boe_search %}<script>
 (() => {
   const submit = document.querySelector('#boe-list-submit');

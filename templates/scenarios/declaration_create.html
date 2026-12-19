@@ -1,45 +1,92 @@
 {% extends "core/base_simulator.html" %}
 {% load static %}
-{% comment %} Register Declaration: search BoE declarations and create a new one (no declaration is created yet). {% endcomment %}
+{% comment %} Create Simple Amendment / Create Post Entry Declaration (2026-12-19), laid out as Bernard's ICUMS
+images: the learner's submitted BOEs; pick one, then "create". Simple Amendment works end to end
+(scenarios/amendment_views.py); Post Entry lists the BOEs only, until its process is built.
+BoE Status [CMS] and Suspending Y/N are shown empty until their rules are known. {% endcomment %}
 {% block title %}{{ page_title }} · Customs Training Simulator{% endblock %}
 {% block sim_wrap_class %}sim-page stack{% endblock %}
 {% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
 <section class="card form-section" aria-labelledby="dc-h">
-  <h2 id="dc-h" class="form-title">{{ page_title }}</h2>
-  <form class="stack" onsubmit="return false">
+  <h2 id="dc-h" class="form-title">{{ section_title }}</h2>
+  <form method="get" class="stack" data-needs-criteria>
     <div class="kv">
-      <label class="kv__label" for="dc-job">Job No.</label><div class="kv__field kv__field--left"><input class="input" id="dc-job"></div>
-      <label class="kv__label" for="dc-bl">BL/AWB No.</label><div class="kv__field"><input class="input" id="dc-bl"></div>
-      <label class="kv__label" for="dc-boe">BoE No.</label><div class="kv__field kv__field--left"><input class="input" id="dc-boe"></div>
-      <label class="kv__label" for="dc-ucr">UCR No.</label><div class="kv__field"><input class="input" id="dc-ucr"></div>
-      <label class="kv__label" for="dc-imp">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="dc-imp"></div>
-      <label class="kv__label" for="dc-exp">Exporter Code</label><div class="kv__field"><input class="input" id="dc-exp"></div>
-      <label class="kv__label" for="dc-regime">Regime&#160;<span class="req">*</span></label><div class="kv__field kv__field--left"><input class="input" id="dc-regime"></div>
-      <label class="kv__label" for="dc-ref">User Reference No.</label><div class="kv__field"><input class="input" id="dc-ref"></div>
-      <span class="kv__label" id="dc-susp-l">Suspending Y/N</span><div class="kv__field kv__field--left" role="radiogroup" aria-labelledby="dc-susp-l"><label class="checkbox"><input type="radio" name="suspending" checked>ALL</label>&#160;&#160;<label class="checkbox"><input type="radio" name="suspending">Y</label>&#160;&#160;<label class="checkbox"><input type="radio" name="suspending">N</label></div>
+      <label class="kv__label" for="dc-job">Job No.</label><div class="kv__field kv__field--left"><input class="input" id="dc-job" name="job" value="{{ filters.job }}"></div>
+      <label class="kv__label" for="dc-bl">BL/AWB No.</label><div class="kv__field"><input class="input" id="dc-bl" name="bl_awb" value="{{ filters.bl_awb }}"></div>
+      <label class="kv__label" for="dc-boe">BoE No.</label><div class="kv__field kv__field--left"><input class="input" id="dc-boe" name="boe" value="{{ filters.boe }}"></div>
+      <label class="kv__label" for="dc-ucr">UCR No.</label><div class="kv__field"><input class="input" id="dc-ucr" name="ucr" value="{{ filters.ucr }}"></div>
+      <label class="kv__label" for="dc-imp">Importer Code</label><div class="kv__field kv__field--left"><input class="input" id="dc-imp" name="importer" value="{{ filters.importer }}"></div>
+      <label class="kv__label" for="dc-exp">Exporter Code</label><div class="kv__field"><input class="input" id="dc-exp" name="exporter" value="{{ filters.exporter }}"></div>
+      <label class="kv__label" for="dc-regime">Regime</label><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input class="input boe-code-box" id="dc-regime" name="regime" value="{{ filters.regime }}" maxlength="2" autocomplete="off"><button class="boe-lookup-btn" type="button" data-boe-lookup="regime" data-code-field="dc-regime" data-name-field="dc-regime-name" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="dc-regime-name" value="{{ regime_name }}" readonly aria-label="Regime name"></span></div>
+      <label class="kv__label" for="dc-ref">User Reference No.</label><div class="kv__field"><input class="input" id="dc-ref" name="user_reference" value="{{ filters.user_reference }}"></div>
+      <span class="kv__label" id="dc-susp-l">Suspending Y/N</span><div class="kv__field kv__field--left" role="radiogroup" aria-labelledby="dc-susp-l"><label class="checkbox"><input type="radio" name="suspending" value="" checked>ALL</label>&#160;&#160;<label class="checkbox"><input type="radio" name="suspending" value="Y">Y</label>&#160;&#160;<label class="checkbox"><input type="radio" name="suspending" value="N">N</label></div>
       <span class="kv__label" id="dc-date-l">Submission Date</span>
-      <div class="kv__field"><div class="date-range" role="group" aria-labelledby="dc-date-l"><label class="sr-only" for="dc-from">From</label><input class="input" id="dc-from" type="date" value="2026-08-30"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="dc-to">To</label><input class="input" id="dc-to" type="date" value="2026-09-06"><div class="presets" data-press-group role="group" aria-label="Quick date ranges"><button type="button" data-press aria-pressed="false">-1M</button><button type="button" data-press aria-pressed="false">-1W</button><button type="button" data-press aria-pressed="false">Today</button><button type="button" data-press aria-pressed="false">+1W</button></div></div></div>
+      <div class="kv__field"><div class="date-range" role="group" aria-labelledby="dc-date-l"><label class="sr-only" for="dc-from">From</label><input class="input" id="dc-from" type="date" name="date_from" value="{{ filters.date_from }}"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="dc-to">To</label><input class="input" id="dc-to" type="date" name="date_to" value="{{ filters.date_to }}"><div class="presets" role="group" aria-label="Quick date ranges"><button type="button" data-date-range="month">-1M</button><button type="button" data-date-range="week">-1W</button><button type="button" data-date-range="today">Today</button><button type="button" data-date-range="next-week">+1W</button></div></div></div>
     </div>
     <div class="btn-row">
-      <button type="reset" class="btn btn--secondary"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</button>
-      <button type="button" class="btn btn--secondary" onclick="document.querySelector('#create-message').hidden=false"><svg class="icon icon--sm"><use href="#i-file"></use></svg>Create</button>
+      <a class="btn btn--secondary" href="{{ request.path }}"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</a>
+      <button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
     </div>
-    <p id="create-message" class="form-status" role="status" hidden>No declaration has been created: this screen is not connected yet.</p>
   </form>
 </section>
 <section class="card card--flush" aria-labelledby="dc-list-h">
-  <div style="padding:16px 18px 10px"><h2 id="dc-list-h" class="form-title">Search BoE Declaration Records</h2></div>
-  <div class="table-wrap"><table class="table" style="min-width:1200px"><thead><tr><th scope="col">#</th><th scope="col">Job No.</th><th scope="col">BoE No.</th><th scope="col">BL/AWB No.</th><th scope="col">IMP. CODE/EXP. CODE</th><th scope="col">Regime</th><th scope="col">Status</th><th scope="col">BoE Status [CMS]</th><th scope="col">User Ref. No.</th><th scope="col">Simple Amendment</th><th scope="col">Suspending Y/N</th><th scope="col">Submission Date</th></tr></thead><tbody><tr class="empty-row"><td colspan="12">No data found.</td></tr></tbody></table></div>
-  <div class="pager">
-    <span>Total: <strong style="color:var(--ink)" data-total>0</strong></span>
-    <div class="pager__nav" aria-label="Pages">
-      <button type="button" disabled aria-label="First page">«</button>
-      <button type="button" disabled aria-label="Previous page"><svg class="icon icon--sm"><use href="#i-chevleft"></use></svg></button>
-      <button type="button" disabled aria-label="Next page"><svg class="icon icon--sm"><use href="#i-chevright"></use></svg></button>
-      <button type="button" disabled aria-label="Last page">»</button>
+  <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px">
+    <h2 id="dc-list-h" class="form-title">Search BoE Declaration Records</h2>
+    <div class="row" style="gap:8px">
+      {% if create_kind == "simple-amendment" %}
+      <button class="btn btn--secondary" id="dc-reason" type="button" disabled><svg class="icon icon--sm"><use href="#i-chevright"></use></svg>Check the reason why Simple Amendment is Impossible</button>
+      <button class="btn btn--secondary" id="dc-create" type="button" disabled><svg class="icon icon--sm"><use href="#i-file"></use></svg>create</button>
+      {% else %}
+      <button class="btn btn--secondary" type="button" disabled><svg class="icon icon--sm"><use href="#i-chevright"></use></svg>Check the reason why Post Entry is Impossible</button>
+      <button class="btn btn--secondary" type="button" disabled><svg class="icon icon--sm"><use href="#i-file"></use></svg>create</button>
+      {% endif %}
     </div>
-    <span class="row" style="gap:8px">Page 1 / 1 <select aria-label="Rows per page"><option>10</option><option>25</option><option>50</option></select></span>
   </div>
+  <div class="table-wrap"><table class="table table--grid sim-results-table" style="min-width:1200px"><thead><tr><th scope="col">#</th><th scope="col">Job No.</th><th scope="col">BoE No.</th><th scope="col">BL/AWB No.</th><th scope="col">IMP. CODE<br>/<br>EXP. CODE</th><th scope="col">Regime</th><th scope="col">Status</th><th scope="col">Boe Status [CMS]</th><th scope="col">User Ref. No.</th><th scope="col">{% if create_kind == "simple-amendment" %}Simple Amendment{% else %}Post Entry{% endif %}</th><th scope="col">Suspending Y/N</th><th scope="col">Submission Date</th></tr></thead>
+    <tbody>{% for record in records %}<tr>
+      <td><input type="radio" name="dc-select" class="dc-select" value="{{ record.pk }}" data-reason="{{ record.impossible }}" aria-label="Select {{ record.job_no }}"></td>
+      <td class="nowrap"><a class="ucr-result-link" href="{% url 'boe-declaration' record.pk %}">{{ record.job_no }}</a></td>
+      <td class="nowrap">{{ record.declaration_no|default:"—" }}</td>
+      <td class="nowrap">{{ record.form_data.bl_awb_no|default:"—" }}</td>
+      <td>{{ record.form_data.importer.code|default:"—" }}</td>
+      <td class="cell-center">{{ record.regime }}</td>
+      <td class="nowrap">{{ record.status_code_display }}</td>
+      <td></td>
+      <td>{{ record.ucr.user_reference|default:"—" }}</td>
+      <td class="cell-center">{% if create_kind == "simple-amendment" %}{{ record.impossible|yesno:"N,Y" }}{% endif %}</td>
+      <td></td>
+      <td class="nowrap">{{ record.submitted_at|date:'Y-m-d H:i:s'|default:"—" }}</td>
+    </tr>{% empty %}<tr class="empty-row"><td colspan="12">No data found.</td></tr>{% endfor %}</tbody></table></div>
+  <div class="pager"><span>Total: <strong style="color:var(--ink)">{{ records|length }}</strong></span><span>Page 1 / 1</span></div>
 </section>
+{% include "scenarios/_regime_lookup.html" %}
+{% if create_kind == "simple-amendment" %}<script>
+(() => {
+  const reason = document.querySelector("#dc-reason");
+  const create = document.querySelector("#dc-create");
+  const selected = () => document.querySelector(".dc-select:checked");
+  document.querySelectorAll(".dc-select").forEach((radio) => radio.addEventListener("change", () => { reason.disabled = create.disabled = false; }));
+  reason.addEventListener("click", () => {
+    const row = selected();
+    if (!row) return;
+    const text = row.dataset.reason || "A Simple Amendment can be made for this declaration.";
+    window.showSimWarning ? window.showSimWarning(text) : window.alert(text);
+  });
+  create.addEventListener("click", () => {
+    const row = selected();
+    if (!row) return;
+    if (row.dataset.reason) { window.showSimWarning ? window.showSimWarning(row.dataset.reason) : window.alert(row.dataset.reason); return; }
+    const form = document.createElement("form");
+    form.method = "post";
+    form.action = "{% url 'boe-amendment-start' 0 %}".replace("/0/", `/${row.value}/`);
+    const csrf = document.createElement("input");
+    csrf.type = "hidden"; csrf.name = "csrfmiddlewaretoken"; csrf.value = "{{ csrf_token }}";
+    form.append(csrf);
+    document.body.append(form);
+    form.submit();
+  });
+})();
+</script>{% endif %}
+<script src="{% static 'js/ucr-search.js' %}?v=20260918-2"></script>
 {% endblock %}

@@ -1,0 +1,54 @@
+{% extends "core/base_simulator.html" %}
+{% load static %}
+{% comment %} Search Cancellation Request (2026-12-19), laid out as Bernard's ICUMS image: every
+cancellation request the learner sent. While one waits (RQ) its BOE is off Search BOE; once Customs
+approves (AP) or rejects (RJ) it, the BOE is back there and the request stays listed here.
+Penalty Bill No, Bill Status and Print are shown empty until their rules are known. {% endcomment %}
+{% block title %}Search Cancellation Request · Customs Training Simulator{% endblock %}
+{% block sim_title %}Search Cancellation Request{% endblock %}
+{% block sim_wrap_class %}sim-page stack{% endblock %}
+{% block sim_main_class %}stack{% endblock %}
+{% block simulator_content %}
+<section class="card form-section" aria-labelledby="cr-h">
+  <h2 id="cr-h" class="form-title">Search Cancel Request</h2>
+  <form method="get" class="stack" data-needs-criteria>
+    <div class="kv">
+      <label class="kv__label" for="cr-job">Job No.</label><div class="kv__field kv__field--left"><input class="input" id="cr-job" name="job" value="{{ filters.job }}"></div>
+      <label class="kv__label" for="cr-boe">BoE No.</label><div class="kv__field"><input class="input" id="cr-boe" name="boe" value="{{ filters.boe }}"></div>
+      <label class="kv__label" for="cr-regime">Regime</label><div class="kv__field kv__field--left"><span class="boe-compound boe-compound-split"><input class="input boe-code-box" id="cr-regime" name="regime" value="{{ filters.regime }}" maxlength="2" autocomplete="off"><button class="boe-lookup-btn" type="button" data-boe-lookup="regime" data-code-field="cr-regime" data-name-field="cr-regime-name" aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" id="cr-regime-name" value="{{ regime_name }}" readonly aria-label="Regime name"></span></div>
+      <label class="kv__label" for="cr-status">Status</label><div class="kv__field"><select class="select" id="cr-status" name="status"><option value="">-- Select One --</option>{% for value, label in status_options %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <label class="kv__label" for="cr-cl-plan">CL. Plan</label><div class="kv__field kv__field--left"><select class="select" id="cr-cl-plan" name="cl_plan"><option value="">-- Select One --</option>{% for value, label in cl_plan_options %}<option value="{{ value }}" {% if filters.cl_plan == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+      <span class="kv__label" id="cr-date-l">Creation Date</span>
+      <div class="kv__field"><div class="date-range" role="group" aria-labelledby="cr-date-l"><label class="sr-only" for="cr-from">From</label><input class="input" id="cr-from" type="date" name="date_from" value="{{ filters.date_from }}"><span aria-hidden="true" class="muted">~</span><label class="sr-only" for="cr-to">To</label><input class="input" id="cr-to" type="date" name="date_to" value="{{ filters.date_to }}"><div class="presets" role="group" aria-label="Quick date ranges"><button type="button" data-date-range="month">-1M</button><button type="button" data-date-range="week">-1W</button><button type="button" data-date-range="today">Today</button><button type="button" data-date-range="next-week">+1W</button></div></div></div>
+    </div>
+    <div class="btn-row">
+      <a class="btn btn--secondary" href="{{ request.path }}"><svg class="icon icon--sm"><use href="#i-refresh"></use></svg>Reset</a>
+      <button class="btn btn--secondary" type="submit"><svg class="icon icon--sm"><use href="#i-search"></use></svg>Search</button>
+    </div>
+  </form>
+</section>
+<section class="card card--flush" aria-labelledby="cr-list-h">
+  <div class="row row--between row--wrap" style="padding:16px 18px 10px;gap:8px">
+    <h2 id="cr-list-h" class="form-title">Search Cancel Request Records</h2>
+  </div>
+  <div class="table-wrap"><table class="table table--grid sim-results-table" style="min-width:960px">
+    <thead><tr><th scope="col">Job No.</th><th scope="col">Ver.</th><th scope="col">BoE No.</th><th scope="col">IMP. CODE/<br>EXP. CODE</th><th scope="col">Regime</th><th scope="col">CL. Plan</th><th scope="col">Status</th><th scope="col">Creation Date</th><th scope="col">Penalty Bill No</th><th scope="col">Bill Status</th><th scope="col">Print</th></tr></thead>
+    <tbody>{% for row in rows %}<tr>
+      <td class="nowrap"><a class="ucr-result-link" href="{% url 'boe-declaration' row.declaration.pk %}">{{ row.declaration.job_no }}</a></td>
+      <td class="cell-center">1</td>
+      <td class="nowrap">{{ row.declaration.declaration_no|default:"—" }}</td>
+      <td>{{ row.declaration.form_data.importer.code|default:"—" }}</td>
+      <td class="cell-center">{{ row.declaration.regime }}</td>
+      <td class="cell-center">{{ row.cl_plan }}</td>
+      <td class="nowrap">{{ row.status_display }}</td>
+      <td class="nowrap">{{ row.requested_at|date:"d/m/Y H:i:s" }}</td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>{% empty %}<tr class="empty-row"><td colspan="11">No data found.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <div class="pager"><span>Total: <strong style="color:var(--ink)">{{ rows|length }}</strong></span><span>Page 1 / 1</span></div>
+</section>
+{% include "scenarios/_regime_lookup.html" %}
+<script src="{% static 'js/ucr-search.js' %}?v=20260918-2"></script>
+{% endblock %}

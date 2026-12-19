@@ -36,13 +36,13 @@
     const filtered = regimes.filter(([code, name]) =>
       (!codeFilter || code.includes(codeFilter)) && (!nameFilter || name.toLowerCase().includes(nameFilter))
     );
-    const pageCount = Math.max(1, Math.ceil(filtered.length / 30));
+    const pageCount = Math.max(1, Math.ceil(filtered.length / 10));  // 10 a page, as in ICUMS (2026-12-19)
     page = Math.min(page, pageCount);
     results.replaceChildren();
-    filtered.slice((page - 1) * 30, page * 30).forEach(([code, name], index) => {
+    filtered.slice((page - 1) * 10, page * 10).forEach(([code, name], index) => {
       const row = document.createElement("tr");
       row.tabIndex = 0;
-      [String((page - 1) * 30 + index + 1), code, name, "Regime(Customs) Code"].forEach((value) => {
+      [String((page - 1) * 10 + index + 1), code, name, "Regime(Customs) Code"].forEach((value) => {
         const cell = document.createElement("td");
         cell.textContent = value;
         row.append(cell);

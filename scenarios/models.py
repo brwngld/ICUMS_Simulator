@@ -1321,6 +1321,8 @@ class BoeDeclaration(models.Model):
         SUBMITTED = "submitted", "Submitted"
         ASSESSED = "assessed", "Assessed"
         ACCEPTED = "accepted", "Accepted"
+        # An approved cancellation request (2026-12-18): no longer tracked.
+        CANCELLED = "cancelled", "Cancelled"
 
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="boe_declarations")
     demonstration_session = models.ForeignKey(
@@ -1333,7 +1335,8 @@ class BoeDeclaration(models.Model):
     @property
     def status_code_display(self):
         codes = {self.Status.DRAFT: "DR - Draft", self.Status.SUBMITTED: "SU - Submitted",
-                 self.Status.ASSESSED: "AS - Assessed", self.Status.ACCEPTED: "AC - Accepted"}
+                 self.Status.ASSESSED: "AS - Assessed", self.Status.ACCEPTED: "AC - Accepted",
+                 self.Status.CANCELLED: "CA - Cancelled"}
         return codes.get(self.status, self.status)
 
     @property
@@ -1347,6 +1350,8 @@ class BoeDeclaration(models.Model):
         return self.get_status_display()
 
     declaration_no = models.CharField(max_length=24, blank=True, editable=False)
+    # Ver. (2026-12-19): 0 as submitted; each Simple Amendment submitted adds 1, approved or not.
+    version = models.PositiveSmallIntegerField(default=0, editable=False)
     job_no = models.CharField(max_length=24, unique=True, editable=False)
     idf = models.ForeignKey(MdaConsignmentRequest, on_delete=models.PROTECT, related_name="boe_declarations")
     ucr = models.OneToOneField(UcrDeclaration, on_delete=models.PROTECT, related_name="boe_declaration")
@@ -1620,7 +1625,8 @@ class BoeStageEvent(models.Model):
     declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="stage_events")
     process = models.CharField(max_length=40, blank=True)
     name = models.CharField("action", max_length=120, blank=True)
-    remarks = models.CharField(max_length=200, blank=True)
+    # A cancellation request's reason can be a letter (2026-12-18).
+    remarks = models.TextField(blank=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="boe_stage_events")
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -1640,6 +1646,75 @@ class BoeStageEvent(models.Model):
             declaration.assessment_rows, declaration.assessment_total, declaration.assessment_figures = compute_boe_assessment(declaration.form_data)
             self.declaration.status = BoeDeclaration.Status.ASSESSED
             self.declaration.save(update_fields=("assessment_rows", "assessment_total", "assessment_figures", "status", "updated_at"))
+
+
+class BoeCancellationRequest(models.Model):
+    """A declarant's request to cancel an assessed BOE (2026-12-18).
+
+    While it waits, the BOE leaves Search BOE for Search Cancellation Request;
+    the instructor (standing in for Customs) approves or rejects it on the
+    Customs desk. Approval cancels the BOE and its bills.
+    """
+
+    declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="cancellations")
+    code = models.CharField("cancellation code", max_length=20)
+    reason = models.TextField("reason for cancellation")
+    requested_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    requested_at = models.DateTimeField(auto_now_add=True)
+    approved = models.BooleanField(null=True, help_text="Empty while the request waits for Customs.")
+    decision_remarks = models.TextField(blank=True)
+    decided_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("-requested_at", "-pk")
+        constraints = [models.UniqueConstraint(fields=("declaration",), condition=models.Q(approved__isnull=True),
+                                               name="one_open_boe_cancellation")]
+
+    def __str__(self) -> str:
+        return f"{self.declaration.declaration_no}: cancellation {self.code}"
+
+
+class BoeAmendment(models.Model):
+    """A Simple Amendment of a submitted BOE (2026-12-19).
+
+    The declarant answers Customs' Correction Query (or corrects the BOE while it
+    is still with the classification officer) by changing the items' HS,
+    description and weights and giving a Modification Request Remark. Submitting
+    it adds 1 to the BOE's Ver.; the instructor, as Customs, approves it (the BOE
+    takes the changes) or rejects it on the Customs desk. scenarios/boe_amendment.py.
+    """
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        SUBMITTED = "submitted", "Simple Amendment Received"
+        APPROVED = "approved", "Accepted"
+        REJECTED = "rejected", "Rejected"
+
+    declaration = models.ForeignKey(BoeDeclaration, on_delete=models.CASCADE, related_name="amendments")
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.DRAFT)
+    version = models.PositiveSmallIntegerField(null=True, blank=True, help_text="The BOE's Ver. this amendment made; empty while a draft.")
+    remark = models.TextField("modification request remark", blank=True)
+    form_data = models.JSONField(default=dict, blank=True, help_text="The BOE's form as amended.")
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL, related_name="+")
+    created_at = models.DateTimeField(auto_now_add=True)
+    submitted_at = models.DateTimeField(null=True, blank=True)
+    decision_remarks = models.TextField(blank=True)
+    decided_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("-created_at", "-pk")
+        constraints = [models.UniqueConstraint(fields=("declaration",), condition=models.Q(status__in=("draft", "submitted")),
+                                               name="one_open_boe_amendment")]
+
+    def __str__(self) -> str:
+        return f"{self.declaration.job_no}: simple amendment ({self.status})"
+
+    @property
+    def status_code_display(self) -> str:
+        return {"draft": "DR, Draft", "submitted": "SR, Simple Amendment Received",
+                "approved": "AP, Accepted", "rejected": "RJ, Rejected"}[self.status]
 
 
 class CargoManifest(models.Model):

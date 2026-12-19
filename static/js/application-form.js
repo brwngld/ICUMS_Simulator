@@ -753,6 +753,7 @@
           }
           document.querySelector('[data-item-field="hs_code"]').value = result.full_code;
           document.querySelector('[data-item-field="hs_name"]').value = result.description;
+          followVehicleHs();
           hsDialog.close();
         });
         row.addEventListener("keydown", (event) => { if (event.key === "Enter") row.click(); });
@@ -939,7 +940,16 @@
     itemEditor.hidden = false;
     updateActionButtons(document.querySelector(".app-tab[aria-current=\"tab\"]")?.dataset.appTab || "item");
     document.querySelector("#app-item-save").textContent = editing ? "▣ Update Item" : "▣ Save Item";
+    followVehicleHs();
   }
+  // Vehicle Information (2026-12-19) shows for a vehicle HS code (8702-8705, 8711).
+  function followVehicleHs() {
+    const section = document.querySelector("#app-item-editor [data-vehicle-section]");
+    if (!section) return;
+    const heading = document.querySelector('[data-item-field="hs_code"]').value.replace(/\D/g, "").slice(0, 4);
+    section.hidden = !["8702", "8703", "8704", "8705", "8711"].includes(heading);
+  }
+  ["input", "change", "focusout"].forEach((type) => document.querySelector('[data-item-field="hs_code"]').addEventListener(type, () => setTimeout(followVehicleHs, 0)));
   function closeItemEditor() { editingIndex = null; itemEditor.hidden = true; itemList.hidden = false; updateActionButtons(document.querySelector(".app-tab[aria-current=\"tab\"]")?.dataset.appTab || "item"); }
   document.querySelector("#app-item-add").addEventListener("click", () => openItemEditor());
   document.querySelector("#app-item-back").addEventListener("click", closeItemEditor);

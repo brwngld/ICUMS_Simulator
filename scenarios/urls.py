@@ -1,7 +1,7 @@
 from django.db import transaction
 from django.urls import path
 
-from . import cargo_views, desk, views
+from . import amendment_views, cargo_views, desk, views
 
 
 def _creation_transaction(view):
@@ -23,6 +23,7 @@ urlpatterns = [
     path("clearance/reference/<slug:page_key>/", views.clearance_reference_page, name="clearance-reference-page"),
     path("clearance/boe/idf-lookup/", views.boe_idf_lookup, name="boe-idf-lookup"),
     path("clearance/boe/bl-lookup/", views.boe_bl_lookup, name="boe-bl-lookup"),
+    path("clearance/boe/<int:declaration_id>/cancellation/", views.boe_cancellation_request, name="boe-cancellation-request"),
     path("clearance/boe/create/", _creation_transaction(views.boe_create), name="boe-create"),
     path("clearance/boe/<int:declaration_id>/", views.boe_declaration, name="boe-declaration"),
     path("clearance/boe/<int:declaration_id>/save-draft/", views.boe_save_general_draft, name="boe-save-draft"),
@@ -38,8 +39,12 @@ urlpatterns = [
     path("clearance/search/boe/", views.declaration_search, {"search_kind": "boe"}, name="search-boe-declaration"),
     path("clearance/search/simple-amendment/", views.declaration_search, {"search_kind": "simple-amendment"}, name="search-simple-amendment"),
     path("clearance/search/post-entry/", views.declaration_search, {"search_kind": "post-entry"}, name="search-post-entry-declaration"),
-    path("clearance/create/simple-amendment/", views.declaration_create, {"create_kind": "simple-amendment"}, name="create-simple-amendment"),
-    path("clearance/create/post-entry/", views.declaration_create, {"create_kind": "post-entry"}, name="create-post-entry-declaration"),
+    path("clearance/create/simple-amendment/", amendment_views.declaration_create, {"create_kind": "simple-amendment"}, name="create-simple-amendment"),
+    path("clearance/create/post-entry/", amendment_views.declaration_create, {"create_kind": "post-entry"}, name="create-post-entry-declaration"),
+    path("clearance/boe/<int:declaration_id>/amendment/", amendment_views.amendment_start, name="boe-amendment-start"),
+    path("clearance/boe/<int:declaration_id>/amendment/<int:amendment_id>/", amendment_views.amendment_page, name="boe-amendment"),
+    path("clearance/amendment/<int:amendment_id>/save/", amendment_views.amendment_save, name="boe-amendment-save"),
+    path("clearance/amendment/<int:amendment_id>/<str:action>/", amendment_views.amendment_action, name="boe-amendment-action"),
     path("single-window/", views.single_window_workspace, name="single-window-workspace"),
     path("single-window/overview/", views.single_window_overview, name="single-window-overview"),
     path("single-window/ucr/create/", views.single_window_create_ucr, name="single-window-create-ucr"),

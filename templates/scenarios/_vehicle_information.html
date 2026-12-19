@@ -1,0 +1,18 @@
+{% comment %} Vehicle Information (2026-12-19), for an item whose HS code is a vehicle (scenarios/vehicle.py).
+Include with: vehicle_fields; app (true on the Application/MDA form, whose fields are read through
+data-item-field); values_json (the item's saved values, filled in by script); hidden (true to start hidden).
+Coded fields have a code box, a search button (no list yet) and a name box. {% endcomment %}
+<div class="card form-section boe-section app-vehicle-section" data-vehicle-section{% if values_json %} data-vehicle-values="{{ values_json }}"{% endif %}{% if hidden %} hidden{% endif %}>
+  <h2 class="form-title boe-section-title">Vehicle Information</h2>
+  <div class="kv">
+    {% for field in vehicle_fields %}
+    <label class="kv__label">{{ field.label }}</label>
+    <div class="kv__field{% if field.key == 'special_features' %} kv__field--wide{% elif forloop.counter|divisibleby:2 %}{% else %} kv__field--left{% endif %}">
+      {% if field.coded %}<span class="boe-compound boe-compound-split"><input class="input boe-code-box" data-vehicle-field="{{ field.key }}"{% if app %} data-item-field="{{ field.key }}"{% endif %} aria-label="{{ field.label }} code" autocomplete="off"><button class="boe-lookup-btn" type="button" disabled aria-label="Search"><svg class="icon"><use href="#i-search"></use></svg></button><input class="input" data-vehicle-field="{{ field.key }}_name"{% if app %} data-item-field="{{ field.key }}_name"{% endif %} aria-label="{{ field.label }} name"></span>
+      {% elif field.key == 'special_features' %}<textarea class="textarea" rows="2" style="width:100%;" data-vehicle-field="{{ field.key }}"{% if app %} data-item-field="{{ field.key }}"{% endif %} aria-label="{{ field.label }}"></textarea>
+      {% else %}<input class="input" style="width:100%;" data-vehicle-field="{{ field.key }}"{% if app %} data-item-field="{{ field.key }}"{% endif %} aria-label="{{ field.label }}">{% endif %}
+    </div>
+    {% if field.key == 'model_year' %}<div class="kv__label"></div><div class="kv__field"></div>{% endif %}
+    {% endfor %}
+  </div>
+</div>

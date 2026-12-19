@@ -26,6 +26,7 @@
     currency: { title: "Common Code", description: "Currency Code", url: null, local: () => (window.boeCurrencies || []).map(([code, name]) => ({ code, name })) },
     document: { title: "Common Code", description: "Document Type", url: null, local: () => (window.boeDocumentCodes || []).map(([code, name]) => ({ code, name })) },
     zone: { title: "Common Code", description: "Zone", url: null, local: () => (window.boeZones || []).map(([code, name]) => ({ code, name })) },
+    regime: { title: "Common Code", description: "Regime(Customs) Code", url: null, local: () => (window.boeRegimes || []).map(([code, name]) => ({ code, name })) },
     tax: { title: "Common Code", description: "Tax Code", url: null, local: () => (window.boeTaxCodes || []).map(([code, name]) => ({ code, name })) },
     hs: { title: "HS Code", description: "", url: () => window.boeHsSearchUrl,
       params: (code, name, page) => ({ code: code.replace(/\D/g, ""), description: name, page }),

@@ -41,10 +41,11 @@ from .models import CustomsAreaCode
 from .models import (BillOfLading, CommercialDocument, ScenarioActionDefinition, ScenarioAttempt, ScenarioDocument,
                      ScenarioVersion, TrainingStakeholder, TrainingServiceProvider, UcrDeclaration, UcrDocumentAttachment,
                      allocate_ucr_number, purge_expired_ucr_drafts)
-from .models import BoeBill, BoeDeclaration, BoeObjectionFile, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
+from .models import BoeBill, BoeCancellationRequest, BoeDeclaration, BoeObjectionFile, ConsignmentApplication, CustomsProcedureCode, CustomsRegime, GhanaHSCode, MdaAgency, MdaApplication, MdaConsignmentRequest, MdaProcess, MdaStatus, PortCode, allocate_application_number, allocate_boe_number, allocate_job_number
 from django.core.files.base import ContentFile
 from .boe_bills import at_rates, update_bills
 from .boe_objection import open_objection, submit_objection
+from . import boe_cancellation, vehicle
 from .boe_print import build_assessment_notice_pdf, build_bill_pdf, build_opt_in_out_pdf, build_training_boe_pdf
 from . import opt_in_out
 from .pdfs import build_bill_of_lading_pdf, build_commercial_document_pdf, build_fictitious_document_pdf, build_mda_application_pdf
@@ -381,6 +382,8 @@ def clearance_cpc_search(request):
 
 @simulator_access_required
 def clearance_reference_page(request, page_key):
+    if page_key == "search-cancellation-request":
+        return _search_cancellation_request(request)
     title = page_key.replace("-", " ").title()
     return render_student_page(request, "scenarios/clearance_reference_page.html", {
         "title": title,
@@ -390,6 +393,113 @@ def clearance_reference_page(request, page_key):
     })
 
 
+#: ICUMS's lists on Search Cancellation Request (searchStatusCd, searchClearancePlanCd), from Bernard 2026-12-19.
+CANCEL_REQUEST_STATUSES = [("RQ", "RQ, Cancel Request"), ("AP", "AP, Cancel Request Approved"),
+                           ("RJ", "RJ, Cancel Request Rejected"), ("CP", "CP, Cancel Pending")]
+#: ICUMS's Status list on Search Simple Amendment and Search Post Entry (searchStatusCd), from Bernard 2026-12-19.
+DECLARATION_SEARCH_STATUSES = [("AP", "AP, Accepted"), ("CA", "CA, Cancelled"), ("DE", "DE, Deactivated"), ("DR", "DR, Draft"),
+                               ("RJ", "RJ, Rejected"), ("SU", "SU, Submitted"), ("OH", "OH, OnHold"), ("ER", "ER, Error"),
+                               ("PR", "PR, Post Entry Received"), ("SR", "SR, Simple Amendment Received")]
+CANCEL_SEARCH_CL_PLANS = [("PMD", "PMD, Pre-Arrival Declaration"), ("DPM", "DPM, Declaration Post-Arrival"),
+                          ("EWD", "EWD, Ex Warehouse Declaration"), ("EXD", "EXD, Export Declaration"),
+                          ("NBD", "NBD, Non BL(AWB) Declaration"), ("CGD", "CGD, Courier Goods Declaration"),
+                          ("EFD", "EFD, Ex FZ/SS/DFS Declaration")]
+
+
+def _search_cancellation_request(request):
+    """Search Cancellation Request (2026-12-19): every cancellation request, as in ICUMS.
+
+    While a request waits (RQ) its BOE is off Search BOE; once Customs approves (AP)
+    or rejects (RJ) it the BOE is back there, and the request stays listed here.
+    Nothing in the simulator puts a request in CP, Cancel Pending, yet.
+    """
+    from .models import BoeCancellationRequest, CustomsRegime
+
+    today = timezone.localdate()
+    searched = bool(request.GET)
+    keys = ("job", "boe", "regime", "status", "cl_plan", "date_from", "date_to")
+    filters = {key: request.GET.get(key, "").strip() for key in keys}
+    if not searched:
+        filters["date_from"] = (today - timedelta(days=30)).isoformat()
+        filters["date_to"] = today.isoformat()
+    rows = (BoeCancellationRequest.objects
+            .filter(declaration__owner=_effective_owner(request))
+            .select_related("declaration").order_by("-requested_at", "-pk"))
+    if filters["job"]:
+        rows = rows.filter(declaration__job_no__icontains=filters["job"])
+    if filters["boe"]:
+        rows = rows.filter(declaration__declaration_no__icontains=filters["boe"])
+    if filters["regime"]:
+        rows = rows.filter(declaration__regime__iexact=filters["regime"])
+    status_filter = {"RQ": {"approved__isnull": True}, "AP": {"approved": True}, "RJ": {"approved": False}}
+    if filters["status"] == "CP":
+        rows = rows.none()
+    elif filters["status"] in status_filter:
+        rows = rows.filter(**status_filter[filters["status"]])
+    if filters["cl_plan"]:
+        plan = Q(declaration__form_data__clearance_plan=filters["cl_plan"])
+        if filters["cl_plan"] == "DPM":  # BOEs made before CL. Plan was saved count as DPM.
+            plan |= Q(declaration__form_data__clearance_plan__isnull=True)
+        rows = rows.filter(plan)
+    if filters["date_from"]:
+        rows = rows.filter(requested_at__date__gte=filters["date_from"])
+    if filters["date_to"]:
+        rows = rows.filter(requested_at__date__lte=filters["date_to"])
+    rows = list(rows)
+    statuses = dict(CANCEL_REQUEST_STATUSES)
+    for row in rows:
+        row.status_display = statuses["RQ" if row.approved is None else "AP" if row.approved else "RJ"]
+        row.cl_plan = str((row.declaration.form_data or {}).get("clearance_plan") or "DPM")
+    regime_name = ""
+    if filters["regime"]:
+        regime_name = CustomsRegime.objects.filter(code=filters["regime"]).values_list("name", flat=True).first() or ""
+    return render_student_page(request, "scenarios/boe_cancellation_search.html", {
+        "rows": rows,
+        "filters": filters,
+        "regime_name": regime_name,
+        "status_options": CANCEL_REQUEST_STATUSES,
+        "cl_plan_options": CANCEL_SEARCH_CL_PLANS,
+        "boe_regimes": list(CustomsRegime.objects.filter(is_active=True).values_list("code", "name")),
+    })
+
+
+#: Search fields Search BOE, Create/Search Simple Amendment and Post Entry share (2026-12-19).
+BOE_SEARCH_KEYS = ("job", "boe", "bl_awb", "ucr", "regime", "importer", "exporter", "user_reference", "cl_plan", "status", "date_from", "date_to")
+
+
+def boe_search_filters(request):
+    return {key: request.GET.get(key, "").strip() for key in BOE_SEARCH_KEYS}
+
+
+def filter_boes(records, filters, prefix=""):
+    """Apply the shared BOE search fields; ``prefix`` reaches the BOE from a related row ("declaration__")."""
+    p = prefix
+    if filters.get("job"):
+        records = records.filter(**{f"{p}job_no__icontains": filters["job"]})
+    if filters.get("boe"):
+        records = records.filter(**{f"{p}declaration_no__icontains": filters["boe"]})
+    if filters.get("bl_awb"):
+        records = records.filter(**{f"{p}form_data__bl_awb_no__icontains": filters["bl_awb"]})
+    if filters.get("ucr"):
+        records = records.filter(**{f"{p}ucr__ucr_no__icontains": filters["ucr"]})
+    if filters.get("regime"):
+        records = records.filter(**{f"{p}regime__iexact": filters["regime"]})
+    if filters.get("importer"):
+        records = records.filter(**{f"{p}form_data__importer__code__icontains": filters["importer"]})
+    if filters.get("exporter"):
+        records = records.filter(**{f"{p}form_data__exporter__name__icontains": filters["exporter"]})
+    if filters.get("user_reference"):
+        records = records.filter(
+            Q(**{f"{p}form_data__user_reference__iexact": filters["user_reference"]})
+            | Q(**{f"{p}ucr__user_reference__iexact": filters["user_reference"]}))
+    if filters.get("cl_plan"):
+        plan = Q(**{f"{p}form_data__clearance_plan": filters["cl_plan"]})
+        if filters["cl_plan"] == "DPM":  # BOEs made before CL. Plan was saved count as DPM.
+            plan |= Q(**{f"{p}form_data__clearance_plan__isnull": True})
+        records = records.filter(plan)
+    return records
+
+
 @simulator_access_required
 def declaration_search(request, search_kind):
     titles = {
@@ -397,32 +507,23 @@ def declaration_search(request, search_kind):
         "simple-amendment": "Search Simple Amendment",
         "post-entry": "Search Post Entry Declaration",
     }
-    context = {"page_title": titles[search_kind]}
+    context = {"page_title": titles[search_kind], "cl_plan_options": CANCEL_SEARCH_CL_PLANS,
+               "boe_regimes": list(CustomsRegime.objects.filter(is_active=True).values_list("code", "name"))}
+    if search_kind == "simple-amendment":
+        from .amendment_views import simple_amendment_search_context
+
+        context.update(simple_amendment_search_context(request))
+    elif search_kind == "post-entry":
+        context.update({"filters": boe_search_filters(request), "status_options": DECLARATION_SEARCH_STATUSES})
     if search_kind == "boe":
-        keys = ("job", "boe", "bl_awb", "ucr", "regime", "importer", "exporter", "user_reference", "status", "date_from", "date_to")
-        filters = {key: request.GET.get(key, "").strip() for key in keys}
+        filters = boe_search_filters(request)
         records = (BoeDeclaration.objects
                    .filter(owner=_effective_owner(request))
+                   # While its cancellation request waits, a BOE is on Search Cancellation Request (2026-12-18).
+                   .exclude(pk__in=BoeCancellationRequest.objects.filter(approved__isnull=True).values("declaration"))
                    .select_related("ucr")
                    .order_by("-created_at"))
-        if filters["job"]:
-            records = records.filter(job_no__icontains=filters["job"])
-        if filters["boe"]:
-            records = records.filter(declaration_no__icontains=filters["boe"])
-        if filters["bl_awb"]:
-            records = records.filter(form_data__bl_awb_no__icontains=filters["bl_awb"])
-        if filters["ucr"]:
-            records = records.filter(ucr__ucr_no__icontains=filters["ucr"])
-        if filters["regime"]:
-            records = records.filter(regime__iexact=filters["regime"])
-        if filters["importer"]:
-            records = records.filter(form_data__importer__code__icontains=filters["importer"])
-        if filters["exporter"]:
-            records = records.filter(form_data__exporter__name__icontains=filters["exporter"])
-        if filters["user_reference"]:
-            records = records.filter(
-                Q(form_data__user_reference__iexact=filters["user_reference"])
-                | Q(ucr__user_reference__iexact=filters["user_reference"]))
+        records = filter_boes(records, filters)
         if filters["status"]:
             records = records.filter(status__iexact=filters["status"])
         records = records.annotate(relevant_date=Coalesce("submitted_at", "created_at"))
@@ -439,18 +540,11 @@ def declaration_search(request, search_kind):
                 (BoeDeclaration.Status.SUBMITTED, "SU - Submitted"),
                 (BoeDeclaration.Status.ASSESSED, "AS - Assessed"),
                 (BoeDeclaration.Status.ACCEPTED, "AC - Accepted"),
+                (BoeDeclaration.Status.CANCELLED, "CA - Cancelled"),
             ],
         })
+    context["regime_name"] = CustomsRegime.objects.filter(code=(context.get("filters") or {}).get("regime", "")).values_list("name", flat=True).first() or ""
     return render_student_page(request, "scenarios/declaration_search.html", context)
-
-
-@simulator_access_required
-def declaration_create(request, create_kind):
-    titles = {
-        "simple-amendment": "Simple Amendment Request",
-        "post-entry": "Post Entry Declaration Request",
-    }
-    return render_student_page(request, "scenarios/declaration_create.html", {"page_title": titles[create_kind], "create_kind": create_kind})
 
 
 @simulator_access_required
@@ -1396,6 +1490,7 @@ def consignment_application_create(request):
         "url": reverse("mda-consignment-application", args=(record.pk,)),
     } for record in application.mda_requests.select_related("mda", "application", "process") ] if application else []
     return render_student_page(request, "scenarios/consignment_application.html", {
+        "vehicle_fields": vehicle.layout(),
         "currency_items": [[code, CURRENCY_NAMES[code], rate] for code, rate in rates_for(initial.get("currency"), initial.get("exchange_rate")).items()],
         "application": application,
         "ucr": ucr,
@@ -1471,6 +1566,7 @@ def mda_consignment_application(request, request_id):
             "file_url": reverse("ucr-attachment", args=(attachment.pk,)) if attachment else "",
         })
     return render_student_page(request, "scenarios/consignment_application.html", {
+        "vehicle_fields": vehicle.layout(),
         "application": parent,
         "ucr": parent.ucr,
         "initial": initial,
@@ -2025,6 +2121,7 @@ def _parse_application_payload(request, find_ucr=None):
                 "fob_fcy": str(calculated_fob.quantize(Decimal("0.01"))),
                 "fob_ncy": str(calculated_ncy.quantize(Decimal("0.01"))),
                 "remarks": str(entry.get("remarks", "")).strip()[:500],
+                **(vehicle.clean_vehicle(entry) if vehicle.is_vehicle_hs(entry.get("hs_code")) else {}),
             }
             items.append(item)
             remaining_fob = max(Decimal("0"), remaining_fob - calculated_fob)
@@ -2773,6 +2870,8 @@ BOE_ITEM_FIELD_LIMITS = {
     "insurance_fcy": 20, "insurance_ncy": 20, "other_costs_fcy": 20, "other_costs_ncy": 20,
     "customs_value_fcy": 20, "customs_value_ncy": 20,
     "valuation_method": 60, "vehicle_indicator": 1,
+    # Vehicle Information (2026-12-19, scenarios/vehicle.py).
+    **{key: 500 if key == "special_features" else 120 for key in vehicle.VEHICLE_KEYS},
 }
 BOE_ITEM_NUMERIC_FIELDS = ("volume", "package_quantity", "gross_weight", "net_weight", "item_quantity",
                            "unit_fob_fcy", "unit_fob_ncy", "fob_fcy", "fob_ncy", "freight_fcy", "freight_ncy",
@@ -3233,6 +3332,8 @@ def _boe_declaration_context(declaration):
         annexed = item_annexed.get(index, {"system": [], "user": []})
         item_details.append({
             "index": index,
+            "is_vehicle": vehicle.is_vehicle_hs(item.get("hs_code")),
+            "vehicle_json": json.dumps({key: str(item.get(key) or "") for key in vehicle.VEHICLE_KEYS}),
             "item_no": _boe_item_no(item, index),
             "regime": general_values["regime"],
             "hs_code": str(item.get("hs_code", "") or ""),
@@ -3363,6 +3464,9 @@ def _boe_declaration_context(declaration):
     return {
         "declaration": declaration,
         "is_draft": is_draft,
+        # Cancellation Request on the Summary tab, once assessed (2026-12-18).
+        "can_request_cancellation": boe_cancellation.can_request(declaration),
+        "cancellation_codes": boe_cancellation.CANCELLATION_CODES,
         "general_values": general_values,
         "taxpayer": taxpayer,
         "consignee_same": consignee_same,
@@ -3395,6 +3499,7 @@ def _boe_declaration_context(declaration):
         "item_rows": item_rows,
         "item_totals": item_totals,
         "item_details": item_details,
+        "vehicle_fields": vehicle.layout(),
         "item_annexed": item_annexed,
         "valuation_methods": BOE_VALUATION_METHODS,
         "zone_items": json.dumps([[code, name] for code, name in CUSTOMS_ZONES]),
@@ -3879,6 +3984,22 @@ def boe_submit(request, declaration_id):
 
 @simulator_access_required
 @require_POST
+def boe_cancellation_request(request, declaration_id):
+    """Register Cancellation: the declarant asks Customs to cancel an assessed BOE (2026-12-18)."""
+    declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
+    try:
+        payload = json.loads(request.body or b"{}")
+    except ValueError:
+        payload = {}
+    try:
+        boe_cancellation.request_cancellation(declaration, request.user, payload.get("code"), payload.get("reason"))
+    except boe_cancellation.CancellationError as error:
+        return JsonResponse({"error": str(error)}, status=400)
+    return JsonResponse({"ok": True, "url": reverse("clearance-reference-page", args=("search-cancellation-request",))})
+
+
+@simulator_access_required
+@require_POST
 @transaction.atomic
 def boe_accept(request, declaration_id):
     """The declarant accepts the customs assessment, which issues the bills."""
@@ -3886,6 +4007,8 @@ def boe_accept(request, declaration_id):
     page = reverse("boe-declaration", args=(declaration.pk,))
     if open_objection(declaration):
         messages.error(request, "Customs has not answered your objection yet.")
+    elif boe_cancellation.open_request(declaration):
+        messages.error(request, "Customs has not answered your cancellation request yet.")
     elif declaration.status == BoeDeclaration.Status.ASSESSED:
         declaration.status = BoeDeclaration.Status.ACCEPTED
         declaration.save(update_fields=("status", "updated_at"))
