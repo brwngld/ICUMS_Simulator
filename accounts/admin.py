@@ -1,4 +1,7 @@
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.shortcuts import get_object_or_404, redirect
+from django.template.response import TemplateResponse
+from django.urls import path, reverse
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.models import Group
 
@@ -7,6 +10,7 @@ from onboarding.models import Enrolment
 from core.admin_pagination import ModelAdmin
 from unfold.admin import TabularInline
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
+from . import removal
 from .models import SimulatorCredential, User
 
 
@@ -35,6 +39,85 @@ class SimulatorUserAdmin(UserAdmin, ModelAdmin):
         ("Simulator record", {"fields": ("student_id", "created_at", "updated_at")}),
     )
     inlines = (EnrolmentInline,)
+    actions = ("remove_students", "deactivate_accounts", "withdraw_from_courses", "delete_for_good")
+
+    # --- Removing a student (Bernard, 2026-12-22; accounts/removal.py) ---------------
+
+    def get_actions(self, request):
+        # Django's "Delete selected" is replaced by Delete for good, with its two confirmations.
+        actions = super().get_actions(request)
+        actions.pop("delete_selected", None)
+        return actions
+
+    @admin.action(description="Remove student (withdraw from every course and deactivate)")
+    def remove_students(self, request, queryset):
+        for user in queryset:
+            removal.remove_student(user, request.user)
+        self.message_user(request, f"{queryset.count()} account(s) removed: withdrawn from every course and deactivated. Their history is kept.")
+
+    @admin.action(description="Deactivate account (cannot sign in)")
+    def deactivate_accounts(self, request, queryset):
+        changed = sum(1 for user in queryset if removal.deactivate(user, request.user))
+        self.message_user(request, f"{changed} account(s) deactivated.")
+
+    @admin.action(description="Withdraw from every course")
+    def withdraw_from_courses(self, request, queryset):
+        count = sum(removal.withdraw(user, request.user) for user in queryset)
+        self.message_user(request, f"{count} enrolment(s) withdrawn.")
+
+    @admin.action(description="Delete for good…")
+    def delete_for_good(self, request, queryset):
+        if queryset.count() != 1:
+            self.message_user(request, "Delete for good works on one account at a time.", messages.WARNING)
+            return None
+        return redirect("admin:accounts_user_delete_for_good", queryset.get().pk)
+
+    def get_urls(self):
+        return [path("<path:object_id>/delete-for-good/", self.admin_site.admin_view(self.delete_for_good_view), name="accounts_user_delete_for_good"),
+                *super().get_urls()]
+
+    def delete_view(self, request, object_id, extra_context=None):
+        # The change page's Delete button leads to the same two confirmations.
+        return redirect("admin:accounts_user_delete_for_good", object_id)
+
+    def delete_for_good_view(self, request, object_id):
+        """Two confirmations: type the phrase, then the account's username."""
+        if not self.has_delete_permission(request):
+            raise PermissionError("You may not delete accounts.")
+        user = get_object_or_404(User, pk=object_id)
+        change_url = reverse("admin:accounts_user_change", args=(user.pk,))
+        step, error = "phrase", ""
+        if request.method == "POST":
+            phrase = request.POST.get("phrase", "")
+            if phrase != removal.DELETE_PHRASE:
+                error = f'Type "{removal.DELETE_PHRASE}" exactly as shown.'
+            elif "username" not in request.POST:
+                step = "username"
+            elif request.POST.get("username", "") != user.get_username():
+                step, error = "username", "The username does not match. Nothing was deleted."
+            else:
+                if user == request.user:
+                    step, error = "username", "You cannot delete the account you are signed in with."
+                else:
+                    try:
+                        removal.delete_for_good(user, request.user)
+                    except removal.DeleteRefused as refused:
+                        self.message_user(request, str(refused), messages.ERROR)
+                        return redirect(change_url)
+                    self.message_user(request, f"{user.get_username()} and all of their records were deleted for good.")
+                    return redirect("admin:accounts_user_changelist")
+        return TemplateResponse(request, "admin/accounts/user/delete_for_good.html", {
+            **self.admin_site.each_context(request),
+            "opts": self.model._meta,
+            "title": "Delete for good",
+            "account": user,
+            "change_url": change_url,
+            "phrase": removal.DELETE_PHRASE,
+            "step": step,
+            "error": error,
+            "blockers": removal.blockers(user),
+            "losses": removal.what_goes(user),
+        })
 
     def save_formset(self, request, form, formset, change):
         if formset.model is not Enrolment:

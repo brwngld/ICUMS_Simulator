@@ -1,0 +1,10 @@
+/* The sign-in countdown on the plain /admin/ pages (templates/unfold/helpers/userlinks.html).
+   Those pages do not load clear-desk.css, so the timer gets the same pill here,
+   with the same values as the Clear Desk header (2026-12-22). */
+.cd-header-tools { display: inline-flex; align-items: center; flex-wrap: nowrap; }
+.cd-header-tools .session { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 0 4px 0 10px; border-radius: 999px;
+  background: #F8FAFC; border: 1px solid #E2E8F0; color: #334155; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cd-header-tools .session svg { width: 14px; height: 14px; flex: none; }
+.cd-header-tools .session button { min-height: 24px; padding: 0 8px; border: 0; border-radius: 999px; background: #4338CA; color: #fff;
+  font-size: 11px; font-weight: 600; cursor: pointer; }
+.dark .cd-header-tools .session { background: #1E293B; border-color: #334155; color: #E2E8F0; }

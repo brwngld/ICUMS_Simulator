@@ -1,0 +1,42 @@
+{% extends "admin/base_site.html" %}
+{# Delete for good (2026-12-22): two confirmations, the phrase then the username. accounts/admin.py, accounts/removal.py. #}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+<div id="content-main" style="max-width:720px">
+  <div style="border:2px solid #B91C1C;border-radius:12px;padding:20px;background:#FEF2F2;color:#7F1D1D">
+    <h1 style="font-size:20px;font-weight:700;margin:0 0 8px">Delete {{ account.get_username }} for good</h1>
+    <p style="margin:0 0 10px;font-weight:600">This cannot be undone. The account and everything that belongs to it are deleted permanently. There is no way to bring them back.</p>
+    {% if losses %}
+    <p style="margin:0 0 6px">These will be deleted with it:</p>
+    <ul style="margin:0 0 10px 18px;list-style:disc">{% for label, count in losses %}<li>{{ label }}: <strong>{{ count }}</strong></li>{% endfor %}</ul>
+    {% endif %}
+    <p style="margin:0">To keep the person's history, use <strong>Remove student</strong> or <strong>Deactivate account</strong> on the Users list instead.</p>
+  </div>
+
+  {% if blockers %}
+  <div style="margin-top:16px;border:1px solid #CBD5E1;border-radius:12px;padding:16px">
+    <p style="margin:0 0 6px;font-weight:600">This account cannot be deleted.</p>
+    <p style="margin:0">It wrote records about other people ({{ blockers|join:", " }}). Deactivate it instead.</p>
+    <p style="margin:12px 0 0"><a href="{{ change_url }}" style="font-weight:600">Back to the account</a></p>
+  </div>
+  {% else %}
+  <form method="post" style="margin-top:16px;border:1px solid #CBD5E1;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px">{% csrf_token %}
+    {% if error %}<p role="alert" style="margin:0;color:#B91C1C;font-weight:600">{{ error }}</p>{% endif %}
+    {% if step == "phrase" %}
+    <p style="margin:0"><strong>Confirmation 1 of 2.</strong> Type <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px">{{ phrase }}</code> to continue.</p>
+    <label for="dfg-phrase" class="sr-only">Confirmation phrase</label>
+    <input id="dfg-phrase" name="phrase" autocomplete="off" required style="border:1px solid #94A3B8;border-radius:8px;padding:8px 10px" autofocus>
+    {% else %}
+    <input type="hidden" name="phrase" value="{{ phrase }}">
+    <p style="margin:0"><strong>Confirmation 2 of 2.</strong> Type the account's username, <code style="background:#F1F5F9;padding:2px 6px;border-radius:4px">{{ account.get_username }}</code>, to delete it for good.</p>
+    <label for="dfg-username" class="sr-only">Username</label>
+    <input id="dfg-username" name="username" autocomplete="off" required style="border:1px solid #94A3B8;border-radius:8px;padding:8px 10px" autofocus>
+    {% endif %}
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="submit" style="background:#B91C1C;color:#fff;border:0;border-radius:8px;padding:9px 16px;font-weight:600;cursor:pointer">{% if step == "phrase" %}Continue{% else %}Delete for good{% endif %}</button>
+      <a href="{{ change_url }}" style="border:1px solid #CBD5E1;border-radius:8px;padding:9px 16px;font-weight:600">Cancel</a>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
