@@ -168,6 +168,15 @@ DEMONSTRATION_ROUTE_PERMISSIONS = {
     "boe-amendment-save": frozenset({"POST"}),
     "boe-amendment-compute-tax": frozenset({"POST"}),
     "boe-amendment-action": frozenset({"POST"}),
+    # 2026-12-22: Clone, Amend and Delete (scenarios.demonstration_record_actions), and the two other
+    # ways to make an application (scenarios.demonstration_consignment).
+    "ucr-clone": frozenset({"POST"}),
+    "ucr-amend": frozenset({"POST"}),
+    "application-delete": frozenset({"POST"}),
+    "mda-request-delete": frozenset({"POST"}),
+    "boe-delete": frozenset({"POST"}),
+    "consignment-application-copy": frozenset({"POST"}),
+    "consignment-application-from-boe": frozenset({"POST"}),
     "clearance-cpcs": frozenset({"GET"}),
     "boe-idf-lookup": frozenset({"GET"}),
     "boe-bl-lookup": frozenset({"GET"}),

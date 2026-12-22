@@ -218,9 +218,11 @@
      is found by its value (2026-12-22). */
   function controlOf(doc, step) {
     var node = resolve(doc, step.target);
-    if (!node || node.type !== "radio" || !step.value) return node;
+    if (!node || node.type !== "radio") return node;
     return Array.prototype.find.call(doc.querySelectorAll("input[type='radio']"), function (option) {
-      return option.name === node.name && option.form === node.form && same(option.value || "checked", step.value);
+      return option.name === node.name && option.form === node.form &&
+        // A list of the learner's own records has no set value: whichever row is selected.
+        (step.value ? same(option.value || "checked", step.value) : option.checked);
     }) || node;
   }
 
@@ -309,6 +311,7 @@
     var node = controlOf(doc, step);
     if (!node) return null;
     if (step.action === "type") return step.value ? same(node.value, step.value) : Boolean(clip(node.value));
+    if (step.action === "choose" && !step.value) return Boolean(selectionOf(node));
     if (step.action === "choose") return same(selectionOf(node), step.value);
     if (step.action === "tick") return (step.value === "unchecked") === (selectionOf(node) === "unchecked");
     if (step.action === "attach") return Boolean(node.files && node.files.length);

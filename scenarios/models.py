@@ -574,6 +574,10 @@ class UcrDeclaration(models.Model):
     #: Ordinary records only. Historical models inside a data migration get a
     #: plain unfiltered ``objects`` instead (``use_in_migrations`` is False), so
     #: a migration touching UCRs must filter ``demonstration_session`` itself.
+    @property
+    def is_demonstration(self):
+        return self.demonstration_session_id is not None
+
     objects = OrdinaryUcrDeclarationManager()
     #: Unfiltered. The demonstration service, discard and the demonstration
     #: allocator; never a business query, and never reachable from a request

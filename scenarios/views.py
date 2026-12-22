@@ -5,7 +5,7 @@ from django.core.validators import validate_email
 from django.http import Http404, HttpResponse, JsonResponse, FileResponse
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
-from django.db.models import Q, Max
+from django.db.models import ProtectedError, Q, Max
 from django.db.models.functions import Coalesce
 from django.db.models import Case, Exists, IntegerField, OuterRef, Value, When
 from django.core.paginator import Paginator
@@ -36,6 +36,7 @@ COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
 from .currency import CURRENCY_NAMES, current_rates, rate_valid_until, rates_for, refresh_if_due
 from .customs_process import processing_history, receive_boe
 from .demonstration_boe_actions import recorded_boe_action
+from .demonstration_record_actions import own_records, record_action, recorded_action, recording_session
 from .models import CUSTOMS_ZONES
 from .models import CustomsOfficeCode as CustomsOfficeCodeModel
 from .models import CustomsAreaCode
@@ -1061,6 +1062,8 @@ def single_window_search_ucr(request):
         "searched": searched,
         "filters": request.GET,
         "review_mode": _review_target(request) is not None,
+        # Clone and Amend act on a recording's own UCRs in the studio, and on ordinary ones outside it.
+        "in_studio": _studio_session(request) is not None,
     })
 
 
@@ -1275,7 +1278,9 @@ def ucr_attachment(request, attachment_id):
 
 def _copy_ucr_fields(draft, source):
     """Copy every detail except the eDocuments, as an ICUMS clone does (2026-12-11)."""
-    excluded = {"id", "owner", "temp_no", "ucr_no", "status", "created_at", "updated_at", "submitted_at", "source_ucr", "derivation", "documents"}
+    excluded = {"id", "owner", "temp_no", "ucr_no", "status", "created_at", "updated_at", "submitted_at", "source_ucr", "derivation", "documents",
+                # Whose record it is stays with the source: a copy is not a reference or a scratch record.
+                "demonstration_session", "practice_attempt", "reference_state", "reference_source_session"}
     for field in UcrDeclaration._meta.concrete_fields:
         if field.name not in excluded:
             setattr(draft, field.attname, getattr(source, field.attname))
@@ -1284,29 +1289,33 @@ def _copy_ucr_fields(draft, source):
 
 @simulator_access_required
 @require_POST
+@recorded_action("ucr-clone", back="single-window-search-ucr")
 def ucr_clone(request, record_id):
     """Clone copies every detail of the source except its eDocuments into a fresh TEMPUCR draft; cloning is unlimited."""
     blocked = _review_form_guard(request)
     if blocked:
         return blocked
-    source = get_object_or_404(UcrDeclaration, pk=record_id, owner=request.user)
-    draft = UcrDeclaration(owner=request.user)
+    source = get_object_or_404(own_records(request, UcrDeclaration), pk=record_id)
+    session = recording_session(request)
+    draft = UcrDeclaration(owner=request.user, demonstration_session=session)
     _copy_ucr_fields(draft, source)
-    draft.temp_no = allocate_ucr_number(UcrDeclaration.TEMP_PREFIX)
+    draft.temp_no = allocate_ucr_number(UcrDeclaration.DEMO_TEMP_PREFIX if session else UcrDeclaration.TEMP_PREFIX)
     draft.source_ucr = source
     draft.derivation = "clone"
     draft.save()
+    record_action(request, "ucr", draft, "ucr.cloned", created=True, result_status="saved", regime_code=draft.regime)
     messages.success(request, f"Cloned as draft {draft.temp_no}. Finish and submit it whenever you are ready.")
     return redirect(f"{reverse('single-window-create-ucr')}?draft={draft.pk}")
 
 
 @simulator_access_required
+@recorded_action("ucr-amend", back="single-window-search-ucr")
 def ucr_amend(request, record_id):
     """Amend keeps the UCR read-only except for the regime and eDocuments; submitting issues a new linked number."""
     blocked = _review_form_guard(request)
     if blocked:
         return blocked
-    source = get_object_or_404(UcrDeclaration.objects.select_related("source_ucr"), pk=record_id, owner=request.user)
+    source = get_object_or_404(own_records(request, UcrDeclaration).select_related("source_ucr"), pk=record_id)
     if source.reference_state in UcrDeclaration.IMMUTABLE_REFERENCE_STATES:
         # Stage R4-A: an amendment back-writes the source's regime and
         # documents, which an approved or retired reference forbids.
@@ -1362,6 +1371,7 @@ def ucr_amend(request, record_id):
     base_index = len(source.documents) - len(new_documents)
     for key, uploaded in uploads:
         UcrDocumentAttachment.objects.create(ucr=source, row_index=base_index + int(key[5:]), file=uploaded, original_name=uploaded.name[:255])
+    record_action(request, "ucr", source, "ucr.amended", regime_code=source.regime)
     messages.success(request, f"Amendment submitted. {source.ucr_no} has been updated.")
     return redirect("ucr-detail", record_id=source.pk)
 
@@ -2374,6 +2384,14 @@ def _consignment_application_for_ucr(request, ucr):
     return application
 
 
+def _copyable_applications(request):
+    """The applications Copy Application may read: in the studio, those of the instructor's recordings."""
+    return MdaConsignmentRequest.objects.filter(
+        consignment_application__owner=_effective_owner(request),
+        demonstration_session__isnull=_studio_session(request) is None,
+    )
+
+
 @simulator_access_required
 @require_GET
 def consignment_application_copy_search(request):
@@ -2381,8 +2399,8 @@ def consignment_application_copy_search(request):
     number = request.GET.get("application_no", "").strip()
     if not number:
         return JsonResponse({"error": "Enter an application number to search."}, status=400)
-    record = (MdaConsignmentRequest.objects
-              .filter(application_no__iexact=number, consignment_application__owner=_effective_owner(request))
+    record = (_copyable_applications(request)
+              .filter(application_no__iexact=number)
               .select_related("consignment_application__ucr", "mda", "application", "process")
               .first())
     if record is None:
@@ -2524,12 +2542,14 @@ def _application_fields():
 
 
 def _assessed_boe(request, job_no, ucr=None):
-    """The student's assessed (or accepted) BOE with this Job No.; returns (declaration, error)."""
+    """The student's assessed (or accepted) BOE with this Job No.; returns (declaration, error).
+    In the studio, one of the instructor's recordings."""
     job_no = str(job_no or "").strip()
     if not job_no:
         return None, JsonResponse({"error": "Enter the Job No."}, status=400)
     declaration = (BoeDeclaration.objects.select_related("ucr")
-                   .filter(owner=_effective_owner(request), job_no__iexact=job_no, demonstration_session__isnull=True,
+                   .filter(owner=_effective_owner(request), job_no__iexact=job_no,
+                           demonstration_session__isnull=_studio_session(request) is None,
                            status__in=(BoeDeclaration.Status.ASSESSED, BoeDeclaration.Status.ACCEPTED))
                    .first())
     if declaration is None:
@@ -2566,6 +2586,10 @@ def consignment_application_from_boe(request):
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_consignment import create_demonstration_consignment_mda, demonstration_consignment_applies
+
+    if demonstration_consignment_applies(request):
+        return create_demonstration_consignment_mda(request, "consignment-application-from-boe")
     try:
         payload = json.loads(request.body.decode("utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError):
@@ -2592,13 +2616,16 @@ def consignment_application_copy(request):
     blocked = _review_json_guard(request)
     if blocked:
         return blocked
+    from .demonstration_consignment import create_demonstration_consignment_mda, demonstration_consignment_applies
+
+    if demonstration_consignment_applies(request):
+        return create_demonstration_consignment_mda(request, "consignment-application-copy")
     try:
         payload = json.loads(request.body.decode("utf-8"))
     except (json.JSONDecodeError, UnicodeDecodeError):
         return JsonResponse({"error": "The request body is not valid JSON."}, status=400)
-    source = (MdaConsignmentRequest.objects
-              .filter(application_no__iexact=str(payload.get("source_no", "")).strip(),
-                      consignment_application__owner=_effective_owner(request))
+    source = (_copyable_applications(request)
+              .filter(application_no__iexact=str(payload.get("source_no", "")).strip())
               .select_related("consignment_application__ucr", "mda", "application", "process")
               .first())
     if source is None:
@@ -2665,13 +2692,14 @@ def single_window_search_consignment_application(request):
 
 @simulator_access_required
 @require_POST
+@recorded_action("mda-request-delete", back="single-window-search-consignment-application")
 def mda_request_delete(request):
     """Only draft MDA applications can be deleted from the Consignment Application search."""
     blocked = _review_form_guard(request)
     if blocked:
         return blocked
     mda_id = str(request.POST.get("mda_request_id", "")).strip()
-    record = (MdaConsignmentRequest.objects.filter(pk=mda_id, consignment_application__owner=request.user).first()
+    record = (own_records(request, MdaConsignmentRequest).filter(pk=mda_id).first()
               if mda_id.isdigit() else None)
     if record is None:
         messages.error(request, "Select an MDA application record to delete.")
@@ -2679,6 +2707,7 @@ def mda_request_delete(request):
         messages.error(request, "Only draft MDA applications can be deleted.")
     else:
         application_no = record.application_no
+        record_action(request, "mda", record, "mda.deleted", application_no=application_no)
         record.delete()
         messages.success(request, f"Draft MDA application {application_no} was deleted.")
     return redirect("single-window-search-consignment-application")
@@ -2686,20 +2715,28 @@ def mda_request_delete(request):
 
 @simulator_access_required
 @require_POST
+@recorded_action("application-delete", back="single-window-search-preparation-application")
 def application_delete(request):
     blocked = _review_form_guard(request)
     if blocked:
         return blocked
     app_id = str(request.POST.get("application_id", "")).strip()
-    record = ConsignmentApplication.objects.filter(pk=app_id, owner=request.user).first() if app_id.isdigit() else None
+    record = own_records(request, ConsignmentApplication).filter(pk=app_id).first() if app_id.isdigit() else None
     if record is None:
         messages.error(request, "Select an application record to delete.")
     elif record.status != ConsignmentApplication.Status.DRAFT:
         messages.error(request, "Submitted applications cannot be deleted.")
     else:
         application_no = record.application_no
-        record.delete()
-        messages.success(request, f"Draft application {application_no} was deleted.")
+        try:
+            with transaction.atomic():
+                record_action(request, "consignment", record, "consignment.deleted", application_no=application_no)
+                record.delete()
+        except ProtectedError:
+            # A BOE is built on one of its submitted applications.
+            messages.error(request, "Submitted applications cannot be deleted.")
+        else:
+            messages.success(request, f"Draft application {application_no} was deleted.")
     return redirect("single-window-search-preparation-application")
 
 
@@ -4086,13 +4123,14 @@ def boe_bill_print(request, declaration_id, bill_id):
 
 @simulator_access_required
 @require_POST
+@recorded_action("boe-delete", back="search-boe-declaration")
 def boe_delete(request):
     """Only draft BOE declarations can be deleted from the Search BOE list."""
     blocked = _review_form_guard(request)
     if blocked:
         return blocked
     declaration_id = str(request.POST.get("declaration_id", "")).strip()
-    record = (BoeDeclaration.objects.filter(pk=declaration_id, owner=request.user).first()
+    record = (own_records(request, BoeDeclaration).filter(pk=declaration_id).first()
               if declaration_id.isdigit() else None)
     if record is None:
         messages.error(request, "Select a declaration record to delete.")
@@ -4100,6 +4138,7 @@ def boe_delete(request):
         messages.error(request, "Only draft declarations can be deleted.")
     else:
         job_no = record.job_no
+        record_action(request, "boe", record, "boe.deleted", job_no=job_no)
         record.delete()
         messages.success(request, f"Draft declaration {job_no} was deleted.")
     return redirect("search-boe-declaration")

@@ -140,11 +140,13 @@ def _scoped_mda_create(request, session):
     """Create the demonstration MDA request from the consignment document's
     MDA dialog payload, mirroring ``application_mda_request_create``."""
     from hybrid import demonstrations
-    from .middleware import UNRECORDABLE_WRITE_MESSAGE
     from .views import (
+        BOE_INFO_MDAS,
         MDA_SEQUENCE_RETRY_ATTEMPTS,
         _allocate_mda_application_number,
         _application_record_payload,
+        _assessed_boe,
+        _form_data_from_boe,
         _gsa_warning,
         _is_monthly_sequence_collision,
         _mda_location,
@@ -184,10 +186,16 @@ def _scoped_mda_create(request, session):
     if warning:
         return warning
     if payload.get("job_no"):
-        # Create Application By BOE Info reads an assessed BOE; recordings have no such step yet.
-        raise DemonstrationError(UNRECORDABLE_WRITE_MESSAGE, "route_not_recordable", 403)
-
-    snapshot = _application_record_payload(consignment)
+        # Create Application By BOE Info: from an assessed BOE of the instructor's recordings (2026-12-22).
+        if (mda.code or "").upper() not in BOE_INFO_MDAS:
+            raise DemonstrationError(
+                "Create Application By BOE Info is for " + ", ".join(BOE_INFO_MDAS) + " only.", "mda_options_invalid", 400)
+        declaration, error = _assessed_boe(request, payload.get("job_no"), consignment.ucr)
+        if error:
+            return error
+        snapshot = _form_data_from_boe(declaration)
+    else:
+        snapshot = _application_record_payload(consignment)
     snapshot["ucr_no"] = consignment.ucr.ucr_no
     snapshot = _json.loads(_json.dumps(snapshot, cls=DjangoJSONEncoder))
 

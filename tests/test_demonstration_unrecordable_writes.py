@@ -25,7 +25,7 @@ def test_an_unrecordable_save_is_refused_while_recording(client):
     world = recording("unrec")
     _bind(client, world)
     with enabled:
-        refused = client.post(reverse("consignment-application-copy"), json.dumps({}), content_type="application/json")
+        refused = client.post(reverse("boe-print", args=(1,)), json.dumps({}), content_type="application/json")
         assert refused.status_code == 403
         assert refused.json() == {"error": UNRECORDABLE_WRITE_MESSAGE, "code": "route_not_recordable"}
         # A save with a recording-only version still reaches its own service (which validates the body).
@@ -92,4 +92,5 @@ def test_a_recorded_mda_create_keeps_the_location_and_gsa_rules(client):
         assert MdaConsignmentRequest.all_objects.get(application_no=made.json()["application_no"]).location == "TMA1"
 
         by_boe = post(_choice("DTRD", "DT91"), job_no="JOB123")
-        assert by_boe.status_code == 403 and by_boe.json()["error"] == UNRECORDABLE_WRITE_MESSAGE
+        # Recordable since 2026-12-22, from an assessed BOE of the recordings; there is none here.
+        assert by_boe.status_code == 400 and by_boe.json()["error"] == "No assessed BOE found with that Job No."

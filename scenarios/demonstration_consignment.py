@@ -210,10 +210,45 @@ def _apply_data(record, data):
     _apply_application_payload(record, data)
 
 
-def create_demonstration_consignment_mda(request):
-    """The New Consignment Request panel's ``Create Application Form``: create
-    the demonstration-scoped consignment draft from the UCR's data and its
-    first MDA request, mirroring ``consignment_application_mda_create``."""
+def _requested_source(request, payload, route):
+    """What the new MDA request is made from: ``(ucr, form_data, error)``.
+
+    ``Create Application Form`` starts from the UCR alone, ``Copy Application``
+    from another recorded application, and ``Create Application By BOE Info``
+    from a recorded, assessed BOE (whose UCR it takes)."""
+    from .views import (
+        BOE_INFO_MDAS, _application_initial_from_ucr, _assessed_boe, _copyable_applications, _form_data_from_boe,
+    )
+    from .models import MdaAgency
+
+    if route == "consignment-application-from-boe":
+        mda = MdaAgency.objects.filter(pk=payload.get("mda_id"), is_active=True).first()
+        if mda is None or (mda.code or "").upper() not in BOE_INFO_MDAS:
+            raise DemonstrationError(
+                "Create Application By BOE Info is for " + ", ".join(BOE_INFO_MDAS) + " only.", "mda_options_invalid", 400)
+        declaration, error = _assessed_boe(request, payload.get("job_no"))
+        return (None, None, error) if error else (declaration.ucr, _form_data_from_boe(declaration), None)
+
+    source = None
+    if route == "consignment-application-copy":
+        source = _copyable_applications(request).filter(
+            application_no__iexact=str(payload.get("source_no", "")).strip()).first()
+        if source is None:
+            raise DemonstrationError("No MDA application found with that number.", "mda_not_found", 400)
+    ucr_no = str(payload.get("ucr_no", "")).strip()
+    ucr = UcrDeclaration.all_objects.filter(
+        owner=request.user, ucr_no__iexact=ucr_no,
+        status=UcrDeclaration.Status.SUBMITTED, demonstration_session__isnull=False,
+    ).first() if ucr_no else None
+    if ucr is None:
+        raise DemonstrationError("Search and choose an issued UCR number first.", "ucr_not_found", 400)
+    return ucr, (source.form_data or {}) if source is not None else _application_initial_from_ucr(ucr), None
+
+
+def create_demonstration_consignment_mda(request, route="consignment-application-mda-create"):
+    """The New Consignment Request panel's three ways to make an application
+    (``_requested_source``): create the demonstration-scoped consignment draft
+    from the UCR's data and its MDA request, mirroring the ordinary views."""
     from django.urls import reverse
     from hybrid import demonstrations
     from .models import MdaAgency, MdaApplication, MdaProcess
@@ -225,18 +260,19 @@ def create_demonstration_consignment_mda(request):
 
     def _run():
         session = _bound_session(request)
-        demonstrations.assert_route_authorized("consignment-application-mda-create", "POST")
+        demonstrations.assert_route_authorized(route, "POST")
 
         import json as _json
 
-        payload = _json.loads(request.body.decode("utf-8"))
-        ucr_no = str(payload.get("ucr_no", "")).strip()
-        ucr = UcrDeclaration.all_objects.filter(
-            owner=request.user, ucr_no__iexact=ucr_no,
-            status=UcrDeclaration.Status.SUBMITTED, demonstration_session__isnull=False,
-        ).first() if ucr_no else None
-        if ucr is None:
-            raise DemonstrationError("Search and choose an issued UCR number first.", "ucr_not_found", 400)
+        try:
+            payload = _json.loads(request.body.decode("utf-8"))
+        except (_json.JSONDecodeError, UnicodeDecodeError):
+            payload = None
+        if not isinstance(payload, dict):
+            raise DemonstrationError("The request body must be a JSON object.", "payload_invalid", 400)
+        ucr, form_data, error = _requested_source(request, payload, route)
+        if error:
+            return error
 
         consignment_type = str(payload.get("consignment_type", "")).strip().upper()
         master_no = str(payload.get("master_no", "")).strip()
@@ -255,9 +291,10 @@ def create_demonstration_consignment_mda(request):
         location, error = _mda_location(mda, payload)
         if error:
             return error
-        warning = _gsa_warning(request.user, mda, ucr, demonstration=True)
-        if warning:
-            return warning
+        if route == "consignment-application-mda-create":  # the ordinary copy and BOE Info don't ask
+            warning = _gsa_warning(request.user, mda, ucr, demonstration=True)
+            if warning:
+                return warning
 
         initial = _initial_to_model_fields(_application_initial_from_ucr(ucr))
         with transaction.atomic():
@@ -290,7 +327,7 @@ def create_demonstration_consignment_mda(request):
                 demonstration_session=session,
                 mda=mda, application=application, process=process,
                 consignment_type=consignment_type, master_no=master_no, location=location,
-                form_data=_json.loads(_json.dumps(_application_initial_from_ucr(ucr), cls=DjangoJSONEncoder)),
+                form_data=_json.loads(_json.dumps(form_data, cls=DjangoJSONEncoder)),
             )
             number, sequence_month, monthly_sequence = _allocate_mda_application_number(mda.code, application.code)
             record.application_no = number

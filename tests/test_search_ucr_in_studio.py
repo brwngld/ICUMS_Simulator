@@ -14,7 +14,7 @@ from django.test import Client, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
-from demonstration_world import demo_ucr, recording
+from demonstration_world import demo_ucr, ordinary_ucr, recording
 from hybrid import demonstrations
 from hybrid.models import DemonstrationSession
 from scenarios.demonstration_ucr import delete_demonstration_ucrs
@@ -48,7 +48,12 @@ def test_the_recordings_own_ucr_is_listed_in_the_studio(db):
     html = _search(_client(world), "DEMOSEARCH0001")
 
     assert "DEMOSEARCH0001" in html
-    assert reverse("ucr-clone", args=[UcrDeclaration.all_objects.get().pk]) not in html
+    # Clone and Amend are recordable since 2026-12-22, for the recording's own UCRs only.
+    row = UcrDeclaration.all_objects.get().pk
+    assert reverse("ucr-clone", args=[row]) in html and reverse("ucr-amend", args=[row]) in html
+    real = ordinary_ucr(world["instructor"], ucr_no="REALSEARCH0001", status=UcrDeclaration.Status.SUBMITTED)
+    html = _search(_client(world), "REALSEARCH0001")
+    assert "REALSEARCH0001" in html and reverse("ucr-clone", args=[real.pk]) not in html
 
 
 @enabled

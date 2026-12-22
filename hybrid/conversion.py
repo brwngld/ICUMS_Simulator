@@ -125,11 +125,25 @@ def _issued_numbers(session):
         ]
         for values in rows.values_list(*issued) if issued else ():
             numbers.update(str(value) for value in values if value)
+    # A record deleted while recording is known only by the events it left.
+    for payload in session.events.filter(event_type__in=_RECORD_EVENTS).values_list("payload", flat=True):
+        numbers.update(str(payload[key]) for key in ("application_no", "job_no", "declaration_no") if payload.get(key))
     return numbers
 
 
-#: What a declarant does to a submitted BOE without changing its status (2026-12-22).
-UNCHECKED_BOE_ACTIONS = frozenset({
+def _own_row(label, issued):
+    """What a list's option button selects, when its label names a record by an issued number
+    ("Select MDA application …" → "MDA application"); ``None`` for any other option button."""
+    words = label.split()
+    if not any(word in issued for word in words):
+        return None
+    return re.sub(r"^select\b\s*", "", " ".join(word for word in words if word not in issued), flags=re.IGNORECASE) or "record"
+
+
+#: Actions that leave no saved status to check: what a declarant does to a submitted BOE, an amended
+#: UCR (submitted before and after), and a deleted record (2026-12-22).
+UNCHECKED_ACTIONS = frozenset({
+    "ucr.amended", "consignment.deleted", "mda.deleted", "boe.deleted",
     "boe.objected", "boe.cancellation_requested",
     "boe.amendment_started", "boe.amendment_saved", "boe.amendment_submitted", "boe.amendment_deleted",
 })
@@ -138,7 +152,7 @@ UNCHECKED_BOE_ACTIONS = frozenset({
 def _record_condition(session, event):
     """The saved-record check a recorded save or submit grounds."""
     kind = event.record_kind
-    if kind not in VERIFY_RECORDS:
+    if kind not in VERIFY_RECORDS or event.action_code in UNCHECKED_ACTIONS:
         return None
     submitted = event.payload.get("result_status") == "submitted"
     if kind == "mda":
@@ -154,9 +168,6 @@ def _record_condition(session, event):
         required = "SU" if submitted else "AP"
     elif event.action_code == "boe.accepted":
         required = "accepted"
-    elif event.action_code in UNCHECKED_BOE_ACTIONS:
-        # The BOE's own status does not change, so there is no saved status to check.
-        return None
     else:
         required = "submitted" if submitted else "draft"
     return {"kind": "saved_record", "record_kind": kind, "required_status": required, "expected_fields": {}}
@@ -204,6 +215,9 @@ class _Step:
             else:
                 instruction = f"{where}type “{value}” in {label}."
                 outcome = f"{label} shows “{value}”."
+        elif self.action == "choose" and self.own_number:
+            title, instruction = f"Select your {label}", f"In the list, select your own {label}."
+            outcome = f"Your {label} is selected."
         elif self.action == "choose" and self.radio:
             title, instruction, outcome = f"Choose {label}", f"{where}choose {label}.", f"{label} is chosen."
         elif self.action == "choose":
@@ -457,9 +471,11 @@ def proposals_for(session):
             previous, current = current, route
             first, seen_navigation = not seen_navigation, True
             saved_last = after_save and steps and steps[-1].condition and steps[-1].condition["kind"] == "saved_record"
-            if route not in STEP_SCREENS or (route in STEP_RECORD_SCREENS and saved_last):
+            cloned = saved_last and any(getattr(item, "action_code", "") == "ucr.cloned" for item in steps[-1].evidence)
+            if route not in STEP_SCREENS or (route in STEP_RECORD_SCREENS and saved_last) or cloned:
                 # A screen no step can name, or a record's own screen a save
-                # moved to: the save's step already covers it.
+                # moved to: the save's step already covers it. Clone opens the
+                # new draft in Create UCR, which a learner must not open afresh.
                 if saved_last:
                     steps[-1].evidence.append(event)
                 if route in STEP_SCREENS:
@@ -599,16 +615,17 @@ def proposals_for(session):
             action = "type"
         if action is None or (action != "tick" and not value):
             continue
+        own_row = _own_row(label, issued) if kind == "radio" else None
         # Each file attached is its own step, even in a column of like inputs.
         existing = None if action == "attach" else field_step(target, screen)
         if existing is not None:
-            existing.value, existing.own_number = value, value in issued
+            existing.value, existing.own_number = value, value in issued or own_row is not None
             if kind == "radio":
-                existing.label = label  # each option has its own name
+                existing.label = own_row or label  # each option has its own name
             existing.evidence.append(event)
             continue
-        step = _Step(action, screen, section, target, label, value, evidence=[event])
-        step.own_number = action == "type" and value in issued
+        step = _Step(action, screen, section, target, own_row or label, value, evidence=[event])
+        step.own_number = (action == "type" and value in issued) or own_row is not None
         step.radio = kind == "radio"
         steps.append(step)
 
