@@ -408,7 +408,7 @@ def _scoped_boe_create(request, session):
             owner=request.user, demonstration_session=session,
             idf=idf, ucr=ucr, regime=regime, cpc=cpc, zone=zone,
             form_data=_json.loads(_json.dumps(_application_record_payload(idf.consignment_application), cls=DjangoJSONEncoder)),
-            job_no=allocate_job_number(),
+            job_no=allocate_job_number(ucr.declarant_code),
         )
         declaration.form_data["usd_rate"] = current_rates()["USD"]
         declaration.form_data["clearance_plan"] = clearance_plan

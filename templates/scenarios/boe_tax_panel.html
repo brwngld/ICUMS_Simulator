@@ -73,7 +73,7 @@
 <script>
   (() => {
     const computeButton = document.querySelector("#tax-compute");
-    const computeUrl = "{% url 'boe-compute-tax' declaration.pk %}";
+    const computeUrl = "{% if amendment_editable %}{% url 'boe-amendment-compute-tax' amendment.pk %}{% else %}{% url 'boe-compute-tax' declaration.pk %}{% endif %}";
     const headers = { "Content-Type": "application/json", Accept: "application/json", "X-CSRFToken": "{{ csrf_token }}" };
     const setText = (selector, value) => {
       const element = document.querySelector(selector);

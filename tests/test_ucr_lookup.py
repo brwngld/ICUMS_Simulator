@@ -158,9 +158,10 @@ def test_provider_lookup_prefers_assigned_record_and_filters_by_declarant(client
     user = User.objects.create_user(username="provider-learner", password="test-pass", is_staff=True)
     client.force_login(user)
     assigned = TrainingServiceProvider.objects.create(
-        owner=user, code="C0055555501", name="Learner Logistics", country_code="GH",
+        code="C0055555501", name="Learner Logistics", country_code="GH",
         address="Fictional learner address", contact_name="Learner Contact",
         contact_designation="Trainee Declarant", phone="+233000000000", email="learner@example.test")
+    assigned.accounts.add(user)
     shared = TrainingServiceProvider.objects.create(
         code="C0055555502", name="Admin Logistics", country_code="GH",
         address="Fictional admin address", contact_name="Admin Contact",
@@ -1044,3 +1045,31 @@ def test_staff_student_review_mode_is_view_only(client):
     assert "simulator_review_user_id" not in client.session
     page = client.get(reverse("single-window-search-ucr"), {"number": temp["temp_no"], "searched": "1"})
     assert b"No data found." in page.content
+
+
+@pytest.mark.django_db
+def test_several_accounts_share_one_service_provider(client):
+    """Bernard 2026-12-19: more than one account per service provider; with none it is shared."""
+    first = User.objects.create_user(username="provider-first", password="test-pass", is_staff=True)
+    second = User.objects.create_user(username="provider-second", password="test-pass", is_staff=True)
+    outsider = User.objects.create_user(username="provider-outsider", password="test-pass", is_staff=True)
+    provider = TrainingServiceProvider.objects.create(code="C0055555511", name="Team Logistics", country_code="GH", address="Fictional address")
+    provider.accounts.add(first, second)
+    shared = TrainingServiceProvider.objects.create(code="C0055555512", name="Everyone Logistics", country_code="GH", address="Fictional address")
+    lookup = reverse("ucr-service-provider-lookup")
+    for account in (first, second):
+        client.force_login(account)
+        assert client.get(lookup).json()["declarant_code"] == provider.declarant_code
+    client.force_login(outsider)
+    assert client.get(lookup).json()["declarant_code"] == shared.declarant_code
+    assert client.get(lookup, {"code": provider.declarant_code}).status_code == 404
+
+
+def test_job_number_ends_with_the_service_providers_declarant_code(db):
+    from scenarios.models import allocate_job_number
+
+    first, second = allocate_job_number("CH000006"), allocate_job_number("ch000006")
+    assert first.endswith("GCH000006") and second.endswith("GCH000006")
+    assert first[:6] == second[:6] and int(second[6:10]) == int(first[6:10]) + 1
+    assert len(first) == 19 and first != second
+    assert allocate_job_number("")[10:13] == "GCH"  # no service provider: the ending carries the sequence

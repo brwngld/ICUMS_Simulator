@@ -44,6 +44,7 @@ urlpatterns = [
     path("clearance/boe/<int:declaration_id>/amendment/", amendment_views.amendment_start, name="boe-amendment-start"),
     path("clearance/boe/<int:declaration_id>/amendment/<int:amendment_id>/", amendment_views.amendment_page, name="boe-amendment"),
     path("clearance/amendment/<int:amendment_id>/save/", amendment_views.amendment_save, name="boe-amendment-save"),
+    path("clearance/amendment/<int:amendment_id>/compute-tax/", amendment_views.amendment_compute_tax, name="boe-amendment-compute-tax"),
     path("clearance/amendment/<int:amendment_id>/<str:action>/", amendment_views.amendment_action, name="boe-amendment-action"),
     path("single-window/", views.single_window_workspace, name="single-window-workspace"),
     path("single-window/overview/", views.single_window_overview, name="single-window-overview"),

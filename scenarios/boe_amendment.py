@@ -179,3 +179,26 @@ def decide(declaration, user, approve, remarks=""):
         BoeStageEvent.objects.create(declaration=declaration, process=VERIFIED,
                                      name=APPROVE_ACTION if approve else REJECT_ACTION, remarks=remarks, created_by=user)
     return amendment
+
+
+def search_status(declaration, amendment=None):
+    """The status code on Search BOE / Search Simple Amendment (Bernard, 2026-12-19).
+
+    Each submission is a new version; every version before the latest submitted
+    one shows DE, Deactivated. The latest shows its own code from the shared
+    ICUMS list (views.DECLARATION_SEARCH_STATUSES).
+    """
+    versions = [row.version for row in declaration.amendments.all() if row.version is not None]
+    latest = max(versions, default=0)
+    if amendment is not None and amendment.version is None:
+        return "DR"
+    if (amendment.version if amendment is not None else 0) < latest:
+        return "DE"
+    if declaration.status == declaration.Status.CANCELLED:
+        return "CA"
+    if amendment is not None:
+        return {"submitted": "SR", "approved": "AP", "rejected": "RJ"}.get(amendment.status, "")
+    if declaration.status == declaration.Status.DRAFT:
+        return "DR"
+    # SU only until BOE Received issues the BOE number; AP from then on (Bernard, 2026-12-19).
+    return "AP" if declaration.declaration_no else "SU"

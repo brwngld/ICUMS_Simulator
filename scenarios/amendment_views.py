@@ -23,7 +23,6 @@ from .views import (
     boe_search_filters, filter_boes, simulator_access_required,
 )
 
-AMENDMENT_STATUS_CODES = {"DR": "draft", "SR": "submitted", "AP": "approved", "RJ": "rejected"}
 
 
 def _regimes():
@@ -69,14 +68,16 @@ def simple_amendment_search_context(request):
     """Search Simple Amendment: the learner's Simple Amendments, newest first."""
     filters = boe_search_filters(request)
     rows = (BoeAmendment.objects.filter(declaration__owner=_effective_owner(request))
-            .select_related("declaration__ucr", "declaration__owner").order_by("-created_at", "-pk"))
+            .select_related("declaration__ucr", "declaration__owner").prefetch_related("declaration__amendments")
+            .order_by("-created_at", "-pk"))
     rows = filter_boes(rows, filters, prefix="declaration__")
-    if filters["status"]:
-        rows = rows.filter(status=AMENDMENT_STATUS_CODES.get(filters["status"], "-"))
     rows = _date_filter(rows.annotate(relevant_date=Coalesce("submitted_at", "created_at")), filters, "relevant_date")
     rows = list(rows)
     for row in rows:
         row.cl_plan = str((row.declaration.form_data or {}).get("clearance_plan") or "DPM")
+        row.status_code = boe_amendment.search_status(row.declaration, row)
+    if filters["status"]:
+        rows = [row for row in rows if row.status_code == filters["status"]]
     return {"amendments": rows, "amendment_search": True, "filters": filters, "status_options": DECLARATION_SEARCH_STATUSES}
 
 
@@ -149,3 +150,13 @@ def amendment_action(request, amendment_id, action):
     except boe_amendment.AmendmentError as error:
         messages.error(request, str(error))
     return redirect(search)
+
+
+@simulator_access_required
+@require_POST
+def amendment_compute_tax(request, amendment_id):
+    """The Tax tab's Compute Tax on a draft Simple Amendment: the duty on the amended form."""
+    from assessment.service import boe_tax_figures
+
+    amendment = _own_amendment(request, amendment_id)
+    return JsonResponse({"tax": boe_tax_figures(amendment.form_data)})

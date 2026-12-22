@@ -130,3 +130,30 @@ def test_drafts_never_reach_the_customs_desk(client, boe, instructor):
     BoeDeclaration.objects.filter(pk=boe.pk).update(status="draft")
     client.force_login(instructor)
     assert client.get(reverse("customs-desk-boe", args=(boe.pk,))).status_code == 404
+
+
+@pytest.mark.django_db
+def test_own_demonstration_boes_are_on_the_desk_marked(client, boe, instructor):
+    """Bernard 2026-12-19: the customs side of a demonstration is processed on the desk too."""
+    from django.utils import timezone
+
+    from hybrid.models import DemonstrationSession
+    from tests.demonstration_world import draft_world
+
+    world = draft_world("desk-demo")
+    session = DemonstrationSession.objects.create(lesson=world["lesson"], instructor=instructor,
+                                                  state=DemonstrationSession.State.RECORDING, started_at=timezone.now())
+    # A student's BOE in someone's demonstration stays out.
+    BoeDeclaration.objects.filter(pk=boe.pk).update(demonstration_session=session)
+    client.force_login(instructor)
+    assert f"<strong>{boe.declaration_no}</strong>" not in client.get(reverse("customs-desk")).content.decode()
+    # The instructor's own demonstration BOE is in, marked, and can be processed.
+    BoeDeclaration.objects.filter(pk=boe.pk).update(owner=instructor)
+    listing = client.get(reverse("customs-desk")).content.decode()
+    assert f"<strong>{boe.declaration_no}</strong> <span class=\"pill pill--brand\">Demonstration</span>" in listing
+    assert "Demonstration</span>" in client.get(reverse("customs-desk-boe", args=(boe.pk,))).content.decode()
+    _record(client, boe, 4)
+    assert boe.stage_events.filter(name="Register Classification Result").exists()
+    # Another instructor does not see it.
+    client.force_login(_instructor("desk-other"))
+    assert client.get(reverse("customs-desk-boe", args=(boe.pk,))).status_code == 404

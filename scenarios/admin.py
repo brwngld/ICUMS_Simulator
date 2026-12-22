@@ -314,7 +314,7 @@ class TrainingServiceProviderForm(forms.ModelForm):
 
     class Meta:
         model = TrainingServiceProvider
-        fields = ("declarant_prefix", "stakeholder", "name", "country_code", "address", "contact_name", "contact_designation", "phone", "email", "email_2", "is_active", "owner")
+        fields = ("declarant_prefix", "stakeholder", "name", "country_code", "address", "contact_name", "contact_designation", "phone", "email", "email_2", "is_active", "accounts")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -327,13 +327,12 @@ class TrainingServiceProviderForm(forms.ModelForm):
         stakeholder = cleaned.get("stakeholder")
         if stakeholder:
             self.instance.code = stakeholder.code
+            # One service provider per TIN: more accounts are added to it rather than a second copy made.
             duplicate = TrainingServiceProvider.objects.filter(code__iexact=stakeholder.code)
             if self.instance.pk:
                 duplicate = duplicate.exclude(pk=self.instance.pk)
-            owner = cleaned.get("owner")
-            duplicate = duplicate.filter(owner=owner) if owner else duplicate.filter(owner__isnull=True)
             if duplicate.exists():
-                self.add_error("stakeholder", "A service provider for this TIN and assignment already exists.")
+                self.add_error("stakeholder", "A service provider for this TIN already exists. Add the accounts to it instead.")
         return cleaned
 
 
@@ -341,11 +340,17 @@ class TrainingServiceProviderForm(forms.ModelForm):
 class TrainingServiceProviderAdmin(ModelAdmin):
     form = TrainingServiceProviderForm
     change_form_template = "admin/scenarios/trainingserviceprovider/change_form.html"
-    list_display = ("declarant_code", "code", "name", "country_code", "owner", "is_active")
+    list_display = ("declarant_code", "code", "name", "country_code", "account_count", "is_active")
     list_filter = ("is_active", "country_code")
-    search_fields = ("declarant_code", "code", "name", "owner__username", "owner__student_id")
+    search_fields = ("declarant_code", "code", "name", "accounts__username", "accounts__student_id")
     readonly_fields = ("declarant_code",)
-    fields = ("declarant_prefix", "declarant_code", "stakeholder", "name", "country_code", "address", "contact_name", "contact_designation", "phone", "email", "email_2", "is_active", "owner")
+    autocomplete_fields = ("accounts",)
+    fields = ("declarant_prefix", "declarant_code", "stakeholder", "name", "country_code", "address", "contact_name", "contact_designation", "phone", "email", "email_2", "is_active", "accounts")
+
+    @admin.display(description="Accounts")
+    def account_count(self, obj):
+        count = obj.accounts.count()
+        return count or "Everyone"
 
     class Media:
         css = {"all": ("admin/css/training-service-provider.css",)}

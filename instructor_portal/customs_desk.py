@@ -10,14 +10,15 @@ from django.core.exceptions import ValidationError
 from django.db.models import Q
 from django.http import FileResponse, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
+from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 
 from core.admin_dashboard import render_student_page
-from scenarios import boe_amendment, boe_cancellation
+from scenarios import boe_amendment, boe_cancellation, boe_officer
 from scenarios.boe_objection import open_objection, reply_to_objection
 from scenarios.boe_print import build_training_boe_pdf
 from scenarios.customs_process import (
-    CUSTOMS_STEPS, RISK_COLOURS, RISK_STEP, CustomsStepError, can_pick, can_query, next_step, pick_supervisor,
+    AUTOMATIC_STEPS, CUSTOMS_STEPS, RISK_COLOURS, RISK_STEP, CustomsStepError, can_pick, can_query, next_step, pick_supervisor,
     process_state, processing_history, record_step, send_query,
 )
 from scenarios.models import BoeDeclaration, BoeObjectionFile, GhanaHSCode
@@ -25,21 +26,45 @@ from scenarios.models import BoeDeclaration, BoeObjectionFile, GhanaHSCode
 from .views import _instructor_enrolments, _require_instructor
 
 
+def _open_item(request, rows):
+    """The item whose card is open: ?item=<index>, else the first."""
+    wanted = request.GET.get("item", "")
+    indexes = [row["index"] for row in rows]
+    if wanted.isdecimal() and int(wanted) in indexes:
+        return int(wanted)
+    return indexes[0] if indexes else None
+
+
+def _signed(assessed, declared):
+    """Assessed minus declared, as "+1,234.50" / "-1,234.50" / "0.00"."""
+    from decimal import Decimal, InvalidOperation
+
+    try:
+        difference = Decimal(str(assessed).replace(",", "")) - Decimal(str(declared).replace(",", ""))
+    except InvalidOperation:
+        return ""
+    return f"{difference:+,.2f}" if difference else "0.00"
+
+
 def _boes(user):
     """Submitted BOEs this person may process.
 
-    Demonstration and practice-run records stay out: the UCR is a join, so its
-    scopes are named here.
+    Practice-run records stay out, and so do other people's demonstration
+    records: the UCR is a join, so its scopes are named here. The person's own
+    demonstration BOEs are in, so the customs side can be recorded too
+    (Bernard, 2026-12-19).
     """
+    ordinary = Q(demonstration_session__isnull=True, ucr__demonstration_session__isnull=True)
+    own_demonstration = Q(owner=user, demonstration_session__isnull=False)
     rows = (
         BoeDeclaration.objects.exclude(status=BoeDeclaration.Status.DRAFT)
-        .filter(demonstration_session__isnull=True, ucr__demonstration_session__isnull=True, ucr__practice_attempt__isnull=True)
+        .filter(ucr__practice_attempt__isnull=True)
         .select_related("owner", "ucr", "idf__consignment_application")
     )
     if user.is_superuser or user.groups.filter(name="Administrator").exists():
-        return rows
+        return rows.filter(ordinary | own_demonstration)
     students = _instructor_enrolments(user).order_by().values("student_id")
-    return rows.filter(Q(owner=user) | Q(owner__in=students))
+    return rows.filter((ordinary & (Q(owner=user) | Q(owner__in=students))) | own_demonstration)
 
 
 @login_required
@@ -93,8 +118,22 @@ def customs_desk_boe(request, declaration_id):
     step = next_step(declaration)
     state = process_state(declaration)
     waiting_amendment = declaration.amendments.filter(status="submitted").first() if state["amendment_waiting"] else None
+    valuation_rows = boe_officer.desk_rows(declaration)
+    from assessment.service import boe_tax_figures
+
+    declared_figures = boe_tax_figures(declaration.form_data)
     return render_student_page(request, "instructor_portal/customs_desk_boe.html", {
         "can_query": can_query(declaration, state),
+        "valuation_rows": valuation_rows,
+        "open_item": _open_item(request, valuation_rows),
+        "declared_payable": declared_figures["totals"]["payable"],
+        "payable_difference": _signed(figures["totals"]["payable"], declared_figures["totals"]["payable"]),
+        "changed_count": sum(1 for row in valuation_rows if row["changed"]),
+        "steps": [{"number": s.number, "label": s.action or s.process, "done": s.number in state["done"], "now": bool(step) and s.number == step.number,
+                   "automatic": s in AUTOMATIC_STEPS} for s in CUSTOMS_STEPS],
+        "pending_requests": bool(waiting_amendment or open_objection(declaration) or boe_cancellation.open_request(declaration)),
+        "can_value": boe_officer.can_edit(declaration, state),
+        "invoice_currency": str((declaration.form_data or {}).get("currency") or "").split(",", 1)[0].strip().upper(),
         "can_pick": can_pick(declaration, state),
         "query_open": state["query_open"] and not state["amendment_waiting"],
         "amendment": waiting_amendment,
@@ -144,6 +183,29 @@ def customs_desk_reply(request, declaration_id):
     else:
         messages.success(request, "Your reply was sent and the assessment was issued again.")
     return redirect("customs-desk-boe", declaration_id=declaration.pk)
+
+
+@login_required
+@require_POST
+def customs_desk_valuation(request, declaration_id):
+    """Classification & Valuation: the officers' HS code and values for one item (2026-12-19)."""
+    _require_instructor(request.user)
+    declaration = get_object_or_404(_boes(request.user), pk=declaration_id)
+    index = request.POST.get("index", "")
+    index = int(index) if index.isdecimal() else -1
+    try:
+        if request.POST.get("action") == "reset":
+            boe_officer.reset_item(declaration.pk, index)
+            messages.success(request, f"Item {index + 1:04d} is back to the declared HS code and values.")
+        else:
+            values = {field: request.POST.get(field, "") for field in (*boe_officer.VALUE_FIELDS, *boe_officer.VEHICLE_FIELDS)}
+            change = boe_officer.save_item(declaration.pk, index, request.POST.get("hs_code", ""), values, request.user)
+            messages.success(request, f"Item {index + 1:04d} was saved." if change else f"Item {index + 1:04d} keeps the declared HS code and values.")
+    except boe_officer.OfficerError as error:
+        messages.error(request, str(error))
+    # "Save and next item" opens the next item; otherwise the same one stays open.
+    shown = index + 1 if request.POST.get("next") else index
+    return redirect(f"{reverse('customs-desk-boe', args=(declaration.pk,))}?item={max(shown, 0)}#customs-item")
 
 
 @login_required

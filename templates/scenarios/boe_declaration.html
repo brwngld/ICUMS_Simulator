@@ -13,10 +13,10 @@
           <button type="button" class="boe-tab" data-boe-tab="documents">Documents</button>
           <button type="button" class="boe-tab" data-boe-tab="item">Item</button>
           <button type="button" class="boe-tab" data-boe-tab="summary">Summary</button>
-          {% if declaration.status == 'draft' %}<button type="button" class="boe-tab" data-boe-tab="tax">Tax</button>{% endif %}
-          {% if declaration.status != 'draft' %}<button type="button" class="boe-tab" data-boe-tab="response">Customs Response</button>{% endif %}
+          {% if declaration.status == 'draft' or amendment_editable %}<button type="button" class="boe-tab" data-boe-tab="tax">Tax</button>{% endif %}
+          {% if declaration.status != 'draft' and not amendment_editable %}<button type="button" class="boe-tab" data-boe-tab="response">Customs Response</button>{% endif %}
           {% if declaration.status == 'assessed' or declaration.status == 'accepted' %}<button type="button" class="boe-tab" data-boe-tab="assessment">Assessment</button>{% endif %}
-          {% if declaration.status != 'draft' %}<button type="button" class="boe-tab" data-boe-tab="bill">Bill of Tax</button>{% endif %}
+          {% if declaration.status != 'draft' and not amendment_editable %}<button type="button" class="boe-tab" data-boe-tab="bill">Bill of Tax</button>{% endif %}
         </nav>
 
         <section class="stack boe-tab-panel" id="boe-tab-general">
@@ -105,8 +105,7 @@
           {% elif amendment %}
           <div class="btn-row">
             <a class="btn btn--secondary" href="{% url 'search-simple-amendment' %}">Back</a>
-            {% if amendment_editable %}<button class="btn btn--secondary" id="amendment-save" type="button">Save</button>
-            <button class="btn btn--secondary" id="amendment-submit" type="button">Submit</button>{% endif %}
+            {% if amendment_editable %}<button class="btn btn--secondary" type="button" data-amendment-save>Save</button>{% endif %}
             <button class="btn btn--secondary" id="go-next-tab" type="button">Next</button>
           </div>
           {% else %}
@@ -167,6 +166,7 @@
           {% else %}
           <div class="btn-row">
             <button class="btn btn--secondary" id="bl-back-general" type="button">Back</button>
+            {% if amendment_editable %}<button class="btn btn--secondary" type="button" data-amendment-save>Save</button>{% endif %}
             <button class="btn btn--secondary" id="go-invoice" type="button">Next</button>
           </div>
           {% endif %}
@@ -198,7 +198,7 @@
           </div>
           <div class="btn-row">
             <button class="btn btn--secondary" id="inv-back" type="button">Back</button>
-            {% if is_draft %}<button class="btn btn--secondary" id="save-invoice-draft" type="button">Save as Draft</button>{% endif %}
+            {% if is_draft %}<button class="btn btn--secondary" id="save-invoice-draft" type="button">Save as Draft</button>{% endif %}{% if amendment_editable %}<button class="btn btn--secondary" type="button" data-amendment-save>Save</button>{% endif %}
             <button class="btn btn--secondary" id="go-documents" type="button">Next</button>
           </div>
         </section>
@@ -229,7 +229,7 @@
           </div>
           <div class="btn-row">
             <button class="btn btn--secondary" id="doc-back-invoice" type="button">Back</button>
-            {% if is_draft %}<button class="btn btn--secondary" id="save-documents-draft" type="button">Save as Draft</button>{% endif %}
+            {% if is_draft %}<button class="btn btn--secondary" id="save-documents-draft" type="button">Save as Draft</button>{% endif %}{% if amendment_editable %}<button class="btn btn--secondary" type="button" data-amendment-save>Save</button>{% endif %}
             <button class="btn btn--secondary" id="go-item" type="button">Next</button>
           </div>
         </section>
@@ -285,6 +285,7 @@
             </tbody></table></div>
             <div class="btn-row">
               <button class="btn btn--secondary" id="item-back-documents" type="button">Back</button>
+              {% if amendment_editable %}<button class="btn btn--secondary" type="button" data-amendment-save>Save</button>{% endif %}
               <button class="btn btn--secondary" id="go-summary" type="button">Next</button>
             </div>
           </div>
@@ -381,7 +382,7 @@
           {% include "scenarios/boe_summary_panel.html" %}
         </section>
 
-        {% if declaration.status == 'draft' %}
+        {% if declaration.status == 'draft' or amendment_editable %}
         <section class="stack boe-tab-panel" id="boe-tab-tax" hidden>
           {% include "scenarios/boe_tax_panel.html" %}
         </section>
@@ -1576,10 +1577,10 @@
           const data = await response.json().catch(() => ({}));
           if (!response.ok) throw new Error(data.error || "The Simple Amendment could not be saved.");
         };
-        document.querySelector("#amendment-save")?.addEventListener("click", async () => {
+        document.querySelectorAll("[data-amendment-save]").forEach((button) => button.addEventListener("click", async () => {
           try { await saveRemark(); window.alert("Saved."); } catch (error) { window.alert(error.message); }
-        });
-        document.querySelector("#amendment-submit")?.addEventListener("click", async () => {
+        }));
+        document.querySelectorAll("[data-amendment-submit]").forEach((button) => button.addEventListener("click", async () => {
           if (!remark.value.trim()) { remark.focus(); remark.reportValidity?.(); window.alert("Enter the Modification Request Remark on the General tab."); return; }
           if (!window.confirm("Submit this Simple Amendment to Customs?")) return;
           try { await saveRemark(); } catch (error) { window.alert(error.message); return; }
@@ -1591,7 +1592,7 @@
           form.append(csrf);
           document.body.append(form);
           form.submit();
-        });
+        }));
       })();{% endif %}
       // Back/Next on a submitted BOE's General, BL/AWB and Item tabs (2026-12-18).
       const openTab = (name) => () => document.querySelector(`.boe-tab[data-boe-tab="${name}"]`)?.click();

@@ -25,6 +25,10 @@
   <button class="btn btn--secondary" id="summary-back" type="button">Back</button>
   <button class="btn btn--secondary" id="summary-save-draft" type="button">Save as Draft</button>
   <button class="btn btn--primary" id="summary-submit" type="button">Submit</button>
+  {% elif amendment_editable %}{# Simple Amendment draft (2026-12-19): saved and submitted here, like a draft BOE. #}
+  <button class="btn btn--secondary" id="summary-back" type="button">Back</button>
+  <button class="btn btn--secondary" type="button" data-amendment-save>Save</button>
+  <button class="btn btn--primary" type="button" data-amendment-submit>Submit</button>
   {% else %}
   {% if can_request_cancellation %}<button class="btn btn--secondary" type="button" data-cancel-request><svg class="icon icon--sm"><use href="#i-x"></use></svg>Cancellation Request</button>{% endif %}
   <button class="btn btn--secondary" id="summary-back" type="button">Back</button>
@@ -167,6 +171,10 @@
   <button class="btn btn--secondary" id="summary-back-bottom" type="button">Back</button>
   <button class="btn btn--secondary" id="summary-save-draft-bottom" type="button">Save as Draft</button>
   <button class="btn btn--primary" id="summary-submit-bottom" type="button">Submit</button>
+  {% elif amendment_editable %}{# Simple Amendment draft (2026-12-19): saved and submitted here, like a draft BOE. #}
+  <button class="btn btn--secondary" id="summary-back-bottom" type="button">Back</button>
+  <button class="btn btn--secondary" type="button" data-amendment-save>Save</button>
+  <button class="btn btn--primary" type="button" data-amendment-submit>Submit</button>
   {% else %}
   {% if can_request_cancellation %}<button class="btn btn--secondary" type="button" data-cancel-request><svg class="icon icon--sm"><use href="#i-x"></use></svg>Cancellation Request</button>{% endif %}
   <button class="btn btn--secondary" id="summary-back-bottom" type="button">Back</button>

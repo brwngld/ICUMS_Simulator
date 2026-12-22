@@ -43,7 +43,7 @@ def sim_shell(context):
     area = next((label for prefix, label in _AREAS if path.startswith(prefix)), "")
     from scenarios.models import TrainingServiceProvider
 
-    provider = TrainingServiceProvider.objects.filter(owner=request.user).order_by("pk").first()
+    provider = TrainingServiceProvider.objects.filter(accounts=request.user).order_by("pk").first()
     return {"links": links, "sections": sections, "area": area, "provider": provider}
 
 

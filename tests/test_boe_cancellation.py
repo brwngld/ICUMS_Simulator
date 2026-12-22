@@ -95,7 +95,7 @@ def test_customs_approves_even_after_payment_and_the_bills_are_cancelled(client,
     assert (event.process, event.name) == ("Cancelled", "Approved Cancellation")
     client.force_login(student)
     listed = client.get(reverse("search-boe-declaration")).content.decode()
-    assert declaration.job_no in listed and "CA - Cancelled" in listed
+    assert declaration.job_no in listed and ">CA</td>" in listed
     assert "data-cancel-request><svg" not in client.get(reverse("boe-declaration", args=(declaration.pk,))).content.decode()
 
 

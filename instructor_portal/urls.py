@@ -63,6 +63,7 @@ urlpatterns = [
     path("customs-desk/<int:declaration_id>/reply/", customs_desk.customs_desk_reply, name="customs-desk-reply"),
     path("customs-desk/<int:declaration_id>/cancellation/", customs_desk.customs_desk_cancellation, name="customs-desk-cancellation"),
     path("customs-desk/<int:declaration_id>/query/", customs_desk.customs_desk_query, name="customs-desk-query"),
+    path("customs-desk/<int:declaration_id>/valuation/", customs_desk.customs_desk_valuation, name="customs-desk-valuation"),
     path("customs-desk/<int:declaration_id>/pick/", customs_desk.customs_desk_pick, name="customs-desk-pick"),
     path("customs-desk/<int:declaration_id>/amendment/", customs_desk.customs_desk_amendment, name="customs-desk-amendment"),
     path("customs-desk/<int:declaration_id>/objection-files/<int:file_id>/", customs_desk.customs_desk_objection_file, name="customs-desk-objection-file"),

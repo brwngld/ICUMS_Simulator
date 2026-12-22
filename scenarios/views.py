@@ -7,7 +7,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.db.models import Q, Max
 from django.db.models.functions import Coalesce
-from django.db.models import Case, IntegerField, Value, When
+from django.db.models import Case, Exists, IntegerField, OuterRef, Value, When
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 
@@ -523,25 +523,24 @@ def declaration_search(request, search_kind):
                    .exclude(pk__in=BoeCancellationRequest.objects.filter(approved__isnull=True).values("declaration"))
                    .select_related("ucr")
                    .order_by("-created_at"))
-        records = filter_boes(records, filters)
-        if filters["status"]:
-            records = records.filter(status__iexact=filters["status"])
+        records = filter_boes(records, filters).prefetch_related("amendments")
         records = records.annotate(relevant_date=Coalesce("submitted_at", "created_at"))
         if filters["date_from"]:
             records = records.filter(relevant_date__date__gte=filters["date_from"])
         if filters["date_to"]:
             records = records.filter(relevant_date__date__lte=filters["date_to"])
+        from .boe_amendment import search_status
+
+        records = list(records)
+        for record in records:
+            record.status_code = search_status(record)
+        if filters["status"]:
+            records = [record for record in records if record.status_code == filters["status"]]
         context.update({
             "records": records,
             "filters": filters,
             "boe_search": True,
-            "status_options": [
-                (BoeDeclaration.Status.DRAFT, "DR - Draft"),
-                (BoeDeclaration.Status.SUBMITTED, "SU - Submitted"),
-                (BoeDeclaration.Status.ASSESSED, "AS - Assessed"),
-                (BoeDeclaration.Status.ACCEPTED, "AC - Accepted"),
-                (BoeDeclaration.Status.CANCELLED, "CA - Cancelled"),
-            ],
+            "status_options": DECLARATION_SEARCH_STATUSES,
         })
     context["regime_name"] = CustomsRegime.objects.filter(code=(context.get("filters") or {}).get("regime", "")).values_list("name", flat=True).first() or ""
     return render_student_page(request, "scenarios/declaration_search.html", context)
@@ -607,10 +606,14 @@ def training_service_providers(request):
 @require_GET
 def ucr_service_provider_lookup(request):
     code = request.GET.get("code", "").strip().upper()
-    matches = TrainingServiceProvider.objects.filter(is_active=True).filter(Q(owner__isnull=True) | Q(owner=request.user))
+    # The account's own service providers first, then those shared with everyone (no accounts).
+    mine = TrainingServiceProvider.accounts.through.objects.filter(trainingserviceprovider=OuterRef("pk"), user=request.user)
+    anyone = TrainingServiceProvider.accounts.through.objects.filter(trainingserviceprovider=OuterRef("pk"))
+    matches = (TrainingServiceProvider.objects.filter(is_active=True).annotate(mine=Exists(mine), shared=~Exists(anyone))
+               .filter(Q(mine=True) | Q(shared=True)))
     if code:
         matches = matches.filter(declarant_code__iexact=code)
-    provider = matches.annotate(assigned_first=Case(When(owner=request.user, then=Value(0)), default=Value(1), output_field=IntegerField())).order_by("assigned_first", "declarant_code").first()
+    provider = matches.annotate(assigned_first=Case(When(mine=True, then=Value(0)), default=Value(1), output_field=IntegerField())).order_by("assigned_first", "declarant_code").first()
     if not provider:
         return JsonResponse({"error": "No service provider is assigned to this simulator account."}, status=404)
     return JsonResponse({"declarant_code": provider.declarant_code, "tin_code": provider.code, "name": provider.name, "country_code": provider.country_code,
@@ -3030,7 +3033,7 @@ def boe_create(request):
         cpc=cpc,
         zone=zone,
         form_data=json.loads(json.dumps(_application_record_payload(idf.consignment_application), cls=DjangoJSONEncoder)),
-        job_no=allocate_job_number(),
+        job_no=allocate_job_number(ucr.declarant_code),
     )
     declaration.form_data["clearance_plan"] = clearance_plan
     idf_payment = str((idf.form_data or {}).get("mode_of_payment_cd", "") or "")
@@ -4406,46 +4409,64 @@ def _boe_tax_panel_context(declaration):
 
 def _boe_assessed_figures(declaration):
     """The tax figures fixed at assessment, or worked out now before that."""
-    return declaration.assessment_figures or boe_tax_figures(declaration.form_data)
+    from .boe_officer import assessed_form_data
+
+    return declaration.assessment_figures or boe_tax_figures(assessed_form_data(declaration))
 
 
 def _boe_assessment_context(declaration):
     """Assessment tab: declared and assessed values for the BOE and each item.
 
-    Officers cannot enter their own values yet, so assessed equals declared.
+    Declared is the declarant's form; assessed is the officers' (Classification &
+    Valuation on the Customs desk, 2026-12-19), the same as declared where they
+    changed nothing.
     """
+    from .boe_officer import assessed_form_data
+
     if declaration.status not in (BoeDeclaration.Status.ASSESSED, BoeDeclaration.Status.ACCEPTED):
         return {}
     figures = _boe_assessed_figures(declaration)
-    data = at_rates(declaration.form_data, figures.get("rates"))
-    items = data.get("items") or []
+    sides = {"declared": at_rates(declaration.form_data, figures.get("rates")),
+             "assessed": at_rates(assessed_form_data(declaration), figures.get("rates"))}
     columns = ("fob", "freight", "insurance", "other_costs", "customs_value")
-    totals = {f"{column}_{side}": Decimal("0") for column in columns for side in ("fcy", "ncy")}
+    keys = [f"{column}_{side}" for column in columns for side in ("fcy", "ncy")]
+    totals = {side: {key: Decimal("0") for key in keys} for side in sides}
 
     def first_number(*values):
         return next((number for number in map(_boe_number, values) if number is not None), Decimal("0"))
 
     rows = []
     for figure in figures["items"]:
-        item = items[figure["index"]]
-        # A lone item saved before it had its own values carries the invoice's.
-        invoice = data if len(figures["items"]) == 1 else {}
-        values = {key: first_number(item.get(key), invoice.get(key)) for key in totals}
-        values["fob_ncy"] = first_number(figure["fob_ncy"])
-        values["customs_value_ncy"] = first_number(figure["customs_value_ncy"])
-        for key, value in values.items():
-            totals[key] += value
-        rows.append({
-            **figure,
-            "cpc": figure["cpc"] or declaration.cpc,
-            "valuation": str(item.get("valuation_method") or BOE_VALUATION_METHODS[0]).strip()[:1],
-            "origin": str(item.get("country_of_origin") or item.get("origin_country") or "").split(",", 1)[0].strip().upper(),
-            "values": {key: _boe_fmt_money(value) for key, value in values.items()},
-        })
+        row = {**figure, "cpc": figure["cpc"] or declaration.cpc}
+        for side, data in sides.items():
+            item = (data.get("items") or [])[figure["index"]]
+            # A lone item saved before it had its own values carries the invoice's.
+            invoice = data if len(figures["items"]) == 1 else {}
+            values = {key: first_number(item.get(key), invoice.get(key)) for key in keys}
+            if side == "assessed":
+                values["fob_ncy"] = first_number(figure["fob_ncy"])
+                values["customs_value_ncy"] = first_number(figure["customs_value_ncy"])
+            for key, value in values.items():
+                totals[side][key] += value
+            row[side] = {
+                "hs_code": str(item.get("hs_code") or ""),
+                "valuation": str(item.get("valuation_method") or BOE_VALUATION_METHODS[0]).strip()[:1],
+                "values": {key: _boe_fmt_money(value) for key, value in values.items()},
+            }
+        row["values"] = row["assessed"]["values"]
+        # Vehicle values the officer recorded (Customs desk, 2026-12-19); not yet part of the duty.
+        vehicle = (sides["assessed"].get("items") or [])[figure["index"]]
+        hdv, discount, depreciation = (_boe_number(vehicle.get(key)) or Decimal("0") for key in ("hdv", "vehicle_discount", "depreciation"))
+        row["vehicle"] = {"hdv": _boe_fmt_money(hdv), "discount": f"{discount.normalize():f}", "depreciation": f"{depreciation.normalize():f}",
+                          "discount_amount": _boe_fmt_money(hdv * discount / 100), "depreciation_amount": _boe_fmt_money(hdv * depreciation / 100)}
+        row["valuation"] = row["assessed"]["valuation"]
+        row["origin"] = str(item.get("country_of_origin") or item.get("origin_country") or "").split(",", 1)[0].strip().upper()
+        rows.append(row)
     return {"assessment": {
         "figures": figures,
-        "currency": str(data.get("currency") or "").split(",", 1)[0].strip().upper(),
-        "values": {key: _boe_fmt_money(value) for key, value in totals.items()},
+        "currency": str(sides["declared"].get("currency") or "").split(",", 1)[0].strip().upper(),
+        "values": {key: _boe_fmt_money(value) for key, value in totals["assessed"].items()},
+        "declared_values": {key: _boe_fmt_money(value) for key, value in totals["declared"].items()},
         "items": rows,
         "bills": [{"pk": bill.pk, "cancelled": bill.cancelled_at is not None, "number": bill.number, "amount": _boe_fmt_money(bill.amount), "type": bill.get_kind_display(), "issued_at": bill.issued_at,
                    "due_date": bill.due_date, "received_at": bill.received_at, "status": bill.status} for bill in declaration.bills.all()],

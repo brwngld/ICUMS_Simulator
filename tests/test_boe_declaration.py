@@ -188,7 +188,7 @@ def test_search_boe_lists_drafts_and_submitted(client):
     page = client.get(search_url)
     assert page.status_code == 200
     assert created["job_no"].encode() in page.content
-    assert b"DR - Draft" in page.content
+    assert b"<td class=\"cell-center\">DR</td>" in page.content
 
     # Draft tab set: General through Tax; no Bill of Tax, no Customs Response.
     draft_page = client.get(page_url)
@@ -224,7 +224,12 @@ def test_search_boe_lists_drafts_and_submitted(client):
     assert declaration.declaration_no.startswith("4")
     page = client.get(search_url)
     assert declaration.declaration_no.encode() in page.content
-    assert b"SU - Submitted" in page.content
+    assert b"<td class=\"cell-center\">AP</td>" in page.content
+    # SU only until BOE Received issues the number.
+    from scenarios.boe_amendment import search_status
+    declaration.declaration_no = ""
+    assert search_status(declaration) == "SU"
+    declaration.refresh_from_db()
     submitted_page = client.get(page_url)
     assert b"BOE Received" in submitted_page.content
     assert b'data-boe-tab="tax"' not in submitted_page.content

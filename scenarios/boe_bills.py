@@ -102,7 +102,9 @@ def update_bills(declaration):
             return
         rates = current_rates()
         used = {"exchange_rate": rates.get(currency) or (declaration.form_data or {}).get("exchange_rate"), "usd_rate": rates["USD"]}
-        rows, total, figures = compute_boe_assessment(at_rates(declaration.form_data, used))
+        from .boe_officer import assessed_form_data
+
+        rows, total, figures = compute_boe_assessment(at_rates(assessed_form_data(declaration), used))
         if total == bill.amount:
             return
         bill.cancelled_at = changed_at

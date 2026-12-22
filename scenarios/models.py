@@ -95,9 +95,12 @@ class TrainingStakeholderName(models.Model):
 
 
 class TrainingServiceProvider(models.Model):
-    """Fictitious declarant details; a null owner denotes a shared administrator record."""
+    """Fictitious declarant details, used by the accounts linked to it; with no accounts it is shared with everyone.
 
-    owner = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE, related_name="training_service_providers", verbose_name="Assigned to", help_text="Choose a student or your own account. Leave blank to make this record available to everyone in the training simulator.")
+    Several accounts may work for one service provider (Bernard, 2026-12-19); it was one account each before.
+    """
+
+    accounts = models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name="service_providers", verbose_name="Accounts", help_text="Choose the students and other accounts that work for this service provider. Leave empty to make this record available to everyone in the training simulator.")
     declarant_prefix = models.CharField(max_length=2, default="CH", help_text="Two letters used when generating the declarant code, e.g. CH.")
     declarant_code = models.CharField(max_length=8, unique=True, blank=True, editable=False)
     code = models.CharField(max_length=13, help_text="The service provider's 11-character TIN or 13-character NID, not the declarant code.")
@@ -113,10 +116,6 @@ class TrainingServiceProvider(models.Model):
 
     class Meta:
         ordering = ("declarant_code", "name")
-        constraints = [
-            models.UniqueConstraint(Lower("code"), "owner", condition=Q(owner__isnull=False), name="unique_training_provider_per_owner"),
-            models.UniqueConstraint(Lower("code"), condition=Q(owner__isnull=True), name="unique_admin_training_provider_code"),
-        ]
 
     def clean(self):
         super().clean()
@@ -1276,16 +1275,25 @@ class JobSequence(models.Model):
     current_value = models.PositiveIntegerField(default=0)
 
 
-def allocate_job_number():
-    """yymmdd + 4-digit sequence + GCH + 6-digit sequence, e.g. 2606230416GCH000869."""
+def allocate_job_number(declarant_code=""):
+    """yymmdd + 4-digit sequence + G + the service provider's declarant code, e.g. 2612110007GCH000006.
+
+    The ending stays the same for every declaration of one service provider
+    (declarant code CH000006 gives ...GCH000006); only the numbers before it
+    change (Bernard, 2026-12-19). Without a declarant code the ending carries the
+    sequence, as before.
+    """
     from django.db import transaction
     from django.utils import timezone
 
     date_part = timezone.localtime().strftime("%y%m%d")
+    code = str(declarant_code or "").strip().upper()
     with transaction.atomic():
         sequence, _ = JobSequence.objects.select_for_update().get_or_create(key="job")
         sequence.current_value += 1
         sequence.save(update_fields=("current_value",))
+        if re.fullmatch(r"[A-Z]{2}\d{6}", code):
+            return f"{date_part}{sequence.current_value % 10000:04d}G{code}"
         return f"{date_part}{sequence.current_value % 10000:04d}GCH{sequence.current_value:06d}"
 
 
@@ -1352,6 +1360,9 @@ class BoeDeclaration(models.Model):
     declaration_no = models.CharField(max_length=24, blank=True, editable=False)
     # Ver. (2026-12-19): 0 as submitted; each Simple Amendment submitted adds 1, approved or not.
     version = models.PositiveSmallIntegerField(default=0, editable=False)
+    # Classification & Valuation (2026-12-19): the officers' HS code and values by item index
+    # (scenarios/boe_officer.py). The assessment is worked out from these; form_data keeps what was declared.
+    officer_values = models.JSONField(default=dict, blank=True, editable=False)
     job_no = models.CharField(max_length=24, unique=True, editable=False)
     idf = models.ForeignKey(MdaConsignmentRequest, on_delete=models.PROTECT, related_name="boe_declarations")
     ucr = models.OneToOneField(UcrDeclaration, on_delete=models.PROTECT, related_name="boe_declaration")
@@ -1643,7 +1654,9 @@ class BoeStageEvent(models.Model):
             from assessment.service import compute_boe_assessment
 
             declaration = self.declaration
-            declaration.assessment_rows, declaration.assessment_total, declaration.assessment_figures = compute_boe_assessment(declaration.form_data)
+            from .boe_officer import assessed_form_data
+
+            declaration.assessment_rows, declaration.assessment_total, declaration.assessment_figures = compute_boe_assessment(assessed_form_data(declaration))
             self.declaration.status = BoeDeclaration.Status.ASSESSED
             self.declaration.save(update_fields=("assessment_rows", "assessment_total", "assessment_figures", "status", "updated_at"))
 

@@ -35,7 +35,7 @@ def test_declarant_amends_while_with_the_classification_officer(client, boe, ins
     amendment, response = _start(client, boe)
     assert response.url == reverse("boe-amendment", args=(boe.pk, amendment.pk))
     page = client.get(response.url).content.decode()
-    assert 'id="amendment-remark"' in page and 'id="amendment-submit"' in page
+    assert 'id="amendment-remark"' in page and 'data-amendment-submit' in page
     # Submit needs the remark.
     client.post(reverse("boe-amendment-action", args=(amendment.pk, "submit")))
     assert BoeAmendment.objects.get(pk=amendment.pk).status == "draft"
@@ -44,7 +44,11 @@ def test_declarant_amends_while_with_the_classification_officer(client, boe, ins
     boe.refresh_from_db()
     assert (amendment.status, amendment.version, boe.version) == ("submitted", 1, 1)
     assert boe.form_data["items"][0]["hs_code"] == "7318150000"  # unchanged until Customs approves
-    assert "SR, Simple Amendment Received" in client.get(reverse("search-simple-amendment")).content.decode()
+    assert ">SR</td>" in client.get(reverse("search-simple-amendment")).content.decode()
+    # The BOE before the amendment is deactivated (Bernard, 2026-12-19).
+    assert ">DE</td>" in client.get(reverse("search-boe-declaration")).content.decode()
+    assert ">DE</td>" in client.get(reverse("search-boe-declaration"), {"status": "DE"}).content.decode()
+    assert boe.job_no not in client.get(reverse("search-boe-declaration"), {"status": "SU"}).content.decode()
     # Customs answers before carrying on.
     client.force_login(instructor)
     assert "Answer the Simple Amendment" in client.get(reverse("customs-desk")).content.decode()
@@ -148,3 +152,17 @@ def test_vehicle_information_is_saved_shown_and_amendable(client, boe, instructo
     amendment.refresh_from_db()
     assert amendment.form_data["items"][0]["chassis_number"] == "TRN-CHASSIS-002"
     assert {"field": "Chassis Number", "before": "TRN-CHASSIS-001", "after": "TRN-CHASSIS-002", "item": "0001"} in __import__("scenarios.boe_amendment", fromlist=["changes"]).changes(amendment)
+
+
+@pytest.mark.django_db
+def test_draft_amendment_has_tax_tab_and_submitted_one_shows_response(client, boe, instructor):  # noqa: F811
+    """Bernard 2026-12-19: Tax while a draft; Customs Response and Bill of Tax once submitted."""
+    amendment, _ = _start(client, boe)
+    page = client.get(reverse("boe-amendment", args=(boe.pk, amendment.pk))).content.decode()
+    assert 'data-boe-tab="tax"' in page and 'class="boe-tab" data-boe-tab="response"' not in page and 'class="boe-tab" data-boe-tab="bill"' not in page
+    assert reverse("boe-amendment-compute-tax", args=(amendment.pk,)) in page
+    assert "tax" in client.post(reverse("boe-amendment-compute-tax", args=(amendment.pk,))).json()
+    _amend(client, amendment)
+    page = client.get(reverse("boe-amendment", args=(boe.pk, amendment.pk))).content.decode()
+    assert 'class="boe-tab" data-boe-tab="response"' in page and 'class="boe-tab" data-boe-tab="bill"' in page
+    assert 'class="boe-tab" data-boe-tab="tax"' not in page

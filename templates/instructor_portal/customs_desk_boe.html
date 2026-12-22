@@ -3,103 +3,290 @@
 {# The page shows its own messages; the layout's copy would repeat them. #}
 {% block messages %}{% endblock %}
 {% block content %}
-<div class="cd cd-page cd-instructor">
+{# Laid out as design/prototype/customs-desk-boe.html, approved by Bernard 2026-12-19. #}
+<div class="cd cd-page cd-instructor cdx">
 <main class="cd-page-body">
   <nav class="small" aria-label="Breadcrumb"><a class="cd-card-link" href="{% url 'customs-desk' %}">← Customs desk</a></nav>
-  <header class="cd-page-head">
-    <div><p class="eyebrow eyebrow--brand">{{ declaration.owner.get_full_name|default:declaration.owner.username }}</p><h1 class="h1">BOE {{ declaration.declaration_no }}</h1><p class="muted">{{ declaration.current_state }}</p></div>
-    <a class="btn btn--secondary" href="{% url 'customs-desk-print' declaration.pk %}" target="_blank" rel="noopener">Print</a>
-  </header>
+
+  <div class="cdx-head">
+    <div class="stack" style="gap:6px">
+      <p class="eyebrow eyebrow--brand">{{ declaration.owner.get_full_name|default:declaration.owner.username }}</p>
+      <h1 class="h1">BOE {{ declaration.declaration_no }}{% if declaration.demonstration_session_id %} <span class="pill pill--brand">Demonstration</span>{% endif %}</h1>
+      <div class="cdx-head__meta small muted">
+        <span>Job No. {{ summary_header.job_no }}</span><span>Regime {{ summary_header.regime }}</span><span>CL. Plan {{ declaration.form_data.clearance_plan|default:"DPM" }}</span><span>Ver. {{ declaration.version }}</span>
+        <span class="pill pill--brand">{% if step %}Step {{ step.number }} of {{ step_total }} · {{ step.action|default:step.process }}{% else %}{{ declaration.current_state }}{% endif %}</span>
+      </div>
+    </div>
+    <div class="row row--wrap"><a class="btn btn--secondary" href="{% url 'customs-desk-print' declaration.pk %}" target="_blank" rel="noopener">Print</a></div>
+  </div>
   {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
 
-  {% if amendment %}
-  <section class="card stack" aria-labelledby="customs-amendment">
-    <div><p class="eyebrow">{{ amendment.submitted_at|date:"d/m/Y H:i:s" }} · Ver. {{ amendment.version }}</p><h2 class="h2" id="customs-amendment">Simple Amendment</h2></div>
-    <dl class="cd-dl small"><dt>Modification Request Remark</dt><dd>{{ amendment.remark|linebreaksbr }}</dd></dl>
-    <div class="table-wrap"><table class="table"><thead><tr><th>Item No.</th><th>Field</th><th>Before</th><th>After</th></tr></thead>
-      <tbody>{% for change in amendment_changes %}<tr><td>{{ change.item }}</td><td>{{ change.field }}</td><td>{{ change.before|default:"—" }}</td><td><strong>{{ change.after|default:"—" }}</strong></td></tr>{% empty %}<tr><td colspan="4" class="muted">No item was changed.</td></tr>{% endfor %}</tbody></table></div>
-    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-amendment' declaration.pk %}">{% csrf_token %}
-      <label class="stack" style="gap:4px"><span class="small">Remarks</span><textarea class="textarea" name="remarks" rows="3" maxlength="5000"></textarea></label>
-      <div class="btn-row"><button class="btn btn--primary" type="submit" name="decision" value="approve">Approve Simple Amendment</button><button class="btn btn--secondary" type="submit" name="decision" value="reject">Reject</button></div>
-    </form>
-  </section>
-  {% elif query_open %}
-  <section class="card stack"><p class="muted">A Correction Query was sent. The BOE waits for the student's Simple Amendment.</p></section>
-  {% endif %}
-
-  {% if step %}
-  <section class="card stack" aria-labelledby="customs-next">
-    <div><p class="eyebrow">Step {{ step.number }} of {{ step_total }}</p><h2 class="h2" id="customs-next">{{ step.action|default:step.process }}</h2><p class="muted">{{ step.work }}</p></div>
-    <form class="row row--wrap" style="gap:12px;align-items:flex-end" method="post" action="{% url 'customs-desk-step' declaration.pk %}">{% csrf_token %}
-      <input type="hidden" name="step" value="{{ step.number }}">
-      {% if risk_colours %}<label class="stack" style="gap:4px"><span class="small">Risk colour</span><select class="select" name="risk" required><option value="">Choose</option>{% for colour in risk_colours %}<option>{{ colour }}</option>{% endfor %}</select></label>{% endif %}
-      <button class="btn btn--primary" type="submit">Complete this step</button>
-    </form>
-    {% if can_pick %}<form method="post" action="{% url 'customs-desk-pick' declaration.pk %}">{% csrf_token %}<button class="btn btn--secondary" type="submit">Pick Verification Approval Supervisor</button><p class="small muted" style="margin-top:6px">The supervisor calls the work back to check it again.</p></form>{% endif %}
-  </section>
-  {% endif %}
-
-  {% if can_query %}
-  <section class="card stack" aria-labelledby="customs-query">
-    <h2 class="h2" id="customs-query">Correction Query</h2>
-    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-query' declaration.pk %}">{% csrf_token %}
-      <label class="stack" style="gap:4px"><span class="small">The correction the declarant must make</span><textarea class="textarea" name="remarks" rows="3" maxlength="5000" required></textarea></label>
-      <div><button class="btn btn--secondary" type="submit">Send Correction Query</button></div>
-    </form>
-  </section>
-  {% endif %}
-
-  {% if objection %}
-  <section class="card stack" aria-labelledby="customs-objection">
-    <div><p class="eyebrow">{{ objection.created_at|date:"d/m/Y H:i:s" }}</p><h2 class="h2" id="customs-objection">Objection to the assessment</h2></div>
-    <dl class="cd-dl small"><dt>Appeal</dt><dd>{{ objection.appealed|join:", " }}</dd><dt>Opinion</dt><dd>{{ objection.opinion|linebreaksbr }}</dd><dt>Attached File</dt><dd>{% for file in objection.files.all %}<a class="cd-card-link" href="{% url 'customs-desk-objection-file' declaration.pk file.pk %}">{{ file.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd></dl>
-    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-reply' declaration.pk %}">{% csrf_token %}
-      <input type="hidden" name="objection" value="{{ objection.pk }}">
-      <label class="stack" style="gap:4px"><span class="small">Reply</span><textarea class="textarea" name="reply" rows="4" maxlength="2000" required></textarea></label>
-      <div><button class="btn btn--primary" type="submit">Reply and issue the assessment again</button></div>
-    </form>
-  </section>
-  {% endif %}
-
-  {% if cancellation %}
-  <section class="card stack" aria-labelledby="customs-cancellation">
-    <div><p class="eyebrow">{{ cancellation.requested_at|date:"d/m/Y H:i:s" }}</p><h2 class="h2" id="customs-cancellation">Cancellation request</h2></div>
-    <dl class="cd-dl small"><dt>Cancellation Code</dt><dd>{{ cancellation.code }}{% for code, name in cancellation_codes.items %}{% if code == cancellation.code %}, {{ name }}{% endif %}{% endfor %}</dd><dt>Reason for Cancellation</dt><dd>{{ cancellation.reason|linebreaksbr }}</dd></dl>
-    <form class="stack" style="gap:12px" method="post" action="{% url 'customs-desk-cancellation' declaration.pk %}">{% csrf_token %}
-      <label class="stack" style="gap:4px"><span class="small">Remarks</span><textarea class="textarea" name="remarks" rows="3" maxlength="5000"></textarea></label>
-      <div class="btn-row"><button class="btn btn--primary" type="submit" name="decision" value="approve">Approve the cancellation</button><button class="btn btn--secondary" type="submit" name="decision" value="reject">Reject</button></div>
-    </form>
-  </section>
-  {% endif %}
-
-  <section class="card stack" aria-labelledby="customs-info">
-    <h2 class="h2" id="customs-info">Declaration Info.</h2>
-    <dl class="cd-dl small"><dt>Job No.</dt><dd>{{ summary_header.job_no }}</dd><dt>Regime</dt><dd>{{ summary_header.regime }}</dd><dt>UCR No.</dt><dd>{{ declaration.ucr.ucr_no }}</dd><dt>Importer</dt><dd>{{ importer|default:"—" }}</dd><dt>Payable Tax(GHS)</dt><dd>{{ figures.totals.payable }}</dd></dl>
+  <section class="cdx-stats" aria-label="Tax summary">
+    <div><span class="small muted">Declared Payable Tax (GHS)</span><strong>{{ declared_payable }}</strong></div>
+    <div><span class="small muted">Assessed Payable Tax (GHS)</span><strong>{{ figures.totals.payable }}</strong></div>
+    <div><span class="small muted">Difference (GHS)</span><strong{% if payable_difference != "0.00" %} class="c-warn"{% endif %}>{{ payable_difference }}</strong></div>
+    <div><span class="small muted">Items changed by Customs</span><strong>{{ changed_count }} of {{ valuation_rows|length }}</strong></div>
   </section>
 
-  <section class="card card--flush" aria-labelledby="customs-items">
-    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-items">Items ({{ items|length }})</h2></div>
-    <div class="table-wrap"><table class="table">
-      <thead><tr><th scope="col">Item No.</th><th scope="col">Description</th><th scope="col">HS Code</th><th scope="col">Duty rate(%)</th><th scope="col">FOB(GHS)</th><th scope="col">Customs Value(GHS)</th><th scope="col">Payable Tax(GHS)</th></tr></thead>
-      <tbody>{% for item in items %}<tr><td>{{ item.item_no }}</td><td>{{ item.description|default:"—" }}</td><td><strong>{{ item.hs_code|default:"—" }}</strong>{% if item.tariff %}<br><span class="small c-subtle">{{ item.tariff }}</span>{% endif %}</td><td>{{ item.duty_rate }}</td><td>{{ item.fob_ncy }}</td><td>{{ item.customs_value_ncy }}</td><td>{{ item.payable }}</td></tr>{% empty %}<tr><td colspan="7" class="muted">No items.</td></tr>{% endfor %}</tbody>
-    </table></div>
-  </section>
+  <div class="cdx-layout">
+    <section class="card card--flush" aria-label="Declaration">
+      <div class="tabs" role="tablist" aria-label="BOE">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="t-cv" id="tab-cv" type="button">Classification &amp; Valuation</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="t-decl" id="tab-decl" type="button">Declaration</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="t-docs" id="tab-docs" type="button">Documents ({{ documents|length }})</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="t-hist" id="tab-hist" type="button">Processing History</button>
+      </div>
 
-  <section class="card card--flush" aria-labelledby="customs-docs">
-    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-docs">Attached documents</h2></div>
-    <div class="table-wrap"><table class="table">
-      <thead><tr><th scope="col">Document</th><th scope="col">Reference No.</th><th scope="col">File</th></tr></thead>
-      <tbody>{% for document in documents %}<tr><td>{{ document.name }}</td><td>{{ document.reference|default:"—" }}</td><td>{% for file in document.files %}<a class="cd-card-link" href="{% url 'customs-desk-document' declaration.pk file.pk %}">{{ file.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td></tr>{% empty %}<tr><td colspan="3" class="muted">No documents attached.</td></tr>{% endfor %}</tbody>
-    </table></div>
-  </section>
+      <div id="t-cv" role="tabpanel" aria-labelledby="tab-cv" style="padding:16px">
+        <p class="small muted" style="margin-bottom:14px">Declared is what the student sent. Change the Assessed side to classify or value an item; a changed value sets the Valuation Method to 6. Open from Accepted until Assessment.</p>
+        {% if valuation_rows %}
+        <div class="cdx-list-tools">
+          <label class="sr-only" for="it-q">Find an item</label>
+          <input class="input" id="it-q" type="search" placeholder="Item No., description or HS code">
+          <label class="sr-only" for="it-f">Show</label>
+          <select class="select" id="it-f"><option value="all">All items</option><option value="changed">Changed by Customs</option><option value="same">As declared</option><option value="vehicle">Vehicles</option></select>
+        </div>
+        <div class="table-wrap cdx-list"><table class="table">
+          <thead><tr><th scope="col">Item No.</th><th scope="col">Description</th><th scope="col">HS Code</th><th scope="col" class="cdx-num">CIF (GHS)</th><th scope="col" class="cdx-num">Payable Tax (GHS)</th><th scope="col">Status</th></tr></thead>
+          <tbody id="it-rows">{% for row in valuation_rows %}
+            <tr data-index="{{ row.index }}" data-search="{{ row.item_no }} {{ row.description|lower }} {{ row.declared.hs_code }} {{ row.assessed.hs_code }}" data-changed="{{ row.changed|yesno:'1,' }}" data-vehicle="{{ row.is_vehicle|yesno:'1,' }}" aria-selected="{% if row.index == open_item %}true{% else %}false{% endif %}" tabindex="0">
+              <td><strong>{{ row.item_no }}</strong></td><td>{{ row.description|default:"—" }}</td>
+              <td>{% if row.assessed.hs_code != row.declared.hs_code %}{{ row.declared.hs_code }} <span class="muted">→</span> <strong>{{ row.assessed.hs_code }}</strong>{% else %}{{ row.declared.hs_code|default:"—" }}{% endif %}</td>
+              <td class="cdx-num">{% if row.assessed.cif_ncy != row.declared.cif_ncy %}<span class="muted">{{ row.declared.cif_ncy }}</span><br><strong>{{ row.assessed.cif_ncy }}</strong>{% else %}{{ row.declared.cif_ncy }}{% endif %}</td>
+              <td class="cdx-num">{{ row.assessed_tax }}</td>
+              <td>{% if row.changed %}<span class="pill pill--warn">Changed</span>{% else %}<span class="pill pill--neutral">As declared</span>{% endif %}{% if row.is_vehicle %} <span class="pill pill--brand">Vehicle</span>{% endif %}</td>
+            </tr>{% endfor %}
+            <tr id="it-none" hidden><td colspan="6" class="muted">No item matches.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="cdx-pager small">
+          <span id="it-total"></span>
+          <span class="row" style="gap:6px"><button class="btn btn--secondary btn--sm" id="it-prev-page" type="button">‹ Previous</button><span id="it-page"></span><button class="btn btn--secondary btn--sm" id="it-next-page" type="button">Next ›</button></span>
+          <label class="row" style="gap:6px">Rows <select class="select" id="it-size" style="width:auto"><option>10</option><option>20</option><option>50</option></select></label>
+        </div>
 
-  <section class="card card--flush" aria-labelledby="customs-history">
-    <div style="padding:16px 20px;border-bottom:1px solid var(--line)"><h2 class="h2" id="customs-history">Processing History</h2></div>
-    <div class="table-wrap"><table class="table">
-      <thead><tr><th scope="col">No.</th><th scope="col">Date/Time</th><th scope="col">Process</th><th scope="col">Action</th><th scope="col">Remarks</th><th scope="col">Recorded by</th></tr></thead>
-      <tbody>{% for row in history %}<tr><td>{{ row.number }}</td><td>{{ row.at|date:"d/m/Y H:i:s" }}</td><td>{{ row.process }}</td><td>{{ row.action }}</td><td>{{ row.remarks }}</td><td>{% if row.by %}{{ row.by.get_full_name|default:row.by.username }}{% else %}System{% endif %}</td></tr>{% endfor %}</tbody>
-    </table></div>
-  </section>
+        <div class="cdx-editor" id="customs-item">
+          {% for row in valuation_rows %}
+          <form class="cdx-item" data-editor="{{ row.index }}" method="post" action="{% url 'customs-desk-valuation' declaration.pk %}"{% if row.index != open_item %} hidden{% endif %}>{% csrf_token %}
+            <input type="hidden" name="index" value="{{ row.index }}">
+            <div class="row row--between row--wrap" style="gap:8px;padding:10px 16px;border-bottom:1px solid var(--line-soft)">
+              <strong class="small">Item {{ row.item_no }} of {{ valuation_rows|length }}</strong>
+              <span class="row" style="gap:6px"><button class="btn btn--secondary btn--sm" type="button" data-go="{{ forloop.counter0|add:-1 }}"{% if forloop.first %} disabled{% endif %}>‹ Previous item</button><button class="btn btn--secondary btn--sm" type="button" data-go="{{ forloop.counter }}"{% if forloop.last %} disabled{% endif %}>Next item ›</button></span>
+            </div>
+            <div class="cdx-item__head">
+              <div><strong>Item {{ row.item_no }}</strong> · {{ row.description|default:"—" }} <span class="cdx-sub">{% if row.quantity %}· {{ row.quantity }} {% endif %}{% if row.origin %}· Origin {{ row.origin }}{% endif %}</span></div>
+              {% if row.changed %}<span class="pill pill--warn">Changed by Customs</span>{% else %}<span class="pill pill--neutral">As declared</span>{% endif %}
+            </div>
+            <div class="cdx-compare">
+              <div class="cdx-side">
+                <h3>Declared</h3>
+                <div class="cdx-grid">
+                  <div class="field field--wide"><span class="label">HS Code</span><div class="cdx-ro">{{ row.declared.hs_code|default:"—" }}</div><span class="cdx-sub">{{ row.declared.hs_name|truncatechars:70 }}{% if row.declared_duty %} · Duty {{ row.declared_duty }}%{% endif %}</span></div>
+                  <div class="field field--wide"><span class="label">Valuation Method</span><div class="cdx-ro">{{ row.declared.valuation|default:"—" }}</div></div>
+                  <div class="field"><span class="label">FOB ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.declared.fob }}</div></div>
+                  <div class="field"><span class="label">Freight ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.declared.freight }}</div></div>
+                  <div class="field"><span class="label">Insurance ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.declared.insurance }}</div></div>
+                  <div class="field"><span class="label">Other Costs ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.declared.other_costs }}</div></div>
+                  <div class="field field--wide"><span class="label">CIF</span><div class="cdx-ro cdx-num">{{ row.declared.customs_value }} {{ invoice_currency }} · {{ row.declared.cif_ncy }} GHS</div></div>
+                  {% if row.is_vehicle %}<div class="field field--wide cdx-vehicle"><span class="label">HDV · Vehicle Discount · Depreciated</span><div class="cdx-ro cdx-num">—</div></div>{% endif %}
+                </div>
+              </div>
+              <div class="cdx-side">
+                <h3>Assessed</h3>
+                <div class="cdx-grid">
+                  {% if can_value %}
+                  <div class="field field--wide"><label class="label" for="officer-hs-{{ row.index }}">HS Code</label><input class="input{% if row.assessed.hs_code != row.declared.hs_code %} is-changed{% endif %}" id="officer-hs-{{ row.index }}" name="hs_code" value="{{ row.assessed.hs_code }}" data-lookup="hs" data-name-field="officer-hs-name-{{ row.index }}" autocomplete="off"><input class="input" id="officer-hs-name-{{ row.index }}" value="{{ row.assessed.hs_name }}" readonly aria-label="HS description"><span class="cdx-sub">{% if row.assessed_duty %}Duty {{ row.assessed_duty }}%{% endif %}</span></div>
+                  <div class="field field--wide"><span class="label">Valuation Method</span><div class="cdx-ro{% if row.assessed.valuation != row.declared.valuation %} is-changed{% endif %}">{{ row.assessed.valuation|default:"—" }}</div></div>
+                  <div class="field"><label class="label" for="fob-{{ row.index }}">FOB ({{ invoice_currency }})</label><input class="input cdx-num{% if row.assessed.fob != row.declared.fob %} is-changed{% endif %}" id="fob-{{ row.index }}" name="fob" value="{{ row.assessed.fob }}" inputmode="decimal" data-cif-part></div>
+                  <div class="field"><label class="label" for="fr-{{ row.index }}">Freight ({{ invoice_currency }})</label><input class="input cdx-num{% if row.assessed.freight != row.declared.freight %} is-changed{% endif %}" id="fr-{{ row.index }}" name="freight" value="{{ row.assessed.freight }}" inputmode="decimal" data-cif-part></div>
+                  <div class="field"><label class="label" for="in-{{ row.index }}">Insurance ({{ invoice_currency }})</label><input class="input cdx-num{% if row.assessed.insurance != row.declared.insurance %} is-changed{% endif %}" id="in-{{ row.index }}" name="insurance" value="{{ row.assessed.insurance }}" inputmode="decimal" data-cif-part></div>
+                  <div class="field"><label class="label" for="oc-{{ row.index }}">Other Costs ({{ invoice_currency }})</label><input class="input cdx-num{% if row.assessed.other_costs != row.declared.other_costs %} is-changed{% endif %}" id="oc-{{ row.index }}" name="other_costs" value="{{ row.assessed.other_costs }}" inputmode="decimal" data-cif-part></div>
+                  <div class="field field--wide"><span class="label">CIF</span><div class="cdx-ro cdx-num"><span data-cif>{{ row.assessed.customs_value }}</span>&nbsp;{{ invoice_currency }} · {{ row.assessed.cif_ncy }} GHS</div></div>
+                  {% if row.is_vehicle %}
+                  <div class="field cdx-vehicle"><label class="label" for="hdv-{{ row.index }}">HDV ({{ invoice_currency }})</label><input class="input cdx-num" id="hdv-{{ row.index }}" name="hdv" value="{{ row.vehicle.hdv }}" inputmode="decimal" placeholder="0.00"></div>
+                  <div class="field cdx-vehicle"><label class="label" for="disc-{{ row.index }}">Vehicle Discount (%)</label><input class="input cdx-num" id="disc-{{ row.index }}" name="vehicle_discount" value="{{ row.vehicle.vehicle_discount }}" inputmode="decimal" placeholder="0"></div>
+                  <div class="field field--wide"><label class="label" for="dep-{{ row.index }}">Depreciated (% of HDV)</label><input class="input cdx-num" id="dep-{{ row.index }}" name="depreciation" value="{{ row.vehicle.depreciation }}" inputmode="decimal" placeholder="0"><span class="cdx-sub">Shown on the student's Assessment tab. The calculation from HDV comes later.</span></div>
+                  {% endif %}
+                  {% else %}
+                  <div class="field field--wide"><span class="label">HS Code</span><div class="cdx-ro{% if row.assessed.hs_code != row.declared.hs_code %} is-changed{% endif %}">{{ row.assessed.hs_code|default:"—" }}</div><span class="cdx-sub">{{ row.assessed.hs_name|truncatechars:70 }}{% if row.assessed_duty %} · Duty {{ row.assessed_duty }}%{% endif %}</span></div>
+                  <div class="field field--wide"><span class="label">Valuation Method</span><div class="cdx-ro">{{ row.assessed.valuation|default:"—" }}</div></div>
+                  <div class="field"><span class="label">FOB ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.assessed.fob }}</div></div>
+                  <div class="field"><span class="label">Freight ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.assessed.freight }}</div></div>
+                  <div class="field"><span class="label">Insurance ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.assessed.insurance }}</div></div>
+                  <div class="field"><span class="label">Other Costs ({{ invoice_currency }})</span><div class="cdx-ro cdx-num">{{ row.assessed.other_costs }}</div></div>
+                  <div class="field field--wide"><span class="label">CIF</span><div class="cdx-ro cdx-num">{{ row.assessed.customs_value }} {{ invoice_currency }} · {{ row.assessed.cif_ncy }} GHS</div></div>
+                  {% if row.is_vehicle %}<div class="field field--wide cdx-vehicle"><span class="label">HDV · Vehicle Discount · Depreciated</span><div class="cdx-ro cdx-num">{{ row.vehicle.hdv|default:"0.00" }} · {{ row.vehicle.vehicle_discount|default:"0" }}% · {{ row.vehicle.depreciation|default:"0" }}%</div></div>{% endif %}
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+            <div class="cdx-item__foot">
+              <span class="small">Payable Tax: {% if row.assessed_tax != row.declared_tax %}<span class="muted">declared {{ row.declared_tax }} →</span> <strong>assessed {{ row.assessed_tax }} GHS</strong>{% else %}<strong>{{ row.assessed_tax }} GHS</strong>{% endif %}</span>
+              {% if can_value %}<div class="row row--wrap">{% if row.changed %}<button class="btn btn--secondary" type="submit" name="action" value="reset">Use the declared figures</button>{% endif %}<button class="btn btn--secondary" type="submit">Save</button>{% if not forloop.last %}<button class="btn btn--primary" type="submit" name="next" value="1">Save and next item</button>{% endif %}</div>{% endif %}
+            </div>
+          </form>
+          {% endfor %}
+        </div>
+        {% else %}<p class="muted">This declaration has no items.</p>{% endif %}
+      </div>
+
+      <div id="t-decl" role="tabpanel" aria-labelledby="tab-decl" style="padding:16px" hidden>
+        <dl class="cd-dl small"><dt>Job No.</dt><dd>{{ summary_header.job_no }}</dd><dt>Regime</dt><dd>{{ summary_header.regime }}</dd><dt>UCR No.</dt><dd>{{ declaration.ucr.ucr_no }}</dd><dt>Importer</dt><dd>{{ importer|default:"—" }}</dd><dt>BL/AWB No.</dt><dd>{{ summary_header.bl_awb_no|default:"—" }}</dd><dt>Manifest No.</dt><dd>{{ summary_header.manifest_no|default:"—" }}</dd><dt>Payable Tax(GHS)</dt><dd>{{ figures.totals.payable }}</dd></dl>
+        <div class="table-wrap" style="margin-top:14px"><table class="table">
+          <thead><tr><th scope="col">Item No.</th><th scope="col">Description</th><th scope="col">HS Code</th><th scope="col">Duty rate(%)</th><th scope="col">FOB(GHS)</th><th scope="col">Customs Value(GHS)</th><th scope="col">Payable Tax(GHS)</th></tr></thead>
+          <tbody>{% for item in items %}<tr><td>{{ item.item_no }}</td><td>{{ item.description|default:"—" }}</td><td><strong>{{ item.hs_code|default:"—" }}</strong>{% if item.tariff %}<br><span class="small c-subtle">{{ item.tariff }}</span>{% endif %}</td><td>{{ item.duty_rate }}</td><td>{{ item.fob_ncy }}</td><td>{{ item.customs_value_ncy }}</td><td>{{ item.payable }}</td></tr>{% empty %}<tr><td colspan="7" class="muted">No items.</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+
+      <div id="t-docs" role="tabpanel" aria-labelledby="tab-docs" style="padding:16px" hidden>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">Document</th><th scope="col">Reference No.</th><th scope="col">File</th></tr></thead>
+          <tbody>{% for document in documents %}<tr><td>{{ document.name }}</td><td>{{ document.reference|default:"—" }}</td><td>{% for file in document.files %}<a class="cd-card-link" href="{% url 'customs-desk-document' declaration.pk file.pk %}">{{ file.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td></tr>{% empty %}<tr><td colspan="3" class="muted">No documents attached.</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+
+      <div id="t-hist" role="tabpanel" aria-labelledby="tab-hist" style="padding:16px" hidden>
+        <div class="table-wrap"><table class="table">
+          <thead><tr><th scope="col">No.</th><th scope="col">Date/Time</th><th scope="col">Process</th><th scope="col">Action</th><th scope="col">Remarks</th><th scope="col">Recorded by</th></tr></thead>
+          <tbody>{% for row in history %}<tr><td>{{ row.number }}</td><td>{{ row.at|date:"d/m/Y H:i:s" }}</td><td>{{ row.process }}</td><td>{{ row.action }}</td><td>{{ row.remarks }}</td><td>{% if row.by %}{{ row.by.get_full_name|default:row.by.username }}{% else %}System{% endif %}</td></tr>{% endfor %}</tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <aside class="cdx-aside" aria-label="Process">
+      {% if amendment %}
+      <section class="card cdx-request stack" style="gap:10px" aria-labelledby="customs-amendment">
+        <div class="row row--between"><h2 class="h2" id="customs-amendment" style="font-size:var(--fs-16)">Simple Amendment</h2><span class="pill pill--warn">Waiting</span></div>
+        <p class="small muted">Ver. {{ amendment.version }} · {{ amendment.submitted_at|date:"d/m/Y H:i:s" }}</p>
+        <dl class="cd-dl small"><dt>Modification Request Remark</dt><dd>{{ amendment.remark|linebreaksbr }}</dd></dl>
+        <details><summary class="small" style="cursor:pointer;font-weight:600">See what changed ({{ amendment_changes|length }})</summary>
+          <div class="table-wrap" style="margin-top:8px"><table class="table"><thead><tr><th>Item No.</th><th>Field</th><th>Before</th><th>After</th></tr></thead>
+            <tbody>{% for change in amendment_changes %}<tr><td>{{ change.item }}</td><td>{{ change.field }}</td><td>{{ change.before|default:"—" }}</td><td><strong>{{ change.after|default:"—" }}</strong></td></tr>{% empty %}<tr><td colspan="4" class="muted">No item was changed.</td></tr>{% endfor %}</tbody></table></div>
+        </details>
+        <form class="stack" style="gap:10px" method="post" action="{% url 'customs-desk-amendment' declaration.pk %}">{% csrf_token %}
+          <textarea class="textarea" name="remarks" rows="2" maxlength="5000" placeholder="Remarks" aria-label="Remarks"></textarea>
+          <div class="row"><button class="btn btn--primary" type="submit" name="decision" value="approve">Approve Simple Amendment</button><button class="btn btn--secondary" type="submit" name="decision" value="reject">Reject</button></div>
+        </form>
+      </section>
+      {% endif %}
+
+      {% if cancellation %}
+      <section class="card cdx-request stack" style="gap:10px" aria-labelledby="customs-cancellation">
+        <div class="row row--between"><h2 class="h2" id="customs-cancellation" style="font-size:var(--fs-16)">Cancellation request</h2><span class="pill pill--warn">Waiting</span></div>
+        <p class="small muted">{{ cancellation.requested_at|date:"d/m/Y H:i:s" }}</p>
+        <dl class="cd-dl small"><dt>Cancellation Code</dt><dd>{{ cancellation.code }}{% for code, name in cancellation_codes.items %}{% if code == cancellation.code %}, {{ name }}{% endif %}{% endfor %}</dd><dt>Reason for Cancellation</dt><dd>{{ cancellation.reason|linebreaksbr }}</dd></dl>
+        <form class="stack" style="gap:10px" method="post" action="{% url 'customs-desk-cancellation' declaration.pk %}">{% csrf_token %}
+          <textarea class="textarea" name="remarks" rows="2" maxlength="5000" placeholder="Remarks" aria-label="Remarks"></textarea>
+          <div class="row"><button class="btn btn--primary" type="submit" name="decision" value="approve">Approve the cancellation</button><button class="btn btn--secondary" type="submit" name="decision" value="reject">Reject</button></div>
+        </form>
+      </section>
+      {% endif %}
+
+      {% if objection %}
+      <section class="card cdx-request stack" style="gap:10px" aria-labelledby="customs-objection">
+        <div class="row row--between"><h2 class="h2" id="customs-objection" style="font-size:var(--fs-16)">Objection to the assessment</h2><span class="pill pill--warn">Waiting</span></div>
+        <p class="small muted">{{ objection.created_at|date:"d/m/Y H:i:s" }}</p>
+        <dl class="cd-dl small"><dt>Appeal</dt><dd>{{ objection.appealed|join:", " }}</dd><dt>Opinion</dt><dd>{{ objection.opinion|linebreaksbr }}</dd><dt>Attached File</dt><dd>{% for file in objection.files.all %}<a class="cd-card-link" href="{% url 'customs-desk-objection-file' declaration.pk file.pk %}">{{ file.original_name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</dd></dl>
+        <form class="stack" style="gap:10px" method="post" action="{% url 'customs-desk-reply' declaration.pk %}">{% csrf_token %}
+          <input type="hidden" name="objection" value="{{ objection.pk }}">
+          <textarea class="textarea" name="reply" rows="3" maxlength="2000" required placeholder="Reply" aria-label="Reply"></textarea>
+          <button class="btn btn--primary" type="submit">Reply and issue the assessment again</button>
+        </form>
+      </section>
+      {% endif %}
+
+      <section class="card stack" style="gap:12px" aria-labelledby="customs-process">
+        <h2 class="h2" id="customs-process" style="font-size:var(--fs-16)">Process</h2>
+        <ol class="cdx-steps">{% for s in steps %}
+          <li class="cdx-step{% if s.done %} is-done{% elif s.now %} is-now{% endif %}"><span class="cdx-step__dot">{% if s.done %}✓{% else %}{{ s.number }}{% endif %}</span><span class="cdx-step__text"><strong>{{ s.label }}</strong>{% if s.now %}<span class="muted">Now</span>{% elif s.automatic and not s.done %}<span class="muted">Automatic</span>{% endif %}</span></li>{% endfor %}
+        </ol>
+        {% if step %}
+        <form class="cdx-now" method="post" action="{% url 'customs-desk-step' declaration.pk %}">{% csrf_token %}
+          <input type="hidden" name="step" value="{{ step.number }}">
+          <strong class="small">{{ step.action|default:step.process }}</strong>
+          <span class="small muted">{{ step.work }}</span>
+          {% if risk_colours %}<label class="stack" style="gap:4px"><span class="small">Risk colour</span><select class="select" name="risk" required><option value="">Choose</option>{% for colour in risk_colours %}<option>{{ colour }}</option>{% endfor %}</select></label>{% endif %}
+          <button class="btn btn--primary btn--block" type="submit">Complete this step</button>
+        </form>
+        {% elif query_open %}
+        <p class="small muted">A Correction Query was sent. The BOE waits for the student's Simple Amendment.</p>
+        {% endif %}
+        {% if can_pick %}<form method="post" action="{% url 'customs-desk-pick' declaration.pk %}">{% csrf_token %}<button class="btn btn--secondary btn--block" type="submit">Pick Verification Approval Supervisor</button><p class="small muted" style="margin-top:6px">The supervisor calls the work back to check it again.</p></form>{% endif %}
+        {% if can_query %}
+        <details>
+          <summary class="small" style="cursor:pointer;font-weight:600">Send a Correction Query</summary>
+          <form class="stack" style="gap:8px;margin-top:8px" method="post" action="{% url 'customs-desk-query' declaration.pk %}">{% csrf_token %}
+            <textarea class="textarea" name="remarks" rows="3" maxlength="5000" required placeholder="The correction the declarant must make" aria-label="The correction the declarant must make"></textarea>
+            <button class="btn btn--secondary" type="submit">Send Correction Query</button>
+          </form>
+        </details>
+        {% endif %}
+      </section>
+    </aside>
+  </div>
 </main>
 </div>
+{% if can_value %}{% include "instructor_portal/_cargo_lookup.html" %}<script>window.boeHsSearchUrl = "{% url 'application-hs-code-search' %}";</script>{% endif %}
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  // Tabs.
+  document.querySelectorAll('.cdx [role="tab"]').forEach((tab) => tab.addEventListener("click", () => {
+    document.querySelectorAll('.cdx [role="tab"]').forEach((other) => {
+      other.setAttribute("aria-selected", String(other === tab));
+      $(other.getAttribute("aria-controls")).hidden = other !== tab;
+    });
+  }));
+  const rows = [...document.querySelectorAll("#it-rows tr[data-index]")];
+  if (!rows.length) return;
+  let page = 0;
+  const shown = () => {
+    const query = $("it-q").value.trim().toLowerCase(), filter = $("it-f").value;
+    return rows.filter((row) => (!query || row.dataset.search.includes(query))
+      && (filter === "all" || (filter === "changed" && row.dataset.changed) || (filter === "same" && !row.dataset.changed) || (filter === "vehicle" && row.dataset.vehicle)));
+  };
+  function draw() {
+    const list = shown(), size = Number($("it-size").value), pages = Math.max(1, Math.ceil(list.length / size));
+    page = Math.max(0, Math.min(page, pages - 1));
+    rows.forEach((row) => { row.hidden = true; });
+    list.slice(page * size, page * size + size).forEach((row) => { row.hidden = false; });
+    $("it-none").hidden = list.length > 0;
+    $("it-total").textContent = `Total: ${list.length}`;
+    $("it-page").textContent = `Page ${page + 1} / ${pages}`;
+    $("it-prev-page").disabled = page === 0;
+    $("it-next-page").disabled = page >= pages - 1;
+  }
+  // Open one item's card, bring it into view and put the cursor in its first box.
+  function open(index, focus) {
+    const card = document.querySelector(`[data-editor="${index}"]`);
+    if (!card) return;
+    document.querySelectorAll("[data-editor]").forEach((other) => { other.hidden = other !== card; });
+    rows.forEach((row) => row.setAttribute("aria-selected", String(row.dataset.index === String(index))));
+    const position = shown().findIndex((row) => row.dataset.index === String(index));
+    if (position >= 0) page = Math.floor(position / Number($("it-size").value));
+    draw();
+    if (focus) {
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      card.querySelector("input:not([type=hidden]):not([readonly])")?.focus({ preventScroll: true });
+    }
+  }
+  $("it-rows").addEventListener("click", (event) => { const row = event.target.closest("tr[data-index]"); if (row) open(row.dataset.index, true); });
+  $("it-rows").addEventListener("keydown", (event) => { const row = event.target.closest("tr[data-index]"); if (row && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); open(row.dataset.index, true); } });
+  ["it-q"].forEach((id) => $(id).addEventListener("input", () => { page = 0; draw(); }));
+  ["it-f", "it-size"].forEach((id) => $(id).addEventListener("change", () => { page = 0; draw(); }));
+  $("it-prev-page").addEventListener("click", () => { page -= 1; draw(); });
+  $("it-next-page").addEventListener("click", () => { page += 1; draw(); });
+  document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => open(rows[Number(button.dataset.go)]?.dataset.index, true)));
+  // CIF follows the four values as they are typed.
+  document.querySelectorAll("[data-editor]").forEach((card) => {
+    const parts = [...card.querySelectorAll("[data-cif-part]")], cif = card.querySelector("[data-cif]");
+    parts.forEach((input) => input.addEventListener("input", () => {
+      const total = parts.reduce((sum, part) => sum + (Number(part.value.replace(/,/g, "")) || 0), 0);
+      if (cif) cif.textContent = total.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }));
+  });
+  const opened = document.querySelector("[data-editor]:not([hidden])")?.dataset.editor;
+  open(opened, location.hash === "#customs-item");
+})();
+</script>
 {% endblock %}
