@@ -1186,3 +1186,94 @@ def test_steps_on_a_newer_screen_are_filed_under_it(db):
     assert kinds(proposals) == [("open", CREATE), ("open", "single-window-create-opt-in-out"),
                                 ("choose", "single-window-create-opt-in-out")]
     assert proposals[1]["title"] == "Open Create an Opt In/Out request"
+
+
+# --- 2026-12-22: tabs passed through, repeated picks, option buttons, a second item ----
+
+BOE = "boe-declaration"
+MDA = "mda-consignment-application"
+
+
+def _tab(label):
+    return clicked(label, f"sem:button:{label}")
+
+
+def _picked(value, control_id="#boe-code-dialog row"):
+    return {"action": "pick", "control_kind": "row", "control_id": control_id, "label": "Company", "selection": f"1 · {value}"}
+
+
+def _steps(world, *events, route):
+    drive(world, route_name=CREATE)
+    drive(world, route_name=route)
+    act(world, *events, route=route)
+    stop(world)
+    return [step for step in conversion.proposals_for(world["session"]) if step["screen"] == route and step["action"] != "open"]
+
+
+@pytest.mark.django_db
+@enabled
+def test_tabs_passed_through_are_left_out_and_tabs_used_or_read_are_kept(db):
+    steps = _steps(recording("tabs"),
+                   _tab("BL/AWB"), typed("Vessel", "MV Sample", "#bl-vessel", section="BL/AWB Details"),
+                   _tab("Invoice"), _tab("BL/AWB"), typed("Vessel", "MV Star", "#bl-vessel", section="BL/AWB Details"),
+                   _tab("Invoice"), _tab("Documents"), _tab("Tax"), clicked("Compute Tax", "#tax-compute"),
+                   _tab("Summary"), _tab("Bill of Tax"), _tab("Customs Response"), route=BOE)
+
+    assert [step["title"] for step in steps] == [
+        "Click BL/AWB", "Type Vessel", "Click Tax", "Click Compute Tax", "Click Bill of Tax", "Click Customs Response"]
+    assert steps[1]["value"] == "MV Star"
+
+
+@pytest.mark.django_db
+@enabled
+def test_picking_again_for_the_same_field_keeps_one_step_with_the_last_choice(db):
+    finder = clicked("Search location of goods", "#bl-location-search")
+    steps = _steps(recording("repick"),
+                   _tab("BL/AWB"), finder, _picked("WAAA · First Shed"),
+                   typed("Location code", "WAAA", "#bl-location", section="BL/AWB Details", source="lookup"),
+                   typed("Marks", "M1", "#bl-marks", section="BL/AWB Details"),
+                   _tab("Invoice"), _tab("BL/AWB"),
+                   typed("Location code", "WXXX", "#bl-location", section="BL/AWB Details"),
+                   finder, _picked("WBBB · Second Shed"),
+                   typed("Location code", "WBBB", "#bl-location", section="BL/AWB Details", source="lookup"),
+                   clicked("Save", "#save-bl-draft"), route=BOE)
+
+    assert [step["title"] for step in steps] == [
+        "Click BL/AWB", "Click Search location of goods", "Pick WBBB · Second Shed", "Type Marks", "Click Save"]
+    assert "Location code fills in: WBBB." in steps[2]["outcome"] and "WAAA" not in steps[2]["outcome"]
+
+
+@pytest.mark.django_db
+@enabled
+def test_two_searches_for_two_fields_stay_two_picks(db):
+    steps = _steps(recording("twopicks"),
+                   clicked("Search location of goods", "#one"), _picked("WAAA · First"),
+                   clicked("Search customs area", "#two"), _picked("WBBB · Second"), route=BOE)
+    assert [step["value"] for step in steps if step["action"] == "pick"] == ["WAAA · First", "WBBB · Second"]
+
+
+@pytest.mark.django_db
+@enabled
+def test_a_second_item_in_the_same_form_keeps_its_own_steps(db):
+    add = clicked("Add Item", "#app-item-add")
+
+    def item(hs):
+        return typed("HS *", hs, "sem:input:Item › HS *", section="Item")
+
+    steps = _steps(recording("two-items"),
+                   _tab("Item"), add, item("3924"), item("3924100000"), clicked("▣ Save Item", "#app-item-save"),
+                   add, item("7318150000"), clicked("▣ Save Item", "#app-item-save"), route=MDA)
+    assert [step["value"] for step in steps if step["action"] == "type"] == ["3924100000", "7318150000"]
+
+
+@pytest.mark.django_db
+@enabled
+def test_an_option_button_is_named_by_the_option_chosen_last(db):
+    def option(label, value):
+        return {"action": "toggle", "control_kind": "radio", "control_id": "[name=approval-term]",
+                "label": label, "selection": value, "section": "Approval Term"}
+
+    [step] = _steps(recording("radio"), option("New Master Request", "master"),
+                    option("New Consignment Request", "consignment"), route=PREPARATION)
+    assert (step["title"], step["value"]) == ("Choose New Consignment Request", "consignment")
+    assert step["instruction"] == "In Approval Term, choose New Consignment Request."

@@ -20,6 +20,9 @@ urlpatterns = [
     path("cargo/reference/<slug:page_key>/", views.cargo_reference_page, name="cargo-reference-page"),
     path("clearance/", views.clearance_workspace, name="clearance-workspace"),
     path("clearance/cpcs/", views.clearance_cpc_search, name="clearance-cpc-search"),
+    # Named so a guide step can be on it (2026-12-22); the address is the reference page's own.
+    path("clearance/reference/search-cancellation-request/", views.clearance_reference_page,
+         {"page_key": "search-cancellation-request"}, name="search-cancellation-request"),
     path("clearance/reference/<slug:page_key>/", views.clearance_reference_page, name="clearance-reference-page"),
     path("clearance/boe/idf-lookup/", views.boe_idf_lookup, name="boe-idf-lookup"),
     path("clearance/boe/bl-lookup/", views.boe_bl_lookup, name="boe-bl-lookup"),

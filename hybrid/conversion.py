@@ -65,6 +65,20 @@ _RECORD_EVENTS = ("record_created", "record_updated")
 _CLICK_KINDS = ("button", "link")
 _ATTACHED_FILE = re.compile(r"\battach(ed)? file\b", re.IGNORECASE)
 _FIELD_ACTIONS = ("type", "choose", "tick", "attach")
+#: A button that starts another row or item, and one that opens a search popup.
+_ADDS = re.compile(r"\W*add\b", re.IGNORECASE)
+_OPENS_SEARCH = re.compile(r"(search|click to select)\b", re.IGNORECASE)
+
+#: The tabs of the tabbed forms (2026-12-22). A tab only passed through is no step.
+_APPLICATION_TABS = frozenset({"General", "Transport", "Invoice", "Item", "Approval", "Confirmation"})
+_BOE_TABS = frozenset({"General", "BL/AWB", "Invoice", "Documents", "Item", "Summary", "Tax",
+                       "Customs Response", "Assessment", "Bill of Tax"})
+_TABS = {
+    "consignment-application-create": _APPLICATION_TABS, "mda-consignment-application": _APPLICATION_TABS,
+    "boe-declaration": _BOE_TABS, "boe-amendment": _BOE_TABS,
+}
+#: Tabs opened to be read: looking at one is the step.
+_READING_TABS = frozenset({"Customs Response", "Assessment", "Bill of Tax"})
 
 
 def _screen_label(route):
@@ -114,6 +128,13 @@ def _issued_numbers(session):
     return numbers
 
 
+#: What a declarant does to a submitted BOE without changing its status (2026-12-22).
+UNCHECKED_BOE_ACTIONS = frozenset({
+    "boe.objected", "boe.cancellation_requested",
+    "boe.amendment_started", "boe.amendment_saved", "boe.amendment_submitted", "boe.amendment_deleted",
+})
+
+
 def _record_condition(session, event):
     """The saved-record check a recorded save or submit grounds."""
     kind = event.record_kind
@@ -131,6 +152,11 @@ def _record_condition(session, event):
         # An Opt In/Out request is SU once submitted and AP once its bill is
         # paid (recorded as "updated"); it has no draft.
         required = "SU" if submitted else "AP"
+    elif event.action_code == "boe.accepted":
+        required = "accepted"
+    elif event.action_code in UNCHECKED_BOE_ACTIONS:
+        # The BOE's own status does not change, so there is no saved status to check.
+        return None
     else:
         required = "submitted" if submitted else "draft"
     return {"kind": "saved_record", "record_kind": kind, "required_status": required, "expected_fields": {}}
@@ -161,6 +187,8 @@ class _Step:
         self.notes = []            # other notes, such as a popup opening
         self.fills = {}            # what the page filled in by itself: key → (section, label, value)
         self.own_number = False    # the value is a number the system issues
+        self.radio = False         # an option button: its label is the choice, its value a code
+        self.tab = False           # a click on a tab of the form
 
     def texts(self):
         label, value = self.label, self.value
@@ -176,6 +204,8 @@ class _Step:
             else:
                 instruction = f"{where}type “{value}” in {label}."
                 outcome = f"{label} shows “{value}”."
+        elif self.action == "choose" and self.radio:
+            title, instruction, outcome = f"Choose {label}", f"{where}choose {label}.", f"{label} is chosen."
         elif self.action == "choose":
             title, instruction, outcome = f"Choose {label}", f"{where}choose “{value}” in {label}.", f"{label} shows “{value}”."
         elif self.action == "tick":
@@ -329,13 +359,55 @@ def _drop_unused_popup(steps):
             return
 
 
+def _entered_again(steps, index):
+    """Whether the form of ``steps[index]`` was opened again since for another row: the Add button
+    before it was pressed once more. Its fields are then another item's, not a correction."""
+    adds = {step.target for step in steps[:index] if step.action == "click" and _ADDS.match(step.label)}
+    return any(step.action == "click" and step.target in adds for step in steps[index + 1:])
+
+
+def _earlier_pick(steps, target):
+    """The pick this search popup made before on this screen visit, for the same field; or ``None``.
+
+    ``steps[-1]`` is the button that has just opened the popup again."""
+    opener = steps[-1] if steps else None
+    if opener is None or opener.action != "click" or opener.condition or not _OPENS_SEARCH.match(opener.label):
+        return None
+    for index in range(len(steps) - 2, 0, -1):
+        step, before = steps[index], steps[index - 1]
+        if step.action == "open":
+            return None
+        if (step.action == "pick" and step.target == target and step.screen == opener.screen
+                and before.action == "click" and before.target == opener.target):
+            return None if _entered_again(steps, index) else step
+    return None
+
+
+def _without_passing_tabs(steps):
+    """Leave out a tab clicked on the way to another, and a return to the tab still open."""
+    kept = []
+    for index, step in enumerate(steps):
+        if step.tab and not step.condition and not step.opens:
+            after = steps[index + 1] if index + 1 < len(steps) else None
+            if after and after.tab and after.screen == step.screen and step.label not in _READING_TABS:
+                continue
+            # Filling fields and search popups leave the tab where it is; a save may move on.
+            back = next((item for item in reversed(kept) if item.action not in (*_FIELD_ACTIONS, "pick")
+                         and not (item.action == "click" and _OPENS_SEARCH.match(item.label))), None)
+            if back is not None and back.tab and back.target == step.target and back.screen == step.screen:
+                continue
+        kept.append(step)
+    return kept
+
+
 def proposals_for(session):
     """One proposed step per thing the instructor did, in the order they did it.
 
     Opening a screen, typing in a field, choosing an option, ticking a box,
     picking a row in a popup list and clicking a button each become a step.
-    Typing in a field again keeps the last value; what a popup search typed
-    folds into the pick; what the page filled in by itself becomes a note on
+    Typing in a field again, or picking for it again, keeps the last value;
+    a tab only passed through is left out; what a popup search typed folds
+    into the pick; what the page filled in by itself becomes a note on
     the step that caused it; a click that saved nothing before the same
     button saved is left out. A click that saved a record is checked against
     the saved record; a click that opened a screen is checked by the screen
@@ -356,18 +428,22 @@ def proposals_for(session):
 
     def field_step(target, screen):
         """The step still open for this field on this screen visit, if any."""
-        for step in reversed(steps):
+        for index in range(len(steps) - 1, -1, -1):
+            step = steps[index]
             if step.action == "open":
                 return None
             if step.target == target and step.action in _FIELD_ACTIONS and step.screen == screen:
-                return step
+                return None if _entered_again(steps, index) else step
         return None
 
     shown_fills = {}         # the value each self-filled field last showed in a note
 
+    picked_again = None      # an earlier pick just given a new value, while the page fills its fields
     previous_event = None
     for event in events:
         payload = event.payload or {}
+        if not payload.get("source"):
+            picked_again = None
         prior, previous_event = previous_event, event
         # Just after a save: the save itself, or the click that made it when
         # the click reached the server after the save did.
@@ -433,13 +509,20 @@ def proposals_for(session):
             # number the system issued is named without its value. A field
             # the page clears and fills again, or fills with the value it
             # already showed, adds nothing: only the last new value is noted.
+            if picked_again is not None and value:
+                # What was typed in this field between the two picks did not last.
+                after = steps.index(picked_again) + 1
+                for gone in [step for step in steps[after:] if step.action in ("type", "choose")
+                             and step.target == target and step.screen == screen]:
+                    picked_again.evidence.extend(gone.evidence)
+                    steps.remove(gone)
             if steps and label:
-                last = steps[-1]
+                last = picked_again or steps[-1]
                 if last.action == "pick" and not last.section and section:
                     # A pick belongs with the field it fills, and so does the
                     # button that opened its popup.
                     last.section = section
-                    opener = steps[-2] if len(steps) > 1 else None
+                    opener = steps[steps.index(last) - 1] if steps.index(last) else None
                     if opener and opener.action == "click" and not opener.section and not opener.condition:
                         opener.section = section
                 last.evidence.append(event)
@@ -467,6 +550,7 @@ def proposals_for(session):
                 _drop_unused_popup(steps)
                 continue
             step = _Step("click", screen, section, target, label, evidence=[event])
+            step.tab = target.startswith("sem:button:") and label in _TABS.get(event.route_name, ())
             records = paired.get(event.pk, [])
             if records:
                 step.evidence.extend(records)
@@ -493,6 +577,14 @@ def proposals_for(session):
             del steps[start:]
             value = re.sub(r"^\d+ · ", "", value)  # the list's row number
             opener = steps[-1] if steps else None
+            earlier = _earlier_pick(steps, target)
+            if earlier is not None:
+                # Picked again for the same field: one step, with the last choice.
+                earlier.value, earlier.searches = value, searches
+                earlier.evidence.extend([*opener.evidence, *absorbed, event])
+                steps.pop()
+                picked_again = earlier
+                continue
             step = _Step("pick", screen, opener.section if opener else "", target, label, value, evidence=[*absorbed, event])
             step.searches = searches
             if opener and opener.action == "click" and not opener.condition and not opener.notes:
@@ -511,13 +603,16 @@ def proposals_for(session):
         existing = None if action == "attach" else field_step(target, screen)
         if existing is not None:
             existing.value, existing.own_number = value, value in issued
+            if kind == "radio":
+                existing.label = label  # each option has its own name
             existing.evidence.append(event)
             continue
         step = _Step(action, screen, section, target, label, value, evidence=[event])
         step.own_number = action == "type" and value in issued
+        step.radio = kind == "radio"
         steps.append(step)
 
-    return [step.proposal() for step in steps]
+    return [step.proposal() for step in _without_passing_tabs(steps)]
 
 
 def capture_warnings(session):

@@ -251,12 +251,14 @@ def _screen_path(route):
     screen is recognised for any record (2026-12-04)."""
     if not route or _screen_url(route):
         return ""
-    try:
-        sample = reverse(route, args=[907153])
-    except NoReverseMatch:
-        return ""
-    head, _, tail = sample.partition("907153")
-    return "^" + re.escape(head) + r"\d+" + re.escape(tail) + "$"
+    # A Simple Amendment's address holds two ids, the BOE's and its own.
+    for args in ([907153], [907153, 907153]):
+        try:
+            sample = reverse(route, args=args)
+        except NoReverseMatch:
+            continue
+        return "^" + r"\d+".join(re.escape(part) for part in sample.split("907153")) + "$"
+    return ""
 
 
 def _edition_lesson(enrolment, lesson_id):

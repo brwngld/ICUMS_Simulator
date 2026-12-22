@@ -47,6 +47,7 @@ SIMULATOR_BINDING_ROUTES = {
     "search-simple-amendment": "Search simple amendments",
     "create-post-entry-declaration": "Create a post entry",
     "search-post-entry-declaration": "Search post entries",
+    "search-cancellation-request": "Search cancellation requests",
     "cargo-tracking": "Cargo tracking",
     "cargo-direct-delivery": "Direct delivery",
     "cargo-service-request": "Service request",
@@ -60,6 +61,7 @@ STEP_RECORD_SCREENS = {
     "ucr-detail": "UCR details",
     "mda-consignment-application": "MDA application",
     "boe-declaration": "BOE declaration",
+    "boe-amendment": "Simple amendment",
     "ucr-amend": "Amend a UCR",
     "single-window-opt-in-out-detail": "Opt In/Out request",
 }

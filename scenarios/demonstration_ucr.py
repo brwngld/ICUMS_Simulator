@@ -123,6 +123,19 @@ def demonstration_record_in_session(session, *, record_kind, record_id):
     return False
 
 
+def _move_records_in_use(session):
+    """Give a recording the agency requests and applications of this one that its own records build on."""
+    for model, below, link in (
+        (MdaConsignmentRequest, BoeDeclaration, "idf"),
+        (ConsignmentApplication, MdaConsignmentRequest, "consignment_application"),
+    ):
+        users = below._base_manager.filter(
+            demonstration_session__isnull=False, **{f"{link}__demonstration_session": session},
+        ).exclude(demonstration_session=session)
+        for record_id, other in list(users.values_list(f"{link}_id", "demonstration_session_id")):
+            model._base_manager.filter(pk=record_id, demonstration_session=session).update(demonstration_session_id=other)
+
+
 def delete_demonstration_ucrs(session):
     """Remove this session's records. Ordinary rows cannot be reached.
 
@@ -131,11 +144,13 @@ def delete_demonstration_ucrs(session):
     """
     from django.db import transaction as _transaction
 
-    from .models import UcrDocumentAttachment
+    from .models import BoeObjectionFile, UcrDocumentAttachment
 
     # A UCR another recording still builds on (its application or BOE) moves
     # into that recording instead of being deleted, so discarding or expiring
     # this one never breaks the other (2026-12-09).
+    # The applications and agency requests it builds on move with it (2026-12-22).
+    _move_records_in_use(session)
     in_use = {}
     for model in (ConsignmentApplication, BoeDeclaration):
         for ucr_id, other in (
@@ -146,11 +161,19 @@ def delete_demonstration_ucrs(session):
     for ucr_id, other in in_use.items():
         UcrDeclaration.all_objects.filter(pk=ucr_id).update(demonstration_session_id=other)
     doomed = demonstration_ucrs(session).exclude(pk__in=in_use)
+    boes = BoeDeclaration._base_manager.filter(demonstration_session=session, owner=session.instructor)
     files = [
         (attachment.file.storage, attachment.file.name)
-        for attachment in UcrDocumentAttachment.objects.filter(ucr__in=doomed)
+        for attachment in [
+            *UcrDocumentAttachment.objects.filter(ucr__in=doomed),
+            *BoeObjectionFile.objects.filter(objection__declaration__in=boes),
+        ]
         if attachment.file
     ]
+    # What builds on a UCR protects it, so the chain goes from its end: BOE, request, application.
+    boes.delete()
+    for model in (MdaConsignmentRequest, ConsignmentApplication):
+        model._base_manager.filter(demonstration_session=session, owner=session.instructor).delete()
     deleted, _ = doomed.delete()
 
     def _remove_files():

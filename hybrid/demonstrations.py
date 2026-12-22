@@ -158,6 +158,16 @@ DEMONSTRATION_ROUTE_PERMISSIONS = {
     "boe-create": frozenset({"POST"}),
     "boe-save-draft": frozenset({"POST"}),
     "boe-submit": frozenset({"POST"}),
+    # 2026-12-22: what follows Submit. Compute Tax saves nothing; the rest run through
+    # scenarios.demonstration_boe_actions.
+    "boe-compute-tax": frozenset({"POST"}),
+    "boe-accept": frozenset({"POST"}),
+    "boe-object": frozenset({"POST"}),
+    "boe-cancellation-request": frozenset({"POST"}),
+    "boe-amendment-start": frozenset({"POST"}),
+    "boe-amendment-save": frozenset({"POST"}),
+    "boe-amendment-compute-tax": frozenset({"POST"}),
+    "boe-amendment-action": frozenset({"POST"}),
     "clearance-cpcs": frozenset({"GET"}),
     "boe-idf-lookup": frozenset({"GET"}),
     "boe-bl-lookup": frozenset({"GET"}),

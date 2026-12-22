@@ -214,6 +214,16 @@
     }
   }
 
+  /* A step's control. The options of a group share one name, so a chosen option
+     is found by its value (2026-12-22). */
+  function controlOf(doc, step) {
+    var node = resolve(doc, step.target);
+    if (!node || node.type !== "radio" || !step.value) return node;
+    return Array.prototype.find.call(doc.querySelectorAll("input[type='radio']"), function (option) {
+      return option.name === node.name && option.form === node.form && same(option.value || "checked", step.value);
+    }) || node;
+  }
+
   /* --- The frame ------------------------------------------------------------------ */
   function frameDoc() {
     try { return frame && frame.contentDocument && frame.contentDocument.body ? frame.contentDocument : null; } catch (error) { return null; }
@@ -275,10 +285,10 @@
     if (!step || (!opener && !onScreen(step))) return null;
     steps.forEach(function (other, index) {
       if (index === current || other.group !== step.group || !isField(other) || !onScreen(other)) return;
-      var node = resolve(doc, other.target);
+      var node = controlOf(doc, other);
       if (node) node.classList.add(done.has(index) ? "tp-guide-done" : "tp-guide-next");
     });
-    var target = resolve(doc, step.target);
+    var target = controlOf(doc, step);
     if (target && step.action === "pick" && tagName(target) === "dialog" && !target.open) target = null;
     if (target && !visible(target)) target = null;
     if (!target && opener && step.screen_url) target = linkTo(doc, step.screen_url);
@@ -296,7 +306,7 @@
     return clip(a).toLowerCase() === clip(b).toLowerCase();
   }
   function fieldDone(step, doc) {
-    var node = resolve(doc, step.target);
+    var node = controlOf(doc, step);
     if (!node) return null;
     if (step.action === "type") return step.value ? same(node.value, step.value) : Boolean(clip(node.value));
     if (step.action === "choose") return same(selectionOf(node), step.value);
@@ -515,7 +525,7 @@
         return;
       }
       if (step.action === "click" && !step.opens_screen) {
-        var target = resolve(doc, step.target);
+        var target = controlOf(doc, step);
         if (target && (target === event.target || target.contains(event.target))) {
           if (step.server_check) window.setTimeout(check, 1200);
           else complete();

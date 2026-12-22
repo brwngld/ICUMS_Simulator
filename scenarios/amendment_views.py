@@ -17,6 +17,7 @@ from django.views.decorators.http import require_POST
 from core.admin_dashboard import render_student_page
 
 from . import boe_amendment
+from .demonstration_boe_actions import recorded_boe_action
 from .models import BoeAmendment, BoeDeclaration, CustomsRegime
 from .views import (
     CANCEL_SEARCH_CL_PLANS, DECLARATION_SEARCH_STATUSES, _boe_declaration_context, _effective_owner,
@@ -83,6 +84,7 @@ def simple_amendment_search_context(request):
 
 @simulator_access_required
 @require_POST
+@recorded_boe_action("boe-amendment-start", "boe.amendment_started")
 def amendment_start(request, declaration_id):
     """"create" on Create Simple Amendment: open the BOE's draft amendment."""
     declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
@@ -118,6 +120,7 @@ def amendment_page(request, declaration_id, amendment_id):
 
 @simulator_access_required
 @require_POST
+@recorded_boe_action("boe-amendment-save", "boe.amendment_saved", "saved")
 def amendment_save(request, amendment_id):
     amendment = _own_amendment(request, amendment_id)
     try:
@@ -133,6 +136,7 @@ def amendment_save(request, amendment_id):
 
 @simulator_access_required
 @require_POST
+@recorded_boe_action("boe-amendment-action")
 def amendment_action(request, amendment_id, action):
     """Submit, Re-Submit or Delete, from Search Simple Amendment or the form."""
     amendment = _own_amendment(request, amendment_id)

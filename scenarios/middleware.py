@@ -43,6 +43,13 @@ class GuidedStepOpenMiddleware:
 UNRECORDABLE_WRITE_MESSAGE = "This action can't be recorded in a demonstration yet."
 
 
+def _holds_recording(request):
+    """Whether this browser is bound to a demonstration recording."""
+    from hybrid import demonstrations
+
+    return demonstrations.recording_enabled() and bool(request.session.get(demonstrations.ACTIVE_SESSION_KEY))
+
+
 def _unrecordable_write(request):
     """Refuse a simulator write the recording cannot own (2026-12-16).
 
@@ -58,7 +65,7 @@ def _unrecordable_write(request):
         return None
     from hybrid import demonstrations
 
-    if not demonstrations.recording_enabled() or not request.session.get(demonstrations.ACTIVE_SESSION_KEY):
+    if not _holds_recording(request):
         return None
     try:
         route_name = resolve(request.path_info).url_name
@@ -103,6 +110,10 @@ class DemonstrationFrameSafetyMiddleware:
             return self.get_response(request)
         if not any(request.path.startswith(prefix) for prefix in self.APPROVED_PATH_PREFIXES):
             return self._framed(HttpResponseForbidden("This simulator route is not approved for the Demonstration Studio frame."))
+        if request.method == "POST" and _holds_recording(request):
+            # A form the recording can own (Accept, Objection, Simple Amendment): _unrecordable_write
+            # has already refused every other one (2026-12-22).
+            return self._framed(self.get_response(request))
         if request.method not in ("GET", "HEAD"):
             return self._framed(HttpResponseNotAllowed(("GET", "HEAD")))
 

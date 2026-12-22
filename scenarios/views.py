@@ -35,6 +35,7 @@ from . import simulator_session
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
 from .currency import CURRENCY_NAMES, current_rates, rate_valid_until, rates_for, refresh_if_due
 from .customs_process import processing_history, receive_boe
+from .demonstration_boe_actions import recorded_boe_action
 from .models import CUSTOMS_ZONES
 from .models import CustomsOfficeCode as CustomsOfficeCodeModel
 from .models import CustomsAreaCode
@@ -3987,6 +3988,7 @@ def boe_submit(request, declaration_id):
 
 @simulator_access_required
 @require_POST
+@recorded_boe_action("boe-cancellation-request", "boe.cancellation_requested")
 def boe_cancellation_request(request, declaration_id):
     """Register Cancellation: the declarant asks Customs to cancel an assessed BOE (2026-12-18)."""
     declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
@@ -4003,6 +4005,7 @@ def boe_cancellation_request(request, declaration_id):
 
 @simulator_access_required
 @require_POST
+@recorded_boe_action("boe-accept", "boe.accepted")
 @transaction.atomic
 def boe_accept(request, declaration_id):
     """The declarant accepts the customs assessment, which issues the bills."""
@@ -4025,6 +4028,7 @@ def boe_accept(request, declaration_id):
 
 @simulator_access_required
 @require_POST
+@recorded_boe_action("boe-object", "boe.objected")
 def boe_object(request, declaration_id):
     """The declarant objects to the customs assessment."""
     declaration = get_object_or_404(BoeDeclaration, pk=declaration_id, owner=request.user)
