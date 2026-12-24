@@ -1,156 +1,200 @@
-=== KEY CONCEPT ===
-HEADING: What the certificate evidences, and what section 70(6) provides
-BODY:
-Section 70(6) states the origin claim's documentary forms: a person shall provide an invoice declaration of origin or, where applicable, a Certificate of Origin to the proper officer on request by the proper officer. Two forms, one purpose — the origin claim's evidence.
+# Lesson 9.3: Certificates of origin and documentary evidence
 
-The invoice declaration of origin is the exporter's origin statement made on the invoice itself, in the form the regime requires. The Certificate of Origin is the attested document: the issuing body's authentication of the origin claim, describing the goods and certifying their origin. The form a claim uses is the regime's own — the agreements and their instruments state which form their claims carry, and the learner quotes the regime's requirement rather than assuming it.
+=== SUMMARY ===
+Saying where goods come from is easy. Proving it takes documents. This lesson explains what a certificate of origin does, how to check one, and which other papers should support it.
 
-What both forms evidence is the origin determination: the goods satisfy the regime's origin rules. The certificate does not create the origin — the goods' materials and transformations made it — and the certificate's evidentiary role is to make the origin checkable: the officer's verification reads the document against the goods and the file.
-
-=== KEY CONCEPT ===
-HEADING: The certificate's data points
-BODY:
-The certificate's fields are the claim's handles, and the officer's verification tests each: the exporter identified; the consignee identified; the goods described — matching the commercial invoice's description; the origin criterion or rule the goods satisfy, stated; the reference to the commercial invoice that ties the certificate to the consignment's papers; the quantities and weights that match the packing list; and the issuing body's authentication — the mark, number and signature that make the attestation checkable.
-
-Each field's purpose is the verification's handle: the description ties the certificate to the goods; the invoice reference ties it to the commercial file; the authentication ties it to the issuing body's records. A certificate whose fields do not match the consignment is a certificate whose claim cannot be verified — and the mismatch is found by the field check before any deeper question arises.
-
-The learner's discipline: the certificate's fields are checked against the file before lodgement — the same consistency discipline Module 2 taught, applied to the origin document.
+=== OBJECTIVES ===
+- Explain what a certificate of origin proves and what it doesn't.
+- Tell the difference between two kinds of certificate.
+- Check the main details on a certificate.
+- Explain when an invoice declaration may be used.
+- Build a file that supports an origin claim.
 
 === KEY CONCEPT ===
-HEADING: Who issues and attests: the generic answer
+HEADING: A statement by someone who is trusted
 BODY:
-The issuing and attesting role for certificates of origin belongs to the bodies the regimes authorise — and this lesson describes the role generically, for the reason the sourcing discipline states: the institutions fact sheet (ghana-customs-institutions.md, planned) will carry the named bodies with citations, and the learner does not name an issuing chamber or authority from memory. The restraint is the accuracy rule applied to institutions: the named detail is added when the sources name it, with the citation, and never before.
+A **certificate of origin** is a document that states the country of origin of particular goods. An authorised body issues or confirms it.
 
-The generic description covers the role: the issuing or attesting body receives the exporter's origin claim, examines it against the regime's rules and the supporting evidence, and authenticates the certificate — its mark and number making the attestation checkable at the border. The attestation is the body's own statement, and the border's verification can reach it through the authentication.
+There are two main kinds:
 
-The learner's practice: the certificate's authentication is checked as a field — the mark, the number, the issuer's identity as the regime states them — without asserting a named body the sources do not name. Generic until sourced: the rule the whole programme's institutional statements run on, because a named body wrongly stated is a claim the body's own records can refute.
+- An **ordinary**, or non-preferential, certificate states the origin. A chamber of commerce often issues it. A buyer or a bank may ask for it.
+- A **preferential** certificate states that the goods meet the rules of a **named agreement**. It supports a claim for lower duty.
+
+This difference saves many arguments. A client may show you a beautiful certificate from a chamber of commerce and ask for duty-free entry. If it isn't the certificate that the agreement requires, it doesn't support the claim, even if every word in it is true.
+
+Think of an identity card and a driving licence. Both show who you are. Only one lets you drive.
+
+Section 70 of Act 891 says that a person must provide an invoice declaration of origin, or a certificate of origin where it applies, when a customs officer asks for it.
 
 === KEY CONCEPT ===
-HEADING: How the certificate attaches to the declaration
+HEADING: Who issues it?
 BODY:
-The certificate's journey to the clearance runs through the declaration's supporting file. Section 14 requires the documents to be submitted with the entry; the origin evidence is among them, and the electronic environment carries it as attachments — the electronic record definition at work, the certificate lodged, authenticated and preserved with the declaration.
+Each agreement says who may issue its proof, so there is no single answer.
 
-The officer's check reads the chain: the declaration claims the origin; the certificate describes the goods and their origin criterion; the certificate's invoice reference matches the commercial invoice; the goods' quantities match the packing list; and the transport document ties the consignment together. The chain's consistency is the claim's checkability — and the certificate's fields are the chain's handles.
+- **ECOWAS.** An appropriate authority in the **exporting** member state issues the certificate. Industrial products normally have to be approved under the scheme first.
+- **AfCFTA.** Each country names an authority. In Ghana, the **Customs Division of the Ghana Revenue Authority** was given this role.
+- **European Union.** For exports from Ghana, exporters use a declaration of origin. For larger consignments, the exporter must be **registered**.
 
-The learner's discipline: the certificate is lodged with the declaration it supports, not promised for later; the claim without its attached evidence is the unevidenced claim of Module 9.2 — and the officer's request under section 70(5)-(6) is answered by the file, not by assurances.
+Notice the direction. When goods come **into** Ghana, the proof is made in the country that **exports** them. A Ghanaian importer can't create it here. The supplier has to arrange it.
+
+So the best time to ask for a certificate is **before** the order is confirmed. Put it in the purchase contract, together with the name of the agreement.
+
+"The certificate will follow" isn't a document. If the ship arrives first, the client may have to pay the normal duty.
 
 === KEY CONCEPT ===
-HEADING: The evidence chain: four documents, one story
+HEADING: Checking a certificate
 BODY:
-The origin claim's evidence chain runs through four documents, and each contributes its layer.
+Read a certificate slowly, with the invoice beside it. Check:
 
-The commercial invoice states the commercial facts: the parties, the goods, the quantities, the prices. The transport document states the movement facts: the craft, the route, the consignment's counts. The certificate of origin or invoice declaration states the origin facts: the goods' origin claim, under the regime's form and authentication. The declaration states the trader's claim to customs: the goods, their classification, their origin, their procedure.
+1. **The agreement.** Is it the right form for this claim?
+2. **The exporter and the consignee.** Do the names match the invoice?
+3. **The goods.** Are the description and quantity the same?
+4. **The HS code.** Does it agree with your classification?
+5. **The origin rule.** Which test does it say the goods meet?
+6. **The invoice number and date.** Is it this shipment and not last month's?
+7. **The signature and stamp.** Are they there?
+8. **The validity.** Has it expired?
 
-The chain's proof is its consistency: the goods described in the invoice are the goods in the transport document are the goods in the certificate are the goods in the declaration. The chain's failure is the claim's failure: a description that differs at any link breaks the verification's path.
+ECOWAS law says that small differences and typing mistakes shouldn't lead to refusal when it is clear that the document belongs to the goods. A missing letter in a street name isn't fraud.
 
-The learner's discipline: the origin claim's file is the whole chain — not the certificate alone — and the chain's consistency is checked before lodgement, because the officer's check reads the whole chain.
+But don't correct the document yourself. A certificate with your handwriting on it is worse than one with a spelling mistake. Ask the issuing body to replace it.
 
 === KEY CONCEPT ===
-HEADING: Retention: the certificate in the records
+HEADING: The declaration on an invoice
 BODY:
-The origin evidence's life does not end at release. Section 9's record-keeping duty keeps the records — section 151's record definition reaching statements, declarations, documents, data, books, papers, correspondence, accounts — and the certificate is among them. Section 7's post-clearance audit is the reader: the origin claim verified at the border can be revisited after release, and the certificate in the records is the claim's answer.
+Not every claim needs a separate certificate. Some agreements let the exporter write a **declaration of origin** on the invoice or another commercial document. The words are normally fixed by the agreement, so they must be copied exactly.
 
-The learner's discipline: the origin file — the certificate or invoice declaration, the commercial invoice, the transport documents, the production evidence where the regime requires it — is retained for the audit window the provision states, stated with its provision. The claim's afterlife is the audit's reading, and the file's retention is what makes the claim's afterlife survivable.
+Usually there are limits on who may do this:
+
+- **any** exporter, for small consignments;
+- **approved** or **registered** exporters, for larger ones.
+
+In the trade between Ghana and the European Union, for example, the dividing line is **EUR 6,000**. Above that value, the exporter must be registered.
+
+A short sentence on an invoice looks less serious than a certificate with a stamp. In law it is just as serious. The person who makes it says that the goods meet the rules, and must be able to prove it.
+
+An ordinary phrase such as "goods of Italian quality" or "origin: Europe" isn't a declaration of origin. It doesn't use the required words, and it doesn't name a country that the rules can test.
+
+=== KEY CONCEPT ===
+HEADING: The papers behind the paper
+BODY:
+A certificate is a **conclusion**. Customs may ask to see how it was reached. Good evidence can include:
+
+- purchase records for the raw materials;
+- a list of materials with their origin and HS codes;
+- production records that show what was done and where;
+- a cost calculation, when the rule uses a percentage;
+- transport documents that show the route;
+- the contract and the invoice.
+
+All of them should tell **one story**. If the certificate says "Côte d'Ivoire", but the transport document shows that the goods were loaded in Asia, somebody will ask a question. There may be a good answer. Find it before Customs does.
+
+Keep everything. ECOWAS rules ask for proofs of origin to be kept for at least **five years**. Section 9 of Act 891 lists certificates of origin for preferential claims among the records that must be kept, and Ghana's period is **six years**. Follow the longer one.
 
 === WORKED EXAMPLE ===
-HEADING: Shea butter to Europe: the certificate chain
+HEADING: Two certificates for one container
 BODY:
-Step 1. The claim. A Ghanaian processor exports shea butter to a European buyer under a preference regime whose rules the goods satisfy: the butter is wholly obtained and processed in Ghana, and the regime's form is a Certificate of Origin.
+**The situation.** Kwabena receives a file for plastic chairs from a factory in Lagos. It contains a certificate of origin from a chamber of commerce. The client wants ECOWAS preference.
 
-Step 2. The certificate obtained. The processor applies to the issuing body with the claim's evidence: the goods' description, the production records, the materials' origin. The body attests the certificate — the goods described, the origin stated, the invoice referenced, the authentication applied.
+**Step 1: Read the title.** It says "Certificate of Origin". It doesn't mention the ECOWAS scheme.
 
-Step 3. The chain assembled. The agent checks the certificate's fields against the file: the description matches the commercial invoice; the invoice reference matches the invoice's number; the quantities match the packing list; the transport document's consignment matches the certificate's goods. The chain is consistent.
+**Step 2: Read the content.** It states that the goods are of Nigerian origin. That may be true, but it doesn't say that they meet the ECOWAS rules.
 
-Step 4. The lodgement. The export declaration carries the certificate as its origin evidence — lodged, authenticated, preserved. The border's verification reads the chain, and the claim travels with the goods.
+**Step 3: Ask the supplier.** The factory's product has been approved under the scheme, and an ECOWAS certificate can be issued. The export manager had simply sent the document that he uses for other customers.
 
-Step 5. The buyer's side. At the destination, the buyer's declaration claims the preference, and the certificate's chain answers the destination officer's check. The claim's evidence travelled with the goods.
+**Step 4: Check the new certificate.** The names, quantity, invoice number, stamp and date are correct.
 
-What does this example demonstrate? The certificate's chain is built at the origin — fields checked, file assembled — and the chain is what the destination's verification reads.
+**Step 5: Make the claim** with the right document, and keep both in the file.
 
-Key lesson: the origin evidence is assembled before shipment, because the claim's checkability is the claim's value.
+**What this shows.** The first certificate wasn't false. It answered a different question. One telephone call before the truck left saved the client the full duty.
 
 === WORKED EXAMPLE ===
-HEADING: An invoice declaration under an agreement abroad
+HEADING: The certificate that didn't match
 BODY:
-Step 1. The regime's form. Under a preference agreement abroad, an exporter's claim uses an invoice declaration of origin: the exporter's approved origin statement, made on the invoice itself, in the agreement's wording.
+**The situation.** Araba checks an ECOWAS certificate against the other papers:
 
-Step 2. The declaration made. The exporter's invoice carries the origin statement — the regime's approved text — and the statement's content is the exporter's own declaration: the goods described, the origin criterion stated, the regime's reference made.
+| Detail | Certificate | Invoice |
+|---|---|---|
+| Goods | Tomato paste, 400 g tins | Tomato paste, 400 g tins |
+| Quantity | 1,000 cartons | 1,800 cartons |
+| Invoice number | 0457 | 0475 |
 
-Step 3. The officer's check. The destination's officer reads the declaration against the goods and the invoice: the statement's wording matches the regime's approved text; the goods match the description; the invoice's quantities match the consignment.
+**Step 1: Look at the invoice number.** Two digits have changed places. This may be a typing mistake.
 
-Step 4. The discipline transferred. The invoice declaration's maker is the exporter — whose statement is the claim's body — and the verification discipline is the same as the certificate's: the fields checked, the consistency confirmed, the claim's evidence in the file.
+**Step 2: Look at the quantity.** The difference is 800 cartons. This isn't a typing mistake that can be ignored.
 
-What does this example demonstrate? The invoice declaration is the origin claim's lighter form — the exporter's statement in the regime's wording — and its checkability runs on the same fields and the same chain.
+**Step 3: Don't guess.** She asks the exporter. He explains that 800 cartons were added to the order after the certificate had been issued.
 
-Key lesson: whichever form the regime requires, the claim's evidence is the exporter's declaration or the body's attestation — and the officer's check reads the form's fields against the goods.
+**Step 4: Find the correct solution.** The certificate covers only 1,000 cartons. The exporter asks the authority for a proper document for the other 800.
+
+**Step 5: Plan for the truth.** If it doesn't arrive in time, 1,000 cartons may be claimed under the preference, and 800 may have to pay the normal duty.
+
+**What this shows.** Not all differences are equal. One was probably a slip of the finger. The other changed how many goods were covered.
 
 === IMPORTANT NOTE ===
-HEADING: No issuing bodies from memory
+HEADING: Never "arrange" a certificate
 BODY:
-The bodies that issue and attest certificates of origin are institutional facts, and the sourcing discipline (spec C4.5) governs them: the bodies are named only from an anchor, a fact sheet, or a verified authoritative source. The institutions fact sheet (ghana-customs-institutions.md, planned) will carry the named detail — the issuing bodies for Ghana's exports, their processes, their authorisations — with citations. Until it is written, this lesson describes the issuing role generically: the body the regime authorises, whose attestation the border checks, whose records the verification can reach. The learner's discipline: the generic description is not vagueness — it is accuracy at the level the sources support, and the named detail is added when the sources name it, with the citation. Generic until sourced: the rule the whole programme's institutional statements run on — because a named body wrongly stated is a claim the body's own records can refute, and the client's reliance on it is a reliance on nothing.
+Sometimes a person offers to sell a certificate for goods that he has never seen. Refuse. A real stamp on a false statement is still a false document.
 
-=== IMPORTANT NOTE ===
-HEADING: Certificate formats vary by regime — state what the source shows
-BODY:
-The origin certificate's format is the regime's: the agreements and their instruments state the fields, the wording and the authentication their claims require, and the formats differ between regimes. The lesson's discipline: the certificate's fields quoted here are the fields the sources show — the exporter, the consignee, the goods, the criterion, the invoice reference, the authentication — and the regime's specific format is quoted from the regime's text or the fact sheet, never from memory. A certificate designed for one regime is not assumed to fit another; the learner checks the regime's own requirements before the certificate is obtained — the fields, the wording and the authentication quoted from the regime's text — and the verification at the border reads the form the regime actually requires, because a form from another regime is the claim's mismatch at the check.
+The importer, the agent and the exporter may all face questions about it, sometimes years later. The duty that was saved will be claimed back, and it won't be the only cost.
 
 === MCQ 1 ===
 QUESTION:
-A preference regime's claim uses an invoice declaration of origin rather than a Certificate of Origin. Which option best states what section 70(6) provides and what the declaration is?
+Why might a true certificate from a chamber of commerce not support a claim for ECOWAS preference?
 
 POINTS: 1
 OPTIONS:
-1. Section 70(6) requires a Certificate of Origin for every claim; the invoice declaration is insufficient.
-2. Section 70(6) provides that a person shall provide an invoice declaration of origin or, where applicable, a Certificate of Origin to the proper officer on request — and the invoice declaration is the exporter's origin statement made on the invoice itself, in the form the regime requires; the form a claim uses is the regime's own.
-3. Section 70(6) provides that origin claims need no documentation at all.
-4. Section 70(6) requires both the invoice declaration and the Certificate of Origin for every claim.
-CORRECT: 2
+1. Because chambers of commerce are nearly always wrong.
+2. Because certificates are used only for food.
+3. Because ECOWAS doesn't accept any documents.
+4. Because it doesn't show that ECOWAS rules are met.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 70(6) of Act 891 states the origin claim's documentary forms in its own words: a person shall provide an invoice declaration of origin or, where applicable, a Certificate of Origin to the proper officer on request by the proper officer. The provision names two forms, and the regime's requirement states which form a claim uses — the invoice declaration being the exporter's origin statement on the invoice, the Certificate being the attested document of the issuing body.
+The correct answer is Answer 4. An ordinary certificate states the origin. A preferential one says that the goods meet the rules of the agreement.
 
-Answer 1 collapses the two forms into the certificate; the provision's "or" is express. Answer 3 abandons the documentation the claim's verification needs — the origin claim is provable under section 70(5)'s machinery, and the forms are its proof. Answer 4 doubles the requirement; the regime's own text states its form.
-
-The takeaway: section 70(6) names the forms, and the regime picks — the invoice declaration is the exporter's statement, the certificate is the body's attestation, and the officer's request is answered with whichever the regime requires.
+Answers 1, 2 and 3 are untrue.
 
 === MCQ 2 ===
 QUESTION:
-A certificate of origin describes goods as "agricultural products", while the commercial invoice in the file describes "fresh pineapples". Which option best states the position?
+Goods are imported into Ghana under ECOWAS preference. Where is the certificate of origin issued?
 
 POINTS: 1
 OPTIONS:
-1. The certificate controls: the issuing body's description overrides the invoice.
-2. The mismatch is the verification's finding: the certificate's description must match the goods and the commercial invoice — the fields are the claim's handles, and a description that differs at the link breaks the verification's path; the discrepancy is resolved before the claim travels.
-3. The mismatch is immaterial, because both descriptions refer to the same shipment.
-4. The certificate controls only if the invoice is in a foreign language.
-CORRECT: 2
+1. In the member state that exports the goods
+2. In Ghana, by the importer's customs agent
+3. In any country through which the truck passes
+4. In Ghana, after the duty has been fully paid
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's data-points block states the certificate's fields as the claim's handles: the goods described — matching the commercial invoice's description; the invoice reference matching the commercial invoice's number; the quantities matching the packing list; the authentication tying the attestation to the issuing body. The mismatch between "agricultural products" and "fresh pineapples" is a broken link: the officer's verification reads the chain's consistency, and the chain that disagrees with itself is the discrepancy the check finds.
+The correct answer is Answer 1. An authority in the exporting state can check how the goods were made there.
 
-Answer 1 gives the certificate's description priority over the file's — the certificate is evidence whose fields must match the goods and the file, not a description that overrides them. Answer 3 invents an immateriality test; the description's match is the verification's handle, and its absence is the finding. Answer 4 invents a language-based rule that no provision carries.
-
-The takeaway: the certificate's fields are the claim's handles — description, reference, quantities, authentication — and the chain's consistency is what makes the claim checkable; resolve the mismatch before the claim travels.
+Answers 2 and 4 are in the wrong country. Answer 3 is wrong because passing through gives no knowledge of the production.
 
 === MCQ 3 ===
 QUESTION:
-An origin claim's consignment is released, and two years later the Authority opens a post-clearance audit of the origin claim. Which option best states what answers the audit, and why?
+A certificate has a small spelling mistake in the consignee's street name. What is the best thing to do?
 
 POINTS: 1
 OPTIONS:
-1. Nothing answers the audit: released goods are beyond origin review.
-2. The origin file answers it: the certificate or invoice declaration, the commercial invoice, the transport documents and the production evidence — records kept under the section 9 duty, preserved as records within section 151's definition — because section 7's post-clearance audit revisits the clearance, and the origin claim's evidence is what it reads.
-3. Only the issuing body's current staff can answer the audit.
-4. The audit reads only the declaration, because the declaration is the claim.
-CORRECT: 2
+1. Correct it by hand and add your own signature.
+2. Throw it away and pay the full duty at once.
+3. Keep it unchanged and be ready to explain it.
+4. Write a new certificate on the agency's computer.
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. Section 7 of Act 891 provides the post-clearance audit — the mechanism that revisits a clearance after release — and the origin claim's evidence is what it reads: the certificate or invoice declaration that section 70(6) names, the commercial invoice and transport documents of section 14's file, and the production evidence the regime's rules require. The records' preservation is section 9's duty — records within section 151's definition, including electronic records — kept for the audit window the provision states. The lesson's retention block is the answer's source.
+The correct answer is Answer 3. Small formal errors shouldn't lead to refusal when it is clear that the document belongs to the goods. If necessary, the issuing body can replace it.
 
-Answer 1 invents a finality that section 7's existence denies — the audit's purpose is post-release review. Answer 3 narrows the audit's reading to the issuing body's staff; the trader's retained records are the claim's answer, and the issuing body's records are the agency thread's. Answer 4 narrows the audit to the declaration alone; the claim's evidence is the chain, and the declaration is one link.
+Answers 1 and 4 change or create an official document. Answer 2 gives up a good claim without a reason.
 
-The takeaway: the origin claim's afterlife is the audit's reading — and the retained file, kept under the section 9 duty, is what the claim's answer is written in.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 9 and 70. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- ECOWAS Trade Liberalisation Scheme: questions and answers. https://etls.ecowas.int/faqs/
+- AfCFTA desk of the Ghana Free Zones Authority. https://afcftadesk.gfza.gov.gh/
+- European Commission: agreement with Ghana. https://trade.ec.europa.eu/access-to-markets/en/content/west-africa-eu-cote-divoire-and-ghana-economic-partnership-agreements-epas
 
-=== FACTS & SOURCES ===
-- The proof power and the documentary forms (invoice declaration of origin; Certificate of Origin on request) — ACT, s.70(5)-(6), quoted.
-- Documents to be submitted — ACT, s.14; record keeping — ACT, s.9; post-clearance audit — ACT, s.7; record and electronic record defined — ACT, s.151.
-- The certificate's data points and the chain's consistency — the lesson's blocks per Module 2's documentary discipline.
-- Preferential and non-preferential families — ACT, s.70(1)-(2).
-- The issuing bodies' named detail waits for the ghana-customs-institutions fact sheet (planned) — spec C4.5 applied; the regimes' certificate formats quoted from the regimes' texts — spec C4.7 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Proof on request: section 70(6) of Act 891 and regulation 92 of L.I. 2248. Records: section 9(3)(f); six years: section 9.
+- ECOWAS certificate or invoice declaration, five years, small errors: Supplementary Act A/SA.7/12/18, articles 16, 18 and 20.
+- Validity: the 2018 Act says up to twelve months, but the ECOWAS website still says six months, so the lesson gives no figure.
+- Customs Division named for AfCFTA certificates: Ghanaian news reports. EUR 6,000 and registered exporters: European Commission notices.
+- All people, companies and document numbers are fictional.

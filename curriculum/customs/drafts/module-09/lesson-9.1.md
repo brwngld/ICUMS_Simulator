@@ -1,154 +1,204 @@
-=== KEY CONCEPT ===
-HEADING: The two families of origin rules
-BODY:
-Section 70 of Act 891 opens the origin law with a distinction that organises the whole module. Subsection (1): preferential rules of origin are the rules used to determine the origin of goods for purposes of applying preferential tariff or preferential non-tariff measures. Subsection (2): non-preferential rules of origin are the rules used to determine the origin of goods for all other purposes, including the country-of-origin marking and for statistical purposes.
+# Lesson 9.1: Origin concepts, wholly obtained goods and substantial transformation
 
-Two families, two purposes. The preferential family serves the trade agreements: a preference regime's rules decide which goods earn the agreement's tariff treatment. The non-preferential family serves everything else: the origin marking on the goods, the statistics the trade produces, and the measures that apply by origin without preference.
+=== SUMMARY ===
+Where do goods really come from? It isn't always the country that sold them or the port where they were loaded. This lesson explains what origin means in customs work and the two basic ways to decide it.
 
-The learner's reading: the same goods can have two origins — the preferential origin a claim invokes, and the non-preferential origin the marking and the statistics state — and the two follow different rules. Which family applies is decided by the purpose the origin is asked for.
-
-=== KEY CONCEPT ===
-HEADING: Wholly obtained: the first origin concept
-BODY:
-Section 70(3) provides the first origin concept: goods wholly obtained in a single country or territory, or wholly produced from domestic materials in the country or territory, are regarded as having their origin in that country or territory.
-
-The Act's definitions carry the concept's words. "Produced" means grown, manufactured or mined — the three ways nature and labour yield wholly obtained goods. "Manufacture" means to make, produce, or cause to be made or produced, goods. "Raw material" means goods from which other goods are capable of being manufactured, and any residue from any process of manufacture.
-
-Wholly obtained is the origin at its purest: the cocoa grown in Ghana, the shea nuts picked and processed in Ghana, the gold mined in Ghana — grown, manufactured or mined in one country, from that country's materials. The concept's simplicity is its test: any foreign input breaks the wholeness, and the goods move to the second concept — transformation.
+=== OBJECTIVES ===
+- Explain the difference between origin and the place of shipment.
+- Say why the origin of goods matters.
+- Recognise goods that are wholly obtained in one country.
+- Explain substantial transformation with an example.
+- Name some simple work that doesn't change the origin.
 
 === KEY CONCEPT ===
-HEADING: Last substantial transformation: the second origin concept
+HEADING: What origin means
 BODY:
-Section 70(4) provides the second concept: goods produced in more than one country or territory are deemed to originate in the country or territory where the goods underwent their last substantial transformation.
+Think of a person who was born in Cape Coast, works in Accra and flies to London from Lomé. If you ask where she comes from, "Lomé" is the wrong answer. That is only where she got on the plane.
 
-The concept answers the multi-country good: materials from several origins, made into one product — where is it from? The Act's answer is the last substantial transformation: the country where the goods last underwent the change that makes them what they are. The definition of "manufacture" — to make, produce, or cause to be made or produced — frames the transformation's nature; the "raw material" definition frames what went in.
+Goods are the same. Their **origin** is the country where they were grown, made or changed into what they are now. It is **not**:
 
-What "substantial" means in detail — the change of classification, the value-add thresholds, the specific process rules — is the preference regimes' machinery, and this lesson states the concept without the thresholds: the thresholds belong to the instruments and their fact sheet. The learner's concept-level takeaway: multi-country goods originate where they last became substantially what they are.
+- the country where the seller has an office;
+- the port where the goods were loaded;
+- the country where the ship is registered;
+- the country that received the payment.
+
+A trader in Dubai may sell you shoes that were made in Vietnam and shipped from Singapore. Their origin is **Vietnam**.
+
+Origin is a fact about the **goods**. Neither the buyer nor the seller can choose it, and it can't be changed by writing something else on an invoice.
 
 === KEY CONCEPT ===
-HEADING: Origin is the goods', not the trader's
+HEADING: Why origin matters
 BODY:
-The origin concepts attach to the goods — grown, produced, transformed — and the learner must hold the attachment against a common confusion: the seller's or buyer's nationality.
+Origin can change what happens to a shipment in several ways:
 
-A Ghanaian-owned company selling Chinese-made goods does not make the goods Ghanaian; a foreign-owned factory producing in Ghana produces Ghanaian-origin goods under the concepts. Section 70's provisions ask about the goods: wholly obtained where? Last substantially transformed where? The trader's nationality, the seller's address, the buyer's market — none of them is the origin's test.
+- **Duty.** Goods from some countries may enter at a lower rate, or with no import duty, under a trade agreement.
+- **Controls.** A country may stop certain goods from a place where there is an animal disease, for example.
+- **Marking.** Labels such as "Made in Ghana" must be true.
+- **Trade figures.** Governments need to know what they buy and from where.
 
-The practical consequence is documentary: the origin claim's evidence is about the goods — their materials, their processing, their transformation — and the file proves the goods' story, not the trader's. The certificate of origin (section 70(6)'s provision) describes the goods and their origin criterion; it does not describe the trader's pedigree.
+Section 70 of Act 891 divides the rules into two families.
+
+**Preferential** rules decide whether goods qualify for a better rate under an agreement.
+
+**Non-preferential** rules are used for everything else, such as marking and statistics.
+
+The same product might be judged under both. It can have an origin for statistics and still fail to qualify for a lower duty. Lesson 9.2 explains why.
+
+For now, learn the two basic tests. Almost every origin rule is built on them.
 
 === KEY CONCEPT ===
-HEADING: The proof power: origin is verified on request
+HEADING: Test 1: wholly obtained
 BODY:
-Section 70(5)-(6) provides the origin claim's verification machinery. Subsection (5): where a person indicates an origin of goods in a declaration, the Commissioner-General may require that person to prove the origin of the goods. Subsection (6): a person shall provide an invoice declaration of origin or, where applicable, a Certificate of Origin to the proper officer on request by the proper officer.
+The first test is for goods that come from **one country only**. Section 70 says that they have their origin in that country.
 
-The two provisions are the claim's discipline: the origin indicated in the declaration is an assertion the declarant can be required to prove; and the proof's forms are named — the invoice declaration of origin, or the Certificate of Origin where the regime requires it. The proper officer's request is the machinery's trigger, and the declarant's obligation is to answer it.
+International rules give examples of goods that are **wholly obtained**:
 
-The learner's practice: an origin claim is lodged with its evidence ready — the invoice declaration or the certificate — because the request can come, and the claim without its proof is an assertion the officer's request will find.
+- minerals taken from the country's ground;
+- plants and crops harvested there;
+- animals born and raised there;
+- milk, eggs and other products from those animals;
+- fish caught there;
+- goods made **only** from the things above.
+
+Yams that were planted, grown and harvested near Techiman are wholly obtained in Ghana. So is gari made only from cassava that was grown in Ghana.
+
+The word "**wholly**" is strict. If a food is made from Ghanaian fruit and imported sugar, it isn't wholly obtained in Ghana, even if the sugar is a small part.
+
+That doesn't mean that it can't have Ghanaian origin. It means that you must go to the second test.
 
 === KEY CONCEPT ===
-HEADING: Raw materials and residues: the definitions' reach
+HEADING: Test 2: the last substantial transformation
 BODY:
-Section 151's "raw material" definition reaches further than its first clause: raw material means goods from which other goods are capable of being manufactured, and any residue from any process of manufacture. The residues are raw materials too — the offcuts, the by-products, the remains of the manufacturing process — capable of being further manufactured.
+Many modern goods are made from materials that come from several countries. For these, section 70 looks for the place of the **last substantial transformation**.
 
-The definition's reach matters to origin's transformation concept: the process's residues carry their own origin question, and the definition brings them into the same analysis. A manufacturing process's waste that is itself manufactured into something else is raw material for that something else — and its origin story continues.
+A transformation is **substantial** when the work creates a really different product. Imagine this:
 
-The learner's reading: the origin analysis follows the materials through their transformations, including the residues — and the definitions of "produced", "manufacture" and "raw material" are the vocabulary the whole analysis runs on. The preference regimes' rules use the same vocabulary with their own thresholds; the concepts here are the ground they build on.
+1. Cotton is grown in Burkina Faso.
+2. It is made into cloth in India.
+3. The cloth is cut and sewn into shirts in Ghana.
+4. The shirts are put into boxes in Togo.
+
+Cloth isn't a shirt. The cutting and sewing in Ghana made something new, so Ghana is the likely origin. Putting shirts into boxes in Togo is work too, but they are still the same shirts.
+
+The word "**last**" matters. India also made an important change, but Ghana's came later.
+
+How do people decide what is "substantial"? Rules often use one of these:
+
+- **A change of tariff heading.** The materials and the finished goods have different four-digit headings.
+- **A percentage.** Enough of the value was added there, or imported materials are below a limit.
+- **A named process.** The rule says which work must be done.
+
+=== KEY CONCEPT ===
+HEADING: Work that isn't enough
+BODY:
+Some work is useful but too simple to give goods a new origin. International and ECOWAS rules give similar examples:
+
+- keeping goods in good condition, such as cooling or drying;
+- washing, sorting or grading;
+- putting goods in bags, bottles or boxes;
+- adding a label;
+- simple mixing;
+- simple assembly.
+
+Consider a company that imports rice in 50 kg sacks and puts it into attractive 5 kg bags in Tema. The company employs people, pays rent and adds value. But the rice isn't Ghanaian. It was rice before, and it is still rice from the same fields.
+
+These rules stop an easy trick. Without them, a trader could send goods through a second country, change the label and claim a lower duty.
+
+When you study a product, ask a simple question: **"What was it before this work, and what is it now?"** If the answer is the same word, be careful.
 
 === WORKED EXAMPLE ===
-HEADING: Shea butter: wholly obtained, and a blend that is not
+HEADING: Two jars from one factory
 BODY:
-Step 1. The pure case. A Ghanaian processor buys shea nuts picked in Ghana's northern regions, crushes and refines them into shea butter, and packs it for export. The nuts are grown in Ghana; the processing is in Ghana. Under section 70(3) — wholly obtained in a single country or wholly produced from domestic materials — the butter's origin is Ghana. The definitions say it: the nuts were produced (grown) in Ghana; the butter was manufactured (made) in Ghana.
+**The situation.** A company in Tamale sells two products. Product A is shea butter, made only from nuts gathered in northern Ghana. Product B is a body cream. It contains Ghanaian shea butter, but also oil from Malaysia and perfume from France. The owner, Memuna, wants to write "Origin: Ghana" on both export invoices.
 
-Step 2. The blend. The processor's next product blends Ghanaian shea butter with imported coconut oil. The goods are produced in more than one country: section 70(4)'s concept applies — the origin is where the goods underwent their last substantial transformation.
+**Step 1: Test Product A.** The nuts were gathered in Ghana, and nothing was imported. It is **wholly obtained**. Origin: Ghana.
 
-Step 3. The question the blend raises. Did the blending in Ghana constitute the last substantial transformation? The concept says the analysis asks where the goods last became substantially what they are — and the answer's detail is the preference regime's rule, which this lesson states conceptually and the instruments carry in their thresholds.
+**Step 2: Test Product B.** Two materials were imported, so it isn't wholly obtained.
 
-Step 4. The two products' files. The wholly obtained butter's origin claim rests on its Ghanaian materials and Ghanaian manufacture; the blend's claim rests on its transformation analysis. The files differ because the concepts differ — and both files are ready for the proper officer's request under section 70(5)-(6).
+**Step 3: Look for a transformation.** Oils, butter and perfume went into the factory. A finished cosmetic came out, with a different use and a different tariff heading. This looks substantial.
 
-What does this example demonstrate? Wholly obtained and last substantial transformation are two concepts for two goods — the pure and the blended — and the definitions of produced, manufacture and raw material are the vocabulary both run on.
+**Step 4: Don't stop too early.** The buyer's country may have its own rule for cosmetics, perhaps with a limit on imported materials. Memuna's agent checks it before she makes a claim.
 
-Key lesson: the pure case is the simplest claim; the blend raises the transformation question — and both claims' files are prepared before the officer's request arrives.
+**What this shows.** Both products may be Ghanaian, but for **different reasons**. Product A needs proof of where the nuts came from. Product B needs proof of what the factory did.
 
 === WORKED EXAMPLE ===
-HEADING: A multinational product's transformation story
+HEADING: The bicycles that changed boats
 BODY:
-Step 1. The goods. A European brand manufactures a smartwatch: the case is cast in one country, the display manufactured in another, the software developed in a third, and the final assembly and testing happen in a fourth. The watch is produced in more than one country.
+**The situation.** A dealer in Sunyani buys bicycles from a trader in Lomé. The invoice is from Togo, and the goods come from the port of Lomé. The dealer says, "They are from Togo, so there should be no duty."
 
-Step 2. The concept applied. Section 70(4)'s rule: the watch originates where it underwent its last substantial transformation — the analysis asks where the goods last became substantially the smartwatch they are. The final assembly's country is the candidate; whether the assembly is "substantial" is the regime's rule's question.
+**Step 1: Read the goods.** Marks on the frames and cartons say "Made in China".
 
-Step 3. The marking and the preference distinguished. The watch's non-preferential origin — for its marking and the statistics — is stated under the non-preferential rules (section 70(2)); the watch's preferential origin — for any tariff preference a buyer's market grants — is determined under the preference regime's own rules (section 70(1)). The two answers can differ, and both are lawful.
+**Step 2: Ask what happened in Togo.** The trader unloaded the cartons, stored them for a month and attached the pedals to some of them.
 
-Step 4. The learner's transfer. Ghana's import of such a watch reads the origin claim the same way: the declared origin is tested against the purpose the origin is asked for — and the proof machinery of section 70(5)-(6) is available to the officer either way.
+**Step 3: Test the work.** Storage changes nothing. Attaching pedals is simple assembly. They were bicycles when they arrived in Lomé, and they are bicycles now.
 
-What does this example demonstrate? The multi-country good's origin is its last substantial transformation — and the preferential and non-preferential families may state it differently, each for its own purpose.
+**Step 4: Decide.** The origin is still **China**. Togo is the country from which they were sent.
 
-Key lesson: the concepts travel; the thresholds are the regimes' — and the learner's analysis names which family's rules it is applying.
+**Step 5: Declare both facts correctly.** The declaration asks about origin and about the country from which the goods came. The answers are different here, and that is quite normal.
+
+**What this shows.** A short visit doesn't give goods a new nationality.
 
 === IMPORTANT NOTE ===
-HEADING: Origin is the goods' story, told by evidence
+HEADING: The label isn't the final answer
 BODY:
-The origin concepts attach to the goods: where they were grown, produced, mined, manufactured, transformed. The trader's nationality, the invoice's currency, the buyer's market — none is the origin's test, and a claim that rests on any of them is a claim about the wrong subject. The evidence follows: the goods' materials, their processing, their transformation — documented in the file the section 70(5)-(6) machinery can request. The learner's habit: an origin claim is stated about the goods, and its evidence is the goods' story — materials and transformations, each traceable to its document. The trader's story is commercial background; the goods' story is the origin — and the two stories live in different parts of the file, because the verification's questions are the goods' questions.
+A mark such as "Made in…" is a useful clue, but it isn't proof. Labels can be wrong, old or false.
 
-=== IMPORTANT NOTE ===
-HEADING: The thresholds wait for the instruments
-BODY:
-This lesson teaches the origin concepts — wholly obtained, last substantial transformation — and states the transformation's threshold question without answering it: what change counts as substantial, what percentage, what process. The answers live in the preference regimes' rules and the instruments' texts, and the spec's rules govern them: the instruments' content is quoted from the instruments or the fact sheet (spec C4.7), never from memory; and the instruments fact sheet (customs-instruments-and-standards.md, planned) will carry the thresholds when written. The learner's boundary is the concept-level analysis this lesson gives: the concepts are this lesson's; the thresholds are the regimes' — quoted with their annex or article references when verified, and a threshold quoted from memory is a claim the regime's text can falsify at the verification, at the client's cost.
+Under section 70, Customs may ask the person who declares an origin to **prove** it. If you can't explain how you know the origin, you aren't ready to declare it.
 
 === MCQ 1 ===
 QUESTION:
-A processor in Ghana imports coconut oil from abroad and blends it with locally grown shea butter to produce a body cream. Which option best states the origin concept that applies to the cream?
+Shoes are made in Vietnam, sold by a company in Dubai and shipped from Singapore. What is their origin?
 
 POINTS: 1
 OPTIONS:
-1. Section 70(3): the cream is wholly obtained in Ghana, because it was manufactured there.
-2. Section 70(4): the cream was produced in more than one country, so it originates where it underwent its last substantial transformation — and the transformation's substance is the regime's rule's question.
-3. The cream's origin is the coconut oil's origin, because the oil is the main ingredient.
-4. The cream has no origin, because it is a mixture.
+1. Dubai
+2. Vietnam
+3. Singapore
+4. Ghana
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 70(4) of Act 891 provides that goods produced in more than one country or territory are deemed to originate in the country or territory where the goods underwent their last substantial transformation. The cream's inputs come from two origins — the imported coconut oil and the local shea butter — so the wholly-obtained concept of section 70(3) does not apply, and the transformation concept does. Whether Ghana's blending is the last substantial transformation is the regime's rule's question; the concept points the analysis there.
+The correct answer is Answer 2. Origin is where the goods were made.
 
-Answer 1 reads "manufactured in Ghana" as wholeness — but the imported coconut oil breaks section 70(3)'s wholeness, which is why the blend moved to the transformation concept. Answer 3 substitutes an ingredient-quantity intuition for the transformation's legal question. Answer 4 abandons the concepts: mixtures are exactly what section 70(4) provides for.
-
-The takeaway: wholly obtained for the pure case; last substantial transformation for the multi-country case — and the blend's question is where the transformation happened, not what the main ingredient is.
+Answer 1 is the place of the seller. Answer 3 is the place of shipment. Answer 4 is where they are going.
 
 === MCQ 2 ===
 QUESTION:
-Which option best states the origin concepts' vocabulary as section 151 defines it?
+Which product is wholly obtained in Ghana?
 
 POINTS: 1
 OPTIONS:
-1. Produced means imported; manufacture means packed; raw material means finished goods.
-2. Produced means grown, manufactured or mined; manufacture means to make, produce, or cause to be made or produced, goods; raw material means goods from which other goods are capable of being manufactured and any residue from any process of manufacture.
-3. Produced means assembled; manufacture means designed; raw material means packaging.
-4. The terms are undefined in the Act and follow the preference regimes' own texts.
-CORRECT: 2
+1. Juice made in Ghana with imported sugar
+2. Imported rice that is put into bags in Tema
+3. A phone that is repaired in a shop in Accra
+4. Maize that was grown and harvested in Ejura
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines the origin vocabulary in its own words: produced means grown, manufactured or mined — the three ways wholly obtained goods come to be; manufacture means to make, produce, or cause to be made or produced, goods — the transformation's act; raw material means goods from which other goods are capable of being manufactured, and any residue from any process of manufacture — the inputs, including the process's residues. The definitions are the vocabulary section 70's concepts run on: wholly obtained is produced or manufactured in one country; the transformation is the manufacture's change.
+The correct answer is Answer 4. The maize was grown and harvested in Ghana, and nothing was imported.
 
-Answer 1 inverts every definition. Answer 3 substitutes trade-assembly meanings. Answer 4 abandons the definitions that section 70's concepts require — the Act defines the vocabulary, and the regimes build their thresholds on it.
-
-The takeaway: grown, manufactured or mined; made or produced; inputs and residues — the definitions are the origin analysis's words, quoted and used exactly.
+Answer 1 contains an imported material. Answer 2 is only packed here. Answer 3 was made in another country.
 
 === MCQ 3 ===
 QUESTION:
-A foreign-owned factory in Ghana produces goods entirely from Ghanaian materials. A competing trader claims the goods "cannot be Ghanaian origin because the factory is foreign-owned". Which option best states the position under section 70's concepts?
+Which work is most likely to be a substantial transformation?
 
 POINTS: 1
 OPTIONS:
-1. The claim is correct: foreign ownership transfers the origin to the owner's country.
-2. The claim is wrong: the origin concepts attach to the goods — section 70(3)'s wholly obtained and section 70(4)'s last substantial transformation ask where the goods were obtained, produced and transformed — and the trader's nationality is not the origin's test.
-3. The claim is correct if the factory's manager is also foreign.
-4. The claim is wrong because foreign-owned factories are exempt from origin rules.
-CORRECT: 2
+1. Cutting and sewing cloth into shirts
+2. Putting new labels on finished shirts
+3. Sorting the shirts by colour and size
+4. Moving the shirts into stronger boxes
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. Section 70's origin concepts attach to the goods: subsection (3) regards goods wholly obtained in a single country, or wholly produced from domestic materials, as originating there; subsection (4) deems multi-country goods to originate where they underwent their last substantial transformation. The questions are about the goods — their materials, their processing, their transformation — and the factory's ownership is not among the questions' elements. The foreign-owned factory producing from Ghanaian materials produces goods whose origin story is Ghanaian, under the concepts.
+The correct answer is Answer 1. Cloth has become clothing, which is a different product.
 
-Answer 1 imports the owner's nationality as the origin — the confusion the lesson's block dismantles. Answer 3 extends the confusion to management. Answer 4 invents an exemption that no provision carries; the origin rules apply to the goods whoever owns the factory.
+Answers 2, 3 and 4 may be useful work, but the goods were shirts before and are still shirts.
 
-The takeaway: the origin is the goods' story — materials, processing, transformation — and the trader's pedigree is commercial background, not origin evidence.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Section 70. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- World Customs Organization: origin. https://www.wcoomd.org/en/topics/origin.aspx
+- World Trade Organization: rules of origin. https://www.wto.org/english/tratop_e/roi_e/roi_e.htm
 
-=== FACTS & SOURCES ===
-- The origin provisions (preferential rules s.70(1); non-preferential rules s.70(2); wholly obtained s.70(3); last substantial transformation s.70(4); the proof power s.70(5); the invoice declaration or Certificate of Origin s.70(6); the Agreements reference s.70(7)) — ACT, s.70(1)-(7), quoted.
-- Produced, manufacture, raw material defined — ACT, s.151, quoted.
-- Import and export defined — ACT, s.151.
-- The instruments' thresholds (change of classification, value-add, process rules) reserved to the customs-instruments-and-standards fact sheet (planned) — spec C4.7 applied.
-- The verified instrument facts (RKC accession, TFA acceptance, ECOWAS CET) — WEB-verified 2026-11-16, cited in the PLAN and available to later lessons with sources.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Two families, wholly obtained, last substantial transformation and proof of origin: section 70(1) to (5) of Act 891.
+- Lists of wholly obtained goods and of work that isn't enough: Revised Kyoto Convention, Specific Annex K, Chapter 1, and ECOWAS Supplementary Act A/SA.7/12/18, articles 4 and 6.
+- All people and companies are fictional.
