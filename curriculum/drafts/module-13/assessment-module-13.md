@@ -23,10 +23,10 @@ Which option best evaluates the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because a consistent company-wide method reduces forecast error on both items regardless of the data available for each.
-2. The proposal is sound for Item B but not for Item A: new products need quantitative methods as soon as decisions loom, while established items respond best to expert judgement.
-3. The proposal should be amended: quantitative forecasting fits Item A, whose long, steady history lets a method learn the pattern, while Item B, with no sales history, must be forecast qualitatively through expert judgement, structured market surveys, or a Delphi-style expert panel.
-4. The proposal should be amended in the opposite direction: expert judgement should carry Item A because experienced salespeople outperform formulas on mature products, and Item B should wait for six months of history before any forecast is attempted.
+1. It is sound, because one consistent method reduces the forecast error on both items whatever the data.
+2. It is sound for Item B only, because new products need numbers and established items need judgement.
+3. It should change: use a quantitative method for Item A, and expert judgement and surveys for Item B.
+4. It should change: use expert judgement for Item A, and wait six months before forecasting Item B at all.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -45,10 +45,10 @@ Which option best describes the month 7 forecast and what the error record shows
 
 POINTS: 1
 OPTIONS:
-1. Forecast 340 cartons; every forecast so far has fallen exactly 20 cartons below the actual that followed, a one-directional pattern that is bias from the rising trend an averaging method lags, so the remedy is a trend-aware method or market intelligence, not a larger safety stock.
-2. Forecast 350 cartons; the most recent month is always the soundest estimate, and the moving average should be abandoned as unnecessarily complicated.
-3. Forecast 340 cartons; the forecasts have tracked the series closely, so the method is accurate and the stockouts the warehouse reports must be unrelated to forecasting.
-4. Forecast 325 cartons; the average of all six observed months is the most stable basis for the forecast, and the recurring misses are random noise that safety stock should buffer.
+1. 340 cartons; every forecast has been 20 too low, so the method lags a rising trend and should be changed.
+2. 350 cartons; the latest month is always the soundest estimate, so the moving average should be abandoned.
+3. 340 cartons; the forecasts track sales closely, so the stockouts must have nothing to do with forecasting.
+4. 325 cartons; the average of all six months is the most stable, and safety stock should cover the misses.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -67,10 +67,10 @@ Which option best names what the order pattern actually shows?
 
 POINTS: 1
 OPTIONS:
-1. The pattern is a shift in consumer demand that the retail data have not yet captured, so expanding production now positions the manufacturer ahead of the market.
-2. The pattern is shortage gaming: the wholesaler inflated orders to secure a larger allocation during a shortage and cancelled once the scare passed.
-3. The pattern is random variation in the wholesale tier, and no management response is required beyond watching the next few months.
-4. The pattern is forward buying driven by the price fluctuation: the wholesaler stocked up at the promotional price and will live off that stock, so upstream has read a phantom surge and slump; everyday stable pricing and sharing downstream sales data would flatten the swings.
+1. A real rise in consumer demand that the retail data have not yet captured, so production should expand.
+2. Shortage gaming, in which the wholesaler inflated its orders to secure a larger share of scarce supply.
+3. Random variation at the wholesaler, which needs no response beyond watching the next few months of orders.
+4. Forward buying, in which the wholesaler stocked up at the low price and then lived off that stock.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -89,10 +89,10 @@ Which option best assesses that response?
 
 POINTS: 1
 OPTIONS:
-1. The response is appropriate: sharper incentives will make the daily rescues faster, which is what the operation currently needs most.
-2. The response misreads the signal: recurring exceptions are network data — daily routing is compensating for a structure that no longer fits the flows — so the pattern should be escalated into a network review, the structure redesigned, and the routes then left to run quietly inside it.
-3. The response is unnecessary because route planning and network design are the same decision carried out at different times of day, so nothing needs to change beyond the daily schedule.
-4. The response is premature: the operation should first buy a routing-software package, and only if the software cannot fix the daily patterns should the network be examined.
+1. It is appropriate, because sharper incentives will speed up the rescues that the operation depends on.
+2. It misses the cause, because constant exceptions show that the network no longer fits the flows.
+3. It is unnecessary, because route planning and network design are the same decision made at different times.
+4. It is premature, because the company should first buy routing software and see whether that solves it.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -111,10 +111,10 @@ Which option best evaluates the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because the shortest distance between two towns is always the cheapest way to move freight between them, whatever the volumes on the lane.
-2. The proposal is sound for the thin flows but should exempt any pair of towns that generates a full vehicle of its own.
-3. The proposal would multiply part-load journeys: with thin flows on every pair, direct lines would need far more connections and would run mostly empty, while the hub consolidates many small consignments into full outbound vehicles — the structure this flow pattern justifies, its price being distance, handling, and waiting at the hub.
-4. The proposal should be adopted for half the towns as a trial, because hub and direct structures are interchangeable where flows are thin.
+1. It is sound, because the shortest distance between two towns is always the cheapest way to move freight.
+2. It is sound for the thin flows, but any pair of towns that fills a vehicle should stay on the hub.
+3. It is unsound, because the thin flows would travel in nearly empty vehicles that the hub now fills.
+4. It should be tried for half the towns, because hub and direct structures are equal where flows are thin.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -133,10 +133,10 @@ Which option best explains why the carrier can offer the better rate, and what t
 
 POINTS: 1
 OPTIONS:
-1. The better rate is possible because cargo on the return leg turns a pure-cost journey into an earning one: the carrier's vehicles would otherwise run empty, burning fuel, driver time, and vehicle life with no revenue, and by supplying return cargo the manufacturer relieves exactly that empty-running problem — while the internal comparison should count the shuttle's own empty return in its cost per delivered load.
-2. The carrier is pricing aggressively to win the account and will raise the rate once the manufacturer is committed, so the offer should be refused whatever the return cargo.
-3. The better rate reflects the carrier's newer vehicles, which burn less fuel per kilometre than the manufacturer's trucks, so the return cargo is incidental to the economics.
-4. The return cargo benefits only the carrier, so the manufacturer should accept the rate but refuse to carry anything southbound.
+1. Return cargo lets the carrier earn on a leg it would run empty, so count the shuttle's empty returns too.
+2. The carrier is pricing low to win the account and will raise the rate later, so the offer should be refused.
+3. The carrier's vehicles are newer and burn less fuel, so the return cargo has little to do with the rate.
+4. The return cargo helps only the carrier, so accept the rate but refuse to send anything on the way back.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -155,10 +155,10 @@ Which option best evaluates raising the target?
 
 POINTS: 1
 OPTIONS:
-1. Raising the target costs nothing, because safety stock is insurance whose carrying cost is only an accounting entry rather than real money.
-2. Raising the target is justified on the numbers: expected stockout cost falls from about GHS 960 to about GHS 480 a year, a saving of roughly GHS 480, against about GHS 300 of extra carrying cost for the 60 extra units — a gain of roughly GHS 180 a year before counting anything the estimate left out, and a gain that had to be bought with real carrying cost, because a service level is a policy choice with costs on both sides.
-3. Raising the target is unjustified, because the reorder point rises to 460 and any increase in the reorder point means over-stocking by definition.
-4. The two targets deliver the same availability, because the reorder point already contains safety stock at both levels, so the choice can be made on convenience.
+1. It costs nothing, because the carrying cost of safety stock is only an accounting entry, not real money.
+2. It is justified, because it saves about GHS 480 in stockouts for about GHS 300 of extra carrying cost.
+3. It is unjustified, because any increase in the reorder point means over-stocking by definition.
+4. It changes nothing, because both reorder points already contain safety stock and so give equal availability.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -177,10 +177,10 @@ Which option best evaluates the decision?
 
 POINTS: 1
 OPTIONS:
-1. The decision is sound and should be applied to the whole assortment as quickly as possible, because the more items are pooled, the larger the saving on every item.
-2. The decision is unsound in principle, because pooling never reduces total stock, and the earlier trial's saving must have been measured incorrectly.
-3. The decision should depend on unit value alone: the most expensive items should stay regional, and everything cheap should be pooled.
-4. The decision overreaches: pooling pays best on the slow-moving lines whose regional swings partly cancel, while fast movers and items whose absence stops a customer's work within hours must live close to demand regardless, so the assortment should be pooled item by item along lines of importance and response need, as ABC-style classification supports.
+1. It is sound and should be applied quickly, because the more items are pooled, the more is saved on each.
+2. It is unsound in principle, because pooling never reduces total stock and the trial was measured wrongly.
+3. It should depend on unit value, with expensive items kept regional and everything cheap pooled centrally.
+4. It goes too far, because pooling suits the slow lines while fast movers must stay close to customers.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -199,10 +199,10 @@ Which option best evaluates the objection?
 
 POINTS: 1
 OPTIONS:
-1. The objection is correct, because freight cost per consignment is the measure that should decide between competing routings.
-2. The objection is correct, because switching to air would force the company to hold more safety stock, since air shipments are smaller than ocean consignments.
-3. The objection compares only one line of the total: the shorter, steadier pipeline shrinks the exposure window the safety stock exists to cover, so the same service can be kept with a much smaller buffer, and the mode choice should be made on transport and inventory cost together, as the total-cost lens requires.
-4. The objection is wrong because safety stock depends only on the item's unit cost, not on how the item is shipped.
+1. It is correct, because freight cost per consignment is the measure that should decide between routings.
+2. It is correct, because air shipments are smaller and would force the company to hold more safety stock.
+3. It is incomplete, because a shorter lead time needs less safety stock, so total cost must be compared.
+4. It is wrong, because safety stock depends only on unit cost and not on how the item is shipped.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -222,9 +222,9 @@ Which figure is the distributor's correct OTIF for April?
 POINTS: 1
 OPTIONS:
 1. 92 per cent, the proportion of orders that arrived on time.
-2. 94 per cent, the proportion of orders delivered in full.
-3. 93 per cent, the average of the on-time rate and the in-full rate.
-4. 88 per cent, the proportion of orders that were both on time and in full.
+2. 94 per cent, the proportion of orders that arrived in full.
+3. 93 per cent, the average of the on-time and in-full rates.
+4. 88 per cent, the proportion that were on time and in full.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -243,10 +243,10 @@ Which option best describes how head office should read the report?
 
 POINTS: 1
 OPTIONS:
-1. The report is reliable, because a rise in lines picked per labour hour is direct evidence that the picking process has improved.
-2. The report shows a tension transfer: productivity measured alone invites errors, and speed purchased with accuracy damage is not an improvement, so the productivity measure must be published with its counterweight — order accuracy — and the two read together before any gain is declared.
-3. The report shows that the complaints are coincidental, because picking speed and picking accuracy are independent measures produced by different processes.
-4. The report shows that the targets have failed and should be scrapped, with the centre returning to whatever picking pace it used before.
+1. As reliable, because a rise in lines picked per hour is direct evidence that the process has improved.
+2. As incomplete, because speed was gained at the cost of accuracy and the two must be reported together.
+3. As reliable, because picking speed and accuracy are independent, so the complaints are a coincidence.
+4. As proof of failure, because the targets should be scrapped and the old picking pace brought back.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -265,10 +265,10 @@ Which option best assesses the announcement?
 
 POINTS: 1
 OPTIONS:
-1. The announcement promises a number the operation has never measured, produced under definitions and conditions it cannot see: no universal benchmark values exist for OTIF or any other KPI, so the sound sequence is to define the measure, baseline it for at least one full normal period, and set the target from the company's own trend and its own service promise.
-2. The announcement is sound practice, because published figures from leading distributors are the most reliable available targets, and adopting them is what benchmarking is for.
-3. The announcement is sound provided the manager raises the promise to 100 per cent, which removes any risk of disappointing customers.
-4. The announcement should be implemented by reporting 99 per cent as achieved from the first month, since the target now defines the result the company is committed to.
+1. It is unsound, because the company should measure its own results first and set a target from them.
+2. It is sound, because figures published by leading distributors are the most reliable targets available.
+3. It is sound if the promise is raised to 100 per cent, which removes any risk of disappointing customers.
+4. It is sound if 99 per cent is reported from the first month, since the target now defines the result.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.

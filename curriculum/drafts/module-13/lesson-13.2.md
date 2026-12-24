@@ -263,10 +263,10 @@ A planner must choose a routing for a recurring weekly consignment from Kumasi t
 Which option best describes a sound choice?
 POINTS: 1
 OPTIONS:
-1. Choose Routing B, because the lower quoted price is the only figure that actually appears in the transport budget.
-2. Choose Routing A if its total expected door-to-door cost, including border waiting, handling risk, and the expected cost of missed windows, is lower, because reliability and handling are part of the route's real cost.
-3. Choose Routing B, because a routing with more border crossings always offers better regional coverage and therefore better service.
-4. Split the weekly consignment between both routings so that at least half of each shipment is guaranteed to arrive on time.
+1. Choose B, because the lower quoted price is the only figure that appears in the transport budget.
+2. Choose A if its total expected cost is lower once waiting, handling and missed windows are counted.
+3. Choose B, because a routing with more border crossings offers better coverage and so better service.
+4. Use both, because splitting each consignment guarantees that at least half of it arrives on time.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -284,10 +284,10 @@ A distributor serves six regional towns through a central hub. Flows between the
 Which statement best describes the sound network adjustment?
 POINTS: 1
 OPTIONS:
-1. Route the dense lane's cargo direct between the two towns, while the hub continues to serve the thin, scattered flows that consolidate well.
-2. Keep the dense lane on the hub, because moving all flows through one place is always the cheapest arrangement regardless of volume.
-3. Close the hub entirely and switch every flow to direct lines, because the dense lane has proved that direct delivery is always the superior structure.
-4. Divide every consignment on the dense lane in half, so that the hub and a new direct line each carry part of the flow.
+1. Send the busy lane's cargo direct, and keep the hub for the small flows that need to be combined.
+2. Keep the busy lane on the hub, because moving everything through one place is always the cheapest.
+3. Close the hub and send every flow direct, because the busy lane proves that direct is always better.
+4. Split each consignment on the busy lane, so that the hub and a direct line each carry half of it.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -305,10 +305,10 @@ To shorten deliveries, a company replaces its single national warehouse with fou
 Which option best explains what happened?
 POINTS: 1
 OPTIONS:
-1. The company's demand forecasts must have been wrong, because the number of warehouses has no effect on inventory levels.
-2. Fragmenting the network multiplied the buffers: each regional centre holds its own stock against its own region's demand, so total stock and fixed costs rise even as delivery distances fall — the cost-versus-service trade-off that network design must weigh.
-3. The regional centres are simply being managed badly, and centralising all inventory again would restore the previous performance without any other change.
-4. The stockouts prove that regional distribution centres cannot work anywhere, and every network must remain fully centralised.
+1. The forecasts must have been wrong, because the number of warehouses has no effect on stock levels.
+2. Each centre now holds its own buffer stock, so total stock and fixed costs rise as distances fall.
+3. The centres are badly managed, and returning to one warehouse would solve everything by itself.
+4. Regional centres cannot work anywhere, and every network should therefore remain fully centralised.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

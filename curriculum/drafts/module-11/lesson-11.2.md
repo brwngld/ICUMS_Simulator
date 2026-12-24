@@ -243,10 +243,10 @@ Which statement best describes the correct course of action?
 
 POINTS: 1
 OPTIONS:
-1. The consignment may ship as general cargo, because quantities this small fall outside the dangerous-goods classification system.
-2. The consignment must be classified, packaged, marked, labelled, and declared as dangerous goods, because regulation follows the hazard identified in the safety data sheet, not the quantity offered for shipment.
-3. The consignment may ship as general cargo by sea, although a declaration would be required if the same goods travelled by air.
-4. The freight forwarder may decide whether a declaration is required, since the forwarder accepts the consignment on the carrier's behalf.
+1. Ship it as general cargo, because quantities this small fall outside the dangerous-goods classification system.
+2. Ship it as declared dangerous goods, because the rules follow the hazard of the product, not the quantity.
+3. Ship it as general cargo by sea, although a declaration would be needed if the same goods travelled by air.
+4. Let the forwarder decide on a declaration, since it accepts the consignment on the carrier's behalf.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -265,10 +265,10 @@ Which statement best describes the clerk's work?
 
 POINTS: 1
 OPTIONS:
-1. Both the entry and the explanation are in order, because gases carry packing groups and packing group II fixes the size of package required.
-2. The packing group entry is wrong, because packing groups are not assigned in classes 1, 2 and 7, and the explanation is wrong, because a packing group grades the degree of danger a substance presents, not the size of its packaging.
-3. The packing group entry is wrong because gases always carry packing group I, but the explanation about package size is correct.
-4. Both are acceptable in practice, because packing groups are optional entries that shippers may apply as they prefer.
+1. Both are correct, because gases carry packing groups and group II fixes the size of package that is required.
+2. Both are wrong, because gases have no packing group, and a packing group grades danger rather than package size.
+3. Only the explanation is correct, because gases always carry packing group I and never packing group II.
+4. Both are acceptable, because packing groups are optional entries that shippers may apply as they prefer.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -288,9 +288,9 @@ Which statement best describes the applicable position?
 POINTS: 1
 OPTIONS:
 1. The colleague is right, because ADR applies wherever dangerous goods travel by road, including West Africa.
-2. The colleague is wrong, because no rules govern dangerous goods on West African roads, so the consignment may be documented as ordinary cargo for the truck leg.
-3. The colleague is wrong, because ADR is a European agreement that does not apply in West Africa; the nine classes and UN numbers travel globally, and the road leg follows the applicable national rules.
-4. The colleague is wrong, because the IMDG Code that governed the sea voyage continues to govern the goods until delivery, including the road leg.
+2. The colleague is wrong, because no rules apply on West African roads and ordinary cargo papers are enough.
+3. The colleague is wrong, because ADR is a European agreement and the road leg follows the national rules.
+4. The colleague is wrong, because the IMDG Code for the sea voyage still governs the goods until delivery.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

@@ -291,9 +291,9 @@ Which figure is the distributor's correct OTIF for March?
 POINTS: 1
 OPTIONS:
 1. 92.5 per cent, the proportion of orders that arrived on time.
-2. 95 per cent, the proportion of orders delivered in full.
-3. 90 per cent, the proportion of orders that were both on time and in full.
-4. 93.75 per cent, the average of the on-time rate and the in-full rate.
+2. 95 per cent, the proportion of orders that arrived in full.
+3. 90 per cent, the proportion that were both on time and in full.
+4. 93.75 per cent, the average of the on-time and in-full rates.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -312,10 +312,10 @@ Which statement best describes how management should read these results?
 
 POINTS: 1
 OPTIONS:
-1. The results confirm a successful initiative, because freight cost is the KPI the project targeted and it improved substantially.
-2. The two results are unrelated, because cost performance and delivery reliability are measured by different departments from different data.
-3. Service is the only KPI that matters, so the consolidation must be cancelled completely and every delivery returned to the daily schedule.
-4. The results show a transfer from service to cost, and management must read the KPI pair together and rebalance, keeping part of the saving while restoring the service promise.
+1. The project succeeded, because freight cost was the KPI it targeted and that cost has clearly improved.
+2. The two results are unrelated, because cost and reliability are measured by different departments.
+3. The project must be cancelled completely, because service is the only KPI that matters to the business.
+4. The saving was paid for with poorer service, so both KPIs must be read together and the plan rebalanced.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.
@@ -334,10 +334,10 @@ Which option best describes the soundest starting set?
 
 POINTS: 1
 OPTIONS:
-1. A full dashboard of every indicator the systems can produce, so that management can later select the ones that turn out to matter.
-2. Freight cost measures only, because cost is the one result management can directly control and the figures are already reliable.
-3. Published world-class benchmark values for OTIF, inventory accuracy and utilisation, adopted as the company's targets from the first month.
-4. About five indicators covering service, speed, cost, asset use and quality, such as OTIF, order cycle time, freight cost per shipment, vehicle utilisation and inventory accuracy, each with a formula, an owner, a baselining month, and targets set from the company's own trend.
+1. Every indicator the systems can produce, so that management can later pick the ones that matter.
+2. Freight cost measures only, because cost is the one result that management can directly control.
+3. World-class benchmark values, adopted as the company's own targets from the very first month.
+4. About five indicators across service, speed, cost, assets and quality, each with its own owner.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

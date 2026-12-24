@@ -262,10 +262,10 @@ A government rehabilitates the worst-paved section of an international corridor,
 Which statement best explains the result?
 POINTS: 1
 OPTIONS:
-1. The rehabilitation failed because paved roads always deteriorate quickly, and the savings were lost to renewed road damage.
-2. Transit times are set mainly by the physical condition of the road, so the border's contribution must have been exaggerated.
-3. The corridor performs as a system, and where the border holds the largest share of the journey's hours, transit time cannot fall much until that bottleneck improves, whatever is spent elsewhere.
-4. The manager measured incorrectly, because an improvement at any point of a corridor always reduces total transit time by the same amount.
+1. The road works failed, because paved roads deteriorate quickly and new damage wiped out the savings.
+2. The border's share was exaggerated, because transit time depends mainly on the condition of the road.
+3. The border is the bottleneck, so savings on the road cannot cut the total much until it improves too.
+4. The manager measured wrongly, because any improvement always cuts total transit time by the same amount.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -283,10 +283,10 @@ At a planning meeting, a colleague describes a transport corridor as "the highwa
 Which statement best describes what an international transport corridor actually is?
 POINTS: 1
 OPTIONS:
-1. A corridor is a defined network of routes and facilities, together with border crossings and the procedures and agreements that let goods move, connecting ports, economic centres, and markets.
-2. A corridor is any paved road long enough to cross at least one international border.
-3. A corridor is the border post itself, together with the customs offices attached to it.
-4. A corridor is a shipping route between two seaports, used when no road transport is available.
+1. It is a network of routes, facilities, border crossings and procedures that links ports with markets.
+2. It is any paved road that is long enough to cross at least one international border on its way inland.
+3. It is the border post itself, together with the customs offices and inspection areas attached to it.
+4. It is a shipping route between two seaports, used when there is no road transport available between them.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -304,10 +304,10 @@ A planner in Accra must route a consignment to a buyer in a landlocked capital t
 Which option best describes a sound way to choose?
 POINTS: 1
 OPTIONS:
-1. Choose the routing that looks shortest on the map, since distance is the only factor that determines a corridor's efficiency.
-2. Choose the routing with the fastest reported driving speed, because border waiting cannot be planned for and should be ignored.
-3. Choose the cheapest trucking rate quoted, since the haulage price already contains every difference between the corridors.
-4. Evaluate each corridor on door-to-door transit time as reliably achieved, border friction, services along the route, and total cost to destination, and weigh reliability according to the buyer's need to avoid delay.
+1. Choose the shortest on the map, since distance is the only factor that decides a corridor's efficiency.
+2. Choose the fastest driving speed, because border waiting cannot be planned for and should be ignored.
+3. Choose the cheapest trucking rate, since the price already contains every difference between corridors.
+4. Compare reliable door-to-door time, border delays, services and total cost against the buyer's needs.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

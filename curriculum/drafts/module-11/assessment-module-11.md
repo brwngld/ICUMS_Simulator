@@ -23,10 +23,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The manufacturer must compensate, because the machine was still standing on the seller's premises when it was damaged, and responsibility stays with the seller until the goods physically leave the seller's ground.
-2. The trucking firm must compensate the factory in full, because a carrier that has taken goods into its custody is automatically liable for the full commercial value of anything damaged in its hands.
-3. Under EXW the risk passed to the buyer when the goods were placed at the buyer's disposal at the seller's premises, so the collection and the loading were at the buyer's risk; EXW imposes no insurance duty on the seller, and covering the collection leg was the buyer's own arrangement to make.
-4. The manufacturer must compensate, because a seller always insures the goods until collection is complete, so the seller's insurers must answer for damage occurring before the truck departs.
+1. The manufacturer must pay, because responsibility stays with the seller until the goods leave its premises.
+2. The trucking firm must pay in full, because a carrier is automatically liable for anything in its custody.
+3. The factory bears the loss, because under EXW the risk passed when the machine was placed at its disposal.
+4. The manufacturer's insurer must pay, because a seller always insures the goods until collection is complete.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -45,10 +45,10 @@ Which statement best describes the position of the two policies?
 
 POINTS: 1
 OPTIONS:
-1. Both policies comply, because the seller under either term may select whichever ladder level best matches the cargo's character, since the Incoterms 2020 insurance duties name no particular level.
-2. The CIF policy complies and the CIP policy falls short: under CIF the seller must insure at minimum Institute Cargo Clauses (C) for the buyer's benefit, while under CIP the required minimum is the higher (A) level, whatever the cargo's character.
-3. Both policies fall short, because CIF and CIP both impose Institute Cargo Clauses (A) as an absolute maximum that no policy may exceed without breaching the trade term.
-4. The CIP policy complies and the CIF policy falls short, because sea-only CIF demands the widest cover while multimodal CIP, whose risks are spread across more carriers, demands only (C).
+1. Both comply, because the seller may choose whichever level best suits the cargo under either of the terms.
+2. Only the CIF policy complies, because CIF requires at least Clauses (C) while CIP requires Clauses (A).
+3. Neither complies, because both terms set Clauses (A) as a maximum that no policy is allowed to exceed.
+4. Only the CIP policy complies, because sea-only CIF demands the widest cover and CIP demands only Clauses (C).
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -67,10 +67,10 @@ Which statement best describes the outcome for the two importers?
 
 POINTS: 1
 OPTIONS:
-1. Importer M bears its loss alone, because cargo deliberately jettisoned sits outside every sharing rule, while Importer N, whose goods were untouched, owes nothing to anyone.
-2. The jettison was the master's unilateral act, so the vessel's owners alone must compensate Importer M in full, and the declaration cannot bind Importer N without its prior written consent.
-3. The declaration is invalid because the voyage ended safely; general average can arise only where the vessel itself is lost.
-4. Importer M claims its sacrifice through the general average adjustment, and Importer N contributes in proportion to the value its cargo brought safe to the adventure, because the sacrifice preserved the common adventure; cargo owners ordinarily post security for their contributions, typically through their insurers, before delivery.
+1. M bears its loss alone, because jettisoned cargo is outside every sharing rule, and N owes nothing to anyone.
+2. The vessel's owners must compensate M in full, because the master acted alone and N gave no written consent.
+3. Neither M nor N is affected, because general average arises only where the vessel itself has been lost.
+4. M claims for its sacrificed cargo, and N contributes in proportion to the value of its cargo that was saved.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -89,10 +89,10 @@ Which statement best identifies the first point at which the compliance chain fa
 
 POINTS: 1
 OPTIONS:
-1. The first failure is classification: the shipper's duty is to read the safety data sheet and classify the new formulation before anything else, because the packaging standard, the marks, the labels and the declaration are all built on that classification, and a declaration naming a trade name instead of a UN number and proper shipping name presents the chain's outputs without their foundation.
-2. The first failure is documentary: the consignment would be compliant if the supplier's marketing flyer were attached to the file, since the flyer can stand in for the missing safety data sheet.
-3. The first failure is physical: new UN-performance drums make the consignment compliant whatever the papers say, because containment is what actually protects the handlers.
-4. The first failure is at the terminal: responsibility passed to the carrier's trained acceptance staff the moment the container left the gate, so the shipper's file cannot affect the consignment's compliance afterwards.
+1. Classification: without the safety data sheet, the packaging, labels and declaration all lack a sound basis.
+2. Documentation: the file would comply if the supplier's flyer were attached in place of the safety data sheet.
+3. Nowhere: new UN-performance drums make the consignment compliant, whatever the papers say about the contents.
+4. Acceptance: responsibility passed to the carrier's trained staff once the container had left the shipper's gate.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -111,10 +111,10 @@ Which statement best describes what the packing groups record and change?
 
 POINTS: 1
 OPTIONS:
-1. The entries record package size: solvent X travels in larger drums and solvent Y in smaller ones, and the distributor should order its packaging to match the group number.
-2. The entries are the supplier's commercial gradings with no operational meaning; only the hazard class, class 3 in both cases, affects packaging and stowage decisions.
-3. Solvent X presents greater danger within its class than solvent Y: the packing group grades the degree of danger the substance presents — I denoting great danger, II medium danger and III minor danger — and drives the performance standard the packaging must meet, together with the stowage and segregation care around the consignment.
-4. Solvent Y presents the greater danger, because the higher numeral denotes the higher danger, in the same way that the hazard class numbers climb from 1 to 9.
+1. They record package size, so solvent X travels in larger drums and solvent Y travels in smaller ones.
+2. They are commercial gradings with no effect, because only the hazard class decides packaging and stowage.
+3. Solvent X is the more dangerous, so its packaging must meet a higher standard than that of solvent Y.
+4. Solvent Y is the more dangerous, because a higher numeral means a higher danger, as with hazard classes.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -133,10 +133,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The supervisor's experience is the appropriate authority here: segregation decisions rest on personal professional judgment, and years without incidents are practical evidence that this pairing is safe.
-2. The consolidation check is documentary and comes before packing: the classes present are checked for compatibility under the applicable requirements before the container is packed, because a flammable liquid and an oxidising substance each make the other's failure worse; many quiet voyages in the past are not evidence about the next one.
-3. Segregation requirements govern cargo on open vehicles and decks; inside a closed container any pairing may be stowed as space allows, because the container walls separate the goods.
-4. The pairing would be acceptable if the two consignments travelled on separate pallets, since segregation requires only that incompatible goods do not touch.
+1. Load it, because segregation rests on professional judgment and years without incident show the pairing is safe.
+2. Do not load it before checking compatibility, because a flammable liquid and an oxidiser make each other worse.
+3. Load it, because segregation applies to open vehicles and decks, not to goods inside a closed container.
+4. Load it on a separate pallet, because segregation requires only that incompatible goods do not touch each other.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -155,10 +155,10 @@ Which statement best describes how the driver should treat this position?
 
 POINTS: 1
 OPTIONS:
-1. The mismatch is explained by a documented story: the record shows who broke the original seal, on whose authority, why, and which replacement seal was fitted, so the consignment may proceed to its normal checks and stripping, since a seal broken with a record is not tampering.
-2. Any difference between the seal on the doors and the bill of lading makes the container evidence in every case, and even a documented customs examination cannot legitimise it, so the delivery must be refused outright.
-3. The colleague's recollection is sufficient: a verbal account of a customs stop witnessed by the crew settles the matter, and the container may be opened and stripped on that understanding.
-4. The driver should cut off the replacement seal, fit a new seal of his own, note the new number on the delivery documents, and complete the delivery so the vehicle is not delayed further.
+1. Accept the explanation, because the examination record shows who opened it, why, and which seal was fitted.
+2. Refuse the delivery, because no record can justify a seal that differs from the one on the bill of lading.
+3. Accept the explanation, because a colleague's recollection of the customs stop is enough to settle the matter.
+4. Fit a new seal, note its number on the delivery documents, and complete the delivery without further delay.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -177,10 +177,10 @@ Which statement best describes the two exporters' positions?
 
 POINTS: 1
 OPTIONS:
-1. The two positions are identical, because a shipper answers for everything found in its container whatever it did, and nothing it can show makes any difference.
-2. Exporter P is exempt from all scrutiny, because a recorded seal is a guarantee that the container was never opened, while Exporter Q is treated as the importer of the prohibited items.
-3. Neither exporter can be questioned, because responsibility for goods inserted after packing lies with parties outside the trade chain altogether.
-4. Exporter P can use its records — supervised packing, the pack verified against the list before sealing, the seal applied and recorded at packing, and signed handovers to known parties — to show what it packed and where its control ended, so an insertion can be demonstrated to have happened to it; Exporter Q, unable to account for its own load, cannot draw that line.
+1. They are identical, because a shipper answers for everything in its container whatever records it can show.
+2. P is exempt from all scrutiny, because a recorded seal guarantees that the container was never opened.
+3. Neither can be questioned, because goods inserted after packing are the responsibility of outside parties.
+4. P is better placed, because its records show what it packed and where its control ended, and Q has none.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -199,10 +199,10 @@ Which response best reflects the discipline the lesson teaches for instructions 
 
 POINTS: 1
 OPTIONS:
-1. Act on the instruction without delay: the writing style and a familiar signature are sufficient identification, and holding up a confirmed customer's instruction would damage the service relationship.
-2. Verify the instruction by calling the customer on a number taken from the company's own records before anything is acted on, and let the goods move only when the instruction, the record, and the physical reality agree; an emailed change of delivery details is verified, never assumed.
-3. Reply to the email asking the sender to confirm the change, and act once a reply arrives, since the email exchange itself establishes who sent the instruction.
-4. Decline every change of instruction once a consignment is moving, since delivery details can never be altered after dispatch under any circumstances.
+1. Act on it at once, because the style and familiar signature are enough and delay would harm the relationship.
+2. Call the customer on a number from the company's own records, and act only once the change is confirmed.
+3. Reply to the email asking for confirmation, and act once an answer comes back from the same address.
+4. Decline the change, because delivery details can never be altered once a consignment has been dispatched.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -221,10 +221,10 @@ Which sequence best reflects the incident-response framework the module teaches?
 
 POINTS: 1
 OPTIONS:
-1. Notify the insurer and the carrier first and hold the scene exactly as it is until their instructions arrive, since commercial notification must precede every operational step.
-2. Photograph the drum, the pallet positions and the soaked cartons in detail first, then stabilise the leak, since evidence must be preserved before anything else is disturbed.
-3. Make safe first — protect people and stabilise the leaking drum — then preserve the evidence as found: photographs before anything is moved or cleaned, the damaged goods and packaging retained and segregated, nothing repaired or repacked; then notify the parties each within its own process — the forwarder and carrier, the insurer by claim notification, and the authorities a dangerous-goods incident brings in, with safety-related notification preceding commercial steps.
-4. Repack the undamaged stock into sound cartons to protect its saleability, clean the yard before the spill spreads, and file the incident report once the outcome of any claim is known.
+1. Notify the insurer and carrier first, and leave the scene exactly as it is until their instructions arrive.
+2. Photograph the drum and cartons in detail first, and stabilise the leak once the evidence is recorded.
+3. Make people and the drum safe first, then record and keep the evidence, then notify the parties concerned.
+4. Repack the undamaged stock and clean the yard first, and file a report once the claim's outcome is known.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -243,10 +243,10 @@ Which statement best describes the correct handling of this finding?
 
 POINTS: 1
 OPTIONS:
-1. The surplus is a discrepancy like any other: it is traced through the records — the invoice, the packing list, the purchase order, the supplier's dispatch papers — and regularised before any stock figure moves, because undeclared extra goods create record and customs discrepancies that must be declared and corrected, not quietly absorbed.
-2. The colleague is right: an over shipment is a gain with no injured party, so increasing the stock record by four closes the matter, and discrepancies matter only where goods are missing.
-3. The container should be resealed at once and returned to the carrier unopened, since any surplus is necessarily a carrier's mis-delivery and must go back before it is counted.
-4. The surplus should be left to surface in the annual stock count's variances at year end, since customs requirements apply only to shortages, never to extra goods.
+1. Trace the surplus through the documents and regularise it, because undeclared extra goods must be corrected.
+2. Add the four cartons to stock, because an over shipment is a gain and discrepancies matter only for losses.
+3. Reseal the container and return it, because any surplus must be a mis-delivery on the part of the carrier.
+4. Leave it for the annual stock count, because customs requirements apply to shortages and not to extra goods.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -265,10 +265,10 @@ Which response best reflects the way the module teaches a systemic delay to be m
 
 POINTS: 1
 OPTIONS:
-1. No communication is owed: nobody in the office caused the grounding, and clients watching the news will understand the schedule consequences without a message.
-2. Each affected client should be told that the forwarder's own performance is unaffected and that any delay is a matter between the client and the vessel's owners, whom the client should pursue directly.
-3. Every affected booking should be moved to air freight immediately, with the revised invoices sent before any notification, so that the promised dates are protected whatever the cost.
-4. The affected bookings are identified, and each client is re-planned early — the named, dated cause, a revised estimated arrival built on the expected reopening, and the options: hold for the new date, supply from alternative stock, or expedite a critical portion by a faster mode — while mitigation is chosen with total-cost eyes and the event is recorded, so that quotations, transit-time assumptions and the contingency plan are updated rather than silently returning to the old map.
+1. Send no message, because the forwarder did not cause it and clients will have seen the news for themselves.
+2. Tell clients that the forwarder is not at fault and that they should pursue the vessel's owners directly.
+3. Move every booking to air freight at once, and send the revised invoices before telling the clients why.
+4. Contact each client early with the cause, a revised arrival date and the options, and record the event.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.

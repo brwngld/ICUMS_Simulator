@@ -290,10 +290,10 @@ A sealed container moves north under a regional transit arrangement. At an en-ro
 Which course of action is correct?
 POINTS: 1
 OPTIONS:
-1. Replace the seal with a spare from the vehicle's kit, note the new number on the document, and continue so the transit period is kept.
-2. Continue to the destination and raise the discrepancy at discharge, because only the office of destination can deal with seal matters.
-3. Stop at the checkpoint, record both numbers and the circumstances, and report the discrepancy immediately to the customs officers at the transit checkpoint, leaving the seal untouched for customs to inspect and decide.
-4. Hand the officers a small on-the-spot payment to record the seal as verified, and continue without delay.
+1. Fit a spare seal from the vehicle's kit, note the new number on the document, and continue on schedule.
+2. Continue to the destination and report it there, because only that office can deal with seal matters.
+3. Stop, record both numbers, and report it to customs at the checkpoint, without touching the seal.
+4. Make a small payment to the officers to record the seal as verified, and continue without any delay.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -311,10 +311,10 @@ At a busy land border, trucks queue for hours while each country's agencies insp
 Which statement best describes them?
 POINTS: 1
 OPTIONS:
-1. A one-stop border post removes customs control from transit movements, so compliant trucks cross without documents, seals, or inspection.
-2. Coordination approaches — pre-arrival data, synchronised checks, harmonised operating hours, and one-stop border posts under which neighbouring countries coordinate or jointly process specified formalities — reduce duplicate processing and let offices prepare decisions before the truck arrives, while the deepest fix remains a document file that is complete before departure.
-3. Border congestion is fundamentally a revenue problem, so raising processing fees at crossings funds the extra staff needed to eliminate queues.
-4. The practical remedy is for drivers to choose their own faster roads around the congested crossing, since the authorised transit route is only a recommendation.
+1. One-stop border posts, which remove customs control so that trucks cross without documents or inspection.
+2. Advance data, shared checks and one-stop posts, which cut duplicate work and let offices prepare early.
+3. Higher processing fees, which pay for the extra staff needed to remove the queues at busy crossings.
+4. Free choice of road, which lets drivers avoid the crossing because the authorised route is only advice.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -332,10 +332,10 @@ A sealed container travelling under a regional transit arrangement reaches the c
 Which option best describes what actually ends the transit and releases the guarantee?
 POINTS: 1
 OPTIONS:
-1. The guarantee is released when the truck crosses the border into the destination country; the destination office needs only to note the arrival.
-2. The transit ends with the transit discharge at the destination office: the seal is verified against the document and removed, the goods are checked against the transit document, the procedure is formally closed, and only then is the guarantee released and the goods entered for their true purpose, usually import for home consumption.
-3. The guarantee was released at the office of departure when the sealed truck left, because responsibility passed entirely to the driver at that moment.
-4. The transit ends when the driver returns the empty vehicle to the transport company's depot and hands over the trip paperwork.
+1. Crossing the border into the destination country, because the destination office only notes the arrival.
+2. Discharge at the destination office, where customs checks the seal and goods and closes the procedure.
+3. Departure of the sealed truck, because responsibility passed entirely to the driver at that moment.
+4. Return of the empty vehicle to the transport company's depot, where the trip paperwork is handed over.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

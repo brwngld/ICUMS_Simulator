@@ -270,10 +270,10 @@ A distribution business in Accra is preparing to launch a new range of packaged 
 Which option best describes the most appropriate forecasting approach?
 POINTS: 1
 OPTIONS:
-1. Use the moving average on the different range's figures, because any numerical method is more reliable than judgement when launch decisions are pending.
-2. Use qualitative forecasting: expert judgement from the sales team, structured market surveys of retailers and customers, and a Delphi-style expert panel, since no sales history exists for these products.
-3. Fit a regression linking demand to driver variables, using the new products' own sales data accumulated after launch, and delay all purchasing decisions until the model is available.
-4. Forecast nothing before launch, because demand for a genuinely new product cannot be estimated and every commitment should simply be avoided.
+1. Use the moving average on the other range, because any numerical method is more reliable than judgement.
+2. Use expert judgement and market surveys, because there is no sales history for these products to work from.
+3. Use regression on the new products' own sales after launch, and delay all purchasing decisions until then.
+4. Use no forecast before launch, because demand for a new product cannot be estimated and should be avoided.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -291,10 +291,10 @@ At a consumer-goods importer, the monthly demand review produces a festive-seaso
 Which statement best describes what the sales and operations planning process should produce?
 POINTS: 1
 OPTIONS:
-1. The demand plan stands unchanged, because the sales function owns the customer-facing number and operations must simply commit to matching it.
-2. The supply plan stands unchanged, because physical capacity is the binding reality and sales must be told to reduce the number to whatever supply can deliver.
-3. A single reconciled plan, approved at the executive meeting, that balances the demand number against supply capacity, inventory, and the financial view, with the trade-offs, a pre-build, a shifted promotion, an adjusted plan, chosen explicitly.
-4. Both plans are kept separately and each function works to its own number, with the differences noted and reconciled when the year-end accounts are prepared.
+1. The demand plan, unchanged, because sales owns the customer's number and operations must commit to it.
+2. The supply plan, unchanged, because capacity is the reality and sales must reduce its number to match.
+3. One agreed plan that balances demand, supply and finance, with the trade-offs chosen openly by managers.
+4. Both plans, kept separately, with the differences noted and reconciled when the year-end accounts are done.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -312,10 +312,10 @@ A factory manager notices that orders arriving from an importer swing far more t
 Which statement best explains both the original pattern and the improvement?
 POINTS: 1
 OPTIONS:
-1. Consumer demand is inherently more volatile than retail sales data suggests, so the factory swings were real and the improvement came from demand genuinely steadying.
-2. Transport capacity along the chain varied between months, causing irregular deliveries and therefore irregular ordering, and the improvement came from better vehicles.
-3. Order variability amplifies upstream through demand-signal distortion, order batching, price fluctuations, and shortage gaming, and the remedies worked because they attack those causes: shared sales data, smaller and more frequent orders, and stable pricing.
-4. Warehouse space at the wholesaler was too small, forcing irregular ordering, and the improvement came from building additional storage capacity.
+1. Consumer demand was truly volatile, and the improvement came when that demand settled down by itself.
+2. Transport capacity varied from month to month, and the improvement came from using better vehicles.
+3. Orders exaggerate demand as they move upstream, and shared data and steadier ordering reduced the effect.
+4. The wholesaler's warehouse was too small, and the improvement came from building extra storage space.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

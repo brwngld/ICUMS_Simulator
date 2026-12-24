@@ -244,10 +244,10 @@ Which action best reflects the discipline this lesson teaches?
 
 POINTS: 1
 OPTIONS:
-1. Sign the delivery note clean so the driver is not delayed, photograph the cartons afterwards, and raise any claim later if the damage turns out to be significant.
-2. Note the crushed and wet cartons on the delivery document before signing, photograph the damage as found, retain the damaged goods and packaging for survey, and notify the forwarder and insurer so that both claim channels can open with the evidence intact.
-3. Refuse the entire delivery, send every carton back unrecorded, and ask the supplier to send a complete replacement consignment.
-4. Accept the delivery, repack the intact tiles into sound cartons, discard the crushed ones, and deduct their value from the supplier's next invoice.
+1. Sign the note clean so the driver is not delayed, photograph the cartons later, and claim if it proves serious.
+2. Write the damage on the note before signing, photograph and keep the goods, and notify forwarder and insurer.
+3. Refuse the entire delivery, send every carton back unrecorded, and ask the supplier for a full replacement.
+4. Accept the delivery, repack the intact tiles, discard the crushed ones, and deduct their value from the invoice.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -266,10 +266,10 @@ Which statement best describes the professionally correct response?
 
 POINTS: 1
 OPTIONS:
-1. Wait until the container is safely on another vessel before contacting the client, so that the client receives one complete and final story rather than changing information.
-2. Inform the client that the delay is entirely the shipping line's fault and that no revised arrival date can be given until the goods actually arrive.
-3. Contact the client early with a revised estimated arrival, the cause stated plainly, and the available options — such as expediting a critical portion by a faster mode or drawing on alternative stock — while recording the event and its decisions in the delay record.
-4. Cancel the ocean booking at once and move the whole consignment to air freight to protect the promised date, informing the client after the change has been made.
+1. Wait until the container is on another vessel, so that the client receives one complete and final story.
+2. Tell the client that the shipping line is at fault and that no new date can be given until the goods arrive.
+3. Tell the client now, giving the cause, a revised arrival date and the options, and record the event.
+4. Move the whole consignment to air freight at once to protect the date, and tell the client afterwards.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -288,10 +288,10 @@ Which statement best describes the correct handling of this discrepancy?
 
 POINTS: 1
 OPTIONS:
-1. The supervisor is right: the physical count is the truth, so the record should be adjusted to 96 at once and the four cartons claimed from the carrier.
-2. The shortage must have occurred in transit because the goods were counted on arrival, so the carrier should be notified and the claim pursued before any internal recount.
-3. No action is needed in either direction: the four cartons will surface at the annual stock count, and the variance can be absorbed into that count's tolerances.
-4. The adjustment must wait: the discrepancy is traced through the records first and the physical recount completed, and only then is the file resolved — closing with root cause analysis and corrective and preventive action on the counting method, not merely a corrected number.
+1. The supervisor is right, because the count is the truth, so adjust to 96 and claim the four from the carrier.
+2. The loss happened in transit, because the goods were counted on arrival, so claim before any recount is made.
+3. Nothing needs doing, because the four cartons will surface at the annual count and fit within its tolerances.
+4. The adjustment must wait, because the records must be traced and the goods recounted to find the cause first.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

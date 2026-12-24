@@ -293,10 +293,10 @@ Which action best reflects the seal discipline this lesson teaches?
 
 POINTS: 1
 OPTIONS:
-1. Cut off the mismatched seal, fit a new seal, record the new number on the delivery documents, and complete the delivery so the vehicle is not delayed.
-2. Accept the delivery, because the seal is intact and the consignment documents were correct when the container left the load port.
-3. Stop before opening the container, photograph the seal and the document, record the discrepancy, and report it to the agent so the carrier and, where appropriate, the authorities can investigate while the evidence is preserved.
-4. Refuse the delivery, return the container to the port unopened, and notify the insurer so that a claim can be filed for the cargo's full value.
+1. Cut off the seal, fit a new one, record its number on the documents, and complete the delivery without delay.
+2. Accept the delivery, because the seal is intact and the documents were correct when it left the load port.
+3. Leave it closed, photograph the seal and the document, and report the difference so it can be investigated.
+4. Refuse the delivery, return the container unopened, and ask the insurer to pay the full value of the cargo.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -315,10 +315,10 @@ Which statement best describes what this record set shows?
 
 POINTS: 1
 OPTIONS:
-1. The shortage must have occurred during the ocean carriage, so the carrier is liable by default for the missing cartons.
-2. The weighbridge and seal records are administrative formalities that shed no light on where the shortage arose.
-3. Because the container left the load port at its declared weight with an unbroken seal sequence, the evidence points away from removal in transit and toward a shortfall that already existed when the container was sealed at origin, directing the investigation to the shipper's packing.
-4. Because the delivery driver held the vehicle when the shortage was found, the driver is the most likely cause and should be suspended pending the outcome.
+1. The loss must have happened during the ocean carriage, so the carrier is liable by default for the cartons.
+2. The records are only administrative formalities, so they shed no light on where the shortage happened.
+3. The cartons were probably never packed, because the weight and seal records show no sign of removal later.
+4. The driver is the most likely cause, because the shortage was found while the driver held the vehicle.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -337,10 +337,10 @@ Which statement best describes what certification under the trusted-trader conce
 
 POINTS: 1
 OPTIONS:
-1. It exempts a certified company from all customs formalities and physical inspections in every country it trades with.
-2. It is a paid fast-lane arrangement that any company can obtain by paying the applicable fee, whatever its security controls.
-3. It is a certification by the customs administration that an operator's security controls and compliance record are sound, earning facilitation such as faster processing and fewer inspections, with mutual recognition arrangements allowing the benefits to be recognised between customs administrations.
-4. It is an insurance arrangement under which the certifying body compensates the operator for losses caused by cargo theft or tampering.
+1. It exempts a company from all customs formalities and inspections in every country that it trades with.
+2. It is a paid fast lane that any company can join by paying the fee, whatever its security controls are.
+3. It is customs' recognition of sound security and compliance, which earns faster processing and fewer checks.
+4. It is an insurance arrangement that compensates the operator for losses caused by theft or by tampering.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

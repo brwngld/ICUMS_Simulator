@@ -231,10 +231,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The seller must compensate, because paying the freight to the destination port means bearing the risk of the voyage to that port.
-2. Under CFR the seller pays carriage to the destination, but the risk passed to the buyer when the goods were on board the vessel at the port of shipment, so the buyer bears the voyage loss and any insurance was the buyer's own arrangement.
-3. The shipping line automatically compensates the buyer for the full invoice value of the cargo, so neither trading party bears the loss.
-4. The seller was obliged to insure the goods for the voyage under CFR, so the seller's insurer must pay the buyer's claim.
+1. The seller must compensate, because paying freight to the destination means bearing the risk of the voyage.
+2. The buyer bears the loss, because under CFR the risk passed once the goods were on board at the port of shipment.
+3. Neither party bears the loss, because the shipping line automatically pays the full invoice value of the cargo.
+4. The seller's insurer must pay, because CFR obliges the seller to insure the goods for the whole of the voyage.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -253,10 +253,10 @@ Which statement best explains the demand?
 
 POINTS: 1
 OPTIONS:
-1. The demand is an error, because only the cargo owners whose goods were actually sacrificed or damaged can be asked to contribute.
-2. The carrier has absorbed the loss as an ordinary operating cost of the voyage, and the contribution is simply the recovery of that cost.
-3. A voluntary sacrifice made to preserve the common adventure from a common peril is shared proportionally among ship, cargo, and freight interests, including cargo owners whose goods were untouched, and insurers commonly provide the security before delivery.
-4. General average contributions arise only when the vessel is totally lost, so a demand after a successful salvage must be a scam.
+1. It is an error, because only owners whose goods were actually sacrificed or damaged can be asked to contribute.
+2. It is the carrier recovering an ordinary operating cost of the voyage, which it has already absorbed itself.
+3. It is valid, because a sacrifice made to save the whole voyage is shared by everyone whose property was saved.
+4. It is probably a scam, because general average contributions arise only when the vessel has been totally lost.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -275,10 +275,10 @@ Which option best describes the correct view of the two channels?
 
 POINTS: 1
 OPTIONS:
-1. The manager is right: an all-risks policy covers every loss from every cause, so the carrier's position is irrelevant once cover exists.
-2. The carrier is automatically liable in full for all cargo damage occurring in its custody, so insurance is redundant whenever a carrier can be identified.
-3. The insured must choose one channel only, and abandoning any claim against the carrier increases the amount the insurer must pay.
-4. Carrier liability and cargo insurance are separate channels with different bases: the carrier's responsibility depends on the carriage rules and contract, with their defences and limits, while the policy responds only within its own terms, which exclude some causes of loss.
+1. The manager is right, because an all-risks policy covers every loss from every cause once cover exists.
+2. The policy is not needed, because the carrier is automatically liable in full for damage in its custody.
+3. The company must choose one channel, because dropping the carrier claim increases what the insurer must pay.
+4. The two channels are separate, because each has its own rules and limits and the policy has exclusions.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

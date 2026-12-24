@@ -220,10 +220,10 @@ A consignment travels from an overseas port to a landlocked destination under a 
 Which statement best describes who answers the cargo owner's claim?
 POINTS: 1
 OPTIONS:
-1. The cargo owner must identify the responsible leg first, because each subcontracted carrier answers directly to the cargo owner for its own leg only.
-2. The MTO is responsible to the cargo owner for the whole journey under the single contract and must settle the claim, recovering afterwards from whichever subcontractor it can hold responsible.
-3. The damage claim fails, because multimodal transport documents do not cover damage whose leg cannot be proven.
-4. The last carrier in the chain answers by default, because responsibility passes forward at each handover and ends with the party that delivered the goods.
+1. Each subcontracted carrier, for its own leg only, so the cargo owner must first identify the right leg.
+2. The MTO, for the whole journey, because the owner has a single contract with it.
+3. Nobody, because a multimodal transport document does not cover damage whose leg cannot be proven.
+4. The last carrier, because responsibility passes forward at each handover and ends with the final delivery.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -241,10 +241,10 @@ At a routing meeting, a colleague proposes moving a container by sea and then ra
 Which statement best assesses the colleague's reasoning?
 POINTS: 1
 OPTIONS:
-1. The colleague is correct: intermodal transport is defined by the single contract and the single responsible operator.
-2. The colleague has reversed the terms: intermodal describes goods moving in the same loading unit across modes without handling the goods themselves and says nothing about the contracts, which may be separate for each leg; it is multimodal transport that is defined by the single contract and the one responsible operator.
-3. The colleague is wrong because a journey with only two modes is never intermodal; intermodal transport requires at least three modes.
-4. The colleague is correct in practice, because rail legs always operate under a single contract with the sea carrier.
+1. The colleague is correct, because intermodal transport is defined by one contract and one operator.
+2. The colleague is wrong, because one contract with one operator defines multimodal transport.
+3. The colleague is wrong, because intermodal transport requires at least three modes and this has only two.
+4. The colleague is correct in practice, because rail legs always share a single contract with the sea leg.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -262,10 +262,10 @@ A planner is designing a multimodal export in which a container is discharged at
 Which option best reflects the interface management this lesson teaches?
 POINTS: 1
 OPTIONS:
-1. Plan a realistic buffer of planned dwell at the hub, watch the connection as a tracked milestone, and verify the container's seal and documents at the transfer, so that a slipping connection is visible early and the handover record is complete.
-2. Accept the tightest connection offered, because transfer times at modern hub ports are guaranteed and delays at interfaces do not occur in practice.
-3. Leave the interface unplanned and respond if a problem appears, since buffer time only wastes money in the weeks when no delay occurs.
-4. Concentrate all buffer time at the final destination, so the hub transfer can be scheduled as tightly as possible without consequence.
+1. Allow realistic time at the hub, track the connection, and check the seal and documents at transfer.
+2. Accept the tightest connection offered, because transfer times at modern hub ports are guaranteed.
+3. Leave the transfer unplanned and respond if a problem appears, since buffer time only wastes money.
+4. Put all the spare time at the final destination, so that the hub transfer can be as tight as possible.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

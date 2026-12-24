@@ -258,10 +258,10 @@ QUESTION:
 A truck moving under a customs transit regime arrives at a border post late in the afternoon and finds that the customs system there is not operating. The agent responsible for this border has a pre-agreed escalation procedure. Which response best reflects the practice taught in this lesson?
 POINTS: 1
 OPTIONS:
-1. Continue the journey across the border without completing the transit formalities, and report to customs afterwards.
-2. Wait at the post and inform no one, so that the delay never becomes part of the record.
-3. Stop and report, notify the designated contacts under the escalation procedure, record the intact seal against the transit document, and re-communicate the revised schedule to the affected parties.
-4. Break the seal to confirm the cargo is undisturbed, fit a new seal, and ask the transporter to note the change.
+1. Continue across the border without the formalities, and report to customs once the system is working again.
+2. Wait at the post without telling anyone, so that the delay never becomes part of the movement's record.
+3. Stop and report, contact the people named in the procedure, record the intact seal, and share the new times.
+4. Break the seal to confirm the cargo is undisturbed, fit a new seal, and ask the transporter to note it.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -277,10 +277,10 @@ QUESTION:
 A forwarder learns that a consignment will miss its planned vessel connection and arranges a later sailing. The forwarder informs the trucking company of the new pickup arrangement but overlooks the destination agent, which has already engaged unloading labour for the original arrival date. Which option best explains what went wrong?
 POINTS: 1
 OPTIONS:
-1. The trucking company should have passed the revised schedule to the destination agent on its own initiative.
-2. The failure shows the absence of a working communication plan, which should define who is informed at each milestone and whenever the plan changes.
-3. The destination agent does not need schedule information until the goods have physically arrived in the country.
-4. Nothing could have been done differently, because vessel schedules always change without warning.
+1. The trucking company failed to pass the revised schedule to the destination agent on its own initiative.
+2. There was no working communication plan to say who must be told whenever the schedule changes.
+3. Nothing went wrong, because the destination agent needs no schedule until the goods have arrived.
+4. Nothing could have been done, because vessel schedules always change without any warning.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

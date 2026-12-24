@@ -23,10 +23,10 @@ Which statement best explains the difference in performance?
 
 POINTS: 1
 OPTIONS:
-1. The faster corridor must simply be shorter on the map: distance is the decisive factor in corridor performance, and the auditors' methods cannot have controlled for it properly.
-2. The difference must lie in pavement quality after all: road condition is the only real determinant of how fast cargo moves, so the study's finding of physical parity has to be mistaken.
-3. The difference lies in the procedural layer: the faster corridor's transit documents, seals, guarantees, and agreed checks between neighbouring administrations let trucks cross with less duplicated work, and procedures are corridor infrastructure as real as pavement.
-4. The faster corridor's carriers must simply employ better drivers: operator skill, not network design, is what separates reliable corridors from unreliable ones.
+1. The faster corridor must be shorter, because distance is the decisive factor in how a corridor performs.
+2. The roads must differ after all, because pavement quality is the only thing that decides how fast cargo moves.
+3. The procedures must differ, because documents, seals and agreed checks decide how long trucks stand waiting.
+4. The drivers must differ, because operator skill is what separates reliable corridors from unreliable ones.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -45,10 +45,10 @@ Which should the authority expect to improve door-to-door transit time most?
 
 POINTS: 1
 OPTIONS:
-1. The border package: align the crossing's operating hours with traffic, exchange pre-arrival data so the office can prepare its decisions, and agree joint processing with the neighbouring administration, because the corridor is only as fast as its slowest border and investment buys the whole route only at the bottleneck.
-2. Repave the corridor's best-paved section, because surface quality is the input that sets transit time, and the works will shorten every journey on the route.
-3. Build a new weighbridge at the midpoint of the route, because overloaded vehicles are the main reason trucks queue at borders, so enforcement there will shorten the crossing.
-4. Add truck rest points along the route, because driver fatigue is the largest single cause of lost hours on international corridors.
+1. The border package: longer hours, advance data and joint checks, because most of the time is lost there.
+2. The road package: repave the best section, because surface quality is what sets the transit time overall.
+3. The weighbridge package: weigh trucks midway, because overloading is the main reason for border queues.
+4. The rest-stop package: add rest points, because driver fatigue is the largest single cause of lost hours.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -67,10 +67,10 @@ Which option names it?
 
 POINTS: 1
 OPTIONS:
-1. Raise the crossing's fees and build more examination bays, so that more trucks can be examined at the same time and the queue shortens.
-2. Open the crossing around the clock, so that arriving trucks can be examined at whatever hour they reach the post.
-3. Establish a joint border post in which both countries' agencies process each truck at one stop, so that every vehicle stops once instead of twice.
-4. Introduce risk management: assess arriving consignments and channel them by risk, releasing compliant, low-risk trucks on their documents with little or no physical inspection and concentrating examination where the risk sits.
+1. Raise the fees and build more examination bays, so that more trucks can be examined at the same time.
+2. Open the crossing around the clock, so that trucks can be examined at whatever hour they reach the post.
+3. Establish a joint border post, so that each truck is examined once by both countries instead of twice.
+4. Introduce risk management, so that low-risk trucks are released and only the others are examined.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -89,10 +89,10 @@ Which statement best explains the arrangement?
 
 POINTS: 1
 OPTIONS:
-1. Transit cargo is exempt from customs law altogether: goods in transit pass unwatched, and a state that stopped them for checks would breach the regional transit arrangement.
-2. The movement is secured, not unwatched: the goods travel under customs control on a single transit document, sealed, with a guarantee standing behind the duties at risk until the transit is discharged — borrowed trust that lets the transit state serve a neighbour's cargo while its treasury stays protected.
-3. The goods legally belong to the transit country until they reach the border of the destination country, so there is no import to tax until that moment arrives.
-4. Transit is simply the cheapest way to route a truck: the duty is avoided as a side effect of the lighter paperwork, and nothing stands behind the goods if they leave the arrangement.
+1. Transit cargo is exempt from customs law, so a state that stopped it for checks would breach the arrangement.
+2. The goods stay sealed under customs control, and a guarantee covers the duty until discharge.
+3. The goods belong to the transit country until they reach the next border, so there is nothing yet to tax.
+4. Transit is simply the cheapest routing, and the duty is avoided as a side effect of the lighter paperwork.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -111,10 +111,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The crew may sell if the buyer pays the equivalent of the import duty afterwards, since the revenue is what the transit state actually cares about.
-2. Selling part of the load is an ordinary commercial decision for the crew: the goods are physically in the country, and a sale between willing parties is no concern of customs.
-3. The sale is permissible provided the remainder of the cargo stays sealed and the journey continues on the declared route, since only a full diversion breaks the transit.
-4. Goods in transit never enter free circulation in the transit country: they may not be sold, unloaded, or diverted there except with customs authority, and a roadside sale would put dutiable goods into the local market, trigger a claim on the guarantee, and turn the movement into an investigation.
+1. It is allowed if the buyer pays the equivalent of the duty, since revenue is what the transit state wants.
+2. It is allowed, because the goods are physically in the country and a willing sale is no concern of customs.
+3. It is allowed if the rest stays sealed and on the declared route, since only full diversion breaks transit.
+4. It is not allowed, because goods in transit may not be sold there unless customs gives its authority.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -133,10 +133,10 @@ Which response reflects the transporter's responsibilities under the arrangement
 
 POINTS: 1
 OPTIONS:
-1. Contact the transit customs office without delay, report the obstruction, and obtain authority for the diversion before leaving the authorised route, because route and period are conditions of the release and an unauthorised diversion is the classic transit offence.
-2. Take the alternative road and note the change by hand on the transit document, since the document belongs to the operator and a tidy annotation keeps the file consistent.
-3. Take the alternative road without formality as long as the transit period is still met and the seal remains intact, because the conditions attach to the goods rather than to the road.
-4. Abandon the transit at the obstruction and enter the goods for import in the transit country, since a procedure whose route has failed cannot lawfully continue at all.
+1. Report it to the transit customs office, and leave the route only once it has given authority.
+2. Take the other road and note the change by hand, since the transit document belongs to the operator.
+3. Take the other road without formality, because only the transit period and the seal are conditions.
+4. End the transit there and import the goods, because a procedure whose route has failed cannot continue.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -155,10 +155,10 @@ Which statement best diagnoses the failure and its remedy?
 
 POINTS: 1
 OPTIONS:
-1. The parties were individually at fault after all: competence reviews and refresher training for each of them would have prevented the three gaps.
-2. The move lacked a named orchestrator owning the whole journey: when nobody holds the plan, every party optimises its own piece and the interfaces belong to no one; the remedy is to name the lead forwarder as orchestrator and give it authority to set the plan, hold a departure when a document line is red, and demand status from every party.
-3. Written coordination artifacts were unnecessary on a familiar corridor: experienced parties know their jobs, and the paperwork of matrices and plans adds delay without adding control.
-4. The remedy is volume: every party should update every other party constantly by telephone and message, because coordination means more communication.
+1. The parties were at fault individually, so competence reviews and training would have closed the gaps.
+2. Nobody owned the whole journey, so a lead forwarder should be named with authority over the plan.
+3. Nothing structural was missing, because experienced parties on a familiar corridor need no written plans.
+4. There was too little communication, so every party should update every other party constantly by telephone.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -177,10 +177,10 @@ Which statement best captures the discipline the coordinator missed?
 
 POINTS: 1
 OPTIONS:
-1. Documents are verified at each interface as custody passes, so checking en route is the designed control, and assembling the file earlier would add nothing to it.
-2. Digital systems make the document matrix unnecessary: a single-window declaration and electronic transit data assemble and validate the file on their own as the move proceeds.
-3. The document matrix is completed before the goods move and audited row by row before departure, because documents are the permission slips that let each interface function, and a gap discovered at a border cannot be conjured there.
-4. The receiving border agent owns every document gap on arrival, so the origin coordinator had no outstanding duty once the truck had been dispatched.
+1. Documents are checked at each handover on the way, so completing the file earlier would add nothing to it.
+2. Digital systems complete the file on their own, so a document matrix is no longer needed for the journey.
+3. The document list must be checked before departure, because gaps are hard to fix at a border.
+4. The border agent owns every gap on arrival, so the coordinator's duty ended when the truck was dispatched.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -199,10 +199,10 @@ Which statement best assesses the forwarder's practice?
 
 POINTS: 1
 OPTIONS:
-1. The forwarder is right: information should travel ahead of the goods, because advance data lets the next office risk-assess and prepare before the truck arrives, and it lets the destination agent arrange clearance, transport, and labour for the plan that will actually arrive.
-2. The colleague is right: presenting the transit document at every office is what the procedure requires, so advance copies and early schedules add nothing that the carried papers do not already provide.
-3. Both are partly right: advance data helps the office, but schedule details should be withheld from the destination agent until the goods physically arrive, so that changed plans create no obligations.
-4. The forwarder's practice substitutes for the border formalities: with the data lodged ahead, the seal and document checks at the crossing can be spared for that movement.
+1. The forwarder is right, because advance information lets the office and the agent prepare before arrival.
+2. The colleague is right, because the procedure requires only the papers that are carried on the truck.
+3. Both are partly right, because the office needs early data but the agent should wait until the goods arrive.
+4. The forwarder is right, because advance data replaces the seal and document checks at the crossing.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -221,10 +221,10 @@ Which statement best assesses the colleague's reasoning?
 
 POINTS: 1
 OPTIONS:
-1. The colleague is right: separate contracts oblige each carrier to unpack and repack the goods on its own leg, so re-handling at each mode change is the price of assembling a journey.
-2. The colleague has the term wrong but the practice right: any movement booked on separate contracts is through transport, and through transport always involves handling the goods between stages.
-3. The colleague has tied the loading unit to the contracts, but the two questions are separate: intermodal describes goods moving in the same loading unit across modes without handling the goods themselves, whatever the contract shape — separate contracts per leg are fully compatible with one container carried unopened throughout, and multimodal is what a single contract with one responsible operator would add.
-4. The colleague is wrong only about the label: a journey combining sea and rail is automatically multimodal, because the sea carrier's booking always imposes a single contract covering the inland leg.
+1. The colleague is right, because separate contracts oblige each carrier to unpack and repack on its own leg.
+2. The colleague is half right, because this is through transport, which always involves handling the goods.
+3. The colleague is wrong, because intermodal depends on keeping one loading unit, not on having one contract.
+4. The colleague is wrong, because the sea booking automatically makes the whole journey a multimodal one.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -243,10 +243,10 @@ Which statement best describes the buyer's claims position?
 
 POINTS: 1
 OPTIONS:
-1. The three carriers are jointly liable for the whole journey, so the buyer may recover the full loss from whichever of them it chooses to pursue.
-2. The claim follows the leg: under separate contracts each carrier answers only for its own performance, so the buyer must localise the damage to a leg and claim under that leg's contract — and where no record localises it, each carrier can point to the leg after its own, while the seam between the contracts may belong to no carrier at all.
-3. The claim fails outright: goods that travelled under more than one contract cannot be claimed for at all, whatever the local evidence shows.
-4. The last carrier in the chain answers by default, because responsibility passes forward at each handover and ends with the party that delivered the goods to the warehouse.
+1. The three carriers are jointly liable, so the buyer may recover the full loss from whichever it chooses.
+2. Each carrier answers only for its own leg, so the buyer must first show on which leg the damage happened.
+3. No claim is possible, because goods that travelled under more than one contract cannot be claimed for.
+4. The last carrier answers by default, because responsibility ends with the party that delivered the goods.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -267,10 +267,10 @@ Which statement best assesses the design?
 
 POINTS: 1
 OPTIONS:
-1. The design is sound: a promised delivery date disciplines the whole chain, and planning for delay would only invite it.
-2. Buffer belongs at seaports, where congestion is known and documented; a land border crossing needs no planned dwell, because its formalities are procedural rather than physical.
-3. Any ordinary formalities can be absorbed by making up time on the open road, so planned dwell at the border can safely be set to zero.
-4. The planner has confused the two dwellings: planned dwell at an interface is a buffer — time bought so that a late arrival or a slow examination is absorbed where it is cheap — while unplanned dwell is delay discovered at the worst point of the chain, with the onward legs already booked and the storage and demurrage clocks ready to run; buffers are risk management with a calendar, and each should carry a milestone so its consumption is noticed while alternatives still exist.
+1. It is sound, because a promised date disciplines the whole chain and planning for delay only invites it.
+2. It is sound for a land border, because buffers belong at seaports, where congestion is known and recorded.
+3. It is sound if drivers are quick, because time lost at the border can be made up on the open road.
+4. It is risky, because planned time at the border absorbs delays that would cost far more later in the chain.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.

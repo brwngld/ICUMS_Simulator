@@ -226,10 +226,10 @@ The managing director of a distribution company tells the quarterly review: "Fro
 Which statement best evaluates this instruction?
 POINTS: 1
 OPTIONS:
-1. The instruction is sound provided the company enlarges its warehouses before raising the service levels.
-2. The instruction mistakes a policy decision for its abolition: protection grows disproportionately as the target nears completeness, and covering every conceivable outcome carries carrying costs that soon exceed any stockout cost, so professional practice sets a chosen target for each segment with its residual risk named and accepted.
-3. The instruction is achievable because service levels are controlled by the stock the company already holds, and existing buffers were sized generously enough.
-4. The instruction will succeed because stockouts are caused mainly by suppliers, so a 100 per cent internal target removes them.
+1. It is sound, provided that the company enlarges its warehouses before it raises the service levels.
+2. It is unrealistic, because the last few per cent cost more than the stockouts they would prevent.
+3. It is achievable, because the stock the company already holds was sized generously enough for it.
+4. It will succeed, because stockouts are caused mainly by suppliers and not by the company's targets.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -247,10 +247,10 @@ A wholesaler serves the north of the country from a Kumasi store and the south f
 Which statement best describes the inventory effect of the proposal?
 POINTS: 1
 OPTIONS:
-1. The central store must hold the sum of the two regional safety stocks, because total demand is unchanged, so no stock is released.
-2. The pooled safety stock can be smaller than the combined regional buffers, because independent local swings partly cancel when demands share one pool, though replenishment to the more distant region becomes slower or costlier to transport.
-3. Pooling eliminates stockouts entirely, because one large store cannot run short when two smaller stores could.
-4. Pooling has no effect on total stock, because safety stock depends only on the item's unit value and not on where it is held.
+1. The central store must hold the sum of both safety stocks, because total demand has not changed at all.
+2. The pooled safety stock can be smaller, because regional swings partly cancel, but the north waits longer.
+3. Pooling removes stockouts entirely, because one large store cannot run short as two smaller ones could.
+4. Pooling changes nothing, because safety stock depends on the item's unit value and not on its location.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -268,10 +268,10 @@ A distributor's stock review shows two items. A consumable filter turns over 12 
 Which statement best evaluates the proposal?
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because a higher turnover is always better and any item with low turnover is over-stocked by definition.
-2. The proposal is unsound, because the impeller's high days of supply is a deliberate buffer against a long lead time and expensive failure; the measures locate questions rather than answer them, and judgement depends on the item's role, lead time, and criticality.
-3. The proposal is unsound because turnover cannot be measured for spare parts, only for consumables.
-4. The proposal is sound, because both items are selling steadily and therefore their stock positions must be equally healthy.
+1. It is sound, because higher turnover is always better and any item with a low turnover is over-stocked.
+2. It is unsound, because the impeller's stock is a deliberate buffer against a long wait and costly failure.
+3. It is unsound, because turnover can be measured only for consumables and never for spare parts like this.
+4. It is sound, because both items are selling steadily and so their stock positions are equally healthy.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
