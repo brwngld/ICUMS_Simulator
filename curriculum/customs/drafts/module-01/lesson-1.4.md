@@ -51,9 +51,10 @@ The supporting documents include:
 
 - a genuine commercial invoice;
 - a bill of lading;
-- a classification and valuation report;
 - a certificate of origin, where one applies;
 - an import permit, where one applies.
+
+The Act also lists a classification and valuation report. In practice, agents don't attach one, because customs officers classify and value the goods.
 
 Section 49 gives a time limit too. The declaration must be filed within **seven working days** from the final discharge of the goods. Final discharge means that all the goods meant for Ghana have been unloaded.
 

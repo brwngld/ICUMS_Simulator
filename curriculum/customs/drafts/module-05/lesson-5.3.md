@@ -1,158 +1,205 @@
-=== KEY CONCEPT ===
-HEADING: The manifest chain starts with the master's report
-BODY:
-The supporting-document chain does not begin with the declaration — it begins before the goods are discharged, with the master's report. Section 17 provides the report to be made on arrival of the conveyance: the craft's own statement of what it has brought into the country. Section 16 states the arrival obligations the report rides on, and section 18 supplies the consequence of failing to report or account for packages reported.
+# Lesson 5.3: Manifests, attachments, permits and electronic supporting documents
 
-The report is the manifest chain's root because everything that follows reconciles to it: the discharge list counts what came ashore against what was reported; the declarations claim goods the report brought in; the transport documents' counts match the report's counts. In the electronic environment, the report's data enters the system at the border's edge, and every downstream document links back to it — the linkage rule of the previous lesson, applied at the arrival's edge.
+=== SUMMARY ===
+A declaration is a claim, and the supporting documents are the evidence. This lesson explains how the manifest, the attached documents and the permits work together in an electronic system, and what to do when one is missing or doesn't agree with the others.
 
-The learner's picture of the chain: report (the craft's statement) → discharge (the supervised unloading under section 21) → storage in the controlled area (section 5(1)(b)) → declarations claiming goods from the report. The chain's proof is its consistency, and its root is the master's report.
-
-=== KEY CONCEPT ===
-HEADING: Attachments: the evidence that travels with the entry
-BODY:
-Section 14 requires documents to be submitted with the entry, and the electronic environment carries them as attachments — the electronic record definition at work: a record created, generated, sent, communicated, received, or stored by electronic means. The invoice, the transport document, the packing list, the certificates: each lodged as an electronic record with the declaration, authenticated and preserved.
-
-What the electronic form changes is reach and durability, not weight. The attachment is the same evidentiary statement the paper document was — the invoice's commercial facts, the packing list's physical facts — and the electronic record rules mean the evidence is preserved with the declaration for the audit trail of section 7. The authentication rules ensure the attachment's maker is identifiable: an electronic signature authenticates what was lodged and by whom.
-
-The learner's discipline transfers intact: attachments are verified before lodgement, consistent with the declaration and with each other. The environment's contribution is that the verified file is complete in the record — the attachments cannot be separated from the declaration they prove.
+=== OBJECTIVES ===
+- Explain how the manifest and the declaration are matched.
+- List the documents that a declarant provides with a declaration.
+- Prepare attachments that an officer can actually use.
+- Explain what a permit does and what it doesn't do.
+- Choose the right action when a document is late or wrong.
 
 === KEY CONCEPT ===
-HEADING: Permits: the restricted-goods allowance, evidenced
+HEADING: Two stories about one shipment
 BODY:
-Certain goods may cross the border only as the law allows, and the allowance is evidenced by a permit or certificate from the controlling agency. Section 151's definitions frame the states: "prohibited goods" are goods whose importation or exportation is prohibited by law; "restricted goods" are goods whose importation or exportation is restricted by law. Restricted goods move under the condition the restriction imposes — and the permit is the evidence that the condition is satisfied.
+Customs hears about a shipment from two sides.
 
-In the electronic environment, the permit travels as an attachment to the declaration — an electronic record evidencing the agency's allowance. The officer's check is the check this lesson's chain supports: the goods' description and code indicate the restriction; the declaration claims compliance; the attached permit evidences it. The permit does not waive the control — it evidences the allowance that makes the control's answer "yes".
+The **carrier** tells the first story. Under section 17 of Act 891, the master or agent must report the cargo within twenty-four hours of arrival from abroad. L.I. 2248 says that the manifest or report is submitted electronically, unless the Commissioner-General decides otherwise.
 
-The agencies' mandates — the Ghana Standards Authority's requirements, the Food and Drugs Authority's controls — are Module 6's subject. This lesson's scope is the documentary shape: the permit as the attachment that turns a restricted good's entry from an assertion into an evidenced claim.
+The **importer** or the agent tells the second story, in the declaration.
+
+These two people often don't know each other. That is what makes the comparison so useful. If both say that container A holds 400 cartons of biscuits, Customs has some confidence. If the manifest says 400 and the declaration says 340, somebody must explain.
+
+An electronic system can make this comparison very quickly. It can look for the bill of lading number, the container number, the number of packages and the weight.
+
+This is why a small typing error can stop a large shipment. One wrong digit in the bill of lading number, and the system can't find the matching record. The goods are there, but on paper they seem not to exist.
 
 === KEY CONCEPT ===
-HEADING: What the officer checks: the chain's consistency
+HEADING: The documents that support a declaration
 BODY:
-The supporting-document chain is checked for consistency, and the check runs in a fixed order: the manifest against the arrival report; the declaration against the manifest; the attachments against the declaration; the goods against all of them.
+Section 49 of Act 891 lists documents that support a declaration. These are the ones that you provide:
 
-Each link's failure is a defined state. A manifest line with no declaration behind it is goods nobody claimed. A declaration referencing goods the manifest does not carry is a claim against goods nobody reported — the linkage rule of the previous lesson. An attachment inconsistent with the declaration it supports — a packing list's counts against the declared quantity — is a discrepancy section 51's missing-or-incomplete-documents provision addresses.
+| Document | What it helps to prove |
+|---|---|
+| Genuine commercial invoice | The sale, the goods and the price |
+| Bill of lading | The transport and the consignee |
+| Certificate of origin, where it applies | Where the goods were made |
+| Import permit, where it applies | That the goods are allowed in |
 
-The electronic environment makes the check faster, not weaker: the linkage and consistency checks are wired into the system's validation, because the chain's rules are provisions and the provisions can be sequenced. The learner's contribution is unchanged: the file that arrives at the check should already be consistent — assembled, verified and reconciled before lodgement, so that the wired check confirms what the professional already knows.
+The Act also lists a **classification and valuation report**. In practice today, agents don't attach one. Customs officers do the classification and valuation themselves, using the declaration.
+
+Notice the words "**where it applies**". Not every shipment needs a permit or a certificate of origin. Part of your job is to find out which ones do.
+
+L.I. 2248 lets Customs ask for other documents too. A packing list, for example, is usually needed because it shows how the goods are packed.
+
+The documents must be available **when the declaration is lodged**, unless the Commissioner-General allows more time at the declarant's request. Lesson 2.2 and lesson 2.3 explained how to read them. Here, the question is how to present them in an electronic file.
 
 === KEY CONCEPT ===
-HEADING: Cargo and stores in the manifest
+HEADING: A good attachment
 BODY:
-The manifest chain's entries are cargo — and section 151's definition draws the line the manifest must respect: cargo is goods other than stores or passenger or crew baggage. The consigned goods the declarations claim are cargo; the vessel's own supplies and the passengers' bags are not, and they follow their own provisions — section 24's aircraft and ship stores regime among them.
+An officer can't pick up your electronic file, turn it to the light and guess. The officer sees only what you upload. A poor copy leads to a question, and a question takes time.
 
-The split matters to the manifest because the manifest's entries are the declaration claims' source: a stores item listed as cargo would present goods for declaration that the procedures do not declare; a cargo item omitted as stores would be goods in the controlled area with no claim behind them. The reconciliation the chain performs assumes the categories are right.
+Before you attach a document, check that it is:
 
-The learner's discipline: read the manifest's categories against the definitions — cargo, stores, baggage — and treat a miscategory as a discrepancy to resolve before the declarations attach. Module 13 returns to the stores regime for duty-free shops and controlled consumption; the manifest's duty is to keep the categories straight at the chain's root.
+- **the right one**, for this shipment and this supplier;
+- **complete**, with every page, front and back where needed;
+- **readable**, straight, sharp and not cut at the edges;
+- **under the right heading**, so that an invoice isn't filed as a packing list;
+- **the final version**, not a draft or a cancelled copy;
+- **clearly named**, for example "Invoice 2291" and not "scan0007".
+
+Keep the originals. L.I. 2248 allows the Commissioner-General to ask a registered user for the **original documents** and a hard copy of the declaration. Uploading a copy doesn't make the original unnecessary.
+
+Never "improve" a document. Changing a date or a figure on a scan, even to correct an obvious mistake, turns a real document into a false one. Ask the person who issued it for a corrected version.
 
 === KEY CONCEPT ===
-HEADING: Authentication: attachments that identify their makers
+HEADING: What a permit does
 BODY:
-The electronic signature definition — the electronic method of authentication prescribed by the Commissioner-General — is what makes the attachment chain accountable. Every electronic record in the chain — the declaration, the attachments, the permits — is authenticated by the prescribed method, which means the record's maker is identifiable and the record's content is attributable.
+Some goods are **restricted**. They may enter Ghana, but only when the right agency agrees. Food, medicine, chemicals and some electrical goods are common examples. The agency's agreement is shown by a **permit** or another approval.
 
-Why the accountability matters to a documents lesson: the supporting file is a system of statements. The invoice states the commercial facts; the packing list states the physical facts; the permit states the agency's allowance; the declaration states the trader's claim. Each statement is made by someone, and the authentication is how the system knows whose statement each record is. The officer's check reads the chain's consistency; the audit's check reads the chain's accountability; and the authentication serves both.
+In an electronic system, the agency can record its decision where Customs can see it. The importer doesn't have to carry a paper from one office to another.
 
-The learner's discipline: attachments are lodged under the prescribed authentication, by the party responsible for them — the trader's documents by the trader's side, the agency's permits by the agency's process. A file whose records cannot identify their makers is a file the chain's accountability cannot support.
+A permit answers one question: "Are these goods allowed in, under these conditions?" It doesn't answer other questions:
+
+- It doesn't pay the duty.
+- It doesn't prove the value or the HS code.
+- It doesn't stop Customs from examining the goods.
+- It doesn't cover goods that aren't listed on it.
+
+Read the details. A permit usually names the importer, the product and the quantity, and it may have an end date. A permit for 200 cartons doesn't cover 260.
+
+Permits also take time. Apply **before the goods are shipped**, not when the container is already collecting charges at the port. Module 6 looks at the agencies one by one.
+
+=== KEY CONCEPT ===
+HEADING: When something is missing or wrong
+BODY:
+Not every problem has the same solution. Start by naming it:
+
+| Problem | What to do |
+|---|---|
+| The document exists but isn't here yet | Ask about a provisional declaration |
+| The document has an error | Ask the issuer for a corrected one |
+| The document was attached to the wrong file | Replace it at once and check both files |
+| The permit was never requested | Contact the agency and tell the client about the delay |
+| The manifest is wrong | Contact the shipping line, which must correct it |
+
+Lesson 4.1 explained the **provisional declaration**. It needs a deposit. The declaration must then be completed within four working days, and the deposit is lost if the documents aren't produced within fourteen days or any longer time allowed.
+
+It can help when a document is late. It can't create a permit for goods that need one.
+
+When Customs or an agency asks a question, answer **that question**, with a document that supports the answer. Sending ten files that nobody asked for makes the officer search again and delays the reply.
 
 === WORKED EXAMPLE ===
-HEADING: A pharmaceutical consignment with its permit attached
+HEADING: The container that "wasn't there"
 BODY:
-Step 1. The goods. An importer's consignment of pharmaceuticals arrives at Kotoka. The goods are restricted: their importation is allowed only as the law provides, with the Food and Drugs Authority's approval evidenced.
+**The situation.** Mercy submits a declaration for ceiling fans. The system can't match it to the manifest. The client is worried and asks if the container has been stolen.
 
-Step 2. The permit. Before lodgement, the importer's agency approval is obtained — the FDA's allowance for the consignment — and it enters the file as an electronic record, authenticated by the process that issued it. The permit names the goods, the quantities and the allowance it evidences.
+**Step 1: Stay calm and compare.** Mercy puts the bill of lading beside her declaration. The bill says **TKM4408162**. She had typed **TKM4408126**.
 
-Step 3. The lodgement. The agent lodges the declaration with the supporting attachments: the commercial invoice, the transport document, the packing list, and the permit. Each is an electronic record; each is authenticated; each is preserved with the declaration.
+**Step 2: Name the problem.** The last two digits are the wrong way round. The container is exactly where it should be.
 
-Step 4. The officer's check. The goods' description and classification indicate the restriction; the declaration claims compliance; the attached permit evidences the allowance — and the permit's goods, quantities and authenticity match the declaration and the file. The chain is consistent, and the control proceeds.
+**Step 3: Check whose mistake it is.** The bill of lading and the manifest agree. The error is in the declaration, so the shipping line has nothing to correct.
 
-Step 5. The release. Section 6(1)'s conditions are met — examination or exemption, no offence, documents acquired, stated conditions (the permit) satisfied — and the goods are released.
+**Step 4: Correct it.** She changes the number, checks the container number at the same time and submits again. The records match.
 
-What does this example demonstrate? The permit is the attachment that turns a restricted good's entry into an evidenced allowance — and the chain's consistency is what makes the evidence checkable.
+**Step 5: Improve the method.** From now on, she copies long numbers in groups, TKM-440-8162, and reads them backwards once.
 
-Key lesson: the restricted good's file must carry its allowance; the officer's check reads the evidence, not the assertion.
+**What this shows.** "Not found" rarely means that the goods are lost. It means that two records don't meet. Compare them, digit by digit, before you telephone anyone.
 
 === WORKED EXAMPLE ===
-HEADING: A missing attachment caught at lodgement
+HEADING: A permit for the wrong quantity
 BODY:
-Step 1. The lodgement. An agent lodges a declaration for machinery consigned to a Ghanaian buyer, with the invoice and transport document attached — but the certificate the machinery's regime requires is not in the file; it is still with the issuing body.
+**The situation.** Osei imports 600 cartons of tomato paste. His permit covers 450. The invoice, the packing list and the manifest all say 600.
 
-Step 2. The wired check. The environment's attachment requirement is checkable at lodgement: the goods' procedure demands the certificate, the declaration's particulars indicate it, and the file lacks it. The lodgement is not accepted into the process as complete; the missing attachment is identified before the declaration's consequences flow.
+**Step 1: See the gap.** 600 − 450 = **150 cartons** aren't covered.
 
-Step 3. The correction. The agent obtains the certificate from the issuing body, attaches it as an electronic record, and the lodgement proceeds complete. The delay is measured in the obtaining, not in a post-release correction.
+**Step 2: Avoid the easy lie.** Osei suggests declaring 450 cartons "so that everything matches". His agent, Priscilla, refuses. The manifest says 600, and the goods would be found on examination.
 
-Step 4. The counterfactual. Had the environment accepted the incomplete lodgement silently, the gap would have surfaced at the officer's check — a clearance in process with an unproven claim, and a correction that costs more the later it happens.
+**Step 3: Find the right office.** Only the agency that issued the permit can change it. She sends the invoice and asks whether the permit can be corrected or a second one issued.
 
-What does this example demonstrate? Section 51's failure mode is wired into the environment — the missing attachment is caught at lodgement, where the correction is cheapest.
+**Step 4: Tell the client the cost.** The container must wait, and there may be storage and line charges. She writes this down for him.
 
-Key lesson: the wired checks are the provisions' protection; the professional's job is to arrive at them with the file complete.
+**Step 5: Prevent it.** Osei had increased his order after the permit was approved. Next time, he will tell Priscilla before he changes an order.
+
+**What this shows.** The permit was real, and the goods were allowed. The numbers still had to agree. When documents differ, correct the wrong document. Never bend the declaration to fit it.
 
 === IMPORTANT NOTE ===
-HEADING: Permits evidence allowances; they do not waive controls
+HEADING: Uploaded doesn't mean approved
 BODY:
-A restricted good's permit evidences the allowance the restriction's condition requires — and the learner must not read it as a waiver of customs control. The goods are still declared, examined or exempted, and released under section 6(1)'s conditions; the permit satisfies one of the stated conditions — the allowance the restriction demands — while the rest of the clearance runs as it would for any goods. The distinction matters in advice: a client holding an agency permit has the restricted good's precondition, not an exemption from the clearance. The officer's check still runs — the permit is verified, the goods are compared, the conditions are met — and the permit's evidentiary role is exactly why it must be in the file: it is the document the check reads.
+When a file uploads successfully, the system is telling you only one thing: it has received a file. It hasn't said that the document is correct, complete or accepted.
 
-=== IMPORTANT NOTE ===
-HEADING: The agencies' portals are outside this lesson's scope
-BODY:
-The agencies' electronic processes — how the Ghana Standards Authority or the Food and Drugs Authority issue their approvals, and how those approvals reach the customs environment — are named-system facts and agency-process facts, and this lesson deliberately stops before them. The systems fact sheet (ghana-electronic-systems.md, planned) will carry the named-system detail; the institutions fact sheet will carry the agencies' process detail; and spec C7 keeps the screens out of the theory. What this lesson teaches is the documentary shape: the permit is an electronic record evidencing the allowance, attached to the declaration, authenticated, preserved. The rule is stable; the portals will change around it. The learner who needs the portal detail in practice verifies it from the agency's own published processes — with the citation.
+New staff often tell clients, "All your documents have been approved," when they mean, "All your documents have been attached."
+
+Use exact words. "Attached", "under review", "queried" and "approved" are four different situations, and your client may make business plans based on the one you choose.
 
 === MCQ 1 ===
 QUESTION:
-A consignment of restricted goods arrives with its agency permit in the file. Which option best states what the permit does in the clearance?
+Why does Customs compare the manifest with the declaration?
 
 POINTS: 1
 OPTIONS:
-1. The permit waives customs control over the goods entirely.
-2. The permit replaces the declaration; only the permit needs to be lodged.
-3. The permit evidences the allowance the restriction's condition requires — it satisfies one of section 6(1)'s stated conditions, while the rest of the clearance (declaration, control, release) runs as it would for any goods.
-4. The permit transfers ownership of the goods to the issuing agency.
+1. Because both are written by the importer's agent.
+2. Because the manifest shows the duty to be paid.
+3. Because they come from two separate sources.
+4. Because one of them must be thrown away later.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. The lesson's permit block states the documentary shape: restricted goods — defined in section 151 as goods whose importation or exportation is restricted by law — move under the condition the restriction imposes, and the permit is the evidence that the condition is satisfied. The evidence's place in the clearance is one of section 6(1)'s stated conditions: the required documents acquired, the stated conditions met — while the declaration, the control decision and the release run as they run for any goods.
+The correct answer is Answer 3. The carrier reports the cargo, and the importer or agent declares it. When two separate sources agree, Customs can have more confidence.
 
-Answer 1 turns the allowance into a waiver; the goods remain subject to the clearance's full machinery — declared, examined or exempted, released. Answer 2 makes the permit a substitute for the declaration; the permit evidences one condition, it does not state the goods' particulars. Answer 4 invents a transfer that no provision carries.
-
-The takeaway: the permit is the allowance's evidence, not a control's exemption — the restricted good's clearance runs the whole machinery with the permit in the file.
+Answer 1 is wrong because the manifest comes from the carrier. Answer 2 is wrong because duty is worked out from the declaration. Answer 4 is wrong because both records are kept.
 
 === MCQ 2 ===
 QUESTION:
-In the manifest chain, which of the following would NOT be listed as cargo within the meaning of section 151?
+An invoice has the wrong date because of a typing error by the supplier. What should the agent do?
 
 POINTS: 1
 OPTIONS:
-1. A consignment of declared tiles in a container.
-2. Undeclared goods discovered in the same container, awaiting their declaration.
-3. The vessel's own fuel and the crew's personal luggage.
-4. A consignment of machinery for an importer, manifested on the voyage.
-CORRECT: 3
+1. Change the date on the scan before attaching it.
+2. Ask the supplier to issue a corrected invoice.
+3. Attach it and hope that nobody will notice.
+4. Write a new invoice in the supplier's name.
+CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 3. Section 151 of Act 891 defines cargo as goods other than stores or passenger or crew baggage. The vessel's own fuel is a store — the craft's own supply, which section 24's regime governs — and the crew's luggage is passenger or crew baggage: both are excluded from cargo by the definition's own words. The declared tiles, the undeclared goods awaiting declaration, and the manifested machinery are all cargo — goods the manifest chain's declarations claim, including the undeclared ones that section 5(1)(b)'s storage receives.
+The correct answer is Answer 2. Only the person who issued the document can properly correct it.
 
-The distractors are all genuine cargo: the definition's exclusion is narrow and specific — stores and passenger or crew baggage — and the learner's discipline is to keep the manifest's categories aligned with it, because the declarations claim cargo and the other categories follow their own provisions.
-
-The takeaway: cargo is the manifest chain's declared-and-declarable goods; stores and baggage travel under their own regimes — and the manifest that blurs the categories will disagree with the declarations it feeds.
+Answer 1 changes someone else's document and makes it false. Answer 3 leaves a known error in the file. Answer 4 creates a false invoice, which is a serious offence.
 
 === MCQ 3 ===
 QUESTION:
-A declaration is lodged without the certificate its goods' procedure requires. Which option best states the position and the lesson's discipline?
+A client has a valid permit for restricted goods. What does the permit show?
 
 POINTS: 1
 OPTIONS:
-1. The lodgement proceeds and the certificate can be attached whenever convenient.
-2. The certificate is optional, because the declaration's particulars state the goods' origin.
-3. Section 51 provides for missing or incomplete documents, and the environment's attachment requirement is checkable at lodgement — the missing certificate is identified before the declaration's consequences flow, and the discipline is to assemble section 14's file completely before lodging, so the correction is measured in the obtaining.
-4. The missing certificate converts the goods into prohibited goods automatically.
-CORRECT: 3
+1. That the duty has already been paid in full.
+2. That Customs may not examine the goods.
+3. That the declared value has been accepted.
+4. That the goods listed on it are allowed in.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. Section 51 of Act 891 provides for missing or incomplete documents, and the lesson's worked example shows the wired check: the attachment requirement is checkable at lodgement — the goods' procedure demands the certificate, the declaration's particulars indicate it, the file lacks it — and the lodgement is not accepted into the process as complete. The correction happens where it is cheapest: at the obtaining, before the consequences flow.
+The correct answer is Answer 4. A permit shows that the agency allows the listed goods to enter under its conditions.
 
-Answer 1 defers the evidence indefinitely; the declaration's claim is unevidenced until the certificate is in the file, and the consequences should not flow ahead of it. Answer 2 mistakes the assertion for the evidence — the origin stated in the particulars is proved by the certificate, which is why the certificate is the file's requirement. Answer 4 confuses an evidentiary gap with a prohibition; the goods are not prohibited, the entry is incomplete.
+Answers 1 and 3 are separate customs matters. Answer 2 is wrong because Customs can still examine goods that have a permit.
 
-The takeaway: the wired checks catch the gap at lodgement — and the professional arrives at them with the file complete, because the correction is cheapest at the obtaining.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 17, 49 and 51. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 82, 84 and 85. (file: gh-act-li-2016-2248-publication-document.pdf)
+- Food and Drugs Authority, Ghana. https://fdaghana.gov.gh/
+- Ghana Standards Authority. https://gsa.gov.gh/
 
-=== FACTS & SOURCES ===
-- Report on arrival — ACT, s.17; arrival obligations — ACT, s.16; failure to report — ACT, s.18; mooring and unloading — ACT, s.21.
-- Documents to be submitted — ACT, s.14; missing or incomplete documents — ACT, s.51.
-- Electronic record and electronic signature defined — ACT, s.151.
-- Prohibited goods and restricted goods defined — ACT, s.151; cargo defined — ACT, s.151; aircraft and ship stores — ACT, s.24.
-- Release conditions — ACT, s.6(1); post-clearance audit — ACT, s.7.
-- The agencies' requirements (GSA, FDA) cited as permit sources — CPC-GSA and CPC-FDA decks; agency mandates are Module 6's subject.
-- Named-system facts reserved to the ghana-electronic-systems fact sheet (planned); agency portals outside scope — spec C4.6 and C7 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Arrival report within twenty-four hours: section 17(1) of Act 891. Electronic manifest: L.I. 2248, regulation 85. Documents with the declaration: section 49(5) and (6); regulation 82(3). Provisional declaration: section 51.
+- Originals and hard copies: L.I. 2248, regulation 84(2). Extra documents: regulation 90(1)(b).
+- The classification and valuation report is on the Act's list (section 49(6)(c)). In current practice it isn't attached, because customs officers classify and value the goods.
+- The advice on attachments and correcting documents is good practice, not a list in the law.
+- All people, companies, bill numbers and consignments are fictional.

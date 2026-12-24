@@ -1,240 +1,195 @@
-MODULE 5 ASSESSMENT — Electronic Customs Systems and Declarations
-12 questions, 1 point each (platform default pass mark 70%). Questions are arranged in lesson order: Q1-3 test lesson 5.1, Q4-6 lesson 5.2, Q7-9 lesson 5.3, Q10-12 lesson 5.4.
+# Module 5 assessment: Electronic Customs Systems and Declarations
 
-COVERAGE MAP
-Q1  — lesson 5.1 — Term: electronic declaration (s.151) — the medium is defined into the law; misconception: an electronic lodgement is "just data entry" until paper is stamped.
-Q2  — lesson 5.1 — Terms: electronic record and electronic signature (s.151) — the attribution and preservation that give the environment its legal force.
-Q3  — lesson 5.1 — Objective: the agent's authority carried into electronic lodging (s.44) — the licence is not the authority, and the scope must cover the lodgement.
-Q4  — lesson 5.2 — Objective: the consignment linkage rule — the declaration must link to the goods the border actually received (reported under s.17).
-Q5  — lesson 5.2 — Objective: the declarant's responsibility for the particulars; term: false statement (s.151) — the environment preserves and authenticates the statements.
-Q6  — lesson 5.2 — Objective: preparation as verification in a fixed order; term: pre-entry (s.50) as a full entry made early, not a draft.
-Q7  — lesson 5.3 — Objective: the permit's role as the restricted-goods allowance's evidence — it satisfies a stated condition, it does not waive the control.
-Q8  — lesson 5.3 — Term: cargo (s.151) — the manifest chain's categories (cargo, stores, baggage) kept straight at the chain's root.
-Q9  — lesson 5.3 — Objective: missing or incomplete documents (s.51) wired into the environment — the attachment requirement checkable at lodgement.
-Q10 — lesson 5.4 — Objective: the lifecycle's states as legal conditions (the provisions sequenced); Important Note: statuses are legal conditions, not screen labels.
-Q11 — lesson 5.4 — Objective: the payment hooks (ss.71-73) — liability, calculation, payment; the arithmetic reserved to Module 8.
-Q12 — lesson 5.4 — Objective: the audit reads the electronic trail — electronic records (s.151), the section 9 duty, and section 7's window.
+12 questions, 1 point each. Three questions for each lesson. Students see the options as A to D.
 
-
-=== ASSESSMENT Q1 | tests lesson 5.1 ===
+=== ASSESSMENT Q1 | lesson 5.1 ===
 QUESTION:
-A trader's colleague asserts: "An electronic lodgement is only a draft of the declaration — the legal declaration exists when the paper documents are stamped." Which option best evaluates the assertion under Act 891?
+A declaration officer resigns from a clearing agency. What should the agency do about her login?
 
 POINTS: 1
 OPTIONS:
-1. The assertion is correct: the Act recognises only stamped paper as declarations.
-2. The assertion is correct for imports but not for exports.
-3. The assertion is wrong: section 151 defines the electronic declaration as a declaration made electronically to the Commissioner-General, whether personally or on behalf of any person as agent — and the electronic record and electronic signature definitions give the lodgement its force; the electronic form is the declaration, not a draft of one.
-4. The assertion is wrong, but only because the Commissioner-General has discretion to accept electronic declarations in special circumstances.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. Section 151 of Act 891 defines the electronic declaration as a declaration made electronically to the Commissioner-General — whether personally or on behalf of any person as agent — of the particulars of a consignment of goods imported or exported. The electronic record definition (a record created, generated, sent, communicated, received, or stored by electronic means) makes the lodged data a record, and the electronic signature definition (the electronic method of authentication prescribed by the Commissioner-General) authenticates the maker. The three definitions together make the electronic lodgement the declaration itself.
-
-Answer 1 invents a paper-stamping requirement the definitions replaced — the medium is defined into the law, not tolerated by it. Answer 2 invents a direction-of-trade split with no basis. Answer 4 demotes a defined medium to a discretionary tolerance — the definition makes the electronic form the lawful declaration, and the Commissioner-General's prescription governs the authentication method, not the form's existence.
-
-The takeaway: the electronic declaration is the declaration — the definitions are its force, and no paper shadow is required to make it real.
-
-=== ASSESSMENT Q2 | tests lesson 5.1 ===
-QUESTION:
-A learner asks what makes an electronically lodged declaration attributable to a specific maker. Which option best states the answer?
-
-POINTS: 1
-OPTIONS:
-1. Nothing — electronic records are anonymous by nature.
-2. The electronic signature: section 151 defines it as the electronic method of authentication prescribed by the Commissioner-General — the prescribed method identifies the maker of the record, and the electronic record definition preserves the lodgement as a record of the particulars.
-3. The importer's physical presence at the customs office at lodgement time.
-4. The shipping line's confirmation that the goods were loaded.
+1. Keep it open in case she returns to the agency.
+2. Have it closed at once and inform Customs.
+3. Give it to the new officer who replaces her.
+4. Leave it until the yearly licence is renewed.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines the electronic signature as the electronic method of authentication prescribed by the Commissioner-General — the prescription is the design: every declaration in the environment is authenticated the same lawful way, and the authentication identifies the maker of the record. The electronic record definition — created, generated, sent, communicated, received, or stored by electronic means — preserves the lodgement with its particulars, and together the two definitions make the trail attributable: statement, maker, moment.
+The correct answer is Answer B. The registered user is responsible for its logins and must tell Customs as soon as registered details change.
 
-Answer 1 is the anonymity claim the electronic signature definition exists to refute. Answer 3 imports a physical-presence requirement that the electronic medium's whole purpose removes. Answer 4 confuses the transport document's movement facts with the declaration's authentication — the carrier confirms the goods' carriage, not the lodgement's maker.
+Answers A and D leave a way for someone to file in the agency's name. Answer C is wrong because the new officer's work would be recorded under another person's name.
 
-The takeaway: the prescribed authentication is the attribution — the maker is identifiable, the moment is datable, and the audit's trail depends on both.
-
-=== ASSESSMENT Q3 | tests lesson 5.1 ===
+=== ASSESSMENT Q2 | lesson 5.1 ===
 QUESTION:
-An agent lodges declarations electronically for a client under a written authority the client granted two years ago for "one consignment of tiles". The current lodgement is for a consignment of tyres. Which option best states the position under section 44?
+Which information may a user of the National Single Window normally see?
 
 POINTS: 1
 OPTIONS:
-1. The lodgement is valid: the licence covers all customs business, so the scope of the authority is irrelevant.
-2. The lodgement is invalid: the written authority's scope was "one consignment of tiles", and section 44 requires the agent to produce the authority for the specific act — an authority whose scope does not cover this consignment does not authorise this lodgement, whatever the medium.
-3. The lodgement is valid because electronic declarations do not require written authority.
-4. The lodgement is valid if the client would have consented.
-CORRECT: 2
+1. The prices that all other importers paid for the same goods.
+2. The passwords of the workers in other companies.
+3. Every declaration filed in Ghana on that day.
+4. Information that is relevant to the user's own work.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 44 of Act 891 requires the agent to produce authority — the principal's written authorisation for the act performed on the principal's behalf — and the electronic declaration's definition in section 151 carries the duty into the environment ("on behalf of any person as agent"). The authority's scope in the scenario covers one consignment of tiles; the current lodgement is tyres. The licence authorises the profession; the authority authorises the engagement — and this engagement is outside the paper's scope.
+The correct answer is Answer D. Regulation 10 of L.I. 2248 allows access to information that is relevant to the user's operations and doesn't break another user's confidentiality.
 
-Answer 1 makes the licence answer the engagement question — the exact merge the two papers exist to prevent. Answer 3 invents a medium-based exemption: the electronic declaration's definition carries the agency duty into the environment, it does not retire it. Answer 4 substitutes hypothetical consent for the written paper the section requires.
+Answers A and C would expose other businesses' information. Answer B is never acceptable.
 
-The takeaway: the environment carries section 44 intact — the authority's scope must cover the lodgement, and the paper must be producible on demand, whatever the medium.
-
-=== ASSESSMENT Q4 | tests lesson 5.2 ===
+=== ASSESSMENT Q3 | lesson 5.1 ===
 QUESTION:
-A declaration's consignment reference does not match any arrival report in the system. Which option best states why the system refuses to proceed, and what the refusal protects?
+A consignment isn't moving in the system. What is the most useful first question?
 
 POINTS: 1
 OPTIONS:
-1. The refusal is bureaucratic; the reference can be reconciled after release.
-2. The refusal enforces the linkage rule: the declaration must link to the consignment the border actually received (reported under section 17) — without the link, the declaration describes goods nobody reported, and the assessment and release would flow for phantom goods.
-3. The refusal enforces the false-statement rule only; a wrong reference is not material.
-4. The refusal is an error; the goods' description identifies the consignment sufficiently.
-CORRECT: 2
-EXPLANATION:
-The correct answer is Answer 2. The lesson's linkage rule is the substance behind the unique consignment reference: the declaration must be linked to the consignment the border actually received — the goods a conveyance reported on arrival under section 17 of Act 891. A reference matching no report describes goods nobody brought in, and the refusal prevents the declaration's consequences — assessment, payment, release — from flowing for goods that never arrived.
-
-Answer 1 treats a protection as bureaucracy: the linkage is what stops phantom clearances, and its enforcement is cheapest at lodgement. Answer 3 narrows the rule to false statements; the linkage is a prior question — the declaration's target must exist before the particulars' truth even arises. Answer 4 dissolves the thread on the strength of descriptions; the description is the assertion, and the reference is what ties the assertion to reported goods.
-
-The takeaway: the linkage refusal protects the system's first ordering — report brings the goods in, declaration claims goods from the report — and nothing downstream should flow ahead of it.
-
-=== ASSESSMENT Q5 | tests lesson 5.2 ===
-QUESTION:
-An agent lodges a declaration prepared from the client's email summary rather than from the source documents, and the email's quantities were wrong. Which option best states the agent's position?
-
-POINTS: 1
-OPTIONS:
-1. The agent bears no responsibility, because the client supplied the figures.
-2. The agent's position is the lesson's verification failure: the lodged particulars are the declarant's statements under the false-statement definition — verified against the supporting file before lodgement — and the electronic record preserves the wrong figures with the agent's authentication for the audit trail.
-3. The agent's responsibility attaches only to the value, not to quantities.
-4. The agent's responsibility is removed because the environment validated the lodgement.
-CORRECT: 2
-EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines a false statement as a statement made with respect to goods subject to customs control that is false or misleading in a material respect, or a material omission from a required statement — and the lodged particulars are those statements, whoever supplied the raw figures. The electronic record definition preserves the lodgement, and the electronic signature authenticates the agent as the maker. The preparation rule — verification before lodgement — exists because the source documents, not an email summary, are what the particulars must be verified against.
-
-Answer 1 forwards the client's figures as the agent's defence; the authority under section 44 authorises the lodgement, not the accuracy of unverified particulars. Answer 3 narrows the statements to value; the definition reaches every material particular — description, quantity, origin, procedure. Answer 4 mistakes the environment's validation for a verification substitute — the wired check catches what it is built to catch, and the professional's verification is the discipline the trail records.
-
-The takeaway: the trail preserves the agent's statements with the agent's authentication — the verification before lodgement is the agent's own protection, exercised at the source documents.
-
-=== ASSESSMENT Q6 | tests lesson 5.2 ===
-QUESTION:
-A trainee describes the pre-entry as "a draft declaration saved in the system before the goods arrive". Which option best corrects the trainee?
-
-POINTS: 1
-OPTIONS:
-1. The trainee is right: the pre-entry has no legal effect until the goods arrive.
-2. The trainee is wrong: section 151 defines the pre-entry as the entry of goods prior to their importation into Ghana — a full entry made early, whose particulars take legal effect within the entry machinery; the lesson's preparation rule (verification before lodgement) applies to it exactly as to any declaration.
-3. The trainee is wrong because pre-entries are prohibited under the Act.
-4. The trainee is right, provided the pre-entry omits the value.
-CORRECT: 2
-EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines the pre-entry as the entry of goods prior to their importation into Ghana, and section 50 provides the machinery. The pre-entry is a full entry made early — its particulars take legal effect — which is why the lesson's preparation rule applies without modification: the consignment fixed, the particulars prepared from the source documents, the verification chain completed, and only then the lodgement. The draft framing would defeat the pre-entry's whole purpose: the speed it buys exists because the statement was made and checked before the border saw the goods.
-
-Answer 1 accepts the draft framing, which contradicts the definition — an entry is an entry, whenever it is made. Answer 3 asserts a prohibition the Act's own provision refutes. Answer 4 compounds the error with an omission the false-statement definition reaches — a material omission from a required statement.
-
-The takeaway: the pre-entry is an entry made early, not a draft saved late-coming — and its particulars carry the same weight, verified the same way.
-
-=== ASSESSMENT Q7 | tests lesson 5.3 ===
-QUESTION:
-A client holding an agency permit for restricted goods asks his agent whether the permit means the goods "skip customs". Which option best states the accurate answer?
-
-POINTS: 1
-OPTIONS:
-1. Yes — the permit replaces the clearance for restricted goods.
-2. Yes, provided the permit is attached to the declaration.
-3. No — the permit evidences the allowance the restriction's condition requires; it satisfies one of section 6(1)'s stated conditions, while the rest of the clearance runs as it would for any goods: declared, examined or exempted under the risk-based control, and released when the conditions are met.
-4. No — the permit means the goods are prohibited and cannot be cleared at all.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. The lesson's permit block states the documentary shape: restricted goods — defined in section 151 as goods whose importation or exportation is restricted by law — move under the condition the restriction imposes, and the permit is the evidence that the condition is satisfied. Section 6(1)'s release conditions are conjunctive — examined or exempted, no offence found, required documents acquired, stated conditions met — and the permit satisfies the stated-condition element for the restriction. The rest of the clearance is unaffected: the declaration is lodged, the control decision is made, the release follows the conditions.
-
-Answer 1 turns the allowance into a waiver of the machinery — the goods remain under the clearance's full process. Answer 2 treats attachment as the whole requirement: the permit is attached and it evidences one condition, not all of them. Answer 4 confuses restriction with prohibition — prohibited goods are a different defined state (section 151), and the permit's existence proves the goods are in the restricted category, where an allowance is possible.
-
-The takeaway: the permit is the allowance's evidence, not a control's waiver — the restricted good's clearance runs the whole machinery with the permit in the file.
-
-=== ASSESSMENT Q8 | tests lesson 5.3 ===
-QUESTION:
-A manifest lists the vessel's bunker fuel among the cargo entries for its next voyage. Which option best states the position under section 151?
-
-POINTS: 1
-OPTIONS:
-1. The entry is correct: fuel on a vessel is always cargo.
-2. The entry is a miscategory: cargo is defined as goods other than stores or passenger or crew baggage — the bunker fuel is a store, the craft's own supply, which section 24's regime governs; the manifest's cargo entries should carry only the consigned goods the declarations claim.
-3. The entry is correct if the fuel was purchased abroad.
-4. The entry is a miscategory because fuel is prohibited on vessels.
-CORRECT: 2
-EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines cargo as goods other than stores or passenger or crew baggage — a definition that teaches by exclusion. The vessel's bunker fuel is a store: the craft's own supply, governed by the aircraft and ship stores regime of section 24, not by the cargo declarations. The manifest chain's cargo entries feed the declarations — a stores item listed as cargo would present goods for declaration that the procedures do not declare, and the reconciliation the chain performs assumes the categories are right.
-
-Answer 1 ignores the carve-out that is the definition's operative part. Answer 3 invents a purchase-origin test; the fuel's character as the craft's own supply is what makes it a store, wherever it was bought. Answer 4 invents a prohibition that does not exist — stores are lawful, under their own provisions.
-
-The takeaway: cargo, stores, baggage — three categories with three regimes — and the manifest that keeps them straight is the manifest whose declarations reconcile.
-
-=== ASSESSMENT Q9 | tests lesson 5.3 ===
-QUESTION:
-A lodgement is refused because the certificate its goods' procedure requires is missing from the attachments. Which option best states what the refusal means and the professional response?
-
-POINTS: 1
-OPTIONS:
-1. The refusal means the goods are prohibited; they must be re-exported.
-2. The refusal means the environment is faulty; the lodgement should be retried unchanged.
-3. The refusal is section 51's missing-documents provision wired into the environment — the attachment requirement is checkable at lodgement — and the professional response is to obtain the certificate from the issuing body, attach it as an electronic record, and re-lodge: the correction is cheapest at lodgement, before the declaration's consequences flow.
-4. The refusal means the declaration must be abandoned and re-created from scratch.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. Section 51 of Act 891 provides for missing or incomplete documents, and the lesson's worked example shows the wired check: the goods' procedure demands the certificate, the declaration's particulars indicate it, the file lacks it — and the lodgement is not accepted into the process as complete. The electronic environment makes the attachment requirement checkable at lodgement, which is where the correction is cheapest: obtain the certificate, attach it as an authenticated electronic record, re-lodge.
-
-Answer 1 confuses an evidentiary gap with a prohibition — the goods are restricted or conditioned, not prohibited, and the certificate's absence is a file failure, not a goods fate. Answer 2 retries without correcting — the same missing attachment produces the same refusal, because the check is the provision working. Answer 4 invents an abandonment requirement; the lodgement is corrected and resubmitted, not destroyed.
-
-The takeaway: the wired check is section 51 at work — the professional arrives with the file complete, and when the check catches a gap, the correction is obtained and attached before the consequences flow.
-
-=== ASSESSMENT Q10 | tests lesson 5.4 ===
-QUESTION:
-A colleague reads a declaration's screen status "validated" and tells the client: "Your goods are cleared." Which option best evaluates the colleague's statement?
-
-POINTS: 1
-OPTIONS:
-1. The statement is correct: validated means cleared.
-2. The statement is correct if the status is displayed in green.
-3. The statement conflates two states: "validated" is the particulars' completeness and consistency check having passed — one condition in the lifecycle — while release under section 6(1) is a later state requiring examination or exemption, no offence found, the documents acquired, and the stated conditions met, with the duty settled. Statuses are legal conditions read against their provisions, not conclusions.
-4. The statement is correct because validation happens after release.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. The lesson's lifecycle teaches the states as legal conditions in the provisions' order: lodged (section 49's declaration in effect), validated (the particulars' check serving section 14 and section 51), assessed (sections 71 and 72's computation), paid (section 73's settlement), released (section 6(1)'s conditions met). The colleague's statement jumps from the second state to the last — release's conditions include the duty settled and the stated conditions met, none of which validation asserts.
-
-Answer 1 accepts the conflation; the states are distinct because the provisions they express are distinct. Answer 2 imports a display detail into a legal conclusion — the lesson's Important Note warns exactly against reading the label's presentation as the condition. Answer 4 inverts the order: validation precedes release in the provisions' sequence.
-
-The takeaway: statuses are legal conditions read against their provisions — the professional checks the condition, not the label, before telling a client what their clearance has achieved.
-
-=== ASSESSMENT Q11 | tests lesson 5.4 ===
-QUESTION:
-A trainee asks which provisions the assessed and paid states of a declaration rest on. Which option best states the answer?
-
-POINTS: 1
-OPTIONS:
-1. Sections 71, 72 and 73 of Act 891 — liability for duty, calculation of duty, and payment of duty — with the assessment computed from the classification, the customs value and the rates, and the payment settling the assessed liability; the arithmetic itself is Module 8's subject.
-2. Section 6(1), because release and payment are the same state.
-3. Section 151's definitions, which contain the duty rates.
-4. The Incoterms on the commercial invoice, which set the duty directly.
+1. Which step has it reached, and whose turn is it?
+2. Who can release it today without looking at the file?
+3. Which other agent has a faster computer?
+4. How can the declaration be deleted today?
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1. The lesson's payment block names the hooks: section 71 of Act 891 provides liability for duty — who is liable and for what; section 72 provides the calculation — how the duty is computed from the classification, the customs value and the rates; and section 73 provides the payment — the settlement of the assessed liability. The environment's assessed state is that computation performed; the paid state is that settlement completed. The computation's method and figures are Module 8's subject — this module names the hooks.
+The correct answer is Answer A. Knowing the step and the person responsible tells you which office to contact and what it needs.
 
-Answer 2 merges the payment with the release; they are distinct states with distinct provisions — section 6(1) is the release conditions, and the payment must be settled before those conditions can all be met. Answer 3 misattributes the rates to the definitions; section 151 defines terms, and section 1(1) imposes the duties at the Harmonised System rate. Answer 4 gives the delivery term a rate-setting role it does not carry.
+Answer B looks for a way around the checks. Answer C is wrong because the delay is usually a missing action, not a slow computer. Answer D removes the record without finding the problem.
 
-The takeaway: the assessed and paid states rest on ss.71-73 — the learner names the hooks here, and Module 8 fills the arithmetic behind them.
-
-=== ASSESSMENT Q12 | tests lesson 5.4 ===
+=== ASSESSMENT Q4 | lesson 5.2 ===
 QUESTION:
-Three years after a clearance, the Authority opens a post-clearance audit. The trader's agent had verified all particulars before lodgement and the file was retained. Which option best states what the audit will find and why the position is prepared?
+An importer receives the same goods from the same supplier every month. How should the UCR be handled?
 
 POINTS: 1
 OPTIONS:
-1. The audit will find nothing to read, because three years have passed and records expire on release.
-2. The audit will read the electronic trail — the lodged particulars, the validations, the attachments, the assessment and the payment, preserved as electronic records under section 151 — and the trader's records kept under the section 9 duty; the retained file matches the trail, which is exactly the prepared position the lesson's verification discipline builds.
-3. The audit will re-examine the goods physically, which have long left the country.
-4. The audit applies only to traders who have been previously convicted.
+1. Use one reference for all shipments in a year.
+2. Use the supplier's telephone number each time.
+3. Use a new reference for each consignment.
+4. Use a reference only when goods are delayed.
+CORRECT: 3
+EXPLANATION:
+The correct answer is Answer C. The reference is unique to one consignment, even when the goods and the supplier are the same.
+
+Answer A would mix the records of different shipments. Answer B doesn't identify a consignment. Answer D is wrong because the reference is created early, before the declaration.
+
+=== ASSESSMENT Q5 | lesson 5.2 ===
+QUESTION:
+When may a declaration be lodged before the goods arrive in Ghana?
+
+POINTS: 1
+OPTIONS:
+1. When the goods are loaded and the manifest is submitted.
+2. When the buyer has only asked the supplier for a price.
+3. When the goods are still being made at the factory.
+4. When the agent expects the port to be busy that week.
+CORRECT: 1
+EXPLANATION:
+The correct answer is Answer A. Regulation 89 requires the goods to be on board and the manifest to have been submitted. Act 891 also requires approval for pre-entry.
+
+Answers B and C are too early, because there is no shipment on its way. Answer D may be a reason to want pre-entry, but it isn't a condition.
+
+=== ASSESSMENT Q6 | lesson 5.2 ===
+QUESTION:
+An officer tells an agent that the goods will be examined. The agent now remembers an error in the declaration. What is the position?
+
+POINTS: 1
+OPTIONS:
+1. He can still amend it, because the goods are in the port.
+2. It is too late to amend it, so he should tell Customs.
+3. He should say nothing and wait for the result.
+4. He should replace the packing list with a new one.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 7 of Act 891 provides the post-clearance audit — the mechanism that revisits a clearance after release — and the trail it reads is complete: the lodged declaration and its particulars, the validations, the attachments, the assessment and the payment, preserved as electronic records within section 151's definition (records created, generated, sent, received or stored by electronic means). The trader's side is section 9's record-keeping duty — the source documents, correspondence and accounts kept for the retention period the provision states. The lesson's verification discipline is what makes the position prepared: the lodged particulars were verified against the file, so the trail and the file agree.
+The correct answer is Answer B. The right to amend ends when the declarant is told that the goods will be examined. Being open about the error is still the right action.
 
-Answer 1 invents an expiry that the audit's window denies — section 9's retention period is exactly what keeps the records available for it. Answer 3 mistakes the audit for a physical re-examination; the audit reads records, not released goods. Answer 4 invents a conviction precondition that section 7 does not carry.
+Answer A ignores the limit in regulation 89. Answer C hides a known error. Answer D changes the evidence.
 
-The takeaway: the lifecycle's trail is the audit's reading material — the environment preserves it, the trader's duty keeps the trader's side, and the verification discipline is what makes the two match.
+=== ASSESSMENT Q7 | lesson 5.3 ===
+QUESTION:
+The system can't match a declaration to the manifest. What should the agent do first?
 
-=== FACTS & SOURCES ===
-- Electronic declaration, electronic record, electronic signature, declaration, declarant, pre-entry, false statement, cargo, prohibited goods, restricted goods, record defined — ACT, s.151.
-- Report on arrival — ACT, s.17; documents to be submitted — ACT, s.14; missing or incomplete documents — ACT, s.51; time of entry — ACT, s.48; pre-entry — ACT, s.50.
-- Liability for duty — ACT, s.71; calculation of duty — ACT, s.72; payment of duty — ACT, s.73; release conditions — ACT, s.6(1); risk-based control — ACT, s.3; record keeping — ACT, s.9; post-clearance audit — ACT, s.7; aircraft and ship stores — ACT, s.24.
-- The lifecycle's states as the provisions' order (lodged, validated, assessed, paid, released) — the module's lifecycle teaching per the TIMETABLE's workflow topics.
-- Named-system facts reserved to the ghana-electronic-systems fact sheet (planned) — spec C4.6 and C7 applied; the agencies' mandates reserved to Module 6; the calculation's arithmetic reserved to Module 8; audit practice reserved to lesson 14.1 (spec §7 anti-repetition).
+POINTS: 1
+OPTIONS:
+1. Report to the police that the whole container was stolen.
+2. Ask the supplier to send the same goods again.
+3. File a second declaration with the same details.
+4. Compare the bill of lading number with the declaration.
+CORRECT: 4
+EXPLANATION:
+The correct answer is Answer D. The usual cause is a number that doesn't agree, so compare the records before doing anything else.
+
+Answers A and B assume that the goods are lost, without evidence. Answer C repeats the same error and adds a duplicate.
+
+=== ASSESSMENT Q8 | lesson 5.3 ===
+QUESTION:
+A permit covers 200 cartons, but 240 cartons have arrived. What is the correct action?
+
+POINTS: 1
+OPTIONS:
+1. Declare 200 cartons so that the numbers agree.
+2. Change the number on the permit before attaching it.
+3. Ask the agency that issued it about the difference.
+4. Deliver 200 cartons and hide the other 40.
+CORRECT: 3
+EXPLANATION:
+The correct answer is Answer C. Only the agency can correct its permit or issue another one.
+
+Answer A is a false declaration, because 240 cartons arrived. Answer B makes a false document. Answer D hides goods from Customs.
+
+=== ASSESSMENT Q9 | lesson 5.3 ===
+QUESTION:
+A document has been uploaded successfully. What does this prove?
+
+POINTS: 1
+OPTIONS:
+1. That an officer has approved the document.
+2. That the system has received the file.
+3. That the original can now be destroyed.
+4. That the goods won't need any permit.
+CORRECT: 2
+EXPLANATION:
+The correct answer is Answer B. An upload shows only that a file has arrived. Someone must still check it.
+
+Answer A confuses receiving with approving. Answer C is wrong because Customs may ask for the original. Answer D is wrong because permits depend on the goods.
+
+=== ASSESSMENT Q10 | lesson 5.4 ===
+QUESTION:
+For an entry filed electronically, what is the "time of entry" under section 48 of Act 891?
+
+POINTS: 1
+OPTIONS:
+1. The date on which the filing is validated.
+2. The date on which the supplier was paid.
+3. The date on which the goods are delivered.
+4. The date on which the invoice was signed.
+CORRECT: 1
+EXPLANATION:
+The correct answer is Answer A. Section 48 fixes the time of entry for an electronic filing as the date of validation.
+
+Answers B and D happen before the declaration and belong to the sale. Answer C happens after release.
+
+=== ASSESSMENT Q11 | lesson 5.4 ===
+QUESTION:
+A client has paid the duty, but a required permit is missing. What is the position?
+
+POINTS: 1
+OPTIONS:
+1. The goods are released, because payment is the last step.
+2. The duty must be paid a second time before the goods move.
+3. The permit is cancelled, because the duty has been paid.
+4. The goods can't be released until the permit is obtained.
+CORRECT: 4
+EXPLANATION:
+The correct answer is Answer D. Payment is only one of the conditions to check. Required permits must also be obtained.
+
+Answer A forgets the other conditions. Answer B isn't a rule. Answer C is wrong because paying duty doesn't remove the need for a permit.
+
+=== ASSESSMENT Q12 | lesson 5.4 ===
+QUESTION:
+Customs opened a few cartons, and the agent believes that they weren't typical. When must he ask for a further examination?
+
+POINTS: 1
+OPTIONS:
+1. Within six years after the goods have been sold.
+2. After the client has collected the goods.
+3. Before the goods are released and delivered.
+4. Before the ship leaves the port of loading.
+CORRECT: 3
+EXPLANATION:
+The correct answer is Answer C. Regulation 90 doesn't allow the request after the goods have been released and delivered.
+
+Answer A confuses this with the time for keeping records. Answer B is too late. Answer D is impossible, because the goods hadn't yet arrived in Ghana.
