@@ -305,9 +305,9 @@ Which statement best describes this arrangement?
 POINTS: 1
 OPTIONS:
 1. It is a through-flow layout, because goods must travel from one end of the building to the other.
-2. It is a U-flow layout, and it can work well because receiving and dispatch share the same side, provided the zones are arranged so inbound and outbound flows do not cross or block each other.
-3. It is a design fault that makes efficient warehouse operation impossible, so the doors must be rebuilt on opposite walls.
-4. It shows that the warehouse does not need defined zones, because all activity happens at the same doors.
+2. It is a U-flow layout, which works well if inbound and outbound goods are kept from crossing.
+3. It is a design fault that prevents efficient work, so the doors must be rebuilt on opposite walls.
+4. It is a layout that needs no defined zones, because all activity happens at the same set of doors.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -326,10 +326,10 @@ Which option best explains the remedy?
 
 POINTS: 1
 OPTIONS:
-1. Buy more forklifts and pallet trucks so that goods can be moved faster over the long distances.
-2. Store every item beside the dispatch doors, because distance to the door is the only factor that matters in slotting.
-3. Re-slot the warehouse: move the fast-selling items into forward picking locations close to dispatch, and give the far and less accessible locations to the slow-moving items.
-4. Hold larger quantities of the fast sellers so that pickers need to visit the far racking less often.
+1. Buy more forklifts and pallet trucks, so that goods can be moved faster over the long distances.
+2. Store every item beside the dispatch doors, because distance to the door is the only factor that matters.
+3. Move the fast sellers to picking locations near dispatch, and the slow-moving items to the far racking.
+4. Hold larger quantities of the fast sellers, so that pickers need to visit the far racking less often.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -348,10 +348,10 @@ Which statement best describes the correct handling of this load?
 
 POINTS: 1
 OPTIONS:
-1. Put the goods away into reserve storage first, because every received load must be stored before it can be dispatched.
-2. Cross-dock the load: move it from receiving directly to the dispatch area for the scheduled outbound trailers, without putting it away.
-3. Hold the load until the next full stock count confirms the quantities, and only then release it for dispatch.
-4. Return the load to the supplier, because goods already allocated to stores may not pass through a distribution centre.
+1. Put the goods away into storage first, because every load must be stored before it can be dispatched.
+2. Cross-dock the load, moving it straight from receiving to dispatch for that evening's trailers.
+3. Hold the load until the next full stock count confirms the quantities, and only then release it.
+4. Return the load, because goods already allocated to stores may not pass through a distribution centre.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

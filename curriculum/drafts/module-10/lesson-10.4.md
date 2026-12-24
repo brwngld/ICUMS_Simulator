@@ -260,10 +260,10 @@ Which option best describes the figures that should appear in the quotation?
 
 POINTS: 1
 OPTIONS:
-1. A selling price of 10,000 GHS, which the quotation may describe as earning a profit margin of 25 per cent of the selling price.
-2. A selling price of 10,000 GHS, which earns a profit margin of 20 per cent of the selling price, because markup is calculated on cost price while margin is measured against the selling price.
-3. A selling price of approximately 10,667 GHS, because a 25 per cent requirement must always be applied by dividing the cost price by 0.75.
-4. A selling price of 8,000 GHS, because the markup is the provider's internal profit and is never included in the price shown to the customer.
+1. GHS 10,000, which the quotation may describe as a profit margin of 25 per cent of the selling price.
+2. GHS 10,000, which gives a profit margin of 20 per cent, because margin is measured on the selling price.
+3. About GHS 10,667, because a 25 per cent requirement is always applied by dividing the cost by 0.75.
+4. GHS 8,000, because the markup is internal profit and is never included in the price the customer sees.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -282,10 +282,10 @@ Which option best explains the professional conclusion?
 
 POINTS: 1
 OPTIONS:
-1. The all-in quotation is the better commercial choice, because a single inclusive price transfers every risk of the movement to the provider.
-2. The all-in quotation cannot yet be compared with the itemised one, because its scope is unverified, its silences may conceal charges, and its validity expires before the buyer's decision can be made.
-3. The two quotations are equally valuable, because the buyer can accept the all-in price whenever the internal approval finishes, regardless of its stated validity.
-4. The itemised quotation is automatically the more reliable offer, because any provider who itemises charges always operates better than one who does not.
+1. The all-in quotation is better, because a single inclusive price transfers every risk to the provider.
+2. The all-in quotation is not yet comparable: its scope is unclear, and it expires before the decision is made.
+3. The two are equally good, because the all-in price can be accepted whenever the approval is finished.
+4. The itemised quotation is better, because a provider that itemises always operates better than others.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -304,10 +304,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The forwarder must honour the quotation, because a quotation remains binding on the provider until the customer decides to release it.
-2. The exporter owes a late-acceptance penalty to the forwarder, calculated from the day the quotation expired.
-3. The offer lapsed at the end of its validity, so the exporter cannot insist on the original price; the professional path is a fresh quotation and open renegotiation, which protects both sides.
-4. A telephone call accepting the quotation during the first week would have fixed the price permanently, so the exporter should have accepted by phone and organised the shipment later.
+1. The forwarder must honour the price, because a quotation binds the provider until the customer releases it.
+2. The exporter owes a late-acceptance penalty, calculated from the day on which the quotation expired.
+3. The offer has lapsed, so the exporter cannot insist on the old price and should ask for a fresh quotation.
+4. The exporter should have accepted by telephone in the first week, which would have fixed the price for good.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

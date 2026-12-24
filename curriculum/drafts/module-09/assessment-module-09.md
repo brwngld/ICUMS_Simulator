@@ -23,10 +23,10 @@ Which option correctly attributes each matter to the responsible party?
 
 POINTS: 1
 OPTIONS:
-1. Berth assignment rests with the port authority, the misplaced yard container with the terminal operator, and the slow loading and stowing with the stevedores engaged for the vessel's cargo work.
-2. Berth assignment rests with the terminal operator, the misplaced yard container with the customs authority, and the slow loading and stowing with the shipping line's agent.
-3. All three matters rest with the port authority, because it manages the whole port estate and therefore performs every cargo operation inside it.
-4. Berth assignment rests with the stevedores, the misplaced yard container with the shipping line's agent, and the slow loading and stowing with the port authority.
+1. Berthing: the port authority. Misplaced container: the terminal operator. Slow stowing: the stevedores.
+2. Berthing: the terminal operator. Misplaced container: customs. Slow stowing: the shipping line's agent.
+3. All three: the port authority, because it manages the estate and performs every cargo operation inside it.
+4. Berthing: the stevedores. Misplaced container: the shipping line's agent. Slow stowing: the port authority.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -45,10 +45,10 @@ Which statement best describes how this backlog will show up across the rest of 
 
 POINTS: 1
 OPTIONS:
-1. It will remain confined to the paperwork, because documents and cargo belong to separate worlds, so the berths, cranes and gates continue entirely unaffected.
-2. The unreleased boxes occupy yard positions and dwell time grows, the yard fills faster than trucks empty it, re-handling multiplies, quay cranes begin waiting for yard space to clear, and vessel turnaround stretches, because a delay at one node of the port's 24-hour chain propagates to the others.
-3. It will slow only the vessels that brought the unreleased containers, and only while those vessels remain alongside; later arrivals are unaffected.
-4. It will force the port authority to suspend gate operations completely until every declaration is released, because a port cannot run with unreleased cargo inside it.
+1. It stays confined to the paperwork, because documents and cargo are separate and the cranes keep working.
+2. It spreads: the yard fills up, the cranes wait for space, and vessels take longer to turn round.
+3. It slows only the vessels that brought the unreleased containers, and only while they remain alongside.
+4. It forces the port authority to suspend the gates completely until every declaration has been released.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -67,10 +67,10 @@ Which option correctly labels the three movements?
 
 POINTS: 1
 OPTIONS:
-1. Unloading removes the import containers from the vessel onto the quay and hands them into the port's custody, loading places the export containers on board secured for the voyage, and the transhipment containers move from one vessel to another while remaining inside the port estate.
-2. Loading removes the import containers onto the quay, unloading places the export containers aboard, and the transhipment containers must be trucked out through the gate and re-enter before they may join the second vessel.
-3. Loading, unloading and transhipment are three names for the same operation, because every movement performed at a berth is simply cargo handling.
-4. Unloading transfers the import containers directly into the vessel's custody, loading hands the export containers into the port's custody, and transhipment describes the road leg between the two vessels.
+1. Unloading brings the imports ashore, loading puts the exports aboard, and transhipment moves boxes between vessels.
+2. Loading brings the imports ashore, unloading puts the exports aboard, and transhipment goes out through the gate.
+3. All three are names for the same operation, because every movement performed at a berth is simply cargo handling.
+4. Unloading puts imports in the vessel's custody, loading puts exports in the port's, and transhipment is by road.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -89,10 +89,10 @@ Which statement best identifies the facility?
 
 POINTS: 1
 OPTIONS:
-1. It is an inland container depot: an inland facility used for handling and storing containers and, where authorised, providing customs-related services, containing both a container-yard role for the sealed boxes and container-freight-station services for the loose cargo, with empty-container handling alongside.
-2. It is a container freight station, because cargo is handled unpacked there, and the stacked sealed boxes are only a waiting area attached to the station.
-3. It is an empty container depot that has added cargo storage, because the management of empty boxes is the facility's defining purpose.
-4. It is a second container terminal, so a container passing its gate counts as gate-out from the seaport's own custody records.
+1. An inland container depot, because it combines container storage, loose-cargo services and customs functions.
+2. A container freight station, because cargo is unpacked there and the stacked boxes are only waiting nearby.
+3. An empty container depot, because looking after empty boxes is the facility's main purpose and the rest is extra.
+4. A second container terminal, because passing its gate counts as gate-out from the seaport's own records.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -111,10 +111,10 @@ Which statement best evaluates the recommendation?
 
 POINTS: 1
 OPTIONS:
-1. The colleague is right: inland clearance removes the port from the journey, so the depot routing must be cheaper and faster for every trader who uses it.
-2. The recommendation inverts the trade-off: the depot routing adds an extra handling leg with its own time, cost and risk, so a trader whose premises stand near the port and whose cargo is wanted urgently may rationally prefer port-centred clearance, and the depot trade pays only when its gains in space and proximity outweigh the extra leg.
-3. The choice makes no difference, because a container cleared at either place moves under identical arrangements at identical cost and speed.
-4. The importer should route through the depot because goods cleared inland are exempt from the customs requirements that coastal cargo must satisfy.
+1. It is right, because inland clearance removes the port from the journey and is cheaper and faster for everyone.
+2. It is wrong here, because the depot adds an extra leg that does not pay for urgent cargo going near the port.
+3. It makes no difference, because a container cleared at either place moves at the same cost and the same speed.
+4. It is right, because goods cleared inland are exempt from the customs requirements applied at the coast.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -133,10 +133,10 @@ Which statement best evaluates the supervisor's reasoning?
 
 POINTS: 1
 OPTIONS:
-1. The reasoning is sound, because a yard's capacity is its area, and a half-empty yard can never generate delay.
-2. The reasoning fails twice: retrieval is not free, because boxes stand in tiers and digging out the wanted box delays the boxes dug aside as well; and a yard's capacity is the number of well-planned slots it holds and the speed at which cranes can serve them, which is why a half-empty yard can still congest.
-3. The reasoning fails only because the terminal's truck drivers should re-stack the surrounding boxes themselves while they wait, which needs no planning or record.
-4. The reasoning fails because import containers may never be stacked in tiers; every box must stand on the ground until it is collected.
+1. It is sound, because a yard's capacity is its area and a half-empty yard can never cause any delay.
+2. It is wrong, because boxes on top must be moved first, and capacity depends on slots, not area.
+3. It is wrong, but only because the waiting truck drivers should re-stack the surrounding boxes themselves.
+4. It is wrong, because import containers may never be stacked and must stand on the ground until collected.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -155,10 +155,10 @@ Which option best explains what will happen?
 
 POINTS: 1
 OPTIONS:
-1. The terminal releases the container, because a delivery order and the line's release together are sufficient authority for a container to pass the gate.
-2. The terminal refuses gate-out, because shipping line release, customs release and the terminal's own requirements are separate authorisations and all must be in place; the examination is a customs hold that only customs can lift, so the fastest route is to satisfy the condition it names.
-3. The gate staff contact the examination officers, have the examination waived on the strength of the delivery order, and release the container as a courtesy.
-4. The terminal releases the container but records a note that customs release is pending, because a commercial document issued by the line outranks a customs hold.
+1. The terminal releases it, because a delivery order and the line's release together are sufficient authority.
+2. The terminal refuses gate-out, because customs release is a separate requirement that only customs can give.
+3. The gate staff have the examination waived on the strength of the delivery order, and then release it.
+4. The terminal releases it with a note that customs is pending, because the line's document ranks higher.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -177,10 +177,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The colleague is right, because every sea shipment requires physical surrender of an original bill of lading at destination before any release can be authorised.
-2. Under a telex release the carrier authorises electronic release at destination without presentation of an original, because bill-of-lading control was preserved when the shipper surrendered the full set at origin; the line's other release conditions still apply, and customs clearance remains a separate key.
-3. A telex release takes effect only once the originals reach destination, because electronic messages merely reserve the release until paper arrives.
-4. A telex release discharges the consignee's customs obligations as well, because the electronic authorisation covers both the commercial and the legal keys.
+1. The colleague is right, because every sea shipment needs an original bill surrendered at destination first.
+2. The colleague is wrong, because the originals were already surrendered at origin; customs release is still needed.
+3. The colleague is partly right, because a telex release only reserves the cargo until the paper originals have arrived.
+4. The colleague is wrong, because a telex release also completes the consignee's customs obligations.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -199,10 +199,10 @@ Which statement best describes what the signed record means?
 
 POINTS: 1
 OPTIONS:
-1. The claim must be directed to the shipping line, because the equipment interchange receipt is the document that records the ocean voyage.
-2. The clean receipt records that the container left the terminal in apparent good condition, so responsibility for damage found afterwards points to the leg after gate-out; this is exactly why exceptions must be recorded at handover, because a signed record is very hard to unwind later.
-3. The receipt has no bearing on the claim, because it is a receipt for the goods packed inside the container rather than for the container itself.
-4. The record can be rewritten by agreement a week later, because an equipment interchange receipt remains a draft until every party's invoices are settled.
+1. The claim must go to the shipping line, because the receipt is the document that records the ocean voyage.
+2. The container left the terminal in apparent good order, so the damage points to the leg after gate-out.
+3. The receipt has no bearing on the claim, because it covers the goods inside and not the container itself.
+4. The receipt can still be rewritten by agreement, because it remains a draft until all invoices are settled.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -221,10 +221,10 @@ Which statement correctly identifies what has begun to accrue, and from whom?
 
 POINTS: 1
 OPTIONS:
-1. Demurrage only, charged by the shipping line, because the terminal imposes no charge of its own, the space having already been paid for by the ocean freight.
-2. Detention, charged by the shipping line, because the container has passed its last free day wherever it happens to stand.
-3. Demurrage from the shipping line for the container remaining inside the terminal beyond free time, and storage from the terminal operator for the space it occupies, two charges from two different parties that can run over the same days.
-4. Nothing accrues while the cause of the delay is a customs examination, because the terminal clock pauses for regulatory delays.
+1. Demurrage only, from the shipping line, because the freight has already paid for the terminal space.
+2. Detention, from the shipping line, because the container has passed its last free day wherever it stands.
+3. Demurrage from the shipping line and storage from the terminal, which can both run over the same days.
+4. Nothing yet, because the clock is paused while the cause of the delay is a customs examination.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -243,10 +243,10 @@ Which statement best evaluates the plan?
 
 POINTS: 1
 OPTIONS:
-1. The plan is safe, because free-time allowances are fixed industry-wide customs that every line and terminal applies identically to every box.
-2. The plan rests on assumptions the lesson dismantles: allowances, clock structures and rates are set by the tariff of each specific booking; specialised equipment such as reefers commonly carries a tighter allowance than dry boxes, and some lines run combined demurrage-and-detention arrangements rather than separate clocks, so the new booking confirmation and its tariff schedule must be read before collection is planned.
-3. The plan is safe because the only factor that matters is the cargo inside the box, and the equipment type never affects the free-time allowance.
-4. The plan is safe because refrigerated containers are exempt from time-based charges, since their cargo cannot wait and charging for them would be unreasonable.
+1. It is safe, because free-time allowances are fixed across the industry and apply identically to every box.
+2. It is risky, because each booking has its own tariff and reefers often have less free time than dry boxes.
+3. It is safe, because only the cargo matters and the type of equipment never affects the free-time allowance.
+4. It is safe, because refrigerated containers are exempt from time-based charges as their cargo cannot wait.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -265,10 +265,10 @@ Which statement best evaluates the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because under a progressive tariff every chargeable day is priced like the first, so postponement changes the total only slightly.
-2. The proposal is costly: collecting tomorrow bills five chargeable days at about GHS 2,100, while waiting until day nine bills about GHS 4,500, because from the fourth day each day costs GHS 600 rather than GHS 300, and the terminal's storage and the standstill costs stack on top of the same days.
-3. The proposal is safe, because demurrage stops accruing once customs release is complete, even if the container continues to stand in the yard.
-4. The proposal is safe, because the invoice will not arrive until after collection, so the postponement costs the company nothing either way.
+1. It is sound, because every chargeable day is priced like the first, so the total changes only slightly.
+2. It is costly, because day five costs GHS 2,100 in total and day nine GHS 4,500, with storage on top.
+3. It is safe, because demurrage stops once customs release is complete, even if the container is still there.
+4. It is safe, because the invoice will not arrive until after collection, so waiting costs nothing either way.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.

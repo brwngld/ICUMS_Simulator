@@ -23,10 +23,10 @@ Which option best evaluates the switch?
 
 POINTS: 1
 OPTIONS:
-1. The switch raised total logistics cost: packaging is a damage-prevention cost, and the switch's tail, roughly thirty extra damaged cartons a month at about 350 GHS each, some 10,500 GHS, outweighs the 4,000 GHS monthly saving by about 6,500 GHS.
-2. The switch lowered total logistics cost, because returns, re-shipments and claims are estimates rather than invoiced amounts, and only invoiced amounts enter the total.
-3. The two effects cannot be compared, because packaging is a direct cost of each consignment while damage losses are indirect costs of the operation as a whole.
-4. The switch is justified, because the per-carton packaging price fell and unit cost is the measure that matters; breakage is a customer-service matter outside the costing decision.
+1. It raised total cost: about 10,500 GHS a month of extra damage outweighs a saving of 4,000 GHS.
+2. It lowered total cost: returns and claims are only estimates, and only invoiced amounts are counted.
+3. It cannot be judged: packaging is a direct cost and damage an indirect one, so they do not compare.
+4. It was justified: the price per set fell, and breakage is a customer-service matter outside costing.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -45,10 +45,10 @@ Which statement best evaluates the offer?
 
 POINTS: 1
 OPTIONS:
-1. The offer is free money: the goods are simply bought earlier, the company's warehouse already exists, and no invoice charges the company for owning its own stock.
-2. The offer raises total cost: the 150,000 GHS discount is real, but the holding side is real too, and at about 190,000 GHS it outweighs the discount by some 40,000 GHS, even though no invoice will ever name that figure.
-3. Holding cost applies only while goods wait in a public warehouse under a storage tariff; stock in the company's own building costs nothing beyond the rent already paid.
-4. The only holding cost relevant here is the warehouse rent, which does not change, so the discount stands at the full 150,000 GHS.
+1. It is free money, because the warehouse already exists and no invoice charges the company for its own stock.
+2. It raises total cost, because the holding cost of 190,000 GHS is about 40,000 GHS more than the discount.
+3. It saves 150,000 GHS, because holding cost applies only to goods kept in a public warehouse under a tariff.
+4. It saves 150,000 GHS, because the only holding cost is the warehouse rent, and the rent does not change.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -67,10 +67,10 @@ Which option best classifies them?
 
 POINTS: 1
 OPTIONS:
-1. All four are indirect costs, because each of them supports the warehouse operation as a whole rather than any single consignment.
-2. The forklift lease and the software licence are direct costs because invoices arrive for them every month, while the discharge labour and the crating are fixed costs because they arise only occasionally.
-3. The discharge labour and the special crating are direct costs, the labour varying with the tonnage handled, while the forklift lease and the software licence are indirect costs that remain largely unchanged within the company's current operating range.
-4. All four are variable costs, because each of them could be reduced or cancelled if the company's activity fell.
+1. All four are indirect costs, because each of them supports the warehouse operation as a whole.
+2. The lease and licence are direct, because they are invoiced regularly; the labour and crating are fixed.
+3. The labour and crating are direct costs; the lease and licence are indirect and largely fixed.
+4. All four are variable costs, because each could be reduced or cancelled if the company's activity fell.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -90,9 +90,9 @@ Which option states the consignment's chargeable weight and the resulting freigh
 POINTS: 1
 OPTIONS:
 1. 480 kg and GHS 43,200, because air freight is charged on the gross weight that the airline's scales record.
-2. 640 kg and GHS 57,600, because the chargeable weight per carton is the average of its gross weight and its volumetric weight.
-3. 160 kg and GHS 14,400, because the five identical cartons are charged as a single piece on one volumetric weight.
-4. 800 kg and GHS 72,000, because each carton's volumetric weight of 160 kilograms exceeds its gross weight of 96 kilograms, so every carton is charged on 160 chargeable kilograms.
+2. 640 kg and GHS 57,600, because each carton is charged on the average of its gross and volumetric weights.
+3. 160 kg and GHS 14,400, because five identical cartons are charged as one piece on one volumetric weight.
+4. 800 kg and GHS 72,000, because each carton's volumetric weight of 160 kg exceeds its gross weight of 96 kg.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -105,23 +105,23 @@ The takeaway: compute volumetric weight per piece, compare it with the gross wei
 
 === ASSESSMENT Q5 | tests lesson 10.2 ===
 QUESTION:
-A distributor in Cape Coast imports 400 cartons of packaged toiletries. The costing sheet lists, all figures illustrative for teaching purposes: goods value GHS 96,000; ocean freight GHS 8,400; cargo insurance GHS 1,600; import duty, shown as an illustrative assessment placeholder, GHS 9,200; combined taxes and levies, illustrative placeholders, GHS 19,600; terminal handling and port charges GHS 3,900; inland transport to the warehouse GHS 4,500; clearance and agency fees GHS 2,800; and a storage and contingency allowance of GHS 2,000. A colleague proposes deleting the allowance as only an estimate, and adding a profit line of GHS 4,000, arguing that the goods must also carry their profit.
+A distributor in Cape Coast imports 400 cartons of packaged toiletries. The costing sheet lists, all figures illustrative for teaching purposes: goods value GHS 96,000; ocean freight GHS 8,400; cargo insurance GHS 1,600; import duty at an illustrative 20 per cent, GHS 21,200; combined taxes and levies, illustrative placeholders, GHS 19,600; terminal handling and port charges GHS 3,900; inland transport to the warehouse GHS 4,500; clearance and agency fees GHS 2,800; and a storage and contingency allowance of GHS 2,000. A colleague proposes deleting the allowance as only an estimate, and adding a profit line of GHS 4,000, arguing that the goods must also carry their profit.
 
 Which option correctly states the landed cost and the evaluation of the colleague's proposal?
 
 POINTS: 1
 OPTIONS:
-1. GHS 146,000, or GHS 365.00 per carton, because a contingency allowance is a forecast rather than an expenditure and must wait until an invoice exists.
-2. GHS 152,000, or GHS 380.00 per carton, because the profit line makes the figure honest about what the business needs to earn from the consignment.
-3. GHS 148,000, or GHS 370.00 per carton; every line the buyer will really pay belongs inside the build, including a stated tail allowance, while profit is added on top when the selling price is set, never inside the cost it is meant to recover.
-4. GHS 150,000, or GHS 375.00 per carton, because the colleague is right on both counts: estimates never belong in a landed cost, and profit is part of what the goods cost.
+1. GHS 158,000, or GHS 395.00 per carton, because an allowance is a forecast and must wait for an invoice.
+2. GHS 164,000, or GHS 410.00 per carton, because the profit line shows what the business needs to earn.
+3. GHS 160,000, or GHS 400.00 per carton, because the allowance is a cost but profit is added afterwards.
+4. GHS 162,000, or GHS 405.00 per carton, because estimates do not belong in the build but profit does.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
 
-The build is added in order: 96,000 plus 8,400 plus 1,600 plus 9,200 plus 19,600 plus 3,900 plus 4,500 plus 2,800 plus 2,000 gives GHS 148,000, and dividing by 400 cartons gives the unit landed cost of GHS 370.00. The colleague's two challenges fail in opposite directions. The storage and contingency allowance belongs inside: the discipline of Lesson 10.2 is that a landed-cost model is only as honest as its tail, and an allowance for the unknown, stated next to the total, is information rather than error; deleting it forecasts a best case and presents it as a measurement. The profit line belongs outside: landed cost answers what the goods cost to place ready for sale, and profit is added on top when the selling price is set. Building profit into the very cost the price must recover destroys the figure's meaning as the floor beneath pricing.
+The build is added in order: 96,000 plus 8,400 plus 1,600 plus 21,200 plus 19,600 plus 3,900 plus 4,500 plus 2,800 plus 2,000 gives GHS 160,000, and dividing by 400 cartons gives the unit landed cost of GHS 400.00. The colleague's two challenges fail in opposite directions. The storage and contingency allowance belongs inside: the discipline of Lesson 10.2 is that a landed-cost model is only as honest as its tail, and an allowance for the unknown, stated next to the total, is information rather than error; deleting it forecasts a best case and presents it as a measurement. The profit line belongs outside: landed cost answers what the goods cost to place ready for sale, and profit is added on top when the selling price is set. Building profit into the very cost the price must recover destroys the figure's meaning as the floor beneath pricing.
 
-Answers A and D both act on the deletion of the allowance and so understate the build. Answers B and D both admit the profit line and so convert a cost measure into an aspiration. Note also what the landed cost is not: the customs value on which the duty was computed is a legally determined base, and the landed total carries destination and tail lines the assessment never shows.
+Answers A and D both delete the allowance and so leave out a real cost. Answers B and D both admit the profit line and so convert a cost measure into an aspiration. Note also what the landed cost is not: the customs value on which the duty was computed is a legally determined base, and the landed total carries destination and tail lines the assessment never shows.
 
 The takeaway: every line the buyer will really pay belongs in the build, the stated tail included, and nothing that is not a cost does.
 
@@ -133,10 +133,10 @@ Which statement best describes what the currency movement has done to the landed
 
 POINTS: 1
 OPTIONS:
-1. Every dollar line converts at the rate ruling when payment is made: at 13 rather than 12 cedis to the dollar the goods line alone costs some 20,000 GHS more and the dollar-quoted freight rises proportionally, while locally quoted cedi lines do not move, so the build, which is a snapshot dated to its rate, must be re-run before the selling prices are relied on.
-2. Nothing has changed, because the invoice still reads 20,000 US dollars and the landed cost was fixed on the day the order was placed.
-3. Only the duty and tax lines can change, because government charges respond to currency movement while commercial prices are fixed by contract.
-4. The importer should now price from the customs value instead of the landed cost, because currency movement makes landed-cost builds unreliable.
+1. The dollar lines now cost more in cedis, so the build must be re-run before its selling prices are relied on.
+2. Nothing has changed, because the invoice is still 20,000 US dollars and the cost was fixed on the order date.
+3. Only the duty and tax lines can change, because commercial prices are fixed by contract and cannot move.
+4. The build is now unreliable, so the importer should set its selling prices from the customs value instead.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -155,10 +155,10 @@ Which statement correctly accounts for the charges?
 
 POINTS: 1
 OPTIONS:
-1. One of the two invoices must be erroneous, because a single container can incur only one time-based charge for any given day.
-2. The terminal's charge is a duplicate of the line's demurrage, because storage and demurrage are two names for the same terminal-time charge.
-3. The line bills demurrage for the four days the container stood in the terminal past its collection allowance, and detention for the four days the empty was retained past the return allowance; the terminal separately bills storage for the occupied days beyond its own shorter allowance, because demurrage and detention are the carrier's charges for its equipment and time while storage is the terminal's charge for its space.
-4. No charge can apply after collection, because collecting the container from the terminal ends every free-time clock on the shipment.
+1. One invoice must be wrong, because a container can incur only one time-based charge for any given day.
+2. The terminal's charge is a duplicate, because storage and demurrage are two names for the same charge.
+3. All are valid: demurrage and detention are the line's charges, and storage is the terminal's charge.
+4. Only charges up to collection are valid, because collection ends every free-time clock on the shipment.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -177,17 +177,17 @@ What demurrage charge does the tariff produce?
 
 POINTS: 1
 OPTIONS:
-1. GHS 4,250: five chargeable days at GHS 250 plus five chargeable days at GHS 600.
+1. GHS 4,250, because five days are priced at GHS 250 and the other five at GHS 600.
 2. GHS 2,500, because all ten chargeable days are priced at the first band's rate.
 3. GHS 6,000, because all ten chargeable days are priced at the second band's rate.
-4. GHS 3,650, because the day of collection is never billed, so only nine chargeable days are charged.
+4. GHS 3,650, because the day of collection is never billed, so only nine days count.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
 
 A progressive tariff prices each chargeable day from the band in which that day falls, and the reconstruction runs band by band. Chargeable days one to five sit in the first band: five days at GHS 250, which is GHS 1,250. Chargeable days six to ten sit in the second band: five days at GHS 600, which is GHS 3,000. The container was collected on the tenth chargeable day, so the third band is never reached, and the total is GHS 1,250 plus GHS 3,000 = GHS 4,250. Every chargeable day in the period is billed, including the day of collection, which a tariff's part-day convention commonly makes fully billable even when the truck arrives part-way through it.
 
-Answer B applies the first band's rate to days that have already moved into the second band, and Answer C applies the second band to all ten days, including the five that belong to the first; both flatten a stepped structure into a single rate, and both change the total by real money. Answer D waives the collection day, which no tariff does: the chargeable period runs until collection, and dropping its day understates the charge by one full billable day. All four misreadings share one root, trusting a headline rate instead of rebuilding the charge from the tariff's bands, which is also how incorrect invoices slip past untrained eyes.
+Answer B applies the first band's rate to days that have already moved into the second band, and Answer C applies the second band to all ten days, including the five that belong to the first; both flatten a stepped structure into a single rate, and both change the total by real money. Answer D waives the collection day, which no tariff does: the chargeable period runs until collection, and dropping its day understates the charge by one full billable day. All three misreadings share one root, trusting a headline rate instead of rebuilding the charge from the tariff's bands, which is also how incorrect invoices slip past untrained eyes.
 
 The takeaway: reconstruct every time-based charge band by band and day by day before accepting the figure, and audit the invoice against that reconstruction.
 
@@ -199,10 +199,10 @@ Which response reflects the discipline this module teaches?
 
 POINTS: 1
 OPTIONS:
-1. Take no action yet: on a well-run shipment the expected time-based charges are zero and the shipment budget already says so, so it is too early to involve the shipping line.
-2. Escalate immediately and ask the line, before the charges accrue, for an extension of free time, in writing, with the reason and a realistic new collection date; before accrual this is a routine commercial request, while the same request after accrual is an argument about money the tariff already says is owed.
-3. Wait for the demurrage invoice and then dispute it in writing, because charges caused by a public regulator's delay are automatically withdrawn on request.
-4. Refuse any demurrage invoice in advance on the ground that free time cannot lawfully expire while a government permit is outstanding.
+1. Take no action yet, because the budget expects no time-based charges and it is too early to involve the line.
+2. Ask the line now, in writing, for more free time, giving the reason and a realistic new collection date.
+3. Wait for the invoice and then dispute it, because charges caused by a regulator's delay are withdrawn on request.
+4. Refuse any invoice in advance, because free time cannot lawfully expire while a permit is still outstanding.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -221,10 +221,10 @@ Which option best evaluates the quotation?
 
 POINTS: 1
 OPTIONS:
-1. The quotation is correct, because a 20 per cent markup on cost and a 20 per cent margin on the selling price are the same instruction expressed in different words.
-2. The quotation overprices the job: a margin is already provided for inside a properly built cost price, so the correct quotation is GHS 4,000.
-3. The quotation under-delivers the promise: GHS 4,800 carries only 800 GHS of margin, about 17 per cent of the selling price, while the promised margin requires a selling price of 4,000 divided by 0.80, which is GHS 5,000, on which 1,000 GHS is exactly 20 per cent.
-4. Either figure is acceptable, because markup and margin are two names for the same percentage and the board will read them interchangeably.
+1. It is correct, because a 20 per cent markup on cost and a 20 per cent margin on price are the same thing.
+2. It is too high, because a proper cost price already includes the margin, so the quotation should be GHS 4,000.
+3. It is too low, because GHS 4,800 gives a margin of only about 17 per cent; the price should be GHS 5,000.
+4. It is acceptable, because markup and margin are two names for one percentage and the board will read them so.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -243,10 +243,10 @@ Which option best describes the professional comparison?
 
 POINTS: 1
 OPTIONS:
-1. The two are equally acceptable, because the totals are equal and both validity periods outlast the decision.
-2. Equal totals do not describe equal purchases: the first offer omits destination terminal handling, clearance and inland legs that the second includes, so on a normalised door-to-door scope the first is effectively the dearer offer, and the second's stated inclusions should be confirmed in writing before acceptance.
-3. The first is automatically the better offer, because a port-to-port scope in which the buyer arranges destination services always costs less than having a forwarder include them.
-4. The second's 14-day validity makes it the riskier offer regardless of scope, so the first should be chosen.
+1. The two are equal, because the totals match and both offers will still be valid when the decision is made.
+2. The first is really dearer, because it leaves out the destination services that the second one includes.
+3. The first is better, because arranging destination services yourself always costs less than including them.
+4. The first is better, because the second offer's shorter validity makes it riskier whatever its scope.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -265,10 +265,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The exporter can insist on the original figures, because a quotation binds the provider until the customer chooses to release it.
-2. The original price applies, because with the forwarder's costs lower, performing at the quoted price has become profitable, and profitability is what determines whether an offer can be enforced.
-3. The acceptance relates back to the day of issue, so a binding agreement was formed on the day the quotation was written and its price governs.
-4. The offer lapsed at the end of its validity whichever way the market moved; the forwarder responds promptly in writing, issues a fresh quotation at current inputs, and the price that governs is the one in the offer the parties actually accept, since honouring the original figures would be a commercial gesture rather than an obligation.
+1. The exporter can insist on the original figures, because a quotation binds the provider until it is released.
+2. The original price applies, because the forwarder can now perform it at a profit and so must honour it.
+3. The original price applies, because acceptance takes effect from the day on which the quotation was issued.
+4. The offer lapsed after 30 days whichever way rates moved, so a fresh quotation must be issued and accepted.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -285,5 +285,5 @@ The takeaway: match approval timelines to validity, or ask for an extension befo
 - Q4 to Q6 are as taught in lesson 10.2: Q4 moves the chargeable-weight arithmetic from the lesson's LCL ocean W/M MCQ to the air case using the IATA standard factor of 6,000 cubic centimetres per kilogram as taught in the lesson; Q5 asks for the build total, the unit landed cost and line membership (tail allowance inside, profit line outside) rather than the customs-value relationship tested by the lesson's second MCQ, whose misconception is echoed only inside Q6's fourth distractor; Q6 samples the exchange-rate objective (identify how exchange-rate fluctuations affect import costs), which no lesson MCQ covered, using assumed illustrative rates of 12 and 13 cedis to the dollar.
 - Q7 to Q9 are as taught in lesson 10.3: Q7 extends the demurrage/detention/storage distinctions across a full container journey with two creditors (module 9's assessment Q10 tested a single in-terminal position; this question adds the outside-terminal detention leg, so it extends rather than repeats); Q8 uses new bands (250/600/1,000), a new collection day (the tenth chargeable day) and the part-day teaching, rather than the figures of the lesson's first MCQ; Q9 tests the extensions-before-accrual important note rather than the root-cause-table discipline tested by the lesson's second MCQ.
 - Q10 to Q12 are as taught in lesson 10.4: Q10 inverts the lesson's first MCQ (which computed margin from a markup) into the margin-target-to-required-price direction; Q11 inverts the lesson's second MCQ by making both offers valid for the decision window and equal in total, so scope normalisation alone discriminates; Q12 inverts the lesson's third MCQ by letting the market move in the buyer's favour, testing that lapse operates regardless of direction.
-- Arithmetic, verified: Q1: 4 x 1,000 = GHS 4,000 saving; 3 in 100 of 1,000 = 30 extra damaged cartons x GHS 350 = GHS 10,500 tail; net about GHS 6,500 dearer. Q2: 50 x 3,000 = GHS 150,000 discount against about GHS 190,000 holding cost; net about GHS 40,000 dearer. Q4: 120 x 100 x 80 = 960,000 cubic centimetres; 960,000 / 6,000 = 160 kg per carton; 160 > 96 gross, so 5 x 160 = 800 kg; 800 x 90 = GHS 72,000; distractors 480 kg x 90 = GHS 43,200, (160 + 96) / 2 = 128 x 5 = 640 kg x 90 = GHS 57,600, 160 x 90 = GHS 14,400. Q5: 96,000 + 8,400 + 1,600 + 9,200 + 19,600 + 3,900 + 4,500 + 2,800 + 2,000 = GHS 148,000; 148,000 / 400 = GHS 370.00; variants 146,000 / 400 = GHS 365.00, 152,000 / 400 = GHS 380.00, 150,000 / 400 = GHS 375.00. Q6: 20,000 x (13 - 12) = GHS 20,000 on the goods line. Q7: four days past a five-day collection allowance (days 6 to 9); seven days after gate-out against a three-day return allowance = four detention days. Q8: 5 x 250 = GHS 1,250 plus 5 x 600 = GHS 3,000, total GHS 4,250; distractors 10 x 250 = GHS 2,500, 10 x 600 = GHS 6,000, (5 x 250) + (4 x 600) = GHS 3,650. Q10: 4,000 / 0.80 = GHS 5,000 with 1,000 / 5,000 = 20 per cent; 4,000 x 1.20 = GHS 4,800 with 800 / 4,800 = about 17 per cent.
+- Arithmetic, verified: Q1: 4 x 1,000 = GHS 4,000 saving; 3 in 100 of 1,000 = 30 extra damaged cartons x GHS 350 = GHS 10,500 tail; net about GHS 6,500 dearer. Q2: 50 x 3,000 = GHS 150,000 discount against about GHS 190,000 holding cost; net about GHS 40,000 dearer. Q4: 120 x 100 x 80 = 960,000 cubic centimetres; 960,000 / 6,000 = 160 kg per carton; 160 > 96 gross, so 5 x 160 = 800 kg; 800 x 90 = GHS 72,000; distractors 480 kg x 90 = GHS 43,200, (160 + 96) / 2 = 128 x 5 = 640 kg x 90 = GHS 57,600, 160 x 90 = GHS 14,400. Q5: 20 per cent of (96,000 + 8,400 + 1,600) = GHS 21,200 duty; 96,000 + 8,400 + 1,600 + 21,200 + 19,600 + 3,900 + 4,500 + 2,800 + 2,000 = GHS 160,000; 160,000 / 400 = GHS 400.00; variants 158,000 / 400 = GHS 395.00, 164,000 / 400 = GHS 410.00, 162,000 / 400 = GHS 405.00. Q6: 20,000 x (13 - 12) = GHS 20,000 on the goods line. Q7: four days past a five-day collection allowance (days 6 to 9); seven days after gate-out against a three-day return allowance = four detention days. Q8: 5 x 250 = GHS 1,250 plus 5 x 600 = GHS 3,000, total GHS 4,250; distractors 10 x 250 = GHS 2,500, 10 x 600 = GHS 6,000, (5 x 250) + (4 x 600) = GHS 3,650. Q10: 4,000 / 0.80 = GHS 5,000 with 1,000 / 5,000 = 20 per cent; 4,000 x 1.20 = GHS 4,800 with 800 / 4,800 = about 17 per cent.
 - All monetary figures, day counts, dates, dimensions, percentages and exchange rates in the question stems are illustrative for teaching purposes and are labelled as such in each stem, per WRITING_SPEC.md fact-safety rule 5.1. The duty and tax lines in Q5 are labelled illustrative assessment placeholders and teach structure only, never rates. No real company is named or attributed any fact; the IATA conversion factor of 6,000 is used as taught in lesson 10.2 from the research sheet.

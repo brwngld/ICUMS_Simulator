@@ -23,10 +23,10 @@ Which statement best evaluates the manager's position?
 
 POINTS: 1
 OPTIONS:
-1. Through-flow is always the more efficient layout, so the company should reconstruct the site at whatever cost to provide a second frontage.
-2. The site points to a U-flow layout: with receiving and dispatch on the one dock face and the zones arranged so inbound and outbound traffic never cross, one frontage serves both flows, while through-flow would require dock doors and yard access on two sides.
-3. A U-flow layout is impossible on a single-frontage site, because receiving and dispatch cannot share the same doors.
-4. Whichever shape is chosen, formal zones are optional, because the flow of work itself keeps the goods in order.
+1. The manager is right: through-flow is always more efficient, so a second frontage should be built at any cost.
+2. The manager is wrong: one frontage suits a U-flow layout, provided inbound and outbound traffic do not cross.
+3. Neither shape will work: a U-flow is impossible here, because receiving and dispatch cannot share a dock face.
+4. Either shape will work: formal zones are optional, because the flow of work itself keeps the goods in order.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -45,10 +45,10 @@ Which statement best diagnoses the situation?
 
 POINTS: 1
 OPTIONS:
-1. The manager is right: full racks show the space is earning its keep, and narrowing the aisles will add capacity and improve performance further.
-2. The constraint is equipment rather than layout; more forklifts will restore dispatch speed even through the crowded aisles and occupied staging areas.
-3. Space utilisation is a balance, not a maximum: spare locations, clear aisles and staging space are part of the design, and cramming destroys the flow the space exists to serve, so the building's capacity is how much it can flow while holding.
-4. No operating change can help a full warehouse; the only solution is immediate relocation to a larger building.
+1. The manager is right: full racks show the space is earning its keep, and narrower aisles will add more capacity.
+2. The problem is equipment: more forklifts will restore dispatch speed even through the crowded aisles.
+3. The manager is wrong: a warehouse needs spare locations and clear aisles, or goods can no longer flow through it.
+4. The problem is the building: no operating change can help, so the only answer is to move to larger premises.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -67,10 +67,10 @@ Which statement best describes the correct handling of the load?
 
 POINTS: 1
 OPTIONS:
-1. Hold the pallets on the receiving dock overnight so they can be moved straight across to the next day's trailer, preserving the cross-dock and avoiding any storage handling.
-2. Put the pallets away into reserve storage and pick them for the stores' next scheduled departure, because the timing condition on which cross-docking depends has failed and put-away is now the cheaper and more reliable path.
-3. Load the pallets onto whichever outbound trailer departs next, whichever stores it serves, so the goods keep moving without entering storage.
-4. Return the load to the supplier, because a missed departure voids the pre-allocation and the goods can no longer be delivered to the stores.
+1. Hold the pallets on the dock overnight, so they can go straight across to the next day's trailer without storage.
+2. Put the pallets away and pick them for the next scheduled run, because the timing for cross-docking has failed.
+3. Load the pallets onto whichever trailer departs next, whichever stores it serves, so that the goods keep moving.
+4. Return the load to the supplier, because a missed departure cancels the allocation of the goods to the stores.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -89,10 +89,10 @@ Which statement best describes the branch's position and the correct response?
 
 POINTS: 1
 OPTIONS:
-1. No discrepancy exists, because the signed manifest and the stock record both say 80 cartons; the branch received what its documents attest.
-2. The branch should quietly reduce the stock record to 74 cartons and absorb the loss, because a clean signature cannot be contradicted and contacting the supplier would serve no purpose.
-3. The branch should restate its stock record to the true count and report the shortage to the supplier immediately, with every piece of supporting evidence it can assemble, while recognising that the clean signature has already fixed the documentary evidence at 80 and the claim is therefore contested ground.
-4. The branch should withhold payment for its entire next delivery from this supplier until the six missing cartons are delivered.
+1. There is no discrepancy, because the signed manifest and the stock record both agree on 80 cartons.
+2. It should reduce the record to 74 and absorb the loss, because a clean signature can never be contradicted.
+3. It should correct the record and report the shortage at once, though the clean signature weakens its claim.
+4. It should withhold payment for the supplier's next delivery until the six missing cartons have been delivered.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -111,10 +111,10 @@ Which picking approach best addresses this profile?
 
 POINTS: 1
 OPTIONS:
-1. Batch picking: combining many orders into single passes along the pick path, because the missed cut-off is caused by pickers walking too far between orders.
-2. Zone picking: assigning pickers to fixed zones so orders travel from zone to zone, because spreading the work across zones guarantees every order finishes before its van departs.
-3. Hiring additional pickers to run more discrete passes, so that every order is begun and completed the moment it arrives.
-4. Wave picking: releasing orders for picking in scheduled groups aligned to the 10:00, 13:00 and 16:00 departures, so picking work lands against each cut-off instead of colliding with it.
+1. Batch picking, because the cut-off is missed when pickers walk too far between their separate orders.
+2. Zone picking, because spreading the work across zones guarantees that every order finishes in time.
+3. More pickers on discrete picking, so that every order is begun and completed the moment it arrives.
+4. Wave picking, because orders are then released in groups timed to meet each of the van departures.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -133,10 +133,10 @@ Which statement best describes the correct disposition of the consignment?
 
 POINTS: 1
 OPTIONS:
-1. Record the arrival, move the consignment to the quarantine area, keep it physically and in the system apart from available stock, and resolve the damage assessment and the missing documentation before any of the goods become saleable stock.
-2. Put the 34 sound cartons away into stock and quarantine only the 6 damaged ones, because damage to part of a delivery does not affect the acceptability of the rest.
-3. Cross-dock the sound cartons directly to a waiting customer order, since goods that leave the same day never need to pass through quarantine.
-4. Refuse the delivery and return all 40 cartons to the supplier without recording them, so the incomplete paperwork never enters the warehouse's records at all.
+1. Record the arrival and quarantine all 40 cartons until the damage and the missing paperwork are resolved.
+2. Put the 34 sound cartons into stock and quarantine only the 6 damaged ones, because the rest are unaffected.
+3. Cross-dock the sound cartons to a waiting customer, since goods leaving the same day need no quarantine.
+4. Refuse the delivery and return all 40 cartons unrecorded, so incomplete paperwork never enters the records.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -155,10 +155,10 @@ Which statement best identifies the correct issue order and the risk in the stor
 
 POINTS: 1
 OPTIONS:
-1. The storekeeper is correct: for goods with expiry dates the first batch received must still be issued first, and arrival order is the standing rule whatever the dates say.
-2. The dispensary should issue Batch Q first under the first-expired, first-out rule: at 30 cartons a month it is exhausted by the end of March, three months clear of its June expiry, whereas under arrival order it would wait until May and have exactly the two months of May and June to move 60 cartons, with no slack for a single soft month.
-3. The dispensary should issue from Batch P first because it is the larger batch, and larger batches should always be cleared before smaller ones.
-4. The order does not matter, because both batches are within date and neither will expire while in use.
+1. Issue Batch P first, because the first batch received must be issued first whatever the expiry dates say.
+2. Issue Batch Q first, because under arrival order it would have only May and June left to use 60 cartons.
+3. Issue Batch P first, because it is the larger batch and larger batches should be cleared before smaller ones.
+4. Issue either batch first, because both are still within date and neither one will expire while it is in use.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -178,9 +178,9 @@ At which recorded stock level should the trader place the next order, and why?
 POINTS: 1
 OPTIONS:
 1. At 135 bags, because that covers the demand expected during the three-week lead time.
-2. At 255 bags, because the safety stock must be added to the lead-time demand twice, once for demand risk and once for supply delay.
-3. At 195 bags, because that is the 135 bags of expected lead-time demand, 45 a week for three weeks, plus the 60-bag safety stock chosen for the service level.
-4. At 60 bags, because the safety stock alone is the level at which the shelf can no longer protect the business.
+2. At 255 bags, because the safety stock must be added twice, for demand and for delay.
+3. At 195 bags, because that is 135 bags of lead-time demand plus 60 bags of safety stock.
+4. At 60 bags, because the safety stock is the level at which protection starts to run out.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -199,10 +199,10 @@ Which statement best diagnoses the business in the lesson's terms?
 
 POINTS: 1
 OPTIONS:
-1. The company's inventory management is sound but its inventory control is weak: management decides how much to hold and when to buy, while control is the tracking, safeguarding and record-accuracy discipline, and decisions that rest on records which do not match the shelf are decisions on fiction.
-2. Management and control are the same discipline, so both have failed together and the purchasing judgement is as weak as the records.
-3. The company's real problem is overstocking, because goods that cannot be found on the shelf are proof that too much stock is held.
-4. The weakness is that only one stocktake is taken per year; hiring counters to run the annual count more than once will keep the records true.
+1. Its inventory management is sound but its control is weak, because decisions rest on records that are not true.
+2. Its management and control have both failed, because they are the same discipline and cannot be judged separately.
+3. Its real problem is overstocking, because goods that cannot be found are proof that too much stock is being held.
+4. Its weakness is the single stocktake, because counting more than once a year is enough to keep the records true.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -221,10 +221,10 @@ Which statement best identifies the cause and the discipline that prevents it?
 
 POINTS: 1
 OPTIONS:
-1. Pilferage: stock has been leaving without a document, which is why the shelf holds less than the record.
-2. Unrecorded internal transfers: pallets have been walked between locations without transfer notes, so the stock exists but the system is looking in the wrong place.
-3. A counting error at the stocktake, since the record kept perfect arithmetic and the shelf is the only figure that could be wrong.
-4. Unit-of-measure confusion: the record kept perfect arithmetic while the units underneath it were mixed, so the units, not the staff, must be checked first, with one agreed unit per record, the unit stated on every document, and conversions printed for receiving.
+1. Pilferage: stock has been leaving without a document, so controls on access to the store must be tightened.
+2. Unrecorded transfers: pallets have been moved between locations, so every move must have a transfer note.
+3. A counting error: the record's arithmetic is perfect, so the stocktake should be repeated more carefully.
+4. Mixed units: bottles were keyed into a carton record, so every document must state one agreed unit.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -243,10 +243,10 @@ Which statement best describes what should happen?
 
 POINTS: 1
 OPTIONS:
-1. The invoice should be paid in full for 105, because the goods received note and the invoice agree on the quantity actually delivered and counted.
-2. Payment should be held while the difference is investigated with the supplier, because the three-way match requires the purchase order, the goods received note and the invoice to agree, and the documents must be brought into agreement, by amending the order or resolving the excess, before payment is released.
-3. The invoice should be quietly paid for 90 cartons and the extra 15 cartons kept without documentation, because the purchase order caps what the company owes.
-4. The entire consignment should be returned unopened, because a delivery larger than the order is unacceptable in any circumstance.
+1. Pay in full for 105, because the goods received note and the invoice agree on what was delivered and counted.
+2. Hold payment until the excess is resolved, because the purchase order, receipt and invoice must all agree.
+3. Pay for 90 and keep the extra 15 without documents, because the purchase order caps what the company owes.
+4. Return the entire consignment unopened, because a delivery larger than the order is never acceptable.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -265,10 +265,10 @@ Which statement best evaluates this practice?
 
 POINTS: 1
 OPTIONS:
-1. The practice is sound, because small regular variances on an item are ordinary shrinkage that any well-run warehouse absorbs without investigation.
-2. The pattern proves that the staff on that shift are stealing, and the correct response is to identify and dismiss those responsible.
-3. The practice is the damaging habit the lesson warns against: recurring small variances at the same locations are a signal of an uncorrected process fault to be recounted, traced and fixed, while repeated unexplained keying hides the cause, dissolves genuine losses into an untraceable pool, and leaves an audit trail that testifies against the warehouse.
-4. The variances will be resolved by the annual wall-to-wall stocktake, which will investigate six months of differences at once and reset the records to a counted truth.
+1. It is sound, because small regular variances are ordinary shrinkage that any well-run warehouse absorbs.
+2. It shows that staff on that shift are stealing, so those responsible should be identified and dismissed.
+3. It hides a problem, because repeated variances at the same place point to a fault that must be traced.
+4. It is harmless, because the annual stocktake will investigate all the differences and reset the records.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.

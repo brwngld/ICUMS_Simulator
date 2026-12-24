@@ -369,9 +369,9 @@ Which action best describes correct professional practice?
 
 POINTS: 1
 OPTIONS:
-1. Key the record down to 96 so the balance matches the shelf, because the physical count is always the more reliable figure.
-2. Post a stock adjustment of five cartons to damage, since damage is the most common cause of differences between records and shelves.
-3. Recount the location, trace the receipts, issues and transfers since the last verified balance, and adjust the record with approval only once the difference has been investigated.
+1. Key the record down to 96 to match the shelf, because the physical count is always the more reliable figure.
+2. Post an adjustment of five cartons to damage, since damage is the most common cause of such differences.
+3. Recount, trace the movements since the last verified balance, and adjust with approval once investigated.
 4. Leave the record unchanged, because differences of five cartons or fewer are too small to affect the business.
 CORRECT: 3
 EXPLANATION:
@@ -391,10 +391,10 @@ Which statement best describes what should happen?
 
 POINTS: 1
 OPTIONS:
-1. The invoice should be paid in full, because the purchase order and the supplier's invoice agree on the quantity of 120 cartons.
-2. Payment should be held while the difference is investigated, and the goods received note with the signed delivery note are the company's evidence that only 100 cartons were actually received.
-3. The entire delivery should be returned to the supplier, because quantities that do not match the invoice make the whole consignment unacceptable.
-4. The invoice should be quietly paid for 100 cartons without contacting the supplier, because the warehouse count is always the correct figure.
+1. Pay it in full, because the purchase order and the supplier's invoice agree on 120 cartons.
+2. Hold payment and investigate, because the receiving documents show that only 100 cartons arrived.
+3. Return the entire delivery, because a quantity mismatch makes the whole consignment unacceptable.
+4. Pay for 100 cartons without contacting the supplier, because the warehouse count is always correct.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -413,10 +413,10 @@ Which option best answers him?
 
 POINTS: 1
 OPTIONS:
-1. Monthly counting of key items exists mainly to prove to the owner that the staff are honest, which is the true purpose of any inventory verification.
-2. Cycle counting is suitable only for small stores with few items, while annual stocktaking is the method designed for stores with many thousands of lines.
-3. Cycle counting replaces good documentation, because frequent counting catches every error eventually and makes recordkeeping at the moment of movement unnecessary.
-4. Cycle counting counts selected items, typically the most valuable, on a continuous schedule, so errors are found and their causes fixed during the year instead of surfacing all at once at the annual count.
+1. Monthly counting proves to the owner that the staff are honest, which is the true purpose of any count.
+2. Monthly counting suits small stores with few items, while the annual stocktake is meant for large stores.
+3. Monthly counting catches every error in the end, so there is no need to record each movement as it happens.
+4. Monthly counting finds errors during the year, while their causes can still be traced and put right.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

@@ -240,10 +240,10 @@ Which statement correctly describes how the freight charge will be calculated?
 
 POINTS: 1
 OPTIONS:
-1. On the gross weight of 4 tonnes, because ocean freight is always calculated on actual weight alone.
-2. On 6 revenue tonnes, because the measurement of 6 cubic metres exceeds the weight of 4 tonnes under the weight-or-measurement rule.
+1. On the gross weight of 4 tonnes, because ocean freight is always charged on actual weight alone.
+2. On 6 revenue tonnes, because the measurement of 6 cubic metres is greater than the weight of 4 tonnes.
 3. On 5 revenue tonnes, because the chargeable quantity is the average of the weight and the measurement.
-4. On a full-container rate, because every consignment tendered to a consolidator is ultimately charged as a whole container.
+4. On a full-container rate, because every consignment given to a consolidator is charged as a whole container.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -262,10 +262,10 @@ Which statement best describes the relationship between customs value and landed
 
 POINTS: 1
 OPTIONS:
-1. The trainee is right: customs value and landed cost are two names for the same total, so the assessment can be used directly for pricing.
-2. Customs value covers only the transport charges of a shipment, while landed cost covers only the duties and taxes, so together they add up to the total cost.
-3. Customs value is the value determined for customs purposes under the applicable valuation rules, on which duty is computed at the applicable tariff rate, while landed cost is the wider business total that also carries freight-side, destination, and tail costs.
-4. Customs value is set by whatever figure the seller writes on the commercial invoice, while landed cost is set by the customs authority at the port of discharge.
+1. They are two names for the same total, so the assessment figure can be used directly for setting prices.
+2. Customs value covers only transport and landed cost only duties and taxes, so together they give the total.
+3. Customs value is the base for working out duty, while landed cost is the wider total the business pays.
+4. Customs value is whatever the seller writes on the invoice, while landed cost is set by customs at the port.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -284,10 +284,10 @@ Which option best explains the effect of the Incoterms rule on which cost lines 
 
 POINTS: 1
 OPTIONS:
-1. Both entries are correct: under CIF the buyer pays the ocean freight to Tema and the seller pays the import duty.
-2. Under CIF the seller pays every charge up to the buyer's warehouse, including import duty, terminal handling, and inland transport, so the buyer's build needs no further lines after the goods price.
-3. Under CIF the buyer pays no insurance and carries no risk, because the seller's responsibility continues until the goods are discharged at Tema.
-4. Under CIF the seller pays freight and minimum insurance to the named destination port, so that cost reaches the buyer inside the goods price and the customs value, while import duty remains the buyer's side and the buyer still bears the transit risk from shipment.
+1. Both entries are correct, because under CIF the buyer pays the ocean freight and the seller pays the import duty.
+2. Neither entry is needed, because under CIF the seller pays every charge up to the buyer's own warehouse.
+3. Both should be replaced by a note that the seller carries all risk until the goods are discharged at Tema.
+4. Neither entry is right, because the CIF price already includes the freight and import duty is for the buyer to pay.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

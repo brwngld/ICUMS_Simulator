@@ -259,10 +259,10 @@ Which statement best describes the correct issue decision?
 
 POINTS: 1
 OPTIONS:
-1. Issue Batch A, because the first batch received must always be issued first regardless of any other consideration.
-2. Issue Batch B first under the first-expired, first-out rule, because its May expiry is the earliest, even though it arrived later than Batch A.
-3. Issue from whichever batch holds the greater quantity, because larger batches should always be cleared before smaller ones.
-4. Issue from whichever batch the picker reaches first, because storage position rather than date should determine the issue order.
+1. Issue Batch A, because the first batch received must always be issued first, whatever the dates say.
+2. Issue Batch B, because it has the earliest expiry date, even though it arrived later than Batch A.
+3. Issue the larger batch, because larger batches should always be cleared before the smaller ones.
+4. Issue whichever batch the picker reaches first, because storage position should decide the order.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -281,10 +281,10 @@ Which option best explains when the retailer should place its next order?
 
 POINTS: 1
 OPTIONS:
-1. When the stock reaches zero, because ordering while stock remains would hold unnecessary inventory in the warehouse.
-2. When the stock reaches 240 bags, because that covers the demand expected during the two-week lead time.
-3. When the stock reaches 340 bags, because that covers the 240 bags of expected lead-time demand plus the 100-bag safety stock.
-4. When the stock reaches 440 bags, because the safety stock should be added twice to protect against every possible delay.
+1. At zero, because ordering while stock remains would hold unnecessary inventory in the warehouse.
+2. At 240 bags, because that covers the demand expected during the supplier's two-week lead time.
+3. At 340 bags, because that covers 240 bags of lead-time demand plus the 100-bag safety stock.
+4. At 440 bags, because the safety stock should be added twice to protect against every delay.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -303,10 +303,10 @@ Which statement best evaluates the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because the accounting records and the physical stock must always follow the same order of movement.
-2. The proposal confuses an accounting cost-flow convention with a physical rotation method; warehouses issue the oldest stock first so goods do not age on the shelf, and physically issuing newest first suits almost no goods.
-3. The proposal is acceptable provided the warehouse holds no dated goods, because rotation rules matter only for products carrying expiry dates.
-4. The proposal would reduce holding costs, because issuing the newest stock first shortens the time every unit spends in storage.
+1. It is sound, because the accounting records and the physical stock must always move in the same order.
+2. It is mistaken, because an accounting method for costing stock does not decide which goods to issue first.
+3. It is acceptable if no dated goods are held, because rotation matters only for products with expiry dates.
+4. It is useful, because issuing the newest stock first shortens the time that every unit spends in storage.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

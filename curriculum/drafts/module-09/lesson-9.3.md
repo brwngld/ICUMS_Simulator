@@ -279,10 +279,10 @@ Which option best explains what will happen?
 
 POINTS: 1
 OPTIONS:
-1. The terminal releases the container, because customs release and the delivery order together are sufficient authority for gate-out.
-2. The terminal refuses gate-out, because shipping line release, customs release, and the terminal's requirements are separate authorisations, and all of them must be in place before the container can leave.
-3. The gate staff contact the line's agent, settle the unpaid charge themselves, and release the container as a courtesy to the driver.
-4. The terminal holds the truck until the vessel that brought the container has sailed, after which unreleased containers are released automatically.
+1. It releases the container, because customs release and the delivery order together are sufficient authority.
+2. It refuses gate-out, because the line's release is a separate requirement and has not yet been given.
+3. It contacts the line's agent, settles the unpaid charge itself, and releases the container as a courtesy.
+4. It holds the truck until the vessel has sailed, after which containers are released automatically.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -301,10 +301,10 @@ What must happen before the shipping line's agent can issue a delivery order?
 
 POINTS: 1
 OPTIONS:
-1. The importer pays the bank, the bank releases the document set, and the original bill of lading is surrendered to the line or its agent to establish the release basis.
-2. The terminal releases the container to the importer's truck as soon as the customs declaration is lodged, since the goods plainly belong to the importer.
-3. The agent issues the delivery order against a copy of the bill of lading and the importer's identification, because the original is only a formality.
-4. The line waits until the container's free time expires and then releases the container directly to whoever presents a collection letter at the gate.
+1. The importer pays the bank, receives the original bill of lading, and surrenders it to the line or its agent.
+2. The importer lodges the customs declaration, after which the terminal releases the container to its truck.
+3. The importer gives the agent a copy of the bill and its identification, because the original is a formality.
+4. The importer waits for free time to expire, after which the line releases to whoever has a collection letter.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -323,10 +323,10 @@ Which statement best describes the correct course of action and its reason?
 
 POINTS: 1
 OPTIONS:
-1. The driver should sign the clean record, because the terminal's equipment performed the lift, so the terminal answers for every dent found on any container.
-2. The driver should sign the clean record because the seal number is the only condition that matters at an interchange, and the seal is intact.
-3. The driver should insist that the dent and the seal number are recorded on the equipment interchange receipt before signing, because the signed record fixes the container's condition at handover and decides who answers for damage found later.
-4. The driver should refuse the container, abandon the collection, and wait for the shipping line to send a replacement box.
+1. Sign it as clean, because the terminal's equipment did the lift and the terminal answers for every dent.
+2. Sign it as clean, because the seal number is the only condition that matters and the seal is intact.
+3. Have the dent recorded before signing, because the signed record decides who answers for later damage.
+4. Refuse the container, abandon the collection, and wait for the shipping line to send a replacement box.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

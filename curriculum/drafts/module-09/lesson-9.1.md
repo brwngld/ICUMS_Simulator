@@ -309,10 +309,10 @@ Which statement best describes these roles?
 
 POINTS: 1
 OPTIONS:
-1. The port authority administers and regulates the port estate and its infrastructure, the terminal operator manages cargo handling at its designated terminal under agreement with the authority, and stevedores perform the loading, unloading, and handling work on vessels.
-2. The port authority loads and unloads all cargo itself, while the terminal operator and the stevedores only maintain the cranes and equipment.
-3. The terminal operator manages the whole port, and the port authority works as its subcontractor for cargo handling.
-4. The stevedores manage the port estate and its infrastructure, while the port authority only keeps the accounts for cargo operations.
+1. The port authority administers the estate, the operator runs its terminal, and stevedores handle cargo.
+2. The port authority loads and unloads all cargo, while the operator and the stevedores maintain the cranes.
+3. The terminal operator manages the whole port, and the port authority handles cargo as its subcontractor.
+4. The stevedores manage the port estate and infrastructure, while the port authority keeps the cargo accounts.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -331,10 +331,10 @@ Which option best explains why the container remains in the yard?
 
 POINTS: 1
 OPTIONS:
-1. The terminal is holding the container because its yard is full and no storage positions are free.
-2. A port is a controlled customs zone where cargo may leave only after customs and shipping-line requirements are satisfied and release documents are issued, so the container stays in the yard until then.
-3. The ship-to-shore cranes are too busy with other vessels to lift the container onto a truck.
-4. The container must wait for its vessel to sail before any of the cargo on board may leave the port.
+1. The terminal is holding the container because its yard is full and there are no storage positions free.
+2. The container may leave the port only when customs and the shipping line have both released it.
+3. The ship-to-shore cranes are too busy with other vessels to lift the container onto the waiting truck.
+4. The container must wait for its vessel to sail before any of the cargo it carried may leave the port.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -353,10 +353,10 @@ Which statement best describes how the two operations actually differ?
 
 POINTS: 1
 OPTIONS:
-1. Both vessels are worked by the same ship-to-shore cranes, which simply fit larger grabs when clinker is being discharged.
-2. The clinker is first packed into containers on the quay, so that both vessels can be discharged with identical equipment and procedure.
-3. The container vessel is worked unit by unit, with ship-to-shore cranes lifting each sealed box to the yard for stacking, while the clinker flows continuously from the hold by grabs, hoppers, and conveyors into silos or stockpiles, because handling methods and storage follow the cargo type.
-4. The container vessel must wait until the bulk carrier has finished discharging, because a port can never work different cargo types at the same time.
+1. Both are worked by the same ship-to-shore cranes, which simply fit larger grabs when clinker is discharged.
+2. Both are worked in the same way, because the clinker is first packed into containers on the quay.
+3. Containers are lifted one by one to the yard, while clinker flows in bulk by grab and conveyor to storage.
+4. They must be worked one after the other, because a port can never handle two cargo types at the same time.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

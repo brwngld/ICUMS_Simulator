@@ -230,10 +230,10 @@ Which statement best identifies the charge and the reason for it?
 
 POINTS: 1
 OPTIONS:
-1. Demurrage, because the container was dealt with after the last free day had passed.
-2. Storage, because the container occupied space at the importer's warehouse after unloading.
-3. Detention, because the container was held outside the terminal beyond the free-time allowance for its return.
-4. A freight surcharge, because the shipping line may adjust the freight price after delivery.
+1. Demurrage, because the container was dealt with after its last free day at the terminal had passed.
+2. Storage, because the container took up space at the importer's warehouse after it was unloaded.
+3. Detention, because the container was kept outside the terminal beyond the time allowed for its return.
+4. A freight surcharge, because the shipping line may adjust the price of the freight after delivery.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -252,10 +252,10 @@ Which statement best describes the weakness in this approach?
 
 POINTS: 1
 OPTIONS:
-1. Free-time allowances and daily rates are set by the tariff of each line and terminal and can differ between shipments, so the new booking and tariff schedule must be checked before collection is arranged.
-2. Free time is a fixed industry-wide allowance, so the figures from the previous shipment will always match the new one.
-3. Time-based charges are included in the ocean freight, so no separate budget line or tariff check is needed.
-4. The free-time clock only starts once customs has released the goods, so collection can safely be planned without reading the tariff.
+1. Free time and daily rates are set by each line's and terminal's tariff, so the new booking must be checked.
+2. There is no weakness, because free time is a fixed allowance that is the same throughout the whole industry.
+3. There is no need to budget at all, because time-based charges are already included in the ocean freight.
+4. The timing is wrong, because the free-time clock starts only once customs has released the goods.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -274,10 +274,10 @@ Which option best describes the most sensible course of action?
 
 POINTS: 1
 OPTIONS:
-1. Wait until customs examines the goods, then ask the terminal to waive storage on the grounds that the delay was regulatory.
-2. Assume the shipping line grants every shipment a generous free-time allowance, and book the collection truck for the following month.
-3. Expedite the permit now, confirm the free-time allowance and last free day on the booking, arrange collection transport in advance, and inform the line's agent about the possible delay early.
-4. Plan to pay demurrage instead of expediting the permit, since daily rates stay flat no matter how long the container stays.
+1. Wait until customs examines the goods, then ask the terminal to waive storage because the delay was regulatory.
+2. Assume that the line grants a generous free-time allowance, and book the collection truck for next month.
+3. Speed up the permit, check the last free day, arrange transport now, and warn the line's agent early on.
+4. Plan to pay demurrage rather than chase the permit, since the daily rate stays flat however long it takes.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

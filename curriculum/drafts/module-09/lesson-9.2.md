@@ -264,10 +264,10 @@ A transport company's driver arrives at the landside gate of a container termina
 Which option best explains the terminal's position?
 POINTS: 1
 OPTIONS:
-1. The box is clearly visible and correctly identified, so the driver should be allowed to collect it without further formality.
-2. The terminal is controlled space: a container leaves only when release is confirmed, collection is authorised, and the exit is recorded, however visible the box may be.
-3. The driver should enter the yard and ask the yard crane operator directly to load the box onto his trailer.
-4. The release matters only for export containers, because imported goods have already been cleared on arrival.
+1. The box is clearly visible and correctly identified, so the driver should be allowed to collect it now.
+2. Seeing the box is not enough: its release must be confirmed and its collection authorised.
+3. The driver should enter the yard and ask the crane operator directly to load the box onto the trailer.
+4. Release matters only for export containers, because imported goods have already been cleared on arrival.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -286,9 +286,9 @@ Which option best describes the trade-off between the two routings?
 POINTS: 1
 OPTIONS:
 1. The depot routing is always better, because inland clearance removes the port from the journey entirely.
-2. The port routing is always better, because all customs formalities must be completed at the coast in any case.
-3. The depot routing adds an extra handling leg with its own costs and time, but it clears the container near the importer's premises and relieves pressure on the crowded port yard.
-4. The routing makes no difference, because the container can be cleared anywhere at no effect on time, cost, or port space.
+2. The port routing is always better, because all customs formalities must be completed at the coast anyway.
+3. The depot routing adds a leg and its cost, but clears the goods nearer to the importer.
+4. The routings are equal, because a container can be cleared anywhere with no effect on time, cost, or space.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -306,10 +306,10 @@ On one vessel a container terminal receives three discharged import boxes: a ree
 Which option best explains why the planner will not simply stack the three boxes together in the first free slots?
 POINTS: 1
 OPTIONS:
-1. Reefers need yard slots with electrical power and dangerous-goods containers need designated, segregated storage, so each box is assigned a position that fits its cargo.
-2. The planner stacks them together, because all three containers share the same external size and handling equipment.
-3. The frozen fish and the dangerous goods must be returned to the vessel immediately, because such cargoes may not stand on terminal land.
-4. The ordinary dry box needs no slot assignment, because ordinary boxes can be parked anywhere in the yard.
+1. The reefer needs a slot with power and the dangerous goods need a segregated area, so each is placed to suit.
+2. The planner will in fact stack them together, because all three share the same size and handling equipment.
+3. The fish and the dangerous goods must go back to the vessel, because they may not stand on terminal land.
+4. Only the first two need slots, because an ordinary dry box can be parked anywhere at all in the yard.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

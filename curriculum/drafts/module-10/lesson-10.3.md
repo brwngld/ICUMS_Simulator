@@ -254,10 +254,10 @@ What demurrage charge does the tariff produce?
 
 POINTS: 1
 OPTIONS:
-1. GHS 1,000, because all five days are priced at the first band's rate.
-2. GHS 1,400, because the first three days are priced at the first band and the remaining two days at the second band.
-3. GHS 2,000, because all five days are priced at the second band's rate.
-4. GHS 3,500, because once the highest band is reached its rate applies to the whole chargeable period.
+1. GHS 1,000, because all five days are priced at the first band's rate of GHS 200.
+2. GHS 1,400, because three days are priced at GHS 200 and two days at GHS 400.
+3. GHS 2,000, because all five days are priced at the second band's rate of GHS 400.
+4. GHS 3,500, because the highest band's rate of GHS 700 applies to the whole period.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -274,10 +274,10 @@ Over one quarter, an importer receives three demurrage invoices on three differe
 
 POINTS: 1
 OPTIONS:
-1. Negotiate a standing demurrage discount with the shipping line so that future invoices are smaller.
-2. Increase next quarter's demurrage budget line so that the charges are covered in advance.
-3. Trace each invoice to its process root cause, assign an owner to each cause, implement corrective actions, and track time-based charges as a share of logistics spend with the goal of trending to zero.
-4. Accept the charges as an unavoidable cost of shipping through busy ports and spread them across all shipments in the pricing.
+1. Negotiate a standing demurrage discount with the shipping line, so that future invoices are smaller.
+2. Increase next quarter's demurrage budget, so that the charges are fully covered in advance.
+3. Trace each charge to its cause, give each cause an owner, and aim to bring the charges to zero.
+4. Accept the charges as unavoidable at busy ports, and spread them across all shipments in the pricing.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -296,10 +296,10 @@ Which statement best describes the correct handling of the two charges?
 
 POINTS: 1
 OPTIONS:
-1. Both charges should be paid, because an invoice issued by a shipping line is presumed accurate.
-2. Both charges should be refused, because charges arriving after the cargo has been delivered cannot be valid.
-3. The cleaning fee should be paid because the evidence supports it, while the repair charge should be disputed promptly in writing with the interchange record and photographs, because the damage predated the importer's custody.
-4. The repair charge should be paid now and disputed later if similar charges recur, while the cleaning fee should be passed to the supplier of the goods for immediate payment.
+1. Pay both charges, because an invoice issued by a shipping line is presumed to be accurate.
+2. Refuse both charges, because charges that arrive after the cargo is delivered cannot be valid.
+3. Pay the cleaning fee, but dispute the repair in writing, because the door damage was there at collection.
+4. Pay the repair now and dispute it if it happens again, and pass the cleaning fee to the supplier to pay.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

@@ -224,10 +224,10 @@ Which option best explains why total logistics cost rose even though the freight
 
 POINTS: 1
 OPTIONS:
-1. The cheaper, slower service lengthened the lead time, so the company had to hold more inventory to cover the longer pipeline and pay for expediting when demand outran stock; those increases outweighed the freight saving.
-2. The finance officer has double-counted, because total logistics cost is the sum of the freight invoices and the freight invoices fell.
-3. Warehouse stock levels rose because the cheaper carrier must have damaged more cargo, and damaged cargo always increases inventory.
-4. Ocean freight quotes are inherently unreliable, so choosing the lowest offer is always a mistake regardless of transit time or inventory effects.
+1. The slower service meant holding more stock and paying for urgent shipments, which outweighed the freight saving.
+2. The finance officer has counted twice, because total logistics cost is the sum of the freight invoices, which fell.
+3. The cheaper carrier must have damaged more cargo, and damaged cargo always increases the stock in the warehouse.
+4. Ocean freight quotes are unreliable, so choosing the lowest offer is always a mistake whatever the transit time.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -247,9 +247,9 @@ Which option best describes how these costs should be classified?
 POINTS: 1
 OPTIONS:
 1. All four are variable costs, because every cost changes when the business grows.
-2. All four are direct costs, because all of them appear on invoices or payroll records received by the company.
-3. The fuel per delivery run and the freight for the specific consignment are direct and variable, while the supervisor's salary and the warehouse rent are indirect and largely fixed within the company's current operating range.
-4. The salary and rent are direct costs of the warehouse, while the fuel and freight are indirect costs shared across all shipments.
+2. All four are direct costs, because they all appear on invoices or payroll records.
+3. Fuel and freight are direct and variable; the salary and rent are indirect and fixed.
+4. The salary and rent are direct costs; the fuel and freight are indirect, shared costs.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -268,10 +268,10 @@ Which statement best explains the flaw in this argument?
 
 POINTS: 1
 OPTIONS:
-1. Holding costs apply only to rented warehouse space; goods a company owns and stores in its own building incur no further cost.
-2. Inventory holding cost is real expenditure even without a dedicated invoice: capital tied up in the stock, insurance, obsolescence and deterioration, and shrinkage all accumulate while goods are held, even though the accounts record them only as scattered fragments.
-3. The stock costs nothing provided it is sold before the end of the financial year, because holding costs are only charged after twelve months.
-4. Inventory holding cost is a government charge collected through customs on goods held in warehouses after importation.
+1. Holding costs apply only to rented space, so goods stored in the company's own building cost nothing more.
+2. Holding costs are real without an invoice: tied-up capital, insurance, ageing stock, and losses all add up.
+3. Holding costs are charged only after twelve months, so stock sold within the financial year costs nothing.
+4. Holding costs are a government charge, collected through customs on goods kept in warehouses after import.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

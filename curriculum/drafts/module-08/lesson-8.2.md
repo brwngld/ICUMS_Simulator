@@ -240,10 +240,10 @@ Which action should the receiving officer take before signing?
 
 POINTS: 1
 OPTIONS:
-1. Sign for the full 60 cartons to keep the documents consistent with the supplier's delivery note, and report the shortage to the supplier by email afterwards.
-2. Count and record 54 cartons as received, annotate the delivery note and the goods received note with the shortage of 6 cartons, and confirm this with the driver before signing for 54.
-3. Refuse the entire delivery and send all 54 cartons back to the supplier with the driver.
-4. Accept the 54 cartons and reduce the purchase order to 54 cartons so that all documents agree.
+1. Sign for the full 60 cartons to match the delivery note, and report the shortage by email afterwards.
+2. Record 54 cartons and the shortage of 6 on the documents, and confirm this with the driver before signing.
+3. Refuse the entire delivery, and send all 54 cartons back to the supplier with the same driver today.
+4. Accept the 54 cartons, and reduce the purchase order to 54 cartons so that all the documents agree.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -262,10 +262,10 @@ Which statement best describes the picking approach best suited to this profile?
 
 POINTS: 1
 OPTIONS:
-1. Discrete picking, one order picked in full by one picker or team per pass, because there are few orders, the items cannot practically be combined for different customers, and completeness is easiest to control one order at a time.
-2. Batch picking, several orders combined into one pass, because combining ten heavy furniture orders in a single trolley run minimises the picker's walking distance above all other considerations.
-3. Zone picking, because assigning pickers to fixed zones guarantees that no order will ever be picked incorrectly, whatever the size of the items.
-4. Wave picking, because releasing all ten orders in one group at the start of the day removes the need for pick lists or item verification.
+1. Discrete picking, because there are few orders and each is easiest to complete and check on its own.
+2. Batch picking, because combining all ten orders in one trolley run cuts the picker's walking distance.
+3. Zone picking, because keeping pickers in fixed zones guarantees that no order is ever picked incorrectly.
+4. Wave picking, because releasing all ten orders together removes the need for pick lists and item checks.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -284,10 +284,10 @@ Which statement best explains the operational problem with leaving the cartons o
 
 POINTS: 1
 OPTIONS:
-1. No problem exists, because goods become available for picking the moment the delivery vehicle has been unloaded and counted.
-2. The only issue is housekeeping, since the cartons remain fully usable and the stock records are unaffected until the next stock count.
-3. Until put-away is completed and confirmed, the goods are invisible to the system and cannot be picked reliably, and while they sit on the floor they face damage and the stock records risk drifting from reality.
-4. The cartons should remain on the floor permanently, because floor storage is safer than racking for cartoned household goods.
+1. There is no problem, because goods are available for picking as soon as the vehicle is unloaded and counted.
+2. It is only a housekeeping issue, since the stock records are unaffected until the next stock count is taken.
+3. The system cannot show pickers where the goods are, and on the floor they are exposed to damage and error.
+4. There is no problem, because floor storage is safer than racking for household goods packed in cartons.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
