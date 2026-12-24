@@ -1,169 +1,200 @@
-=== KEY CONCEPT ===
-HEADING: The stack of customs law in Ghana
-BODY:
-Customs powers in Ghana come from a stack of instruments, and the GRA's own training deck for the customs proficiency course sets the order out plainly: the Constitution of the Republic of Ghana, 1992; the Customs Act, 2015 (Act 891); the Customs (Amendment) Act, 2015 (Act 905); the Revenue Administration Act, 2016 (Act 915); the Customs Regulations (Legislative Instrument 2248); the Commissioner-General's Orders and the Customs Codes; and international instruments regarding customs operations.
+# Lesson 1.2: Customs laws, regulations and international standards
 
-Read the stack from the top. The Constitution authorises the state to impose taxation generally. Act 891 is the primary statute: it imposes the duties and taxes on imported and exported goods (section 1), creates the machinery of control, and defines the terms the whole system uses. Act 905 amended it; Act 915, the Revenue Administration Act, governs how revenue administration itself works across the Authority.
+=== SUMMARY ===
+Customs officers and agents work under several layers of law. This lesson explains the layers, how the Customs Act, 2015 (Act 891) came about and changed, and which international agreements shape Ghana's customs rules. It also explains what is known about the new Customs Act, 2026 (Act 1179).
 
-Beneath the Acts sit the Regulations — subordinate legislation made under the Act by legislative Instrument. Section 151 of Act 891 defines "Regulations" exactly that way: the Regulations made under this Act by legislative Instrument. L.I. 2248 is the customs set. Beneath them sit the Commissioner-General's Orders and the Customs Codes, which direct practice inside the powers the Act already granted.
-
-The lesson's habit: for any customs claim, name the layer it comes from.
-
-=== KEY CONCEPT ===
-HEADING: What the Act does, and what the Regulations do
-BODY:
-The division of labour between an Act and its Regulations is easiest to see in what each document actually contains.
-
-The Act creates the powers and the offences. Act 891 imposes the duties and taxes (section 1), designates customs-controlled areas (section 4), provides for release (section 6), defines the offences in sections 121 to 143, and fixes the interpretation of every term in section 151. When you need to know whether a power exists, you look to the Act.
-
-The Regulations supply the operational detail the Act deliberately leaves open. Throughout Act 891 the draftsman writes "as prescribed by Regulations" — the retention of records, the licence forms, the procedures for examinations. That phrase is the Act delegating detail to a legislative instrument, which can be updated without returning to Parliament for a whole new Act. Section 151's definition of Regulations — those made under this Act by legislative Instrument — is what makes L.I. 2248 lawful.
-
-The discipline this teaches: a rule found only in practice, a circular or an order, is not automatically law. It is lawful because a provision of the Act authorised it to be made. Trace every operational rule upward until it reaches its enabling provision — if the trace fails, the rule is the sort of thing a professional verifies before relying on it.
+=== OBJECTIVES ===
+- Put the sources of customs law in Ghana in order, starting with the Constitution.
+- Explain the difference between an Act and the Regulations made under it.
+- Describe how Act 891 replaced earlier laws and how later Acts changed it.
+- Name the main international agreements that affect customs work in Ghana.
+- Check whether a copy of a law is up to date before relying on it.
 
 === KEY CONCEPT ===
-HEADING: The unapplied amendments, and why they change what you may state
+HEADING: The layers of customs law
 BODY:
-The supplied text of Act 891 carries its own warning on its first page. It reads: Legislation as at 18 May 2015. Note: there are outstanding amendments that have not yet been applied: Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020, Act 1083 of 2022.
+Customs law in Ghana is made up of layers. A lower layer must agree with the ones above it.
 
-Five amendment Acts, none of them incorporated into the text the learner is reading. The practical consequence is exact and serious: any provision those amendments touched may have changed — and monetary penalties are precisely what amendment Acts of this kind move. A penalty figure quoted from the 2015 text may be years out of date; a procedure the amendments re-wrote may no longer operate as printed.
+1. **The Constitution, 1992.** Article 174 says that no tax may be imposed except under an Act of Parliament. Customs duty is a tax, so this is where the power to charge it begins.
+2. **Acts of Parliament.** The main one is the Customs Act, 2015 (Act 891), together with the Acts that amended it. The Revenue Administration Act, 2016 (Act 915) sets general rules for how taxes are administered.
+3. **Regulations.** The Customs Regulations, 2016 (L.I. 2248) add detail to the Act.
+4. **The Commissioner-General's Orders and Customs Codes.** These guide officers in their daily work.
 
-The professional rule that follows: state the offence and the mechanism from the Act; do not state a fine, a penalty-unit value or an imprisonment term unless you have verified it against the amending Act or the current schedule, and cite which. This rule is not pedantry — learners will repeat these numbers to clients, and a stale figure quoted with confidence is worse than no figure at all.
+International agreements also shape the rules. You will meet the main ones later in this lesson.
 
-One related trap to avoid: Act 905 of 2015 amended Act 891 and IS applied — it does not appear on the outstanding list. Check the front matter before calling any amendment unapplied.
+Suppose an officer tells you that a document is required. The requirement may come from an order, but the order must rest on a power given by the Regulations or the Act. If you know the layers, you can ask politely which law the requirement comes from, and you will understand the answer.
 
 === KEY CONCEPT ===
-HEADING: The instruments the Act itself incorporates
+HEADING: What the Act does and what the Regulations do
 BODY:
-Act 891 does not leave international instruments outside its own text; it pulls specific ones in.
+An **Act** is passed by Parliament. It creates the main duties, powers and offences. For example, Act 891:
 
-First and most important: the Harmonised System. Section 151 defines the Harmonised Commodity Description and Coding System as the nomenclature comprising the headings, sub-headings and their related numerical codes, the section, chapter and sub-heading notes and the general rules for the interpretation of the Harmonised System, contained in the text of the International Convention on the Harmonised Commodity Description and Coding System approved by the Customs Co-operation Council on 14th June, 1983 and the relevant Schedules attached to it. Section 1(1) then imposes duty at the rate that nomenclature specifies. The convention is inside Ghanaian law because the Act says so.
+- imposes duties and taxes on goods imported into or exported from Ghana (section 1);
+- requires customs records to be kept for six years (section 9);
+- provides for the licensing of customs house agents (section 43);
+- explains how goods are valued (section 67);
+- sets out offences and penalties (from section 121).
 
-Second: the transit provisions. Section 95(1)(b) allows goods to move in transit in accordance with the Customs Convention on the International Transport of Goods under Cover of TIR Carnets, where the movement began or ends outside Ghana; subsection (c) invokes the ATA carnet and temporary-admission conventions. The Act names them; the procedures exist because the Act references them.
+**Regulations** fill in the practical detail. Section 150 of Act 891 allows the Minister responsible for Finance to make them, on the recommendations of the Board of the Ghana Revenue Authority. They are made by legislative instrument, which is what "L.I." means.
 
-A note on the word "tariff": section 151 defines it simply as the Tariff Schedule of Ghana — the schedule of rates the Act's imposition provision points to. When later modules speak of reading the tariff, they mean working through that schedule's rows against the goods.
+Licensing shows how the two work together. The Act says that a customs house agent needs a licence. L.I. 2248 then says what an applicant must provide, such as a Customs Proficiency Certificate, and who may sit the examination for it.
 
-The lesson: when an instrument is incorporated, its text binds through the section that cites it — cite the section, then the instrument.
+So when you want to know **whether** a duty or power exists, start with the Act. When you want to know **how** it is carried out, look at the Regulations as well.
 
 === KEY CONCEPT ===
-HEADING: Facilitation instruments Ghana has joined outside the Act
+HEADING: Where Act 891 came from
 BODY:
-Beyond the instruments the Act incorporates, Ghana has acceded to facilitation instruments whose force comes from their own ratification. Three verified facts anchor this lesson.
+Before 2015, customs law was spread across several laws. The main one was the Customs, Excise and Preventive Service (Management) Act, 1993 (P.N.D.C.L. 330). It had been amended many times, and a separate law from 1978 covered the licensing of customs house agents.
 
-The Revised Kyoto Convention — the World Customs Organization's modernised framework for simplified and effective customs procedures — was acceded to by Ghana on 29 June 2019, as recorded on the WCO's official list of contracting parties. The WTO Trade Facilitation Agreement was accepted by Ghana on 4 January 2017, and entered into force generally on 22 February 2017, as the WTO's TFA facility records. And within the region, Ghana began implementing the ECOWAS Common External Tariff on 1 February 2016, moving the tariff from four bands to five: 0 percent for essential social goods, 5 percent, 10 percent, 20 percent, and 35 percent for specific goods for economic development.
+Parliament replaced them with one law, the Customs Act, 2015 (Act 891). The President signed it on 18 May 2015. Section 152 lists the nine earlier laws that it repealed. To **repeal** a law means to end it.
 
-What these instruments change for the professional is expectation-setting: they commit the administration to predictability, transparency and facilitation standards, and they shape how the tariff is structured. What they do not change is the citation discipline — an instrument's force is one fact (with its source), and its content is another (which must be quoted from the instrument, never paraphrased).
+Ending the old laws could have left a gap. Licences, notices and regulations made under them might have stopped working overnight. Section 152 prevented this by keeping them in force until they were reviewed, cancelled or ended. A rule like this is called a **savings provision**.
+
+This pattern matters to you as a professional. When a new law replaces an old one, always ask two questions:
+
+- When does the new law take effect?
+- What does it keep from the old law?
 
 === KEY CONCEPT ===
-HEADING: The institutions the definitions name
+HEADING: How Act 891 changed after 2015
 BODY:
-Two section 151 definitions place the people and bodies around the law, and both recur in every module that follows.
+A law can be changed without being replaced. An Act that changes another Act is called an **amendment**. Seven later Acts changed Act 891:
 
-"Minister" means the Minister responsible for Finance. Provisions that run "the Minister may, by legislative instrument..." or designations "by notice published in the Gazette" at a port (section 151's definition of port names the Minister) are assignments to that office — the political authority over parts of the customs framework.
+| Act | Year | Main change |
+|---|---|---|
+| Act 905 | 2015 | Linked to Ghana's move to the ECOWAS Common External Tariff |
+| Act 923 | 2016 | Provided for a National Single Window system |
+| Act 949 | 2017 | Set a zero rate of duty on certain vehicle parts |
+| Act 957 | 2017 | Added requirements for bonded warehousing |
+| Act 1014 | 2020 | Gave incentives for assembling vehicles in Ghana and restricted some vehicle imports |
+| Act 1083 | 2022 | The Exemptions Act, which removed Parts A and B of the Third Schedule |
+| Act 1106 | 2023 | Added new tariff lines from the 2022 edition of the ECOWAS tariff |
 
-"Board" means the governing body of the Ghana Revenue Authority — the institution above the Commissioner-General inside the Authority's own governance, established under Act 791.
+You don't need to memorise the table. Remember what it shows: the 2015 text alone does not give you the whole law. Many copies online, including the one on the Ghana Revenue Authority's website, show the Act as it was first passed.
 
-The lesson from both definitions is the same one customs professionals apply daily: powers in this field are always held by someone whose identity the law fixes. When a provision names the Minister, the Commissioner-General, the Board, the Authority, an officer or a proper officer, the name is not decoration — it is the answer to who may lawfully act. Read every power assignment as naming its holder, and you will never wonder whose signature a document needs.
+=== KEY CONCEPT ===
+HEADING: International agreements that shape the rules
+BODY:
+Goods cross borders, so countries agree on common ways of handling them. These agreements matter most in your work:
+
+- **The Harmonised System.** This is the international system of codes for goods. Section 1 of Act 891 charges duty at the rates set out under it.
+- **The ECOWAS Common External Tariff.** ECOWAS countries use a shared set of duty rates for goods from outside the region. Ghana began using it on 1 February 2016. It has five bands: 0, 5, 10, 20 and 35 per cent.
+- **Transit agreements.** Section 95 of Act 891 allows goods to cross Ghana under certain international and ECOWAS arrangements. Module 11 covers these.
+- **The Revised Kyoto Convention.** This World Customs Organization agreement promotes simple and predictable customs procedures. Ghana joined it on 29 June 2019.
+- **The WTO Trade Facilitation Agreement.** This aims to make the movement and release of goods faster. Ghana accepted it on 4 January 2017.
+
+An agreement usually sets a shared standard. The Act, the Regulations and the tariff then show how Ghana applies it. In daily work, begin with Ghana's own law and use the agreement to understand its purpose.
 
 === WORKED EXAMPLE ===
-HEADING: Checking a penalty figure before advising a client
+HEADING: Finding the law behind a rule
 BODY:
-Step 1. The question. An importer's vehicle was seized for a declaration offence, and the client asks his customs house agent what fine he faces. The agent opens her copy of Act 891 and finds the offence provision.
+**The situation.** Efua has just started work at a customs house agency in Tema. Her manager asks her to throw away import files that are four years old because the store room is full. Efua isn't sure this is allowed.
 
-Step 2. The trap. The printed text states a penalty in an amount of money. A fast answer would quote it — and would be wrong, because the agent's first duty is to the text she is holding: Legislation as at 18 May 2015, with five outstanding amendments not yet applied (Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020, Act 1083 of 2022). Monetary penalties are exactly what such amendment Acts move.
+**Step 1: Ask what kind of question it is.** Efua wants to know whether a duty exists, so she starts with the Act.
 
-Step 3. The check. The agent verifies the figure against the current law — the amending Acts and the schedule in force — before she says anything. Where she cannot verify the figure, she says so plainly: the offence is X under section Y of Act 891; the amount is subject to the amendments; here is the verified figure, with its source.
+**Step 2: Find the section.** The list of sections at the front of Act 891 shows "Record keeping" at section 9. It requires records to be kept for six years.
 
-Step 4. The advice. The client receives the offence, the mechanism, the verified amount with its citation, and the objection route if he disagrees with the assessment.
+**Step 3: Look for more detail.** Efua then checks the Regulations. L.I. 2248 has its own rule for customs house agents. They must keep their records, including supporting documents, for at least six years after the import or export.
 
-What does this example demonstrate? The unapplied amendments turn every penalty figure in the 2015 text into an unverified figure until checked — and the professional's credibility is the citation.
+**Step 4: Check for changes.** She looks through the list of amendments for anything about record keeping. She finds nothing in their main changes, but she asks a senior colleague to confirm before she relies on it.
 
-Key lesson: quote the offence from the Act; verify the amount before stating it; name your source or say nothing.
+**Step 5: Give a clear answer.** Efua tells her manager: "We can't throw these files away yet. Section 9 of the Customs Act and L.I. 2248 both require six years, and these are only four years old."
+
+**What this shows.** Efua didn't rely on memory or on what the office usually does. She found the rule in the Act, checked the Regulations and looked for changes. Her answer names its source, so her manager can check it.
 
 === WORKED EXAMPLE ===
-HEADING: Verifying an instrument's status before it reaches the client
+HEADING: When an old copy gives the wrong answer
 BODY:
-Step 1. The question. An exporter moving goods through a neighbouring corridor asks his consultant whether Ghana has adopted the international facilitation conventions his foreign buyer keeps citing, and what the ECOWAS tariff bands are.
+**The situation.** Kwesi advises a charity that wants to import equipment. The charity's director has printed an exemption list headed "Customs Act, 2015, Third Schedule, Part A". The director says, "The law exempts us, so we won't pay duty."
 
-Step 2. The discipline. The consultant treats each claim as two separate facts: is the instrument in force for Ghana, and what does it say. Status claims come from official lists; content claims come from the instrument's text.
+**Step 1: Check the date of the copy.** The printout shows the law as it was in 2015. Kwesi knows that several Acts have changed it since then.
 
-Step 3. The status check. The consultant consults the World Customs Organization's published list of contracting parties to the Revised Kyoto Convention, and finds Ghana's accession recorded on 29 June 2019. On the WTO's Trade Facilitation Agreement facility, Ghana's acceptance is recorded on 4 January 2017, with the agreement in force from 22 February 2017. Each fact carries its source.
+**Step 2: Look for an amendment on the same subject.** The subject is exemptions, so Kwesi turns to the Exemptions Act, 2022 (Act 1083).
 
-Step 4. The content boundary. The buyer's letter summarises a convention's provisions loosely. The consultant does not adopt the summary: she quotes the convention's own text where a provision matters, and labels the regional fact — the ECOWAS Common External Tariff, implemented in Ghana on 1 February 2016 with five bands from 0 to 35 percent — with its verified source.
+**Step 3: Read what it changed.** Section 36 of that Act repealed Parts A and B of the Third Schedule, ninety days after the Act came into force. The list in the director's hand is no longer law.
 
-What does this example demonstrate? Instrument work is two checks, never one: status from the official record, content from the instrument itself.
+**Step 4: Advise carefully.** Kwesi doesn't say that the charity can never get an exemption. He explains that the old list can't be used and that any claim must now be made under the current law. He suggests settling this before the goods are shipped.
 
-Key lesson: status and content are different facts; verify each against its own source, and the client gets advice that survives scrutiny.
+**What this shows.** The printout was genuine and correct when it was written, but it was out of date. If the charity had relied on it, the duty bill would have come as a surprise after the goods arrived.
 
 === IMPORTANT NOTE ===
-HEADING: Act 905 is applied — do not call it unapplied
+HEADING: A newer law: the Customs Act, 2026 (Act 1179)
 BODY:
-The front matter's outstanding list names Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020 and Act 1083 of 2022. Act 905 of 2015 — the Customs (Amendment) Act, 2015 — is not on that list, because it is an applied amendment: the GRA training deck lists it as part of the operative law, alongside Act 891 and the Revenue Administration Act, 2016 (Act 915). The distinction matters professionally: describing an applied amendment as unapplied — or the reverse — sends a client checking the wrong law. The rule is mechanical: an amendment is unapplied only if the text you are holding says so in its own front matter. Check the front matter every time, because a new printing can change the list.
+Act 891 was changed several times after 2015. In 2026, Parliament passed a new Customs Act to bring those changes together in one law, and the President signed it on 26 August 2026. It is reported as Act 1179.
+
+When this lesson was written, we could not obtain the full text of the new Act or confirm when it takes effect. This course therefore teaches Act 891. Before you rely on a rule in real work, check with the Ghana Revenue Authority which law applies.
 
 === IMPORTANT NOTE ===
-HEADING: Instrument wording is quoted, never paraphrased
+HEADING: Be careful with penalties and time limits
 BODY:
-When a lesson, a letter or a client memo needs an instrument's rule — a convention provision, a band definition, a facilitation standard — the wording must come from the instrument itself, matched exactly, or from the training deck's own slides, cited. The reason is practical rather than pedantic: instruments are negotiated texts in which a single word carries the obligation, and a confident paraphrase quietly replaces the negotiated word with a guess. Where this programme could not verify an instrument's text, it says so in the facts section and writes the underlying rule without naming the instrument. Do the same in practice: a client advised "the convention probably allows this" is a client being set up for a border surprise.
+Amounts of money, penalties and time limits are the parts of a law most likely to change. Before you give a client a figure:
+
+1. Find the section it comes from.
+2. Check whether a later Act changed that section.
+3. Tell the client which law you used and the date you checked it.
+
+If you can't confirm the figure, say so. You can still explain the rule itself: "This is an offence under the Customs Act. I will confirm the current penalty before you decide." That is honest, and it protects both you and your client. A wrong figure given with confidence can cost a client money and cost you their trust.
 
 === MCQ 1 ===
 QUESTION:
-A new trainee arranges the sources of customs law in this order: Customs Regulations (L.I. 2248), then the Constitution, then the Commissioner-General's Orders, then Act 891. Which option best assesses the arrangement?
+The Customs Act requires customs house agents to be licensed. Yaw wants to know which documents he must provide when he applies. Where should he look for that detail?
 
 POINTS: 1
 OPTIONS:
-1. The arrangement is correct, because operational instruments always stand above the statutes that authorise them.
-2. The arrangement is incorrect: the Constitution stands first, then Acts of Parliament (Act 891, its amendment Act 905, and Act 915), then the Regulations made by legislative Instrument under the Act, then the Commissioner-General's Orders and Customs Codes.
-3. The arrangement is incorrect only because the Commissioner-General's Orders outrank the Constitution within the customs field.
-4. The arrangement is correct for practice purposes, because officers work daily with the Orders and the Regulations rather than with the Act itself.
-CORRECT: 2
+1. In the Constitution, because it is the highest law.
+2. In the Harmonised System, because it lists every code.
+3. In the Customs Regulations, because they add detail to the Act.
+4. In the Revised Kyoto Convention, because it covers procedures.
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The GRA training deck sets the stack out in order: the Constitution of the Republic of Ghana, 1992; the Customs Act, 2015 (Act 891); the Customs (Amendment) Act, 2015 (Act 905); the Revenue Administration Act, 2016 (Act 915); the Customs Regulations (L.I. 2248); the Commissioner-General's Orders and Customs Codes; and the international instruments regarding customs operations. Section 151 reinforces the structure from below: Regulations are "made under this Act by legislative Instrument", which places them beneath the Act that authorises them.
+The correct answer is Answer 3. The Act creates the need for a licence, and the Customs Regulations (L.I. 2248) set out what an applicant must provide.
 
-Answer 1 inverts the constitutional logic — an instrument cannot outrank the statute that empowers it. Answer 3 is constitutionally absurd: no Commissioner-General's instruction overrides the Constitution. Answer 4 mistakes daily working habits for legal hierarchy; the officer uses the Orders daily because they operationalise the Act, not because they rank above it.
-
-The takeaway: trace every rule upward to its enabling layer, and you will know both what the rule is and where its authority ends.
+Answer 1 is wrong because the Constitution deals with the power to tax, not licence applications. Answer 2 is wrong because the Harmonised System classifies goods. Answer 4 is wrong because the Convention sets international standards for customs procedures, not the documents for a Ghanaian licence.
 
 === MCQ 2 ===
 QUESTION:
-A memo to a client states: "Under section 121 of Act 891, the penalty for the offence is 1,200 penalty units." Which option best evaluates the memo?
+An importer shows you a 2015 copy of Act 891 and asks you to apply a rule printed in it. What should you do first?
 
 POINTS: 1
 OPTIONS:
-1. The memo is safe, because section 121 of the Act is printed with that figure and printed text is always current.
-2. The memo is safe only if the agent personally believes the figure is correct.
-3. The memo is unreliable as written: the text of Act 891 is stated as at 18 May 2015 with five amendments unapplied (Acts 923, 949, 957, 1014 and 1083), and penalty figures are exactly what such amendments change — the amount must be verified against the current law and cited before it is stated.
-4. The memo is unreliable because penalty amounts may never be discussed with clients in any form.
-CORRECT: 3
+1. Check whether a later Act has changed that rule.
+2. Apply the rule, because an Act of Parliament is final.
+3. Ignore the copy, because every rule in it has ended.
+4. Ask the shipping line whether it accepts the rule.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 3. The supplied Act 891 states on its first page that it is legislation as at 18 May 2015 and lists five outstanding amendments not yet applied: Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020 and Act 1083 of 2022. Monetary penalties are precisely the content such amendment Acts move, so a figure printed in the 2015 text is a candidate for change, not a fact to forward.
+The correct answer is Answer 1. Several Acts changed Act 891 after 2015, so a 2015 copy may be out of date on the point you need.
 
-Answer 1 mistakes printing for currency — the front matter exists precisely to warn against that reading. Answer 2 substitutes confidence for verification: personal belief is not a source, and the lesson's rule is to verify against the amending Act or the current schedule and cite which. Answer 3 is the lesson's position exactly. Answer 4 overcorrects into an absurd rule: offence mechanisms are stated and cited freely; only the unverified amount is withheld.
-
-The takeaway: quote the offence from the Act; verify the amount, cite the source, or say plainly that it is unverified.
+Answer 2 is wrong because Parliament can change its own Acts. Answer 3 goes too far: an amendment changes only certain parts, and the rest stays in force. Answer 4 is wrong because a shipping line does not decide what customs law says.
 
 === MCQ 3 ===
 QUESTION:
-Which set of international instruments is incorporated into Ghanaian customs law by the text of Act 891 itself?
+When Act 891 replaced the earlier customs laws, section 152 kept existing notices and regulations in force until they were reviewed or cancelled. Why was this useful?
 
 POINTS: 1
 OPTIONS:
-1. The Revised Kyoto Convention, the WTO Trade Facilitation Agreement and the ECOWAS Common External Tariff.
-2. The Harmonised System convention (section 151's definition, with duty imposed at its rates by section 1(1)), the TIR Carnets convention and the ATA carnet and temporary-admission conventions (section 95(1)).
-3. Only the Harmonised System convention; the Act references no other instrument by name.
-4. All customs conventions worldwide that Ghana has signed, incorporated automatically.
-CORRECT: 2
+1. It allowed importers to choose the older duty rates.
+2. It made the earlier laws rank above the new Act.
+3. It stopped Parliament from amending the new Act.
+4. It avoided a gap while the new law was taking over.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Act 891 incorporates instruments by naming them in its own text: section 151 defines the Harmonised Commodity Description and Coding System by reference to the International Convention approved by the Customs Co-operation Council on 14th June 1983, and section 1(1) imposes duty at that nomenclature's rates; section 95(1)(b) permits transit under the Customs Convention on the International Transport of Goods under Cover of TIR Carnets, and section 95(1)(c) invokes the ATA carnet and temporary-admission conventions.
+The correct answer is Answer 4. Without this savings provision, notices and regulations made under the old laws could have ended at once, leaving officers and traders without working rules.
 
-Answer 1 lists real and important instruments — the Revised Kyoto Convention (Ghana acceded 29 June 2019), the WTO Trade Facilitation Agreement (accepted 4 January 2017) and the ECOWAS Common External Tariff (implemented 1 February 2016) — but their force comes from their own adoption, not from Act 891's text incorporating them. Answer 3 understates the Act. Answer 4 states a rule that exists in no legal system.
+Answer 1 is wrong because section 152 gives importers no choice of rates. Answer 2 is wrong because the earlier laws were repealed. Answer 3 is wrong because Parliament went on to amend Act 891 several times.
 
-The takeaway: incorporation is a citation fact — find the section that names the instrument, and you have found the instrument's foothold in Ghanaian law.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): abridged version, 35 pages. Start here. (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Exemptions Act, 2022 (Act 1083). https://gra.gov.gh/wp-content/uploads/2023/04/Ghana-Exemption-ACT-2022-2-1.pdf
+- Ghana Revenue Authority: Acts page. https://gra.gov.gh/acts/
 
-=== FACTS & SOURCES ===
-- The legal stack (Constitution 1992; Act 891; Act 905; Act 915; Customs Regulations L.I. 2248; Commissioner-General's Orders and Customs Codes; international instruments) — CPC-LAW deck, GRA International Tax Office, framework and purpose slides.
-- "Regulations" defined as made under the Act by legislative Instrument; Minister means the Minister responsible for Finance; Board means the governing body of the Ghana Revenue Authority; Harmonised Commodity Description and Coding System defined with the International Convention approved by the Customs Co-operation Council on 14th June 1983 — ACT, s.151.
-- Act 891 as supplied is "Legislation as at 18 May 2015" with outstanding unapplied amendments: Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020, Act 1083 of 2022 — ACT front matter (quoted).
-- Act 905 is listed as operative law in the deck's framework — CPC-LAW deck, framework slide.
-- Transit under the TIR Carnets convention and the ATA carnet and temporary-admission conventions — ACT, s.95(1)(b)-(c).
-- Ghana acceded to the Revised Kyoto Convention on 29 June 2019 — WEB-verified 2026-11-16, WCO list of contracting parties to the Revised Kyoto Convention.
-- Ghana accepted the WTO Trade Facilitation Agreement on 4 January 2017; the TFA entered into force 22 February 2017 — WEB-verified 2026-11-16, WTO TFA facility.
-- Ghana implemented the ECOWAS Common External Tariff from 1 February 2016 with five bands (0, 5, 10, 20, 35 percent) — WEB-verified 2026-11-16, GRA/ECOWAS CET reporting.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Layers of law; Article 174; agent licence requirements and six-year rule in L.I. 2248: 2026 Customs Law slides (private).
+- Sections 1, 9, 43, 67, 95, 121, 150, 152 and the date of assent, 18 May 2015: Act 891.
+- Act 1083, section 36(5): GRA copy (scan, read by OCR).
+- Act 1106: list of new tariff lines in output/docx.
+- Acts 923, 949, 957 and 1014: secondary sources only (search results and EY tax alerts); the Acts themselves were not read.
+- Act 905: the link to the ECOWAS tariff comes from a search summary of 2016 news reports; the Act itself was not read.
+- Revised Kyoto Convention, WTO agreement and ECOWAS tariff dates: checked for the earlier draft on 2026-11-16.
+- Act 1179: signing confirmed by a Presidency release; full text and start date not found.

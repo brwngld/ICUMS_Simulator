@@ -1,243 +1,195 @@
-MODULE 2 ASSESSMENT — Trade, Shipping and Clearance Documents
-12 questions, 1 point each (platform default pass mark 70%). Questions are arranged in lesson order: Q1-3 test lesson 2.1, Q4-6 lesson 2.2, Q7-9 lesson 2.3, Q10-12 lesson 2.4.
+# Module 2 assessment: Trade, Shipping and Clearance Documents
 
-COVERAGE MAP
-Q1  — lesson 2.1 — Terms: ship and aircraft defined separately (the "ship" definition excludes aircraft); misconception dismantled: everyday word width equals legal width.
-Q2  — lesson 2.1 — Objective: identify vessel types and the cargo each carries; terms: cargo defined against stores and passenger or crew baggage (s.151), with s.24's stores regime behind the carve-out.
-Q3  — lesson 2.1 — Objective: explain the master's responsibilities; term: master defined at s.15 (a person in charge of a conveyance); the report/account chain (ss.17, 39).
-Q4  — lesson 2.2 — Objective: identify the core supporting documents and what each proves (commercial facts, physical facts, movement facts).
-Q5  — lesson 2.2 — Objective: state the power to demand invoices and inspect packages (s.101) — no prior allegation required; term: record (s.151) and the s.9 duty.
-Q6  — lesson 2.2 — Term: false statement (s.151) — materiality and omission; Important Note: assemble the file before lodging, keep it past release.
-Q7  — lesson 2.3 — Objective: state the transport document's function per mode (bill of lading for sea, air waybill for air) and the three checks it feeds.
-Q8  — lesson 2.3 — Objective: explain what a certificate of origin evidences and why a preference claim without one is unevidenced; hook: s.70.
-Q9  — lesson 2.3 — Objective: the master's paper duties (report s.17, account of cargo s.39) as a reconciling system; discrepancy resolved by finding the truth.
-Q10 — lesson 2.4 — Objective: state what an Incoterm allocates (delivery, risk, cost); term: FOB quoted from the deck.
-Q11 — lesson 2.4 — Objective: discriminate CFR from CIF (the seller's freight vs the seller's insurance) and hold the on-board risk point; terms: CFR and CIF quoted.
-Q12 — lesson 2.4 — Objective: connect the delivery term to the customs value (the term explains the invoice; the valuation rules build the value); terms: the two families of eleven rules (Incoterms 2020).
+12 questions, 1 point each. Three questions for each lesson. Students see the options as A to D.
 
-
-=== ASSESSMENT Q1 | tests lesson 2.1 ===
+=== ASSESSMENT Q1 | lesson 2.1 ===
 QUESTION:
-An officer at Kotoka holds a power expressed in a provision about inspecting "a ship". A cargo aircraft is on the apron with undeclared goods aboard. A colleague says the power covers the aircraft "because both are conveyances carrying trade". Which option best evaluates the colleague's reasoning?
+Fresh cut flowers must reach a buyer in Europe within two days. Which mode of transport suits them best?
 
 POINTS: 1
 OPTIONS:
-1. The reasoning is correct: any craft carrying goods for trade is a ship within the meaning of the definition, whatever it flies on.
-2. The reasoning is correct, provided the aircraft is registered for commercial cargo.
-3. The reasoning fails: a ship is defined as a floating craft of every description but does not include aircraft, and aircraft are separately defined — so a ship power reaches only what the ship definition covers, and an aircraft inspection needs its own provision.
-4. The reasoning fails because customs has no aircraft examination powers anywhere in the law.
+1. Sea, because it has the lowest freight cost.
+2. Rail, because it can carry very heavy loads.
+3. Air, because the goods spoil in a short time.
+4. Road, because trucks can travel to any port.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. Section 151 of Act 891 defines a ship as a floating craft of every description, with an express exclusion: but does not include aircraft. Aircraft are separately defined — an apparatus, whether or not mechanically propelled, used for the transport by air of human beings or goods. The colleague's argument runs on everyday word width; the law runs on the defined width, and the defined width of "ship" stops short of the apron.
+The correct answer is Answer C. Fresh flowers are perishable, and only air transport can reach Europe from Ghana within two days.
 
-Answer 1 repeats the error the exclusion exists to prevent — "every description" is bounded by its own carve-out. Answer 2 invents a registration test that appears in no definition; the dividing line is the craft's legal name, not its paperwork. Answer 4 overcorrects into a falsehood: air cargo examination is routine customs work, performed under the provisions that address aircraft and goods.
+Answer A saves freight, but the flowers would be spoiled on arrival. Answer B is wrong because heavy loads aren't the issue, and there is no such railway. Answer D is wrong because a truck can't make that journey in time.
 
-The takeaway: the definitions are the law's vocabulary, and their exclusions bind as hard as their inclusions — match the craft to the defined word, then find the provision for that word.
-
-=== ASSESSMENT Q2 | tests lesson 2.1 ===
+=== ASSESSMENT Q2 | lesson 2.1 ===
 QUESTION:
-A trainee compiles a list of everything aboard an arriving container ship and labels every item "cargo": the containers in the hold, the vessel's bunker fuel, and the crew's personal luggage. Which option best assesses the list?
+A shipping line publishes a timetable and calls at Tema every two weeks. What kind of service is this?
 
 POINTS: 1
 OPTIONS:
-1. The list is correct, because everything on board a commercial vessel is cargo by definition.
-2. The list is wrong: section 151 defines cargo as goods other than stores or passenger or crew baggage — so the bunker fuel is a store (with its own regime in section 24) and the crew's luggage is passenger or crew baggage, while the containers' goods are cargo.
-3. The list is wrong only about the fuel, which is cargo because it is combustible goods.
-4. The list is correct for imports but wrong for exports.
+1. Liner shipping.
+2. Tramp shipping.
+3. Transhipment.
+4. Private hire.
+CORRECT: 1
+EXPLANATION:
+The correct answer is Answer A. A liner follows a fixed route and a published timetable, much like a bus.
+
+Answer B is wrong because a tramp ship goes wherever there is cargo. Answer C is wrong because transhipment is moving goods from one conveyance to another. Answer D describes one customer hiring a vessel, which is closer to tramp shipping.
+
+=== ASSESSMENT Q3 | lesson 2.1 ===
+QUESTION:
+A ship from overseas arrives in Ghana. Who must report the ship and its cargo to Customs within twenty-four hours?
+
+POINTS: 1
+OPTIONS:
+1. Each importer who has goods on board.
+2. The manager of the container terminal.
+3. The Minister responsible for Finance.
+4. The master or the agent of the ship.
+CORRECT: 4
+EXPLANATION:
+The correct answer is Answer D. Section 17 of Act 891 places this duty on the master or agent of the conveyance.
+
+Answer A is wrong because importers declare their own goods later. Answer B is wrong because the terminal handles the cargo but doesn't make the ship's report. Answer C is wrong because the Minister has no part in reporting individual ships.
+
+=== ASSESSMENT Q4 | lesson 2.2 ===
+QUESTION:
+Which description of goods on an invoice is most useful for customs purposes?
+
+POINTS: 1
+OPTIONS:
+1. "Assorted items for the buyer's shop"
+2. "Men's leather shoes, 300 pairs"
+3. "Good quality products, 300 units"
+4. "Goods as agreed by telephone"
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines cargo as goods other than stores or passenger or crew baggage — a definition that teaches by exclusion. The containers' consigned goods are cargo; the bunker fuel is a store, the craft's own supply, which section 24's regime for aircraft and ship stores governs; and the crew's luggage is expressly outside cargo by the definition's own words.
+The correct answer is Answer B. It says what the goods are, what they are made of and how many there are. The Act asks for a complete description.
 
-Answer 1 ignores the carve-out that is the definition's entire point. Answer 3 half-corrects and then re-errs: the fuel's combustibility is irrelevant — its character as the craft's own supply is what makes it a store. Answer 4 invents a directional rule; the cargo/stores/baggage split is the same arriving and departing.
+Answers A and C are too vague for Customs to choose a code or judge the value. Answer D gives no information about the goods at all.
 
-The takeaway: three categories travel on every craft — cargo, stores, baggage — and the declarations, manifests and stores lists keep them separate because the provisions treat them separately.
-
-=== ASSESSMENT Q3 | tests lesson 2.1 ===
+=== ASSESSMENT Q5 | lesson 2.2 ===
 QUESTION:
-A vessel's appointed captain falls ill mid-voyage and the chief officer takes command for the final leg into Tema. The arrival report and the account of cargo are then due. Which option best states who must deliver them?
+A packing list shows 200 cartons with a net weight of 5 kg each, but a total net weight of 1,500 kg. What does this suggest?
 
 POINTS: 1
 OPTIONS:
-1. The sick captain must still sign them, because only an appointed captain can be a master.
-2. The person in charge of the conveyance must deliver them: section 15 defines the master functionally — a person who is in charge of a conveyance — so the report under section 17 and the account under section 39 are due from whoever holds command.
-3. The shipping company's head office must deliver them, since the company owns the cargo contracts.
-4. The importer's agent must deliver them, because the agent lodges the declarations.
+1. The total is right, because packaging adds weight.
+2. The list is right, because net weight is a guess.
+3. The invoice price must be reduced by one quarter.
+4. The figures don't agree and need to be explained.
+CORRECT: 4
+EXPLANATION:
+The correct answer is Answer D. 200 cartons at 5 kg each should weigh 1,000 kg net. The list says 1,500 kg, so something is wrong and the supplier should be asked.
+
+Answer A is wrong because net weight leaves out the packaging. Answer B is wrong because net weight should be a real figure. Answer C is wrong because a weight difference doesn't give anyone a reason to change the price.
+
+=== ASSESSMENT Q6 | lesson 2.2 ===
+QUESTION:
+A client gives you an invoice that you both know shows a false price. What should you do?
+
+POINTS: 1
+OPTIONS:
+1. Refuse to use it and ask for the true invoice.
+2. Use it, because the client carries all the blame.
+3. Use it, but write a note about it in the file.
+4. Raise the price slightly so it looks more normal.
+CORRECT: 1
+EXPLANATION:
+The correct answer is Answer A. Giving Customs information that you know is false is an offence under section 123 of Act 891.
+
+Answer B is wrong because an agent who provides information is responsible for it too. Answer C is wrong because a private note doesn't make a false document acceptable. Answer D creates another false figure.
+
+=== ASSESSMENT Q7 | lesson 2.3 ===
+QUESTION:
+An importer owns a container of goods but has lost the original bill of lading. Why might the shipping line refuse to release the container?
+
+POINTS: 1
+OPTIONS:
+1. The original bill shows that the duty has been paid.
+2. The original bill proves where the goods were made.
+3. The original bill can show who may claim the goods.
+4. The original bill sets the price of the container.
+CORRECT: 3
+EXPLANATION:
+The correct answer is Answer C. A bill of lading can be a document of title. If the line released the goods without it, someone else might appear with the original and claim them.
+
+Answer A is wrong because the bill says nothing about duty. Answer B describes a certificate of origin. Answer D is wrong because the invoice shows the price.
+
+=== ASSESSMENT Q8 | lesson 2.3 ===
+QUESTION:
+Which statement about an air waybill is correct?
+
+POINTS: 1
+OPTIONS:
+1. It is used only when goods are carried by sea.
+2. It does not give its holder title to the goods.
+3. It must be sold with the goods during the flight.
+4. It replaces the invoice when duty is worked out.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 15 of Act 891 defines the master for the purposes of that Part: a person who is in charge of a conveyance. The definition is functional — command, not title — so the officer who took charge is the master for the arrival leg, and the report the section 17 requires and the account of cargo section 39 requires are due from the person holding that command at the relevant moment.
+The correct answer is Answer B. An air waybill is a receipt and evidence of the contract, but it is not a document of title. The goods go to the named consignee.
 
-Answer 1 freezes the definition to the appointment paperwork; the law's question is who is in charge, and it changes if command changes. Answer 3 confuses the commercial ownership of the carriage contract with the statutory duties attached to the person in charge of the craft. Answer 4 confuses the cargo's declaration trail (the agent's) with the craft's report trail (the master's) — two different accountability chains the module deliberately keeps separate.
+Answer A is wrong because the air waybill is for air transport. Answer C is wrong because it is non-negotiable. Answer D is wrong because the invoice is still needed to show the price.
 
-The takeaway: "master" travels with command, not with a certificate — and every report and account duty follows the person who holds it.
-
-=== ASSESSMENT Q4 | tests lesson 2.2 ===
+=== ASSESSMENT Q9 | lesson 2.3 ===
 QUESTION:
-A new agent assembles a clearance file and asks which document proves the physical facts of a shipment — how the goods are packed and what each package weighs. Which option best answers the question and states the check the file must satisfy?
+Cloth is woven in India, sent to a warehouse in Côte d'Ivoire and then trucked to Ghana. The importer claims ECOWAS duty-free entry. Which reply is correct?
 
 POINTS: 1
 OPTIONS:
-1. The commercial invoice proves the physical facts, because it states the total price.
-2. The packing list proves the physical facts — packages, contents, weights — and the file's proof is consistency: the packing list's counts and weights must reconcile with the invoice's quantities and the transport document's counts.
-3. The declaration proves the physical facts, because it is the statutory form customs reads.
-4. The certificate of origin proves the physical facts, because it is issued by an authority.
+1. The claim succeeds, because the truck came from ECOWAS.
+2. The claim succeeds, because the importer is a Ghanaian.
+3. The claim fails, because cloth can never be duty-free.
+4. The claim fails, because storage doesn't change origin.
+CORRECT: 4
+EXPLANATION:
+The correct answer is Answer D. The cloth was made in India. Keeping it in a warehouse in Côte d'Ivoire doesn't make it a product of an ECOWAS country.
+
+Answer A confuses the place of shipment with origin. Answer B is wrong because the importer's nationality has no effect on origin. Answer C goes too far, because cloth that is truly made in the region may qualify.
+
+=== ASSESSMENT Q10 | lesson 2.4 ===
+QUESTION:
+Two suppliers quote for the same goods: one at USD 8,000 FOB and one at USD 8,700 CIF Tema. What should the buyer do first?
+
+POINTS: 1
+OPTIONS:
+1. Bring both prices to the same basis, then compare.
+2. Choose the FOB price, because the figure is lower.
+3. Choose the CIF price, because CIF goods are duty-free.
+4. Reject both, because the terms should be identical.
+CORRECT: 1
+EXPLANATION:
+The correct answer is Answer A. The FOB price leaves out freight and insurance, so the two figures can't be compared directly. If freight and insurance cost more than USD 700, the FOB offer is the dearer one.
+
+Answer B ignores the missing costs. Answer C is wrong because CIF doesn't remove duty. Answer D is wrong because different terms can be compared once they are on the same basis.
+
+=== ASSESSMENT Q11 | lesson 2.4 ===
+QUESTION:
+An invoice shows USD 15,000 CFR Tema. Insurance cost USD 150 and was paid separately. What is the CIF value?
+
+POINTS: 1
+OPTIONS:
+1. USD 14,850
+2. USD 15,000
+3. USD 15,150
+4. USD 16,650
+CORRECT: 3
+EXPLANATION:
+The correct answer is Answer C. A CFR price already includes the freight, so only the insurance is added: 15,000 + 150 = 15,150.
+
+Answer A takes the insurance away instead of adding it. Answer B forgets the insurance. Answer D doesn't follow from the figures given and adds a cost that isn't in the question.
+
+=== ASSESSMENT Q12 | lesson 2.4 ===
+QUESTION:
+A small Ghanaian importer is offered goods EXW from a factory abroad. What is the main difficulty for this buyer?
+
+POINTS: 1
+OPTIONS:
+1. The seller controls the goods until they reach Ghana.
+2. The buyer must arrange export from the seller's country.
+3. The buyer has to accept goods without seeing an invoice.
+4. The seller will clear the goods through Ghana's Customs.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The lesson's document system assigns each document its facts: the commercial invoice states the commercial facts (parties, prices, delivery term), the packing list states the physical facts (packages, contents, weights, allocations), and the transport document states the movement facts (craft, route, custody, counts). The file proves itself by consistency — the packing list's total packages and weights reconcile with the invoice's quantities and the transport document's counts, and section 14 requires the documents to be submitted with the entry.
+The correct answer is Answer B. Under EXW, the seller only makes the goods available. The buyer arranges loading, transport and export clearance, which is hard without an agent in that country.
 
-Answer 1 assigns the invoice the wrong facts; its numbers are money, not packages. Answer 3 elevates the declaration while forgetting it merely asserts what the file must corroborate. Answer 4 confuses origin evidence with physical evidence — the certificate speaks to where the goods come from, not how they are packed.
-
-The takeaway: each document proves one layer of facts, and the clearance file is those layers agreeing with each other.
-
-=== ASSESSMENT Q5 | tests lesson 2.2 ===
-QUESTION:
-An officer requires production of the commercial invoice for a consignment selected for document check, and the trader objects that no offence has been alleged and his records are private. Which option best states the position under Act 891?
-
-POINTS: 1
-OPTIONS:
-1. The objection is correct: section 101 applies only after an arrest has been made.
-2. The objection is correct, because commercial invoices are confidential trading documents outside customs control.
-3. The objection fails: section 101 empowers officers to demand invoices and inspect packages, without a prior allegation; and the trader's records — statements, declarations, documents, data, books, papers, correspondence, accounts — are records within section 151's definition, kept under the section 9 duty, which survives release.
-4. The objection fails, but only for imported goods; export documents remain private.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. Section 101 of Act 891 empowers officers to demand invoices and inspect packages — the documentary backbone of the supporting-file system — and the power's exercise does not wait for an allegation: the document check is the control. The trader's file is not private in the sense the objection claims: section 151 defines a record as any information kept in the ordinary course of business pertaining to any customs activity — statements, declarations, documents, data, books, papers, correspondence, accounts and financial accounting data — and section 9 imposes the duty to maintain such records, a duty that survives release because section 7's post-clearance audit reads the trail afterwards.
-
-Answer 1 invents an arrest precondition that the provision does not carry. Answer 2 asserts a confidentiality that the record-keeping regime precisely qualifies — the records exist to be produced. Answer 4 splits the power by direction of trade with no textual basis.
-
-The takeaway: the file is the clearance's evidence base and the audit's raw material — the power to demand it is ordinary control, not an accusation.
-
-=== ASSESSMENT Q6 | tests lesson 2.2 ===
-QUESTION:
-A declaration describes goods as "new industrial boilers". The commercial invoice in the file describes "refurbished industrial boilers, re-tubed 2024", and the condition of the goods affects their duty treatment. The agent lodges anyway. Which option best evaluates the lodgement?
-
-POINTS: 1
-OPTIONS:
-1. The lodgement is safe, because the declaration is the operative form and the invoice is background.
-2. The lodgement is safe because "new" and "refurbished" are trade synonyms.
-3. The lodgement is a false-statement risk exactly as section 151 defines the term — a statement false or misleading in a material respect with respect to goods subject to customs control — since the condition difference is material to duty treatment, and the agent's own signature makes the statement the agent's; the file must be reconciled before lodgement, and kept after release for the audit.
-4. The lodgement is a false-statement risk only if the importer also signs the declaration.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. Section 151 of Act 891 defines a false statement as a statement made with respect to goods subject to customs control that is false or misleading in a material respect, or a material omission from a required statement or document. The scenario's difference — new versus refurbished — is material on its own facts: condition drives classification, valuation and any concession claimed. A declaration that asserts what its own invoice contradicts is a statement the file disproves, and the agent who lodged it made the statement too.
-
-Answer 1 inverts the documentary system: the declaration is proved by the file, not insulated from it. Answer 2 is wishful equivalence — the trade may blur the words, but the duty treatment does not. Answer 4 misses the agent's own exposure: the definition reaches every statement made with respect to the goods, and the lesson's discipline — reconcile the file, lodge from it, keep it past release for the section 7 audit — exists to prevent exactly this.
-
-The takeaway: a material mismatch lodged is a false statement waiting for its provision; reconcile first, lodge second, retain always.
-
-=== ASSESSMENT Q7 | tests lesson 2.3 ===
-QUESTION:
-Two consignments arrive the same day: pharmaceuticals by air on an air waybill, and tiles by sea on a bill of lading. A trainee asks why two different documents are used. Which option best explains the system?
-
-POINTS: 1
-OPTIONS:
-1. The air waybill is used for valuable goods and the bill of lading for cheap goods.
-2. The transport document follows the mode: the bill of lading evidences the ocean carriage (vessel, ports, custody, counts), the air waybill evidences the air carriage — and both serve the same three checks: match the arrival report, match the packing list, match the party taking delivery.
-3. The documents are interchangeable; the agent chooses whichever is shorter.
-4. The bill of lading applies to exports only, and the air waybill to imports only.
-CORRECT: 2
-EXPLANATION:
-The correct answer is Answer 2. The transport document follows the mode of transport, and the mode picks it: ocean cargo travels on a bill of lading, air cargo on an air waybill. Both documents perform the same three jobs — evidence of the carriage contract, receipt of the goods on board, and identification of the party entitled to delivery — which is why the officer's checks are the same in substance for both: the document against the arrival report, the marks and counts against the packing list, the consignee against the party claiming delivery.
-
-Answer 1 invents a value rule that does not exist; the mode, not the goods' price, picks the document. Answer 3 mistakes convenience for law — the documents differ because the carriers and the modes differ. Answer 4 invents a direction-of-trade split with no basis.
-
-The takeaway: the mode picks the document, the document carries the movement facts, and the checks run the same way whichever document the mode produced.
-
-=== ASSESSMENT Q8 | tests lesson 2.3 ===
-QUESTION:
-An importer lodges a declaration claiming preferential duty for goods from a partner market. The file contains the invoice and packing list but no certificate of origin. The agent argues: "The certificate is a formality — my declaration states the origin." Which option best evaluates the argument?
-
-POINTS: 1
-OPTIONS:
-1. The argument is correct: the declarant's statement is sufficient evidence of origin.
-2. The argument is correct, because certificates are only required for exports.
-3. The argument fails: section 70's origin claim is evidenced by the certificate — which states the parties, the goods, the origin criterion and the invoice reference, and is authenticated by the issuing body — and without it the claim is an unevidenced assertion the officer cannot verify; the document is obtained before lodgement, not after the officer asks.
-4. The argument fails, and the goods are therefore seized as prohibited imports.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. The certificate of origin is the evidence that turns an origin assertion into a checkable claim: it names the exporter and consignee, describes the goods identically to the invoice, states the origin criterion, references the commercial invoice, and carries the issuing body's authentication. Section 70 of Act 891 provides the country-of-origin hook the claim feeds, and section 14's document requirement is where the certificate enters the file. Without it, the officer has an assertion with nothing to test against.
-
-Answer 1 confuses the assertion with its evidence — the whole documentary system runs on claims being provable. Answer 2 invents an export-only rule; origin certificates accompany preference claims on imports as well. Answer 4 jumps to seizure, which is a separate machinery for separate failures — an unevidenced claim is refused or queried, not treated as prohibition.
-
-The takeaway: the certificate is the claim's body; the declaration carries it. No certificate, no claim — and the agent who advises otherwise sets the client up for a refused preference.
-
-=== ASSESSMENT Q9 | tests lesson 2.3 ===
-QUESTION:
-Before a vessel departs Tema, the master's account of cargo under section 39 states 180 containers discharged and loaded in total, but the bills of lading in the agent's file total 178. Which option best states the professional response?
-
-POINTS: 1
-OPTIONS:
-1. The difference is within a tolerance and can be ignored; the border reconciles totals only at year end.
-2. The agent should adjust the bills of lading to read 180 so the file is consistent.
-3. The discrepancy must be resolved by establishing the true count from the source documents — the bills, the discharge list, the arrival report — and correcting whichever document is wrong; the report (s.17), the bills of lading and the account of cargo (s.39) are three views of the same goods and must agree.
-4. The master's account controls absolutely, and the bills of lading are irrelevant to customs.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. The craft's paper trail is a reconciling system: section 17 of Act 891 provides the master's report on arrival, section 39 the account of cargo before departure, and the bills of lading evidence what was shipped. Three views of the same goods at three moments — and a disagreement between them is a discrepancy in the craft's own papers that must be resolved by finding the truth, then correcting the document that is wrong. An unexplained two-container gap on a departing vessel is exactly the kind of discrepancy the reconciliation exists to catch — goods on board that no document accounts for, or documents for goods that are not there.
-
-Answer 1 normalises an unexplained gap; tolerance is not a source of law. Answer 2 is the professional's cardinal error in document work — aligning the paper to a convenient total instead of establishing the facts, which converts a discrepancy into a false statement. Answer 4 dismisses a document the movement's accountability depends on.
-
-The takeaway: when documents disagree, find the truth first and correct the paper second — never the reverse.
-
-=== ASSESSMENT Q10 | tests lesson 2.4 ===
-QUESTION:
-A trainee is asked what an Incoterm actually decides, and answers: "the colour of the shipping documents". Which option best corrects the trainee?
-
-POINTS: 1
-OPTIONS:
-1. The trainee is right: Incoterms govern the paperwork's format.
-2. The trainee is wrong: an Incoterm is a three-way allocation — it fixes the place the seller's delivery obligation is performed, the point at which risk of loss or damage transfers, and which party bears which costs; the term on the invoice is that allocation under a standard name.
-3. The trainee is wrong because Incoterms set the duty rates on the goods.
-4. The trainee is wrong because Incoterms are optional courtesies with no commercial effect.
-CORRECT: 2
-EXPLANATION:
-The correct answer is Answer 2. The lesson's opening defines the instrument: an Incoterm allocates three things — the delivery place, the risk-transfer point, and the costs. The deck's own definitions show the three allocations in operation: FOB delivers on board the vessel at the named port of shipment, transfers risk on board, and puts all costs from that moment on the buyer; CFR delivers on board and puts the freight on the seller, with risk still on board at loading; DDP delivers the goods cleared for import at the named destination with the seller bearing the costs to that point.
-
-Answer 1 mistakes the trade term for a document standard — the documents follow the mode (lesson 2.3), not the Incoterm. Answer 3 confuses a private allocation of costs with the state's tariff, which no Incoterm sets. Answer 4 is the opposite of their commercial function: the whole point of a standard term is that both parties are bound to a known allocation.
-
-The takeaway: delivery, risk, cost — three allocations under four letters, and every valuation question later in the programme starts by reading them.
-
-=== ASSESSMENT Q11 | tests lesson 2.4 ===
-QUESTION:
-Two importers buy identical machines from the same foreign seller. Importer A's contract says CFR Tema; importer B's says CIF Tema. The vessel sinks mid-voyage and the goods are lost. Which option best states the risk position of each importer under the deck's definitions?
-
-POINTS: 1
-OPTIONS:
-1. Both importers bore the risk, because both sellers paid the freight to Tema.
-2. Both importers were protected, because the sellers paid for delivery to Tema.
-3. Under the deck's definitions, risk transferred to each buyer when the goods were on board the vessel at the loading port — CFR's slide states it expressly, and CIF shares the same on-board risk point — so neither importer can hold the seller liable for the sea loss; the difference between the terms is that CIF's seller also contracts the transit insurance, which is where B's claim lies.
-4. The sellers bore the risk in both cases until the goods were discharged at Tema.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. The deck's CFR definition states that risk transfers when the goods are on board the vessel, such that the seller is taken to have performed its obligation whether or not the goods actually arrive at their destination in sound condition, in the stated quantity or, indeed, at all — and the deck's CIF slide repeats the same on-board risk point. The difference between the two terms is the insurance leg: CIF's seller contracts the transit insurance the name announces, so importer B's recourse is the insurance policy; importer A, on CFR, insured the voyage himself or uninsured bore the loss.
-
-Answers 1 and 4 both commit the lesson's named error — equating the payer of freight with the bearer of risk; the cost allocation and the risk allocation are separate. Answer 2 confuses a freight obligation with risk protection.
-
-The takeaway: on CFR and CIF alike the risk passed on board at loading; what changed between the two contracts is who bought the insurance — and that is where the lost goods' claim lives.
-
-=== ASSESSMENT Q12 | tests lesson 2.4 ===
-QUESTION:
-An agent receives an invoice for goods bought on FOB terms, and the declared value states only the invoice figure. The officer reads the delivery term and adjusts. Which option best explains the officer's reading and the agent's error?
-
-POINTS: 1
-OPTIONS:
-1. The officer is wrong: the invoice figure is always the customs value.
-2. The officer is wrong, because FOB terms mean the invoice already includes the freight.
-3. The officer is right to read the term first: FOB shows the invoice excludes the freight and insurance the buyer bore, and the valuation rules' additions bring the value to its legal base — the term explains what the invoice includes and omits, and the value is built from that reading. The agent stopped at the term instead of applying the rules.
-4. The officer is right because FOB invoices are legally invalid documents.
-CORRECT: 3
-EXPLANATION:
-The correct answer is Answer 3. The lesson's bridge is the term-to-value connection: the delivery term tells the officer what the invoice figure already includes and what it omits. The deck's FOB definition puts the ocean freight and the insurance on the buyer from the moment the goods are on board — so an FOB invoice states the value at the loading port, and the additions the valuation rules provide (Module 8) bring the excluded costs into the customs value to reach the legal base. The agent's error was treating the term as the end of the analysis: the term explains the invoice, the rules build the value.
-
-Answer 1 flattens the system — the invoice figure is the starting evidence, not automatically the value. Answer 2 misreads FOB's definition, which puts freight and insurance on the buyer. Answer 4 invents an invalidity that exists nowhere.
-
-The takeaway: the term explains the invoice; the rules build the value — and the professional reads them in that order, every time.
-
-=== FACTS & SOURCES ===
-- Ship, aircraft, vehicle, cargo, container, master defined — ACT, s.151; master defined — ACT, s.15.
-- Stores regime — ACT, s.24; delivery of stores — ACT, s.90; report on arrival — ACT, s.17; account of cargo before departure — ACT, s.39; transire — ACT, s.40.
-- Documents to be submitted — ACT, s.14; missing or incomplete documents — ACT, s.51; power to demand invoices and inspect packages — ACT, s.101; record keeping — ACT, s.9; post-clearance audit — ACT, s.7.
-- Record, electronic record, false statement, declaration, declarant defined — ACT, s.151.
-- Country of origin — ACT, s.70.
-- The eleven Incoterms 2020 rules in two families; FOB, CFR, CIF, DDP quoted — CPC-TT deck, Incoterms slides 16-25 (FOB, CFR and DDP quoted verbatim; CIF's delivery/risk quoted, insurance leg via the rule's name).
-- Buying commission and selling commission defined — ACT, s.151.
-- Incoterms 2020 as the current set — WEB-verified 2026-11-16 (ICC publication).
+Answer A is wrong because risk passes to the buyer at the named place, often the factory. Answer C is wrong because an invoice is still needed. Answer D is closer to DDP, the opposite end of the range.

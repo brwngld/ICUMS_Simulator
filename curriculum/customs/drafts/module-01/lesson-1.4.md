@@ -1,179 +1,190 @@
-=== KEY CONCEPT ===
-HEADING: The import sequence as the Act orders it
-BODY:
-A consignment's legal journey has a fixed order, and each stage is a provision.
+# Lesson 1.4: The import, export and transit clearance lifecycle
 
-It begins with arrival: section 16(1) requires the conveyance to come to a port, or another place allowed by the Commissioner-General in special circumstances, without touching at any other place in the country, and on arriving to proceed quickly to the proper place of mooring or unloading. The master then reports: section 17 provides the report to be made on arrival, and section 18 supplies the consequence of failing to report or account for packages reported.
+=== SUMMARY ===
+Every consignment passes through a series of stages, from arrival to release. This lesson follows goods through import, export, transit and transhipment. It also explains what happens to imports that nobody clears in time.
 
-The goods are discharged: section 21 governs mooring and unloading, under customs supervision.
-
-Then the entry stage: section 48 fixes the time of entry, section 49 the declaration, section 50 the pre-entry, and section 14 the documents to be submitted alongside it.
-
-Then the decision: section 6(1) provides that the Commissioner-General may release declared goods as soon as they have been examined or exempted from examination, where no offence has been found, the required documents have been acquired, and the stated conditions are met.
-
-Release is the goal; delivery follows it. Every stage the learner will ever work sits somewhere on this spine, and the rest of the programme attaches to one stage or another.
+=== OBJECTIVES ===
+- Put the main stages of an import in the right order.
+- Say when goods are legally imported, entered and exported.
+- Explain what a declaration is, who makes it and what supports it.
+- Tell the difference between transit and transhipment.
+- Describe what can happen when imported goods are not cleared in time.
 
 === KEY CONCEPT ===
-HEADING: The legal moments: time of import, time of entry, time of export
+HEADING: The stages of an import
 BODY:
-Act 891 fixes precise moments, and liability hangs on them.
+Most imports by sea follow the same path:
 
-"Time of import" is defined in section 151 as the time of arrival of a conveyance within the limits of Ghana from outside the country, with the intent to unlade merchandise. "Time of export" is when goods within Ghana are placed on board a conveyance for consignment to a place outside Ghana and the international voyage to that place commences — and for overland exportation, section 97(2) provides that the export occurs when the declaration is passed and the goods cross the boundaries of the country. Between the two sits the entry moment: section 48 governs the time of entry, the point at which the declaration takes legal effect for the goods.
+1. **Arrival.** The ship comes to a port.
+2. **Report.** The master of the ship, or the ship's agent, reports the ship and its cargo to Customs. Section 17 of the Customs Act, 2015 (Act 891) gives twenty-four hours after arrival.
+3. **Unloading.** The cargo is unloaded once Customs has authorised it and the cargo manifest has been submitted. The manifest is the list of cargo on board.
+4. **Declaration.** The importer or the agent tells Customs what the goods are and which procedure they should be placed under.
+5. **Checks.** Customs reviews the declaration and may examine the goods.
+6. **Payment.** The duties and taxes are paid, or security is given for them.
+7. **Release and delivery.** Customs releases the goods, and the importer collects them.
 
-Why the precision matters: the duty charge attaches to goods because they are imported or exported (section 1(1)), so the moment that qualifies the movement as an import or an export is the moment the obligations crystallise — the rate in force, the party liable, and the records that must exist all hang on it. A consignment's paperwork can be right and its timing wrong, and the timing is what the law reads first.
+The order can vary. With approval, a declaration can be filed and the duty paid before the goods arrive. This is called **pre-entry**, and it is covered by section 50. It can save valuable days at the port.
 
-The learner's habit: for any movement, fix the legal moment before fixing anything else.
+Notice who is responsible at each stage. The ship's side handles the first three. The importer's side takes over at the declaration.
 
 === KEY CONCEPT ===
-HEADING: Declaration, declarant and pre-entry
+HEADING: Three dates that matter
 BODY:
-Three definitions carry the entry stage.
+In customs work, you will often need to know exactly when something happened. The Act fixes three important moments:
 
-A "declaration" is a statutory form filed or to be filed with respect to imported or exported goods at the time of entry or export — a statutory form, which is why its particulars are legal statements and not administrative notes. The "declarant" is the person who makes a declaration for customs purposes: the owner of the goods, the importer, the exporter, or the agent. Those four identities are the only lawful hands the declaration can come from, and each carries its own responsibility for the particulars.
+- **Time of import.** This is when the conveyance arrives within the limits of Ghana, intending to unload goods. It is not when the container leaves the port gate.
+- **Time of entry.** Under section 48, this is when the declaration has been filed and accepted, and any duty has been paid or secured. If the declaration is filed electronically, it is the date on which the filing is validated.
+- **Time of export.** For goods leaving by sea or air, this is when they have been placed on board and the international voyage begins. Goods leaving by road are exported when the declaration has been passed for export and they cross the border.
 
-A "pre-entry" is the entry of goods prior to their importation into Ghana. Section 50 provides for it, and its commercial value is speed: the declaration work is done before the vessel arrives, so that release can follow quickly once the goods land and are examined or exempted from examination.
+Why does this matter? Suppose an exporter's goods are sitting in a warehouse at Tema, fully packed and paid for. The exporter may say, "They've been exported." In law, they haven't. If the exporter needs proof of export for a claim, a warehouse receipt won't be enough.
 
-The declaration does not travel alone. Section 14 requires documents to be submitted with it, and section 51 provides the consequences of missing or incomplete documents — the entry stage fails on paperwork before it fails on anything else.
-
-An "electronic declaration" is a declaration made electronically to the Commissioner-General, whether personally or on behalf of any person as agent — the form Module 5 develops.
+When a client uses words like "imported" or "exported", check what has actually happened to the goods.
 
 === KEY CONCEPT ===
-HEADING: Transit: movement without duty payment
+HEADING: The declaration
 BODY:
-Transit moves goods through Ghana without bringing them into home consumption. Section 95(1) provides that a person may, under the transit procedure, move goods imported into the country from one port of entry to another port within the country in three lawful ways. Note the Act's word for the goods themselves: "cargo", defined in section 151 as goods other than stores or passenger or crew baggage — the movement procedures are written for cargo, and stores follow their own provisions.
+A **declaration** is the formal statement that tells Customs about the goods. The person who makes it is the **declarant**. This may be the owner, the importer, the exporter or an agent.
 
-First, under a bond or by a bonded carrier, or by both, without the payment of duty — the duty is secured rather than paid, and a bonded carrier is defined in section 151 as a carrier licensed to transport bonded goods within the country.
+When a customs house agent acts for a client, section 49 says two things. The agent must name the client in the declaration, and the agent is treated as the declarant. So an agent isn't just a messenger. If the information is wrong, the agent may have to answer for it.
 
-Second, in accordance with the Customs Convention on the International Transport of Goods under Cover of TIR Carnets, where the movement began or is to end outside Ghana, or runs between two points in Ghana through the territory of another country — the Act incorporating an international convention for corridor movements.
+The supporting documents include:
 
-Third, in accordance with the ATA carnet and temporary-admission conventions.
+- a genuine commercial invoice;
+- a bill of lading;
+- a classification and valuation report;
+- a certificate of origin, where one applies;
+- an import permit, where one applies.
 
-The unifying idea is control without collection: the goods stay under customs procedure, the revenue is secured by bond or convention guarantee, and the goods must reach the declared destination for the procedure to close. Transit is not an import into free circulation, and the duty question is deferred, not cancelled.
+Section 49 gives a time limit too. The declaration must be filed within **seven working days** from the final discharge of the goods. Final discharge means that all the goods meant for Ghana have been unloaded.
+
+If a document is missing, the Commissioner-General may accept a provisional declaration with a deposit. This is a temporary solution, not a way to avoid producing the document.
 
 === KEY CONCEPT ===
-HEADING: Transhipment: the same-port transfer
+HEADING: Export, transit and transhipment
 BODY:
-Transhipment is transit's compact cousin. Section 96(1) provides that a person may transfer goods that are imported from an importing conveyance to an exporting conveyance within the same port of entry, without payment of duty — no inland movement at all, which is why the security is structural: the goods never leave the port.
+Not all goods arrive to stay. Compare these three movements:
 
-The person who declares the goods and places them under the transhipment procedure is responsible, under section 96(2), for the unloading of the goods and securing them in a customs-controlled area approved for that purpose; for compliance with any measures required to ensure the identification of the goods; and for their loading onto the exporting conveyance.
+| Movement | What happens | Example |
+|---|---|---|
+| **Export** | Goods leave Ghana for another country | Cocoa products shipped from Tema to Europe |
+| **Transit** | Goods enter Ghana and move under customs control from one port of entry to another | Rice unloaded at Tema and trucked to Paga on its way to Burkina Faso |
+| **Transhipment** | Goods move from one conveyance to another within the same port of entry | A container moved from one ship to another at Tema |
 
-The contrast with transit is the lesson: transit moves goods between ports under bond or convention; transhipment moves them between conveyances inside one port, under the declarant's personal responsibility for identification and secure handling. Both defer duty; both require the goods to leave as declared; neither places the goods in free circulation.
+Transit and transhipment goods can move without paying Ghana's import duty, because they aren't being imported for use here. That creates a risk. A dishonest person could sell the goods in Ghana and never pay.
 
-A container discharged from a feeder vessel and loaded onto a larger vessel for Europe, without ever entering Ghanaian commerce, is transhipment working exactly as section 96 designed it.
+So transit goods are controlled closely. Section 95 requires a guarantee for the duty that would be owed. The goods must travel in a sealed vehicle or container, which Customs tracks electronically. They must arrive intact and on time at the customs office of destination.
+
+Transhipment is covered by section 96. The goods stay within the same port of entry, so there is no long road journey to control. Module 11 explains both in detail.
 
 === KEY CONCEPT ===
-HEADING: When the lifecycle fails: uncleared goods and the State warehouse
+HEADING: When goods are not cleared
 BODY:
-The lifecycle's failure mode has its own provisions, and they begin gently.
+Sometimes nobody clears the goods. The importer may have run out of money, or the documents may be lost. The goods can't stay on the quay for ever.
 
-Section 52 deals with uncleared goods: goods that have not been cleared after the lawful period, which the Commissioner-General may cause to be removed to a place of security — and "uncustomed goods" is the defined state that marks them: goods liable to duty on which the full duties due have not been paid, and goods, whether liable to duty or not, imported, exported or dealt with contrary to the Act's customs provisions.
+Sections 52 and 53 of Act 891 deal with this. If goods are not entered within **seven days** after being unloaded, Customs may move them to a **State warehouse**. The same can happen if they are not collected from a customs-controlled area within seven days after final discharge. Customs may allow more time in special circumstances.
 
-Section 53 then provides the deposit of goods in the State warehouse — defined in section 151 as a place approved by the Commissioner-General for the deposit of uncustomed, un-entered, un-examined, abandoned, detained or seized goods, for the security of the goods or the payment of duties that may be due. The definition's list is worth reading twice: uncustomed, un-entered, un-examined, abandoned, detained or seized — six ways goods can end up in the State's keeping.
+Once the goods are in a State warehouse:
 
-The deposit is not the end of the story; what follows — auction, allocation and the disposal machinery — is Module 10's territory. What this lesson requires is the connection: the lifecycle that ends in non-clearance hands the goods to a defined place, under a defined provision.
+- rent and other charges are added;
+- the Act sets a period of not more than fourteen days for them to be kept there;
+- perishable goods may be sold at once by public auction;
+- other goods may be auctioned under set rules.
+
+Look at the two limits side by side. The declaration is due within seven *working* days, but goods can be moved after seven days. Don't treat the later date as your target. Prepare the documents before the ship arrives, and use the time after arrival only for solving problems.
 
 === WORKED EXAMPLE ===
-HEADING: A frozen-mackerel container clears Tema, end to end
+HEADING: Counting the days
 BODY:
-Step 1. Before arrival. A Ghanaian importer's agent lodges a pre-entry for a container of frozen mackerel still at sea — section 50 allows entry before importation, so the declaration work is finished before the vessel berths. Section 14's documents travel with it: the bill of lading, the commercial invoice, the packing list.
+**The situation.** A ship finishes unloading all its Ghana cargo at Tema on a Monday. Esi is clearing a container of cooking pots for a client. There are no public holidays that week or the next.
 
-Step 2. Arrival and report. The reefer vessel crosses the border — time of import under section 151 — comes directly to the Port of Tema, and the master makes the report section 17 requires. The vessel moors at the terminal, and the container is discharged under section 21's supervision.
+**Step 1: Work out the last day for the declaration.** The limit is seven working days from final discharge. Starting from Tuesday, Esi counts Tuesday, Wednesday, Thursday and Friday as days one to four. Saturday and Sunday don't count. Monday, Tuesday and Wednesday are days five to seven. The last day is **Wednesday of the following week**.
 
-Step 3. The entry takes effect. The pre-entry becomes the goods' declaration at the time of entry under section 48. The declarant is the agent, acting for the importer; the particulars match the documents, and nothing in section 51's missing-documents list applies.
+**Step 2: Work out when the goods could be moved.** Seven ordinary days after the Monday is the **next Monday**. After that, goods that haven't been entered may be sent to a State warehouse.
 
-Step 4. The control decision. Under the risk-based control of section 3, the consignment is selected for document check only — no physical examination. Section 6(1) applies: the goods have been exempted from examination, no offence is found, the required documents are acquired.
+**Step 3: Choose a safe target.** Esi decides to file by Thursday of the first week. That leaves her time to correct a mistake or answer a question from Customs.
 
-Step 5. Release and delivery. The Commissioner-General releases the goods; the duty, import VAT and charges are settled on the customs value; the terminal releases the container against the cleared declaration, and the reefer leaves the port.
+**Step 4: Tell the client.** She writes: "Please send the original invoice and the funds for duty by Wednesday. If we file late, you may have to pay for storage and for a State warehouse."
 
-What does this example demonstrate? The whole sequence — pre-entry, arrival, report, discharge, entry, control, release — is one spine of provisions, and each step satisfies the next.
-
-Key lesson: preparation before arrival is why fast clearances exist; the pre-entry turns waiting time into processing time.
+**What this shows.** Esi counted both limits and planned for the earlier one. She also gave the client a clear date and the reason for it.
 
 === WORKED EXAMPLE ===
-HEADING: A bonded transit movement crosses Ghana to a landlocked buyer
+HEADING: Three containers on one ship
 BODY:
-Step 1. The corridor. A freight forwarder moves a consignment of machinery from a European port, discharged at Tema, for a buyer in a landlocked country beyond Ghana's northern border. The goods will not enter Ghanaian commerce: the movement is transit under section 95(1).
+**The situation.** A ship arrives at Tema with three containers. Musah, a trainee, thinks all three need the same clearance. His supervisor asks him to look at where each one is going.
 
-Step 2. The security. The forwarder lodges the transit declaration with the bond in place — the first lawful mode in section 95(1)(a): movement under a bond or by a bonded carrier, or both, without payment of duty. The carrier transporting the goods is licensed: a bonded carrier, defined in section 151.
+**Container A holds shoes for a shop in Kumasi.** The shoes will be sold in Ghana. This is an import for use in the country, so the duties and taxes must be paid or secured before release.
 
-Step 3. The identification. The goods are sealed and the accompanying documents identify the consignment; the responsible person ensures the identification measures comply, exactly as the transhipment provisions in section 96(2) expect of their declarants — the same discipline applies.
+**Container B holds machine parts for a factory in Ouagadougou.** The goods will cross Ghana by road and leave through Paga. This is transit. The declarant provides a guarantee, and the container is sealed and tracked. Ghana's import duty isn't paid, provided the goods reach the border intact and on time.
 
-Step 4. The journey and the exit. The truck crosses Ghana without the goods entering free circulation. At the border post, the customs administration confirms the goods leaving the country match the goods that entered: the transit procedure is acquitted, the security is released, and section 110's guarantee machinery closes it.
+**Container C is going to Abidjan on another ship.** It will be moved to the second ship within the Port of Tema. This is transhipment. It must be kept in an approved customs-controlled area and loaded within the time allowed.
 
-What does this example demonstrate? Transit is import's opposite twin: the same control spine, with duty secured instead of collected, and acquittal instead of release into the market.
+**What if the plan changes?** The owner of Container B finds a buyer in Accra. Musah's supervisor explains that the goods can't simply be sold. They were declared for transit, so the owner must ask Customs before changing anything.
 
-Key lesson: corridor trade lives on identification and acquittal — the goods must be provably the same at exit as they were at entry.
+**What this shows.** The ship, the port and the day are the same for all three. The destination decides the procedure.
 
 === IMPORTANT NOTE ===
-HEADING: The legal moment decides the legal question
+HEADING: Start before the ship arrives
 BODY:
-Because duty attaches to goods when they are imported or exported (section 1(1)), the fixed moments in section 151 — time of import, time of export — are not calendar trivia; they are the points at which obligations, rates and records attach. A consignment that arrives under one tariff schedule and is declared under another is resolved by asking which moment controls. The same discipline reaches storage: goods waiting in a customs-controlled area are still under customs control, so time keeps running for provisions like the fourteen-day rule from section 4(3), which the earlier lessons introduced. The professional habit is to date-stamp every movement with its legal moment — arrival, entry, export — before analysing anything else about it, and to keep those dates in the file the records provisions require.
+Most clearance problems begin before the goods reach Ghana. Once the ship has unloaded, storage charges and legal time limits are already running.
 
-=== IMPORTANT NOTE ===
-HEADING: The State warehouse is a stage, not a sentence
-BODY:
-Section 53's State warehouse deposit sounds final, but it is a stage in a procedure, not the end of the goods. The deposit secures the goods and the duties that may be due; what follows — the auction machinery, the claims process for seized goods, and the disposal rules — runs on its own provisions with its own protections, and Module 10 teaches them. The reason this lesson stops at the deposit is scope discipline: a learner who conflates deposit with disposal will misadvise a client whose goods have merely been moved to security, and a client told the wrong stage of a procedure acts at the wrong time. Deposit means the State holds the goods under a defined provision; it does not mean the State has finished with them, and it does not mean the owner's remedies are gone.
+Before arrival, ask your client for the invoice, packing list, bill of lading and any permits. Check that the names, quantities and weights agree. If something is wrong, there is still time to correct it with the supplier.
+
+Time limits can also change when the law changes. Confirm the current ones with Customs before you promise a client a date.
 
 === MCQ 1 ===
 QUESTION:
-A vessel carrying containers bound for Tema suffers a delay and waits three days at an anchorage before berthing. The agent's pre-entry has already been lodged. Which option best states when time of import began for the goods?
+Which order matches a normal import by sea?
 
 POINTS: 1
 OPTIONS:
-1. At the moment the pre-entry was lodged, because the declaration fixes the import.
-2. When the vessel was built, because the goods were always destined for Ghana.
-3. At the time of arrival of the conveyance within the limits of Ghana from outside the country with the intent to unlade merchandise — the section 151 definition — regardless of the berthing delay.
-4. Only when the goods are released, because importation is complete on release.
-CORRECT: 3
+1. Arrival, report, unloading, declaration, release.
+2. Arrival, release, report, declaration, unloading.
+3. Unloading, arrival, declaration, release, report.
+4. Declaration, release, arrival, unloading, report.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 3. Section 151 of Act 891 defines time of import as the time of arrival of a conveyance within the limits of Ghana from outside the country with the intent to unlade merchandise. The moment belongs to the conveyance's crossing, not to the paperwork or the berth: the anchorage delay changes when unloading begins, but the goods were imported when the vessel crossed into Ghana with intent to unlade.
+The correct answer is Answer 1. The ship arrives and reports, the cargo is unloaded, the goods are declared and checked, and then they are released.
 
-Answer 1 confuses the declaration with the import: the pre-entry is lodged before importation by design — section 50's whole purpose — so it cannot also be the import moment. Answer 2 is absurd on its face. Answer 4 confuses importation with release: release is the end of customs control, not the definition of importation, and the duty obligations attach well before it.
-
-The takeaway: the Act fixes the moment by the conveyance's crossing with intent to unlade — date-stamp that moment first, and the paperwork's timing follows its own provisions.
+Answers 2 and 4 release the goods before they have been unloaded. Answer 3 unloads the cargo before the ship arrives. A declaration may be filed early through pre-entry, but the goods must still arrive before they are released and delivered.
 
 === MCQ 2 ===
 QUESTION:
-A consolidator at the Port of Tema discharges forty containers from a feeder vessel and loads thirty of them directly onto a larger vessel bound for Antwerp, without the goods ever entering Ghanaian commerce. Which option best identifies the procedure?
+A container is moved from one ship to another within the Port of Tema and continues to Abidjan. What is this movement called?
 
 POINTS: 1
 OPTIONS:
-1. Transit under section 95, because the goods leave Ghana without duty being paid.
-2. Transhipment under section 96: goods transferred from an importing conveyance to an exporting conveyance within the same port of entry, without payment of duty, with the declarant responsible for unloading, securing, identification and loading.
-3. Home use under section 74, because the goods were declared on arrival.
-4. Pre-entry under section 50, because the goods were declared before the vessel arrived.
-CORRECT: 2
+1. Transit, because the goods only pass through Ghana.
+2. Import, because the container was unloaded here.
+3. Transhipment, because it stays in the same port.
+4. Pre-entry, because no duty has been paid on it.
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. Section 96(1) of Act 891 provides that a person may transfer goods that are imported from an importing conveyance to an exporting conveyance within the same port of entry, without payment of duty — which is exactly the feeder-to-ocean transfer described. Section 96(2) places the responsibility for unloading, securing in an approved customs-controlled area, identification, and loading on the person who declared the goods under the procedure.
+The correct answer is Answer 3. Under section 96 of Act 891, transhipment is the transfer of goods from an importing conveyance to an exporting conveyance within the same port of entry.
 
-Answer 1 misidentifies the geography: transit moves goods from one port of entry to another within the country, under bond or bonded carrier — an inland movement, not a same-port transfer. Answer 3 contradicts the facts: goods in transhipment never enter home use, which is precisely why no duty is paid. Answer 4 confuses a lodging mechanism with a procedure; the pre-entry may have been lodged, but the goods' legal state is transhipment.
-
-The takeaway: same port, two conveyances, no duty — transhipment. Cross-country, secured movement — transit. The geography identifies the procedure.
+Answer 1 is wrong because transit goods move from one port of entry to another. Answer 2 is wrong because the goods are not being cleared for use in Ghana. Answer 4 is wrong because pre-entry means filing a declaration and paying the duty before the goods arrive.
 
 === MCQ 3 ===
 QUESTION:
-An importer abandons a consignment of furniture at the port and stops responding. The goods have not been cleared within the lawful period. Which option best describes what follows under Act 891?
+A customs house agent files a declaration for a client and names the client on it. Who does the Act treat as the declarant?
 
 POINTS: 1
 OPTIONS:
-1. The goods are destroyed immediately, because abandoned goods have no legal protection.
-2. The goods become uncustomed goods and the Commissioner-General may cause them to be removed to a place of security, with deposit in the State warehouse under section 53 — a stage that secures the goods and the duties due, with the further machinery following its own provisions.
-3. The goods revert to the shipping line automatically, and customs takes no further interest.
-4. The goods are released to the port operator as compensation for storage costs.
+1. The master of the ship that carried the client's goods.
+2. The customs house agent who made the declaration.
+3. The officer who accepted the declaration.
+4. The bank that received the duty payment.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 52 of Act 891 deals with uncleared goods, and the goods in the scenario have entered the state section 151 defines as uncustomed: goods liable to duty on which the full duties due have not been paid, and goods dealt with contrary to the customs provisions whether liable to duty or not. Section 53 then provides the deposit of goods in the State warehouse — defined as the place approved by the Commissioner-General for the deposit of uncustomed, un-entered, un-examined, abandoned, detained or seized goods, for the security of the goods or the payment of duties that may be due. Abandoned goods are expressly in that list.
+The correct answer is Answer 2. Section 49 of Act 891 says that when an agent acts for someone, the agent must name that person in the declaration and is taken as the declarant.
 
-Answer 1 skips the entire procedure that protects both the revenue and the trader's residual rights. Answers 3 and 4 invent outcomes with no statutory basis — the shipping line's liabilities and the port's charges are separate matters governed elsewhere.
+Answer 1 is wrong because the master reports the ship and its cargo. Answers 3 and 4 are wrong because accepting a declaration or receiving a payment doesn't make someone the declarant.
 
-The takeaway: non-clearance moves goods along a defined path — uncleared, uncustomed, deposited — and each stage has its own provision; advise the client before the path is chosen for them.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): abridged version. Read "Entry of goods" and "General customs procedures". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 16, 17, 48 to 53 and 95 to 97. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
 
-=== FACTS & SOURCES ===
-- Arrival obligations of the conveyance (port or Commissioner-General-allowed place, direct routing, proceeding to mooring/unloading) — ACT, s.16(1); report on arrival — s.17; failure to report — s.18; mooring and unloading — s.21.
-- Time of entry — ACT, s.48; declaration — s.49; pre-entry — s.50; missing or incomplete documents — s.51.
-- Release conditions (examined or exempted, no offence, documents acquired) — ACT, s.6(1).
-- Time of import, time of export, import, export, declaration, declarant, pre-entry, uncustomed goods, State warehouse, bonded carrier, electronic declaration defined — ACT, s.151; overland export timing — ACT, s.97(2).
-- Transit modes (bond or bonded carrier or both without duty payment; TIR Carnets convention; ATA carnet and temporary-admission conventions) — ACT, s.95(1)(a)-(c).
-- Transhipment (same-port transfer without duty; declarant's responsibilities for unloading, securing, identification, loading) — ACT, s.96(1)-(2).
-- Uncleared goods — ACT, s.52; deposit of goods in the State warehouse — ACT, s.53.
-- Documents to be submitted with the declaration — ACT, s.14.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Sections 16, 17, 21, 48 to 53 and 95 to 97, and the definitions of declaration, declarant, final discharge, time of import and time of export (section 151): Act 891 as passed in 2015.
+- Seven working days for the declaration and seven days for uncleared goods: also in the 2026 Customs Law slides (private). Act 923 of 2016 is reported to have amended section 49; its text was not available.
+- The day count starts on the day after final discharge. This is the usual way to count; the Act does not spell it out.
+- All people, companies and consignments are fictional.

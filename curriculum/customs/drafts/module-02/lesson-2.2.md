@@ -1,163 +1,216 @@
-=== KEY CONCEPT ===
-HEADING: The documents that travel with the declaration
-BODY:
-Section 14 of Act 891 requires documents to be submitted with the goods' entry, and the declaration is only ever as good as the file behind it. The core supporting documents of an ordinary import are the commercial invoice, the packing list, and the transport document — the bill of lading or air waybill — with certificates and permits joining wherever the goods demand them.
+# Lesson 2.2: Commercial invoice, packing list and supporting records
 
-Each document proves something different. The commercial invoice proves the commercial facts: who sold what to whom, at what price, on which delivery term. The packing list proves the physical facts: how the goods are packed, how many packages, what each weighs. The transport document proves the movement: which craft carried the goods, from where, to where, and in whose custody.
+=== SUMMARY ===
+A declaration is only as good as the papers behind it. This lesson explains what the commercial invoice and the packing list show, how to check them against each other, how long to keep them, and why a false document is a serious matter.
 
-The officer reads all three against the declaration, because the declaration's particulars are assertions until the documents corroborate them. A quantity on the declaration that the packing list contradicts is a discrepancy before it is an offence — and the discrepancy machinery of section 51 (missing or incomplete documents) exists precisely to catch the file that does not hold together.
-
-The learner's skill is assembling a file that proves itself: every particular traceable to a document, every document consistent with the others.
-
-=== KEY CONCEPT ===
-HEADING: The commercial invoice and the packing list
-BODY:
-The commercial invoice is the seller's bill to the buyer, and it is the single most consequential document in a valuation. It names the parties, describes the goods, states quantities and unit prices, declares the currency and the total, and carries the delivery term — the Incoterm that says who bore the freight and insurance, which Module 8's valuation work consumes line by line.
-
-The packing list is the shipment's inventory of itself: package by package, it states what is inside, how many pieces, and the weights and measurements. Where the invoice speaks in money, the packing list speaks in boxes and kilograms.
-
-The two documents answer different questions and must agree with each other: the packing list's total packages and weights must reconcile with the invoice's quantities, and both must match the transport document's counts. A packing list describing forty pallets against an invoice for thirty-nine is exactly the kind of discrepancy section 51's missing-or-incomplete-documents provision exists for.
-
-Both documents are introduced in the Logistics programme; this lesson's concern is what customs does with them — the officer's reading of the commercial facts against the physical facts, and the declaration against both.
-
-Reference: the commercial invoice and the packing list are introduced in the Logistics programme, module Logistics Documentation.
+=== OBJECTIVES ===
+- Say what a commercial invoice must show under the Customs Act, 2015 (Act 891).
+- Explain how a packing list differs from an invoice.
+- Compare the two documents and spot a mismatch.
+- Say who must keep customs records and for how long.
+- Explain the difference between a mistake and a false document.
 
 === KEY CONCEPT ===
-HEADING: The power to demand and inspect
+HEADING: The commercial invoice
 BODY:
-Section 101 of Act 891 gives customs the documentary power the whole supporting-file system rests on: the power to demand invoices and inspect packages. The provision empowers officers to require production of invoices and related documents, and to inspect the goods and their packaging — the legal basis for the officer who asks to see the commercial invoice, and for the officer who opens the carton to compare its contents with the paperwork.
+The **commercial invoice** is the seller's bill to the buyer. It shows what was sold, to whom and for how much. Customs relies on it to work out the value of the goods.
 
-The power's shape teaches the learner what to expect. It is not a fishing expedition: it is a demand for the documents that ordinarily exist for a commercial shipment, and an inspection of the goods against them. A trader who cannot produce an invoice has failed at the documentary layer before any question of valuation arises — and the inspection power means the goods themselves will be compared with whatever paperwork is produced.
+Section 49 of Act 891 calls for a **genuine** commercial invoice. It must show:
 
-The power also explains the professional discipline of document keeping: the file the agent assembles — invoices, packing lists, transport documents, certificates — is not clutter; it is the evidence base the Act's officers are entitled to call for. A clearance assembled without the file is a clearance awaiting a demand it cannot satisfy.
+- the names and addresses of the buyer and seller;
+- the date and terms of sale;
+- the quantity, weight or volume;
+- the type of packaging;
+- a complete description of the goods;
+- the price of each unit and the total price;
+- the terms of trade, such as FOB or CIF;
+- the shipping and insurance charges.
+
+The description needs special care. "Spare parts" is not a complete description. "Brake pads for passenger cars, 200 sets" is much better. A clear description helps Customs to choose the right code and rate, and it saves you from questions later.
+
+Don't confuse the commercial invoice with a **proforma invoice**. A proforma is sent before the sale is final, much like a quotation. It is useful for planning and for some applications, but it doesn't prove what the buyer finally agreed to pay.
 
 === KEY CONCEPT ===
-HEADING: Records: the duty that outlives the clearance
+HEADING: The packing list
 BODY:
-"Record" is defined in section 151 as any information kept in the ordinary course of business that pertains to any customs activity, in the nature of a statement, declaration, document, data, book, paper, correspondence, accounts, and financial accounting data. The definition's width is deliberate: the record is not one document type but the whole trail a customs activity leaves — the declaration, its supporting documents, the correspondence, the accounts behind the invoice.
+The **packing list** describes how the goods are packed. It usually shows:
 
-Section 9 then imposes the duty: an owner, importer, consignee, exporter, entry filer or any other person required to keep records under the Act shall maintain them — and where the Act states the retention period, it is a statutory deadline under section 9, stated with its provision. The duty reaches electronic form naturally, because section 151 also defines an "electronic record": a record created, generated, sent, communicated, received, or stored by electronic means. A digitally kept file is a record like a paper one.
+- the number and type of packages, such as cartons, bags or pallets;
+- what is inside each package;
+- the net weight and the gross weight;
+- the size or volume;
+- the marks and numbers printed on the packages.
 
-Why the duty matters to a document lesson: the commercial invoice and packing list a clearance consumes are the beginning of the record, not the end of it. The audit provisions of section 7 exist because the trail must survive the release — and the next lesson's post-clearance perspective builds on exactly this block.
+**Net weight** is the weight of the goods alone. **Gross weight** includes the packaging. A carton of soap might have a net weight of 10 kilograms and a gross weight of 10.8 kilograms.
+
+The invoice and the packing list answer different questions:
+
+| Question | Document |
+|---|---|
+| How much was paid? | Commercial invoice |
+| How are the goods packed? | Packing list |
+| What are the goods? | Both, and they must agree |
+| How many are there? | Both, and they must agree |
+
+An officer examining a container uses the packing list as a map. If it says that cartons 1 to 50 hold shoes and cartons 51 to 80 hold bags, the officer can open a few and check. A clear packing list can make an examination shorter. A poor one may mean that everything has to come out.
 
 === KEY CONCEPT ===
-HEADING: False statements: when a document is more than paper
+HEADING: Making the documents agree
 BODY:
-The supporting documents are legal statements, and the Act arms them accordingly. A "false statement" is defined in section 151 as a statement made with respect to goods subject to customs control that is false or misleading in a material respect, or a material omission from a required statement or document with respect to goods subject to customs control.
+Customs compares documents, and so should you. Before you prepare a declaration, put the papers side by side and check:
 
-Two features of the definition do the work. Materiality: a typo in a reference number is not the offence; a false description, quantity or value — the particulars the declaration depends on — is. Omission: the definition reaches what is left out of a required statement, not only what is wrongly said, so an incomplete file is not a neutral state.
+1. **Names.** Are the buyer and seller the same on every document?
+2. **Goods.** Does the description match?
+3. **Quantity.** Do the numbers of cartons and units agree?
+4. **Weight.** Do the net and gross weights agree with the transport document?
+5. **Arithmetic.** Does the unit price multiplied by the quantity give the total?
+6. **Terms.** Does the trade term fit the charges shown?
 
-The consequence chain matters to the learner's professional posture: a document that misstates the goods exposes the declarant to the offence machinery of Module 14 — and the agent who lodged it is implicated, because the agent's own signature is a statement. The discipline that follows is simple and absolute: every particular on every document is verified against the goods and the source papers before it is lodged, because a wrong declaration is not a clerical error to be shrugged off — it is a false statement waiting to be material.
+Small differences happen in honest trade. A supplier may type "Co." on one page and "Company" on another. But you should find them before Customs does. When you find a difference, ask the supplier for a corrected document. Never correct it yourself with a pen or on your computer. An invoice changed by the agent is no longer the seller's invoice.
+
+This check takes a few minutes. A mismatch found at the port can take days to settle, while storage charges grow.
 
 === KEY CONCEPT ===
-HEADING: The file as a system: consistency is the proof
+HEADING: Customs can ask for your documents
 BODY:
-The document lesson closes with the idea that organises it: the supporting file works as a system, and its proof is consistency. The invoice states the commercial facts; the packing list states the physical facts; the transport document states the movement facts; the declaration states all of them back to customs. When the four agree — quantities, weights, packages, descriptions, values — the file corroborates itself, and the officer's check is fast.
+The Act doesn't leave documents to goodwill. Under section 49, all the supporting documents must be available when the declaration is lodged, unless the Commissioner-General allows them to come later. Under section 11, anyone involved in customs formalities must provide documents and information when the Commissioner-General asks, within the time given.
 
-When they disagree, the file impeaches itself: a weight mismatch suggests undeclared goods; a description mismatch suggests misclassification; a value mismatch invites the valuation questions of Module 8. This is why officers read documents against each other before they read them against the goods — the internal consistency check is the fastest discrepancy detector in the clearance.
+Section 11 also says who is responsible for the information. The person who provides it answers for three things:
 
-The learner's deliverable is therefore not a pile of papers but a reconciled file: every particular traceable to a source document, every source document consistent with the next, and every figure in the declaration traceable to the file. That is what "the documents travel with the declaration" means in practice — a system of proof, assembled before it is needed.
+- it is accurate and complete;
+- the documents are authentic;
+- the rules of the customs procedure have been followed.
+
+An agent who provides information for a client is bound by the same duties. "My client gave it to me" explains where a document came from, but it doesn't remove the agent's responsibility.
+
+There is protection on the other side. Customs must treat the information it receives as confidential, unless the law says otherwise. A trader's prices and suppliers shouldn't reach a competitor through Customs.
+
+So when an officer asks for an invoice, the question isn't whether you have been accused of something. It is a normal part of the work.
+
+=== KEY CONCEPT ===
+HEADING: Keeping records for six years
+BODY:
+Section 9 of Act 891 requires customs records to be kept for **six years**. The time runs from the date of the activity that made the record necessary.
+
+The rule covers owners, importers, consignees, exporters and people who file declarations. Customs house agents are included too. The records to keep include those connected with:
+
+- importing or exporting the goods;
+- moving or storing goods under bond;
+- paying duty;
+- claiming a refund or drawback;
+- proving origin for a lower rate of duty.
+
+Records must be kept in their original form, and the Act says this includes electronic form. A document received by email can be kept as an electronic file. Keep a safe copy, because a lost laptop isn't a good answer in an audit.
+
+A simple system is enough. Give each consignment one folder, name it with the declaration number and the date, and put every paper in it. If Customs asks about a shipment four years from now, you should be able to find the folder in a few minutes.
 
 === WORKED EXAMPLE ===
-HEADING: Assembling the file for a rice consignment at Tema
+HEADING: The weight that gave it away
 BODY:
-Step 1. The goods. An importer brings in 2,000 bags of rice in forty containers. The agent opens the file with the commercial invoice: seller abroad, buyer in Accra, description "long-grain white rice", 2,000 bags at a unit price, total value in dollars, delivery term stated.
+**The situation.** Selasi is preparing a declaration for tinned tomato paste. She compares the two documents:
 
-Step 2. The physical facts. The packing list states the packages: forty containers, fifty bags each, gross and net weights per container. The agent reconciles: two thousand bags, forty containers — the packing list agrees with the invoice's quantity.
+| | Invoice | Packing list |
+|---|---|---|
+| Cartons | 500 | 500 |
+| Contents of each carton | 24 tins of 400 g | 24 tins of 400 g |
+| Unit price | USD 18 per carton | – |
+| Total price | USD 9,000 | – |
+| Total net weight | – | 4,320 kg |
 
-Step 3. The movement facts. The bill of lading names the vessel, the loading port, and forty containers. The agent checks container numbers against the packing list's allocation — every box on the list is on the bill.
+**Step 1: Check the arithmetic.** 500 cartons at USD 18 each is USD 9,000. The invoice is correct.
 
-Step 4. The declaration. The agent lodges the declaration under section 49, and the particulars mirror the file: description, quantity, packages, value, delivery term. Section 14's document requirement is satisfied by the assembled file.
+**Step 2: Check the weight of one carton.** 24 tins of 400 g weigh 9,600 g, which is 9.6 kg.
 
-Step 5. The demand. The officer, exercising section 101's power, requires the invoice and inspects two containers. Bags and weights match the packing list; the file corroborates itself.
+**Step 3: Check the total weight.** 500 cartons at 9.6 kg each should weigh 4,800 kg. The packing list says 4,320 kg.
 
-What does this example demonstrate? A clearance file is a self-corroborating system — invoice, packing list, transport document and declaration in agreement — and a section 101 inspection is answered by consistency.
+**Step 4: Look for a reason.** 4,320 divided by 9.6 is 450. The weight fits 450 cartons, not 500.
 
-Key lesson: assemble the file so that every particular proves itself from two directions, and the inspection becomes a formality.
+**Step 5: Ask the supplier.** Selasi writes, "Your packing list shows 500 cartons, but the weight matches 450. Please confirm how many you loaded and send a corrected document."
+
+**What this shows.** The number of cartons looked right on both pages. Only the weight showed that something might be wrong. Selasi doesn't accuse anyone or change the figure. She asks, and she waits for the seller's corrected document before she declares.
 
 === WORKED EXAMPLE ===
-HEADING: A mismatch found at a foreign port: the lesson from Antwerp
+HEADING: "Just reduce the price a little"
 BODY:
-Step 1. The shipment. A European trader ships machinery to Antwerp with a packing list stating twelve crates. At inspection, the officers find eleven crates and one pallet of spare parts not on the list.
+**The situation.** Mr Badu imports mobile phones. His invoice shows USD 30,000. He asks his agent, Dede, to prepare another invoice for USD 12,000. "Everybody does it," he says. "The duty is too high."
 
-Step 2. The detection. The mismatch is found by the consistency check, not by contraband hunting: the transport document said twelve crates, the physical count said eleven plus one, and the difference is a document failure before it is anything else. The consignment is held until the file is corrected and the undeclared items are declared.
+**Step 1: Name what he is asking for.** This isn't a correction. He wants a document that he knows is untrue.
 
-Step 3. The cost of the gap. The trader loses days, pays storage, and now has an examination history on the lane — all from a packing list that did not match what was loaded.
+**Step 2: Check the law.** Section 123 of Act 891 makes it an offence to falsify a document required by the Act, or to give information known to be false. The offender can be fined, and the goods can be forfeited.
 
-Step 4. The transfer. The scenario is not Ghanaian, and it does not need to be: the consistency check is the international grammar of document control. Ghana's section 51 (missing or incomplete documents) and section 101 (demand and inspection) produce exactly this outcome on exactly this kind of mismatch.
+**Step 3: Think about who is at risk.** Mr Badu could lose his phones. Dede could face prosecution, and her licence would be at risk too.
 
-What does this example demonstrate? A file that disagrees with itself converts a routine clearance into a detained one — and the correction costs more than the care that would have prevented it.
+**Step 4: Refuse and offer real help.** Dede says, "I can't do that, and it could cost you all the goods. Let me check that your phones have the right code and that nothing has been charged twice. If you think the assessment is wrong, the law lets you object."
 
-Key lesson: reconcile the file before the officer does; the discrepancy the trader finds is a correction, the discrepancy the officer finds is a case.
+**Step 5: Keep a note.** She records the conversation in the file.
+
+**What this shows.** A client's instruction doesn't make a false document acceptable. A good agent says no clearly, then looks for lawful ways to help.
 
 === IMPORTANT NOTE ===
-HEADING: The declaration is only as good as its file
+HEADING: A mistake or a false document?
 BODY:
-A declaration asserts particulars; it does not prove them. The proof is the supporting file — invoice, packing list, transport documents, certificates — and the assertion and the proof must agree. The practical corollary is about sequence: assemble the file first, then lodge the declaration from it, never the reverse. A declaration written from memory and backfilled with documents is a declaration whose particulars were never checked against their sources, and section 151's false-statement definition reaches material omissions as well as wrong statements — so an incomplete file is not merely weak, it is a risk in itself. The professional standard this lesson teaches is a discipline of order: documents verified, then particulars lodged, then the file retained for the audit window.
+People make honest mistakes. A typing error in an address is different from a price that someone lowered on purpose.
 
-=== IMPORTANT NOTE ===
-HEADING: Keep the file past release
-BODY:
-The record-keeping duty of section 9 does not end when the goods are released; that is precisely when it begins to matter. Section 7 provides the post-clearance audit — the mechanism by which customs revisits a clearance after the goods have gone — and the audit reads the record the trader kept: the invoice, the packing list, the correspondence, the accounts. Section 151's record definition reaches all of it, including records stored electronically. Where the Act states the retention period in section 9, it is a statutory deadline — keep records for it, stated with its provision. The professional habit is to treat release as the start of the archive, not the end of the matter: the file that cleared the goods is the file that will answer for them.
+The Act looks at whether a statement is false or misleading in a way that matters. It also covers leaving out something important. An invoice that is silent about a discount or an extra payment to the seller can mislead, even though every word on it is true.
+
+If you discover a mistake after filing, tell Customs early and ask how to correct it. A mistake that you report yourself is much easier to explain than one that an auditor finds two years later.
 
 === MCQ 1 ===
 QUESTION:
-An officer exercising section 101's power asks a clearing agent to produce the commercial invoice for a consignment, and inspects two cartons against the packing list. The agent objects that the declaration was lodged correctly and no offence is alleged. Which option best assesses the objection?
+Which document would you check first to find out how much the buyer paid for the goods?
 
 POINTS: 1
 OPTIONS:
-1. The objection is correct: an inspection requires an alleged offence first.
-2. The objection is correct, because section 101 applies only to exporters.
-3. The objection fails: section 101 empowers officers to demand invoices and related documents and to inspect packages and their contents — the power does not depend on a prior allegation, and the inspection checks the goods against the documents.
-4. The objection fails because the officer may also seize the goods permanently at will.
-CORRECT: 3
+1. The commercial invoice.
+2. The final packing list.
+3. The ship's cargo manifest.
+4. The certificate of origin.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 3. Section 101 of Act 891 provides the power to demand invoices and inspect packages — the documentary backbone of the supporting-file system this lesson teaches. The power's exercise does not require a pending allegation: demanding the commercial invoice and comparing cartons against the packing list is exactly the consistency check the system is designed for, performed as a routine control or on selection.
+The correct answer is Answer 1. The commercial invoice is the seller's bill, and it shows the unit price and the total price.
 
-Answer 1 invents an allegation precondition that the provision does not carry; the consistency check exists precisely to find discrepancies whether or not an offence is suspected in advance. Answer 2 limits the power with no textual basis — importers, exporters and goods in customs control generally fall within its reach. Answer 4 overstates into an absurdity: seizure is a separate machinery with its own provisions and procedure, not an incident of every inspection.
-
-The takeaway: the section 101 power is the file's reason for existing — produce the documents, let the goods be compared, and the consistency of the file does the talking.
+Answer 2 is wrong because a packing list shows how the goods are packed. Answer 3 is wrong because a manifest lists the cargo on a ship. Answer 4 is wrong because a certificate of origin shows where the goods were made.
 
 === MCQ 2 ===
 QUESTION:
-Which of the following best describes what counts as a "record" under section 151 of Act 891?
+The invoice shows 300 cartons, but the packing list shows 280. What should the agent do before filing the declaration?
 
 POINTS: 1
 OPTIONS:
-1. Only the paper documents physically filed at the customs office.
-2. Only accounting books and financial statements relating to duty payments.
-3. Any information kept in the ordinary course of business that pertains to any customs activity — statements, declarations, documents, data, books, papers, correspondence, accounts and financial accounting data — including records created and stored electronically.
-4. Only records that the trader voluntarily chooses to keep, with no retention duty attached.
+1. Change the packing list to 300 so that they match.
+2. File at once and let the customs officer decide.
+3. Ask the supplier to explain and correct the papers.
+4. Use the lower figure, because it means less duty.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. Section 151 of Act 891 defines a record as any information kept in the ordinary course of business that pertains to any customs activity, in the nature of a statement, declaration, document, data, book, paper, correspondence, accounts, and financial accounting data — and the same section defines an electronic record as a record created, generated, sent, communicated, received, or stored by electronic means, so digital files are records like paper ones. Section 9 then imposes the duty to maintain them on the owner, importer, consignee, exporter, entry filer and others required to keep records.
+The correct answer is Answer 3. The supplier knows what was loaded and is the right person to correct its own documents.
 
-Answer 1 narrows the definition to paper and to documents lodged at an office — the definition reaches correspondence, data and accounts wherever kept. Answer 2 narrows it to finance; the definition's list runs from statements to correspondence. Answer 4 mistakes a defined, duty-backed category for a voluntary one — section 9's duty is exactly what makes the retention an obligation.
-
-The takeaway: the record is the whole trail, in any medium, kept because the Act requires it — and it must survive release for the audit window.
+Answer 1 is wrong because an agent must not alter the supplier's document. Answer 2 is wrong because the declarant is responsible for accurate information. Answer 4 is wrong because the figure must be true, not convenient.
 
 === MCQ 3 ===
 QUESTION:
-A declaration describes goods as "agricultural machinery", while the commercial invoice in the file describes the same items as "used combine harvesters", and the packing list's crate markings read "harvesters — used". The difference matters to duty treatment. Which option best states the position?
+A company imported furniture in March 2024. Until when must it keep the records of that import under the six-year rule?
 
 POINTS: 1
 OPTIONS:
-1. The declaration controls, because the declaration is the statutory form and the supporting documents are merely informal.
-2. The mismatch is immaterial, because the goods are identifiable from either description.
-3. The mismatch is a false-statement risk exactly as section 151 defines it — a statement false or misleading in a material respect with respect to goods subject to customs control — because the description difference is material to duty treatment; the file must be reconciled before lodgement.
-4. The mismatch is cured automatically once the goods are released.
-CORRECT: 3
+1. Until the furniture has been sold to customers.
+2. Until the end of the 2024 financial year.
+3. Until March 2027, three years after the import.
+4. Until March 2030, six years after the import.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. Section 151 of Act 891 defines a false statement as a statement made with respect to goods subject to customs control that is false or misleading in a material respect, or a material omission from a required statement or document. The scenario's mismatch is material on its own facts: the difference between "agricultural machinery" and "used combine harvesters" affects classification, condition and potentially duty treatment — the particulars the declaration depends on. A declaration that contradicts its own supporting file asserts something the file disproves.
+The correct answer is Answer 4. Section 9 of Act 891 requires customs records to be kept for six years from the date of the activity. Six years after March 2024 is March 2030.
 
-Answer 1 elevates the declaration above its evidence base; the lesson's whole system runs the other way — the declaration is proved by the file, and a statutory form does not sanitize a contradictory invoice. Answer 2 confuses identifiability with materiality: the goods may be findable, but the description's effect on treatment is the material point. Answer 4 is false — release does not cure a misstatement; the record-keeping duty keeps the file available for post-clearance audit precisely after release.
+Answer 1 is wrong because selling the goods doesn't end the duty. Answer 2 is wrong because the period isn't tied to the financial year. Answer 3 counts only three years.
 
-The takeaway: reconcile description, quantity and value across the file before lodgement — a material mismatch lodged is a false statement waiting for its provision.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): abridged version. Read "Record keeping", "Provision of information" and "Declaration". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 9, 11, 49 and 123. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Related lessons in the Logistics course: Module 6, Logistics Documentation.
 
-=== FACTS & SOURCES ===
-- Documents to be submitted — ACT, s.14; missing or incomplete documents — ACT, s.51.
-- Power to demand invoices and inspect packages — ACT, s.101.
-- Record defined; electronic record defined; false statement defined — ACT, s.151.
-- Record keeping duty — ACT, s.9; post-clearance audit — ACT, s.7.
-- The commercial invoice and packing list's commercial role — CPC-TT deck, document slides; introduced in the Logistics programme, module Logistics Documentation (cross-reference per the brief).
-- Declaration defined — ACT, s.151; offence machinery reserved to Module 14 — ACT, ss.121-143.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- What the invoice must show, and the supporting documents: section 49(5) and (6) of Act 891. Information duties and confidentiality: section 11. Records: section 9. False documents: section 123. Meaning of "false statement": section 151.
+- Descriptions of the invoice and packing list: 2026 Shipping and Incoterms slides (private).
+- Objection to an assessment: section 13 of Act 891.
+- Correction to the old lesson: it taught section 101 as a general power to demand invoices. Section 101 applies only to folded woven goods. Sections 11 and 49 give the general rule.
+- All people, companies, prices and consignments are fictional.

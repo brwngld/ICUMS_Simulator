@@ -1,158 +1,206 @@
-=== KEY CONCEPT ===
-HEADING: The transport document: who carries the goods
-BODY:
-Every consignment crosses the border on the strength of a transport document — and the mode picks it. Ocean cargo travels on a bill of lading; air cargo travels on an air waybill. Both documents do the same three jobs: they evidence the contract of carriage, they receipt the goods as taken on board, and they identify the party entitled to take delivery at the destination.
+# Lesson 2.3: Bill of lading, air waybill and certificate of origin
 
-The bill of lading names the shipper, the consignee, the vessel, the ports, and the goods with their marks and counts. The air waybill does the same work for the air leg, in the airline's format. Both are the movement facts of the clearance: the craft, the route, the custody — and Module 1's definitions sit behind them, because the ship and the aircraft are defined terms, and the master who signs for the cargo is a defined person too.
+=== SUMMARY ===
+Transport documents show who is carrying the goods and who may collect them. A certificate of origin shows where the goods were made. This lesson explains what each document does, how to read it and what can go wrong.
 
-Customs reads the transport document for three checks: does the document match the arrival report; do the goods' marks and counts match the packing list; and does the party claiming delivery match the consignee named on the document. The transport document is where the movement facts live — and the clearance cannot begin to prove itself without them.
-
-=== KEY CONCEPT ===
-HEADING: The master's paper duties
-BODY:
-The transport documents are not the master's only paper. Act 891 assigns the master a sequence of document duties that make the craft's paper trail a customs instrument.
-
-Section 17 requires the report the master makes on arrival — the craft's own declaration of what it has brought. Section 19 sets the master's duties in relation to the cargo and the conveyance. Section 39 requires the master to deliver an account of cargo before departure: the outbound craft must state what it is carrying out of the country. Section 40 provides the transire — the document the master delivers on arrival for coastwise movements.
-
-The pattern is accountability by paper: every stage of a vessel's contact with the border produces a document the master is responsible for, and each document reconciles with the cargo's own papers. The bill of lading's counts, the arrival report's statement, the account of cargo — three documents that must agree, because they are three views of the same goods at three moments.
-
-The learner reads them together: a transport document that disagrees with the arrival report is a discrepancy at the border's edge, before the goods are even discharged.
+=== OBJECTIVES ===
+- Explain the three jobs of a bill of lading.
+- Tell the difference between a bill of lading and an air waybill.
+- Find the important details on a transport document.
+- Explain what a certificate of origin shows and why it matters.
+- Tell the difference between a preferential and a non-preferential certificate.
 
 === KEY CONCEPT ===
-HEADING: The certificate of origin: what it evidences
+HEADING: The bill of lading
 BODY:
-The certificate of origin is the preference document, and its function is evidentiary: it states where the goods come from, in the form the claiming regime requires. Act 891 fixes the legal hook it feeds — section 70 provides for country of origin — and the certificate is the document that carries the origin claim into the clearance.
+A **bill of lading** is issued when goods are carried by sea. The carrier, usually the shipping line, gives it to the person sending the goods. People often shorten it to "B/L".
 
-What the certificate shows, in the form the sources present it: the exporter, the consignee, a description of the goods, the origin criterion or rule the goods satisfy, the reference to the commercial invoice, and the issuing or attesting body's authentication. Each field exists because a customs officer must be able to connect the certificate to the consignment in front of them: the description matches the goods, the invoice reference matches the commercial invoice, the authentication matches the issuing authority's records.
+It does three jobs:
 
-The certificate does not create the origin; it evidences it. The origin rules themselves — preferential and non-preferential — are Module 9's subject. What this lesson requires is the document's place in the file: an origin claim without a certificate is an assertion without evidence, and the officer's check will find that quickly.
+1. **It is a receipt.** The carrier confirms that it has received the goods.
+2. **It is evidence of the contract of carriage.** It shows that the carrier agreed to take the goods from one place to another.
+3. **It can be a document of title.** This means that the person who lawfully holds the original may claim the goods.
+
+The third job makes the bill of lading powerful. Think of a cloakroom ticket at an event. Whoever hands in the ticket gets the coat. In the same way, a shipping line will normally release cargo only when the original bill is handed over, or when it has another secure instruction to release.
+
+That is why an original bill must be kept safe. If it is lost in the post, the importer may be the true owner of the goods and still be unable to collect them until the line's conditions are met. That can take time and money.
 
 === KEY CONCEPT ===
-HEADING: The file travels together
+HEADING: Reading a bill of lading
 BODY:
-The transport document, the commercial invoice, the packing list and the certificate of origin move as one chain, and the chain's links are cross-references. The bill of lading's container numbers match the packing list's allocation; the packing list's package counts match the invoice's quantities; the certificate of origin references the commercial invoice's number; the declaration cites them all.
+A bill of lading looks crowded, but a few boxes give you most of what you need:
 
-Section 14 requires the documents to be submitted with the entry, and the officer's first read is the chain check: does each document's reference find its target, do the counts agree, does the description run consistently from the transport document through the invoice to the declaration. A chain with a broken link — an invoice number the certificate does not actually reference, a container on the bill but not on the list — is found by the link check before any deeper question arises.
+| Box | What it tells you |
+|---|---|
+| Shipper | Who sent the goods |
+| Consignee | Who is meant to receive them |
+| Notify party | Who the line should tell when the ship arrives |
+| Vessel and voyage | Which ship, on which trip |
+| Port of loading and port of discharge | Where the goods were loaded and will be unloaded |
+| Container and seal numbers | Which box holds the goods |
+| Description, packages and weight | What was loaded, how much and how heavy |
 
-The learner's discipline is to build the chain deliberately: issue and check documents in their real order (transport, invoice, packing list, certificate), cross-reference each to its predecessor, and lodge a declaration that cites the chain it rests on. The file that travels together proves together.
+Look closely at the **consignee**. If it names one company, the goods are meant for that company. If it says "to order", the right to the goods can be passed to someone else by signing the back of the bill. This is called **endorsement**.
+
+The notify party isn't necessarily the owner. It may be the importer's agent or bank. Being told that the ship has arrived doesn't give anyone a right to the goods.
+
+You may also see two bills for one shipment. The shipping line issues a **master bill**, and a freight forwarder may issue its own **house bill** to each customer.
 
 === KEY CONCEPT ===
-HEADING: Origin claims and the officer's check
+HEADING: The air waybill
 BODY:
-When a consignment carries a certificate of origin, the officer's check has a specific shape: the claim is that the goods satisfy an origin rule, and the certificate is the evidence. The check runs: does the certificate's description match the goods; does its quantity match the invoice and the packing list; does its authentication hold; and does the claimed origin regime actually give the benefit claimed.
+An **air waybill** is used when goods travel by air. Like a bill of lading, it is a receipt for the goods and evidence of the contract of carriage. But there is one major difference: **it is not a document of title**.
 
-The distinction this lesson needs: the certificate evidences the claim; the claim's content — which rule the goods satisfy, which regime applies — is Module 9's subject. A learner who treats the certificate as a magic pass misses the point of the check: the certificate is checked because claims must be evidenced, and evidenced claims can still be wrong, which is why Module 9's verification and denial machinery exists.
+The goods go to the consignee named on the waybill. Nobody can sell the goods during the flight by signing and passing on the paper. We say that an air waybill is **non-negotiable**.
 
-What the check means for the file: the certificate is not an ornament to the chain — it is the document that turns an origin assertion into a claim that can be tested. Its data points are the test's handles, which is why the issuing body fills them accurately and the agent verifies them before lodgement.
+| | Bill of lading | Air waybill |
+|---|---|---|
+| Used for | Sea transport | Air transport |
+| Receipt for the goods | Yes | Yes |
+| Evidence of the contract | Yes | Yes |
+| Can give title to the goods | Yes | No |
+| Who collects | The lawful holder or named consignee | The named consignee |
+
+There is a practical reason. A ship may take weeks, which leaves time for original papers to travel and for goods to be sold on the way. A plane arrives in hours. A system that needed an original paper would leave the goods waiting for the post.
+
+Because delivery is made to the consignee, check that name before the flight leaves. A wrong name is easier to correct before departure than after the goods have landed.
 
 === KEY CONCEPT ===
-HEADING: Document duties as the system's reliability
+HEADING: The certificate of origin
 BODY:
-This lesson's provisions — the master's paper duties, the section 14 submission requirement, the certificate's evidentiary role — are the reliability layer of the whole clearance system. Every later module assumes the file exists and agrees: classification (Module 7) reads the description the invoice and declaration state; valuation (Module 8) reads the invoice's prices and terms; origin (Module 9) reads the certificate; audit (Module 14) reads the whole retained trail.
+A **certificate of origin** states the country where the goods were grown, made or processed. It doesn't say who sold them or where the ship came from.
 
-That dependence is why the master's account must reconcile with the manifest, why section 14's documents must accompany the entry, and why the certificate's fields must match the consignment. The system's reliability is not enforced by goodwill — it is enforced by provisions that make each document a legal statement, each statement accountable, and each discrepancy discoverable.
+Origin and place of shipment can be very different. Shoes made in Vietnam may be stored in Belgium and shipped from there to Tema. The port of loading is in Belgium, but the origin is still Vietnam.
 
-The learner closes the lesson with a single integrated picture: mode and craft (lesson 2.1), the commercial and physical facts (lesson 2.2), the movement and origin documents (this lesson) — one file, one chain, one system of proof.
+Customs asks about origin for several reasons. It may decide which rate of duty applies, whether the goods are restricted, and how trade figures are recorded.
+
+The certificate is normally issued in the exporting country. Depending on the country and the trade agreement, the issuer may be a chamber of commerce or a government body. In Ghana, exporters may apply to a chamber of commerce for some certificates.
+
+Section 49 of Act 891 lists a certificate of origin among the supporting documents "where applicable". So it isn't needed for every shipment. Find out early whether yours needs one, because it is hard to obtain after the goods have left.
+
+=== KEY CONCEPT ===
+HEADING: Preferential and non-preferential origin
+BODY:
+Countries that sign trade agreements often charge each other lower duty. To get the lower rate, the importer must show that the goods really come from a member country. Section 70 of Act 891 separates two sets of rules:
+
+- **Preferential rules** decide whether goods qualify for a lower rate under an agreement.
+- **Non-preferential rules** decide origin for all other purposes, such as trade figures and marking.
+
+A **preferential certificate** supports a claim for the lower rate. A **non-preferential certificate** only states where the goods come from, and it gives no discount.
+
+Take goods made in another ECOWAS country. If they meet the conditions of the ECOWAS scheme and have the right certificate, they can enter Ghana free of import duty. If the certificate is missing, the importer can't rely on saying, "But everyone knows they were made there."
+
+A certificate also doesn't end the matter. Customs may check that it is genuine and that the goods meet the rules. Module 9 explains how origin is decided.
 
 === WORKED EXAMPLE ===
-HEADING: Cocoa to Antwerp: assembling the export file
+HEADING: The name on the bill
 BODY:
-Step 1. The movement. A Ghanaian cocoa processor ships 600 bags of cocoa beans to a buyer in Antwerp. The mode is ocean, so the transport document is a bill of lading naming the vessel, the loading port of Tema, the discharge port of Antwerp, and the consignee.
+**The situation.** Araba is clearing a container of office chairs for Sankofa Interiors Ltd. Before the ship arrives, she compares the documents:
 
-Step 2. The commercial file. The commercial invoice states the parties, the description "cocoa beans, grade A", 600 bags at the unit price, the total in euros, and the delivery term. The packing list states 600 bags, the weight per bag, and the container allocation. The agent reconciles: invoice quantity equals packing list bags equals bill of lading count.
+| | Invoice | Bill of lading |
+|---|---|---|
+| Buyer / consignee | Sankofa Interiors Ltd | Sankofa Furniture Ltd |
+| Goods | 240 office chairs | 240 office chairs |
+| Gross weight | 3,360 kg | 3,360 kg |
+| Port of discharge | Tema | Tema |
 
-Step 3. The origin document. The buyer's preference claim needs a certificate of origin. The issuing body attests a certificate describing the goods identically, referencing the commercial invoice's number, and certifying the origin. The agent checks every field against the file: description, quantity, invoice reference — each one matching.
+**Step 1: Find the difference.** Everything agrees except the company name.
 
-Step 4. The export entry. The export declaration is lodged with the account of cargo due before departure under section 39, and the master's papers and the agent's file agree: one consignment, one count, one description, throughout.
+**Step 2: Ask whether it matters.** It does. The shipping line delivers to the consignee on the bill. Sankofa Furniture Ltd could be a different company.
 
-Step 5. The arrival. At Antwerp, the buyer's broker lodges the import declaration with the same certificate — and the origin claim the Ghanaian file built is the claim the Belgian officer tests.
+**Step 3: Find out what happened.** The client explains that it used to trade as Sankofa Furniture, and the supplier had an old record.
 
-What does this example demonstrate? The export file and the import file are two halves of one chain; the certificate of origin is the link that carries the claim across.
+**Step 4: Correct it the right way.** Araba doesn't cross out the name. She asks the supplier to request an amendment from the shipping line, which issued the bill. She does this while the ship is still at sea.
 
-Key lesson: build the chain at the origin, because the destination can only test what the origin assembled.
+**Step 5: Keep the evidence.** She saves the emails and the amended bill in the file.
+
+**What this shows.** Only the carrier can properly amend its own bill. Because Araba checked early, the correction was made before the goods arrived. If she had waited, the container could have sat in the terminal while the companies argued about names.
 
 === WORKED EXAMPLE ===
-HEADING: An air waybill file lands at Rotterdam
+HEADING: Shipped from Lomé, but made where?
 BODY:
-Step 1. The movement. A Shenzhen electronics exporter ships prototype devices to a buyer in Rotterdam by air. The transport document is an air waybill — the air leg's document — naming the shipper, the consignee, the flight routing, and the pieces and weights.
+**The situation.** A trader buys 600 bags of rice from a seller in Lomé, Togo. He tells his agent, Fiifi, "Togo is in ECOWAS, so I don't pay import duty."
 
-Step 2. The mode's consequences. The craft is an aircraft, defined in Act-shaped laws as the apparatus used for transport by air; the bill of lading is irrelevant to this movement, and the air waybill carries the movement facts instead. The goods are high-value, low-volume — the air waybill's piece count and weight are the checks.
+**Step 1: Ask where the rice was grown.** The trader isn't sure. Fiifi looks at a photo of the bags. They are printed "Product of Thailand".
 
-Step 3. The consistency read. The Rotterdam officer compares the air waybill's pieces and weights with the commercial invoice's stated quantity and the packing list's allocation. All three agree; the description matches; the clearance proceeds on documents.
+**Step 2: Separate the two ideas.** The rice was **shipped from** Togo. It was **grown in** Thailand. Storing goods in a country, or putting them in new bags there, doesn't make them products of that country.
 
-Step 4. The counterfactual. Had the air waybill said eight pieces and the packing list nine, the same consistency check would have found the gap — no contraband intelligence required, just the chain disagreeing with itself.
+**Step 3: Look for a certificate.** The seller has no ECOWAS certificate of origin for the rice. Even if he offered one, Fiifi would question it, because the bags show another origin.
 
-What does this example demonstrate? The transport document changes with the mode — bill of lading for the sea, air waybill for the air — but the system of checks does not: movement facts, commercial facts, physical facts, in agreement.
+**Step 4: Advise the client.** Fiifi explains that the rice doesn't qualify for the ECOWAS scheme. The normal duties and taxes apply, and the origin must be declared as Thailand.
 
-Key lesson: the mode picks the document; the discipline of consistency is the same in both.
+**Step 5: Help him plan.** The trader now adds the duty to his costs before he pays the seller. He may decide to pay a lower price, or not to buy at all.
+
+**What this shows.** The place where you buy goods is not always the place they come from. Asking one question before payment saved the trader from an expensive surprise at Aflao.
 
 === IMPORTANT NOTE ===
-HEADING: Transport documents carry facts, not conclusions
+HEADING: Never release control of an original by accident
 BODY:
-A bill of lading or air waybill is evidence of the movement — the craft, the route, the custody, the counts. It is not a customs decision: it does not classify the goods, value them, or release them. The learner's discipline is to keep the document's role straight when reading a clearance: the transport document proves the movement facts, and the movement facts are then checked against the commercial and physical facts. The same discipline runs the other way — a transport document's description of the goods is the carrier's receipt, not the trader's classification, so an officer who needs the goods' tariff description reads the declaration and the invoice, not the carrier's shorthand. Documents have roles; conclusions come from the provisions, applied to the roles' facts.
+An original bill of lading may be worth as much as the cargo. Treat it like cash:
 
-=== IMPORTANT NOTE ===
-HEADING: An origin claim without a certificate is a hope
-BODY:
-An origin claim without a certificate is a hope, not a claim — and the hope is exactly what the officer's check will expose. A preferential origin claim has two parts: the goods satisfy a rule, and the claim is evidenced by the certificate the regime requires. Take the certificate away and the second part fails — and the first part cannot be tested, because the evidence is what makes the claim checkable. The practical rule for the agent: no certificate, no claim — advise the client to obtain the document before lodgement, not after the officer asks. The reason is the check's shape: the officer verifies the certificate against the goods and the file, and an origin asserted in the declaration alone gives the officer nothing to verify. The certificate is the claim's body; the declaration merely carries it.
+- record who gave it to you and when;
+- keep it locked away, not in an open tray;
+- hand it over only to the right person, against a signature;
+- keep a copy in the file.
+
+Many shipments now use other methods, such as a sea waybill or an electronic release from the line. These can be faster, but the question stays the same: does the shipping line have a proper instruction to give the goods to this person? If you aren't sure, ask the line before you promise the client a delivery date.
 
 === MCQ 1 ===
 QUESTION:
-A consignment of shea butter arrives by sea. The officer wants to verify the goods' movement facts. Which document carries them, and why?
+Goods are travelling by sea and the owner wants to sell them before they arrive. Which document can make this possible?
 
 POINTS: 1
 OPTIONS:
-1. The commercial invoice, because it is the most detailed document in the file.
-2. The bill of lading, because the mode is ocean and the transport document evidences the craft, route, custody and counts of the goods.
-3. The certificate of origin, because it names the exporter and is the most authoritative document.
-4. The declaration alone, because it is the statutory form.
+1. An air waybill naming the present owner.
+2. A bill of lading made out "to order".
+3. A packing list signed by the present owner.
+4. A certificate of origin from a chamber.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The transport document is the document that evidences the movement: for ocean cargo, the bill of lading names the vessel, the loading and discharge ports, the shipper and consignee, and the goods with their marks and counts. The movement facts — which craft carried the goods, from where, in whose custody — live there, which is why the officer's first read compares the bill of lading with the arrival report and the packing list.
+The correct answer is Answer 2. A bill of lading made out "to order" can be endorsed and passed to a new holder, who can then claim the goods.
 
-Answer 1 confuses the commercial facts with the movement facts: the invoice is the most detailed document about price and parties, but it does not evidence carriage. Answer 3 mistakes the certificate's role — origin evidence, not movement evidence. Answer 4 elevates the declaration while forgetting it asserts the movement facts the transport document proves.
-
-The takeaway: mode picks the transport document, and the transport document is where the movement facts are proven — the file's other documents are checked against it.
+Answer 1 is wrong because an air waybill is for air transport and doesn't give title. Answer 3 is wrong because a packing list only shows how goods are packed. Answer 4 is wrong because a certificate of origin shows where goods were made.
 
 === MCQ 2 ===
 QUESTION:
-A trader lodges an import declaration claiming preferential duty for a consignment of processed goods, but the file contains no certificate of origin. The officer asks for it. Which option best describes the position?
+A phone made in South Korea is stored in Dubai and then shipped to Tema. Which country should be declared as its origin?
 
 POINTS: 1
 OPTIONS:
-1. The declaration alone suffices, because the declarant's statement is the claim and needs no document.
-2. The officer should grant the preference and request the certificate afterwards, since origin is checked only after release.
-3. The certificate is the evidence that makes the origin claim checkable; without it the claim is an unevidenced assertion, and the trader should obtain the document before lodgement rather than after the officer asks.
-4. The absence of a certificate converts the goods into prohibited goods.
-CORRECT: 3
+1. Ghana, because it will be sold and used here.
+2. The United Arab Emirates, because it was shipped there.
+3. Either one, depending on what the importer prefers.
+4. South Korea, because the phone was made there.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. A preferential claim has two parts: the goods satisfy an origin rule, and the claim is evidenced by the certificate the regime requires. Section 70 of Act 891 provides the country-of-origin hook the claim feeds, and section 14's document requirement is where the certificate enters the file. Without the certificate there is nothing to verify — no authentication, no invoice reference, no origin criterion stated — so the claim cannot be tested and cannot be granted as claimed.
+The correct answer is Answer 4. Origin depends on where the goods were made. Storing the phone in Dubai did not change that.
 
-Answer 1 treats an assertion as proof; the whole documentary system this module teaches runs the other way. Answer 2 invents a check-now-verify-later rule that reverses the burden in practice — the claim is evidenced before it is granted, and post-clearance machinery exists for other failures, not for a claim that was never evidenced. Answer 4 confuses an evidentiary gap with a goods prohibition; the goods are not prohibited, the claim is unevidenced.
-
-The takeaway: the certificate is the claim's body — obtain it before lodgement, because an unevidenced origin claim is a hope, not a claim.
+Answer 1 gives the destination, not the origin. Answer 2 gives the place of shipment. Answer 3 is wrong because origin is a fact, and an importer can't choose it.
 
 === MCQ 3 ===
 QUESTION:
-A vessel's agent notices that the bill of lading states 400 packages while the master's account of cargo due before departure under section 39 states 410. Which option best describes the professional response?
+What does a preferential certificate of origin help an importer to do?
 
 POINTS: 1
 OPTIONS:
-1. The difference is immaterial, because the master's account is an internal document.
-2. The discrepancy must be resolved before departure: the bill of lading, the arrival report and the account of cargo are three views of the same goods, and documents that disagree with each other are discrepancies at the border's edge.
-3. The bill of lading should be amended to match the account, without checking which is correct.
-4. The account of cargo is optional for departing vessels.
-CORRECT: 2
+1. Claim a lower rate of duty under an agreement.
+2. Collect cargo without contacting the carrier.
+3. Prove how much was paid to the foreign seller.
+4. Avoid every customs check on the consignment.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's document duties run as one reconciling system: section 17 provides the master's report on arrival, section 39 the account of cargo before departure, and the bill of lading evidences what was shipped. Three views of the same goods at three moments — they must agree, because a disagreement is a discrepancy in the craft's own papers before it is anything else. Resolving it means establishing the true count from the source documents, then correcting whichever document is wrong — not papering over the gap.
+The correct answer is Answer 1. A preferential certificate supports a claim that the goods qualify for the lower rate in a trade agreement.
 
-Answer 1 dismisses the discrepancy by labelling a statutory document internal; the account of cargo is the departure-side statement the border works from. Answer 3 amends documents to match instead of establishing the facts first — an amendment in the wrong direction turns a discrepancy into a false statement. Answer 4 invents an optionality the section does not carry.
+Answer 2 is wrong because collecting cargo depends on the transport document and the carrier's release. Answer 3 is wrong because the invoice shows the price. Answer 4 is wrong because Customs may still check the goods and the certificate.
 
-The takeaway: the craft's paper trail is a reconciliation exercise — report, bill, account — and the professional resolves disagreements by finding the truth, not by aligning the paper to convenience.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): abridged version. Read "Declaration" and "Country of origin". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 49 and 70. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Related lessons in the Logistics course: Module 6, Logistics Documentation.
 
-=== FACTS & SOURCES ===
-- Transport documents (bill of lading, air waybill) and their roles — CPC-TT deck, document slides; introduced in the Logistics programme, module Logistics Documentation.
-- Master defined — ACT, s.15; report on arrival — ACT, s.17; master's duties — ACT, s.19; account of cargo before departure — ACT, s.39; transire on arrival — ACT, s.40; forfeiture of goods unlawfully loaded or unloaded — ACT, s.41.
-- Country of origin — ACT, s.70; documents to be submitted — ACT, s.14.
-- Ship, aircraft, cargo defined — ACT, s.151.
-- Origin certificate's evidentiary role — ACT, s.70 hook; regime content reserved to Module 9 (AFU annexes are the preference-side sources there).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Bill of lading, air waybill (including non-negotiable) and certificate of origin (including chambers of commerce): 2026 Shipping and Incoterms slides (private).
+- Certificate of origin "where applicable": section 49(6)(d) of Act 891. Preferential and non-preferential rules: section 70.
+- Order bills, endorsement, master and house bills, and sea waybills: general shipping practice.
+- Duty-free entry for qualifying ECOWAS goods: the ECOWAS trade scheme, already used in the Logistics course. Module 9 gives the detail.
+- All people, companies and consignments are fictional.

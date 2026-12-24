@@ -1,162 +1,206 @@
-=== KEY CONCEPT ===
-HEADING: What an Incoterm allocates
-BODY:
-An Incoterm is a three-way allocation written in four letters: it fixes the place where the seller's delivery obligation is performed, the point at which risk of loss or damage transfers from seller to buyer, and which party bears which costs along the way. Those three allocations — delivery, risk, cost — are the whole instrument, and every trade term the learner will see on an invoice is one of these allocations under a standard name.
+# Lesson 2.4: Incoterms and the allocation of cost, risk and responsibility
 
-Why a standard name matters: two traders in different countries, reading the same four letters, understand the same split without negotiating it clause by clause. The term on the invoice is a shared vocabulary, published and maintained so that a sale agreed in Shenzhen and a sale agreed in Hamburg allocate cost and risk the same way.
+=== SUMMARY ===
+Incoterms are short trade terms, such as FOB and CIF, that divide costs, risk and tasks between a seller and a buyer. This lesson explains the eleven rules, looks closely at the ones you will see most, and shows why Customs cares about the term on an invoice.
 
-Customs enters the picture because the allocation decides the value question: which cost lines — freight, insurance, loading charges — belong inside the customs value of the imported goods, and which belong to the buyer's side of the ledger before the goods were shipped. The delivery term on the invoice is therefore the first thing a valuation reading turns to, and this lesson teaches the terms well enough that the reading is precise.
-
-=== KEY CONCEPT ===
-HEADING: The two families and the eleven rules
-BODY:
-The training deck presents the current set — Incoterms 2020 — as eleven rules in two families, and the family tells you the transport mode the rule is written for.
-
-The any-mode family works for every mode of transport, including multimodal container movements: EXW (Ex Works), FCA (Free Carrier), CPT (Carriage Paid To), CIP (Carriage and Insurance Paid To), DAP (Delivered at Place), DPU (Delivered at Place Unloaded), and DDP (Delivered Duty Paid).
-
-The sea and inland-waterway family is written for cargo delivered onto a vessel: FAS (Free Alongside Ship), FOB (Free On Board), CFR (Cost and Freight), and CIF (Cost, Insurance and Freight).
-
-The deck lists the families on its own slide, and the split is not decorative: a container moved door-to-door is awkward under a ship's-rail rule, while a bulk cargo loaded directly into a vessel's hold is exactly what the sea family describes. The learner's first skill is to look at a movement and ask which family fits — and then to read the specific rule's own wording, which the following blocks quote for the three the Ghana trade lane uses most.
+=== OBJECTIVES ===
+- Explain what an Incoterm decides and what it doesn't decide.
+- Group the eleven Incoterms 2020 rules by mode of transport.
+- Say when risk passes under FOB, CFR and CIF.
+- Work out what must be added to an invoice price to reach the CIF value.
 
 === KEY CONCEPT ===
-HEADING: FOB — free on board
+HEADING: What an Incoterm does
 BODY:
-The deck defines Free On Board in its own words: the seller delivers the goods to the buyer on board the vessel nominated by the buyer at the named port of shipment, or procures the goods already so delivered. The risk of loss of or damage to the goods transfers when the goods are on board the vessel, and the buyer bears all costs from that moment onwards.
+When a seller in one country sells to a buyer in another, many things can go wrong between them. Who books the ship? Who pays for it? Who loses if the goods fall into the sea?
 
-Three allocations, read straight off the definition. Delivery: on board the vessel at the named port of shipment. Risk: transfers when the goods are on board — not when the vessel sails, and not at the destination. Costs: the buyer's from that moment onward, which means the ocean freight, the insurance the buyer chooses to buy, and the destination charges all sit on the buyer's side.
+**Incoterms** answer these questions. The word is short for "International Commercial Terms". The rules are published by the International Chamber of Commerce, and the current set is **Incoterms 2020**. Each rule has a three-letter code, followed by a named place, such as "FOB Shanghai" or "CIF Tema".
 
-For an import into Ghana on FOB terms, the invoice price therefore excludes the freight and the insurance — and the customs-value question those excluded costs raise is exactly the bridge to Module 8: what the law adds back, and on what base. The learner should be able to read FOB and state all three allocations without hesitation, because every cost question later in the programme assumes it.
+An Incoterm settles three things:
+
+- **Costs:** who pays for transport, loading, insurance and so on;
+- **Risk:** the point at which loss or damage becomes the buyer's problem;
+- **Tasks:** who arranges transport and who handles export and import clearance.
+
+It does **not** settle everything. It doesn't set the price of the goods or the date of payment, and it doesn't say when ownership passes. Those must be written separately in the contract.
+
+Always include the place. "FOB" alone is incomplete, because nobody knows which port the seller must deliver to.
 
 === KEY CONCEPT ===
-HEADING: CFR and CIF — cost and freight, cost insurance and freight
+HEADING: The eleven rules
 BODY:
-The deck defines Cost and Freight in its own words: the seller delivers the goods to the buyer on board the vessel, or procures the goods already so delivered; the risk of loss or damage transfers when the goods are on board the vessel, such that the seller is taken to have performed its obligation whether or not the goods actually arrive at their destination in sound condition, in the stated quantity or, indeed, at all. The striking feature is the risk-cost split: the seller pays the freight to the destination, but the risk passed at the loading port.
+Seven rules can be used for any mode of transport. Four are only for sea and inland waterway transport.
 
-Cost, Insurance and Freight carries the same delivery and risk point — the deck's slide repeats the on-board transfer language — with the insurance leg the name announces: the seller contracts for insurance on the goods' transit, the "I" between the C and the F. The deck's slide states the delivery and risk mechanics; the insurance element is the rule's named content, and the fact-checker should verify the deck's insurance wording against the slide before quoting it further.
+| Rule | Full name | Where the seller delivers |
+|---|---|---|
+| **Any mode** | | |
+| EXW | Ex Works | At the seller's premises or another named place, not loaded |
+| FCA | Free Carrier | To the buyer's carrier at a named place |
+| CPT | Carriage Paid To | To the carrier; seller pays freight to destination |
+| CIP | Carriage and Insurance Paid To | As CPT, and the seller also insures |
+| DAP | Delivered at Place | At destination, ready for unloading |
+| DPU | Delivered at Place Unloaded | At destination, after unloading |
+| DDP | Delivered Duty Paid | At destination, cleared for import |
+| **Sea and inland waterway** | | |
+| FAS | Free Alongside Ship | Beside the ship at the port of shipment |
+| FOB | Free on Board | On board the ship at the port of shipment |
+| CFR | Cost and Freight | On board; seller pays freight to destination |
+| CIF | Cost, Insurance and Freight | As CFR, and the seller also insures |
 
-The comparison the learner must hold: FOB puts freight and insurance on the buyer; CFR moves the freight to the seller but leaves risk at the load port; CIF adds the seller's insurance contract on top. Same vessel, three different cost allocations — and three different starting points for a customs value.
+Look at the two ends. Under **EXW**, the seller does the least. Under **DDP**, the seller does the most. The other rules fall in between.
+
+You don't need to learn them all today. Start with FOB, CFR and CIF, which are common on sea imports into Ghana.
 
 === KEY CONCEPT ===
-HEADING: Why customs reads the delivery term
+HEADING: FOB, CFR and CIF
 BODY:
-The delivery term on the commercial invoice is the first line of the valuation question, because it says which costs were borne by whom before the goods crossed the border.
+These three share one important rule. **Risk passes to the buyer when the goods are on board the ship at the port of shipment.** After that, damage at sea is the buyer's loss, whichever of the three was used.
 
-An FOB invoice prices the goods at the loading port: freight to Ghana and insurance were the buyer's costs, paid separately. A CIF invoice prices the goods with freight and insurance included. The same goods, the same vessel — two different invoice totals — and the customs value must be built to the same legal base regardless of the term. That is why the delivery term is read: it tells the officer what the invoice figure already includes and what it omits, so the additions and deductions of Module 8 can be applied precisely.
+What changes is who pays for the freight and insurance:
 
-The term also allocates the commissions and charges the valuation rules care about: selling costs sit with the seller's side, the buyer's buying commission with the buyer's. Section 151 defines both — a buying commission is the fee paid by an importer to the agent for representing the importer in the purchase, and a selling commission is the fees paid to the seller's agent for services connected with selling the imported goods — and Module 8 places each on its correct side of the value.
+| | FOB | CFR | CIF |
+|---|---|---|---|
+| Risk passes | On board at port of shipment | On board at port of shipment | On board at port of shipment |
+| Who pays the freight | Buyer | Seller | Seller |
+| Who must insure for the voyage | Nobody is required to | Nobody is required to | Seller, for the buyer's benefit |
 
-Read the term, then read the costs: that is the order.
+Many people find CFR and CIF surprising. The seller pays the freight all the way to Tema, so buyers think the seller also carries the risk to Tema. That is wrong. Cost and risk pass at different points.
+
+Under FOB and CFR, the seller doesn't have to insure the goods. A sensible buyer arranges insurance before the ship leaves. Under CIF, the seller must insure, but only to a basic level unless the contract asks for more. Ask to see what the policy covers.
 
 === KEY CONCEPT ===
-HEADING: The professional habit: quote the rule, cite the slide
+HEADING: Why Customs reads the term
 BODY:
-Incoterms are negotiated texts, like statutes: a single word carries an obligation, and a confident paraphrase can quietly replace the negotiated word with a guess. The habit this programme trains is the one the brief mandates — quote the rule's own wording from the source at hand (here, the training deck's slides, cited), and never reconstruct a term's risk point from memory.
+In Ghana, the customs value of imported goods includes the cost of bringing them here. Section 67 of Act 891 starts with the price paid. It then adds transport to Ghana, the loading and handling charges connected with that transport, and insurance. In practice, people call the result the **CIF value**.
 
-The reason is practical rather than academic: a learner who misremembers whether CIF transfers risk at the loading port or the destination will misallocate the insurance cost in a valuation, and the error reaches the duty. The error is invisible until it is expensive.
+The Incoterm tells you what the invoice price already contains:
 
-So the habit, stated as a rule: name the version (Incoterms 2020), name the rule (FOB, CFR, CIF), quote the allocation from the source, cite the slide or publication. A client told "risk passes on board, here is the wording, here is the source" receives advice that survives scrutiny — and the professional who built the habit on the training deck will recognise the ICC's own texts when they meet them in practice.
+- **FOB price:** freight and insurance are missing, so add both.
+- **CFR price:** freight is included, but insurance is missing, so add insurance.
+- **CIF price:** freight and insurance are both included.
+- **EXW price:** the cost of getting the goods to the port and on board is missing too, so there is more to add.
+
+If the importer doesn't declare the insurance, section 67 allows it to be calculated at a set rate.
+
+A wrong term leads to a wrong value. Suppose an agent treats an FOB price as if it were CIF. The freight and insurance are left out, and too little duty is declared. The opposite mistake adds freight twice, and the client pays too much.
+
+Module 8 explains valuation in full.
+
+=== KEY CONCEPT ===
+HEADING: Choosing a term that fits
+BODY:
+A term should match how the goods really move and what each side can manage.
+
+**Match the transport.** FOB, CFR and CIF were written for goods placed on board a ship. They don't fit air cargo. An invoice that says "FOB Dubai Airport" is a warning sign. FCA, CPT or CIP would suit air transport better. The same three also suit containers, because a container is usually handed over at a terminal before it goes on board.
+
+**Match the ability.** Under EXW, the buyer arranges export clearance in the seller's country. That can be hard for a small Ghanaian importer with no agent there. Under DDP, the seller handles import clearance in Ghana and pays the duty. A foreign seller who doesn't know Ghana's rules may struggle.
+
+**Match the words to the facts.** If the invoice says CIF, there should be a freight charge and an insurance document somewhere. If nobody can show them, ask why.
+
+When a client asks which term is best, there is no single answer. Ask who can get the better freight rate, who can handle each country's customs, and who is ready to carry the risk.
 
 === WORKED EXAMPLE ===
-HEADING: Ceramic tiles from abroad: the same goods on two terms
+HEADING: One shipment, three invoices
 BODY:
-Step 1. The trade. A Kumasi trader imports ceramic tiles. Her supplier quotes the same goods two ways: FOB the foreign loading port at 40,000 dollars, or CIF Tema at 43,200 dollars. The freight and insurance costs between the two prices are 3,200 dollars.
+**The situation.** A trader is offered the same ceramic tiles on three different terms. The real costs are the same each time: goods on board USD 20,000, freight USD 3,000, insurance USD 200. What must be added to each invoice price to reach the CIF value?
 
-Step 2. Reading FOB. On the FOB invoice, the seller's obligation ended on board at the loading port — the deck's definition: risk transferred when the goods were on board the vessel, and the buyer bore all costs from that moment. The 40,000 dollars therefore excludes the freight and insurance, which the trader arranged herself.
+**Offer 1: FOB Shanghai, USD 20,000.** Freight and insurance are both missing.
+20,000 + 3,000 + 200 = **USD 23,200**
 
-Step 3. Reading CIF. On the CIF invoice, the seller delivers on board and contracts the insurance — the price includes the cost, the insurance and the freight to Tema. The 43,200 dollars includes costs the FOB price excluded.
+**Offer 2: CFR Tema, USD 23,000.** Freight is already included. Only insurance is missing.
+23,000 + 200 = **USD 23,200**
 
-Step 4. The customs reading. The goods cross the border under either term; the customs value must reach the same legal base either way. Under FOB, the excluded freight and insurance are the additions the valuation rules handle; under CIF, they are already inside the invoice figure. The officer reads the term first, then adjusts precisely — and the trader's declared value must state the term honestly, because the term is what the adjustment follows.
+**Offer 3: CIF Tema, USD 23,200.** Nothing is missing.
+**USD 23,200**
 
-Step 5. The client's decision. The trader asks which term to buy on. The agent explains: the term allocates cost and risk between the parties — it does not change the goods, and the valuation rules will treat the costs consistently either way.
+**What about the duty?** The CIF value is the same in all three cases, so changing the term doesn't lower the duty. The FOB price only looks cheaper.
 
-What does this example demonstrate? The Incoterm moves costs between the invoice and the buyer's own arrangements, and the customs value is built to the same base under any term — which is why the officer reads the term before the figures.
+**What if the agent forgets?** Suppose the agent declares USD 20,000 for Offer 1 and leaves out the rest. The value is short by USD 3,200. Customs will see "FOB" on the invoice and ask for the freight and insurance figures.
 
-Key lesson: the term tells you where the price stops; the valuation rules tell you where the value starts.
+**What this shows.** Never compare two prices until you have checked their terms. Bring them to the same basis first, and then decide.
 
 === WORKED EXAMPLE ===
-HEADING: EXW and DDP at a European buyer: the allocation's extremes
+HEADING: A storm at sea
 BODY:
-Step 1. The two terms. A Rotterdam buyer imports machines from a supplier who offers the goods Ex Works at his factory gate, or Delivered Duty Paid to the buyer's warehouse. The deck lists EXW and DDP in the any-mode family — the two extremes of the allocation.
+**The situation.** Akosua buys kitchen equipment on CFR Tema terms. During the voyage, a storm damages half of the goods. She calls the seller. "You paid the freight to Tema," she says, "so you must replace them."
 
-Step 2. Reading EXW. Ex Works makes the buyer do everything: the buyer collects at the seller's premises, arranges and pays the export clearance, the carriage, the insurance, and the import clearance at destination. Risk passes at the factory gate. The invoice price is the smallest possible number, and every other cost is the buyer's own line.
+**Step 1: Find the point where risk passed.** Under CFR, risk passes when the goods are on board at the port of shipment. The storm came after that.
 
-Step 3. Reading DDP. Delivered Duty Paid puts everything on the seller: the deck's slide defines it as delivery when the goods are placed at the disposal of the buyer, cleared for import, on the arriving means of transport, ready for unloading, at the named place of destination. The seller bore the carriage, the insurance arrangements, and the import duties abroad.
+**Step 2: Decide who carries the loss.** Akosua does. Paying the freight didn't keep the risk with the seller.
 
-Step 4. The customs reading. Under EXW, the import clearance at destination is the buyer's own declaration, built from a small invoice price plus the costs the buyer incurred. Under DDP, the seller's machinery has already cleared the goods — and the buyer's file must still show what the term delivered, because the officer reads the term to know which costs the invoice carries.
+**Step 3: Look for insurance.** Under CFR, the seller doesn't have to insure the goods. Akosua hadn't arranged any insurance, because she thought the seller had.
 
-What does this example demonstrate? The allocation ranges from the buyer doing everything to the seller doing everything — and the customs file must reflect the term either way.
+**Step 4: Find out what can still be done.** Her agent tells her to have the damage recorded when the goods arrive and to write to the carrier promptly. She may have a claim against the carrier, but it isn't certain.
 
-Key lesson: an Incoterm is an allocation of work; read the extremes once and every rule between them is a mix of the same three allocations.
+**Step 5: Plan for next time.** Akosua can keep CFR and buy her own insurance, or she can ask for CIF or CIP and check what the policy covers.
+
+**What this shows.** "Who paid the freight?" and "who carries the risk?" are two different questions. Buyers who confuse them often discover the truth only after something has gone wrong.
 
 === IMPORTANT NOTE ===
-HEADING: Incoterms 2020 is the set — name the version
+HEADING: The term doesn't bind Customs
 BODY:
-The current published set is Incoterms 2020, and the professional habit is to name the version whenever a term is used: "FOB (Incoterms 2020)". The reason is that the rules have been revised over the years, and a term's allocations can change between versions — a risk point memorised from an older set may not match the current text, and the difference reaches the valuation. The training deck presents the 2020 set, and this lesson quotes it. The general rule stands: name the version, quote the wording, cite the source. A trade term without a version is a term without a text, and a professional who cannot say which text they are applying cannot say what the allocation is — or answer for it later.
+An Incoterm is an agreement between the seller and the buyer. Customs is not a party to it.
 
-=== IMPORTANT NOTE ===
-HEADING: The term on the invoice must match the reality
-BODY:
-The delivery term is a factual allocation, not a label chosen for convenience: whichever term appears on the invoice must describe what the parties actually arranged. A CIF invoice on goods whose freight the buyer actually paid is an invoice whose cost lines contradict its own term — and the mismatch surfaces in valuation, where the additions follow the term. The agent's check is practical: ask who paid the freight, who bought the insurance, and where the goods' risk passed; then check the invoice's term against the answers. Where the term and the reality disagree, the file needs correcting before lodgement, because the officer reads the term to decide which cost lines belong in the value — and a wrong term builds the value on the wrong lines.
+Suppose a contract says DDP, so the seller promised to pay the duty. If the duty isn't paid, the goods won't be released simply because the buyer shows the contract. The buyer may have a claim against the seller, but that is a private matter between them.
+
+So when a client says, "The seller is paying the duty," ask how and when. Get written confirmation before the goods arrive. Also write "Incoterms 2020" after the term in contracts, so that nobody argues later about which version applies.
 
 === MCQ 1 ===
 QUESTION:
-A Ghanaian importer buys goods on CFR Tema. During the ocean voyage, the goods are damaged by seawater. Which option best states who bore the risk of that damage, and why?
+Goods are sold CIF Tema and are damaged at sea after being safely loaded. Who carries the risk of the loss?
 
 POINTS: 1
 OPTIONS:
-1. The seller bore the risk, because the seller paid the freight to Tema.
-2. The buyer bore the risk: under the deck's definition of CFR, risk transfers when the goods are on board the vessel at the loading port — the seller's freight obligation does not move the risk point.
-3. The risk was shared equally, because the seller paid the freight and the buyer paid the duty.
-4. The risk is undetermined until the goods are discharged at Tema.
-CORRECT: 2
+1. The seller, because the seller paid the freight.
+2. The seller, until the goods are unloaded at Tema.
+3. The buyer, because risk passed once on board.
+4. Customs, because the goods had not been cleared.
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The training deck's definition of Cost and Freight states the mechanics: the seller delivers the goods on board the vessel, and the risk of loss or damage transfers when the goods are on board the vessel — such that the seller is taken to have performed its obligation whether or not the goods actually arrive at their destination in sound condition, in the stated quantity or, indeed, at all. The seller's freight payment is a cost allocation; it does not move the risk point, which passed at the loading port.
+The correct answer is Answer 3. Under CIF, risk passes to the buyer when the goods are on board the ship at the port of shipment. The buyer can then claim on the insurance that the seller arranged.
 
-Answer 1 is the classic error — equating the payer of freight with the bearer of risk. Answer 3 invents a split that no rule contains. Answer 4 is the opposite of the definition's express wording: the risk point is on board at loading, not the discharge berth.
-
-The takeaway: cost and risk are separate allocations; a term can put the freight bill on the seller and the sea risk on the buyer, and CFR is the textbook case.
+Answers 1 and 2 confuse paying the freight with carrying the risk. Answer 4 is wrong because Customs doesn't carry commercial losses.
 
 === MCQ 2 ===
 QUESTION:
-Which of the following correctly sorts the terms into the two families the training deck presents?
+An invoice shows USD 10,000 FOB. Freight is USD 1,500 and insurance is USD 100. What is the CIF value?
 
 POINTS: 1
 OPTIONS:
-1. Any mode: EXW, FCA, CPT, CIP, DAP, DPU, DDP. Sea and inland waterway: FAS, FOB, CFR, CIF.
-2. Any mode: FAS, FOB, CFR, CIF. Sea and inland waterway: EXW, FCA, CPT, CIP, DAP, DPU, DDP.
-3. Both families contain all eleven rules; the split is only presentational.
-4. The any-mode family contains only DDP; all other rules are sea rules.
+1. USD 11,600
+2. USD 11,500
+3. USD 10,100
+4. USD 10,000
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1. The training deck's Incoterms slide presents the eleven rules of Incoterms 2020 in two families: the any-mode family — Ex Works (EXW), Free Carrier (FCA), Carriage Paid To (CPT), Carriage and Insurance Paid To (CIP), Delivered at Place (DAP), Delivered at Place Unloaded (DPU) and Delivered Duty Paid (DDP) — and the sea and inland-waterway family — Free Alongside Ship (FAS), Free On Board (FOB), Cost and Freight (CFR) and Cost, Insurance and Freight (CIF). The family tells the learner which transport the rule was written for: the any-mode rules work for containerised door-to-door movements, and the sea rules are written for delivery onto a vessel.
+The correct answer is Answer 1. An FOB price leaves out freight and insurance, so both are added: 10,000 + 1,500 + 100 = 11,600.
 
-Answer 2 swaps the families, which would put a ship's-rail rule on a door-to-door movement. Answer 3 dissolves a distinction the deck teaches deliberately — the family is the first guide to choosing a term. Answer 4 has no basis in the deck's presentation.
-
-The takeaway: family first, then rule — the family tells you the transport the term assumes, and the rule's own wording gives the three allocations.
+Answer 2 adds the freight but forgets the insurance. Answer 3 adds the insurance but forgets the freight. Answer 4 treats the FOB price as if it were already the CIF value.
 
 === MCQ 3 ===
 QUESTION:
-A declaration for goods bought on FOB terms omits the ocean freight and marine insurance from the declared value, and the agent asserts that the omission is correct "because the term is FOB". Which option best evaluates the agent's position?
+A contract says "DDP Accra", but the seller hasn't paid the import duty. What does this mean for the buyer at the port?
 
 POINTS: 1
 OPTIONS:
-1. The agent is right: on FOB terms the buyer's costs never enter the customs value.
-2. The agent is right only if the freight was paid after the goods arrived.
-3. The agent has identified the starting point but stopped too early: the FOB term shows the invoice excludes the freight and insurance, and the valuation rules' additions are exactly what brings the value to the required legal base — the term explains the invoice, and Module 8's rules build the value from it.
-4. The agent is wrong because the delivery term never affects any customs procedure.
-CORRECT: 3
+1. Customs must release the goods and bill the seller.
+2. Customs can hold the goods until the duty is settled.
+3. The goods are free of duty because of the DDP term.
+4. The shipping line must pay the duty for the buyer.
+CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 3. The term is the first line of the valuation reading, not the last word: FOB means the invoice price excludes the freight and insurance the buyer bore — the deck's definition puts those costs on the buyer from the moment the goods are on board — and that is precisely why the valuation rules provide additions to bring the customs value to its legal base. The term tells the officer what the invoice figure includes and omits; it does not itself settle the value.
+The correct answer is Answer 2. The Incoterm is an agreement between the seller and the buyer. It doesn't change what must be paid before release.
 
-Answer 1 treats the term as a shield against the valuation rules — it is the opposite: the term is what tells the rules which adjustments apply. Answer 2 invents a payment-timing test that no rule contains. Answer 4 discards the connection this lesson built: the delivery term is read precisely because it allocates the costs the value is built from.
+Answer 1 is wrong because Customs isn't bound by the sale contract. Answer 3 is wrong because DDP says who pays the duty, not that there is none. Answer 4 is wrong because the shipping line carries the goods and doesn't owe their duty.
 
-The takeaway: read the term to read the invoice; read the valuation rules to build the value. The term starts the analysis — it never finishes it.
+=== RESOURCES FOR STUDENTS ===
+- International Chamber of Commerce: Incoterms rules. https://iccwbo.org/business-solutions/incoterms-rules/
+- Customs Act, 2015 (Act 891): abridged version. Read "Customs valuation". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Section 67. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Related lessons in the Logistics course: Module 4, International Trade Fundamentals.
 
-=== FACTS & SOURCES ===
-- The eleven rules of Incoterms 2020 in two families (any mode: EXW, FCA, CPT, CIP, DAP, DPU, DDP; sea and inland waterway: FAS, FOB, CFR, CIF) — CPC-TT deck, Incoterms families slide.
-- FOB defined (delivery on board the vessel nominated by the buyer at the named port of shipment; risk transfers on board; buyer bears all costs from that moment) — CPC-TT deck, FOB slide, quoted.
-- CFR defined (delivery on board; risk transfers on board; seller's obligation performed whether or not the goods arrive in sound condition) — CPC-TT deck, CFR slide, quoted.
-- CIF delivery and risk mechanics as per the deck's CIF slide, quoted; the insurance leg is the rule's named content and the fact-checker should verify the deck's insurance wording — CPC-TT deck, CIF slide.
-- DDP defined (goods placed at the buyer's disposal, cleared for import, on the arriving means of transport, at the named place of destination) — CPC-TT deck, DDP slide, quoted.
-- Buying commission and selling commission defined — ACT, s.151 (cited as the valuation bridge; placed in Module 8).
-- Incoterms 2020 as the current published set — WEB-verified 2026-11-16 (ICC publication; the deck presents the 2020 set).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- What Incoterms do, the 7 + 4 grouping, delivery points and risk under each rule: 2026 Shipping and Incoterms slides (private).
+- Additions to the price, and insurance calculated at a set rate when not declared: section 67(3) of Act 891.
+- CIF needs only basic insurance cover; Incoterms don't deal with ownership, price or payment; FCA is preferred for containers: Incoterms 2020, general trade knowledge.
+- All people, prices and consignments are fictional.

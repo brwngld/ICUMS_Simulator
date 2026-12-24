@@ -1,170 +1,187 @@
-=== KEY CONCEPT ===
-HEADING: Who designates which customs place
-BODY:
-Every controlled place in Ghanaian customs has a designated authority, and the fastest way to learn them is to read each definition and note the name inside it.
+# Lesson 1.3: Customs controlled areas, ports, borders and approved routes
 
-The Minister — defined in section 151 as the Minister responsible for Finance — designates, by notice published in the Gazette and at least two daily newspapers of national circulation: a port, meaning a place on the coast or elsewhere designated to be a port for the purposes of the Act; an approved place of unloading or loading, which includes a quay, jetty, wharf or a part of an airport; and a boarding station, where conveyances bring to for the boarding or setting down of officers.
+=== SUMMARY ===
+Goods may enter, leave and be stored only in places the law recognises. This lesson explains what those places are, who approves them, what may happen inside them, and why goods must not be left there too long.
 
-The Commissioner-General designates, by notice in writing, a transit-shed: a building in a customs-controlled area for the deposit of un-entered, un-declared goods. The same officer designates customs-controlled areas under section 4(1). Two lesser-known definitions complete the map: "sufferance wharf", a place other than an approved place at which the Commissioner-General may allow goods to be loaded or unloaded under conditions he directs; and "approved", which simply means approved by the Commissioner-General or the proper officer.
-
-The pattern is the lesson: political designation by public notice belongs to the Minister; operational designation by written notice belongs to the Commissioner-General.
-
-=== KEY CONCEPT ===
-HEADING: The customs-controlled area and its designation
-BODY:
-Section 4(1) of Act 891 empowers the Commissioner-General to designate an area within the country as a customs-controlled area for the administration or enforcement of the Act, and to prescribe by directive the measures necessary for its establishment, the protection of the Government's interests in its conduct and operation, and the withdrawal from and accounting for goods deposited there.
-
-Section 151 gives the definition that travels with the name: a customs-controlled area is a place in the country, designated by the Commissioner-General, where the Authority has control over goods, persons and conveyances. Notice the three objects of control — goods, persons and conveyances — because they are wider than the cargo alone: the people walking the quay and the vessels alongside are inside the legal perimeter too.
-
-Subsection (2) adds a cost rule with a compliance edge: an importer, owner or depositor of goods pays the expenses incurred in respect of goods under the section, as prescribed by Regulations.
-
-The designation is therefore not a physical fence but a legal perimeter: once an area is designated, everything inside it is subject to the Authority's control, and every activity performed there must fit within the provisions the next block sets out.
+=== OBJECTIVES ===
+- Name the main customs places and say who approves each one.
+- List the activities allowed inside a customs-controlled area.
+- Explain how a private company gets a licence to run a customs-controlled area.
+- Describe the fourteen-day rule and what can happen when it is broken.
+- Tell the difference between a transit shed, a private bonded warehouse and a State warehouse.
 
 === KEY CONCEPT ===
-HEADING: What may lawfully happen inside a customs-controlled area
+HEADING: Why the place matters
 BODY:
-Section 5(1) lists the activities that may be conducted in a customs-controlled area, and the list is the legal floor of terminal operations. Four activities, verbatim in substance.
+Customs can't watch the whole coast and every footpath along the border. So the law brings goods to fixed places where they can be checked.
 
-First, the loading, unloading, inspection, assessment and clearing of imported or exported goods — the whole operational cycle of a clearance, permitted in one line.
+Section 16 of the Customs Act, 2015 (Act 891) applies this to ships, aircraft and vehicles. The Act calls them all **conveyances**. A conveyance arriving in Ghana must come to a port, or to another place the Commissioner-General allows in special circumstances. It must not stop anywhere else in the country on the way. Once there, it must go promptly to the proper place for mooring or unloading.
 
-Second, the temporary storage of goods imported at a port of entry and not yet released by customs, including goods that are not yet declared in accordance with the Act, and goods that are seized and liable to forfeiture. Storage therefore covers undeclared goods and seized goods, not just goods awaiting collection.
+The same idea applies on land. Goods should cross at an approved border post, and goods in transit should stay on the approved route. Aflao, Elubo and Paga are well-known land crossings.
 
-Third, the embarkation, disembarkation or control of persons arriving in or departing from the country — the passenger side of a border post.
-
-Fourth, the storage and processing of imported goods under bond — the seed of the warehousing regime that Module 10 develops fully.
-
-Subsection (2) adds the risk rule: goods stored in a customs-controlled area with the permission of the proper officer before shipment are stored at the risk and expense of the exporter, and are subject to rent and other charges as prescribed.
-
-Anything a terminal does with cargo should trace to one of these four permitted activities.
+Imagine a truck that crosses by a bush path at night. The goods might be harmless, and the owner might even plan to pay later. The problem is that nobody had the chance to check them. In customs work, bringing lawful goods through an unlawful place is itself a serious problem.
 
 === KEY CONCEPT ===
-HEADING: Licensing a private area to operate as customs-controlled
+HEADING: Ports and other approved places
 BODY:
-Section 46(1) opens the regime to private operators. Despite section 4, a person in charge of any of three kinds of area may apply to the Commissioner-General for a licence to operate the area as a customs-controlled area: an area for the processing of a conveyance arriving in or departing from Ghana, or the loading or unloading of goods onto or from a conveyance; an area for the temporary storage of goods imported at a port of entry and not yet released, including goods not yet declared and goods seized as liable to forfeiture; and an area used for the embarkation, disembarkation or processing of persons arriving in or departing from the country.
+Some places can be approved only by the **Minister responsible for Finance**. The Minister does this by a notice published in the Gazette and in at least two daily newspapers with national circulation. The Gazette is the government's official publication.
 
-The licence is what puts a private yard inside the legal perimeter: once licensed, the operator's area is a customs-controlled area in its own right, and the Authority's control over goods, persons and conveyances extends into it. The application is to the Commissioner-General — the same officer who designates public areas — and the licence carries the obligations and revocation powers the Act and the Regulations attach to it.
+These places are:
 
-The professional reading: an operator without a licence cannot lawfully run a customs-controlled area, however suitable the yard. The perimeter is created by designation or licence, never by fences alone.
+- **A port.** It doesn't have to be on the coast. A customs airport also counts as a port for aircraft.
+- **An approved place of loading or unloading.** This can be a quay, a jetty, a wharf or part of an airport.
+- **A boarding station.** Conveyances stop here so that officers can get on or off.
+
+In ordinary speech, a port is any harbour. In customs law, it is a place that has been officially named. A fishing beach with boats, a fuel pump and a market is not a customs port, however busy it is.
+
+There is one flexible arrangement. A **sufferance wharf** is a place that is not an approved place of loading or unloading, but where the Commissioner-General allows goods to be loaded or unloaded under set conditions. It might be used when a cargo can't be handled at the normal berth.
+
+=== KEY CONCEPT ===
+HEADING: The customs-controlled area
+BODY:
+A **customs-controlled area** is a place where Customs has control over goods, people and conveyances. The **Commissioner-General** designates it, not the Minister. A container terminal and an airport cargo shed are typical examples.
+
+Section 5 of Act 891 lists what may happen there:
+
+- loading, unloading, inspecting, assessing and clearing goods;
+- temporary storage of goods that have not been released, including goods that have not been declared and goods that have been seized;
+- the arrival, departure and control of passengers;
+- storing and processing imported goods under bond.
+
+Selling goods to the public is not on the list. An importer can't open a container in the terminal and start selling from it.
+
+Within a customs-controlled area you may find a **transit shed**. This is a building the Commissioner-General has designated in writing for goods that have not yet been entered or declared. Despite its name, it isn't only for goods in transit to other countries. Think of it as a waiting room for goods whose paperwork isn't finished.
+
+=== KEY CONCEPT ===
+HEADING: Licences for private operators
+BODY:
+Many terminals and warehouses are run by private companies. The law allows this, but only with a licence from the Commissioner-General.
+
+| | Customs-controlled area | Private bonded warehouse |
+|---|---|---|
+| Section of Act 891 | 46 | 47 |
+| Main use | Handling, checking and briefly holding goods | Keeping goods under bond before duty is paid |
+| Licence from | The Commissioner-General | The Commissioner-General |
+| Bond needed? | Yes | Yes |
+| Fee needed? | Yes | Yes |
+
+A **bond** is a promise, backed by money, that the operator will meet its obligations. If goods go missing, the State has something to claim against.
+
+A licence is not guaranteed. Under section 46, it can be refused if it is not in the public interest, for example. A bonded warehouse licence can also be taken away. If that happens, section 47 says that the licence holder must pay the duty on the goods, export them, or move them to another bonded warehouse. The time allowed for moving them is three months, unless the Commissioner-General sets another period.
+
+You will study bonded warehouses in Module 10. For now, remember that a private building doesn't become a customs place just because imported goods are inside it.
 
 === KEY CONCEPT ===
 HEADING: The fourteen-day rule
 BODY:
-Section 4(3) is the provision everyone eventually meets, and it rewards being quoted exactly. Where goods remain in a customs-controlled area for more than fourteen days after being — and the provision names three triggering events — entered under another customs procedure, entered for export, or sold by public auction under the Act, the goods are liable to forfeiture to the State, unless the failure to move the goods is explained to the satisfaction of the Commissioner-General.
+A customs-controlled area is a place to work through, not a place to keep goods. Section 4 of Act 891 therefore sets a limit. Goods may be **liable to forfeiture** if they stay more than fourteen days after they have been:
 
-Three features carry the rule's force. The period is fourteen days, a statutory deadline under section 4(3) of Act 891 — state it with its provision. The triggers are specific: the goods must have been entered under a procedure, entered for export, or sold at auction; goods that simply sit undeclared are handled by other provisions, such as section 52 on uncleared goods. And the exception is real: an explanation accepted by the Commissioner-General prevents the forfeiture, which makes the rule an incentive to communicate, not a trap.
+- entered under another customs procedure;
+- entered for export; or
+- sold by public auction.
 
-What forfeiture means in practice — seizure, claims, auction and the State warehouse — belongs to Module 10. What this lesson requires is the rule itself: fourteen days, three triggers, one exception, all in section 4(3).
+**Forfeiture** means losing the goods to the State. "Liable to" means that it can happen, not that it has happened already. The Act gives the owner a way out: the delay can be explained to the satisfaction of the Commissioner-General.
 
-=== KEY CONCEPT ===
-HEADING: The bonded warehouse contrast
-BODY:
-Section 47(1) governs a different kind of licensed place, and the contrast with section 46 is the point. A person shall not use a building or place as a private bonded warehouse unless three conditions are met: the building or place has been duly licensed by the Commissioner-General; the keeper of the warehouse deposits the required bond; and the keeper pays the prescribed fees.
+Look carefully at when the fourteen days begin. They don't start when the ship arrives. They start after one of the three events above. So this rule is aimed at people who have finished the paperwork but left the goods behind.
 
-Section 151 defines the institution the licence creates: a private bonded warehouse is a building or place appointed by the Commissioner-General and licensed to be a place where goods to be warehoused are secured, and the warehouse keeper is the person licensed to operate it.
-
-Subsection (2) requires the licence to be in an approved form — and "approved", remember, means approved by the Commissioner-General or the proper officer. Subsection (3) lets the Commissioner-General revoke a licence at any time, with a constrained refund of the licence fee.
-
-The contrast to carry forward: a section 46 licence brings an area inside customs control for handling and storage in the ordinary clearance flow; a section 47 licence creates a bonded warehouse — a duty-suspension regime in which goods sit secured until duty or export settles them. Same officer, different regimes, and Module 10 builds on this difference.
+Goods that were never entered at all fall under a different rule. They can be sent to a **State warehouse**, which is a place the Commissioner-General approves for goods such as undeclared, abandoned, detained or seized items. Lesson 1.4 explains when this happens.
 
 === WORKED EXAMPLE ===
-HEADING: A terminal operator applies for a licence, and meets the fourteen-day rule
+HEADING: Goods entered for export but left behind
 BODY:
-Step 1. The application. A logistics company leases a yard two kilometres from the Port of Tema and wants to deconsolidate import containers there before the goods are declared. The activity it plans — temporary storage of goods imported at a port of entry and not yet released, including goods not yet declared — is the second kind of area in section 46(1), so the company applies to the Commissioner-General for a licence to operate the yard as a customs-controlled area.
+**The situation.** Yaw exports shea butter. His goods are entered for export and placed in a terminal at Tema. The buyer then asks him to delay the shipment. Eighteen days later, the goods are still there, and Yaw asks whether there is a problem.
 
-Step 2. The perimeter. The licence is granted. From that moment the yard is legally a customs-controlled area under section 4: the Authority has control over the goods, persons and conveyances inside it, and the company's staff work inside a legal perimeter, not merely a fenced compound.
+**Step 1: Find out which rule applies.** The goods are in a customs-controlled area and have been entered for export. That is one of the three events in section 4.
 
-Step 3. The clock. A consignment of machinery is trucked in and its declaration stalls in a valuation query. The company's compliance clerk watches the dates: the goods were entered under a customs procedure, so section 4(3)'s fourteen-day clock is running. On day eleven the clerk writes to the Commissioner-General explaining the delay and attaching the query correspondence.
+**Step 2: Count the days.** The limit is fourteen days after the goods were entered for export. Eighteen have passed, so Yaw is four days over.
 
-Step 4. The exception. The explanation is accepted. The goods pass day fourteen without becoming liable to forfeiture, because section 4(3)'s exception exists precisely for a failure to move that is explained to the Commissioner-General's satisfaction.
+**Step 3: Work out what this means.** The goods are now liable to forfeiture. They have not been forfeited yet.
 
-What does this example demonstrate? The licence, the perimeter and the fourteen-day rule are one connected system: the licence put the goods in a controlled area, and the rule governs how long they may stay.
+**Step 4: Act quickly.** Yaw's agent writes to Customs to explain the delay. She attaches the buyer's emails and the new shipping date. She doesn't wait for Customs to raise the matter first.
 
-Key lesson: watch the clock the moment goods are entered, and communicate before it expires — the exception rewards the operator who explains.
+**Step 5: Remember the cost.** Under section 5, goods stored before shipment are kept at the exporter's own risk and expense, so rent may also be due.
+
+**What this shows.** Entering goods for export starts a clock. A change of plan by the buyer doesn't stop it. A prompt explanation with evidence gives Yaw the best chance of keeping his goods.
 
 === WORKED EXAMPLE ===
-HEADING: Approved places and sufferance wharves at a foreign port
+HEADING: Can we unload at our own jetty?
 BODY:
-Step 1. The scene. At a busy European seaport, two berths sit side by side: one is a designated terminal within the port's approved places; the other is a heritage quay occasionally used for occasional cargo when the main terminals are congested. The port's own legal instruments distinguish them exactly the way Ghana's definitions do.
+**The situation.** A mining company has a private jetty near its site. A ship is bringing heavy equipment from overseas, and the manager wants it unloaded there to save the cost of road transport. "It's our jetty," he says, "so we can use it."
 
-Step 2. The approved place. The designated berth corresponds to Ghana's approved place of unloading — a quay designated by public notice where imported and export goods may be unloaded or loaded. Cargo worked there moves under the ordinary provisions.
+**Step 1: Ask what kind of place it is.** The company owns the jetty, but ownership isn't the test. The agent checks whether the Minister has named it as a port or an approved place of unloading in the Gazette. It hasn't been.
 
-Step 3. The special permission. The heritage quay corresponds to the sufferance wharf concept: a place which is not an approved place, at which goods may be loaded or unloaded only when the customs authority allows it, under conditions it directs, either generally or for a particular case. No general permission, no cargo — the permission is the law, not the practice.
+**Step 2: Apply the general rule.** An arriving ship must come to a port, or to a place the Commissioner-General allows in special circumstances. The company can't decide this for itself.
 
-Step 4. The transferable lesson. Whatever the country, the learner now asks the same two questions of any berth, shed or yard: is it an approved place or a specially permitted place, and who designated it. The answers decide which provisions govern the cargo worked there.
+**Step 3: Look for a lawful option.** The Commissioner-General may allow goods to be unloaded at a place that isn't normally approved, under set conditions. The company can apply before the ship arrives and explain why the equipment is hard to move by road.
 
-What does this example demonstrate? The distinction between designated places and specially permitted places is the international grammar of port control, and Ghana's definitions express it precisely.
+**Step 4: Plan for a refusal.** The agent also prepares to use the Port of Takoradi, in case permission isn't given in time.
 
-Key lesson: before cargo works any place, establish the place's legal status — approved, sufferance, or licensed — because the status determines the rules.
+**What this shows.** Permission has to come first. Unloading at the jetty and explaining afterwards could put both the goods and the ship at risk.
 
 === IMPORTANT NOTE ===
-HEADING: The definition names the decider
+HEADING: Check who approves what
 BODY:
-When you cannot remember who designates a customs place, do not guess — read the definition. The section 151 definitions carry their designating authority inside their own text: the port, the approved place of unloading and the boarding station are designated by the Minister by notice in the Gazette and at least two daily newspapers; the transit-shed is designated by the Commissioner-General by notice in writing; the customs-controlled area is designated by the Commissioner-General. The publication requirement is itself information: a designation the public must see twice in newspapers is a political act, while a notice in writing to a named area is an administrative one. Reading definitions this way — as assignments of power to a named office — turns the Interpretation section from a glossary into a map of who may decide what.
+When someone tells you that a place is "approved", ask who approved it and for what purpose.
 
-=== IMPORTANT NOTE ===
-HEADING: Liability to forfeiture is not disposal
-BODY:
-Section 4(3) makes goods that overstay liable to forfeiture to the State unless the failure to move them is explained to the Commissioner-General's satisfaction. Liable is the operative word: the rule creates exposure to forfeiture, not an automatic loss of the goods. The machinery that follows — seizure, claims for seized goods, auction and the State warehouse — is a separate set of provisions with their own procedure, and Module 10 teaches it there. The practical discipline for an operator is therefore twofold: treat day fourteen as a hard deadline to act against, and treat an explanation as a legal remedy to be submitted with evidence, not a conversation to be had. Goods whose owner communicates before the deadline passes do not reach the forfeiture machinery at all.
+- The **Minister** names ports, approved places of loading and unloading, and boarding stations, by public notice.
+- The **Commissioner-General** designates customs-controlled areas and transit sheds, licenses private operators, and approves State warehouses.
+
+An approval covers only its own purpose. A shed licensed for temporary storage isn't automatically a bonded warehouse. A terminal licensed to handle containers isn't automatically allowed to hold goods under bond. Before you send a client's goods anywhere, ask to see the current licence.
 
 === MCQ 1 ===
 QUESTION:
-A port operator wants to publish a notice declaring a new quay "a port for the purposes of the Act". Which option best describes the lawful position under Act 891?
+A town wants its riverside landing place to become a customs port. Who can designate it?
 
 POINTS: 1
 OPTIONS:
-1. The operator may designate the port by notice in the Gazette, being the person in charge of the area.
-2. A port is designated by the Minister, by notice published in the Gazette and at least two daily newspapers of national circulation; a private operator cannot designate it.
-3. The Commissioner-General may designate the port in writing, as with transit sheds.
-4. No designation is needed, because any place where cargo is worked becomes a port automatically.
-CORRECT: 2
+1. The district assembly, by passing a local by-law.
+2. The Commissioner-General, by writing to the town.
+3. The Minister responsible for Finance, by public notice.
+4. The Ghana Ports and Harbours Authority, by private contract.
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines a port as a place, whether on the coast or elsewhere, designated by the Minister — the Minister responsible for Finance — by notice published in the Gazette and at least two daily newspapers of national circulation, subject to conditions or limitations specified in the notice. The definition places the power in one office and prescribes its publication.
+The correct answer is Answer 3. Act 891 defines a port as a place designated by the Minister responsible for Finance, by notice in the Gazette and at least two daily newspapers with national circulation.
 
-Answer 1 gives the operator a power the definition grants to the Minister; a person in charge of an area may apply for a licence under section 46, but that is a different mechanism with a different result. Answer 3 confuses the two designation tracks: the Commissioner-General's written notices designate transit sheds and customs-controlled areas, not ports, and the publication requirements differ accordingly. Answer 4 dissolves the distinction the definitions exist to draw.
-
-The takeaway: designation powers name their holder; the port is the Minister's, the shed and the controlled area are the Commissioner-General's, and neither can be assumed.
+Answer 1 is wrong because an assembly has no power to create a customs port. Answer 2 is wrong because the Commissioner-General designates customs-controlled areas, not ports. Answer 4 is wrong because the Ports Authority runs public ports but doesn't designate them under the Customs Act.
 
 === MCQ 2 ===
 QUESTION:
-Inside a customs-controlled area at Takoradi, which of the following activities is NOT within the activities section 5(1) permits?
+Goods were entered for export and then left in a customs-controlled area for twenty days without explanation. What is their position?
 
 POINTS: 1
 OPTIONS:
-1. The loading, unloading, inspection, assessment and clearing of imported or exported goods.
-2. The temporary storage of goods not yet released, including goods not yet declared and goods seized and liable to forfeiture.
-3. The unrestricted retail sale of the stored goods to walk-in members of the public inside the area.
-4. The embarkation, disembarkation or control of persons arriving in or departing from the country.
-CORRECT: 3
+1. They already belong to the State, with no way back.
+2. They are liable to forfeiture unless the delay is explained.
+3. They are safe, because goods for export have no time limit at all.
+4. They must be sold to the terminal operator at cost.
+CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 3. Section 5(1) of Act 891 permits four activities in a customs-controlled area: the loading, unloading, inspection, assessment and clearing of imported or exported goods; the temporary storage of goods imported at a port of entry and not yet released, including goods not yet declared and goods seized and liable to forfeiture; the embarkation, disembarkation or control of persons; and the storage and processing of imported goods under bond. A general retail sale to the public is none of these — goods inside a controlled area are under customs control from arrival to release, and they leave by clearance, not by shop counter.
+The correct answer is Answer 2. Section 4 of Act 891 makes goods liable to forfeiture when they stay more than fourteen days after being entered for export, unless the Commissioner-General accepts the explanation.
 
-Answers 1, 2 and 4 restate the provision's permitted activities in substance, including the point learners most often miss: storage expressly covers undeclared and seized goods, not merely goods awaiting collection.
-
-The takeaway: a customs-controlled area is a working perimeter for the clearance cycle, not a marketplace; every activity inside it must trace to section 5(1).
+Answer 1 is wrong because "liable to" means it can happen, not that it has. Answer 3 is wrong because goods entered for export are named in the rule. Answer 4 is wrong because the Act gives the operator no such right.
 
 === MCQ 3 ===
 QUESTION:
-Goods entered for export have sat in a licensed customs-controlled area for thirteen days, and the exporter now realises the vessel's deadline has slipped by three weeks. Which option best states the position under section 4(3)?
+Which activity is NOT on the list of what may happen in a customs-controlled area?
 
 POINTS: 1
 OPTIONS:
-1. The goods are forfeited automatically on day fourteen, and nothing the exporter does can change that.
-2. The fourteen-day rule does not apply, because it covers only goods entered under another customs procedure.
-3. On day fourteen the goods become liable to forfeiture to the State unless the failure to move them is explained to the satisfaction of the Commissioner-General — so the exporter should submit an explanation now, with evidence.
-4. The rule is suspended whenever the delay is caused by a shipping line's schedule change.
-CORRECT: 3
+1. Inspecting goods that have just been unloaded.
+2. Storing goods that have not yet been declared.
+3. Checking passengers who are leaving the country.
+4. Selling unreleased goods directly to the public.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. Section 4(3) of Act 891 provides that where goods remain in a customs-controlled area for more than fourteen days after being entered under another customs procedure, entered for export, or sold by public auction, they are liable to forfeiture to the State unless the failure to move the goods is explained to the satisfaction of the Commissioner-General. Goods entered for export are squarely the second trigger, so day fourteen brings liability unless an explanation is accepted.
+The correct answer is Answer 4. Section 5 of Act 891 lists handling, checking and clearing goods, temporary storage, the control of passengers, and storing or processing goods under bond. Selling to the public is not included.
 
-Answer 1 skips the exception that is written into the provision itself — liability is not automatic disposal, and an accepted explanation prevents forfeiture. Answer 2 misreads the triggers: entered for export is expressly one of them. Answer 4 invents a suspension that the section does not contain; the remedy the section provides is the explanation, and a commercial excuse may form part of it, but nothing suspends the rule.
+Answers 1, 2 and 3 are all covered by the list. Temporary storage includes goods that have not yet been declared.
 
-The takeaway: the fourteen-day rule rewards early communication — the exporter who explains before the deadline, with evidence, never meets the forfeiture machinery.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): abridged version. Read "Customs controls" and "Licensing". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 4, 5, 16, 46 and 47. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
 
-=== FACTS & SOURCES ===
-- Port, approved place of unloading/loading, boarding station defined with designation by the Minister via Gazette and two national newspapers; transit-shed and customs-controlled area designated by the Commissioner-General; sufferance wharf and approved defined — ACT, s.151.
-- Customs-controlled area designation and directive powers; expenses on goods under the section as prescribed in Regulations — ACT, s.4(1)-(2).
-- Fourteen-day forfeiture rule with its three triggers and the explanation exception — ACT, s.4(3).
-- Permitted activities in a customs-controlled area; goods stored prior to shipment at the risk and expense of the exporter — ACT, s.5(1)(a)-(d), s.5(2).
-- Licence for a private area to operate as a customs-controlled area (three area kinds) — ACT, s.46(1)(a)-(c).
-- Private bonded warehouse licensing conditions (licence, bond, prescribed fees), licence form, revocation — ACT, s.47(1)-(3); private bonded warehouse and warehouse keeper defined — ACT, s.151.
-- Ghana's seaports handle over 80 percent of the country's international trade; the Port of Tema and the Port of Takoradi as gateways — CPC-PORT deck, seaports slides (supporting context for the worked example).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Sections 4, 5, 16, 46 and 47, and the definitions of port, approved place, boarding station, sufferance wharf, customs-controlled area, transit shed and State warehouse (section 151): Act 891.
+- Approved ports and approved routes for transit goods: 2026 transit slides (private).
+- Aflao, Elubo and Paga as land crossings: general knowledge, not in the sources. Please confirm.
+- All people, companies and consignments are fictional.
