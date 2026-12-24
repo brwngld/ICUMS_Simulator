@@ -1,166 +1,213 @@
-=== KEY CONCEPT ===
-HEADING: What an MDA is, and why customs does not clear alone
-BODY:
-The trade's abbreviation "MDA" — ministries, departments and agencies — names the bodies whose approvals sit beside customs at the border. The term is trade vocabulary, not Act 891 language: the Act defines prohibited and restricted goods, and the machinery that governs them, without using the abbreviation. But the reality the abbreviation names is statutory: certain goods may cross the border only as the controlling law allows, and the allowance is granted by an agency under its own statute.
+# Lesson 6.1: Regulatory coordination and electronic permit applications
 
-Why customs alone cannot release such goods: the restriction's condition is not customs's to satisfy. A food product's safety registration is the health authority's to grant; a standards requirement is the standards authority's to certify. Customs's control (section 3) and release (section 6(1)) operate on the whole clearance — and the release condition "the required documents have been acquired" includes the agency's evidence. Customs verifies that the allowance exists; it does not create the allowance.
+=== SUMMARY ===
+Customs isn't the only office that protects Ghana's borders. This lesson explains why other agencies are involved in clearing goods, how prohibited goods differ from restricted goods, and how to apply for an electronic permit at the right time.
 
-The learner's picture: the border is a shared checkpoint. Customs holds the declaration, the classification, the value and the revenue; the agencies hold their statutes' controls; and the release waits for both threads to close.
-
-=== KEY CONCEPT ===
-HEADING: Prohibited and restricted: whether a permit is even possible
-BODY:
-Section 151's two definitions decide, before any application is made, whether an agency permit can help.
-
-"Prohibited goods" are goods whose importation or exportation is prohibited by law. For these, no permit applies: the prohibition is absolute, and the goods cannot be lawfully imported at all. The professional's check is the law's list — the Schedules and the provisions — not the trader's hope.
-
-"Restricted goods" are goods whose importation or exportation is restricted by law. For these, the restriction's condition is the route: the goods move only as the law allows, and the allowance is evidenced — by the controlling agency's permit, certificate or registration. The permit does not make the goods un-restricted; it evidences that the restriction's condition is satisfied for this consignment.
-
-Section 37 provides the customs-side control frame, and section 99 prohibits the imports the law forbids. The learner's discrimination: prohibited means no lawful entry; restricted means lawful entry against a satisfied condition, evidenced. Every agency control this module teaches operates in the restricted space — which is why the distinction is the module's first block.
+=== OBJECTIVES ===
+- Explain what an MDA is and why it matters in clearance.
+- Tell the difference between prohibited and restricted goods.
+- Match common goods to the agency that is likely to control them.
+- List the information needed for a permit application.
+- Explain why a permit should be ready before shipment.
 
 === KEY CONCEPT ===
-HEADING: The agencies a typical import may touch
+HEADING: Why Customs needs partners
 BODY:
-The training decks name two agencies concretely, and this lesson names those two and keeps the rest generic.
+A customs officer can count cartons, read an invoice and work out duty. But can the same officer say whether a tablet contains the right medicine, or whether an electric cable will catch fire?
 
-The Ghana Standards Authority (GSA): the national standards body, whose import requirements and inspection the standards decks present — conformity assessment, destination inspection, certification, and the labelling rules. The Food and Drugs Authority (FDA): the health regulator, whose mandate the FDA deck presents through its Centre for Import and Export Control — registration of regulated products before import, permits, and the detention of non-conforming goods.
+Those questions need specialists. The government has given them to different **ministries, departments and agencies**, usually called **MDAs**. Each one works under its own law and protects something particular:
 
-Beyond the two decks, a typical import may touch other regulators depending on the goods — and the lesson's discipline is to describe them generically: "the sector regulator for the goods". The institutions fact sheet (ghana-customs-institutions.md, planned) will carry the named detail — which body controls which goods, and the licensing routes — with citations, when written.
+- the **Food and Drugs Authority (FDA)** protects people from unsafe food, medicine and cosmetics;
+- the **Ghana Standards Authority (GSA)** checks that goods meet required standards;
+- the **Environmental Protection Authority (EPA)** deals with chemicals and other goods that can harm the environment.
 
-The learner's working map until then: standards goods ask GSA; food, drugs, cosmetics, medical devices and household chemicals ask FDA; everything else asks its own controlling statute's body — and the declaration's file proves whichever allowance the goods needed.
+Think of building a house. The plumber, the electrician and the mason each check their own work. The house isn't ready because one of them is satisfied.
+
+Clearance is similar. Customs brings the process together, but it can't replace the FDA's decision on medicine. The FDA can't decide the customs value either.
 
 === KEY CONCEPT ===
-HEADING: The electronic permit's place in a declaration
+HEADING: Prohibited or restricted?
 BODY:
-The FDA deck shows the modern permit's shape in its own words: importers shall secure an electronic permit (eMDA) in the Integrated Customs Management System (ICUMS) for all import consignments prior to import, with the relevant documents and information uploaded — the product's full name including the brand name, the FDA product registration number in full, the manufacturer's name and address and details, the unit of quantity, and the appropriate HS code for the product.
+These two words sound alike, but they lead to very different advice.
 
-The lesson reads the deck's shape as the documentary rule: the permit is an electronic record — section 151 defines an electronic record as a record created, generated, sent, communicated, received, or stored by electronic means — and it enters the declaration's supporting file as the evidence of the allowance. The officer's check reads it: the goods' description and classification indicate the restriction; the declaration claims compliance; the permit evidences it.
+| | Prohibited goods | Restricted goods |
+|---|---|---|
+| Meaning | The law doesn't allow them in | They may enter if conditions are met |
+| Can a permit help? | No | Yes |
+| Example | Used mattresses | Medicine |
 
-What the permit is not: a waiver of the clearance. The goods are still declared, examined or exempted, and released under section 6(1)'s conditions — the permit satisfies one of the stated conditions, and the rest of the machinery runs as it runs for any goods.
+Act 891 defines both, but it doesn't contain one complete list. The bans and conditions are found in **many different laws**. For example, one regulation bans certain second-hand goods, and the Public Health Act controls food and medicine.
+
+So a client's question, "Can I import this?", has three possible answers:
+
+1. **Yes, freely**, if no special rule applies.
+2. **Yes, with conditions**, such as registration or a permit.
+3. **No**, because the goods are prohibited.
+
+Find the answer **before the client pays the supplier**. If the answer is "no", there is nothing an agent can do at the port. The goods may be seized, and the client may face a penalty as well.
 
 === KEY CONCEPT ===
-HEADING: One clearance, several statutes
+HEADING: Which agency controls the goods?
 BODY:
-A single consignment can sit at the intersection of several statutes, and the learner must see the intersection without confusing it.
+Ask what the goods **are** and what they are **for**. This table gives a starting point:
 
-The customs statute (Act 891) governs the declaration, the classification, the value, the duty and the release. The health statute (Act 851, Parts 6 to 8) governs the FDA's regulated products — their registration, their warehouses, their detention when non-conforming. The standards legislation — the deck's history running from NRCD 173 through the Ghana Standards Authority Act, 2022 (Act 1078) — governs the standards requirements. Each statute's control applies to the same goods at the same border, and the clearance cannot close until each thread's condition is satisfied.
+| Goods | Agency to ask first |
+|---|---|
+| Food, drinks, medicine, cosmetics, medical devices | FDA |
+| Household chemicals such as cleaning products | FDA |
+| Electrical goods, building materials, vehicle parts | GSA |
+| Weighing and measuring instruments | GSA |
+| Industrial chemicals and pesticides | EPA |
+| Plants, seeds and fresh produce | Plant protection service |
+| Live animals and meat | Veterinary service |
 
-The practical consequence is the multi-file clearance: the customs file (the declaration and its supporting documents), and beside it the agency files (the registration, the permit, the certificate of conformity). The declaration references the agency evidence; the agencies' evidence never replaces the customs machinery.
+This is a guide, not the law. One product can need **two** agencies. An agency's list can also change.
 
-The learner's discipline: name each thread's statute, each thread's condition, and each thread's evidence — and hold the threads separate in the file, because the escalation and the remedies differ by thread.
+The **HS code** helps. The customs system uses it to show which agencies may be interested in the goods. This is one more reason to choose the code carefully. A wrong code can send you to the wrong agency, or hide the fact that you need a permit at all.
+
+When you aren't sure, describe the product to the agency and ask. An email with a photograph and a data sheet costs nothing. A container waiting at the port does.
 
 === KEY CONCEPT ===
-HEADING: Naming actors: the sourcing discipline
+HEADING: The electronic permit
 BODY:
-This lesson names two agencies on the decks' authority — the Ghana Standards Authority and the Food and Drugs Authority — and it names nothing beyond them, for the reason the spec makes a rule: institutional facts come only from an anchor, a fact sheet, or a verified authoritative source (spec C4.5).
+Permits used to be paper certificates that someone carried from one office to another. Now the importer applies through the customs system. The agency checks the request and records its decision there. This electronic permit is often called an **eMDA**.
 
-The decks give the two agencies their mandates, their centres and departments, and their requirements; the institutions fact sheet (ghana-customs-institutions.md, planned) will give the wider map — which body controls which goods across the full agency list, the licensing routes, and the DO-NOT-CLAIM list the plan promises. Until it is written, every other regulator is described generically: "the sector regulator for the goods".
+An application must describe the goods exactly. The FDA, for example, asks for:
 
-The discipline also governs the named system the FDA deck uses: the deck names ICUMS and the eMDA, and the lesson quotes the deck's own description — the permit secured in ICUMS prior to import, with the documents uploaded. The quote carries its source; anything beyond the deck's description waits for the systems fact sheet. Named with a source, or generic without one: there is no third option.
+- the full name of the product, including the **brand name**;
+- the product's **registration number**, in full;
+- the name, address and details of the manufacturer;
+- the unit of quantity, such as millilitres, litres or kilograms;
+- the correct HS code.
+
+"Skin cream" isn't enough. Which brand? Which size? Who made it? An agency can approve only what it can identify.
+
+After you apply, the agency may **approve** the request, **reject** it or **ask for more information**. A question isn't a refusal. Answer it fully, and the application can continue.
+
+There may be a fee, and an unpaid application may simply wait. Check the payment before you complain about the delay.
+
+=== KEY CONCEPT ===
+HEADING: Timing is everything
+BODY:
+Two importers need the same permit. It takes the agency eight working days to decide.
+
+The first applies when the goods are ordered. By the time the ship arrives, the permit is ready.
+
+The second applies on the day when the container is unloaded. For eight working days, his goods sit at the terminal while charges grow. He says, "The agency delayed my goods." In truth, he started late.
+
+A sensible order of work looks like this:
+
+1. Identify the goods and choose the HS code.
+2. Find out which agencies control them.
+3. Complete any **registration** that must come first.
+4. Apply for the permit, with full documents.
+5. Ship the goods.
+6. File the declaration and refer to the approved permit.
+
+Step 3 surprises many people. Some products must be registered, or the importer must be registered, **before** a permit can even be requested. Registration can take much longer than the permit itself.
+
+So the best question to ask a new client isn't "When does the ship arrive?" It is "Have you ordered yet?"
 
 === WORKED EXAMPLE ===
-HEADING: A cosmetics consignment touches two agencies
+HEADING: One shop, three answers
 BODY:
-Step 1. The goods. An importer brings in a consignment of skincare creams and lotions — products that sit in two agencies' orbits at once: they are cosmetics (FDA's registration regime) and they carry labelling requirements (the standards rules).
+**The situation.** Akosua is opening a shop in Ho. She gives her agent, Selorm, a list of goods to import: hair shampoo, electric kettles, used mattresses and plastic buckets.
 
-Step 2. The health thread. The FDA deck's rule: regulated products must be registered before importation, under section 118(1) of Act 851 — a person shall not import a cosmetic unless the article has been registered by the Authority. The importer's products hold FDA registration numbers, obtained before shipment.
+**Step 1: Don't treat the list as one thing.** Selorm looks at each product separately.
 
-Step 3. The standards thread. The consignment's labels must satisfy the labelling rules the standards deck presents: product name, instructions for use, the manufacturer's name and address, country of origin, date of manufacture, batch or lot number. The importer checks the labels against the rules before shipping.
+**Step 2: Shampoo.** It is a cosmetic, so it is controlled by the FDA. It must be registered, and a permit is needed.
 
-Step 4. The declaration. The agent lodges the declaration with the file: the commercial invoice, the transport document, the packing list, the FDA registration evidence for each product. The officer reads the description, sees the restricted category, and verifies the allowance's evidence in the file.
+**Step 3: Electric kettles.** They are electrical goods, so he checks the GSA's requirements for standards, labels and certificates.
 
-Step 5. The release. The conditions of section 6(1) assemble: the goods examined or exempted, no offence, documents acquired — including the registration evidence — and the stated conditions met. The goods are released into the market their registrations already qualified them for.
+**Step 4: Used mattresses.** These are prohibited. No permit can solve the problem. He tells her to remove them from the order.
 
-What does this example demonstrate? One consignment, two agency threads, one customs clearance — and the file carries each thread's evidence where the officer reads it.
+**Step 5: Plastic buckets.** He checks the HS code and the GSA's requirements for plastic products, and writes down what he finds.
 
-Key lesson: the registration happens before the shipping; the evidence travels in the file; and the release waits for every thread.
+**Step 6: Give clear advice.** Akosua receives one page with four lines: the product, the answer, the agency and what to do next.
+
+**What this shows.** If Selorm had said, "No problem, bring them," she would have lost the money for the mattresses. If he had said, "It's too difficult," she would have lost a good business. The right answer was different for each line.
 
 === WORKED EXAMPLE ===
-HEADING: The same intersection at a foreign border
+HEADING: The vague application
 BODY:
-Step 1. The scene. At a European border, a consignment of electrical appliances arrives. The customs declaration lodges the goods; the market's product-safety regime requires conformity evidence; the energy-labelling regime requires labels.
+**The situation.** Kojo applies for a permit to import a skin cream. Under "product", he writes "Cream, 200 cartons". Two days later, the agency returns the application with questions.
 
-Step 2. The threads. The customs thread assesses the duty; the safety thread requires the conformity certificate the market's regime names; the labelling thread checks the labels against its rules. Three threads, one consignment — the same intersection Ghana's cosmetics consignment sat at, in different statutes.
+**Step 1: Read the question carefully.** The agency wants the brand name, the registration number, the size of each unit and the manufacturer's address.
 
-Step 3. The mechanics. The importer's file carries the conformity documentation with the customs declaration; the officer verifies the evidence against the goods; the release follows when the threads close.
+**Step 2: Don't take it personally.** Kojo's first thought is that somebody wants to delay him. But his description could fit hundreds of products.
 
-Step 4. The transfer. The learner who understood Ghana's intersection — customs's machinery plus the agencies' evidenced allowances — reads the foreign intersection without new concepts: the statutes differ, the threads do not. The certificate of conformity abroad plays the registration's role at home; the customs declaration plays the same statutory role in both; and the release assembles the threads' closures in both jurisdictions.
+**Step 3: Find the facts at the source.** He takes the details from the product label and the supplier's invoice, not from memory.
 
-Step 5. The failure mode transferred. Had the appliance arrived without its conformity certificate, the foreign border's hold would be the same hold Ghana's border applies to unlabelled cosmetics: an unmet condition on a named thread, with the release waiting. The diagnosis — which thread, which owner, which remedy — transfers with the learner.
+**Step 4: Answer everything at once.** He writes "Silkmoor Skin Cream, 250 ml, 24 bottles per carton", adds the registration number in full and attaches a clear picture of the label.
 
-What does this example demonstrate? Multi-agency borders are the international norm: the customs clearance is one thread among the threads the goods' own statutes demand, and the thread-diagnosis skill is what travels.
+**Step 5: Save the pattern.** He makes a short form for the office with every detail that this agency asks for.
 
-Key lesson: the goods' product categories summon their regulators; the clearance completes when every summoned thread closes.
+**What this shows.** The second application took ten minutes longer to prepare and saved several days. An agency officer who has never seen your goods has only your words. Make them clear enough to picture the product.
 
 === IMPORTANT NOTE ===
-HEADING: "MDA" is trade vocabulary; the statutes are the law
+HEADING: Don't promise what another office decides
 BODY:
-The abbreviation MDA — ministries, departments and agencies — is how the trade speaks about the controlling bodies, and the training decks use it. Act 891 does not: the Act speaks of prohibited and restricted goods, of the conditions their movement carries, and of the documents the entry requires. The learner should be fluent in both vocabularies and precise about which one a document uses. A client who says "MDA requirements" is pointing at a real legal state — the restriction's condition and its evidence — but the advice that follows must land on the provisions: the definition of restricted goods, the controlling statute's condition, and the release condition the evidence satisfies. Trade vocabulary opens the conversation; the provisions carry the advice.
+You may prepare a perfect application, but the decision belongs to the agency. Never tell a client, "The permit will be ready on Thursday." Say, "I applied on Monday, and I will check on Thursday."
 
-=== IMPORTANT NOTE ===
-HEADING: One product, several agencies
-BODY:
-A single product can touch more than one agency, and the file must carry each thread's evidence. The decks' own boundary question makes the point: the standards training asks its audience what the difference in work is between the Ghana Standards Authority and the Food and Drugs Authority — because the two mandates meet on the same shelves. A cosmetic is FDA's registration regime; its label is the standards rules' territory. An electrical appliance is GSA's conformity regime; its plug and wiring may be another rule's. The learner's discipline is per-product: for each product in the consignment, name every statute whose condition touches it, and carry every condition's evidence. One product, several agencies — and the clearance completes when the last thread closes, not the first.
+Never offer or accept money to make a decision come faster. Pay only official fees, through official channels, and keep the receipt. Lesson 14.3 returns to this subject.
 
 === MCQ 1 ===
 QUESTION:
-A trader's consignment of skin-lightening creams is on a list of goods whose importation is prohibited outright. The trader obtains a certificate from a private laboratory stating the creams are safe. Which option best states the position?
+A client wants to import goods that are prohibited by law. What should the agent say?
 
 POINTS: 1
 OPTIONS:
-1. The certificate cures the prohibition, because the goods are now evidenced as safe.
-2. The certificate is irrelevant: the goods are prohibited goods within section 151's definition — importation is prohibited by law — and no private certificate creates an allowance; the professional's check is the law's list, not a trader's hope.
-3. The certificate works if it is issued abroad.
-4. The certificate works if the trader declares the goods as cosmetics rather than skin-lightening creams.
+1. That a permit can be arranged after the goods arrive.
+2. That no permit can make the import lawful.
+3. That the goods may enter if a higher duty is paid.
+4. That a different description would solve the problem.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines prohibited goods as goods whose importation or exportation is prohibited by law — an absolute state, with no permit machinery behind it. The distinction the lesson teaches is between prohibited (no lawful entry; the professional's check is the law's list) and restricted (lawful entry against a satisfied condition, evidenced by the controlling agency's allowance). A private laboratory's safety certificate is an evidence of quality, not an allowance the prohibition's law recognises.
+The correct answer is Answer 2. Prohibited goods aren't allowed in. A permit helps only with restricted goods.
 
-Answer 1 mistakes quality evidence for a statutory allowance — the prohibition is not a safety condition; it is an exclusion. Answer 3 invents a geographic cure; the prohibition follows the importation, wherever the certificate was issued. Answer 4 is the serious aggravation: describing the goods to evade the prohibition is a false statement, not a cure.
-
-The takeaway: prohibited and restricted are different legal states — the first has no permit route, and the second's route is the controlling agency's allowance, evidenced. Knowing which state the goods are in is the first professional check.
+Answer 1 confuses prohibited goods with restricted goods. Answer 3 is wrong because duty doesn't remove a prohibition. Answer 4 suggests a false declaration.
 
 === MCQ 2 ===
 QUESTION:
-The FDA deck instructs importers to secure an electronic permit (eMDA) in ICUMS before importation, listing the product details to upload. Which option best states what the permit does in the declaration's file?
+When is the best time to find out whether goods need a permit?
 
 POINTS: 1
 OPTIONS:
-1. The permit replaces the declaration for FDA-regulated goods.
-2. The permit exempts the goods from examination.
-3. The permit is the electronic record evidencing the FDA allowance — it enters the declaration's supporting file, and the officer's check reads it against the goods' description and classification as the evidence that the restriction's condition is satisfied.
-4. The permit transfers the goods into free circulation at the port of departure.
+1. After the duty has been assessed by Customs.
+2. On the day when the container is unloaded.
+3. Before the client orders and pays for the goods.
+4. After the truck has left the terminal gate.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. The deck's instruction is the anchor for the permit's shape: importers secure an electronic permit (eMDA) in ICUMS prior to import, uploading the product's full name including the brand name, the FDA product registration number in full, the manufacturer's details, the unit of quantity, and the appropriate HS code. The lesson reads that shape through section 151's electronic-record definition — a record created, generated, sent, communicated, received, or stored by electronic means — and places it as the evidence of the allowance: the officer's check reads the restriction indicated by the goods, the compliance claimed by the declaration, and the permit evidencing the allowance.
+The correct answer is Answer 3. At that point, the client can still change the order, register the product or apply for the permit without paying port charges.
 
-Answer 1 makes the permit a declaration substitute; the permit evidences one condition, it does not state the goods' full particulars. Answer 2 turns the allowance into an examination waiver — the goods are still examined or exempted under the risk-based control. Answer 4 invents a transfer that no provision carries.
-
-The takeaway: the permit is the allowance's electronic evidence in the file — the clearance still runs its whole machinery, and the officer reads the evidence where the check happens.
+Answers 1 and 2 are late and may cause storage costs. Answer 4 is wrong because restricted goods shouldn't leave without the required approval.
 
 === MCQ 3 ===
 QUESTION:
-A consignment of food products needs the health regulator's registration, and its labels must meet the standards rules. The importer has the registration but the labels are non-compliant. Which option best states what the file and the clearance need?
+Why can't Customs decide alone whether an imported medicine is safe?
 
 POINTS: 1
 OPTIONS:
-1. Only the registration matters; labelling is a retail concern that customs never checks.
-2. Both threads must close: the registration evidences the health regulator's allowance, and the labelling condition is the standards thread's — the file carries both evidences, and the clearance completes when the last thread closes, not the first.
-3. The registration cures the labelling, because registration covers all product requirements.
-4. The labelling can be fixed after the goods are released into the market.
-CORRECT: 2
+1. Because that decision belongs to a specialist agency.
+2. Because Customs has no officers at the seaports.
+3. Because medicines never go through a declaration.
+4. Because the importer makes that decision himself.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's one-product-several-agencies discipline carries the answer: for each product, name every statute whose condition touches it, and carry every condition's evidence. The health thread's evidence is the registration — the FDA deck's rule that regulated products must be registered before importation under Act 851's provisions. The standards thread's evidence is the labelling compliance — the labelling rules the standards deck presents with their required fields. The clearance's release under section 6(1) requires the stated conditions met; a non-compliant label is an unmet condition, whichever thread owns it.
+The correct answer is Answer 1. The Food and Drugs Authority has the legal duty and the specialists to judge medicines.
 
-Answer 1 drops the standards thread — the deck's labelling rules are border-relevant requirements, not retail afterthoughts. Answer 3 invents a cure-by-registration; the registration evidences one statute's condition, not another's. Answer 4 defers a condition past release — the release's stated conditions must be met before release, which is why the labels are checked at the border.
+Answer 2 is untrue. Answer 3 is wrong because medicines are declared like other goods. Answer 4 is wrong because an importer can't approve his own restricted goods.
 
-The takeaway: one product, several agencies, several conditions — and the file that carries every condition's evidence is the file whose clearance completes.
+=== RESOURCES FOR STUDENTS ===
+- Food and Drugs Authority, Ghana. https://fdaghana.gov.gh/
+- Ghana Standards Authority. https://gsa.gov.gh/
+- Environmental Protection Authority, Ghana. https://epa.gov.gh/
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Section 151, for "prohibited goods" and "restricted goods". https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
 
-=== FACTS & SOURCES ===
-- Prohibited goods and restricted goods defined — ACT, s.151; prohibited and restricted goods control — ACT, s.37; prohibited imports — ACT, s.99.
-- Electronic record defined — ACT, s.151.
-- The FDA deck's eMDA instruction (electronic permit in ICUMS prior to import; product name including brand name, FDA registration number in full, manufacturer details, unit of quantity, HS code) — CPC-FDA deck, applying-for-import-permit slides, quoted.
-- The FDA deck's legal basis (Act 851 Parts 6-8; ss.97(1) and 118(1)) — CPC-FDA deck, mandate slides, quoted (Module 6.3 develops).
-- The GSA deck's mandate and requirements — CPC-GSA deck, outline slides (Module 6.2 develops).
-- Release conditions — ACT, s.6(1); risk-based control — ACT, s.3.
-- Institutional facts beyond the two decks' names wait for the ghana-customs-institutions fact sheet (planned) — spec C4.5 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Prohibited and restricted goods: definitions in section 151 of Act 891. Section 37 covers only goods carried along the coast, and section 99 covers only folded woven goods, so neither is used here as a general rule. Importing prohibited or restricted goods against the rules is an offence under section 121(2).
+- Electronic permit and the details that the FDA asks for: FDA slides, September 2026.
+- FDA goods: Public Health Act, 2012 (Act 851), sections 97 and 118. GSA goods: GSA slides, 2026, and GSA notes, 2022. Used mattresses: L.I. 1586, as listed in the GSA slides.
+- The EPA, plant protection and veterinary lines in the table are general knowledge, not from the slides. Please check them.
+- The eight working days in the example are invented. All people, brands and consignments are fictional.

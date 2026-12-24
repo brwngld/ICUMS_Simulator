@@ -1,165 +1,218 @@
-=== KEY CONCEPT ===
-HEADING: The hold map: three stalls, three provisions
-BODY:
-A multi-agency clearance stalls in recognisable ways, and each stall names its provision.
+# Lesson 6.4: Managing multi-agency approvals, holds and discrepancies
 
-The permit outstanding: a restricted good whose agency allowance is not yet issued — the declaration's stated condition unmet, and section 6(1)'s release waiting. The inspection pending: the agency's examination of the goods — the standards sampling, the health regulator's conformity check — with the goods held until the inspection closes. The documents discrepant: the file's inconsistency — section 51's missing-or-incomplete-documents territory, or the attachments disagreeing with each other.
+=== SUMMARY ===
+Goods sometimes stop because an office is waiting for something. This lesson gives a calm method for finding out who has stopped the goods, why, and what will move them, especially when more than one agency is involved.
 
-Each stall is a legal state with a legal owner: the permit belongs to the agency's thread; the inspection belongs to the agency's machinery; the discrepancy belongs to the declarant's file. The learner's diagnostic is the map: name the stall, name the owner, name the provision — and the remedy follows the ownership.
-
-What the map prevents is the wasted remedy: a client chasing customs for an agency's permit, or re-lodging documents that the agency's inspection, not the file, is holding. Three stalls, three owners, three remedies.
-
-=== KEY CONCEPT ===
-HEADING: The customs-side rules for a stuck clearance
-BODY:
-While the agency threads run, the customs machinery has its own rules about the stuck clearance, and the learner must hold them.
-
-The release conditions still govern: section 6(1) releases when examination or exemption has happened, no offence is found, the required documents are acquired, and the stated conditions are met — an open agency thread is an unmet stated condition, and the release waits.
-
-The documents still matter: section 51's missing-or-incomplete-documents provision is the entry's failure mode, and a file that is incomplete for the agency thread is incomplete for the entry.
-
-The uncleared-goods clock still runs: section 52's machinery and the uncustomed-goods state await goods that never clear — and the State warehouse deposit of section 53 is the destination the stall can reach if it lasts. The fourteen-day rule of section 4(3) runs for entered goods in the controlled area.
-
-The learner's discipline: the agency thread does not pause the customs clock. The stall is real, and the statutory clocks run with it — which is why the escalation discipline exists.
+=== OBJECTIVES ===
+- Explain what a hold is and name the common causes.
+- Work on several approvals at the same time.
+- Write a useful answer to an agency's query.
+- Deal with a difference between documents and goods.
+- Protect the client from avoidable costs during a delay.
 
 === KEY CONCEPT ===
-HEADING: The discrepancy lifecycle
+HEADING: What a hold means
 BODY:
-A discrepancy — the file disagreeing with the goods, the documents, or itself — has a lifecycle, and the professional works it in order.
+A **hold** means that the goods can't move to the next step until something is settled. It isn't always bad news, and it doesn't always mean that someone has done wrong.
 
-Found: the discrepancy is identified — by the officer's check, the wired validation, or the agent's own review. Evidenced: the true facts are established from the source documents — the invoice, the transport document, the packing list, the agency's papers — because the correction must follow the truth, not the convenience. Corrected: the document that errs is corrected, or the goods' true state is declared. Re-submitted: the corrected file re-enters the process, and the clearance resumes.
+Most holds come from one of four causes:
 
-The lifecycle's discipline is the Module 2 discipline at the multi-agency scale: find the truth before touching the paper; correct the document that errs, never the paper that matches the wish; and re-submit a file whose every particular is verified again. An uncorrected discrepancy does not age out — it becomes the detention, the query, or the offence machinery's finding.
+| Cause | Example | What usually moves it |
+|---|---|---|
+| Something is **missing** | A permit hasn't been approved | Provide or obtain it |
+| Something **doesn't agree** | The invoice says 80 and the permit says 60 | Find the truth and correct the record |
+| Something must be **checked** | The GSA is waiting for test results | Time, and cooperation |
+| Something is **not allowed** | Goods are prohibited | Often nothing |
 
-The learner's practice: every discrepancy gets a file note — what was found, what the truth was, what was corrected — because the correction's trail is the audit's reading.
+Each cause needs a different action. Sending more documents won't make a laboratory work faster. Waiting won't produce a permit that nobody has requested.
+
+So don't begin with "How do I remove this hold?" Begin with, "**Which of the four is it?**"
+
+A doctor works in the same way. She doesn't give medicine for "feeling bad". She first finds out what is wrong.
 
 === KEY CONCEPT ===
-HEADING: The escalation discipline: whose thread, whose remedy
+HEADING: Several approvals at once
 BODY:
-The multi-agency clearance's escalation discipline is the Module 3 diagnostic applied to agency threads: name the thread, name the owner, name the remedy.
+Some consignments need more than one agency. A container may hold food and electric cookers. The food goes to the FDA, and the cookers go to the GSA.
 
-The permit thread belongs to the agency: the allowance is the agency's to grant, and the escalation is to the agency's process — with the client's file carrying the application's evidence. The inspection thread belongs to the agency's machinery: the sampling and the conformity check are the agency's, and the escalation is the agency's follow-up. The documents thread belongs to the declarant: the file's discrepancies are the agent's to correct, and the escalation is the agent's own work. The customs thread — classification, value, duty — belongs to the clearance's provisions.
+A common mistake is to finish with one agency before starting with the next. If each takes six days, that makes twelve. When both start on the same day, the whole job may take only six.
 
-What the discipline prevents: the wrong-counterparty chase. A client pressing customs for an agency's permit is a client whose frustration has found the wrong door; an agent re-lodging unchanged documents against an agency hold is a file that will fail again. The learner's value is the correct first door, and the file that supports it.
+Make a simple table for each file:
+
+| Approval | Office | Applied | Status | Next action | Who |
+|---|---|---|---|---|---|
+| Food permit | FDA | 3 May | Approved | None | – |
+| Cooker certificate | GSA | 3 May | Query | Send test report | Agent |
+
+It takes five minutes, and it shows immediately what is blocking the shipment.
+
+Remember that goods are released only when **all** the required approvals are in place. Two approvals out of three don't release two-thirds of the container.
+
+For inspections, ask whether they can be done together. Regulation 90 of L.I. 2248 tells Customs to coordinate so that, where possible, other agencies check the goods at the same time and place.
 
 === KEY CONCEPT ===
-HEADING: When holds persist: the uncustomed-goods consequence
+HEADING: Answering a query well
 BODY:
-Holds that persist long enough meet the customs machinery's own consequence, and the learner must be able to name it.
+A **query** is a question from an officer. A good answer closes it. A poor answer creates a second one.
 
-The goods that never clear enter the state section 151 defines: uncustomed goods — goods liable to duty on which the full duties due have not been paid, and goods, whether liable to duty or not, dealt with contrary to the customs provisions. Section 52's machinery addresses the uncleared, and section 53's State warehouse deposit receives the uncustomed, un-entered, un-examined, abandoned, detained and seized goods — the detained category being exactly what a held agency inspection can produce.
+Use four steps:
 
-The consequence's lesson for the escalation discipline: the agency thread's delay does not stop the customs clock, and the detained goods' destination is defined. The professional's file keeps the statutory dates alongside the agency dates — the fourteen-day rule of section 4(3), the uncleared-goods machinery, the storage clock — because the client's advice must name which clock is closest to biting.
+1. **Read all of it.** Many queries contain two questions, and people answer only the first.
+2. **Find the evidence.** Which document supports the answer?
+3. **Answer directly.** Put the reply first and the explanation after it.
+4. **Attach only what proves it.** Point to the page.
 
-What follows the deposit is Module 10's machinery. What this lesson requires is the naming: the persisting hold has a destination, and the destination is defined.
+Compare these two replies to the question, "Please explain the difference in weight."
+
+> "All documents are correct. Kindly release our goods, as the client is suffering."
+
+> "The packing list shows the net weight, 4,200 kg. The bill of lading shows the gross weight, 4,650 kg. The difference of 450 kg is the packaging. See page 2 of the packing list."
+
+The first asks for a favour. The second answers the question.
+
+If you don't know the answer, say that you are finding out and when you will reply. Don't guess. An incorrect answer to an officer can become a more serious problem than the original question.
 
 === KEY CONCEPT ===
-HEADING: Working both threads without confusing them
+HEADING: When goods and documents differ
 BODY:
-The multi-agency clearance's professional skill is parallel work with separate files: the customs thread's provisions and deadlines in one ledger, the agency threads' conditions and processes in the others — and no cross-wiring between them.
+A **discrepancy** is a difference between two records, or between a record and the real goods. It may be a typing error, a mistake in packing or an attempt to deceive. At first, you may not know which.
 
-The cross-wiring errors the lesson teaches against: telling the client the agency's permit will "come through customs" (the permit's owner is the agency); re-lodging the customs declaration to fix an agency's labelling query (the discrepancy's owner is the labelling thread); waiting on customs for a sampling result (the inspection's owner is the agency's machinery). Each error costs days, because the remedy was delivered to the wrong door.
+Follow the same path every time:
 
-The correct practice: one file per thread, one dated ledger per thread, and a cover note that maps the threads — the customs state (which section 6(1) condition is unmet), each agency state (which condition, which process), and the next action per thread. The learner's deliverable is not urgency; it is orientation — the client's anxiety is best answered by knowing which door knocks next.
+1. **Record it.** Write exactly what differs, with numbers.
+2. **Find the source.** Who made the record that is wrong?
+3. **Collect proof.** Ask that person to confirm it in writing.
+4. **Tell the right office.** Don't wait for them to find it.
+5. **Correct the wrong record**, not the correct one.
+
+Step 5 is where honest people sometimes go wrong. If 100 boxes arrived and the permit says 90, the true number is 100. Changing the declaration to 90 makes the papers match, but it makes them match a lie.
+
+Remember the limits from lesson 5.2. After Customs says that it will examine the goods, a declaration can no longer be amended. This is why checking documents before you submit is worth so much more than checking them afterwards.
+
+=== KEY CONCEPT ===
+HEADING: The clock doesn't stop
+BODY:
+While agencies decide, other clocks keep running:
+
+- **the terminal** may charge storage;
+- **the shipping line** may charge for its container;
+- **Customs** may move goods that haven't been entered in time to a State warehouse.
+
+Under sections 52 and 53 of Act 891, goods that aren't entered or delivered within seven days can be placed in a State warehouse, where rent is charged. Perishable goods can be sold **immediately** by public auction. An officer may allow more time in special circumstances, so ask **before** the time ends.
+
+To limit the damage:
+
+- find out the last free day on the first day;
+- ask whether the goods may move under detention or to a bonded warehouse;
+- tell the client the daily cost in writing;
+- keep evidence of every application and reply.
+
+That evidence matters later. If the client asks why he paid GHS 9,000 in charges, a clear record shows what happened each day. Without it, everybody blames the agent.
 
 === WORKED EXAMPLE ===
-HEADING: A food consignment held on two threads at once
+HEADING: One container, two agencies
 BODY:
-Step 1. The arrival. A consignment of packaged food products arrives at Tema: health-regulated products with their registrations in order, and labels that must meet the standards rules. The agent lodges the declaration with the file — registrations, invoice, transport document, packing list.
+**The situation.** Hawa's client imports a container with 400 cartons of biscuits and 150 rice cookers. On Monday, the system shows that the goods can't be released.
 
-Step 2. The two stalls. The inspection finds two issues: the health regulator's officer queries one product's label claim, and the standards sampling requires the certificate of conformity for the product category. Two threads, two owners, one container.
+**Step 1: List the approvals.** The biscuits need the FDA. The cookers need the GSA.
 
-Step 3. The parallel work. The agent works the threads separately. The health thread: the label query goes to the importer with the regulator's finding, and the importer's re-labelled packaging is submitted to the agency's process. The standards thread: the missing certificate is obtained from the deck's accepted source, and the sampling proceeds against it.
+**Step 2: Find the status of each.** The FDA permit is approved, but the inspection hasn't happened. The GSA has a query: the CoC names a different model.
 
-Step 4. The customs ledger. While the threads run, the agent watches the customs clock: the goods are entered, so the fourteen-day rule of section 4(3) is counting, and the storage clock is accruing. The client is advised on both — the statutory deadline and the commercial cost.
+**Step 3: Name each cause.** The first is something to be **checked**. The second is something that **doesn't agree**.
 
-Step 5. The closure. The re-labelled packaging passes the health thread; the certificate satisfies the sampling; the threads close. Section 6(1)'s conditions assemble — examination done, no offence, documents complete, stated conditions met — and the goods are released.
+**Step 4: Work on both at once.** Hawa asks for an FDA inspection. On the same morning, she sends the supplier a photograph of the model plate and asks for the correct certificate.
 
-What does this example demonstrate? Two stalls, two owners, one container: the parallel work closes both threads, and the customs clock is managed while they run.
+**Step 5: Join the visits.** She asks if the GSA can look at the cookers while the container is open for the FDA. Both teams come on Wednesday.
 
-Key lesson: separate the threads, work them in parallel, and watch the customs clock — that is the whole discipline.
+**Step 6: Close the query.** The correct CoC arrives on Thursday, and she attaches it with a two-line answer.
+
+**What this shows.** "The container is on hold" was true but not useful. When Hawa divided it into two named problems, each had an owner, an action and a date.
 
 === WORKED EXAMPLE ===
-HEADING: A multi-agency hold resolved at a foreign port
+HEADING: The ten extra boxes
 BODY:
-Step 1. The scene. At a European port, an organic-food consignment is held by two authorities at once: the health authority questions the organic certification's validity, and the customs declaration's classification is queried by the clearance officer.
+**The situation.** During an examination, officers count 110 boxes of hand cream. The invoice, the declaration and the permit all say 100. The client, Mr Tetteh, says, "I didn't order more. Tell them to ignore it."
 
-Step 2. The parallel resolution. The importer's representative works the certification thread with the certifying body — the certificate's scope matched to the goods — while the classification thread is answered with the technical documentation the tariff description needs. Two threads, two counterparties, two files.
+**Step 1: Record the fact.** 110 found, 100 declared, a difference of **10**.
 
-Step 3. The release. Both threads close; the goods are released; the consignment enters the market with its certification evidenced and its classification confirmed.
+**Step 2: Find the source.** The agent, Rita, emails the supplier. The supplier replies that ten free boxes were added as a gift and that he forgot to mention them.
 
-Step 4. The transfer. The pattern is Module 6's whole lesson in one scenario: the holds had different owners — the certification thread belonged to the certifying body, the classification thread to the clearance officer — the remedies lived in different processes, and the resolution was parallel work with separate files. The importer's thread-mapping note is what kept the parallel work from cross-wiring; Ghana's multi-agency clearance runs the same pattern with Ghana's statutes, and the same note habit.
+**Step 3: Understand the problem.** Even free goods are goods. They have a value, they weren't declared, and the permit doesn't cover them.
 
-What does this example demonstrate? Multi-agency holds resolve by ownership: each thread's counterparty, each thread's evidence, each thread's closure — and the release assembles the closures.
+**Step 4: Tell the offices.** Rita gives Customs and the FDA the supplier's written statement. She doesn't claim that the officers counted wrongly.
 
-Key lesson: the complex case is two simple cases run in parallel; the discipline is keeping them separate.
+**Step 5: Accept the consequences.** Customs decides on the duty and any penalty. The FDA decides what happens to the ten boxes.
+
+**Step 6: Prevent it.** Mr Tetteh tells all his suppliers in writing: send nothing extra without telling us first.
+
+**What this shows.** Mr Tetteh was honest, and he still had a problem. A gift from a supplier can cost more than it is worth when nobody declares it.
 
 === IMPORTANT NOTE ===
-HEADING: Hold types are legal states, not screen labels
+HEADING: Pressure isn't a method
 BODY:
-This lesson teaches the holds as legal states — the permit outstanding, the inspection pending, the documents discrepant — each named by its provision. The electronic environment displays the holds with its own labels and queues, and the learner reads through them exactly as Module 5 taught: which provision's condition does the hold express? The environment's labels change with the system; the provisions do not. The named-system facts — the hold codes, the display formats — belong to the systems fact sheet (ghana-electronic-systems.md, planned), and the lesson's discipline is the rule-first habit: name the legal state from the provisions, then find the system's expression of it. A hold quoted by its screen label without its provision is a conclusion without its law.
+When goods are delayed, clients become anxious. Some ask the agent to shout at officers, to "know someone" or to pay for a shortcut.
 
-=== IMPORTANT NOTE ===
-HEADING: The uncleared goods' offences are Module 14's
-BODY:
-Goods that sit too long, or are dealt with contrary to the customs provisions while held, enter the offence machinery's territory — and this lesson's boundary stops at the naming. Section 52's uncleared-goods machinery and section 53's deposit are the civil path this lesson teaches; the offences that arise from dealing with goods contrary to the provisions, the falsification of documents used to clear them, and the penalty content are Module 14's lessons, with the spec's C4.4 ban on amounts enforced there as everywhere. The learner's boundary discipline: in this module, a persisting hold is advised with the civil machinery's provisions — the uncleared state, the deposit, the clocks — and the offence machinery is named as the boundary it is. The advice that needs offence content gets it from Module 14's file, not from this one.
+None of these answers the question on the file. An officer who releases unsafe goods because someone insisted is breaking the law, and so is the person who paid.
+
+What works is less exciting: the right document, sent to the right office, with a clear explanation. Agents who are known for complete answers are usually believed when something unusual happens.
 
 === MCQ 1 ===
 QUESTION:
-A consignment of regulated food products is held: the agency's inspection is pending, and separately the agent's file is missing the certificate of conformity. The importer tells the agent to "get customs to release it — the inspection is the agency's problem". Which option best states the professional response?
+A shipment is waiting for laboratory test results. What type of cause is this?
 
 POINTS: 1
 OPTIONS:
-1. The importer is right: customs should release the goods and let the agency inspect later.
-2. The importer is right, because a missing certificate is not customs's concern at all.
-3. The response works both threads separately: the pending inspection is the agency thread — escalated to the agency's process — while the missing certificate is the declarant's file thread under section 51 and section 14, corrected by obtaining the certificate; and the release under section 6(1) waits until the stated conditions are met, whichever thread they sit on.
-4. The importer is right that the two issues cancel each other out.
+1. Something isn't allowed.
+2. Something doesn't agree.
+3. Something must be checked.
+4. Something hasn't been paid.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. The lesson's hold map names the two stalls and their owners: the pending inspection is the agency's machinery — escalated through the agency's process, with the file carrying the application's evidence — and the missing certificate is the declarant's file thread, section 51's territory with section 14's document requirement behind it. Section 6(1)'s release conditions are conjunctive: the stated conditions include the agency's allowance evidenced, so the release waits for both threads regardless of which door the importer knocks on.
+The correct answer is Answer 3. The office needs the results before it can decide. Sending more documents won't produce them sooner.
 
-Answer 1 asks customs to release goods whose stated condition is unmet — the provision does not permit it. Answer 2 is the file-owner's error: the missing certificate is section 14's requirement, and section 51's provision is exactly what it engages. Answer 4 is nonsense the scenario's structure refutes — two unmet conditions do not cancel; they accumulate.
-
-The takeaway: the multi-agency stall is worked by ownership — each thread's remedy lives with its owner — and the release waits for the last thread, whoever owns it.
+Answer 1 applies to prohibited goods. Answer 2 applies when records differ. Answer 4 may also cause a delay, but nothing in the question says that a payment is missing.
 
 === MCQ 2 ===
 QUESTION:
-A client's consignment has been held for weeks on an agency query, and the agent has not tracked the customs clock. The goods were entered under a procedure, and more than fourteen days have passed in the customs-controlled area. Which option best states the additional exposure the agent should have been watching?
+A consignment needs approvals from two agencies. How can the agent save time?
 
 POINTS: 1
 OPTIONS:
-1. None — the agency hold suspends all customs clocks.
-2. The fourteen-day rule of section 4(3): goods remaining in a customs-controlled area more than fourteen days after being entered under another customs procedure are liable to forfeiture unless the failure to move them is explained to the Commissioner-General's satisfaction — and the agency hold is exactly the explanation the file should have submitted, with the uncleared-goods machinery of section 52 named alongside.
-3. The goods are automatically re-exported at the fourteen-day mark.
-4. The only exposure is the agency's own decision; customs's provisions do not run during agency holds.
+1. Finish with one agency before contacting the other.
+2. Apply to both at once and follow each on a table.
+3. Tell each agency that the other has approved.
+4. Ask Customs to choose which agency to ignore.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The lesson's customs-clock block carries the answer: the agency thread's delay does not pause the customs machinery. Section 4(3) of Act 891 runs for entered goods in a customs-controlled area — more than fourteen days makes them liable to forfeiture unless the failure to move them is explained to the satisfaction of the Commissioner-General. The agency hold is the explanation's content: the file should have submitted it before the deadline, with the uncleared-goods machinery of section 52 named as the state the goods are drifting toward.
+The correct answer is Answer 2. The two applications can run at the same time, and a table shows what each one needs.
 
-Answer 1 invents a suspension the provisions do not carry — the clocks run, and the lesson's discipline is watching them. Answer 3 invents an automatic re-exportation that no provision states; section 53's deposit is the machinery's destination, not a border export. Answer 4 dissolves the customs machinery whenever an agency acts — the opposite of the one-clearance-several-statutes picture.
-
-The takeaway: agency holds do not pause the customs clocks — the professional's file carries both dated, and the explanation is submitted before the statutory deadline, not after it.
+Answer 1 adds the two waiting times together. Answer 3 is dishonest unless it is true, and it doesn't replace an approval. Answer 4 is wrong because every required approval must be obtained.
 
 === MCQ 3 ===
 QUESTION:
-An agency's officer queries the label claim on one product in a consignment, while the customs file's packing list disagrees with the declared quantity on another. Which option best states the discrepancy discipline for the second thread?
+Officers count more boxes than the declaration shows. What should the agent do first?
 
 POINTS: 1
 OPTIONS:
-1. The packing list should be amended to match the declared quantity, because the declaration is the operative form.
-2. The two issues should be merged into one query to the agency.
-3. The discrepancy lifecycle runs on the documents thread: found (the mismatch), evidenced (the true count established from the source documents), corrected (the document that errs is corrected — or the declaration, if the list is right), re-submitted — with a file note recording what was found and what was corrected, because the correction's trail is the audit's reading.
-4. The quantity mismatch is immaterial because the goods are on the same container.
-CORRECT: 3
+1. Say that the officers must have counted wrongly.
+2. Remove the extra boxes before the next visit.
+3. Print another packing list with the new number.
+4. Record the difference and ask the supplier why.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. The lesson's discrepancy lifecycle is the Module 2 discipline at the multi-agency scale: found, evidenced, corrected, re-submitted — and the correction follows the truth established from the source documents, never the convenience of matching the declaration. The file note is the lesson's own addition: the correction's trail is what the audit reads, per section 7's window and the records duty of section 9.
+The correct answer is Answer 4. Begin with the facts, then find out where the difference came from and collect written proof.
 
-Answer 1 is the cardinal error: aligning the paper to the declaration instead of establishing the facts converts a discrepancy into a false statement. Answer 2 merges two threads with different owners — the label query belongs to the agency's thread, the quantity discrepancy to the declarant's file — and merging them delivers the remedy to the wrong door. Answer 4 invents an immateriality test; a quantity mismatch is material exactly because the declaration's particulars are the goods' legal statement.
+Answer 1 argues without evidence. Answer 2 hides goods from Customs. Answer 3 creates a false document, because only the supplier can correct the supplier's packing list.
 
-The takeaway: each thread's discrepancy runs its own lifecycle — found, evidenced, corrected, re-submitted, noted — and the threads are never merged for convenience.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 6, 52 and 53. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 89 and 90. (file: gh-act-li-2016-2248-publication-document.pdf)
+- Food and Drugs Authority. https://fdaghana.gov.gh/
+- Ghana Standards Authority. https://gsa.gov.gh/
 
-=== FACTS & SOURCES ===
-- Release conditions — ACT, s.6(1); missing or incomplete documents — ACT, s.51; uncleared goods — ACT, s.52; uncustomed goods and State warehouse defined — ACT, s.151; deposit — ACT, s.53; fourteen-day rule — ACT, s.4(3); prohibited and restricted goods — ACT, s.37, s.99.
-- The agency holds' machinery (sampling, conformity, label queries) — CPC-GSA and CPC-FDA decks, cited by slide (Module 6.2 and 6.3's subject).
-- Records and the audit trail — ACT, s.9, s.7, s.151 (electronic record).
-- Hold codes and screen labels reserved to the ghana-electronic-systems fact sheet (planned) — spec C4.6 and C7 applied; offence content reserved to Module 14 per the brief's boundary.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Release conditions: section 6(1) of Act 891. Goods not entered or not delivered within seven days: sections 52 and 53. Perishable goods sold immediately: section 53(3)(a).
+- Coordinated inspections: L.I. 2248, regulation 90(11). Limits on amending: regulation 89(2).
+- The four causes of a hold and the way of answering queries are a teaching method, not a list in the law.
+- UCL is left for lesson 10.2, as agreed.
+- All people, companies, charges and consignments are fictional.

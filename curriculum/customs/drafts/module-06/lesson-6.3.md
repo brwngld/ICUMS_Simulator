@@ -1,159 +1,212 @@
-=== KEY CONCEPT ===
-HEADING: The FDA's mandate and functions, as the deck presents them
-BODY:
-The FDA deck states the Authority's legal basis in its own words: the Food and Drugs Authority draws its mandate from Parts 6, 7 and 8 of the Public Health Act, 2012 (Act 851). Its functions, the deck quotes from section 82 of the Act: to ensure adequate and effective standards for food, drugs, cosmetics, household chemicals and medical devices; to monitor, through the District Assemblies and any other agency of State, compliance with the provisions of that Part; to advise the Minister on measures for the protection of the health of consumers; to advise on the preparation of Regulations for the Part's implementation; to approve the initiation and conduct of clinical trials; and to perform any other functions ancillary to the Authority's objects.
+# Lesson 6.3: Food and Drugs Authority permits, inspection and release
 
-The learner's reading: the mandate is statutory, the functions are quoted, and the categories are named in the statute's own words — food, drugs, cosmetics, household chemicals, medical devices. Module 6.1's generic "health regulator" becomes here the named authority with its quoted functions, and every claim in this lesson traces to the deck's slides or the Act's sections the deck quotes.
+=== SUMMARY ===
+Food, medicines and cosmetics go into or onto people's bodies, so the law controls them closely. This lesson explains what the Food and Drugs Authority does, why products must be registered first, how the import permit works and what happens when goods are inspected.
 
-=== KEY CONCEPT ===
-HEADING: The Centre for Import and Export Control: the border mandates
-BODY:
-The border work belongs to the Authority's Centre for Import and Export Control (CIEC), and the deck grounds its mandates in the Act's own sections, quoted.
-
-Section 97(1) of Act 851: a person shall not manufacture, import, export, distribute, sell or expose food for sale unless the Authority has registered the food. Section 118(1): a person shall not manufacture, prepare, import, export, distribute, sell, supply or exhibit for sale a drug, herbal medicinal product, cosmetic, medical device or household chemical substance unless the article has been registered by the Authority.
-
-Two registration regimes, stated in the statute's own words: food registered before it is imported or sold; the drugs, cosmetics, devices and household-chemicals families registered before any of those acts. The learner's reading: the registration is the allowance's root — the product's registration number is what the border's evidence chain carries, because the statute's condition is registration, not goodwill.
+=== OBJECTIVES ===
+- Name the types of product that the FDA controls.
+- Tell the difference between product registration and an import permit.
+- Describe the path from application to release.
+- Explain what can happen to goods that fail an inspection.
+- Prepare a client for an FDA-controlled import.
 
 === KEY CONCEPT ===
-HEADING: Registration before import, and the licensed warehouses
+HEADING: What the FDA controls
 BODY:
-The deck's general requirements state the import-side conditions in its own words.
+The **Food and Drugs Authority (FDA)** works under the **Public Health Act, 2012 (Act 851)**. Its task is to make sure that certain products are safe, effective and properly described. They include:
 
-Registration first: FDA-regulated products to be imported, distributed or sold for local consumption must first be registered with the Authority, under Parts 7, sections 97 and 118 of Act 851. The registration precedes the shipment — it is the product's qualification for the market, obtained before the border is reached.
+- food and drinks;
+- medicines;
+- herbal medicinal products;
+- cosmetics, such as creams, soaps and make-up;
+- medical devices, such as syringes and test kits;
+- household chemicals, such as bleach and insect spray.
 
-Licensed warehouses: warehouses for the storage of FDA-regulated products must be licensed by the Authority, in accordance with Part 7, sections 103 and 131(a) of Act 851 — and the deck notes the licensing is renewable annually. The storage condition is the regime's second leg: the registered product must also sit in licensed storage once it enters.
+At the ports and borders, the work is done by its **Centre for Import and Export Control**.
 
-Detention as the response: all non-conforming products shall be detained for further regulatory actions — the deck's own line, and the enforcement frame the border's inspection feeds.
+These products share one danger. A person can't judge them by looking. A tablet with no medicine in it looks the same as a good one. Meat that thawed and was frozen again may look normal in the box.
 
-The learner's order of operations: register the product, license the storage, import with the permit, and hold the evidence in the file.
+So the law doesn't wait for somebody to become ill. It asks for proof **before** the product reaches the market. This is why the FDA's rules often feel stricter than the rules for chairs or shoes.
 
 === KEY CONCEPT ===
-HEADING: The eMDA: the permit in the system, as the deck names it
+HEADING: First, register the product
 BODY:
-The deck's application section states the import permit's process: importers shall be required to secure an electronic permit (eMDA) in the Integrated Customs Management System (ICUMS) for all import consignments prior to import — and all relevant import documents and information shall be uploaded into the ICUMS. The deck lists the information: the full name of the product including the brand name; the FDA product registration number in full; the name, address and relevant details of the manufacturer; the unit of the quantity; and the appropriate HS code for the product.
+Many importers believe that they need only a permit. For FDA goods, there is an earlier step.
 
-The lesson quotes the deck and stops where the deck stops: the eMDA is the permit's electronic shape, in the system the deck names, carrying the details the deck lists. The system's screens, the permit's format, and the process's steps beyond the deck's description belong to the systems fact sheet (ghana-electronic-systems.md, planned) and the agencies' own published processes — cited, not remembered.
+Section 97 of Act 851 says that nobody may import, distribute or sell **food** unless the FDA has **registered** it. Section 118 says the same for medicines, herbal medicinal products, cosmetics, medical devices and household chemicals.
 
-The learner's file discipline: the eMDA's evidence is in the declaration's supporting file, where the officer's check reads it against the goods — Module 5's permit logic, with the FDA's own named instance.
+Registration is about **the product**. The FDA looks at what it contains, how it is made, what the label says and whether the claims are true. If the FDA is satisfied, the product receives a **registration number**.
+
+There are limited exceptions. For example, the law allows **samples** to be imported so that a product can be registered.
+
+Two points often cause trouble:
+
+- Registration belongs to a **particular product**. A new flavour, strength or brand may need its own registration. Ask before you assume.
+- A product sold in many shops may still be unregistered. "Everyone is selling it" isn't evidence.
+
+Ask the client for the full registration number, and check that it belongs to that exact product.
 
 === KEY CONCEPT ===
-HEADING: Inspection and the release chain
+HEADING: Then, get the import permit
 BODY:
-The FDA thread's inspection is the border's second control layer for regulated products: the goods' registration is checked, the permit is verified, and the products themselves are inspected for conformity — with the deck's detention rule as the non-conforming product's destination: all non-conforming products shall be detained for further regulatory actions.
+After registration comes the **import permit**, the electronic permit or eMDA. It is about **the consignment**: these goods, in this quantity, from this manufacturer, this time.
 
-The release chain assembles when the threads close: the declaration's file carries the registration evidence and the permit; the goods' inspection finds them conforming; and the customs release under section 6(1) follows — the conditions met, including the stated condition the FDA's regime contributes. A regulated product whose registration, permit and conformity are all evidenced is a clearance whose FDA thread closes cleanly.
+| | Registration | Import permit |
+|---|---|---|
+| About | The product | One consignment |
+| Question | Is this product acceptable in Ghana? | May this shipment enter? |
+| Used | For many imports while it is valid | **Once only** |
 
-The learner's diagnostic for a stalled regulated clearance: name the thread that is open — registration missing, permit unsecured, conformity questioned — because each thread's remedy lives with its own agency, and the customs file carries their evidence rather than their remedies.
+The FDA's current guidance says that:
+
+- the permit should be obtained **before import**;
+- a verification fee is charged, based on the FOB value;
+- an application is processed only after the fee has been paid;
+- only an approved permit can be used for clearance;
+- each approved permit can be used **only once**.
+
+The last point surprises regular importers. If a client brings in the same juice every month, the registration can stay the same, but each shipment needs its own permit.
+
+A driving licence and a bus ticket are a good comparison. The licence says that you are allowed to drive. The ticket is for one journey.
 
 === KEY CONCEPT ===
-HEADING: The product categories, in the statute's own words
+HEADING: Storage and people matter too
 BODY:
-The regulated categories are worth stating exactly, because the officer's check reads the goods into them. From the deck's quoted sections: food (section 97's regime); and drugs, herbal medicinal products, cosmetics, medical devices and household chemical substances (section 118's regime). The deck's mandate slide adds the section 82 functions' categories: food, drugs, cosmetics, household chemicals and medical devices.
+A safe product can become unsafe in a bad warehouse. The FDA therefore also controls **where** products are kept.
 
-The categories are the border's triage: a consignment's goods are read into these families, and each family's registration requirement attaches. A product outside the families follows its own regulator's statute; a product inside them carries the registration condition the deck's quoted sections state.
+Its guidance says that warehouses for FDA-regulated products must be **licensed**, and that the licence must be renewed every year. So before the goods arrive, ask your client two questions:
 
-The learner's discipline: read the goods into the categories from the statute's own words — quoted from the deck with its slides — and never extend the families by guesswork. A product the families do not name is not thereby unregulated: it follows whatever statute governs it, and the institutions fact sheet will map the rest when written.
+1. Where will the goods be stored?
+2. Is that place licensed, and is the licence still valid?
+
+Think about the conditions as well. Vaccines may need a cold room. Frozen fish must stay frozen from the ship to the shop. Food shouldn't be stored beside insect spray, even if both are in closed boxes.
+
+An agent isn't a food scientist, but an agent plans the journey. If the container must be opened for inspection at midday, will the frozen goods survive? Is there electricity for the refrigerated container while it waits?
+
+Good planning protects more than the client's money. It protects the person who will eat the food.
+
+=== KEY CONCEPT ===
+HEADING: Inspection and decision
+BODY:
+An approved permit isn't the final release. When the goods arrive, FDA officers may **inspect** them. They compare what they see with the permit:
+
+- Is it the same product, brand and manufacturer?
+- Is the quantity correct?
+- Are the labels clear, and is there enough time before the expiry date?
+- Have the goods been damaged, thawed or opened?
+
+If everything agrees, the FDA gives its **final approval**, and Customs can complete its part.
+
+If the goods don't comply, they are **detained**. What follows depends on the problem:
+
+- the fault may be **corrected**, for example by fixing a label;
+- the goods may be **re-exported**;
+- they may be **seized** or **safely destroyed**.
+
+The importer may also have to pay an administrative fee.
+
+A detention isn't always the end. Ask which requirement wasn't met and whether it can be corrected. A missing label may be repaired. Expired medicine can't be, and nobody should ask for a way around it.
 
 === WORKED EXAMPLE ===
-HEADING: A pharmaceutical import, end to end
+HEADING: Fruit juice, from idea to release
 BODY:
-Step 1. The registration. A Ghanaian pharmaceutical importer stocks a new drug product. Before any importation, the product is registered with the FDA — section 118(1) of Act 851's condition, quoted from the deck: the article must be registered by the Authority before it is imported, distributed, sold, supplied or exhibited for sale.
+**The situation.** Mr Agyeman wants to import a mango drink called "Goldgrove". He has found a supplier and is ready to pay. He speaks to his agent, Belinda, first.
 
-Step 2. The storage licence. The importer's warehouse is licensed by the Authority for the storage of FDA-regulated products — sections 103 and 131(a)'s condition — with the licence's annual renewal diarised.
+**Step 1: Is it FDA-controlled?** It is a drink, so the answer is yes.
 
-Step 3. The permit. Before the consignment ships, the importer secures the electronic permit (eMDA) in ICUMS, as the deck instructs — uploading the product's full name and brand, the FDA registration number in full, the manufacturer's details, the unit quantities, and the HS code.
+**Step 2: Is the product registered?** It isn't. Belinda tells him not to pay for a full container yet. The supplier sends samples and documents, and the application for registration begins.
 
-Step 4. The lodgement. The consignment arrives; the agent lodges the declaration with the file: the invoice, the transport document, the packing list, and the FDA evidence — the registration numbers and the permit. The officer reads the description into the regulated categories, and verifies the allowance's evidence against the goods.
+**Step 3: Check the store.** Mr Agyeman's warehouse has a licence, but it ends next month. He renews it.
 
-Step 5. The conformity and release. The goods' inspection finds them conforming — the registered products, correctly labelled and stored as the regime requires. Section 6(1)'s conditions assemble, and the goods are released into the licensed warehouse's custody.
+**Step 4: Apply for the permit.** Once Goldgrove is registered, he orders 900 cartons. Belinda applies for the import permit with the full product name, the registration number, the manufacturer's details, the bottle size and the HS code. The fee is paid.
 
-What does this example demonstrate? The regulated product's clearance is the registration, the storage licence, the permit and the customs machinery — four papers, one release.
+**Step 5: Arrival.** The permit is approved before the ship reaches Tema. FDA officers inspect the goods, find that they match and give their approval.
 
-Key lesson: the FDA thread closes before the border sees the goods; the border verifies what the registration and the permit already prove.
+**Step 6: The next order.** In three months, he orders again. The registration is still valid, but Belinda applies for a **new permit**.
+
+**What this shows.** The careful order was register, license, apply, ship. Paying the supplier first would have turned every later step into an emergency.
 
 === WORKED EXAMPLE ===
-HEADING: A food consignment refused abroad: the labelling lesson from abroad
+HEADING: Same cream, different strength
 BODY:
-Step 1. The scene. At a foreign border, a food consignment is refused entry: the product labels lack the destination market's required declarations, and the refusal is documentary — the labels fail the rules before the goods are tasted.
+**The situation.** A pharmacy imports a skin medicine with a strength of 1%. It is registered. This time, the supplier has sent a strength of 2% because the other was out of stock. The invoice says so in small letters.
 
-Step 2. The read. The refusal is the labelling regime's check working: the labels are evidence of compliance, and their gaps are findings. The consignment's registration and safety were in order; the labels were the thread that failed.
+**Step 1: Notice it.** The agent, Kwabena, compares the invoice with the permit. The permit says 1%, and the invoice says 2%.
 
-Step 3. The correction's cost. The consignment returns for relabelling — days lost, carriage repeated, the buyer's timeline broken. The failure was checkable before shipment: a label review against the destination's rules would have found the gaps at the factory.
+**Step 2: Stop.** He doesn't submit the documents and hope. A stronger medicine may be used differently, and it may not be registered.
 
-Step 4. The transfer. Ghana's labelling rules — LI 1541's fields the standards lesson quotes — are the same discipline at Ghana's border: labels checked against the required fields before the goods ship. The FDA thread and the standards thread both read the label; the consignment that prepared for both clears both.
+**Step 3: Tell the client.** The pharmacist confirms that the 2% product has no registration in her file.
 
-What does this example demonstrate? The label is border evidence in every regime that requires it — and a label failure is a border failure, however safe the product.
+**Step 4: Contact the FDA.** Kwabena explains openly what has happened and asks what is possible. The permit for the 1% product can't be used for this shipment.
 
-Key lesson: the label review happens at the factory, because the border's label check is not a negotiating step.
+**Step 5: Accept the decision.** The goods may have to be sent back. The pharmacist claims the cost from the supplier, who changed the order without asking.
+
+**What this shows.** The two boxes looked almost the same. Only a careful reading of one line showed that they were different medicines in law. Small details on FDA goods aren't small.
 
 === IMPORTANT NOTE ===
-HEADING: Cite Act 851 where the deck ties it — and only there
+HEADING: Customs release and FDA approval are different
 BODY:
-The Public Health Act, 2012 (Act 851) is the FDA's statute, and this lesson cites it only where the deck ties a control to it: the mandate's Parts 6 to 8, the section 82 functions, the section 97(1) and 118(1) registration conditions, the sections 103 and 131(a) warehouse licensing. The Act's other parts — the offences, the enforcement machinery, the provisions the FDA deck does not reach — are not this lesson's anchors, and Module 14's boundary keeps the offence content there. The reason is the lesson's own citation discipline: every Act 851 claim in the file carries the deck's slide or the Act's section, and a claim the deck does not support waits for the legal-anchors fact sheet (ghana-legal-anchors.md, planned) — which will index the Act 851 provisions the agencies use, with the quotations.
+Paying the duty doesn't replace the FDA's approval, and the FDA's approval doesn't pay the duty. Restricted goods need both.
 
-=== IMPORTANT NOTE ===
-HEADING: The deck names ICUMS — quote the deck, do not extend
-BODY:
-The FDA deck names the Integrated Customs Management System (ICUMS) and the eMDA: importers secure the electronic permit in ICUMS prior to import, with the documents and information uploaded. The named-system rule (spec C4.6) lets the lesson quote the deck's description exactly — the permit in the system the deck names, carrying the details the deck lists. It does not let the lesson extend: the system's screens, the eMDA's format, the process's steps beyond the deck's slides — all wait for the systems fact sheet (ghana-electronic-systems.md, planned), which will carry them with sources. The learner's discipline is the quote-with-source habit: the deck's slide is the claim's anchor, and the anchor's boundary is the claim's boundary. The quoted description is also the boundary's protection: a claim about the eMDA that the deck does not state is a claim with no anchor, and the professional leaves it unsaid until the fact sheet or the agency's published process supplies it.
+Don't let a client move or sell FDA goods because "Customs has finished". If the FDA hasn't given its final approval, the goods aren't ready for the market.
+
+If a client asks you to describe medicine as "general goods" to avoid the FDA, refuse. That is a false declaration, and people could be harmed.
 
 === MCQ 1 ===
 QUESTION:
-An importer brings in a new cosmetic product without registering it with the FDA, intending to register it "once sales begin". Which option best states the position under the deck's quoted provisions?
+What is the difference between FDA registration and an FDA import permit?
 
 POINTS: 1
 OPTIONS:
-1. The position is lawful, because registration is required only when sales begin.
-2. The position breaches section 118(1) of Act 851 as the deck quotes it: a person shall not import a cosmetic unless the article has been registered by the Authority — registration precedes the importation, the distribution, the sale and the exhibition for sale.
-3. The position is lawful if the product is registered within a year.
-4. The position is lawful because cosmetics are regulated by the Ghana Standards Authority instead.
-CORRECT: 2
+1. Registration covers a product; a permit covers one shipment.
+2. Registration is for food only; a permit is for medicine only.
+3. Registration is done by Customs; a permit by the shipper.
+4. There is no difference, because both show the duty paid.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The FDA deck quotes section 118(1) of Act 851 in its own words: a person shall not manufacture, prepare, import, export, distribute, sell, supply or exhibit for sale a drug, herbal medicinal product, cosmetic, medical device or household chemical substance unless the article has been registered by the Authority. The registration condition precedes every act in the list — importation included — so the unregistered importation is the breach, whatever the registration's intended timing.
+The correct answer is Answer 1. The product is registered first. Each consignment then needs its own permit.
 
-Answer 1 moves the condition to the sales stage; the statute's list starts at manufacture and includes importation, which happens first. Answer 3 invents a grace period the quoted provision does not carry. Answer 4 misassigns the regime: the deck's quoted provisions place cosmetics in the FDA's registration regime, and the standards thread's labelling rules are additional, not alternative.
-
-The takeaway: the registration condition is in the statute's own words and precedes the importation — the deck's quotation is the border's rule, and the product's registration number is what the file carries.
+Answer 2 is wrong because both apply to all types of FDA goods. Answer 3 is wrong because the FDA handles both. Answer 4 is wrong because neither one is about duty.
 
 === MCQ 2 ===
 QUESTION:
-The FDA deck lists the information importers upload when securing the eMDA in ICUMS. Which option best states what the deck's list contains?
+An importer used an approved permit last month. The same product is coming again. What should he do?
 
 POINTS: 1
 OPTIONS:
-1. The trader's bank statements and tax clearance certificates.
-2. The product's full name including the brand name; the FDA product registration number in full; the name, address and relevant details of the manufacturer; the unit of the quantity; and the appropriate HS code for the product.
-3. The vessel's name, voyage number and container seal numbers only.
-4. The list is not specified; importers upload whatever they consider relevant.
-CORRECT: 2
+1. Use the old permit, because the product is the same.
+2. Change the date on the old permit and use it again.
+3. Clear without a permit, because he is a regular importer.
+4. Apply for a new permit for the new consignment.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. The FDA deck's application section lists the upload contents in its own words: all relevant import documents and information shall be uploaded into the ICUMS — the full name of the product (including the brand name), the FDA product registration number in full, the name, address and relevant details of the manufacturer, the unit of the quantity, and the appropriate HS code for the product. The list is the permit's evidentiary spine: the registered product identified by its registration number, the manufacturer identified, the quantities unitised, the classification indicated.
+The correct answer is Answer 4. The FDA's guidance says that an approved permit can be used only once.
 
-Answer 1 imports financial documents into the permit's list; the deck's list is about the product's identity and registration. Answer 3 lists carriage details, which belong to the transport documents, not the FDA's permit upload. Answer 4 abandons the quoted list the deck states — the specification is the slide's content, and the learner quotes it.
-
-The takeaway: the deck's list is the eMDA's content — quoted with slides, not extended from memory, and the registration number in full is its spine.
+Answer 1 confuses the permit with the product's registration. Answer 2 creates a false document. Answer 3 is wrong because regular importers follow the same rule.
 
 === MCQ 3 ===
 QUESTION:
-An FDA-regulated consignment arrives with its registration and eMDA in order, but the inspection finds the products non-conforming. Which option best states what the deck's rule provides?
+FDA officers find that a consignment of food has expired. What is the most likely result?
 
 POINTS: 1
 OPTIONS:
-1. The goods are released with a warning, because the registration was in order.
-2. The goods are detained for further regulatory actions — the deck's rule for non-conforming products — and the customs release waits for the FDA thread's resolution, because section 6(1)'s stated conditions include the regime's evidence being in order.
-3. The goods are automatically re-exported at the seller's cost.
-4. The goods are released into the market with labelling corrected later.
+1. The food is released after a new label is printed.
+2. The food is detained and kept off the market.
+3. The food is sold quickly at a lower price.
+4. The food is given to the workers at the port.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The deck's general requirements state the response in its own words: all non-conforming products shall be detained for further regulatory actions. The scenario's registration and eMDA satisfied the documentary thread — but the conformity thread is the inspection's subject, and its failure is the detention's trigger. The customs release under section 6(1) requires the stated conditions met; a detained regulated product's condition is unmet until the FDA thread resolves.
+The correct answer is Answer 2. Goods that don't comply are detained. Expired food can't be corrected, so it may be re-exported, seized or safely destroyed.
 
-Answer 1 lets the documentary thread override the conformity finding — the inspection's purpose is to catch exactly this. Answer 3 invents an automatic re-exportation the deck does not state; the detention is "for further regulatory actions", whose content is the agency's machinery. Answer 4 defers the condition past release — the non-conformity is the release's blocker, not a market-stage correction.
+Answer 1 would hide the danger. Answers 3 and 4 would put people at risk.
 
-The takeaway: the FDA thread's inspection is a real control — non-conforming products are detained under the deck's own rule, and the customs release waits for the thread the detention belongs to.
+=== RESOURCES FOR STUDENTS ===
+- Food and Drugs Authority, Ghana. https://fdaghana.gov.gh/
+- Public Health Act, 2012 (Act 851). Sections 97 and 118, on registration. (file: Public-Health-Act-851.pdf)
 
-=== FACTS & SOURCES ===
-- The FDA's legal basis (Act 851, Parts 6-8) and section 82 functions — CPC-FDA deck, mandate slides, quoted.
-- The CIEC mandates: section 97(1) (food registration) and section 118(1) (drugs, herbal medicinal products, cosmetics, medical devices, household chemicals registration) — CPC-FDA deck, CIEC slides, quoted.
-- Registration before import; licensed warehouses (Act 851 ss.103, 131(a), renewable annually); non-conforming products detained — CPC-FDA deck, general-requirements slide, quoted.
-- The eMDA in ICUMS prior to import, with the upload list (product full name including brand; FDA registration number in full; manufacturer details; unit of quantity; HS code) — CPC-FDA deck, application slides, quoted.
-- Electronic record defined — ACT, s.151; release conditions — ACT, s.6(1).
-- Act 851 cited only where the deck ties a control to it; the legal-anchors fact sheet (planned) will index the provisions. Named-system facts (ICUMS screens, eMDA format) reserved to the ghana-electronic-systems fact sheet (planned) — spec C4.6 and C7 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Registration of food: section 97(1) of Act 851, with the exception for samples in section 97(2). Other products: section 118(1), with the exceptions in section 118(2) and (3), including an import permit for personal use.
+- Permit before import, verification fee, single use, inspection and results: FDA slides, September 2026.
+- Warehouse licence renewed every year: FDA slides, which cite sections 103 and 131(a). In the copy that was read, section 103 is about misbranded food, and section 131 covers licences for storage facilities.
+- Checks on expiry, damage and temperature describe normal practice and aren't a list from the slides.
+- All people, brands and consignments are fictional.
