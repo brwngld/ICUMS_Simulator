@@ -1,157 +1,195 @@
-=== KEY CONCEPT ===
-HEADING: The State warehouse: the deposit and its purpose
-BODY:
-Section 53 provides the deposit of goods in the State warehouse, and section 151 defines the place: a place approved by the Commissioner-General for the deposit of uncustomed, un-entered, un-examined, abandoned, detained or seized goods, for the security of the goods or the payment of duties that may be due. The definition's list is the deposit's map — six ways goods come into the State's keeping — and its purpose clause is the deposit's two reasons: the goods' security, or the duties that may be due.
+# Lesson 10.2: State warehouse, forfeiture, auction and allocation procedures
 
-Section 52 provides the uncleared-goods machinery that feeds it: the goods nobody clears within the lawful time. The deposit is the machinery's destination — the goods' move from the port's controlled areas into the State's defined custody.
+=== SUMMARY ===
+What happens to goods that nobody clears, or goods that Customs seizes? This lesson follows them through uncleared cargo, the State warehouse, seizure, auction and allocation.
 
-The deposit is a stage, and this lesson works the machinery that follows it: the auctioned-goods procedure of section 93, the seizure-and-forfeiture machinery of sections 124 to 126, and the allocation document the learner will actually meet — the anonymised Form 80 specimen. The deposit's boundary from Module 3 stands: the State's custody is not the goods' end.
-
-=== KEY CONCEPT ===
-HEADING: The auction: section 93's procedure
-BODY:
-Section 93 provides the auctioned-goods procedure, and its provisions are specific.
-
-Subsection (1): goods may be auctioned under the direction of the Commissioner-General. Subsection (2): the price at which goods are sold at an auction sale includes the customs duty — the auction's price is duty-inclusive, which is why the buyer takes the goods without a further duty charge. Subsection (3): the value of duty for the goods auctioned is not less than the value estimated by the proper officer — the auction's floor is the officer's estimate. Subsection (4): the Auction Sales Act, 1989 (PNDCL 230) does not apply to sales under the Act where the sale is conducted by a proper officer — the customs auction runs on the customs Act's own machinery.
-
-The learner's reading: the auction is the suspense's resolution by sale — the goods leave the State's custody through a sale whose price carries the duty, directed by the Commissioner-General, floored by the proper officer's estimate, under the customs Act's own rules rather than the general auction statute.
+=== OBJECTIVES ===
+- Explain when goods become uncleared cargo.
+- Say what a State warehouse is used for.
+- Explain the difference between detention, seizure and forfeiture.
+- Describe how an owner can claim seized goods.
+- Explain how goods are sold by auction or allocated.
 
 === KEY CONCEPT ===
-HEADING: Seizure and the notice: section 124's machinery
+HEADING: Uncleared cargo (UCL)
 BODY:
-Section 124 provides the seizure-and-forfeiture machinery's opening. Subsection (1): a conveyance used in the importation, attempted importation, landing, removal, movement, exportation or attempted exportation of uncustomed, forfeited, prohibited or restricted goods is liable to forfeiture to the State — the conveyance itself, not only the goods.
+Lesson 1.4 explained that goods can't stay at the port for ever. Two periods in Act 891 matter here:
 
-Subsection (2) states the notice's forms: where goods liable to forfeiture are seized, the seizing officer gives written notice of seizure to the owner — by personal delivery; by registered post to the usual or last known address; in the case of a body corporate, at its registered or principal office; or, where the person has no address in the country or the address is unknown, by publication in the Gazette or a daily newspaper of national circulation.
+- after **seven days**, Customs may move goods that haven't been entered or collected to a State warehouse;
+- they may be kept there for **not more than fourteen days**.
 
-The notice's forms are the owner's rights' start: the seizure that is not notified is a seizure the claims machinery cannot answer. The learner's reading: the machinery's discipline is documentary — seizure, notice, claim, disposal — and each stage's paper is the next stage's input.
+Seven and fourteen make **twenty-one days**. In practice, a consignment that is still not cleared after 21 days is registered as **uncleared cargo**. People in the trade call this **UCL**. You won't find the term in the Act.
+
+The days are counted from the date of **unloading or final discharge**, and not from the day the ship arrived.
+
+Being on the UCL list doesn't always mean that the goods are lost. The importer or agent can make a **request** for their release. If Customs approves it, the consignment is cleared from the list and the normal clearance can continue.
+
+But each day costs money and brings the goods closer to a sale. If a client's goods are near day 21, don't wait for them to be listed. Speak to Customs first.
 
 === KEY CONCEPT ===
-HEADING: Claims for seized goods: section 125's requirements
+HEADING: The State warehouse
 BODY:
-Section 125 provides the claims machinery, and its requirements are documentary and precise.
+A **State warehouse** is a place where Customs keeps goods that it has to hold. It isn't the same as a private bonded warehouse:
 
-Subsection (1): an owner or the authorised agent of an owner may claim the restoration of goods seized under the Act. Subsection (2): the claimant states the place of residence and occupation. Subsection (3): the claimant produces the original copy of the notice of seizure at the time of making the claim. Subsection (4): where the claimant cannot produce the original notice, the claimant makes a statutory declaration that the seized goods belonged to the claimant at the time of seizure. Subsection (5): where the claimant resides outside the country, the agent entering the claim states on oath that the agent has the claimant's full authority.
+| Private bonded warehouse | State warehouse |
+|---|---|
+| The importer **chooses** it. | Goods are **sent** there. |
+| It is run by a licensed keeper. | It is under the control of Customs. |
+| It helps a business to delay duty. | It protects goods and revenue until a decision. |
 
-The requirements are the machinery's discipline: the claim is the owner's (or the authorised agent's), identified, evidenced by the notice or by the statutory declaration, and — for the abroad claimant — authorised on oath. The learner's reading: the machinery's protections are procedural, and the procedure is the claim's road.
+Goods there attract **rent** and other charges. The regulations say that rent is normally due in advance.
+
+Sometimes goods are too large or too difficult to move. Under section 53, they can stay where they are and be **treated** as if they were in a State warehouse. The charges still apply. So "but they never moved!" isn't an argument against the bill.
+
+The Commissioner-General may reduce or cancel rent in cases of hardship, for example after heavy rain, a shortage of labour or a detention. The owner should apply and explain the reason.
 
 === KEY CONCEPT ===
-HEADING: Disposal: section 126's custody and sale machinery
+HEADING: Detained, seized, forfeited
 BODY:
-Section 126 provides the disposal machinery, and its stages are timed.
+People often mix up these three words. They describe different steps:
 
-Subsection (1): goods suspected to be uncustomed, when seized, are delivered immediately into the Commissioner-General's custody, unless the Commissioner-General directs otherwise. Subsection (2): goods of a non-perishable nature are deposited in a State warehouse. Subsection (3): perishable goods may be sold immediately by public auction by the proper officer. Subsection (4): non-perishable goods may be sold by public auction after fourteen days' notice published in the Gazette or at least two daily newspapers of national circulation.
+- **Detention:** Customs holds the goods while something is checked. The question may be solved with a missing document.
+- **Seizure:** an officer takes the goods because they are liable to forfeiture under the law.
+- **Forfeiture:** the owner loses the goods to the **State**.
 
-The machinery's reading: custody first, warehouse for the non-perishables, immediate auction for the perishables, and the fourteen-day Gazette notice before the non-perishables' sale — the notice being the same public-notice instrument the place definitions use (the port, the approved places). The disposal's stages are the owner's rights' clock: the notice's publication is the auction's gateway, and the claim's machinery runs alongside it.
+When goods are seized, section 124 says that the officer must give the owner a **written notice of seizure**. It can be handed over, sent to the owner's address, delivered to a company's office or, if the address is unknown, published.
+
+Keep that notice safely. Section 125 says that a person who claims the goods must show the **original**. If it is lost, the person needs a statutory declaration that the goods were his or hers when they were seized.
+
+The claim can be made by the owner or an authorised agent. It must state the place of residence and the occupation. Act **immediately**, because goods in a State warehouse can be sold.
 
 === KEY CONCEPT ===
-HEADING: The Form 80 specimen: the allocation letter read
+HEADING: Sale by public auction
 BODY:
-The programme's specimen — the anonymised Form 80 allocation letter — is the document the auction process produces, and the learner reads it as a training document.
+Customs may sell goods to recover the revenue and free the space.
 
-The specimen's structure: the Customs Division's letterhead, Form No. 80, the reference number (GRA/CUST/AUC/2026/00417 in the specimen's fictional numbering), the addressee (the allocated buyer), the subject line (AUCTION/ALLOCATION OF VEHICLE), the allocated goods' particulars (the vehicle's type, chassis number, age, engine capacity, the CIB number), the revenue liability figure, and the offer price excluding handling charges, stated in words and figures. The specimen is marked SPECIMEN and its contact details are anonymised.
+**Perishable** goods, such as fresh fish, may be sold at once. Seized goods that aren't perishable may be sold after **fourteen days' notice** in the Gazette or in at least two national daily newspapers.
 
-The learner's reading: the letter is the allocation's offer — the goods' particulars identified, the revenue liability stated, the offer price separated from the handling charges. The document's parties are fictional: the specimen is the form's teacher, not a real allocation.
+These rules matter to a buyer:
+
+- The price at an auction **includes the customs duty**.
+- The auctioneer must announce the conditions before the sale starts. Bids include duty, rent and charges due to the Government.
+- The buyer receives a **payment receipt** and an order for delivery. A declaration is also needed in some cases.
+- The goods must then be taken away in time.
+
+The auctioneer keeps a sales register and must give Customs a full account within **ten working days**.
+
+A low price at an auction isn't always a bargain. The buyer should inspect the goods first. A sale by Customs doesn't promise that a machine works or that food is still safe to eat.
+
+=== KEY CONCEPT ===
+HEADING: Allocation
+BODY:
+An auction isn't the only way to dispose of goods. A forfeited vehicle, for example, may be sold by **auction**, by **allocation** or by another method.
+
+In an **allocation**, Customs offers a particular item to a particular person. The person receives an official letter. It normally gives:
+
+- the details of the vehicle, such as its type and chassis number;
+- the **offer price**, and whether handling charges are extra;
+- the last day on which the offer is valid;
+- where to inspect the vehicle;
+- how to pay and collect it.
+
+Read such a letter as carefully as a contract. An offer may say that it is **not transferable**. Then the person named can't sell the letter to a friend.
+
+Compare the chassis number in the letter with the one on the vehicle before payment. If one digit is different, stop and ask.
+
+Fraud is common in this area. If a stranger offers you "a car from Customs auction" by telephone, go to the Customs office and check.
 
 === WORKED EXAMPLE ===
-HEADING: A vehicle's path from seizure to allocation
+HEADING: Day nineteen
 BODY:
-Step 1. The state. A vehicle imported without duty being settled becomes uncustomed goods — section 151's definition: goods liable to duty on which the full duties have not been paid. Its overstay in a customs-controlled area engages section 4(3)'s fourteen-day rule: liable to forfeiture.
+**The situation.** Mr Tetteh imported ceiling fans but had no money to clear them. He calls his agent, Selasi, 19 days after the goods were discharged from the ship.
 
-Step 2. The seizure and the notice. The goods are seized; section 124(2)'s notice is delivered — personally, by registered post to the last known address, or by publication where the address is unknown. The notice starts the owner's claim rights under section 125.
+**Step 1: Count from the discharge date.** Two days are left before day 21, when the goods may be registered as uncleared cargo.
 
-Step 3. The custody and the deposit. The goods are delivered into the Commissioner-General's custody (section 126(1)) and deposited in the State warehouse (section 126(2)) — non-perishable, so no immediate sale.
+**Step 2: Find what is missing.** The documents are complete. Only the money is missing, and he expects it in five days.
 
-Step 4. The auction. The goods are auctioned under section 93: under the Commissioner-General's direction, the price including the customs duty, floored by the proper officer's estimate. The fourteen-day Gazette notice of section 126(4) precedes the sale.
+**Step 3: Act now.** Selasi doesn't wait for day 21. She prepares the declaration and asks the Customs office what can still be done.
 
-Step 5. The allocation. The auction's outcome produces the allocation letter — the Form 80 specimen's structure: the goods' particulars (type, chassis, age, capacity), the revenue liability, the offer price excluding handling charges. The allocated buyer pays and takes the vehicle; the account closes.
+**Step 4: Prepare for the worse result.** If the fans go on the UCL list, she will make a request for their release and give the reason for the delay.
 
-What does this example demonstrate? The path is a chain of provisions — the uncustomed state, the forfeiture exposure, the seizure and notice, the custody, the auction, the allocation — and each stage's paper is the next stage's input.
+**Step 5: Warn the client.** Rent, terminal charges and the shipping line's charges are growing. She writes down each one, so that he brings enough money.
 
-Key lesson: the machinery is documentary from seizure to allocation, and the specimen is the chain's last paper — read as training, not as a template for the parties.
+**What this shows.** Delay has a calendar. An agent who knows the dates can still do something on day 19. On day 40 the choices are fewer.
 
 === WORKED EXAMPLE ===
-HEADING: A perishable consignment's fast path
+HEADING: The missing notice
 BODY:
-Step 1. The goods. A consignment of fresh produce is abandoned at the port — the owner gone, no declaration lodged. The goods are perishable: their value decays daily.
+**The situation.** Customs seized a consignment of cloth from Hajia Salamatu because of a problem with the declaration. She was given a paper, but she threw it away. Two weeks later she finds documents that support her case.
 
-Step 2. The custody. The goods are uncustomed goods within section 151's definition — imported, dealt with contrary to the customs provisions — and section 126(1) delivers them into the Commissioner-General's custody.
+**Step 1: Ask what the paper was.** It was the notice of seizure. A claim normally needs the original.
 
-Step 3. The perishable branch. Section 126(3) provides the perishable goods' immediate sale: the proper officer may sell by public auction without the fourteen-day wait — the provision's recognition that the goods' value cannot wait for the notice cycle.
+**Step 2: Find the legal solution.** Without the original, she must make a **statutory declaration** that the goods were hers at the time of seizure.
 
-Step 4. The non-perishable contrast. Had the goods been machinery, section 126(2)'s State-warehouse deposit and section 126(4)'s fourteen-day Gazette notice would govern — the same machinery, timed to the goods' nature. The notice's publication runs in the Gazette or at least two daily newspapers of national circulation — the same public-notice instrument the place definitions use — and the owner's claim rights under section 125 run alongside the notice's clock.
+**Step 3: Prepare the claim.** It gives her residence and occupation and explains why the goods should be returned. Her invoice and payment records are attached.
 
-What does this example demonstrate? The disposal machinery times itself to the goods: perishables sell immediately, non-perishables wait for the notice — and both paths are the Act's own.
+**Step 4: Move quickly.** The cloth isn't perishable, but it can still be sold after the required notice. Her agent also checks the newspapers and speaks to the State warehouse.
 
-Key lesson: the goods' nature sets the clock — and the learner reads the machinery's timing from the goods' character.
+**What this shows.** The Act gives her a way forward, but it is longer than it needed to be. Nobody should throw away a paper from Customs.
 
 === IMPORTANT NOTE ===
-HEADING: The specimen's figures are the specimen's
+HEADING: Don't promise that goods will come back
 BODY:
-The Form 80 specimen carries figures — the revenue liability of GH¢31,876.50, the offer price of forty-eight thousand six hundred and twelve cedis and forty-nine pesewas — and the learner's discipline is to cite them as the specimen's: the document is the programme's anonymised training specimen, produced for exactly this teaching. The figures are not market data, not current price guides, and not the learner's reference for what allocations cost — they are the specimen's own numbers, teaching the document's structure: the revenue liability's line, the offer price's line, the handling charges' separation. The spec's C4.3 discipline (money illustrative, the example says so) and the specimen's own anonymisation govern: the parties are fictional, the figures are the document's, and the structure is the lesson's.
+A claim gives the owner a chance to be heard. It doesn't guarantee that the goods will be returned.
 
-=== IMPORTANT NOTE ===
-HEADING: The claim's clock: the provisions' timing
-BODY:
-The machinery's timings are the provisions' own, and the learner states them with their sections: the fourteen-day rule of section 4(3) for entered goods in a controlled area; the fourteen-day Gazette notice of section 126(4) before the non-perishables' auction; the immediate auction of section 126(3) for the perishables. The claims machinery's own timings — section 125's claim requirements — are documentary rather than dated in the quoted text, and the learner states the requirements without inventing deadlines the quoted provisions do not carry. The discipline: every timing named with its section, and no timing invented for the machinery's gaps. The audit and the officer's review read the timings as the provisions' — and the learner's file states them the same way.
+If the owner is charged with an offence, money from a sale may be kept until the case ends. When a client faces a charge, advise him or her to speak to a **lawyer**.
 
 === MCQ 1 ===
 QUESTION:
-At an auction conducted by a proper officer under section 93, a buyer offers below the proper officer's estimated value. Which option best states the position?
+What does UCL mean in customs work in Ghana?
 
 POINTS: 1
 OPTIONS:
-1. The sale proceeds at the buyer's offer, because auctions follow the bids.
-2. The sale proceeds at the buyer's offer, minus the customs duty the buyer then pays separately.
-3. The subsection's floor applies: section 93(3) provides that the value of duty for the goods auctioned is not less than the value estimated by the proper officer, and section 93(2) provides that the auction price includes the customs duty — so the bid below the estimate cannot stand as the duty's value.
-4. The auction is cancelled permanently because one bid was low.
-CORRECT: 3
+1. Cargo that has been cleared before arrival
+2. Cargo that hasn't been cleared in time
+3. Cargo that is moving to another country
+4. Cargo that has been sold to the public
+CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 3. Section 93 of Act 891 states the auction's machinery: subsection (1) — goods may be auctioned under the Commissioner-General's direction; subsection (2) — the price at which goods are sold at an auction sale includes the customs duty; subsection (3) — the value of duty for the goods auctioned is not less than the value estimated by the proper officer. A bid below the estimate cannot set the duty's value below the officer's estimate — the subsection's floor applies to the duty's computation.
+The correct answer is Answer 2. UCL is uncleared cargo. In practice, it is registered after 21 days.
 
-Answer 1 reads the auction as free-market bidding; the provision's floor is the revenue's protection. Answer 2 splits the price and the duty — subsection (2) makes the auction price duty-inclusive. Answer 4 invents a permanent cancellation; the floor governs the duty's value, and the auction's process continues under its machinery.
-
-The takeaway: the auction's price includes the duty, and the duty's value floors at the proper officer's estimate — the revenue's protection is written into the sale itself.
+Answers 1, 3 and 4 describe pre-arrival clearance, transit and a completed sale.
 
 === MCQ 2 ===
 QUESTION:
-An owner's seized goods are subject to a claim under section 125, but the owner has lost the original notice of seizure. Which option best states the machinery's requirement?
+Goods are too large to move, so they stay at the port but are treated as being in a State warehouse. What about the charges?
 
 POINTS: 1
 OPTIONS:
-1. The claim fails permanently, because the notice cannot be reproduced.
-2. The owner must make a statutory declaration that the seized goods belonged to the owner at the time of seizure — section 125(4)'s requirement where the original notice cannot be produced — and the claim proceeds with the declaration's evidence.
-3. The claim proceeds on the owner's verbal account alone.
-4. The agent's claim replaces the notice requirement entirely.
-CORRECT: 2
+1. No charge can be made, because they didn't move.
+2. The shipping line must pay all of the charges.
+3. Charges begin only after the goods are sold.
+4. The State warehouse charges still apply.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 125 of Act 891 states the claim's requirements: subsection (1) — the owner or the authorised agent may claim the restoration of seized goods; subsection (3) — the claimant produces the original copy of the notice of seizure at the time of the claim; subsection (4) — where the claimant cannot produce the original notice, the claimant makes a statutory declaration that the seized goods belonged to the claimant at the time of seizure. The lost notice's cure is the statutory declaration — the machinery's own substitute, not the claim's end.
+The correct answer is Answer 4. Section 53 treats the goods as deposited and says that they attract the appropriate charges.
 
-Answer 1 invents a permanence the subsection's cure refutes. Answer 3 drops the documentary requirement the provision states — the declaration is the substitute, and it is sworn. Answer 4 conflates the agent's authority machinery (subsection (5)'s oath for abroad claimants) with the notice requirement.
-
-The takeaway: the claims machinery's requirements have their own substitutes — the lost notice's cure is the statutory declaration, and the claim proceeds on the declaration's evidence.
+Answers 1, 2 and 3 aren't in the Act.
 
 === MCQ 3 ===
 QUESTION:
-A perishable consignment and a machinery consignment are both seized and delivered into the Commissioner-General's custody on the same day. Which option best states how section 126 times their disposal?
+What does a person normally have to show when claiming seized goods?
 
 POINTS: 1
 OPTIONS:
-1. Both are sold immediately, because seizure starts the auction.
-2. Both wait the same fourteen days, because the machinery is uniform.
-3. The perishable goods may be sold immediately by public auction by the proper officer (section 126(3)); the non-perishable machinery is deposited in a State warehouse (section 126(2)) and may be auctioned after fourteen days' notice published in the Gazette or at least two daily newspapers (section 126(4)) — the machinery's timing follows the goods' nature.
-4. Both are destroyed, because seized goods have no value.
-CORRECT: 3
+1. The original notice of seizure
+2. A photograph of the warehouse
+3. A letter from another importer
+4. A receipt for auction payment
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 3. Section 126 of Act 891 provides the disposal machinery's timing: subsection (1) — seized goods delivered immediately into the Commissioner-General's custody; subsection (2) — non-perishable goods deposited in a State warehouse; subsection (3) — perishable goods immediately sold by public auction by the proper officer; subsection (4) — non-perishable goods sold by public auction after fourteen days' notice published in the Gazette or at least two daily newspapers of national circulation. The goods' nature sets the timing: the perishables' value cannot wait, and the machinery says so.
+The correct answer is Answer 1. If the original isn't available, the claimant must make a statutory declaration.
 
-Answer 1 ignores the perishable/non-perishable distinction the machinery draws. Answer 2 imposes uniformity the provision does not carry. Answer 4 invents a destruction that no provision states — the machinery's purpose is the goods' security and the duties' payment, not their loss.
+Answers 2 and 3 don't prove the claim. Answer 4 belongs to a buyer at an auction.
 
-The takeaway: the disposal's timing follows the goods' nature — the perishables' immediate auction, the non-perishables' fourteen-day notice — and each stage names its subsection.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 52, 53, 93 and 124 to 126. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 154 to 157 and 174 to 177. File: gh-act-li-2016-2248-publication-document.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- The State warehouse defined; uncustomed goods, prohibited goods, cargo defined — ACT, s.151, quoted.
-- The uncleared-goods machinery — ACT, s.52; the deposit — ACT, s.53; the fourteen-day rule — ACT, s.4(3).
-- Auctioned goods (the Commissioner-General's direction; the duty-inclusive price; the proper officer's estimate floor; PNDCL 230 excluded) — ACT, s.93(1)-(4), quoted.
-- Seizure and forfeiture (the conveyance's liability; the notice's four forms) — ACT, s.124(1)-(2), quoted; claims for seized goods (the owner or agent; the residence and occupation; the original notice; the statutory declaration; the abroad agent's oath) — ACT, s.125(1)-(5), quoted; disposal (custody; State warehouse deposit; perishables' immediate sale; the fourteen-day Gazette notice) — ACT, s.126(1)-(4), quoted.
-- The Form 80 specimen: Form No. 80; the reference GRA/CUST/AUC/2026/00417; the allocated vehicle's particulars; the revenue liability of GH¢31,876.50; the offer price of GH¢48,612.49 excluding handling charges — SPECIMEN, output/docx/Auction-Allocation-Letter-SPECIMEN.pdf, page 1 (the parties and contact details anonymised in the document itself).
-- The offence machinery reserved to Module 14 — the brief's boundary; spec C4.4's amounts ban applied to the machinery's figures.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Seven and fourteen days, rent, perishable goods, goods treated as deposited: sections 52 and 53. Notice of seizure: section 124(2). Claim: section 125. Sale after notice and money kept during a case: section 126. Price includes duty: section 93(2).
+- Conditions of sale, register, receipts and ten working days: L.I. 2248, regulations 154 to 157. Rent in advance and waiver: regulations 175 and 177.
+- UCL, the 21 days from unloading or final discharge, and the release request: your description of the practice. The Act doesn't use the term.
+- Allocation: your 2026 law slides, and the general form of a Customs allocation letter. No detail from a real letter is used.
+- All people are fictional.

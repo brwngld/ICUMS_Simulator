@@ -1,165 +1,196 @@
-=== KEY CONCEPT ===
-HEADING: The relief family, mapped by its provisions
-BODY:
-The reliefs are the revenue's adjustments: the duty charged can be removed (exemption), reduced (abatement), returned (refund), or repaid on export (drawback) — and each relief's provision states its own conditions. Section 104 provides the refund and remission; section 105 the abatement of duty; section 106 the drawback; and section 2 the exemptions — the exempt goods in the Harmonised System, the scheduled persons and organisations, and the removal article.
+# Lesson 10.3: Exemptions, abatements, refunds and drawback
 
-The family's discipline is the claim's discipline: every relief is claimed against its provision's conditions, evidenced to the provision's requirements, and looked up rather than remembered. The exempt goods are specified in the Harmonised System; the exempt persons are in the Schedules; the refund's conditions are the contract's non-conformity; the abatement's conditions are the damage's timing and proof; the drawback's conditions are the export.
+=== SUMMARY ===
+Sometimes the law lets a person pay less duty, or gives duty back. This lesson explains the main kinds of relief, who can ask for them, what proof is needed and how much time there is.
 
-The learner's map: four provisions, four reliefs, four sets of conditions — and the client's question is matched to the provision whose conditions the client's facts can satisfy.
-
-=== KEY CONCEPT ===
-HEADING: Refund and remission: section 104(1)'s contract case
-BODY:
-Section 104(1) provides the refund where goods were imported in pursuance of a contract of sale, duty was paid, and the goods at release did not match the contract — the description, quality, state or condition not in accordance with it. The refund's conditions are the provision's own, and none is optional.
-
-The goods are returned to the supplier with the Commissioner-General's approval, or abandoned in accordance with the laid-down procedure, or destroyed under customs control. And the goods have not been subjected to use after release beyond what was necessary to discover the non-conformity.
-
-The conditions' teaching: the refund is for the goods that failed their contract AND were not used — the importer who discovers the mismatch, returns or abandons or destroys the goods under control, and has not used them. The use condition is the provision's integrity: goods used after release are goods whose mismatch the market absorbed, and the refund's machinery does not follow them.
-
-Subsection (2) adds the second refund case: goods shipped without the consignee's consent, duty paid — the refund allowed where the goods are returned to the consignor, abandoned to the Authority, or destroyed under supervision.
+=== OBJECTIVES ===
+- Tell the difference between the main kinds of relief.
+- Explain who may bring in personal goods without duty.
+- Calculate a simple abatement and a simple drawback.
+- Say when a refund may be claimed.
+- Remember the time limits for refund and drawback.
 
 === KEY CONCEPT ===
-HEADING: Abatement: the damaged goods' proportional relief
+HEADING: Five words for five situations
 BODY:
-Section 105 provides the abatement of duty for damaged goods, and its conditions are timing and proof.
+These words are easy to confuse, so begin with a simple table:
 
-Subsection (1): the Commissioner-General shall not allow an abatement claim on goods imported on account of damage unless the claim is made on the first examination of the goods, or the person proves to the Commissioner-General's satisfaction that the damage was sustained before the goods were delivered out of customs control. The timing is the claim's gate: first examination, or proven pre-delivery damage.
+| Word | Plain meaning |
+|---|---|
+| **Exemption** | The law says that the duty isn't charged. |
+| **Abatement** | The duty is **reduced** because the goods are damaged. |
+| **Remission** | Duty that is owed is **cancelled**. |
+| **Refund** | Duty that was paid is **given back**. |
+| **Drawback** | Duty is given back because the goods were **exported**. |
 
-Subsection (2): the Commissioner-General assesses the damage and may allow the abatement in proportion to the damage — the relief is proportional, not total. Subsection (3): the abatement is not allowed on account of damage for tobacco, cigars, cigarettes, beer, wine or spirits — the provision's own exclusion, quoted and applied. Subsection (4): derelict, jetsam, flotsam, lagan or wreck brought into the country pays the same duty as similar imported goods.
+One question helps you to choose: **has the duty been paid yet?**
 
-The learner's reading: the abatement's relief is proportional to proven pre-delivery damage, claimed at first examination, with the provision's own exclusion of the alcohol and tobacco lines — every condition quoted, none extended.
+If not, think of exemption, abatement or remission. If it has, think of refund or drawback.
+
+All of them have one thing in common. None is automatic. Somebody must ask, use the right form and bring **proof**.
+
+Customs collects money for the State. An officer can't return it because a story sounds sad. The papers must show that the law allows it.
 
 === KEY CONCEPT ===
-HEADING: Drawback: the export-linked refund
+HEADING: Exemptions
 BODY:
-Section 106 provides the drawback — defined in subsection (1) as a refund of all or part of duties in relation to goods that are exported or used in a manner or for a prescribed purpose.
+An exemption must come from a **law**. A letter from an important person isn't enough. Some exemptions are in the customs law. Others are controlled by the Exemptions Act, 2022 (Act 1083), which you met in lesson 1.2.
 
-Subsection (2) states the two cases: goods imported and subsequently exported in the same condition as imported; and imported goods used for the manufacture of goods in the country and subsequently exported. The drawback's logic is the deferral family's mirror: the duty was paid on goods whose destiny is export, and the provision returns it.
+One example concerns people who return to live in Ghana. Section 107 of Act 891 allows a **citizen** to bring in **removal articles** without duty. These are personal and household goods. The person must show that:
 
-Subsection (3) states the deemed exports: goods placed in a free zone or a duty-free shop; goods exported; goods designated as stores and supplied to a ship or aircraft outside the customs territory; goods used for the equipment, repair or construction of a prescribed ship or aircraft; and goods used or designated in any other manner the Commissioner-General determines.
+- the goods are for personal use or for the household;
+- they aren't in commercial quantities;
+- he or she lived outside Ghana for at least **twelve months without a break** just before returning.
 
-Subsection (4) states the claim's deadline: a person applies for drawback within the period the subsection provides — a statutory deadline under section 106(4), stated with its provision.
+The person applies in writing and attaches a **list** of the articles.
+
+The section **excludes** motor vehicles, spare parts and building materials. A family that ships a used car with its furniture can't include the car.
+
+An exemption is also for a **purpose**. If the goods are later sold or used in another way, the duty may become payable and the goods may be at risk. Lesson 10.4 returns to this.
 
 === KEY CONCEPT ===
-HEADING: The removal article: the defined personal relief
+HEADING: Abatement for damaged goods
 BODY:
-Section 2(3) provides the removal article's exemption: a removal article is exempt from duty. Section 151's definition is the exemption's body: movable personal belongings or effects, domestic appliances, household provisions normally kept in stock, collectors pieces, pet animals, and any tools of trade other than agricultural, commercial or industrial plant necessary for the exercise of the calling, trade or profession — with the definition's own exclusions: arms, ammunition, motor vehicles, spare parts and building materials are not removal articles.
+Suppose that half of a consignment is damaged before it leaves customs control. Should the importer pay the full duty? Section 105 allows an **abatement**, which is a reduction in proportion to the damage.
 
-The definition's teeth are its exclusions: the returning resident's motor vehicle is not a removal article even though it is movable and personal; the spare parts are not; the building materials are not. The learner's reading: the removal article is a defined category, and the definition's exclusions are checked before the exemption is claimed.
+The timing is important. The claim must be made at the **first examination** of the goods, or the person must prove that the damage happened **before** the goods left customs control.
 
-The relief's discipline: the removal article's exemption is looked up in the definition — the categories and the exclusions — and the claim's file shows the goods within the definition's terms and outside its exclusions.
+Example: the duty on a consignment is GHS 12,000. Customs accepts that the damage is 25%.
+
+- Abatement: 12,000 × 25% = **GHS 3,000**
+- Duty to pay: 12,000 − 3,000 = **GHS 9,000**
+
+There are limits. No abatement for damage is given on tobacco, cigars, cigarettes, beer, wine or spirits. Customs may also want proof that the **carrier or insurer** has paid something for the damage.
+
+So if a carton looks wet, don't sign and take it away. Ask for an examination, take photographs and call the insurer on the same day.
 
 === KEY CONCEPT ===
-HEADING: The claimant's evidence: what each relief demands
+HEADING: Refunds
 BODY:
-Each relief's provision states what the claimant must show, and the learner's file is organised by the provision's demands.
+Section 104 allows a refund in several situations. The most common are:
 
-The refund (s.104(1)): the contract of sale, the duty's payment, the non-conformity (description, quality, state, condition), the return or abandonment or destruction under control, and the non-use after release. The abatement (s.105): the claim's timing (first examination) or the proven pre-delivery damage, and the damage's assessment. The drawback (s.106): the import's duty, the export in the same condition or the manufacture-and-export, the deemed-export ground, the application within the period. The exemption (s.2): the goods' specification in the Harmonised System or the Schedules, or the removal article's definition met.
+- **Too much was paid.** The value, code or rate was wrong.
+- **The goods weren't what was ordered.** They were returned to the supplier, abandoned or destroyed under customs control, and hadn't been used.
+- **The goods were sent without the buyer's consent.**
+- **The goods were lost by accident** in a customs-controlled area or a warehouse.
 
-The learner's deliverable: the relief's claim file, organised by the provision's conditions, every condition evidenced, every figure labelled. The claim that cannot evidence a condition is a claim the provision does not grant — and the learner's advice says which condition is missing before the claim is made.
+The time limit is short. A claim must be made within **ninety days** after the goods are released. When Customs finds that too much duty was paid, it has ninety days to give the money back.
+
+Bring the prescribed form and evidence of the overpayment, such as the declaration, the tax bill, the receipt and the correct document. The regulations don't allow a claim for a single amount of GHS 50 or less.
+
+The rule works in the other direction too. If Customs finds that too **little** was paid, it can ask for the difference. The person has thirty days to pay and fifteen days to appeal.
+
+=== KEY CONCEPT ===
+HEADING: Drawback
+BODY:
+Ghana charges import duty on goods that are used here. If the goods leave again, there may be a reason to give the duty back. This is **drawback**. Section 106 covers two cases:
+
+1. goods imported and exported again in the **same condition**;
+2. imported goods used to **make** products that are then exported.
+
+For example, a factory pays GHS 30,000 in duty on 5,000 metres of cloth. It uses 3,000 metres to make uniforms for export.
+
+The share is 3,000 ÷ 5,000 = 60%. The drawback can be based on 30,000 × 60% = **GHS 18,000**. The other 2,000 metres stayed in Ghana, so nothing is due for them.
+
+Goods sent to a free zone or a duty-free shop, or used as ship's stores, can also count as exported.
+
+The claim must be made within **twelve months of the export**. Customs must be able to see that the goods that left are the same as the goods on the import papers. So plan a drawback **at importation**. It is very hard to build the proof afterwards.
 
 === WORKED EXAMPLE ===
-HEADING: Damaged tiles: the abatement claim worked
+HEADING: Two figures in the wrong order
 BODY:
-Step 1. The facts. The Kumasi trader's tile consignment (the Module 8 worked example's goods) arrives with one container's contents cracked — shipping damage discovered at the first examination. The duty was assessed on the full consignment.
+**The situation.** Ebo's agency typed a customs value of GHS 84,000. The correct figure was GHS 48,000. The client paid, and the goods were released on 3 March. The mistake was found on 20 April.
 
-Step 2. The provision matched. The damage is the abatement's subject: section 105(1)'s conditions — the claim made on the first examination of the goods — are met. The claim's timing is satisfied.
+**Step 1: Find the import duty overpaid.** The rate is 20%.
 
-Step 3. The damage assessed. The Commissioner-General assesses the damage per section 105(2): the cracked tiles' extent is measured, and the abatement is allowed in proportion to the damage — not the whole consignment's duty, the damaged share's.
+- Paid: 84,000 × 20% = GHS 16,800
+- Correct: 48,000 × 20% = GHS 9,600
+- Difference: **GHS 7,200**
 
-Step 4. The exclusion checked. The goods are tiles: section 105(3)'s exclusion — tobacco, cigars, cigarettes, beer, wine, spirits — does not reach them. The abatement's path is open.
+**Step 2: Check the other taxes.** VAT and the levies were also calculated on the wrong value, so the total refund will be larger.
 
-Step 5. The claim's file. The file states the provision (s.105(1)-(2)), the timing's satisfaction (first examination), the damage's assessment, the proportional relief, and the exclusion's check. The figures are the claim's, labelled per the spec's rules.
+**Step 3: Check the time.** Ninety days after 3 March is **1 June**. There is still time, but not a lot.
 
-What does this example demonstrate? The abatement's relief is proportional, timing-gated, and exclusion-checked — the provision's conditions worked in order on real goods.
+**Step 4: Prepare the claim.** Ebo attaches the invoice, the declaration, the tax bill, the receipt and a letter that explains the mistake honestly.
 
-Key lesson: the claim's file mirrors the provision's conditions — timing, assessment, exclusion — and the relief follows the file.
+**What this shows.** The mistake took one second. Correcting it takes a complete file and a date in the calendar.
 
 === WORKED EXAMPLE ===
-HEADING: Drawback on re-exported machinery
+HEADING: Which relief fits?
 BODY:
-Step 1. The goods and the duty. A trader imports machinery, pays the duty through a home-use clearance, and the machinery is subsequently exported in the same condition — a buyer abroad takes it.
+**The situation.** Three clients call Adwoa on the same morning.
 
-Step 2. The provision matched. Section 106(2)(a): goods imported and subsequently exported in the same condition — the drawback's first case. The duty paid on the import is the duty the drawback refunds.
+**Client 1** imported mirrors. At the first examination, one third are found to be broken. The duty hasn't been paid. Adwoa thinks of **abatement**, and asks for the damage to be recorded at once.
 
-Step 3. The deemed-export check. The machinery's export is an actual export; had the goods been placed in a free zone or a duty-free shop, or designated as stores for a ship outside the customs territory, subsection (3)'s deemed-export grounds would apply — the provision's own list, cited.
+**Client 2** imported a machine and paid the duty. It is the wrong model, and it has never been used. The supplier will take it back. This is a **refund** case. Customs must approve the return before the machine leaves.
 
-Step 4. The application's deadline. The claim is filed within the period section 106(4) provides — the statutory deadline, stated with its provision. The late claim is the missed claim.
+**Client 3** imported empty bottles, paid the duty, filled them with juice and exported the juice. This looks like **drawback**. Adwoa asks for the export papers and a record of how many bottles were used.
 
-Step 5. The file. The import's duty evidence, the export's evidence, the same-condition's proof, the application within the period — the drawback's claim file mirrors the provision's conditions.
-
-What does this example demonstrate? The drawback is the export-linked refund: the duty paid on goods whose destiny was export, returned under the provision's conditions and deadline.
-
-Key lesson: the same-condition export is the first case; the manufacture-and-export is the second; the deadline is statutory — and the file proves all three.
+**What this shows.** All three want "money back from Customs". But the forms, the proof and the time limits are different. Adwoa asks each one the same two questions: *Has the duty been paid?* and *Where are the goods now?*
 
 === IMPORTANT NOTE ===
-HEADING: The tobacco and alcohol exclusion is the section's own
+HEADING: These time limits come from Act 891
 BODY:
-Section 105(3) excludes the abatement on account of damage for tobacco, cigars, cigarettes, beer, wine or spirits — the provision's own exclusion, quoted and applied. The learner's discipline is to quote it rather than explain it: the exclusion's policy reasons are the legislature's, and the lesson does not improve them. The practical consequence: a damaged consignment of beer or spirits claims no abatement for the damage, however proven — the provision's own line closes the relief for those goods. The exclusion is also a teaching example of the provisions' specificity: the relief family's conditions include their own exclusions, and the claim's file checks the exclusions as carefully as the conditions. The section's line is quoted with its section; the learner's advice states the exclusion as the provision's, without extending it to goods the section does not name.
+The ninety days for a refund and the twelve months for drawback are in Act 891. The newer Customs Act, 2026 (Act 1179) may change some of them. We could not verify its text or see how it works in practice, so this lesson doesn't teach it.
 
-=== IMPORTANT NOTE ===
-HEADING: The relief's deadlines are statutory — stated with their sections
-BODY:
-The relief family's deadlines are statutory, and the learner states them with their provisions. Section 106(4) provides the drawback application's period — the claim filed within it, stated with the section. Section 105(1) provides the abatement's timing gate — the claim on the first examination of the goods, or the proven pre-delivery damage, to the Commissioner-General's satisfaction. Section 104's refund conditions run on the non-use after release. The deadlines and conditions are the reliefs' gates, and the file that misses a gate loses the relief's claim — lawfully, because the provision's conditions are the relief's terms. The learner's advice: the relief's claim is filed early, evidenced fully, and checked against the provision's conditions and exclusions — the gate's timing is the claim's first test, and the missed gate is the claim's lawful end.
+Before you advise a client, ask Customs which rule applies on that day.
 
 === MCQ 1 ===
 QUESTION:
-An importer discovers at first examination that imported machinery does not match the purchase contract's specifications. The duty was paid; the machinery is unused. The importer returns the goods to the supplier with the Commissioner-General's approval. Which option best states the relief position under section 104(1)?
+Which word describes duty given back because imported goods were later exported?
 
 POINTS: 1
 OPTIONS:
-1. No relief: the duty was paid and the contract's failure is the supplier's problem.
-2. The refund's conditions are met: the goods were imported in pursuance of a contract of sale, duty was paid, the goods at release did not match the contract's description or quality, the goods are returned to the supplier with the approval, and the goods were not used beyond discovering the mismatch — section 104(1)'s refund applies.
-3. The relief is an abatement, proportional to the machinery's value.
-4. The relief applies only if the machinery is destroyed.
-CORRECT: 2
+1. Abatement
+2. Remission
+3. Drawback
+4. Exemption
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. Section 104(1) of Act 891 provides the refund where goods were imported in pursuance of a contract of sale, duty was paid, and the description, quality, state or condition of the goods at the time of release from customs custody was not in accordance with the contract — and the importer returns the goods to the supplier with the Commissioner-General's approval, or abandons or destroys them under customs control, and the goods have not been used after release beyond discovering the mismatch. The scenario's facts meet the conditions: the contract, the paid duty, the non-conformity, the approved return, the non-use.
+The correct answer is Answer 3. Drawback is linked to export.
 
-Answer 1 abandons the relief the provision provides. Answer 3 misnames the relief — the abatement (section 105) is the damaged-goods relief, and the machinery's case is the contract-nonconformity refund. Answer 4 narrows the conditions — the provision offers return, abandonment, or destruction under control, and destruction is one of three.
-
-The takeaway: the contract-mismatch refund's conditions are conjunctive — the contract, the paid duty, the non-conformity, the approved return, the non-use — and the claim's file evidences all of them.
+Answer 1 is a reduction for damage. Answer 2 cancels duty that is owed. Answer 4 means that the duty isn't charged.
 
 === MCQ 2 ===
 QUESTION:
-A consignment of beer arrives with bottles cracked in transit. The damage is discovered at first examination, and the importer claims an abatement proportional to the damage. Which option best states the position under section 105?
+The duty is GHS 8,000, and Customs accepts that 40% of the value was lost through damage. How much duty is left to pay?
 
 POINTS: 1
 OPTIONS:
-1. The abatement is allowed proportionally, as with any damaged goods.
-2. Section 105(3) provides the exclusion: the Commissioner-General shall not allow an abatement claim on account of damage in respect of tobacco, cigars, cigarettes, beer, wine or spirits — the beer's damage claims no abatement, whatever the proof.
-3. The abatement is allowed because the claim was made at first examination.
-4. The abatement is allowed at half the duty.
+1. GHS 3,200
+2. GHS 4,800
+3. GHS 7,600
+4. GHS 8,000
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 105(3) of Act 891 provides the exclusion in its own words: the Commissioner-General shall not allow a claim for abatement of duty on account of damage in respect of tobacco, cigar, cigarette, beer, wine or spirit. The scenario's beer is squarely in the excluded list — the timing condition of subsection (1) (the claim at first examination) is met, and the exclusion still closes the relief, because the exclusion operates after the timing gate.
+The correct answer is Answer 2. The abatement is 8,000 × 40% = GHS 3,200, and 8,000 − 3,200 = GHS 4,800.
 
-Answer 1 reads subsection (2)'s proportional-assessment machinery without the exclusion — the exclusion operates on the claim itself. Answer 3 treats the timing gate as the relief's whole; the gate is subsection (1)'s condition, and subsection (3)'s exclusion is the provision's own limit on the relief. Answer 4 invents a half-relief the provision does not state.
-
-The takeaway: the relief family's exclusions are the provisions' own lines — the beer's damage is the section's named exclusion, and the learner quotes the exclusion rather than explaining it away.
+Answer 1 is the reduction itself. Answer 3 takes away GHS 400 instead of 40%. Answer 4 gives no abatement.
 
 === MCQ 3 ===
 QUESTION:
-An importer pays duty on imported packaging materials, uses them to manufacture goods in Ghana, and exports the finished goods. Which option best states the relief and its conditions under section 106?
+A Ghanaian returns home after three years abroad with furniture, clothes and a car. Which statement about removal articles is right?
 
 POINTS: 1
 OPTIONS:
-1. No relief: the duty was properly paid on the import.
-2. The drawback applies: section 106(2)(b) provides the drawback for imported goods used for the manufacture of goods in the country and subsequently exported — and the claim is filed within the period section 106(4) provides.
-3. The relief is an abatement under section 105, proportional to the export.
-4. The relief applies only if the imported materials are exported unchanged.
-CORRECT: 2
+1. Everything is free of duty, including the car.
+2. Nothing is free, because the stay was too long.
+3. Only the clothes can be free of duty.
+4. The car isn't included in this exemption.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 106 of Act 891 provides the drawback — subsection (1) defines it as a refund of all or part of duties in relation to goods that are exported or used in a manner or for a prescribed purpose — and subsection (2)(b) states the case: imported goods used for the manufacture of goods in the country and subsequently exported. The scenario's imported materials, used in the manufacture and exported in the finished goods, are the provision's case — and subsection (4)'s application period is the claim's deadline, stated with its section.
+The correct answer is Answer 4. Section 107 excludes motor vehicles, spare parts and building materials.
 
-Answer 1 ignores the relief the provision provides — the duty's refund follows the export. Answer 3 misnames the relief: the abatement (section 105) is the damaged-goods relief; the export-linked refund is the drawback. Answer 4 confuses the drawback's cases — subsection (2)(a) is the same-condition export; subsection (2)(b) is the manufacture-and-export, which is the scenario's.
+Answer 1 forgets this. Answer 2 is wrong because the stay must be **at least** twelve months. Answer 3 is too narrow, because household goods can qualify.
 
-The takeaway: the drawback's two cases — same-condition export, manufacture-and-export — with the deemed exports of subsection (3) and the deadline of subsection (4): the claim states its case and files in time.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 104 to 107. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Exemptions Act, 2022 (Act 1083). https://gra.gov.gh/wp-content/uploads/2023/04/Ghana-Exemption-ACT-2022-2-1.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 159 to 170. File: gh-act-li-2016-2248-publication-document.pdf
 
-=== FACTS & SOURCES ===
-- Refund and remission (the contract-nonconformity conditions; the shipped-without-consent case) — ACT, s.104(1)-(2), quoted.
-- Abatement (the timing gate; the proportional assessment; the tobacco/alcohol exclusion; the derelict/jetsam/flotsam duty) — ACT, s.105(1)-(4), quoted.
-- Drawback (the definition; the two cases; the deemed exports; the application deadline) — ACT, s.106(1)-(4), quoted.
-- Exemptions — ACT, s.2(1)-(3); removal article defined — ACT, s.151, quoted (the exclusions listed).
-- Customs value, duty, tariff, raw material defined — ACT, s.151.
-- Anti-repetition: the warehousing regime's suspense is lesson 10.1's; the State warehouse machinery is 10.2's — this lesson's reliefs are the adjustments' own (spec §7).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Removal articles: section 107. Abatement: section 105. Refund, ninety days, thirty days and fifteen days: section 104. Drawback, twelve months and what counts as export: section 106.
+- Form, evidence and the GHS 50 limit for refunds: L.I. 2248, regulation 159. Identity of goods for drawback: regulations 163 and 165.
+- Act 1083 repealed Parts A and B of the Third Schedule to Act 891 and kept the other exemptions in the Act.
+- Section 106 says "all or part" of the duty, so the drawback example shows the largest amount and not a promise.
+- All people and companies are fictional.

@@ -1,157 +1,205 @@
-=== KEY CONCEPT ===
-HEADING: The promise structure of relief
-BODY:
-Every relief is a promise. The warehoused goods' duty is deferred on the promise that the goods will be entered (and the duty paid) or re-exported. The temporary admission's duty is deferred on the promise that the goods will leave. The drawback's refund is paid on the promise that the goods will be exported. The security given for a procedure is given on the promise that the procedure's conditions will be kept.
+# Lesson 10.4: Reconciliation, acquittal and control of duty relief
 
-The promise's two sides: the trader's side (the goods used as authorised, the departure performed, the records kept) and the revenue's side (the deferred duty secured, the security held, the reconciliation performed). Section 122 names the failure's subject — goods used contrary to authorised purpose — and Module 14 carries its offence machinery.
+=== SUMMARY ===
+When duty is suspended or reduced, somebody has made a promise to the State. This lesson shows how that promise is checked, how the numbers are compared, and how a bond or deposit is finally released.
 
-The learner's picture: the relief's conditions are the promise's terms, the security is the promise's collateral, the records are the promise's evidence, and the reconciliation is the promise's audit. This lesson teaches the reconciliation — how the system checks that the relief was deserved and the promises were kept.
-
-=== KEY CONCEPT ===
-HEADING: The security machinery: forms, surety, release, validity
-BODY:
-Sections 108 to 111 are the security machinery the reliefs' promises run on, and each provision's words are the machinery's parts.
-
-Section 108, the forms of security: a cash deposit or its equivalent; a bond given by a reputable bank, financial institution or insurance guarantor; or an undertaking by an authorised economic operator. Section 109, the surety: jointly and severally liable with the principal on the bond — with the Commissioner-General's power to require a new bond where the bonded person or a surety dies, becomes bankrupt, departs with insufficient property, or is otherwise unable to satisfy the security. Section 110, the release and cancellation: the guarantee released where the liability is extinguished or can no longer arise; the corresponding part released where the liability is partly extinguished; no release where the amount does not justify it; the bond cancellable where the breaching person pays a lesser amount or fulfils other conditions. Section 111, the validity: the bond taken on behalf of the Authority, valid even if given by a person under twenty-one, cancellable by the Commissioner-General's order.
-
-The learner's chain: the security is taken (s.108), backed by the surety (s.109), released as the liability extinguishes (s.110), and valid throughout (s.111).
+=== OBJECTIVES ===
+- Explain the promise behind every duty relief.
+- Name three forms of security.
+- Compare the goods that came in with what happened to them.
+- Explain what acquittal of a bond means.
+- Say what can happen when relief goods are misused.
 
 === KEY CONCEPT ===
-HEADING: The keeper's records and the audit's reading
+HEADING: Every relief is a promise
 BODY:
-The reconciliation's evidence is the records, and the warehousing regime's records duty is section 80's: the keeper's account of every entry, removal and delivery. The audit that reads them is section 7's post-clearance audit — the mechanism that revisits the clearance and the procedure after the goods have moved.
+Imagine that a neighbour lends you a ladder and says, "Bring it back on Saturday." You have the ladder now, but you also have a duty.
 
-The audit's origin questions are the reconciliation's questions: the goods entered under the procedure — were they used as authorised? The goods removed — under which provision, to where, with the duty settled how? The records answer: the keeper's entries and removals, the trader's declarations, the payments' evidence.
+Relief from customs duty is similar. The importer receives a benefit first and must do something later:
 
-Section 9's record-keeping duty is the trader's side: the records kept for the retention period the provision states. The learner's discipline: the relief's file is retained — the security's papers, the movements' records, the duty's settlements — because the reconciliation's questions are asked after the goods have moved, and the records are what answer them.
+| Relief | The promise |
+|---|---|
+| Bonded warehouse | I will pay, export or account for the goods. |
+| Temporary admission | I will take the goods out again in time. |
+| Inward processing | I will export what I make from them. |
+| Exemption for a special use | I will use the goods only for that purpose. |
+
+Until the promise has been kept, the matter is **open**. Many importers forget this. They have the goods, so they think that the case is finished.
+
+A good agent keeps a list of all open promises, with the **last date** for each one. Without that list, the first reminder may be a demand for payment.
 
 === KEY CONCEPT ===
-HEADING: The reconciliation walk: declared relief, actual outcome, adjustment
+HEADING: Security
 BODY:
-The reconciliation's walk runs on three states: the relief as declared (the goods admitted to the procedure, the duty deferred or the refund claimed), the outcome as actual (the goods' destiny — entered, exported, used, lost), and the adjustment where the two differ.
+Customs doesn't rely on words alone. Section 108 of Act 891 names three forms of **security**:
 
-The walk's cases: the warehoused goods fully entered into home use — the deferred duty paid in full, the security released under section 110(1). The warehoused goods partly entered — the duty paid on the entered share, the corresponding part of the guarantee released under section 110(2), the rest still secured. The temporary-admitted goods exported — the deferral closed by the departure, the security released. The goods used contrary to their authorised purpose — section 122's case, the deferred duty's question revived, the adjustment in the revenue's favour.
+1. a **cash deposit** or its equivalent;
+2. a **bond** from a bank, another financial institution or an insurer;
+3. an **undertaking** by an authorised economic operator, which is a business that Customs has approved as reliable.
 
-The learner's deliverable: the reconciliation's file, showing the declared relief, the actual outcome, and the adjustment's provision — because the reconciliation that cannot show its walk is a reconciliation the audit re-runs.
+A cash deposit is simple, but the money is locked away. A bond keeps the cash in the business, but the bank or insurer charges for it.
+
+Security can also become weak after it has been given. Section 109 allows the Commissioner-General to ask for a **new** bond if, for example, the surety becomes bankrupt.
+
+Remember what security is **not**. It isn't payment of duty, and it isn't a licence to keep the goods. It is money, or a promise of money, that waits in the background. If everything goes well, it will never be used.
 
 === KEY CONCEPT ===
-HEADING: Section 122: the failure mode named
+HEADING: Reconciliation: do the numbers agree?
 BODY:
-Section 122 provides the reconciliation's failure mode: goods used contrary to authorised purpose. The goods admitted under a procedure with conditions — used, consumed or disposed of outside those conditions — are the provision's subject, and the deferred duty's question revives for them.
+**Reconciliation** means comparing two sets of facts and explaining every difference. For relief goods, the basic sum is simple:
 
-The provision's subject is named here; the offence machinery — the penalties, the prosecution, the amounts — is Module 14's territory, with the spec's C4.4 ban enforced there and here. What this lesson requires: the failure's identification (the goods' actual use against the authorised purpose), the duty's revival (the deferred question coming due), and the reconciliation's adjustment (the file showing the breach and the revenue's response).
+> **Goods in = goods out + goods still here**
 
-The learner's advice discipline: a client whose goods' use is drifting from the authorised purpose is advised before the drift becomes the breach — because the reconciliation's adjustment is the lawful consequence, and the breach's offence machinery is the separate file the Module 14 lessons carry.
+"Goods out" must be divided by what really happened: sold in Ghana with duty paid, exported, supplied as stores, or destroyed with permission.
+
+For each line, there must be a document:
+
+- goods in: the warehousing entry and the receipt;
+- home use: the declaration and proof of payment;
+- export: the export declaration and proof that the goods left;
+- still here: a physical **count**.
+
+If the two sides don't agree, don't change a number to make them equal. Find the reason. Perhaps an entry was typed twice. Perhaps a carton was put in the wrong place. Or perhaps goods really are missing.
+
+It is much easier to find the reason after one week than after one year. That is why good keepers reconcile **every month**.
 
 === KEY CONCEPT ===
-HEADING: The file the audit reads
+HEADING: Acquittal: closing the promise
 BODY:
-The reconciliation's deliverable is the file the audit reads, and its parts are the relief's life in papers: the procedure's authorising documents (the admission, the warehousing entry), the security's papers (the bond, the surety, the forms of section 108), the movement records (the removals under section 85, the entries under section 88), the duty's settlements (the entries into home use), and the export's evidence (for the drawback and the deferral closures).
+When the promise has been kept and proved, the security can be released. People call this **acquittal**, or discharge, of the bond.
 
-Section 9's record-keeping duty keeps the trader's side; section 80's records keep the keeper's; section 7's audit reads both. The learner's discipline: the file's parts are named, dated, and cross-referenced — because the reconciliation's questions are the file's questions, and the file that answers them before the audit asks is the file the audit walks without findings.
+Section 110 says that the Commissioner-General must release a guarantee when the liability has ended or can no longer arise. If only **part** of it has ended, the matching part can be released when the person asks. Customs may refuse this if the amount is too small to justify the work.
 
-The module's closing discipline: the relief's promise, the security's collateral, the records' evidence, the reconciliation's walk — the four pieces are the relief's control system, and the file is where they meet.
+Example: a bond covers duty of GHS 90,000 on 300 machines. The importer proves that 200 were exported.
+
+- Share completed: 200 ÷ 300 = two thirds
+- Part that can be released: **GHS 60,000**
+- Part that stays: **GHS 30,000**
+
+Notice the words "**proves**" and "**asks**". Exporting the machines isn't enough. The proof must reach Customs, and somebody must request the release.
+
+An old bond that nobody closed can stop a client from getting a new one, because the bank still counts it.
+
+=== KEY CONCEPT ===
+HEADING: When the promise is broken
+BODY:
+Section 122 deals with goods that entered at a lower rate, or free of duty, for a **special purpose** or a **particular person**. They can be forfeited to the State if the conditions aren't followed, or if they are sold or transferred to someone else.
+
+For example, a hospital imports beds under an exemption. A year later it sells twenty of them to a hotel. The hotel wasn't the reason for the exemption. Those beds are now at risk.
+
+What should the hospital have done? It should have asked Customs **before** the sale. There may be a legal way, such as paying the duty first.
+
+Other results are possible too:
+
+- the duty becomes payable;
+- the bond is called, and the bank pays and then asks the client for the money;
+- an audit looks at older shipments;
+- the next request for relief is refused or examined more closely.
+
+Lesson 14.2 covers penalties. For now, remember that a change of plan isn't a crime if you **tell Customs first**.
 
 === WORKED EXAMPLE ===
-HEADING: A warehouse's partial entry: the reconciliation walked
+HEADING: One thousand bags of cement additive
 BODY:
-Step 1. The declared relief. An importer's machinery consignment — 100 machines — sits in a private bonded warehouse under the suspense: the duty deferred, the bond secured, the keeper's records accounting for the 100 machines' entry and position.
+**The situation.** Fuseini keeps a bonded warehouse. An importer deposited 1,000 bags. The duty on each bag is GHS 40. An officer will visit tomorrow.
 
-Step 2. The actual outcome, part one. A buyer purchases 60 machines for the Ghanaian market. The exit is section 88's entry of warehoused goods: the duty on the 60 machines' value is paid, the goods leave the regime, and the keeper's records show the removal and the entry.
+**Step 1: List the goods that left.**
 
-Step 3. The reconciliation. The declared relief covered 100 machines; the actual outcome is 60 machines entering home use with duty paid, 40 machines still secured. Section 110(2)'s machinery releases the corresponding part of the guarantee — the security's exposure reduced to the 40 machines' duty — and the reconciliation's file shows the declared relief, the partial outcome, and the proportional release.
+- Home use, duty paid: 600 bags
+- Exported: 250 bags
+- Total out: **850 bags**
 
-Step 4. The remaining suspense. The 40 machines' suspense continues: the bond's remaining exposure, the keeper's records still accounting, the goods' next destiny — another entry, or a re-exportation — to be reconciled when it happens.
+**Step 2: Find what should be there.** 1,000 − 850 = **150 bags**.
 
-Step 5. The audit's readiness. The file shows the walk: the declared relief, the partial entry, the duty's payment on the entered share, the guarantee's proportional release. The audit's questions are answered before they are asked.
+**Step 3: Count.** There are only **140**. Ten bags are missing.
 
-What does this example demonstrate? The reconciliation's walk is the relief's story in three states — declared, actual, adjusted — and section 110(2)'s proportional release is the machinery's answer to the partial outcome.
+**Step 4: Look for the reason.** He checks the papers, the other rooms and the day of the last delivery. He finds nothing.
 
-Key lesson: the partial reconciliation is the normal case — the file that shows the walk is the file the audit trusts.
+**Step 5: Know the cost.** Duty on ten bags is GHS 400. The penalty for goods that can't be produced is 300% of the duty, or GHS 1,200. Together: **GHS 1,600**.
+
+**Step 6: Tell the truth.** He reports the difference and shows his search. He doesn't write "150" and hope.
+
+**What this shows.** The sum took five minutes. If he had done it every month, he would have known **which month** to investigate.
 
 === WORKED EXAMPLE ===
-HEADING: A bond's release abroad, and the discharge discipline
+HEADING: The deposit that nobody asked for
 BODY:
-Step 1. The scene. At a European administration, a trader's warehoused goods are fully entered into home use: the duty paid, the procedure's suspense resolved. The bond that secured the duty is due for discharge.
+**The situation.** A company brought in lighting equipment for a concert under temporary admission and paid a cash deposit of GHS 25,000. The equipment left Ghana on time. Eight months later, the accountant asks Naa Dei, the agent, "Where is our money?"
 
-Step 2. The discharge machinery. The administration's security release runs the section 110 analogue: the customs liability is extinguished by the payment, and the guarantee is released — the bond's discharge documented, the surety's liability ended with the principal's.
+**Step 1: Check the promise.** The goods had to leave in time, and they did.
 
-Step 3. The discipline. The discharge's file shows the liability's extinction (the payment's evidence), the guarantee's release, and the records' closure — the security's life from taking to release, documented.
+**Step 2: Check the proof.** The export declaration is in the file. But nobody sent it to the office that holds the deposit.
 
-Step 4. The transfer. Ghana's section 110(1) provides the same machinery in the same logic: the guarantee released where the customs liability is extinguished or can no longer arise. The learner who understands the release's condition — the liability's extinction — reads any administration's discharge correctly.
+**Step 3: See the problem.** For that office, the case is still **open**. It doesn't know that the equipment has gone.
 
-What does this example demonstrate? The security's life is the liability's shadow — taken when the duty is deferred, released when the duty is extinguished — and the discharge's file is the shadow's end.
+**Step 4: Complete it.** Naa Dei sends the entry, the proof of export, the deposit receipt and a request for release. She asks Customs whether the delay causes any difficulty.
 
-Key lesson: the bond's release is the liability's extinction, documented — and the file that proves the extinction is what the release runs on.
+**Step 5: Change the routine.** From now on, a file isn't closed when the goods leave. It is closed when the **security** is returned.
+
+**What this shows.** The company kept its promise but forgot to prove it.
 
 === IMPORTANT NOTE ===
-HEADING: The failure's offence machinery is Module 14's
+HEADING: Keep the proof for six years
 BODY:
-The reconciliation's failures — the goods used contrary to their authorised purpose (section 122), the goods removed without the machinery (section 83's territory), the records that do not account — can escalate into the offence machinery: the penalties, the prosecution, the administrative consequences. This lesson's boundary stops at the naming: section 122's subject is named, the provisions' machinery is cited, and the offence content is Module 14's file — with the spec's C4.4 amounts ban enforced there and here, because the unapplied amendments move exactly those figures. The learner's discipline: the reconciliation's advice names the failure and the duty's revival (the civil machinery) and states the boundary — the offence content is the separate file the Module 14 lessons carry, and the client whose questions cross the boundary is told which lesson answers them. The boundary is stated, not guessed at.
+Act 891 asks people in customs business to keep their records for **six years**. For relief goods, this includes the papers that show how the case ended.
 
-=== IMPORTANT NOTE ===
-HEADING: The reconciliation's habit: reconcile as you go
-BODY:
-The reconciliation's worst version is the year-end surprise: a year of movements discovered unreconciled, the security's exposure unclear, the records' gaps found at the audit. The lesson's habit prevents it: reconcile as you go — each movement's provision named, each duty's settlement recorded, each partial release claimed under section 110(2) when the part's liability extinguishes. The keeper's records under section 80 and the trader's file under section 9 reconcile continuously, and the audit under section 7 finds a trail rather than a gap. The learner's deliverable is the habit's product: the file whose reconciliation is current — because the reconciliation that runs with the goods is the reconciliation that never runs behind them, and the year-end surprise is the habit's absence, not the regime's complexity.
+If an officer asks in year five where the machines went, "I think we exported them" isn't an answer. The export declaration is.
 
 === MCQ 1 ===
 QUESTION:
-A trader's 100 machines sit in a bonded warehouse under suspense. The trader enters 60 into home use with duty paid, and asks about the bond securing the remaining goods. Which option best states the security's position under section 110?
+What does reconciliation mean for goods under duty relief?
 
 POINTS: 1
 OPTIONS:
-1. The bond remains fully liable for all 100 machines, because bonds are indivisible.
-2. The corresponding part of the guarantee is released: section 110(2) provides that where the liability is extinguished in part, or may arise only in respect of part of the secured amount, the Commissioner-General releases the corresponding part on the request of the person concerned — the 60 machines' duty is settled, and the bond's exposure drops to the 40 machines' duty.
-3. The bond is void entirely once any goods are entered.
-4. The bond's release requires the warehouse's full closure first.
-CORRECT: 2
+1. Comparing the records and explaining differences
+2. Asking the supplier for a lower price for the goods
+3. Paying the duty twice in order to avoid penalties
+4. Moving the goods to a larger bonded warehouse
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. Section 110(2) of Act 891 provides the partial release: where the customs liability or liability for other charges is extinguished in part, or may arise only in respect of part of the amount secured, the Commissioner-General releases the corresponding part of the guarantee on the request of the person concerned. The scenario's 60 machines' duty settlement extinguishes that share of the liability, and the corresponding part of the bond's security is released — the 40 machines' exposure remaining.
+The correct answer is Answer 1. The goods that came in must equal the goods that left plus those that are still there.
 
-Answer 1 invents an indivisibility the subsection's proportional language refutes. Answer 3 dissolves the whole security on a partial entry — the machinery's answer is the proportional release. Answer 4 invents a sequencing condition; the release runs on the liability's extinction, per request.
-
-The takeaway: the security's release follows the liability's extinction, part for part — the partial entry's duty settled is the partial bond's release, claimed by the person concerned.
+Answers 2, 3 and 4 have nothing to do with checking the records.
 
 === MCQ 2 ===
 QUESTION:
-The surety on a procedure's bond dies, and the Commissioner-General doubts the remaining security's adequacy. Which option best states the machinery's response?
+A warehouse received 800 cartons. Duty was paid on 500, and 180 were exported. How many should be there now?
 
 POINTS: 1
 OPTIONS:
-1. Nothing happens until the duty becomes payable.
-2. Section 109(2) provides the new-security power: the Commissioner-General may require a new bond or other security where the person under the bond or a surety dies, becomes bankrupt, departs the country leaving insufficient property, or is otherwise unable — in the Commissioner-General's opinion — to satisfy the security; and section 111 states the bond is taken on behalf of the Authority and cancellable by the Commissioner-General's order.
-3. The surety's death voids the bond, releasing the goods from the procedure.
-4. The warehouse keeper assumes the surety's liability automatically.
-CORRECT: 2
+1. 300 cartons
+2. 620 cartons
+3. 120 cartons
+4. 680 cartons
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. Section 109(2) of Act 891 provides the new-security power expressly: where the person under the bond or security or a surety dies, becomes bankrupt or enters into an arrangement or composition with or for the benefit of creditors, departs the country without leaving sufficient property to satisfy the whole amount, or is for any other reason — in the Commissioner-General's opinion — unable or likely to be unable to satisfy the bond or security, the Commissioner-General may require a new bond or other form of security. Section 111 frames the security as taken on behalf of the Authority, valid, and cancellable by the Commissioner-General's order.
+The correct answer is Answer 3. 500 + 180 = 680 cartons have left, and 800 − 680 = 120.
 
-Answer 1 waits for the liability — the power is preventive, exercised on the security's adequacy. Answer 3 dissolves the procedure on the surety's death; the machinery's answer is the new security, not the regime's collapse. Answer 4 invents an automatic transfer that no provision carries.
-
-The takeaway: the security's adequacy is a standing state under review — the surety's death engages the new-security power, and the regime's protection is the machinery's response.
+Answer 1 forgets the exports. Answer 2 forgets the cartons for home use. Answer 4 is the number that left.
 
 === MCQ 3 ===
 QUESTION:
-Goods admitted under a procedure for processing are instead sold in the local market. Which option best states the lesson's treatment of this use?
+A charity imported a generator free of duty for its clinic. It now wants to sell it to a shop. What should it do first?
 
 POINTS: 1
 OPTIONS:
-1. The sale is the procedure's normal completion, and no adjustment follows.
-2. The sale is section 122's subject — goods used contrary to authorised purpose — and the lesson's treatment is the reconciliation's: the deferred duty's question revives for the sold goods, the file shows the breach and the revenue's response, and the offence machinery for the false or unauthorised dealing is Module 14's boundary, with spec C4.4's amounts ban enforced there.
-3. The sale triggers the goods' immediate destruction.
-4. The sale is allowed if the buyer pays the transport costs.
+1. Sell it quickly, before an audit begins.
+2. Ask Customs before the sale takes place.
+3. Give it to the shop without an invoice.
+4. Remove the serial number from the machine.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 122 of Act 891 names the failure's subject: goods used contrary to authorised purpose. The lesson's reconciliation block states the treatment: the deferred duty's question revives for the goods whose use broke the procedure's conditions — the file shows the breach (the goods' actual use against the authorised purpose) and the revenue's response (the duty's settlement at the home-use rate) — and the offence machinery for the dealing is Module 14's file, with the spec's C4.4 ban on amounts enforced there and here.
+The correct answer is Answer 2. The relief was given for a special use, so a change must be discussed with Customs first.
 
-Answer 1 normalises the breach as a completion — the procedure's completion is the authorised use, and the sale is its contradiction. Answer 3 invents a destruction that no provision states. Answer 4 invents a cost-based cure for a condition's breach.
+Answers 1, 3 and 4 break the conditions or hide what happened.
 
-The takeaway: the goods' use contrary to the authorised purpose is the reconciliation's failure mode — the duty revives, the file records the breach and the adjustment, and the offence machinery is the boundary's other file.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 9, 81, 108 to 111 and 122. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Exemptions Act, 2022 (Act 1083). https://gra.gov.gh/wp-content/uploads/2023/04/Ghana-Exemption-ACT-2022-2-1.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- The security machinery — ACT, ss.108-111 (forms of security; surety's joint and several liability; the new-security power; release and cancellation of the guarantee; validity of bond), quoted.
-- Goods used contrary to authorised purpose — ACT, s.122 (named; the offence machinery reserved to Module 14).
-- The keeper's records — ACT, s.80; the trader's records — ACT, s.9; post-clearance audit — ACT, s.7; record defined — ACT, s.151.
-- Private bonded warehouse, warehouse keeper defined — ACT, s.151; the licence's conditions and revocation — ACT, s.47.
-- The relief provisions' promises (temporary admission s.75; warehousing ss.79-88; drawback s.106) — ACT, cited as the promises the reconciliation checks.
-- Offence machinery and penalty amounts reserved to Module 14 — spec C4.4 applied; anti-repetition: 4.4's machinery tour and 10.1's regime depth referenced, not re-taught (spec §7).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Forms of security: section 108. New bond: section 109(2). Full and partial release: section 110. Special-purpose goods: section 122. Goods not produced: section 81(2). Six years: section 9(5).
+- "Acquittal" is a trade word. The sections read here speak of releasing the guarantee.
+- Monthly checks and a list of open cases are good practice, not rules in the Act.
+- All people, companies and figures are fictional.

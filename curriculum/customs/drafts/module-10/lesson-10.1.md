@@ -1,165 +1,191 @@
-=== KEY CONCEPT ===
-HEADING: The warehousing regime: duty parked, control full
-BODY:
-The warehousing regime is the suspense machinery at its fullest: goods sit secured in a private bonded warehouse — the building or place appointed by the Commissioner-General and licensed to be a place where goods to be warehoused are secured — with the duty question parked until the goods' destiny resolves it. Section 79 provides the regime's entry: the private bonded warehouse; section 5(1)(d) provides its place in the customs-controlled area's permitted activities: the storage and processing of imported goods under bond.
+# Lesson 10.1: Customs warehousing, bonds, entries and removals
 
-The regime's two anchors were taught earlier and are now worked: the licence (section 47(1)'s three conditions — the due licence, the keeper's deposited bond, the prescribed fees) and the appointment (section 79's regime, where the warehoused goods are secured). The keeper — section 151's warehouse keeper, the person licensed to operate the private bonded warehouse — is the regime's accountable professional.
+=== SUMMARY ===
+Lesson 4.4 showed what a bonded warehouse is. This lesson follows the goods through it: how they go in, what the bond protects, how they come out, and what happens when something goes wrong.
 
-This lesson works the regime as the keeper runs it: the licence held, the bond deposited, the records kept, the movements choreographed, the failures named. The licence is in an approved form (section 47(2)) and revocable at any time (section 47(3)) — the regime's permission is alive, and the keeper's compliance is what keeps it.
-
-=== KEY CONCEPT ===
-HEADING: The keeper's records: the regime's account of itself
-BODY:
-Section 80 requires records to be kept in the bonded warehouse, and the requirement is the regime's spine. The goods under suspense are the revenue's security: every entry into the warehouse, every removal, every delivery must be on the keeper's records, because the records are how customs knows what is under suspense at any moment — and how the bond's exposure is measured.
-
-Section 151's record definition carries the keeper's records whole: information kept in the ordinary course of business pertaining to any customs activity — statements, declarations, documents, data, books, papers, correspondence, accounts, financial accounting data. The warehouse's records are that definition in operation: the goods' entry, their stowing and position, their removals and deliveries, each accounted.
-
-The audit provisions connect: section 7's post-clearance audit and the verification powers read the keeper's records, because the records are the regime's account of itself. A keeper whose records are complete can answer any question about the warehouse — what is secured, for whom, since when, moved where. A keeper whose records are incomplete is running a security the revenue cannot verify — and section 80's duty is what makes that incompleteness a breach, not a backlog.
+=== OBJECTIVES ===
+- Follow goods from the port into a bonded warehouse.
+- Explain what the bond protects.
+- Describe the ways in which goods can leave.
+- Calculate duty on goods taken out in parts.
+- Recognise actions that put the goods at risk.
 
 === KEY CONCEPT ===
-HEADING: The movement choreography: removals, deliveries, stowings, entries
+HEADING: Going in
 BODY:
-Goods under suspense still move, and the Act choreographs each movement.
+Goods don't become "bonded" because a truck parks outside a warehouse. There is an order to follow:
 
-Section 85 governs the removal — from a transit shed or from one warehouse to another: goods changing controlled places under control, the suspense travelling with them. Section 86 provides delivery in special circumstances — the Act's valve for cases the ordinary rules do not fit, under the conditions it states. Section 87 governs the stowing of goods — the physical arrangement inside the warehouse, under the regime's rules. Section 88 provides the entry of warehoused goods — the suspense's resolution: the goods enter home use, the duty is paid, and the regime's account closes for them.
+1. The importer checks that the goods are of a kind that may be warehoused.
+2. The agent declares them for **warehousing**, not for home use.
+3. The goods move from the port under customs control, usually with a licensed bonded carrier.
+4. The warehouse receives them, and the quantity is checked.
+5. The keeper records them and gives a receipt.
 
-The bonded carrier's role runs through the removals: section 151 defines it as the carrier licensed to transport bonded goods within the country, and section 45 is its licence — the movements between controlled places are its lawful work.
+Section 85 of Act 891 adds a practical rule. Goods may not leave a transit shed for a warehouse unless that warehouse can **receive them when they arrive**. So call the warehouse before you send the truck.
 
-The choreography's principle: every movement happens under a provision, is recorded under section 80, and carries the suspense with the goods. Goods moved lawfully carry their suspense; goods moved outside the machinery meet the failure provisions.
+Section 79 says that the goods must be kept in the packages in which they were imported. Nobody may change the goods, the packing, or the marks and numbers without an officer's permission.
+
+Why so strict? Marks and numbers link the goods to the documents. If they disappear, nobody can prove which goods these are.
 
 === KEY CONCEPT ===
-HEADING: The failure provisions: the regime's named risks
+HEADING: What the bond protects
 BODY:
-Sections 81 to 84 name the regime's failure modes, and their sequence reads like the security manual the suspense needs.
+While goods are in the warehouse, the State hasn't received its duty. A **bond** protects the State during that time. It is a written promise to pay if the conditions aren't met.
 
-Section 81: goods not duly removed — goods that should have left the regime and did not, with the Act's response. Section 82: unlawful access — persons in the warehouse who should not be there, next to the secured revenue. Section 83: unauthorised removal of goods — goods leaving the regime outside its machinery. Section 84: destruction and stealing of goods — the security's worst failures, with the Act's response.
+Usually two parties stand behind it:
 
-Each provision exists because the suspense is only as strong as its controls: the bond secures the duty (section 47(1)(b)), the records account for the goods (section 80), and the failure provisions name what happens when the controls are breached. The learner reads them as the regime's risk register, written into the Act — the things that can go wrong with secured goods, and the provisions that answer.
+- the **principal**, who makes the promise, such as the warehouse keeper;
+- the **surety**, such as a bank or an insurance company, which supports it.
 
-The boundary holds: the penalties and offences these failures can carry are Module 14's. This lesson names the provisions and their subjects; the offence content waits.
+Section 109 says that they are liable **jointly and severally**. In plain words, Customs may ask either of them for the whole amount. It doesn't have to ask the principal first.
+
+A bond has a limit. Suppose that a warehouse has a bond for GHS 500,000, and the goods inside already carry duty of GHS 460,000. A new shipment with duty of GHS 90,000 would bring the total to GHS 550,000. The security would no longer be enough.
+
+So "Is there space?" is only half of the question. Ask also, **"Is there room under the bond?"**
 
 === KEY CONCEPT ===
-HEADING: The bonded carrier and the movement security
+HEADING: Coming out
 BODY:
-The goods' movements between controlled places run on the carrier's licence, and the carrier's licence runs on the security machinery.
+Goods can leave a bonded warehouse in several ways:
 
-The bonded carrier — section 151's definition, the carrier licensed to transport bonded goods within the country — holds section 45's licence for the movements the regimes require: section 95(1)(a)'s transit movements "by a bonded carrier", the warehousing regime's removals between places. The carrier's licence is the movement's lawfulness: goods under suspense moved by an unlicensed carrier are goods leaving the regime's control.
+| Way out | What happens to the duty |
+|---|---|
+| Home use in Ghana | It is paid before the goods leave. |
+| Export | It isn't paid, but the export must be proved. |
+| Stores for a ship or aircraft | It isn't paid if the goods really go on board. |
+| Another bonded warehouse | It stays suspended. |
 
-The movement's security runs on the machinery of sections 108 to 111: the forms of security (section 108 — a cash deposit or its equivalent; a bond given by a reputable bank, financial institution or insurance guarantor; an undertaking by an authorised economic operator), the surety's joint and several liability (section 109), the release and cancellation of the guarantee (section 110), and the bond's validity (section 111 — taken on behalf of the Authority, valid even if given by a person under twenty-one, cancellable by the Commissioner-General's order).
+Each way needs its own **entry** first. An entry is the declaration that tells Customs what will happen to the goods.
 
-The learner's chain: the goods' movement is lawful because the carrier is licensed, the movement is recorded, and the security stands behind the duty the movement defers.
+Section 88 sets the time limits that you met in lesson 4.4. If the owner needs longer, section 92 allows an application to **re-warehouse** the goods for up to twelve more months. An officer may examine them, and duty is paid on anything that is missing.
+
+Ask for this **before** the time ends. A request made after the last day begins with a problem.
 
 === KEY CONCEPT ===
-HEADING: The keeper's compliance is the licence's life
+HEADING: Which rate applies?
 BODY:
-The regime's permission is alive, and the keeper's compliance is what keeps it alive. Section 47(3) lets the Commissioner-General revoke the licence at any time, with the licence fee's refund constrained to cases the subsection considers unreasonable or hardship-causing to withhold. Section 109 lets the Commissioner-General require a new bond or security where the bonded person or a surety dies, becomes bankrupt, departs the country leaving insufficient property, or is otherwise unable — in the Commissioner-General's opinion — to satisfy the security.
+Goods may stay in a warehouse for months. Exchange rates and duty rates can change in that time. So which ones do we use?
 
-The keeper's compliance is therefore the licence's continuing condition: the records kept (section 80), the goods secured, the movements lawful, the bond's surety solvent. The regime's permission is not a founding event — it is a standing state, and the provisions keep it under review.
+Section 91 says that duty on goods entered for home use is based on the CIF value in foreign currency, the rate of duty, and the rate of exchange **at the time of ex-warehousing**. "Ex-warehousing" means taking the goods out of the warehouse.
 
-The learner's advice to a warehouse operator: the licence is the business, and the compliance is the licence — the records, the bond, the movements' lawfulness. The provisions' review powers are the regime's quality control, and the operator's discipline is what keeps the review uneventful.
+Example: goods have a CIF of USD 40,000, and the duty is 20%.
+
+- On arrival, one dollar was GHS 11.00. Duty would have been 40,000 × 11.00 × 20% = **GHS 88,000**.
+- When they leave, one dollar is GHS 11.50. Duty is 40,000 × 11.50 × 20% = **GHS 92,000**.
+
+The importer pays GHS 4,000 more. If the cedi had become stronger, he would have paid less.
+
+A bonded warehouse lets you delay payment. It doesn't **freeze** the price. Tell clients this before they choose it.
+
+=== KEY CONCEPT ===
+HEADING: What puts the goods at risk
+BODY:
+Section 83 lists things that can cost the owner the goods themselves. They include:
+
+- goods that were entered for warehousing but never arrived there;
+- goods that were hidden, or removed for illegal mixing;
+- goods moved from their place without an officer's permission;
+- goods taken out for export without the proper authority.
+
+If goods that should have been entered are taken out without an entry, the keeper or the person who deposited them must pay the duty **at once**. There can also be a penalty of up to three hundred per cent of the duty.
+
+People who help are in danger too. A person who helps to take goods out before they are properly entered commits an offence. The Act allows a fine and up to five years in prison.
+
+Many problems begin with a small favour: "Just give me ten cartons today. I will bring the papers tomorrow." The answer must be no. Until the entry is complete, those cartons can't leave.
 
 === WORKED EXAMPLE ===
-HEADING: Goods warehoused, removed, entered — the keeper's year
+HEADING: Paint in four parts
 BODY:
-Step 1. The entry into suspense. An importer's machinery consignment arrives without a buyer. The importer places the goods in a licensed private bonded warehouse: the keeper's licence (section 47), the deposited bond (section 47(1)(b), under the security machinery), and the goods' entry recorded under section 80. The duty question is parked; the goods are secured.
+**The situation.** Akua imports 2,000 tins of paint with a total CIF of USD 20,000. She puts them in a bonded warehouse and plans to take out 500 tins every two months. The duty rate is 20%.
 
-Step 2. The wait and the stowing. The goods are stowed per section 87, their position recorded. The keeper's records show the goods' entry, position and status — the regime's account of the suspense.
+**Step 1: Find the value of one part.** 500 of 2,000 tins is one quarter. USD 20,000 ÷ 4 = **USD 5,000**.
 
-Step 3. A partial removal. A buyer purchases half the goods for the Ghanaian market. The exit is section 88's entry of warehoused goods: the duty on the sold goods is paid, and the goods leave the regime. The keeper's records show the removal and the entry — the account reconciles: half the goods out with duty, half still secured.
+**Step 2: Calculate the first part.** The rate is GHS 11.00. The CIF is GHS 55,000, so the duty is **GHS 11,000**.
 
-Step 4. A removal to another warehouse. The remaining goods move to a warehouse nearer the new buyer: section 85's removal — from one warehouse to another, under control, the suspense travelling with the goods, the movement on the records at both ends.
+**Step 3: Calculate the second part.** The rate is now GHS 11.40. The CIF is GHS 57,000, so the duty is **GHS 11,400**.
 
-Step 5. The year's account. The keeper's records reconcile the whole year: goods in, goods stowed, goods removed under section 88 with duty, goods moved under section 85 under control — every movement a provision, every provision on the records.
+**Step 4: Remember the other taxes.** VAT and the levies are also due on each part. They are left out here to keep the sums short.
 
-What does this example demonstrate? The regime runs as a choreography of recorded movements — each exit and transfer named by its provision, the records reconciling the whole.
+**Step 5: Watch the calendar.** Four parts, two months apart, fit into twelve months. A fifth or sixth part might not.
 
-Key lesson: the keeper's records are the regime's account — and the year that reconciles is the year the licence stays safe.
+**What this shows.** Each part is calculated on **its own day**. Akua can't use the figures from her first bill for the second.
 
 === WORKED EXAMPLE ===
-HEADING: An unauthorised removal, and the provisions that answer
+HEADING: Ten cartons before the papers
 BODY:
-Step 1. The failure. During a warehouse's night shift, goods under suspense are removed without the keeper's records, without the removal machinery, without the duty's settlement. The morning's stock check finds the gap.
+**The situation.** Nii Armah manages a bonded warehouse. On Friday evening an importer asks for ten cartons of cooking oil. "The entry will be approved on Monday," he says. The duty on them is GHS 1,500.
 
-Step 2. The provisions engaged. Section 83's unauthorised removal names the failure; section 80's records show the goods were secured and are now unaccounted; section 81's goods-not-duly-removed machinery and section 84's destruction-and-stealing provisions sit behind the regime's answers. The bond's security — the machinery of sections 108 to 111 — answers the duty the missing goods put at risk.
+**Step 1: Ask what has been done.** The declaration has been prepared, but the goods haven't been released.
 
-Step 3. The keeper's position. The keeper's accountability is the regime's design: the records showed the goods secured, and the failure is the security's test. The licence's review (section 47(3)) and the surety's machinery (section 109) are the regime's responses.
+**Step 2: Think about the risk.** If the cartons leave now, they leave without a complete entry. The duty of GHS 1,500 would be due at once. A penalty could be up to three times that, or GHS 4,500.
 
-Step 4. The boundary. The offence machinery — the criminal and administrative consequences for the persons responsible — is Module 14's territory. This lesson's scope is the regime's answer: the provisions engaged, the security answering, the records showing what the regime lost.
+**Step 3: Add it up.** The favour could cost GHS 1,500 + GHS 4,500 = **GHS 6,000**. The keeper could also lose his good name with Customs, and perhaps more.
 
-Step 5. The lesson transferred. The keeper's discipline is the prevention: records complete, access controlled, movements lawful — because the regime's failures are named in the Act, and the Act's answers are not clerical.
+**Step 4: Offer something legal.** He promises to have the cartons ready at the door on Monday morning, so that no time is lost after the release.
 
-What does this example demonstrate? The failure provisions are the regime's named risks — and the security is the reason the revenue can afford the wait.
-
-Key lesson: the keeper's records are the regime's first defence; the failure provisions are its second; and the bond is the revenue's.
+**What this shows.** A good keeper can say no to the request and still help the customer.
 
 === IMPORTANT NOTE ===
-HEADING: This is the regime lesson; Module 4 was the tour
+HEADING: The time limits come from Act 891
 BODY:
-Module 4.4 walked the suspense machinery as Module 4's fourth stop — the idea, the licence, the records, the movements, the failures — and this lesson works the same provisions as the regime the keeper runs. The anti-repetition discipline is kept by the angle: Module 4.4 made the machinery legible inside the suspense context; this lesson is the keeper's operating manual — the licence's life, the records' discipline, the movements' choreography, the failures' provisions, the security's chain. A learner who studied Module 4.4 will recognise the provisions; the blocks here add the regime's running depth. The brief's boundary holds: the State warehouse's auction and allocation (lesson 10.2), the reliefs (10.3), the reconciliation's machinery (10.4) wait for their own lessons — this lesson's warehouse stops at its own provisions.
+The periods in this lesson are those in Act 891. Reports suggest that the newer Customs Act, 2026 (Act 1179) shortens some warehousing periods. We could not verify its text or see how it works in practice, so this lesson doesn't teach it.
 
-=== IMPORTANT NOTE ===
-HEADING: The bond is not paperwork — it is the regime's financial architecture
-BODY:
-Section 47(1)(b)'s deposited bond runs through the machinery of sections 108 to 111, and the learner should read the chain as the regime's financial architecture: the bond taken on behalf of the Authority (section 111(a)), valid even if given by a person under twenty-one (section 111(b)), cancellable by the Commissioner-General's order (section 111(c)); the surety jointly and severally liable with the principal (section 109(1)); the guarantee released where the liability is extinguished, in whole or in corresponding part (section 110(1)-(2)). The chain's meaning: the duty the suspense defers is not merely postponed — it is collateralised by the bond, backed by the surety, and released only when the liability is discharged. The keeper's bond is the revenue's reason to wait.
+Before you advise a client, ask Customs which rule applies on that day.
 
 === MCQ 1 ===
 QUESTION:
-A warehouse keeper's stock verification finds goods recorded as present that are physically missing. Which combination of provisions does the regime's response run through?
+What should an agent confirm before sending goods from the port to a bonded warehouse?
 
 POINTS: 1
 OPTIONS:
-1. Section 85's removal provisions — the goods are treated as lawfully moved to another warehouse.
-2. Section 80's records (the goods were accounted as secured), section 83's unauthorised removal and section 84's destruction and stealing provisions (the failure provisions), and the security machinery of sections 108-111 (the bond answering the duty the missing goods put at risk).
-3. Section 88's entry provisions — the goods are treated as entered into home use.
-4. Section 52's uncleared-goods machinery — the goods are treated as never warehoused.
-CORRECT: 2
+1. That all the goods have already been sold
+2. That the duty has been paid in full
+3. That the warehouse can receive them
+4. That the packages have been opened
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The regime's failure machinery is the answer's chain: section 80 of Act 891 required the keeper's records to account for the goods as secured — the records show what the regime lost; section 83's unauthorised removal and section 84's destruction and stealing provisions name the failure's kinds; and the security behind the suspense — the bond deposited under section 47(1)(b), running through sections 108 to 111's machinery (the forms of security, the surety's joint and several liability, the release and cancellation rules, the bond's validity) — answers the duty the missing goods put at risk.
+The correct answer is Answer 3. Section 85 says that goods shouldn't move unless they can be received on arrival.
 
-Answer 1 converts the failure into a lawful removal — the opposite of the records' account. Answer 3 converts the failure into a duty payment that was never made. Answer 4 dissolves the regime's records into a state the goods never held.
-
-The takeaway: the failure provisions name the regime's risks, the records prove what was lost, and the bond answers the duty — the three provisions are the failure's answer, read together.
+Answers 1 and 2 aren't needed, because goods are warehoused before sale and before duty is paid. Answer 4 goes against the rule on keeping the original packages.
 
 === MCQ 2 ===
 QUESTION:
-A bonded warehouse's keeper has kept incomplete records for three months. Which option best states the position under the regime?
+Goods entered a bonded warehouse in January and leave for home use in June. Which exchange rate is used for the duty?
 
 POINTS: 1
 OPTIONS:
-1. The records are the keeper's internal matter, and customs's interest begins only at removal.
-2. Section 80's records duty is the regime's spine — the goods under suspense are the revenue's security, and the records are how customs knows what is secured and how the bond's exposure is measured; incomplete records are a breach of the duty, and the licence (section 47(3)) and the surety machinery (section 109) are the regime's review powers.
-3. The records duty applies only when the warehouse is full.
-4. The records duty applies only to imported goods, not to goods under processing.
-CORRECT: 2
+1. The rate when they leave in June
+2. The rate when they arrived in January
+3. The average rate from January to June
+4. The rate printed on the seller's invoice
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. Section 80 of Act 891 requires records to be kept in the bonded warehouse — and the lesson's records block states why: the goods under suspense are the revenue's security, every entry, removal and delivery must be accounted, and the records are how the bond's exposure is measured. Section 151's record definition carries the keeper's records whole. The regime's review powers — the licence's revocation under section 47(3), the new-bond machinery under section 109 — are what an incomplete-records breach engages.
+The correct answer is Answer 1. Section 91 uses the rate at the time of ex-warehousing.
 
-Answer 1 dissolves the records duty into a removal-time formality; the records are the regime's continuing account. Answer 3 invents a capacity condition. Answer 4 invents a goods-kind limit — section 5(1)(d)'s storage and processing under bond is the regime's activity, and the records cover it.
-
-The takeaway: the keeper's records are the regime's account of itself — the duty is continuing, the review powers are alive, and the incomplete records are the licence's breach.
+Answers 2, 3 and 4 aren't what the section says.
 
 === MCQ 3 ===
 QUESTION:
-The surety on a bonded warehouse's bond becomes bankrupt. Which option best states the Commissioner-General's power and the regime's response?
+A bank is the surety on a bond. The principal doesn't pay. What may Customs do?
 
 POINTS: 1
 OPTIONS:
-1. Nothing: the surety's status is the surety's private matter until a claim is made.
-2. The Commissioner-General may require a new bond or other security: section 109(2) provides the power where the person under the bond or a surety dies, becomes bankrupt or enters into an arrangement with creditors, departs the country leaving insufficient property, or is otherwise unable — in the Commissioner-General's opinion — to satisfy the security; and section 111 provides that the bond is taken on behalf of the Authority and cancellable by the Commissioner-General's order.
-3. The bond is void immediately, and the goods are released from the regime.
-4. The surety's bankruptcy transfers the bond to the warehouse keeper personally, with no further formality.
-CORRECT: 2
+1. Ask the bank for half of the amount only.
+2. Wait until the principal has more money.
+3. Cancel the duty, because the bond has failed.
+4. Ask the bank for the whole amount secured.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 109(2) of Act 891 provides the new-security power: where the person under the bond or a surety dies, becomes bankrupt or enters into an arrangement or composition with or for the benefit of creditors, departs the country without leaving sufficient property, or is for any other reason — in the Commissioner-General's opinion — unable or likely to be unable to satisfy the bond or security, the Commissioner-General may require a new bond or other form of security. Section 111's validity provisions (the bond taken on behalf of the Authority; cancellable by the Commissioner-General's order) frame the regime's security as a standing, reviewable state.
+The correct answer is Answer 4. The principal and the surety are jointly and severally liable, so either may be asked for the full amount.
 
-Answer 1 waits for the claim — the provision's power is preventive, exercised on the insolvency itself. Answer 3 dissolves the regime on the surety's failure; the machinery's answer is a new security, not a release. Answer 4 invents an automatic transfer with no provision behind it.
+Answers 1, 2 and 3 would take away the protection that the bond is meant to give.
 
-The takeaway: the security is a standing state under review — the surety's insolvency engages the new-security power, and the regime's protection is the machinery, not the hope.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 47, 79 to 92 and 109. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). File: gh-act-li-2016-2248-publication-document.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- Private bonded warehouse and warehouse keeper defined; record, bonded carrier defined — ACT, s.151, quoted.
-- The licensing conditions and the bond — ACT, s.47(1)-(3); the warehousing regime — ACT, ss.79-88 (s.79 private bonded warehouse; s.80 records; s.81 goods not duly removed; s.82 unlawful access; s.83 unauthorised removal; s.84 destruction and stealing; s.85 removal; s.86 delivery in special circumstances; s.87 stowing; s.88 entry of warehoused goods), quoted or cited.
-- Storage and processing under bond — ACT, s.5(1)(d); bonded carrier licensing — ACT, s.45; transit movement by bonded carrier — ACT, s.95(1)(a).
-- The security machinery — ACT, ss.108-111 (forms of security; surety's joint and several liability; release and cancellation; validity of bond), quoted.
-- Records and the audit — ACT, s.9, s.7, s.151.
-- Offence machinery reserved to Module 14 — the brief's boundary; spec C4.4's amounts ban applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Packages, marks and permission: section 79(2) and (3). Receiving on arrival: section 85(2). Risks and penalties: section 83. Time limits: section 88. Duty and exchange rate: section 91. Re-warehousing: section 92. Surety: section 109(1).
+- The point about room under the bond is general practice, not a rule read in the Act.
+- Exchange rates, people and companies are fictional.
