@@ -91,10 +91,10 @@ A school in Cape Coast orders 40 desktop computers from an electronics supplier 
 Which option best explains the complete logistics process?
 POINTS: 1
 OPTIONS:
-1. Transporting the computers from Accra to Cape Coast without considering other activities
+1. Hiring a reliable truck and driver to carry the computers from Accra to Cape Coast on the agreed day.
 2. Coordinating order processing, packaging, transportation, delivery, and confirmation of receipt.
-3. Purchasing the computers and leaving all delivery arrangements to the school.
-4. Storing the computers at the supplier's premises without arranging delivery.
+3. Purchasing the computers and leaving the school to arrange its own transport, handling, and insurance.
+4. Storing the computers securely at the supplier's premises until the school decides to collect them.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -111,10 +111,10 @@ A company in Ghana purchases goods from a supplier in China. The shipment involv
 What makes this operation an example of international logistics rather than domestic logistics?
 POINTS: 1
 OPTIONS:
-1. The goods are transported using more than one vehicle.
-2. The shipment involves storage and warehouse operations.
-3. The goods move across national borders and may require additional trade documentation and regulatory procedures.
-4. The goods are delivered to a warehouse instead of directly to a customer.
+1. The goods are carried by more than one vehicle and handled by several different transport companies.
+2. The shipment includes periods of storage in warehouses before it reaches the company in Accra.
+3. The goods cross national borders, which brings in customs procedures and extra trade documents.
+4. The goods are delivered to the company's own warehouse rather than directly to its final customers.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -130,10 +130,10 @@ A distributor has 200 bags of cement ready for delivery to a construction site. 
 Which statement best explains the logistics problem?
 POINTS: 1
 OPTIONS:
-1. The operation cannot succeed because the company has insufficient goods.
-2. The operation may fail because inaccurate information can disrupt delivery even when goods and transport resources are available.
-3. The operation will succeed because the truck and driver are available.
-4. The problem concerns inventory management only and does not affect transportation.
+1. The operation may fail because the company has not kept enough cement in stock to fill the order.
+2. The operation may fail because wrong information can stop a delivery even when goods and truck are ready.
+3. The operation should succeed because the goods, the truck, and the driver are all available on the day.
+4. The operation has an inventory management problem, which does not affect the transport side of the work.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
