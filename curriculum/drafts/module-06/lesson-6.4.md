@@ -311,10 +311,10 @@ A freight forwarder in Tema is checking a shipment file before the documentation
 Which action is the correct next step?
 POINTS: 1
 OPTIONS:
-1. Ask the carrier's agent to amend the draft bill of lading so that it agrees with the invoice before the bill is issued.
-2. Leave the bill of lading as it is, because customs at destination does not read cargo descriptions.
-3. Correct the wording by hand on the printed draft and initial the change before the bill is issued.
-4. Wait until the goods arrive at destination and let the buyer request the correction from the carrier.
+1. Ask the carrier's agent to amend the draft to match the invoice before the bill is issued.
+2. Leave the bill as it is, because customs at destination does not read cargo descriptions.
+3. Correct the wording by hand on the printed draft and initial it before the bill is issued.
+4. Wait until the goods arrive and let the buyer request the correction from the carrier.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -332,10 +332,10 @@ An exporter presents documents under a letter of credit. The bank finds that the
 Which statement best describes the position?
 POINTS: 1
 OPTIONS:
-1. The bank must pay, because payment depends on the goods and the goods were shipped correctly.
-2. The bank may refuse payment until the documents comply or the buyer accepts the discrepancy, because banks deal in documents rather than goods.
-3. The bank must pay, because a small difference between the invoice total and the credit amount is always tolerated.
-4. The bank must arrange for the goods to be returned to the exporter at the buyer's cost.
+1. The bank must pay, because payment depends on the goods and the goods were shipped exactly as ordered.
+2. The bank may refuse payment, because it deals in documents and these do not comply with the credit.
+3. The bank must pay, because a small difference between the invoice and the credit is always tolerated.
+4. The bank must arrange for the goods to be returned to the exporter at the buyer's own expense.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -353,10 +353,10 @@ An importer in Accra receives the document set for a consignment of detergent. T
 Which statement best describes what the importer should do?
 POINTS: 1
 OPTIONS:
-1. Accept the invoice figure, because the invoice is the most important document in the set.
-2. Correct the invoice by hand to read 620 cartons, so that all documents show the same figure.
-3. Query the discrepancy with the exporter immediately and have the responsible document reissued before the set is used for payment or clearance.
-4. Ignore the difference, because a packing list figure against an invoice figure has no effect on duty or payment.
+1. Accept the invoice figure, because the commercial invoice is the most important document in the whole set.
+2. Correct the invoice by hand to read 620 cartons, so that all three documents show the same figure.
+3. Query it with the exporter at once and have the wrong document reissued before the set is used.
+4. Ignore the difference, because a packing list figure has no effect on either the duty or the payment.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

@@ -277,10 +277,10 @@ Which statement best explains which carton attracts the higher air freight charg
 
 POINTS: 1
 OPTIONS:
-1. Carton A attracts the higher charge, because air freight is always calculated on the actual gross weight shown on the air waybill, and 18 kg is more than double 8 kg.
-2. Carton B attracts the higher charge, because its volumetric weight is 20 kg (120,000 divided by 6,000), which exceeds its actual weight of 8 kg, so its chargeable weight of 20 kg exceeds Carton A's chargeable weight of 18 kg.
-3. Both cartons attract the same charge, because the airline adds the two actual weights together and prices the two cartons as one 26 kg consignment.
-4. Carton B attracts the higher charge, because plastic goods are classified as special cargo and carry a surcharge on international flights.
+1. Carton A, because air freight is always charged on actual gross weight, and 18 kg is more than double 8 kg.
+2. Carton B, because its volumetric weight is 20 kg, which is more than Carton A's chargeable weight of 18 kg.
+3. Neither, because the airline adds the two weights and prices both cartons as one 26 kg consignment.
+4. Carton B, because plastic goods are classed as special cargo and carry a surcharge on international flights.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -299,10 +299,10 @@ Which statement best explains the position?
 
 POINTS: 1
 OPTIONS:
-1. The consignment cannot travel because general cargo is only carried on dedicated freighter aircraft, and the 23:00 departure is a passenger service.
-2. The consignment cannot travel because acceptance for the flight closed earlier: cargo must be delivered, document-checked, screened, and built into unit load devices before the aircraft is loaded, so the operational clock closes well before departure.
-3. The consignment cannot travel because airlines accept only consolidated loads containing many shippers' goods, and 15 cartons from one shipper is too small a booking.
-4. The consignment will still travel if the company pays a late-delivery charge at the desk, since the aircraft's hold space is confirmed at booking.
+1. General cargo is carried only on dedicated freighter aircraft, and the 23:00 departure is a passenger service.
+2. Acceptance closed earlier, because cargo must be checked, screened, and built into units before loading.
+3. Airlines accept only consolidated loads from many shippers, and 15 cartons from one shipper is too small.
+4. The company has not paid the late-delivery charge, which would secure the hold space confirmed at booking.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -321,10 +321,10 @@ Which statement is NOT correct?
 
 POINTS: 1
 OPTIONS:
-1. Acceptance includes checking that the number of pieces, the weight, and the dimensions agree with the air waybill and the booking.
-2. Acceptance includes examining the packaging, marking, and labels for suitability for air carriage, including hazard labels for any dangerous goods.
-3. Acceptance is finished as soon as the forwarder collects the goods from the shipper's premises, and the airline or its ground handling agent performs no checks of its own at the terminal.
-4. Dangerous goods may be accepted only by trained and qualified staff who check the declaration, packaging, marking, and labelling against the applicable requirements.
+1. Acceptance includes checking that the pieces, weight, and dimensions agree with the air waybill and booking.
+2. Acceptance includes examining the packaging, marking, and labels, including any hazard labels, for air carriage.
+3. Acceptance ends when the forwarder collects the goods, so the airline makes no checks of its own at the terminal.
+4. Dangerous goods may be accepted only by trained and qualified staff who check them against the requirements.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

@@ -325,9 +325,9 @@ Which statement best describes the position?
 POINTS: 1
 OPTIONS:
 1. Singapore is correct, because the country from which goods are last shipped is always treated as their origin.
-2. Thailand is correct, because origin is where the goods were grown and produced, not the place they were shipped from, and the origin documents must certify the true origin.
-3. Singapore is correct, because two months of storage is enough processing to transform the origin of goods.
-4. The origin may be chosen by the importer, because origin is a matter of preference rather than fact.
+2. Thailand is correct, because origin is where the goods were grown and produced, not where they were shipped from.
+3. Singapore is correct, because two months of storage there is enough processing to change the origin of the goods.
+4. Either is correct, because the importer may choose the origin as a matter of preference rather than of fact.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -346,9 +346,9 @@ Which statement best describes the position?
 POINTS: 1
 OPTIONS:
 1. The company is right, because payment of duty settles everything required for the goods to be released.
-2. The company is right, provided the regulatory authorisation is obtained within a few days of arrival.
-3. The company is wrong, because a regulatory permit approves the product for import and must be obtained before the goods are shipped; paying duty does not replace it, and the consignment faces delay and possible refusal.
-4. The company is wrong, because food supplements may never be imported into Ghana for any purpose.
+2. The company is right, provided that the authorisation is obtained within a few days of the goods arriving.
+3. The company is wrong, because the permit is a separate approval that had to be obtained before shipment.
+4. The company is wrong, because food supplements may never be imported into Ghana for any purpose at all.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -366,10 +366,10 @@ Two consignments of identical shea butter leave an exporter's plant in Tamale on
 Which statement best describes the difference between the two origin documents?
 POINTS: 1
 OPTIONS:
-1. The preferential certificate states a lower price for the goods, while the non-preferential certificate states the full price.
-2. The preferential certificate supports a claim for reduced or zero duty under a specific trade agreement and requires the goods to qualify under its origin rules, while the non-preferential certificate simply certifies the goods' origin for ordinary customs treatment.
-3. The two certificates are interchangeable, and the exporter may choose whichever produces the cheaper result at the border.
-4. The non-preferential certificate guarantees duty-free entry, while the preferential certificate is used only for statistics.
+1. The preferential certificate states a lower price for the goods, while the non-preferential one states the full price.
+2. The preferential certificate supports a claim for reduced duty; the non-preferential one simply certifies origin.
+3. They are interchangeable, so the exporter may use whichever one produces the cheaper result at the border.
+4. The non-preferential certificate guarantees duty-free entry, while the preferential one is used only for statistics.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

@@ -299,10 +299,10 @@ Which option best explains why logistics operations depend on documents in this 
 
 POINTS: 1
 OPTIONS:
-1. Because documents exist mainly to satisfy banks, and a shipment without them can only proceed when payment has already been made in advance.
-2. Because documents carry the information ahead of and with the goods, serving as instructions, receipts, evidence for claiming goods, declarations to authorities and records supporting payment, so no participant can act correctly without them.
-3. Because documents are needed only when goods cross a border, and domestic movements can legally proceed without any records at all.
-4. Because documents allow the carrier to inspect the physical contents of every sealed container before it is loaded onto the vessel.
+1. Documents exist mainly to satisfy banks, so a shipment without them can proceed only when payment is made in advance.
+2. Documents carry the instructions, receipts, and evidence that each participant needs in order to act correctly.
+3. Documents are needed only when goods cross a border, so domestic movements can proceed without any records at all.
+4. Documents let the carrier inspect the contents of every sealed container before it is loaded onto the vessel.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -321,10 +321,10 @@ Which statement best corrects this?
 
 POINTS: 1
 OPTIONS:
-1. An air waybill is a negotiable document of title, but airlines keep the original instead of issuing it to the shipper.
-2. An air waybill is only a quotation for the freight charges, and the real transport document is issued when the cargo arrives.
-3. An air waybill acknowledges receipt and evidences the contract of carriage, but it is always non-negotiable and is not a document of title, so the cargo is delivered to the consignee named on it.
-4. An air waybill transfers ownership of the goods to the airline until the freight charges have been paid in full.
+1. It is a negotiable document of title, but airlines keep the original instead of issuing it to the shipper.
+2. It is only a quotation for freight charges, and the real transport document is issued when the cargo arrives.
+3. It is not a document of title, so the cargo is delivered to the consignee named on it, not to the holder.
+4. It transfers ownership of the goods to the airline until the freight charges have been paid in full.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -343,10 +343,10 @@ Which action best describes correct professional practice?
 
 POINTS: 1
 OPTIONS:
-1. Sign for the 240 cartons on the delivery note, since the document reflects what left the warehouse and the driver's paperwork must remain unchanged.
-2. Record the actual count of 235 cartons and the shortage on the delivery documents before signing, so the proof of delivery shows what was really received and the discrepancy can be investigated.
-3. Refuse the entire delivery and send all 240 cartons back, because a shortage makes the whole consignment unacceptable.
-4. Sign for 235 cartons and quietly write 235 on the driver's copy after the driver has left, so the paperwork matches without any disagreement.
+1. Sign for 240 cartons, since the document reflects what left the warehouse and must remain unchanged.
+2. Record the count of 235 and the shortage on the documents before signing, so it can be investigated.
+3. Refuse the delivery and send all the cartons back, because a shortage makes the consignment unacceptable.
+4. Sign, then write 235 on the paperwork after the driver has left, so that it matches without a disagreement.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

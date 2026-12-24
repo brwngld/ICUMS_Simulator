@@ -271,10 +271,10 @@ Which statement best describes the service each should use?
 
 POINTS: 1
 OPTIONS:
-1. Both should use liner services, because all ocean cargo travels on published schedules.
-2. The grain trader should hire a tramp vessel for the whole cargo under a charter arrangement, while the furniture exporter should book space with a liner service sailing on a published schedule.
-3. Both should hire tramp vessels, because tramp shipping is always cheaper than liner shipping.
-4. The grain trader should book space on the weekly container service, while the furniture exporter should charter a whole vessel for its single container.
+1. Both should use liner services, because all ocean cargo travels on published schedules between fixed ports.
+2. The grain trader should charter a tramp vessel, and the furniture exporter should book space on a liner service.
+3. Both should hire tramp vessels, because tramp shipping is always cheaper than liner shipping for any cargo.
+4. The grain trader should book space on the container service, and the furniture exporter should charter a vessel.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -293,10 +293,10 @@ Which statement best describes the shipment's position?
 
 POINTS: 1
 OPTIONS:
-1. The shipment is safe, because the vessel does not depart until Thursday and the container only needs to reach the terminal before the vessel sails.
-2. The plan fails the cargo cut-off: the packed container with its VGM declared must be at the terminal by Tuesday at 16:00, so a Wednesday gate-in cannot load, and the operation must be expedited or moved to the next sailing.
-3. The position is acceptable, because the verified gross mass can be waived when the packing list already states the gross weight of the goods.
-4. The position is acceptable, because the documentation cut-off is the only binding deadline, and the shipping instructions can still be submitted on Wednesday morning.
+1. It is safe, because the vessel sails on Thursday and the container only needs to arrive before it departs.
+2. It fails the cargo cut-off, because the container and its VGM are due by Tuesday at 16:00, before stuffing.
+3. It is acceptable, because the VGM can be waived when the packing list already states the gross weight.
+4. It is acceptable, because the documentation cut-off is the only binding deadline and it can still be met.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -315,10 +315,10 @@ Which response reflects correct professional practice?
 
 POINTS: 1
 OPTIONS:
-1. Yes, because the ETA stated on the booking confirmation is a commitment that does not change after the booking is made.
-2. No, but the exact arrival date is already known, because once the ATD has been recorded the ATA is determined with it.
-3. The departure slipped two days, so the ETA must be re-assessed and the customer given a revised estimate, especially where the transhipment connection can be missed; only the ATA will confirm the actual arrival.
-4. The delay entitles the importer to have the cargo transferred to a faster vessel at no additional cost.
+1. Yes, because the ETA stated on the booking confirmation is a commitment that does not change after booking.
+2. No, but the exact arrival date is already known, because recording the ATD also fixes the ATA with it.
+3. Probably not: the departure slipped, so give a revised estimate and note that the connection could be missed.
+4. No, but the delay entitles the importer to a transfer to a faster vessel at no additional cost.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

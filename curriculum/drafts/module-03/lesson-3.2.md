@@ -332,9 +332,9 @@ A fruit and vegetable exporter near Accra receives an order from a supermarket b
 Which option best explains why air freight is the appropriate mode for this consignment?
 POINTS: 1
 OPTIONS:
-1. Air freight is the cheapest mode of transport for goods moving between continents.
-2. The beans' short shelf life requires the fastest available transit, and their high value per unit justifies paying the higher cost of air freight.
-3. Air freight carries goods in sealed containers that are not opened until they reach the buyer.
+1. Air freight is the cheapest mode of transport for goods moving between two continents.
+2. The beans spoil quickly, and their premium price justifies the higher cost of air freight.
+3. Air freight carries goods in sealed containers that stay closed until they reach the buyer.
 4. Air freight removes the need for temperature-controlled handling before and after the flight.
 CORRECT: 2
 EXPLANATION:
@@ -354,9 +354,9 @@ Which statement best describes this arrangement?
 POINTS: 1
 OPTIONS:
 1. It is intermodal transport, because a single contract covers carriage by more than one mode.
-2. It is multimodal transport, because at least two modes are used under a single contract with one operator responsible for the entire journey.
+2. It is multimodal transport, because one operator is responsible for all modes under one contract.
 3. It is sea freight only, because the vessel carries the goods for the greater part of the distance.
-4. It is road freight only, because the delivery into Kumasi is performed by a truck.
+4. It is road freight only, because the final delivery into Kumasi is performed by a truck.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -374,10 +374,10 @@ A food company must move 200 tonnes of dried maize from a depot to its factory i
 Which option best explains why rail freight is a suitable choice for this movement?
 POINTS: 1
 OPTIONS:
-1. Rail freight delivers door-to-door from the depot to the factory without any road transport.
-2. Rail freight is the fastest of all transport modes available for this cargo.
-3. Rail freight can move heavy, non-urgent bulk cargo efficiently over land between points connected by the rail network, with road vehicles covering the short legs at each end.
-4. Rail freight is available only for consignments that are too small for sea freight to accept.
+1. Rail delivers door-to-door from the depot to the factory without any road transport at either end.
+2. Rail is the fastest of all the transport modes available for moving this cargo between the towns.
+3. Rail moves heavy, non-urgent bulk cargo efficiently, with road covering the short legs at each end.
+4. Rail is meant for consignments that are too small for a sea freight carrier to accept.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

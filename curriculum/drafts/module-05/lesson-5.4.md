@@ -262,10 +262,10 @@ Which action best applies this lesson?
 
 POINTS: 1
 OPTIONS:
-1. Report the actual departure to the client promptly, give the revised estimated arrival with its cause, note that it remains an estimate, and agree what the client should change and when the next update will come.
-2. Wait until the vessel arrives and report the actual arrival then, since only actual times are reliable and estimates should not be communicated to customers.
-3. Keep the original arrival date in all communications, because the date first quoted is the one the client has planned around and changing it would cause confusion.
-4. Tell the client the delay means the goods are likely to be several weeks late, so that the client cancels its arrangements and no further updates are needed.
+1. Report the actual departure and the revised estimate promptly, with the cause and the time of the next update.
+2. Wait until the vessel arrives and report the actual arrival then, since only actual times are reliable enough.
+3. Keep the original arrival date in all messages, because the client has planned around it and may be confused.
+4. Tell the client the goods may be several weeks late, so that it cancels its arrangements and needs no updates.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -284,10 +284,10 @@ Which response best reflects professional practice?
 
 POINTS: 1
 OPTIONS:
-1. Reassure the caller at once that nothing can possibly be wrong, so the client stops worrying, and end the call without checking anything.
-2. Tell the client that unexplained gaps in tracking usually mean cargo is missing and that a claim should be prepared immediately.
-3. Check the milestone plan and the latest verified position with the carrier first, then explain the confirmed status, why the final ocean leg produces few events, the expected arrival, and the date of the next update.
-4. Send the client the tracking reference again with instructions to check it daily, since interpreting the tracking record is the client's responsibility.
+1. Reassure the caller at once that nothing can be wrong, so that the client stops worrying, and end the call.
+2. Tell the client that gaps in tracking usually mean cargo is missing and that a claim should be prepared now.
+3. Check the position with the carrier first, then explain the confirmed status and when the next update will come.
+4. Send the tracking reference again and ask the client to check it daily, since reading it is the client's job.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -306,10 +306,10 @@ Which action best reflects proactive communication as this lesson defines it?
 
 POINTS: 1
 OPTIONS:
-1. Wait until Monday, when the replacement sailing's full details are confirmed, so the client receives one complete and final notification.
-2. Inform the client promptly: the sailing was missed, the verified facts and the likely new timing, what is still being confirmed, the options for the client's promotion and collection, and a promised time for the next update.
-3. Wait to see whether the next vessel can make up the lost time, and contact the client only if the arrival date it was expecting actually changes.
-4. Report to the client that the goods are delayed by a customs inspection, since a customs cause reflects less badly on the forwarder than a missed sailing.
+1. Wait until Monday, when the replacement sailing is confirmed, so the client receives one complete notification.
+2. Tell the client now what is confirmed, what is not, and what its options are, and promise the next update.
+3. Wait to see whether the next vessel makes up the time, and call only if the expected arrival date changes.
+4. Say that a customs inspection is delaying the goods, since that reflects less badly than a missed sailing.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

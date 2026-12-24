@@ -296,10 +296,10 @@ A businesswoman in Kumasi exports 400 cartons of groundnut paste to a buyer in L
 Which option best explains what the freight forwarder will do for her?
 POINTS: 1
 OPTIONS:
-1. Operate the vessel that carries the goods to London and employ its crew.
-2. Organise the shipment on her behalf by booking carriage with carriers, arranging collection, preparing documentation, and advising her throughout.
-3. Purchase the groundnut paste from her and resell it to the London buyer at a profit.
-4. Store the cartons in its own warehouse until the buyer travels to Ghana to collect them.
+1. Operate the vessel that carries the goods to London, and employ and supervise the crew on board.
+2. Organise the shipment for her: book carriage, arrange collection, prepare documents, and advise her.
+3. Purchase the groundnut paste from her and resell it to the London buyer at a profit of its own.
+4. Store the cartons in its own warehouse until the London buyer travels to Ghana to collect them.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -317,10 +317,10 @@ At Tema Port, a container of frozen fish is delivered to the terminal by a truck
 Which statement best describes the roles of these companies?
 POINTS: 1
 OPTIONS:
-1. The trucking company and the shipping line are freight forwarders because they handle the goods physically.
-2. The company that organised the booking is the carrier because it manages the whole shipment.
-3. The trucking company and the shipping line are carriers because they physically transport the goods, while the company that organised the booking and documents is a freight forwarder.
-4. All three companies are shipping agents because each provides a service for payment.
+1. The trucking company and the shipping line are freight forwarders, because they physically handle the goods.
+2. The company that organised the booking is the carrier, because it manages the whole shipment from end to end.
+3. The trucking company and the shipping line are carriers, and the company that organised it is a forwarder.
+4. All three companies are shipping agents, because each of them provides a service to the exporter for payment.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -338,10 +338,10 @@ A shipping line whose head office is overseas sends a vessel to Tema Port. While
 Which statement best describes the role of this local company?
 POINTS: 1
 OPTIONS:
-1. It is a shipping agent appointed to represent the shipping line and its vessel at the port.
-2. It is the consignee of the cargo carried on the vessel.
-3. It is a freight forwarder taking ownership of all cargo on board the vessel.
-4. It is a trucking company hired to discharge the containers from the vessel.
+1. It is a shipping agent, appointed to represent the line and its vessel at the port.
+2. It is the consignee, designated to receive the cargo carried on board the vessel.
+3. It is a freight forwarder, taking ownership of all the cargo on board the vessel.
+4. It is a trucking company, hired to discharge the containers from the vessel.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

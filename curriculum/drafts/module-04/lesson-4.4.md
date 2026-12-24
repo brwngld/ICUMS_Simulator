@@ -328,10 +328,10 @@ An exporter in Kumasi ships goods to an overseas buyer under a documentary colle
 Which statement best describes the exporter's position?
 POINTS: 1
 OPTIONS:
-1. The exporter has been paid and now bears no further payment risk.
-2. The banks handling the collection have guaranteed that the draft will be paid at maturity.
-3. The buyer can hold the goods before payment is due, and the exporter now relies on the buyer paying at maturity.
-4. The buyer will not be able to collect the goods until the draft has actually been paid in cash.
+1. The exporter has been paid through the bank and now bears no further payment risk.
+2. The banks handling the collection have guaranteed payment of the draft at maturity.
+3. The buyer already has the goods, and the exporter relies on it to pay at maturity.
+4. The buyer cannot collect the goods until the draft has actually been paid in cash.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -353,10 +353,10 @@ A distributor in Accra imports a bottling machine under a letter of credit. The 
 Which statement best explains this outcome?
 POINTS: 1
 OPTIONS:
-1. The issuing bank failed in its duty because it should have inspected the machinery before paying.
-2. The letter of credit should have guaranteed the quality of the goods as well as the payment.
-3. The payment was invalid because banks are not permitted to pay when the goods are defective.
-4. Banks deal in documents, not goods, so the bank's undertaking depended on the presentation of documents and did not extend to the condition of the machinery.
+1. The issuing bank failed in its duty, because it should have inspected the machinery before paying.
+2. The letter of credit failed, because it should guarantee the quality of the goods as well as payment.
+3. The payment was invalid, because banks are not permitted to pay when the goods are found to be defective.
+4. The bank acted correctly, because banks deal in documents and the documents presented were in order.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

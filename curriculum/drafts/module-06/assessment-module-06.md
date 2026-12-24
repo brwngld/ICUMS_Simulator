@@ -24,10 +24,10 @@ Which statement best describes how the documents serve this claim?
 
 POINTS: 1
 OPTIONS:
-1. The commercial invoice is the decisive document, because the claim is about money, and the invoice's total value tells the supplier exactly how much to refund.
-2. The packing list and its shipping marks are decisive: marks numbered in sequence from 1 to 50 identify each package, so the missing cartons can be named precisely, and the claim states which marks never arrived.
-3. Neither document helps, because a shortage can only be proved by the carrier's internal loading records, which the importer cannot see.
-4. The two documents are interchangeable for this purpose, because both state a quantity of 50, so either can be used to claim for two missing cartons.
+1. The commercial invoice is decisive, because the claim is about money and its total value shows what to refund.
+2. The packing list is decisive, because its numbered shipping marks show exactly which two cartons never arrived.
+3. Neither document helps, because only the carrier's internal loading records can prove that there was a shortage.
+4. Either document will do, because both state a quantity of 50 and so are interchangeable for this purpose.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -46,10 +46,10 @@ Which statement best describes the problem?
 
 POINTS: 1
 OPTIONS:
-1. No problem exists, because a pro forma invoice and a commercial invoice carry the same fields — parties, goods and prices — so a single document can serve both the negotiation and the shipment.
-2. The defect is easily cured at destination: once the goods arrive, the buyer can convert the pro forma into a commercial invoice and present it to customs itself.
-3. The pro forma is a quotation in invoice form, issued before the sale is final; it is not a demand for payment and not a customs document, so the shipment now lacks the commercial invoice that records the actual sale, demands payment and grounds the customs valuation at import.
-4. A commercial invoice must not be issued now, because once a pro forma invoice has been sent for a transaction, the sale may only ever be documented by that document.
+1. There is no problem, because a pro forma and a commercial invoice carry the same fields and serve the same purpose.
+2. It is easily cured, because the buyer can convert the pro forma into a commercial invoice once the goods arrive.
+3. The pro forma is only a quotation, so the shipment has no document recording the actual sale for payment and customs.
+4. Nothing more can be issued, because once a pro forma has been sent, the sale may only be documented by that document.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -68,10 +68,10 @@ Which statement best describes correct professional practice?
 
 POINTS: 1
 OPTIONS:
-1. Deliberately declaring a false value on a customs document is misdeclaration and fraud: one sale carries one invoice with one set of true figures, and a genuine error found after issue is corrected openly, by cancelling or crediting the erroneous document and issuing a corrected one.
-2. The proposal is acceptable practice, because customs assesses only the document presented to it, and the buyer's true records remain a private matter between the trading parties.
-3. The proposal is a legitimate way to keep landed costs competitive, provided the reduced figure still covers the cost of producing the goods.
-4. The two documents of a shipment tell different stories by design, so the invoice presented to customs may legitimately state a different value from the invoice on which the buyer pays.
+1. It is misdeclaration and fraud, because one sale carries one invoice and genuine errors are corrected openly.
+2. It is acceptable, because customs assesses only the document presented and the buyer's records are private.
+3. It is a legitimate way to keep costs competitive, provided the lower figure still covers the cost of production.
+4. It is normal, because the documents of a shipment tell different stories and may state different values.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -90,10 +90,10 @@ Which statement best explains what makes an in-transit sale possible here?
 
 POINTS: 1
 OPTIONS:
-1. The sale is possible because a bill of lading evidences the contract of sale as well as the contract of carriage, so endorsing it transfers the sales contract to the new buyer.
-2. The sale is possible because the bill is consigned to order and is a document of title in negotiable form: whoever rightfully holds an original, duly endorsed, controls the right to delivery, so the trader can endorse the original and hand it to the new buyer, who steps into control of cargo it has never seen.
-3. The sale is possible because the buyer in Antwerp can simply take delivery at the port and resell there; physical possession of the goods at the port of discharge is what transfers control.
-4. The sale is possible only if the trader first asks the shipping line to reissue the bill of lading naming the new buyer as consignee, because a consignment can never change hands while the voyage is under way.
+1. The bill evidences the contract of sale as well as the carriage, so endorsing it transfers the sales contract.
+2. The bill is made out to order, so endorsing and handing over the original passes control of the cargo.
+3. The buyer in Antwerp can take delivery and resell there, because possession at the port transfers control.
+4. The shipping line must first reissue the bill to the new buyer, because cargo cannot change hands at sea.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -112,10 +112,10 @@ Which statement best evaluates the clerk's request?
 
 POINTS: 1
 OPTIONS:
-1. The request is reasonable, because a bill of lading records only the internal condition of cargo, which the tally at the terminal cannot see.
-2. The request is unnecessary, because a remark recorded at receipt can be removed later, once the carrier confirms at destination that the machines inside are undamaged.
-3. The request should be refused: the clause is the carrier's receipt record of a defect seen at receipt, the honest course is to let the damage be recorded and pursue it through an insurance claim, and a claused bill presented under a letter of credit is a discrepancy that delays payment — protection happens before issue, through packaging and honest tallies.
-4. The request should be refused, but only because machinery may never travel on a claused bill; the consignment must be re-booked on the next vessel.
+1. Agree to it, because a bill of lading records only the condition of the goods inside, which the tally cannot see.
+2. Agree to it, because any remark can be removed later, once the machines are confirmed undamaged at destination.
+3. Refuse it, because the bill must record the condition seen at receipt; the damage is a matter for an insurance claim.
+4. Refuse it, but only because machinery may never travel on a claused bill and must be re-booked on the next vessel.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -134,10 +134,10 @@ Which statement best answers the exporter?
 
 POINTS: 1
 OPTIONS:
-1. The airline issues a house air waybill directly to each shipper, because airlines deal with the parties whose goods they carry.
-2. The forwarder issues the exporter a house air waybill for its 25 cartons, naming the exporter's parties, while the airline issues its master air waybill to the forwarder covering the whole consolidated consignment; the document the exporter tenders under the letter of credit is its own house waybill.
-3. Only one air waybill exists in a consolidation — the airline's master air waybill covering all the cargo — and each shipper receives a copy of it for presentation to the bank.
-4. Air cargo needs no transport document for a letter of credit, because the air waybill is not a document of title and therefore plays no part in documentary presentations.
+1. The airline issues a house air waybill directly to each shipper, which the exporter then presents to the bank.
+2. The forwarder issues it a house air waybill for its 25 cartons, which the exporter then presents to the bank.
+3. The airline issues one master air waybill for all the cargo, and the exporter presents a copy of it to the bank.
+4. No transport document is needed, because an air waybill is not a document of title and banks do not ask for it.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -156,10 +156,10 @@ Which statement best corrects the clerk?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because qualification is the only requirement: once the goods genuinely qualify under the agreement's rules of origin, the format of the certificate and the body behind it do not matter.
-2. The certificate should instead be prepared by the buyer, because the party claiming the preference at import owns the document and may create it.
-3. The manufacturer should obtain a non-preferential certificate instead, because preferential certificates of origin are issued only by the importing country's customs administration.
-4. Preferential certificates are issued through the authorities and procedures each agreement designates, against the exporter's qualifying records — never written up by the trader for the occasion; a self-issued certificate would be a false document even though the goods themselves qualify.
+1. The proposal is sound, because once the goods qualify, the form of the certificate and its issuer do not matter.
+2. The buyer should prepare it instead, because the party claiming the preference at import may create the document.
+3. A non-preferential certificate is needed, because only the importing country's customs issues preferential ones.
+4. It must come from the authority the agreement designates; a self-issued certificate is false even if goods qualify.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -178,10 +178,10 @@ Which statement best evaluates the plan?
 
 POINTS: 1
 OPTIONS:
-1. The timing principle is the reverse: the approval must be obtained before the goods are ordered or shipped, not after they arrive — a permit obtained after arrival is a delay at best and may be no use at all, which is why the document list is established while the deal is still being shaped.
-2. The plan is efficient, because a permit needs only to exist before the customs declaration is lodged at Tema, and the ocean transit leaves ample time to obtain one.
-3. The plan is efficient, because the authorisation is consulted only when a consignment is selected for physical examination, and most containers are never opened.
-4. The plan is sound, because the distributor's existing authorisation for its current product lines extends automatically to the new line, since a permit is held by the company rather than by the product.
+1. It has the order wrong, because the approval must be obtained before the goods are ordered or shipped.
+2. It is efficient, because the permit is needed only when the customs declaration is lodged at Tema.
+3. It is efficient, because a permit is checked only if the container is selected for physical examination.
+4. It is sound, because the distributor's existing authorisation extends automatically to its new product line.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -200,10 +200,10 @@ Which statement best corrects the two errors in the clerk's plan?
 
 POINTS: 1
 OPTIONS:
-1. Both consignments need phytosanitary certificates, because sanitary and phytosanitary are two names for one certificate, of which plants are simply the commonest case.
-2. Certificates of this kind are commercial documents, so any reputable laboratory the parties choose may issue them, and the choice of issuing body is a matter of convenience.
-3. The plants need a phytosanitary certificate — phyto means plant — while the cheese, a product of animal origin, needs a health certificate; both are issued by the competent authority of the exporting country, against checks on the actual consignment, before shipment, not by a laboratory the trader hires.
-4. Both certificates are obtained on arrival: the destination's authorities inspect the goods and issue them at import, which is why they can safely be left until the vessels sail.
+1. Both need phytosanitary certificates, because sanitary and phytosanitary are simply two names for the same certificate.
+2. Both are commercial documents, so any reputable laboratory chosen by the parties may issue them for convenience.
+3. The plants need a phytosanitary certificate and the cheese a health certificate, from the exporting country's authority.
+4. Both are issued on arrival by the destination's authorities, so they can be left until the vessels have sailed.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -222,10 +222,10 @@ Which record answers the agent's question?
 
 POINTS: 1
 OPTIONS:
-1. The commercial invoice, because the invoice date records when the goods left the seller's warehouse for the port.
-2. The packing list, because the package count proves what was physically placed inside the container.
-3. The insurance certificate, because cover beginning on the sailing date implies that the goods sailed.
-4. The bill of lading itself, specifically the shipped-on-board notation and its date, which is the carrier's confirmation that the goods were loaded on board the named vessel.
+1. The commercial invoice, because its date records when the goods left the seller's warehouse for the port.
+2. The packing list, because its package count proves what was physically placed inside the container.
+3. The insurance certificate, because cover beginning on the sailing date implies that the goods have sailed.
+4. The bill of lading, because its dated on-board notation is the carrier's confirmation of loading.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -244,10 +244,10 @@ Which statement best describes the correct course?
 
 POINTS: 1
 OPTIONS:
-1. The agent should make the hand correction and initial it, because the change is factually accurate: a correction that states the company's true registered name cannot mislead anyone.
-2. The mismatch is a discrepancy to be reported to the issuer: the authority that granted the permit reissues or formally amends it through its proper channels, and no trader or agent alters another party's document by hand, because an unauthorised alteration destroys the document's authenticity and casts doubt on the whole file.
-3. The agent should type a corrected permit for the file in its own office, because the agent prepared the declaration and is therefore entitled to maintain the documents annexed to it.
-4. The discrepancy is immaterial, because regulators match permits to the products they cover rather than to the traders named on them.
+1. Correct it by hand and initial it, because stating the company's true registered name cannot mislead anyone.
+2. Report it to the authority that issued the permit, because only the issuer may amend or reissue the document.
+3. Type a corrected permit in the agent's office, because the agent maintains the documents annexed to its declaration.
+4. Leave it as it is, because regulators match permits to the products they cover, not to the traders named on them.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -266,10 +266,10 @@ Which statement best identifies what the clerk's routine missed?
 
 POINTS: 1
 OPTIONS:
-1. Nothing was missed: a document that passes its own internal checks is correct, and documents prepared by different hands may legitimately differ.
-2. The weights cannot be compared until the goods reach the destination port, so no verification of weights is possible before sailing.
-3. Verification has two stages, and the clerk ran only one: each document must be correct in itself, and the set must then be compared element by element — parties, descriptions, quantities, weights, marks, ports and dates — because a file is verified only when it agrees with itself; documents arrive in stages, so the set is re-checked the moment it completes.
-4. The clerk should have verified the file only once, after the vessel sailed, because that is the first moment all the facts are final.
+1. Nothing, because a document that passes its own checks is correct and different hands may legitimately differ.
+2. Nothing yet, because weights cannot be compared until the goods have reached the port of destination.
+3. The second stage: comparing the documents with one another, which would have exposed the two gross weights.
+4. The right moment: the file should be verified once, after the vessel sails, when all the facts are final.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.

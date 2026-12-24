@@ -262,10 +262,10 @@ A company in Accra imports ceramic tiles sold on CFR Tema, Incoterms 2020 terms.
 Which statement best describes who bears the loss?
 POINTS: 1
 OPTIONS:
-1. The seller bears the loss, because it arranged and paid the ocean freight to Tema.
-2. The buyer bears the loss, because under CFR risk transferred when the goods were placed on board the vessel at the port of shipment.
-3. The seller bears the loss, because risk passes only when the goods arrive at the destination port.
-4. The loss falls to whichever party owns the goods at the time of the damage, as determined by the Incoterms rule.
+1. The seller, because it arranged and paid for the ocean freight all the way to Tema.
+2. The buyer, because under CFR risk passed once the goods were on board at Antwerp.
+3. The seller, because risk passes only when the goods arrive at the port of destination.
+4. Whichever party owns the goods at that time, because the Incoterms rule decides ownership.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -283,10 +283,10 @@ A supplier in Hamburg and a buyer in Tema sign a contract stating: CIF Tema, Inc
 Which statement best explains how these matters are settled?
 POINTS: 1
 OPTIONS:
-1. Payment and ownership follow the Incoterms rule, so CIF fixes both the moment of payment and the moment of transfer of ownership.
-2. Incoterms allocate delivery responsibilities, costs, and risk only; payment and transfer of ownership are governed by the rest of the contract and the applicable law.
-3. Ownership passes on delivery and payment falls due on arrival, because every Incoterms rule contains these two default rules.
-4. Because the contract names Incoterms 2020, the rule replaces the contract entirely for all disputed matters.
+1. By the Incoterms rule, because CIF fixes both the moment of payment and the moment ownership passes.
+2. By the rest of the contract and the applicable law, because Incoterms do not cover payment or ownership.
+3. By default, because under every Incoterms rule ownership passes on delivery and payment falls due on arrival.
+4. By the Incoterms rule, because naming Incoterms 2020 replaces the contract entirely for all disputed matters.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -304,10 +304,10 @@ A manufacturer in Accra will send a consignment of spare parts by air from Kotok
 Which option best explains the appropriate choice?
 POINTS: 1
 OPTIONS:
-1. CIF is suitable, because air freight is simply a faster form of carriage to the named destination.
+1. CIF is suitable, because air freight is simply a faster form of carriage to the same named destination.
 2. CIF should be replaced by DDP, because air shipments always require the seller to complete import formalities.
-3. CIF is reserved for sea and inland waterway transport; for an air consignment the parties should use an any-mode rule such as CIP, which also contains a seller's insurance obligation.
-4. CIF may be used for air freight provided the named place is changed from a port to an airport.
+3. CIF is for sea and inland waterway transport only, so an any-mode rule such as CIP should be used instead.
+4. CIF may be used for air freight, provided the named place is changed from a port to an airport.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

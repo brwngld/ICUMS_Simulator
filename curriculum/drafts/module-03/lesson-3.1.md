@@ -277,10 +277,10 @@ A container of imported rice is discharged from a vessel at a Ghanaian seaport. 
 Which option best describes what must happen before the distributor receives the rice?
 POINTS: 1
 OPTIONS:
-1. The shipping line delivers the container directly to the distributor's warehouse as soon as the vessel berths.
-2. The journey is complete, because arrival in the destination country ends the movement of goods.
-3. Import formalities must be completed and the goods released by customs before the container can be collected and delivered inland to Kumasi.
-4. The consignor in the exporting country must now arrange transport from the port to the distributor's premises.
+1. The shipping line must deliver the container to the distributor's warehouse as soon as the vessel berths.
+2. Nothing further, because arrival in the destination country completes the movement of the goods.
+3. Import formalities must be completed and customs must release the goods before inland delivery.
+4. The consignor in the exporting country must now arrange transport from the port to Kumasi.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -298,10 +298,10 @@ A shea butter cooperative in Tamale sends 400 cartons to a cosmetics company in 
 Which statement best describes the consignor and the consignee of this shipment?
 POINTS: 1
 OPTIONS:
-1. The consignor is the shipping line and the consignee is the freight forwarder, because they physically handle the goods.
-2. The cooperative is the consignor, because it sends the goods, and the cosmetics company is the consignee, because it is designated to receive them.
-3. The cooperative is the consignee, because it prepares the goods, and the cosmetics company is the consignor, because it pays for them.
-4. The freight forwarder is the consignor and the cooperative is the consignee, because the forwarder coordinates the shipment.
+1. The shipping line is the consignor and the forwarder is the consignee, because they handle the goods.
+2. The cooperative is the consignor, because it sends the goods, and the cosmetics company is the consignee.
+3. The cooperative is the consignee, because it prepares the goods, and the cosmetics company is the consignor.
+4. The forwarder is the consignor, because it coordinates the shipment, and the cooperative is the consignee.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -319,8 +319,8 @@ An importer learns from its freight forwarder, three days before the vessel arri
 Which option best explains why this early communication matters?
 POINTS: 1
 OPTIONS:
-1. Good communication makes the incomplete document acceptable to customs without correction.
-2. Early warning allows the importer to correct the document before arrival, so the goods can be released promptly instead of waiting after arrival while charges accumulate.
+1. Good communication makes the incomplete document acceptable to customs without any correction being made.
+2. The importer can correct the document before arrival, so release is not held up while charges build.
 3. Tracking guarantees that the vessel will arrive on schedule, so the document problem will resolve itself.
 4. Delays after arrival are always the carrier's responsibility, so the importer need take no action.
 CORRECT: 2

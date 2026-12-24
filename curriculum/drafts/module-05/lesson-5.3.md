@@ -232,10 +232,10 @@ An exporter in Takoradi prepares shipping instructions for 90 cartons of cocoa b
 Which statement best describes the consequence?
 POINTS: 1
 OPTIONS:
-1. There is no consequence, because the carrier weighs every container before loading and automatically corrects paperwork that disagrees with the scales.
-2. The carrier prepares the transport document from the shipping instructions, so the wrong carton count and weight are copied onto the bill of lading, where they disagree with the commercial documents and must be corrected afterwards at cost, with delays.
-3. The packing list governs the shipment, so the bill of lading shows the correct figures regardless of what the shipping instructions said.
-4. The error is harmless, because a transport document may be corrected at any time, even after the goods are delivered, without fees or consequences.
+1. There is none, because the carrier weighs every container before loading and corrects paperwork that disagrees.
+2. The wrong figures are copied onto the bill of lading, which must then be corrected later at a cost.
+3. There is none, because the packing list governs, so the bill of lading will show the correct figures anyway.
+4. It is harmless, because a transport document may be corrected at any time without fees or consequences.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -253,10 +253,10 @@ A consolidating forwarder in Tema combines less-than-container-load cargo from f
 Which statement best describes the transport documents for this movement?
 POINTS: 1
 OPTIONS:
-1. The four exporters share one combined document, because their goods travel in the same container and therefore form a single consignment.
-2. The ocean carrier issues a separate master bill of lading to each exporter, because each exporter's goods are carried on the vessel.
-3. The forwarder issues a house bill of lading to each exporter for its own consignment, and the ocean carrier issues one master bill of lading to the forwarder for the consolidated container.
-4. The forwarder receives a house bill of lading from the carrier and issues master bills of lading to the four exporters.
+1. The four exporters share one combined document, because goods in the same container form a single consignment.
+2. The ocean carrier issues a master bill of lading to each exporter, because it carries each exporter's goods.
+3. The forwarder issues a house bill to each exporter, and the carrier issues one master bill to the forwarder.
+4. The carrier issues a house bill to the forwarder, and the forwarder issues master bills to the four exporters.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -274,10 +274,10 @@ A business in Accra regularly exports enough light, bulky goods to fill most of 
 Which option best explains the forwarder's advice?
 POINTS: 1
 OPTIONS:
-1. FCL suits this shipper because one container rate for a nearly full box avoids the LCL premium per unit of volume, the repeated handling at two container freight stations, and the shared fate that comes from travelling with strangers' cargo.
-2. FCL is advisable because LCL cargo travels by slower vessels than FCL cargo on the same routes.
-3. The advice follows from FCL being available only to large importers and shipping lines, never to ordinary exporters.
-4. The advice follows from LCL shipments being banned on most trade routes because consolidated cargo is unsafe.
+1. One container rate for a nearly full box avoids the higher LCL unit rate and the repeated handling.
+2. LCL cargo travels on slower vessels than FCL cargo does, even when both use the same trade routes.
+3. FCL is reserved for large importers and shipping lines, and this exporter has now grown large enough.
+4. LCL shipments are banned on most trade routes, because consolidated cargo is considered to be unsafe.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

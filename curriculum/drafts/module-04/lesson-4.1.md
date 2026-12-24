@@ -372,10 +372,10 @@ A container of machinery is discharged at Tema Port. Its buyer is a company in O
 Which statement best describes how the goods are treated in Ghana?
 POINTS: 1
 OPTIONS:
-1. The goods are an import into Ghana, but the import duties are refunded once the truck leaves the country.
-2. The goods are an import into Ghana because they physically arrived at a Ghanaian port, and duties are payable in Ghana first.
-3. The goods move under transit arrangements without being entered for consumption in Ghana, with duties secured by a guarantee and collected at the destination country.
-4. The goods need no customs treatment at all until they reach Burkina Faso, because Ghana has no interest in them.
+1. They are an import into Ghana, but the duties are refunded once the truck leaves the country.
+2. They are an import into Ghana because they landed at a Ghanaian port, so duties are payable there first.
+3. They cross Ghana under transit, with duties secured by a guarantee and collected at the destination.
+4. They need no customs treatment until they reach Burkina Faso, because Ghana has no interest in them.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -394,8 +394,8 @@ Which statement correctly assigns the two transactions and their formalities?
 POINTS: 1
 OPTIONS:
 1. Both are exports, because in each case goods leave a port or airport on their way to the other party.
-2. The tractor purchase is an import, with Ghana's import declaration and duties on the company's side, and the shea butter sale is an export, with Ghana's export formalities completed at origin.
-3. The tractor purchase is an export for Poland and the shea butter sale is an import for France, so all the formalities fall on the foreign parties.
+2. The tractor is an import and the shea butter an export, and Ghana's formalities apply to each on its own side.
+3. The tractor is Poland's export and the shea butter France's import, so all formalities fall on the foreign parties.
 4. The shea butter is an import into Ghana until it is loaded on the vessel, after which it becomes an export.
 CORRECT: 2
 EXPLANATION:
@@ -414,10 +414,10 @@ A company in Ghana imports 200 refrigerators and clears them for home consumptio
 A colleague describes the whole consignment as transit goods. Which statement is correct?
 POINTS: 1
 OPTIONS:
-1. The colleague is wrong: the 160 sold in Ghana were imports consumed locally, and the 40 sent onward were re-exports after import, not transit goods, because they were entered for consumption in Ghana first.
-2. The colleague is right: any goods that arrive at a seaport and later leave the country by road are transit goods.
-3. The colleague is right, because paying import duties converts the consignment into transit goods for the portion that later leaves the country.
-4. The colleague is wrong, because imported goods can never legally leave the country once they have been entered for home consumption.
+1. It is wrong: all 200 were entered for consumption in Ghana, so the 40 sold onward are re-exports, not transit goods.
+2. It is right, because any goods that arrive at a seaport and later leave the country by road are transit goods.
+3. It is right, because paying the import duties converts the portion that later leaves the country into transit goods.
+4. It is wrong, because imported goods can never legally leave the country once entered for home consumption.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

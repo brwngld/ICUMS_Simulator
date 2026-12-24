@@ -204,10 +204,10 @@ A trader in Accra airfreights 12 cartons of mobile phone accessories to a buyer 
 Which statement best describes the trader's position?
 POINTS: 1
 OPTIONS:
-1. The trader is protected, because the airline will release the cargo only when an original air waybill is presented at the destination counter.
-2. The trader is protected, because writing "to order" in the consignee box would have made the air waybill negotiable like a bill of lading.
-3. The trader is not protected, because an air waybill is never a document of title and the cargo is released to the named consignee on arrival regardless of who holds the paper, so the trader's security had to come from the payment arrangement agreed before dispatch.
-4. The trader is not protected, because airlines hold incoming cargo until the buyer's bank approves the release, which the buyer can arrange without paying the seller.
+1. The trader is protected, because the airline releases cargo only against an original air waybill at destination.
+2. The trader would be protected by writing "to order" as consignee, which makes an air waybill negotiable.
+3. The trader is not protected, because the airline releases the cargo to the named consignee without the paper.
+4. The trader is not protected, because the airline releases the cargo as soon as the buyer's bank approves it.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -225,10 +225,10 @@ A bank examines documents presented under a letter of credit for a consignment o
 Which statement best describes what follows?
 POINTS: 1
 OPTIONS:
-1. The bank arranges for the container to be inspected on arrival so it can decide whether the ten cartons are actually damaged before releasing payment.
-2. The remark makes the bill of lading claused rather than clean; the credit requires a clean transport document, so payment is delayed until the buyer decides whether to accept the documents despite the discrepancy.
-3. The remark is immaterial, because the carton count, marks, and weights on the bill of lading agree with the invoice and the packing list.
-4. The remark can be removed once the vessel arrives and the carrier confirms that the goods inside the cartons are sound.
+1. The bank has the container inspected on arrival, so that it can decide whether the cartons are really damaged.
+2. The bill is claused, not clean, so payment is held up unless the buyer agrees to accept the discrepancy.
+3. The remark is immaterial, because the count, marks, and weights agree with the invoice and the packing list.
+4. The remark can be removed later, once the carrier confirms on arrival that the goods inside are sound.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -246,10 +246,10 @@ A buyer in Hamburg has imported shea butter from the same supplier at Tema for y
 Which option best fits this trade?
 POINTS: 1
 OPTIONS:
-1. A sea waybill, which is a non-negotiable document evidencing receipt and the contract of carriage, allowing the carrier to release the cargo to the named consignee without any original, which suits trusted open-account trade where document control serves no purpose.
-2. A negotiable order bill of lading, because every ocean shipment must be documented in negotiable form for the transport document to be valid.
-3. A claused bill of lading, because it records only the receipt of the goods and the agreed consignee without any remark on condition.
-4. A master air waybill showing the vessel and voyage number, because it is the standard non-negotiable document for cargo of any mode.
+1. A sea waybill, because the carrier can release the cargo to the named consignee without any original document.
+2. A negotiable order bill of lading, because every ocean shipment must be documented in negotiable form to be valid.
+3. A claused bill of lading, because it records only the receipt of the goods and the agreed consignee's name.
+4. A master air waybill showing the vessel and voyage, because it is the standard non-negotiable document for any mode.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

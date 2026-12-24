@@ -271,8 +271,8 @@ An importer in Accra is expecting a container of machinery at Tema. At the port 
 Which statement best describes these parties?
 POINTS: 1
 OPTIONS:
-1. The office representing the shipping line in the port is the carrier, and the company that organised the shipment is the importer of record.
-2. The office representing the shipping line in the port is the shipping agent, the company that organised the shipment is the freight forwarder, and the shipping line is the carrier.
+1. The office representing the line is the carrier, and the company that organised the shipment is the importer of record.
+2. The office representing the line is the shipping agent, and the company that organised the shipment is the forwarder.
 3. The company that organised the shipment operates the vessel, because a freight forwarder is a kind of shipping line.
 4. The licensed clearing agent is the carrier of the goods, because it lodged the customs declaration in ICUMS.
 CORRECT: 2
@@ -292,10 +292,10 @@ A trading company in Accra needs imported seasonal goods on shelves before the D
 Which option best explains the forwarder's recommendation?
 POINTS: 1
 OPTIONS:
-1. The forwarder recommends the costlier service because it earns more money on higher freight.
-2. The forwarder has no role in routing decisions, which are made entirely by the shipping line.
-3. The cheapest routing is always the professional recommendation, because freight cost is the only factor that matters.
-4. Advising on routes, modes, and risks is part of the forwarder's responsibilities, and a routing that risks missing the customer's selling window can cost far more than the freight it saves.
+1. The forwarder prefers the costlier service because it earns more money when the freight charge is higher.
+2. The forwarder has gone beyond its role, because routing decisions are made entirely by the shipping line.
+3. The forwarder is mistaken, because freight cost is the only factor that matters in a professional recommendation.
+4. The forwarder is weighing risk, because missing the selling season could cost more than the freight saved.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.
@@ -316,7 +316,7 @@ OPTIONS:
 1. The forwarder is fully liable for the late arrival, because it prepared the booking and the documents.
 2. The shipping line is responsible for the delay, because it should have corrected the weight before sailing.
 3. The weight difference does not matter, because shipments can always be corrected without cost or delay.
-4. The forwarder works from the information the client supplies, so errors in the client's data become the client's problem, bringing costs and delays with them, even though the forwarder should check what it reasonably can.
+4. The exporter bears the consequences, because the forwarder works from the information the client supplies.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

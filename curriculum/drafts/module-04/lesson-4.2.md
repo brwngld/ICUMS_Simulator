@@ -349,10 +349,10 @@ Which statement best describes this situation?
 
 POINTS: 1
 OPTIONS:
-1. The retailer is right, because a trade agreement between two countries removes the payment obligations of the businesses trading under it.
-2. The retailer is wrong, because a trade agreement sets conditions at the border between countries and does not replace the sales contract, which still binds the buyer to the agreed price and payment terms.
-3. The retailer is right, because only written contracts signed by both governments can create payment obligations between businesses.
-4. The retailer is wrong, because payment terms are set by the shipping line and apply whether or not the parties agreed them.
+1. The retailer is right, because a trade agreement between two countries removes payment obligations between businesses.
+2. The retailer is wrong, because the agreement sets border conditions and the sales contract still fixes the payment.
+3. The retailer is right, because only contracts signed by both governments can create payment obligations.
+4. The retailer is wrong, because the shipping line sets the payment terms whether or not the parties agreed them.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -371,10 +371,10 @@ Which option best explains what will happen at import?
 
 POINTS: 1
 OPTIONS:
-1. The buyer will receive the reduced duty automatically, because the goods qualify and customs can see the goods are from the region.
-2. The buyer will normally pay full duty, because the preferential claim must be evidenced at import by the required preferential certificate of origin, which was not presented.
-3. The buyer will receive the reduced duty once the seller sends a photocopy of the trade agreement with the shipment.
-4. The buyer will pay no duty at all, because goods that qualify under the rules of origin never require supporting documents.
+1. The buyer will get the reduced duty automatically, because customs can see that the goods are from the region.
+2. The buyer will normally pay full duty, because the certificate that proves the claim was not presented.
+3. The buyer will get the reduced duty once the seller sends a photocopy of the trade agreement with the goods.
+4. The buyer will pay no duty at all, because goods that meet the rules of origin never need supporting documents.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -393,10 +393,10 @@ Which statement best explains the commercial problem?
 
 POINTS: 1
 OPTIONS:
-1. The problem is unavoidable in international trade, because delivery and payment responsibilities can never be predicted before goods move.
-2. The problem arose because the contract left the delivery and payment obligations undefined, so costs that nobody allocated must now be settled by argument after the money is already committed.
-3. The problem is the shipping line's fault, because carriers decide who pays arrival charges whenever the contract is silent.
-4. The problem shows that email agreements are not contracts, so neither party owes the other anything.
+1. The problem is unavoidable, because delivery and payment responsibilities can never be predicted before goods move.
+2. The contract left delivery and payment duties undefined, so costs nobody allocated must now be argued over.
+3. The shipping line is at fault, because carriers decide who pays the arrival charges when a contract is silent.
+4. Email agreements are never contracts, so neither party owes the other anything for the machine or its transport.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

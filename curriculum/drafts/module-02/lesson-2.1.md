@@ -304,10 +304,10 @@ A bakery in Kumasi buys 50 bags of flour from a miller every week, bakes bread i
 Which statement best describes the participants in these transactions?
 POINTS: 1
 OPTIONS:
-1. The bakery is only a manufacturer, the miller is only a supplier, and the supermarket is the final consumer of the bread.
-2. The bakery is a buyer when purchasing flour, a manufacturer when baking bread, and a supplier when delivering loaves to the supermarket.
-3. The bakery is a supplier in every transaction because it is the bakery that ultimately provides bread to shoppers.
-4. The miller is the buyer in the flour transaction because the bakery pays money to the miller.
+1. The bakery is only a manufacturer, the miller is only a supplier, and the supermarket is the final consumer.
+2. The bakery buys flour, manufactures bread, and supplies loaves, so its role changes with each transaction.
+3. The bakery is a supplier in every transaction, because it is the business that provides bread to shoppers.
+4. The miller is the buyer in the flour transaction, because the bakery pays money to the miller each week.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -346,10 +346,10 @@ A factory sells 1,000 cartons of soap to a wholesaler. The wholesaler splits the
 Which option correctly identifies the final consumer of the soap?
 POINTS: 1
 OPTIONS:
-1. The wholesaler, because it purchases the largest quantity of soap in the chain.
+1. The wholesaler, because it buys the largest quantity of soap in the chain.
 2. The shops, because they hold the soap immediately before it is sold.
-3. The household member who ultimately uses the soap.
-4. The factory, because it created the soap and is therefore the first user of it.
+3. The household member, because that is the person who uses the soap.
+4. The factory, because it created the soap and so is its first user.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

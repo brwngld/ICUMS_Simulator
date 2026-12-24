@@ -314,10 +314,10 @@ A trader in Accra emails a freight forwarder: "Please quote me to move 300 carto
 Which option best explains why the forwarder cannot provide an accurate quotation yet?
 POINTS: 1
 OPTIONS:
-1. Freight quotations may be issued only by ocean carriers, so the enquiry must be passed to a shipping line before any figure can be given.
-2. The forwarder should quote immediately using a standard rate for all cargo, because shipments of footwear are always priced by the carton.
-3. Without the weight and dimensions of the cartons, the expected readiness date, and the service expectations, the forwarder cannot determine the chargeable weight, the suitable service, or a defensible price.
-4. No quotation is needed, because freight charges for international shipments are fixed amounts prescribed by customs authorities.
+1. Only ocean carriers may issue freight quotations, so the enquiry must first be passed to a shipping line.
+2. It can quote at once using a standard rate, because shipments of footwear are always priced by the carton.
+3. Without weight, dimensions, dates, and service needs, it cannot work out the chargeable weight or the price.
+4. No quotation is needed, because international freight charges are fixed amounts set by customs authorities.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -335,10 +335,10 @@ An importer in Takoradi receives two quotations for a consignment of machinery p
 Which statement best describes the correct way to choose between them?
 POINTS: 1
 OPTIONS:
-1. Quote 1 should be accepted without further checks, because the lowest figure on a quotation is by definition the cheapest shipment.
-2. The quotations should be compared line by line, adding the destination charges Quote 1 omits and weighing transit time, service coverage, and validity against the delivery deadline, before deciding.
-3. Quote 2 should be rejected automatically, because a quotation whose total is higher can never represent better value.
-4. The two quotations cannot be compared at all, because different forwarders are not permitted to quote different scopes of service.
+1. Accept Quote 1 without further checks, because the lowest figure on a quotation is always the cheapest shipment.
+2. Compare them line by line, adding the charges Quote 1 omits and weighing transit time against the deadline.
+3. Reject Quote 2 automatically, because a quotation whose total is higher can never represent better value.
+4. Treat them as impossible to compare, because forwarders are not permitted to quote different scopes of service.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -356,10 +356,10 @@ A forwarder at the Port of Tema holds a confirmed booking for a container sailin
 Which option best explains the likely consequence and the correct response?
 POINTS: 1
 OPTIONS:
-1. The container will usually be rolled to the next sailing, delaying arrival by roughly one weekly service and possibly adding costs, so cut-offs must be planned from the moment of booking.
-2. The vessel will wait in port until the shipping instructions are completed, because a booked container must always sail on its confirmed vessel.
-3. The carrier is obliged to reduce the ocean freight as compensation whenever documents are submitted late.
-4. Documentation cut-offs apply only to full container loads, so the delay will have no effect on consolidated shipments.
+1. The container will usually roll to the next sailing, so cut-offs must be planned from the moment of booking.
+2. The vessel will wait for the instructions, because a booked container must always sail on its confirmed vessel.
+3. The carrier must reduce the ocean freight as compensation whenever documents are submitted after the cut-off.
+4. Nothing will change for consolidated cargo, because documentation cut-offs apply only to full container loads.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

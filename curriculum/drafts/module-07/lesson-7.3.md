@@ -253,10 +253,10 @@ Which option best explains why the exporter chooses FCL?
 
 POINTS: 1
 OPTIONS:
-1. FCL is always cheaper than LCL for any shipment that fills more than half a container, regardless of handling or timing considerations.
-2. FCL gives the shipment exclusive use of a sealed box: the cargo is stuffed once at the exporter's own premises, suffers no consolidation handling, and can be packed when production finishes rather than delivered to a CFS by an earlier cut-off.
-3. LCL shipments are not accepted on vessels serving European ports, so exporters of fragile goods have no choice but to book full containers.
-4. FCL containers are inspected and approved by the carrier at stuffing, so exclusive use removes the exporter's responsibility for how the cargo is packed.
+1. FCL is always cheaper than LCL for any shipment that fills more than half of a container.
+2. FCL means the cargo is packed once, at the exporter's own premises, with no handling at a CFS.
+3. LCL is not accepted on vessels serving Europe, so exporters of fragile goods must book full containers.
+4. FCL containers are approved by the carrier at stuffing, so the exporter is not responsible for the packing.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -275,10 +275,10 @@ Which statement best describes correct reefer practice?
 
 POINTS: 1
 OPTIONS:
-1. The reefer is designed to maintain a set temperature, not to cool a warm load down to it, so the cargo must be pre-cooled to carriage temperature and loaded with clear airflow paths around it, and a warm, tightly blocked load risks temperature drift and a failed cold chain.
-2. The reefer unit will extract the heat from the cargo within a few hours of sailing, so loading temperature has no effect on the condition of the cargo at destination.
-3. Packing cartons tightly against the refrigeration unit and to the ceiling is good practice in reefer containers, because a full box keeps the cold air in and reduces the unit's workload.
-4. The correct response to a warm load is to lower the set point well below the specified temperature for the first part of the voyage, which compensates for the loading temperature without affecting the cargo.
+1. A reefer maintains a set temperature but does not cool a warm load, so pre-cool the cargo and leave airflow paths.
+2. A reefer removes the heat from the cargo within hours of sailing, so the loading temperature has no effect on it.
+3. Packing tightly to the ceiling is good practice, because a full box keeps the cold air in and eases the unit's work.
+4. A warm load is best handled by lowering the set point for the first part of the voyage, which does no harm to it.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -297,10 +297,10 @@ Which statement best describes the correct position?
 
 POINTS: 1
 OPTIONS:
-1. Volume is the only limit that matters in container loading, so any cargo that physically fits inside the box may be added provided the doors can still be closed.
-2. For dense cargo the payload is the binding limit: the container will reach its rated maximum for cargo weight long before it is full, the actual load must respect the plate's rating and the road weight limits on the route, and the verified gross mass must reflect the true weight.
-3. The ISO amendment allows modern containers to carry up to 36,000 kilograms, so double the current cargo can be loaded into any forty-foot container without further checks.
-4. Weight limits are the carrier's concern at the terminal gate, so the stuffing team should fill the remaining space and let the shipping line refuse the box if there is a problem.
+1. Volume is the only limit that matters, so anything that fits may be added provided the doors can still close.
+2. Payload is the limit for dense cargo, so the box can reach its maximum weight while it is still half empty.
+3. Modern containers may carry up to 36,000 kilograms, so double the cargo can be loaded without further checks.
+4. Weight is the carrier's concern, so the team should fill the space and let the line refuse the box if necessary.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

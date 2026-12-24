@@ -272,10 +272,10 @@ Which option best explains the correct way to compare the two quotations?
 
 POINTS: 1
 OPTIONS:
-1. Forwarder A is cheaper, because the base freight and surcharges are the true cost of shipping, and local charges at destination are minor extras that never change the comparison.
-2. The quotations cannot be compared at all, because every forwarder is free to quote whatever total it wishes and no common basis exists between offers.
-3. Both quotations must first be rebuilt to the same scope by adding Forwarder A's excluded destination charges to its total, because the cheaper headline may cost more once the shipment actually reaches the door.
-4. Forwarder B should be chosen automatically, because a door-to-door quotation is always better value than a port-to-port quotation regardless of the figures.
+1. Forwarder A is cheaper, because destination charges are minor extras that never change the comparison.
+2. The quotations cannot be compared, because every forwarder sets its own total and there is no common basis.
+3. Add A's excluded destination charges to its total first, so that both quotations cover the same scope.
+4. Forwarder B should be chosen, because door-to-door quotations are always better value than port-to-port ones.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -294,10 +294,10 @@ Which statement best describes how the consignment will be charged?
 
 POINTS: 1
 OPTIONS:
-1. On the weight of 2.4 tonnes, because LCL cargo is always charged on its actual weight regardless of the space it occupies.
-2. On the measurement of 6.8, because under weight or measurement rating the charge follows whichever of the weight in tonnes and the volume in cubic metres produces the higher charge.
+1. On the weight of 2.4 tonnes, because LCL cargo is always charged on its actual weight, not on its space.
+2. On the measurement of 6.8, because the charge follows whichever of weight and volume gives the higher figure.
 3. On the total of 9.2, because the weight and the measurement are added together before the rate is applied.
-4. On the number of packages, because consolidated cargo is charged per pallet rather than by weight or by volume.
+4. On the number of packages, because consolidated cargo is charged per pallet, not by weight or volume.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -316,10 +316,10 @@ Which statement best describes a freight collect arrangement?
 
 POINTS: 1
 OPTIONS:
-1. The freight charges are payable at destination, normally by the designated receiving party, who is expected to settle them before the cargo is released.
-2. The freight charges are payable at or before shipment in Accra, and the transport document would instead carry the marking freight prepaid.
-3. The freight charges may be settled by the consignee at any convenient time after taking delivery of the goods.
-4. The freight charges are included in the price of the goods, so neither party pays the carrier separately.
+1. The freight is payable at destination, normally by the receiving party, before the cargo is released.
+2. The freight is payable at or before shipment in Accra, by the party that hands over the goods.
+3. The freight may be settled by the consignee at any convenient time after it takes delivery of the goods.
+4. The freight is included in the price of the goods, so neither party pays the carrier separately.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

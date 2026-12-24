@@ -282,10 +282,10 @@ A vessel berths at Tema Port carrying three consignments: maize poured loose int
 Which statement best describes how these cargoes are classified?
 POINTS: 1
 OPTIONS:
-1. All three are general cargo because each consignment consists of food carried by sea.
-2. All three are bulk cargo because each is carried in large quantities on the same vessel.
-3. The loose maize is dry bulk cargo, the palletised cartons are general cargo, and the frozen fish is containerised cargo requiring temperature-controlled handling.
-4. The classification depends on the value of each product: the most valuable consignment is general cargo and the rest is bulk.
+1. All three are general cargo, because each consignment consists of food products carried by sea.
+2. All three are bulk cargo, because each one is carried in large quantities on the same vessel.
+3. The maize is dry bulk, the palletised cartons are general cargo, and the fish is containerised cargo.
+4. Value decides it: the most valuable consignment is general cargo and the other two are bulk cargo.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -303,10 +303,10 @@ An exporter in Accra wants to ship 200 cartons of aerosol air fresheners by sea.
 Which option best explains why this suggestion is wrong?
 POINTS: 1
 OPTIONS:
-1. Declaring the aerosols as ordinary goods would be acceptable cost management, since the classification of a consignment can be chosen to reduce freight charges.
-2. Dangerous goods may never be transported by sea, so the consignment of aerosols cannot be shipped at all.
-3. Aerosols are dangerous goods of Class 2, gases, so they must be declared with their UN number and proper shipping name, packed and labelled to the applicable requirements, and accepted by the carrier; careful packing does not remove the hazard.
-4. Classification follows the buyer's preference, so the exporter may describe the goods however the customer requests.
+1. It is acceptable cost management, since a shipper may choose the classification that reduces freight charges.
+2. It does not matter, because dangerous goods may never travel by sea and the aerosols cannot be shipped at all.
+3. Aerosols are Class 2 dangerous goods, so they must be declared as such; careful packing does not remove the hazard.
+4. Classification follows the buyer's preference, so the exporter should describe the goods as the customer requests.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -324,9 +324,9 @@ A company in Accra must send 300 cartons of glassware to a customer in Tamale. T
 Which option describes the most suitable basic packaging and handling approach?
 POINTS: 1
 OPTIONS:
-1. Loose cartons loaded directly onto the truck bed to save space, since glassware does not need any special treatment once packed.
-2. Cartons with inner cushioning, stacked on a wrapped pallet, marked this way up and fragile, lifted by forklift, and stacked only to a safe height in the warehouse.
-3. Each glass wrapped in paper and the cartons then piled as high as the warehouse allows, because stacking height does not affect packaged goods.
+1. Loose cartons loaded straight onto the truck bed to save space, since packed glassware needs no special treatment.
+2. Cushioned cartons on a wrapped pallet, marked fragile and this way up, lifted by forklift and stacked low.
+3. Glasses wrapped in paper and cartons piled as high as the warehouse allows, since height does not affect packed goods.
 4. Plain cartons without marks or pictograms, because handling instructions are useful only for dangerous goods.
 CORRECT: 2
 EXPLANATION:

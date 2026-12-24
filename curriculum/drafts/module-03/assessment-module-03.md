@@ -43,10 +43,10 @@ A soap manufacturer in Kumasi has 9 pallets of cartoned soap for a buyer in Euro
 Which option best describes what this arrangement involves?
 POINTS: 1
 OPTIONS:
-1. The pallets travel with less handling than a full container load, so the manufacturer can use lighter packaging and fewer marks.
-2. The container travels as the manufacturer's own sealed unit, because a consolidated container is reserved for one shipper until it is full.
-3. Because the forwarder completes the export formalities for the combined container at origin, the goods can be delivered to the consignee abroad without import formalities or customs release.
-4. The manufacturer shares the container with other shippers and pays only for the space its pallets occupy, accepting an extra handling point at each end and the need for accurate marking so that its consignment can be identified and separated at the destination.
+1. The pallets are handled less than a full container load, so the manufacturer can use lighter packaging and fewer marks.
+2. The container travels as the manufacturer's own sealed unit, because it is reserved for one shipper until it is full.
+3. The goods reach the consignee without import formalities, because the forwarder completed export formalities at origin.
+4. The manufacturer pays only for the space it uses, but accepts extra handling and must mark its cartons accurately.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -64,9 +64,9 @@ An importer in Accra checks its tracking system every morning. Two weeks ago the
 Which statement best explains the situation?
 POINTS: 1
 OPTIONS:
-1. The tracking system must be faulty, because a container that shows as arrived should reach the buyer's premises automatically.
-2. Tracking shows the location and status of goods, but it does not lodge declarations, obtain release, or arrange collection; control comes from acting on the information, so the importer's side must now complete the formalities and book the truck.
-3. The shipping line is responsible for clearing and delivering imported goods, because goods in the carrier's custody remain the carrier's responsibility until they are delivered.
+1. The tracking system must be faulty, because a container shown as arrived should reach the buyer's premises automatically.
+2. Tracking reports status but does not act, so the importer must still complete the formalities and book the truck.
+3. The shipping line must clear and deliver the goods, because goods in its custody stay its responsibility until delivery.
 4. The goods must be waiting for a customs inspection that no one can influence, so the importer was right to wait.
 CORRECT: 2
 EXPLANATION:
@@ -106,10 +106,10 @@ A container is packed with goods at a factory, sealed, and carried by truck to a
 Which statement best describes this arrangement?
 POINTS: 1
 OPTIONS:
-1. It is multimodal transport, because more than one mode of transport is used.
+1. It is multimodal transport, because more than one mode of transport is used between the factory and the warehouse.
 2. It is sea freight with incidental road and rail legs, because the vessel performs the longest part of the journey.
-3. It is intermodal transport, because the goods travel in the same loading unit across the changes of mode without the goods themselves being handled; the separate contracts mean it is not multimodal, which would require a single contract and one responsible operator.
-4. It is multimodal and intermodal at the same time, because packing the goods in one container automatically creates a single contract with one responsible operator.
+3. It is intermodal transport, because the goods stay in one loading unit while each leg has a separate contract.
+4. It is both multimodal and intermodal, because packing goods in one container creates a single contract and operator.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -127,10 +127,10 @@ A shipping line has carried an importer's container across the ocean and dischar
 Which option best identifies the flaw in this reasoning?
 POINTS: 1
 OPTIONS:
-1. There is no flaw: a booked sea freight service runs from the supplier's door to the buyer's warehouse, and the port call is only a technical pause.
-2. Every mode's network has edges: the sea network runs between ports, and a port is never the final destination, so the inland leg lies outside sea freight's reach; delivery to a specific address is road freight's work, which is why road performs the last mile of almost every journey.
-3. The container must be unpacked at the port and the goods re-packed into railway wagons, because only rail freight is allowed to leave a port area.
-4. Air freight should take over the inland leg, because it is the fastest mode and therefore the appropriate mode for every part of a journey.
+1. There is no flaw: a sea freight service runs from the supplier's door to the warehouse, and the port call is only a pause.
+2. The sea network ends at the port, so reaching a street address inland needs another mode, normally road freight.
+3. The goods must be unpacked and loaded into railway wagons, because only rail freight is allowed to leave a port area.
+4. Air freight should take over the inland leg, because the fastest mode is the right one for every part of a journey.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -148,10 +148,10 @@ A company exports shea butter to Europe. This season it ships the butter in seal
 Which statement best describes how the cargo classification changes between the two shipments?
 POINTS: 1
 OPTIONS:
-1. The drummed butter is general cargo and the tankered butter is liquid bulk, because classification follows the form in which the goods travel, not the identity of the product.
-2. The classification does not change, because cargo type is a permanent property of the product.
-3. Both shipments are containerised cargo, because drums and tanks are both types of containers.
-4. The drummed butter is liquid bulk and the tankered butter is general cargo, because the size of the contract decides the classification.
+1. The drums are general cargo and the tank is liquid bulk, because classification follows the form of travel.
+2. The classification does not change, because cargo type is a permanent property of the product being shipped.
+3. Both shipments are containerised cargo, because drums and tanks are both types of containers for goods.
+4. The drums are liquid bulk and the tank is general cargo, because contract size decides the classification.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -169,10 +169,10 @@ A carton design has served a company well on short domestic deliveries by air wi
 Which option best explains why the packaging may need to change?
 POINTS: 1
 OPTIONS:
-1. Packaging is standard across all journeys, so the same cartons will perform identically at sea; only the transport documents change.
-2. Only dangerous goods require packaging chosen for the journey; ordinary products may travel in any sound carton.
-3. Packaging must match the whole journey: an ocean voyage brings weeks of humidity and salt-laden air, stacking beneath other cargo, and repeated lifting between truck, warehouse and ship, so the export cartons need sturdier construction and protection against moisture.
-4. The change is needed only because sea freight is slower than air freight, so the cartons simply need to be made heavier to survive the longer time.
+1. Packaging is standard across all journeys, so the same cartons will do and only the transport documents change.
+2. Only dangerous goods require packaging chosen for the journey, so other products may travel in any sound carton.
+3. An ocean voyage adds weeks of humidity, stacking, and repeated lifting, which the cartons were not built for.
+4. Sea freight is slower than air freight, so the cartons only need to be heavier to survive the longer time.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -190,10 +190,10 @@ A consolidated container carrying several exporters' consignments arrives at a c
 Which statement best identifies what went wrong and why marking matters?
 POINTS: 1
 OPTIONS:
-1. The freight station staff were at fault, because deconsolidation should proceed without checking packages against documents.
-2. The exporter's cartons lacked the identification marks that tie each package to its consignment and to the shipping documents, so at the separation point nobody could read which consignment the cartons belonged to; marks are the package's side of the conversation with the paperwork.
-3. The cartons should have carried dangerous goods labels instead, because only hazard labels identify whose goods a package contains.
-4. Nothing was wrong with the cartons, because the container number and seal number on the outside of the container identify every package inside it.
+1. The station staff were at fault, because they should separate cargo without checking packages against documents.
+2. The cartons lacked marks linking them to their consignment and documents, so no one could tell whose they were.
+3. The cartons needed dangerous goods labels, because only hazard labels identify whose goods a package contains.
+4. Nothing was wrong with the cartons, because the container and seal numbers identify every package inside it.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -211,10 +211,10 @@ A receiving warehouse in Kumasi is expecting an imported consignment of 480 cart
 Which statement best describes what the team needs?
 POINTS: 1
 OPTIONS:
-1. Nothing further: the commercial invoice already provides all of this, because it describes the goods in detail and states the total value of the consignment.
-2. The packing list, which describes the physical consignment, the packages, the quantities per package, the weights and the dimensions, and which carries no prices, because its purpose is physical rather than financial.
-3. The pro forma invoice, which is issued after delivery and lists the physical contents of each carton in detail.
-4. The bill of lading, which itemises the contents of every carton the carrier received.
+1. Nothing further, because the commercial invoice describes the goods in detail and states their total value.
+2. The packing list, because it describes the packages, quantities, weights, and dimensions, but not the prices.
+3. The pro forma invoice, because it is issued after delivery and lists the contents of each carton in detail.
+4. The bill of lading, because it itemises the contents of every carton that the carrier received for shipment.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -232,10 +232,10 @@ A Ghanaian importer has two consignments arriving this week from the same Europe
 Which statement correctly describes how the two consignments can be claimed?
 POINTS: 1
 OPTIONS:
-1. Both consignments are claimed by presenting the original transport document, because every transport document is a document of title.
-2. Neither consignment requires any document, because goods are delivered to whoever comes to collect them.
-3. The air consignment is claimed by presenting the original air waybill, which transfers title to the goods, while the sea container is delivered to the named consignee without any document.
-4. The sea container is claimed with the properly issued original bill of lading, because certain forms of that document control who may claim delivery of the goods, while the air cargo is delivered to the consignee named on the air waybill without an original being presented, because the air waybill is non-negotiable and not a document of title.
+1. Both are claimed by presenting the original transport document, because every transport document is a document of title.
+2. Neither needs any document, because goods at a port or an airport are delivered to whoever comes to collect them.
+3. The air cargo is claimed with the original air waybill, while the sea container goes to the named consignee without one.
+4. The sea container is claimed with the original bill of lading; the air cargo goes to the consignee on the air waybill.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -253,10 +253,10 @@ A supermarket in Tema orders 300 cartons of rice from a distributor. Its receivi
 Which statement best describes correct practice for the supermarket?
 POINTS: 1
 OPTIONS:
-1. Pay the invoice in full, because the commercial invoice is the seller's formal statement of the sale and its figures govern the payment.
-2. Adjust the delivery record to show 300 cartons, so that the records agree with the invoice and payment can proceed smoothly.
-3. Before paying, match the order, the delivery record and the invoice; the three-way match fails for the 4 missing cartons, so payment for 300 should be held and the shortage resolved against the delivery record that both parties signed.
-4. Pay for 296 cartons and consider the matter closed without informing the distributor, because a payment below the invoice amount requires no explanation.
+1. Pay the invoice in full, because the commercial invoice is the formal statement of the sale and its figures govern payment.
+2. Adjust the delivery record to 300 cartons, so that the records agree with the invoice and payment can proceed smoothly.
+3. Match the order, delivery record, and invoice first; hold payment for 300 until the 4-carton shortage is resolved.
+4. Pay for 296 cartons and close the matter without telling the distributor, because a lower payment needs no explanation.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.

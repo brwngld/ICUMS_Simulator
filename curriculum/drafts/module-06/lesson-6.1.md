@@ -340,10 +340,10 @@ Which statement best describes the roles of the two documents?
 
 POINTS: 1
 OPTIONS:
-1. The packing list should carry the prices, because every document in a shipment file must show the transaction value for the file to be complete.
-2. The commercial invoice records the sale, its prices and its terms, while the packing list describes the physical consignment, its packages, weights and marks, and normally carries no prices.
-3. The commercial invoice is read only by the buyer's accounts team, while the packing list is the document customs relies on to value the goods.
-4. Either document may carry the prices, provided the totals agree, because the two documents are interchangeable records of the same sale.
+1. The packing list should carry the prices, because every document in a file must show the transaction value.
+2. The invoice records the sale and its prices; the packing list describes the packages and carries no prices.
+3. The invoice is only for the buyer's accounts team; the packing list is what customs uses to value the goods.
+4. Either document may carry the prices if the totals agree, because they are interchangeable records of the sale.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -362,10 +362,10 @@ Which option best explains why this description is a problem?
 
 POINTS: 1
 OPTIONS:
-1. The description is too short to fit the standard space provided for goods descriptions on commercial invoice forms.
-2. Spare parts is an acceptable description, provided the quantities, weights and total invoice value have all been calculated correctly.
-3. Customs classification, valuation checks and cargo verification all hang on the goods description, so it must state what the goods actually are; a vague phrase like spare parts invites queries, delays and possible inspection.
-4. The description matters only on the packing list, because customs reads weights and package counts rather than product names when processing a declaration.
+1. The description is too short to fill the standard space provided for goods on commercial invoice forms.
+2. There is no problem, provided the quantities, weights and total invoice value have been calculated correctly.
+3. Customs classification and valuation depend on it, so a vague phrase invites queries, delays and inspection.
+4. It matters only on the packing list, because customs reads weights and package counts rather than product names.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -385,9 +385,9 @@ Which conclusion best describes correct professional practice?
 POINTS: 1
 OPTIONS:
 1. The figures are acceptable, because packaging is deducted from the gross weight before the goods are shipped.
-2. The figures reveal an error: gross weight includes the packaging, so it can never be less than net weight, and the packing list must be corrected before issue because carriers and customs rely on its weights.
-3. The figures are acceptable, because net weight may legitimately exceed gross weight when goods such as bottled water are dense and their packaging is light.
-4. The figures are a matter for customs at destination, so the officer should issue the documents unchanged and let the authorities raise any query.
+2. The figures are wrong, because gross weight includes packaging and cannot be the lower of the two; correct them.
+3. The figures are acceptable, because net weight may exceed gross when goods are dense and packaging is light.
+4. The figures are for customs to judge, so the documents should be issued unchanged and any query left to them.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

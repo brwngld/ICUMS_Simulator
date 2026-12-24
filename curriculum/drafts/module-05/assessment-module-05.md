@@ -24,10 +24,10 @@ Which statement best analyses where responsibility lies?
 
 POINTS: 1
 OPTIONS:
-1. The forwarder must pay for the damage, because it organised the shipment, and whoever organises a shipment answers for everything that happens to the goods between the two ports.
-2. Responsibility for the damage lies with the carrier under its contract of carriage, within that contract's limits, because the carrier performed the carriage; the forwarder, which booked on time, documented accurately, and handed the goods to a competently selected carrier, answers for the quality of its arranging, not automatically for damage in transit.
-3. The shipping line's office in the port is answerable, because it represents the carrier in Tema and therefore handles the cargo problems of the line's customers.
-4. Nobody is answerable, because goods carried by sea travel entirely at the cargo owner's risk and no claim can ever be made for them.
+1. The forwarder, because whoever organises a shipment answers for everything that happens to the goods between the ports.
+2. The carrier, under its contract of carriage; the forwarder answers for its arranging, not for transit damage.
+3. The shipping line's port office, because it represents the carrier in Tema and handles its customers' cargo problems.
+4. Nobody, because goods carried by sea travel entirely at the cargo owner's risk and no claim can ever be made for them.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -46,10 +46,10 @@ Which statement best distinguishes the two forwarders' positions?
 
 POINTS: 1
 OPTIONS:
-1. Both are identical: a forwarder is never responsible for anything that happens to the goods, because responsibility always remains with whichever carrier is used.
-2. Both carry full carrier responsibility from the moment either books any carriage, because booking space makes a forwarder the carrier of the goods.
-3. The second forwarder has become the importer of record for its client, because issuing its own transport document transfers customs accountability to it.
-4. The service bought decides the responsibility taken: the first forwarder, acting as agent, answers for the quality of its arranging — competence, timely booking, accurate documents, honest communication — while the second, acting as principal by issuing its own transport document and contracting for the movement, takes on carrier-like responsibility for what it has promised.
+1. They are identical: a forwarder is never responsible for the goods, because responsibility always stays with the carrier.
+2. They are identical: both carry full carrier responsibility, because booking space makes a forwarder the carrier.
+3. They differ: the second is now the importer of record, because issuing a transport document transfers customs duties.
+4. They differ: the first, as agent, answers for its arranging; the second, as principal, answers for the movement itself.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -68,10 +68,10 @@ Which statement best resolves the disagreement?
 
 POINTS: 1
 OPTIONS:
-1. The clearing agent alone is accountable, because lodging the declaration in ICUMS makes the agent the party accountable to customs for the import.
-2. The importer remains the accountable party: the agent lodged the declaration and arranged duty payment on the importer's behalf, and representation does not transfer the underlying duty to provide truthful and accurate information.
-3. Neither party is accountable, because the agent only entered the figures and descriptions the importer supplied and cannot be expected to question a paying client.
-4. The shipping line that carried the goods is accountable, because the customs declaration must agree with the transport document it issued.
+1. The clearing agent alone, because lodging the declaration in ICUMS makes the agent accountable to customs for the import.
+2. The importer, because being represented by an agent does not remove its duty to give truthful, accurate information.
+3. Neither party, because the agent only entered what it was given and cannot be expected to question a paying client.
+4. The shipping line, because the customs declaration must agree with the transport document that the line issued.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -90,9 +90,9 @@ Which explanation best corrects the trainee?
 
 POINTS: 1
 OPTIONS:
-1. Only the ocean freight rate is a genuine charge; the surcharges and local charges are optional extras that a determined customer can refuse, so the company should strike them from the quotation before accepting.
-2. The extra lines are taxes collected by customs authorities and passed on by the forwarder, which is why they are listed separately from the freight.
-3. The structure is correct: the freight rate is the core price of the movement, surcharges such as the fuel-related and security charges recover specified costs attached to the main carriage and move when those costs move, and local charges such as terminal handling and the documentation fee cover the handling and services at each end; a quotation showing only a headline rate is incomplete, not cheaper.
+1. Only the freight rate is genuine; the other lines are optional extras that the company should strike out before accepting.
+2. The extra lines are taxes collected by customs and passed on by the forwarder, so they are listed separately from freight.
+3. The lines are normal: surcharges recover carriage costs, and local charges cover services at each end.
 4. The lines should be merged into one unnamed lump sum, because itemised charges conceal the true price from the customer.
 CORRECT: 3
 EXPLANATION:
@@ -112,10 +112,10 @@ Which decision best applies the lesson's comparison method?
 
 POINTS: 1
 OPTIONS:
-1. Compare like for like before deciding: add back what Quote 1 excludes — destination terminal handling, clearance assistance, and delivery — weigh its later departure, longer transit, and transhipment connection against the fixed installation date, and note that its seven-day validity expires before the importer's ten-day internal approval could accept; on these facts Quote 2 is the better choice despite the higher headline.
-2. Accept Quote 1 immediately, before its validity expires, because the lowest headline is by definition the lowest total cost.
-3. Accept Quote 1 and simply pay the destination charges on arrival, because excluded charges always turn out trivial and schedule, scope, and validity never justify a higher headline.
-4. Reject both offers, because quotations that cover different scopes may never be compared or accepted, and a fresh tender is the only permitted course.
+1. Add Quote 1's missing charges, then weigh schedule and validity; Quote 2 is better, as Quote 1 expires before approval.
+2. Accept Quote 1 before its validity expires, because the lowest headline figure is by definition the lowest total cost.
+3. Accept Quote 1 and pay the destination charges on arrival, because excluded charges always turn out to be trivial.
+4. Reject both and start a fresh tender, because quotations covering different scopes may never be compared or accepted.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -134,10 +134,10 @@ Which statement best explains what follows?
 
 POINTS: 1
 OPTIONS:
-1. The shipment is safe, because the documentation cut-off is the only deadline that binds the exporter, and the instructions were lodged well before it.
-2. The container misses the cargo cut-off and therefore physically misses the vessel despite the punctual documents; the booking normally rolls to the next sailing, costing roughly a week of transit on a weekly service and possibly additional charges.
-3. The vessel will wait for the container, because a confirmed booking guarantees that booked cargo is loaded on its planned vessel.
-4. The carrier must rebook the container on the next sailing at no extra cost, because the booking confirmation's guarantees cannot be defeated by a trucking delay.
+1. The shipment is safe, because the documentation cut-off is the only binding deadline and the instructions met it.
+2. The container has missed the cargo cut-off, so despite the punctual documents it normally rolls to the next sailing.
+3. The vessel will wait for the container, because a confirmed booking guarantees loading on the planned vessel.
+4. The carrier must rebook it at no extra cost, because a trucking delay cannot defeat a confirmed booking's guarantees.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -156,10 +156,10 @@ Which statement best describes the situation?
 
 POINTS: 1
 OPTIONS:
-1. The error is the carrier's, because the carrier issued the document and should have checked who the true buyer was before printing it.
-2. The error is operational trivia: the goods themselves arrived intact, so the party named on the transport document has no effect on clearance or delivery.
-3. The carrier prepares the transport document from the shipping instructions, so the wrong consignee now sits on a document that controls delivery at destination and must agree with the customs declaration; correcting it after the sailing means an amendment through the carrier, with fees, administration, and delay — when checking the instructions against the invoice and packing list before the documentation cut-off would have caught it at no cost.
-4. The packing list names the true buyer and therefore overrides the transport document automatically, so clearance can proceed on the packing list without any amendment.
+1. The error is the carrier's, because it issued the document and should have checked who the true buyer was first.
+2. The error is trivial, because the goods arrived intact and the party named has no effect on clearance or delivery.
+3. The wrong consignee is on the document that controls delivery, and correcting it now costs money and time.
+4. The error corrects itself, because the packing list names the true buyer and overrides the transport document.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -178,10 +178,10 @@ Which statement best corrects the colleague?
 
 POINTS: 1
 OPTIONS:
-1. The exporter holds the master bill of lading, because the ocean carrier is the only party that performed the ocean carriage and its document belongs to whoever owns the goods.
-2. The exporter receives a copy of the master bill of lading naming it as shipper, because every exporter with goods inside the container is shown on the carrier's document.
-3. No transport document exists for the exporter until deconsolidation, because consolidated cargo is documented only after the container is opened at destination.
-4. The exporter holds the house bill of lading issued by the consolidating forwarder, which contracted with the exporter for its consignment; the carrier issued one master bill of lading to the forwarder for the sealed container, showing the forwarder as shipper and its destination agent as consignee.
+1. It holds the master bill, because the carrier performed the carriage and its document belongs to the owner of the goods.
+2. It holds a copy of the master bill, because every exporter with goods in the container is named on the carrier's document.
+3. It holds nothing until deconsolidation, because consolidated cargo is documented only once the container is opened.
+4. It holds the forwarder's house bill for its own consignment; the carrier's master bill was issued to the forwarder.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -200,10 +200,10 @@ Which explanation best resolves the disagreement?
 
 POINTS: 1
 OPTIONS:
-1. LCL rates cost more per unit of volume because they recover the extra work consolidation involves — receiving many shippers' lots, container freight station handling at both ends, weighing and measuring, building and breaking the container, and a house document per customer — but the small shipper pays only for the space used, so for two pallets the LCL total is far below the cost of a mostly empty container; FCL becomes the better bargain when the goods fill most of the box.
-2. The per-unit comparison is decisive: if LCL costs more per cubic metre, it must cost more in total for every shipment, and the colleague has misread the quotation.
-3. LCL is always cheaper, because sharing a container splits its cost among several shippers, whatever the size of the consignment.
-4. The two quotations cannot both be honest, because LCL and FCL are calculated from the same single tariff line.
+1. Both are right: LCL costs more per cubic metre, but a small shipper pays only for the space used, so its total is lower.
+2. The trader is right: if LCL costs more per cubic metre, it must also cost more in total for a shipment of any size.
+3. The colleague is right: LCL is always cheaper, because sharing a container splits its cost whatever the size of the lot.
+4. Neither is right: the quotations cannot both be honest, because LCL and FCL are worked out from the same tariff line.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -222,10 +222,10 @@ Which statement best describes how the same exception unfolds for the two client
 
 POINTS: 1
 OPTIONS:
-1. Both clients learn of the missed connection at the same moment, because the carrier notifies every affected cargo interest directly and neither forwarder's method changes what the client hears.
-2. Forwarder A's alert fires when the transhipment milestone is not confirmed by its expected date; A verifies the facts with the carrier and then notifies its client the same day with the verified position, realistic options, and a promised next update, while Forwarder B's client may discover the problem first and be answered from stale screens.
-3. Forwarder B gives the better service, because contacting clients only when they ask respects their time and avoids spreading unnecessary alarm.
-4. Forwarder A's milestone plan prevents the missed connection, so its client's container makes the onward sailing after all, while only B's cargo is rolled.
+1. Both clients learn of it at the same moment, because the carrier notifies every affected cargo interest directly.
+2. A's client is told the same day with verified facts and options; B's client may discover the problem for itself.
+3. B's client is better served, because contacting clients only when they ask avoids spreading unnecessary alarm.
+4. A's client avoids the problem, because a milestone plan prevents the missed connection and only B's cargo is rolled.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -244,10 +244,10 @@ Which evaluation best applies this lesson?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is acceptable in an emergency, because calming the customer is the first duty of service and the details can be corrected once they are known.
-2. The proposal is acceptable if the colleague genuinely believes the container will probably arrive tomorrow, because reassurance based on reasonable expectation is not a falsehood.
-3. The proposal must be rejected, and replaced with silence: until every fact has been confirmed, the forwarder should tell the customer nothing at all.
-4. The proposal must be rejected: an invented milestone fails immediately, again when the truth emerges, and finally in the record; the professional answer states what is verified, admits what is not yet known, and commits to a time to report back after checking.
+1. Accept it in an emergency, because calming the customer comes first and the details can be corrected once known.
+2. Accept it if the colleague believes it, because reassurance based on a reasonable expectation is not a falsehood.
+3. Reject it and say nothing, because the customer should hear nothing at all until every fact has been confirmed.
+4. Reject it and be honest: say what is verified and what is not yet known, and give a time for reporting back.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -266,10 +266,10 @@ Which statement best explains the different reactions?
 
 POINTS: 1
 OPTIONS:
-1. Expectations are managed at booking: X sold certainty the ocean cannot offer, so the delay arrived as a broken promise, while Y's client had accepted that dates are estimates under normal conditions, cut-offs are firm, and the forwarder's commitment is to report every verified change promptly — so the same delay arrived as information to plan around.
-2. X's client is procedurally correct: an estimated time of arrival stated on a quotation is a contractual guarantee of arrival on that date.
-3. Y's client is simply indifferent to delays, which is why its reaction appears calmer.
-4. The difference is luck: X's vessel suffered the longer delay, and the two clients' expectations were identical.
+1. Expectations were set at booking: X promised certainty, while Y explained that dates are estimates and would be updated.
+2. X's client is right in principle: an estimated arrival date on a quotation is a contractual guarantee of that date.
+3. Y's client is simply indifferent to delays, which is why its reaction to the same bad news appears so much calmer.
+4. The difference is luck: X's vessel suffered the longer delay, while the two clients' expectations were identical.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.

@@ -23,10 +23,10 @@ Which statement best explains the terminal's refusal?
 
 POINTS: 1
 OPTIONS:
-1. The refusal is discretionary discipline for late trucks; with the vessel not yet alongside, the line can still add the container to the stowage plan at loading time.
-2. The cut-off closes the sailing's cargo position because the stowage plan, the export and manifest data, and the verified weights are finalised from it, so a container the plan never contained cannot be absorbed and the booking rolls to the next sailing.
-3. A container may gate in after the cut-off provided its verified gross mass was declared on time, since the declared weight is the only planning data the vessel needs.
-4. The cut-off exists so that the terminal can raise its invoices; once the shipper settles the terminal charges, the container can still make the sailing.
+1. It is discipline for late trucks, because the line could still add the container to the stowage plan at loading time.
+2. The stowage plan, manifest data, and weights are finalised at the cut-off, so the box rolls to the next sailing.
+3. The container's VGM must have been declared late, because a declared weight is the only data the vessel needs.
+4. The terminal must first raise its invoice, and once the charges are settled the container can still make the sailing.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -45,10 +45,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. No issue: with the container gated in and its VGM declared, every deadline for the sailing has been met, and the consignee can be updated at any time before the vessel reaches the port of discharge.
-2. The bill of lading can never be amended after the documentation cut-off has passed, so the shipment must be cancelled and rebooked to change the consignee.
-3. The documentation cut-off is the deadline for finalising the shipping instruction from which the carrier prepares the bill of lading; once it has passed, the details stand as submitted for the vessel's papers, and a change is an amendment to be arranged and confirmed with the carrier, not assumed.
-4. Consignee details are purely a destination customs matter, so the ocean cut-offs have no bearing on changing them.
+1. Every deadline has been met, so the consignee can be changed at any time before the vessel reaches the discharge port.
+2. A bill of lading can never be amended after the cut-off, so the shipment must be cancelled and booked again.
+3. The submitted details stand after the cut-off, so the change is an amendment that must be agreed with the carrier.
+4. Consignee details are a matter for customs at destination, so the ocean cut-offs have no bearing on the change.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -67,10 +67,10 @@ Which statement correctly identifies the ports for this shipment?
 
 POINTS: 1
 OPTIONS:
-1. The port of loading is Lome and the port of discharge is Rotterdam: on this service the vessel calls at Lome after Tema and then returns to Rotterdam, so cargo loaded at Lome is discharged at Rotterdam.
-2. The port of loading is Rotterdam and the port of discharge is Lome, because Rotterdam is listed first in the published rotation.
-3. The service cannot carry the cargo, because a published rotation lists each port only once.
-4. The port of loading must be Tema, because it is the larger container port and every service on the coast loads there first.
+1. Loading is at Lome and discharge at Rotterdam, because the vessel returns to Rotterdam after calling at Lome.
+2. Loading is at Rotterdam and discharge at Lome, because Rotterdam is listed first in the published rotation.
+3. The service cannot carry the cargo, because a published rotation lists each port only once and goes one way.
+4. Loading must be at Tema, because it is the larger port and every service on the coast loads there first.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -89,10 +89,10 @@ Which statement correctly determines the chargeable weight?
 
 POINTS: 1
 OPTIONS:
-1. 50 chargeable kilograms is correct, because once carton dimensions are declared, air freight is always charged on volumetric weight.
-2. The consignment is charged on 70 kilograms, because chargeable weight is the greater of the actual gross weight, 70 kilograms, and the volumetric weight, 5 multiplied by 50 x 40 x 30 divided by 6,000, which is 50 kilograms.
-3. The consignment is charged on 120 kilograms, because when the two weights differ, the volumetric weight and the actual weight are charged together.
-4. The consignment pays a share of the whole unit load's chargeable weight, because once the cartons are built into an aircraft pallet they are charged as part of that unit load.
+1. 50 kilograms, because once carton dimensions are declared, air freight is always charged on volumetric weight.
+2. 70 kilograms, because the actual weight of 70 is greater than the volumetric weight of 50 for the consignment.
+3. 120 kilograms, because when the two weights differ, the volumetric and actual weights are charged together.
+4. A share of the unit load's weight, because cartons built into an aircraft pallet are charged as part of it.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -111,10 +111,10 @@ Which statement best describes the position?
 
 POINTS: 1
 OPTIONS:
-1. The airline must accept the consignment because the space was confirmed at booking; acceptance merely records what was delivered.
-2. A two-piece discrepancy is minor: it can be noted on the documents and corrected with the consignee after arrival.
-3. Checking the piece count is the forwarder's job before delivery; the airline or its ground handling agent checks only dangerous goods and security at the terminal.
-4. Acceptance compares the physical consignment with the documents and the booking, and the three must agree, so the discrepancy stops acceptance until it is resolved, and the cargo does not fly until then.
+1. The airline must accept the cargo, because space was confirmed at booking and acceptance only records delivery.
+2. The difference is minor, so it can be noted on the documents and corrected with the consignee after arrival.
+3. The count is the forwarder's job, because the airline checks only dangerous goods and security at the terminal.
+4. The cargo cannot be accepted until this is resolved, because the goods, documents, and booking must all agree.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -133,10 +133,10 @@ Which statement best describes the security requirement?
 
 POINTS: 1
 OPTIONS:
-1. Every consignment's security status must be established before loading: the cargo either travels under an approved trusted shipper's assessed status, commonly described as a known consignor, or it is screened before acceptance into the air side, and the status cannot be claimed at the desk.
+1. All cargo must be secure before loading, either screened or sent by a shipper already approved as trusted.
 2. Screening applies only to dangerous goods, because ordinary general cargo presents no threat to an aircraft.
-3. A shipper may declare its own trusted-shipper status at the terminal on the day of travel and travel without screening from that point.
-4. Consignments on dedicated freighter aircraft are exempt from screening, because no passengers are carried on the flight.
+3. A shipper may declare its own trusted status at the terminal that day and travel without screening from then on.
+4. Cargo on dedicated freighter aircraft is exempt from screening, because no passengers are carried on the flight.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -155,10 +155,10 @@ Which equipment plan is correct?
 
 POINTS: 1
 OPTIONS:
-1. A high-cube container, because the extra internal height creates room for tall machinery.
-2. An open-top container, because machinery is lowered in from above through the removable roof, which also solves the width problem.
-3. A flat-rack container, on which the out-of-gauge excavator is lashed and secured, with the cartons of spare parts packed separately in an ordinary dry container.
-4. One forty-foot dry container for everything, because cargo securing straps can restrain the excavator safely between the cartons.
+1. A high-cube container for everything, because its extra internal height creates room for tall machinery.
+2. An open-top container for the excavator, because loading from above also solves the problem of its width.
+3. A flat rack for the excavator, lashed and secured, and an ordinary dry container for the cartons.
+4. One forty-foot dry container for everything, because straps can hold the excavator between the cartons.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -177,10 +177,10 @@ Which statement gives the correct guidance?
 
 POINTS: 1
 OPTIONS:
-1. The colleague is right: FCL is always cheaper than LCL, whatever the volume, because a whole container is one price negotiation.
-2. At this volume LCL is the natural choice: the consignment occupies part of a container consolidated with other shippers' cargo at a container freight station, the consolidated box travels sealed like any container, and the choice should weigh cost per unit, handling risk, timing and cargo sensitivity rather than follow a rule that FCL is always better.
-3. LCL cargo cannot be sealed or tracked, so the exporter must book a twenty-foot container even though it would travel nearly empty.
-4. Volume is irrelevant to the decision; the exporter should simply alternate between FCL and LCL from one shipment to the next.
+1. The colleague is right, because FCL is always cheaper than LCL whatever the volume, as a container has one price.
+2. LCL suits this volume, because the goods travel in a sealed, shared container and pay only for their own space.
+3. The exporter must book a twenty-foot container, because LCL cargo cannot be sealed or tracked on its journey.
+4. Volume is irrelevant, so the exporter should simply alternate between FCL and LCL from one shipment to the next.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -199,10 +199,10 @@ Which statement correctly states the capacity the booking consumes in the indust
 
 POINTS: 1
 OPTIONS:
-1. Three TEU, one for each physical box on the booking.
-2. Five TEU, because the high cube's extra height earns it three TEU against one for each twenty-foot box.
-3. It cannot be stated until sailing, because TEU counts the cargo actually carried rather than the boxes booked.
-4. Four TEU, because the high cube counts as one FEU, generally equal to two TEU, and each twenty-foot box counts as one TEU.
+1. Three TEU, because each physical box on the booking counts as one unit whatever its length.
+2. Five TEU, because the high cube's extra height earns it three TEU against one for each small box.
+3. It cannot be stated until sailing, because TEU counts the cargo carried, not the boxes booked.
+4. Four TEU, because the forty-foot high cube counts as two and each twenty-foot box counts as one.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -221,10 +221,10 @@ On which quantity will the freight be charged?
 
 POINTS: 1
 OPTIONS:
-1. On 8 revenue tonnes, because LCL cargo shares a box and is therefore always charged on the space it occupies.
-2. On 9 revenue tonnes, because the chargeable quantity under weight or measurement rating is the greater of the weight in metric tonnes and the volume in cubic metres, and dense cargo exhausts the weight allowance first.
-3. On 17 revenue tonnes, because the weight and the measurement are added together before the rate is applied.
-4. On the number of crates, because consolidated cargo is charged by the handling unit rather than by weight or measurement.
+1. On 8 revenue tonnes, because LCL cargo shares a box and is always charged on the space it occupies.
+2. On 9 revenue tonnes, because the weight in tonnes is greater than the volume in cubic metres.
+3. On 17 revenue tonnes, because the weight and the measurement are added before the rate is applied.
+4. On the six crates, because consolidated cargo is charged by the handling unit, not weight or volume.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -243,10 +243,10 @@ Which statement is correct?
 
 POINTS: 1
 OPTIONS:
-1. Forwarder P is cheaper, and the 400 US dollar difference stands, because destination charges are minor extras that never change a comparison.
-2. The two quotations cannot be compared at all, because every forwarder builds its prices differently and no common basis exists between offers.
-3. Rebuilt to equal scope, Forwarder P's offer costs 2,780 US dollars, so Forwarder Q is 80 US dollars cheaper on the same scope; headline totals built on different scopes cannot be compared directly.
-4. Forwarder Q should be chosen automatically, because a door-to-door quotation is always better value than a port-to-port quotation regardless of the figures.
+1. P is 400 US dollars cheaper, because destination charges are minor extras that never change a comparison.
+2. Neither is cheaper, because forwarders build their prices differently and there is no common basis to compare.
+3. Q is 80 US dollars cheaper, because P costs 2,780 once its excluded destination charges are added back.
+4. Q should be chosen automatically, because a door-to-door quotation is always better value than port-to-port.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -265,10 +265,10 @@ Which designation and guidance is correct?
 
 POINTS: 1
 OPTIONS:
-1. Freight collect: the charges are payable at destination by the designated receiving party, so before booking the exporter should confirm that the buyer can and will settle promptly, because carriers release cargo against payment.
-2. Freight prepaid, because the goods leave the seller's country and the seller therefore always settles the freight before shipment.
-3. Either designation, because carriers treat prepaid and collect identically and the marking carries no operational effect.
-4. Freight collect, with the buyer free to take delivery on arrival and settle the freight afterwards at its convenience.
+1. Freight collect: the buyer pays at destination, so first confirm that it will settle promptly to get release.
+2. Freight prepaid: the goods leave the seller's country, so the seller always settles the freight before shipment.
+3. Either designation: carriers treat prepaid and collect identically, so the marking has no operational effect.
+4. Freight collect: the buyer takes delivery on arrival and settles the freight afterwards at its own convenience.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.

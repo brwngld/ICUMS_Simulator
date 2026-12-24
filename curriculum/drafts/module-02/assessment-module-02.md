@@ -23,9 +23,9 @@ Which statement best describes the supplier roles in these businesses?
 POINTS: 1
 OPTIONS:
 1. Only the mill is a supplier, because only the mill sells a physical product that it has itself processed.
-2. The mill and the wholesaler are suppliers, but the haulage company is not, because a supplier must provide goods rather than services.
-3. None of the three is a supplier, because none of them manufactures everything that it sells.
-4. All three act as suppliers, because each provides goods or services that another party needs, and supplying does not require manufacturing.
+2. The mill and the wholesaler are suppliers, but the haulage company is not, because it provides a service, not goods.
+3. None of the three is a supplier, because none of them manufactures everything that it sells to others.
+4. All three are suppliers, because each provides goods or services that another party in the chain needs.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -43,10 +43,10 @@ A clinic in Tamale buys medicines from a pharmaceutical distributor and administ
 Which option correctly identifies the buyer and the final consumer of the medicines in the transaction between the distributor and the clinic?
 POINTS: 1
 OPTIONS:
-1. The distributor is the buyer, and the clinic is the final consumer of the medicines.
-2. The clinic is the buyer, and the patients who ultimately receive the medicines are the final consumers.
-3. The distributor is both the buyer and the final consumer, because the medicines pass through its warehouse.
-4. The clinic is the buyer and also the final consumer, because the medicines are held on its shelves.
+1. The distributor is the buyer, and the clinic that takes delivery is the final consumer of the medicines.
+2. The clinic is the buyer, and the patients who receive the medicines are the final consumers.
+3. The distributor is both buyer and final consumer, because the medicines pass through its warehouse.
+4. The clinic is both buyer and final consumer, because the medicines are held on its shelves.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -64,10 +64,10 @@ A biscuit factory stops production because its flour mill failed to deliver. The
 Which statement best explains this situation?
 POINTS: 1
 OPTIONS:
-1. The participants form a chain of customer-supplier relationships, so a failure at a lower tier travels forward: it stops production, shortchanges later orders, and finally empties shop shelves.
-2. Availability depends only on the contracts a business signs directly; a failure at a business two steps away cannot affect it.
+1. The participants are linked as customers and suppliers, so a failure at a lower tier travels forward to the shops.
+2. Availability depends only on the contracts a business signs itself; a failure two steps away cannot affect it.
 3. The shops are the consumers of the wheat, so the shortage is a consumer problem rather than a supplier problem.
-4. Nothing could have been done differently, because the availability of goods is never within any participant's control.
+4. Nothing could have been done differently, because availability of goods is never within any participant's control.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -85,10 +85,10 @@ A furniture manufacturer in Istanbul sells 250 chairs to a wholesaler in Kumasi.
 Which option correctly identifies the shipper and the consignee of this shipment?
 POINTS: 1
 OPTIONS:
-1. The forwarder is the shipper, because it tenders the container to the shipping line, and the shipping line is the consignee, because it receives the container at the port.
-2. The manufacturer is the shipper, and the Kumasi wholesaler is the consignee.
-3. The shipping line is the shipper, because it carries the goods, and the manufacturer is the consignee, because it packed and sold them.
-4. The wholesaler is the shipper, because it paid for the goods, and the manufacturer is the consignee, because it received the payment.
+1. The forwarder is the shipper, because it hands over the container, and the shipping line that receives it is the consignee.
+2. The manufacturer is the shipper, because it sends the goods, and the wholesaler in Kumasi is the consignee.
+3. The shipping line is the shipper, because it carries the goods, and the manufacturer that packed them is the consignee.
+4. The wholesaler is the shipper, because it paid for the goods, and the manufacturer that was paid is the consignee.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -106,10 +106,10 @@ A forwarder books space for a container of furniture on a Wednesday sailing and 
 Which statement best explains what has happened?
 POINTS: 1
 OPTIONS:
-1. The shipping line must hold the vessel until the container arrives, because a confirmed booking guarantees carriage on the booked sailing.
-2. The trucking carrier should have carried the container across the sea itself, because it had physical possession of the goods.
-3. The consignee caused the delay, because in any shipment it is the consignee who must deliver the container to the port before the cut-off.
-4. The container missed its sailing cut-off and will roll to a later vessel, because schedules must align at every handover and the late truck broke the connection between the road leg and the ocean leg.
+1. The shipping line must hold the vessel for the container, because a confirmed booking guarantees carriage on that sailing.
+2. The trucking carrier should have carried the container across the sea itself, because it had possession of the goods.
+3. The consignee caused the delay, because the consignee must always deliver the container to the port before the cut-off.
+4. The container missed the cut-off and rolls to a later vessel, because the late truck broke the link between two legs.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -127,10 +127,10 @@ An exporter in Tamale has only 8 pallets of shea butter, not enough to fill a co
 Which option best describes how this need is normally served?
 POINTS: 1
 OPTIONS:
-1. The exporter books a full container from a shipping line and pays for the unused space, because a small shipment cannot be combined with anyone else's cargo.
-2. A shipping agent at the port combines the pallets with other cargo, because agents act for shippers in consolidating their consignments.
-3. A freight forwarder can consolidate the pallets with other customers' cargo into one container, so the exporter pays only for the space its goods occupy.
-4. The exporter keeps the pallets in a warehouse until enough of its own cargo has accumulated to fill a container.
+1. The exporter books a full container and pays for the unused space, because small shipments cannot be combined.
+2. A shipping agent combines the pallets with other cargo, because agents consolidate consignments for shippers.
+3. A freight forwarder consolidates the pallets with other cargo, so the exporter pays only for the space used.
+4. The exporter stores the pallets until enough of its own cargo has accumulated to fill a whole container.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -148,10 +148,10 @@ At a seaport, loose pallets from several shippers are received at a facility ins
 Which option correctly identifies the two facilities?
 POINTS: 1
 OPTIONS:
-1. Both facilities are inland container depots, because both handle containers and cargo.
-2. The facility inside the port is an inland container depot, and the inland facility is a container freight station.
-3. The facility inside the port is a container freight station, where LCL cargo is consolidated and deconsolidated, and the inland facility is an inland container depot.
-4. The facility inside the port is a warehouse, and the inland facility is a distribution centre.
+1. Both facilities are inland container depots, because both of them handle containers and the cargo inside them.
+2. The port facility is an inland container depot, and the inland facility is a container freight station.
+3. The port facility is a container freight station, and the inland facility is an inland container depot.
+4. The port facility is a general warehouse, and the inland facility is a distribution centre for importers.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -169,10 +169,10 @@ An importer whose containers have been discharged at a container terminal decide
 Which statement best identifies the flaw in this reasoning?
 POINTS: 1
 OPTIONS:
-1. There is no flaw, because a terminal yard and a warehouse are two names for the same kind of storage.
-2. Storage in a terminal is a pause in transit while cargo waits for the next step or for release, whereas warehouse storage is a chosen part of the supply plan, so treating the terminal as a warehouse disrupts cargo flow and, once the free allowance ends, time-based charges begin to run.
-3. The plan is lawful only if the containers first pass through a bonded warehouse, because imported containers may never wait in a terminal yard.
-4. The flaw is that terminal yards store export cargo only, so imported containers must be moved to a warehouse immediately after discharge.
+1. There is no flaw, because a terminal yard and a warehouse are simply two names for the same kind of storage.
+2. Terminal storage is only a pause in transit, so a long stay disrupts cargo flow and attracts time-based charges.
+3. The containers must first pass through a bonded warehouse, because imports may never wait in a terminal yard.
+4. Terminal yards store export cargo only, so imported containers must move to a warehouse as soon as they land.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -193,7 +193,7 @@ OPTIONS:
 1. Cross-docking at a distribution centre for the drinks, and storage in a warehouse for the tinned goods.
 2. Cross-docking at a container terminal for the drinks, and storage in a terminal yard for the tinned goods.
 3. Storage in a warehouse for the drinks, and cross-docking at a distribution centre for the tinned goods.
-4. Keeping both lines at an inland container depot, because depots were designed for the long-term storage of trade goods.
+4. Keeping both lines at an inland container depot, because depots are designed for long-term storage.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -212,9 +212,9 @@ Which statement best classifies these parties?
 POINTS: 1
 OPTIONS:
 1. All five are regulatory authorities, because each one checks, handles, or controls goods moving internationally.
-2. The clearing agent and the terminal operator are authorities, because they work inside the port area, while the customs authority, the port authority and the inspection company are service providers.
-3. The customs authority and the port authority exercise public power, while the clearing agent, the terminal operator and the inspection company are commercial service providers.
-4. The inspection company is an authority, because the examination of goods is always a government function.
+2. The clearing agent and the terminal operator are authorities, because they work inside the port; the rest are not.
+3. The customs and port authorities exercise public power; the other three are commercial service providers.
+4. The inspection company is an authority too, because the examination of goods is always a government function.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -232,10 +232,10 @@ A container has been discharged at a container terminal. The terminal operator w
 Which statement best explains who may decide when the container can leave the terminal?
 POINTS: 1
 OPTIONS:
-1. Only the customs authority can decide release, because imported goods remain under customs control until released; the terminal handles the container and the agent handles the line's documents, but neither holds the legal mandate over the goods.
-2. The terminal operator may release the goods once its storage charges are paid, because the container stands on the operator's own yard.
-3. The port authority may release the goods, because it governs everything that happens inside the port area.
-4. The clearing agent may release the goods once the declaration is lodged, because lodging the declaration is the release decision.
+1. Only customs can decide release, because imported goods stay under customs control until they are released.
+2. The terminal operator can release them once its storage charges are paid, because they stand on its own yard.
+3. The port authority can release them, because it governs everything that happens inside the port area.
+4. The clearing agent can release them once the declaration is lodged, because lodging it is the release decision.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -253,10 +253,10 @@ A truck carrying a fully declared consignment of general goods is stopped at a c
 Which statement best explains this situation?
 POINTS: 1
 OPTIONS:
-1. The stop must concern the goods, because regulatory control in logistics means control of cargo only.
-2. The stop is unlawful, because a correctly declared consignment protects the vehicle carrying it from any inspection.
-3. Transport regulation applies to passenger services only, so a freight vehicle cannot be stopped for licensing or load reasons.
-4. Compliance covers the cargo and the carrier: customs controls the goods, while transport regulators oversee vehicles, drivers and operators, so a properly declared consignment can still be immobilised in an unfit or overloaded vehicle.
+1. The stop must really concern the goods, because regulatory control in logistics means control of the cargo only.
+2. The stop is unlawful, because a correctly declared consignment protects the vehicle carrying it from inspection.
+3. Transport regulation covers passenger services only, so a freight vehicle cannot be stopped for these reasons.
+4. Compliance covers the carrier as well as the cargo, so an overloaded vehicle or unqualified driver can be stopped.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.

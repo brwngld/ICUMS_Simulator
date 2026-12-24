@@ -24,10 +24,10 @@ Which factor decides that the two consignments receive different customs treatme
 
 POINTS: 1
 OPTIONS:
-1. The value of the goods: only consignments above a certain value may move as transit, while lower-value goods must always be entered for home consumption.
-2. The port of arrival: goods that physically land at a Ghanaian port are imports into Ghana, so both containers should in principle be treated alike.
-3. The customs procedure each consignment is declared under: the first is entered for home consumption and joins Ghana's market, while the second crosses under transit arrangements without being entered for consumption.
-4. The nationality of the carrier: goods carried by a Ghanaian haulier become imports, while goods carried by a foreign haulier remain transit goods.
+1. Their value: only consignments above a certain value may move as transit, and the rest must be entered for home use.
+2. The port of arrival: goods that land at a Ghanaian port are imports, so both should in principle be treated alike.
+3. The customs procedure declared: one is entered for home consumption, while the other only crosses under transit.
+4. The carrier's nationality: goods on a Ghanaian haulier become imports, while a foreign haulier's remain in transit.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -46,10 +46,10 @@ Which option best answers the colleague?
 
 POINTS: 1
 OPTIONS:
-1. The duty is not waived but suspended: it is collected where the goods will actually be consumed, and a guarantee covers the duties at risk, so if the container disappeared into the local market the passing country's customs could recover the duty from the guarantor.
-2. Duties are genuinely waived on transit goods; Ghana is compensated by the port and haulage fees it earns, and if the container disappeared the shipping line would be billed for the lost duty.
-3. Transit goods pay a reduced rate of duty at the border where they enter the transit country, with the balance collected at the destination.
-4. No duty is owed on transit goods anywhere: because the goods have already crossed one border, the destination country must release them without assessing import duties.
+1. The duty is suspended, not waived, and a guarantee covers it, so customs could recover it if the container vanished.
+2. The duty is waived because Ghana earns port and haulage fees, and the shipping line would be billed if it vanished.
+3. A reduced duty is paid at the border of the transit country, and the balance is collected at the destination.
+4. No duty is owed anywhere, because goods that have crossed one border must be released free at the destination.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -68,10 +68,10 @@ Which statement correctly identifies the country of origin and its significance?
 
 POINTS: 1
 OPTIONS:
-1. Singapore, because the country from which goods are last shipped before import is treated as their origin, so the declaration and the certificate of origin should name Singapore.
-2. Thailand, because origin is the country where the goods were grown, produced, or substantially transformed, not where they were shipped from; duties, trade statistics, and preferential treatment are decided against the origin, which the certificate of origin attests.
-3. Ghana, because goods take the origin of the country where they are entered for consumption once the import declaration is lodged.
-4. Either Thailand or Singapore, because origin is a labelling choice the importer may make to suit whichever document is easiest to obtain.
+1. Singapore, because the country from which goods were last shipped before import is treated as their origin.
+2. Thailand, because origin is where goods were grown or substantially transformed, and duty treatment follows it.
+3. Ghana, because goods take the origin of the country where they are entered for consumption on import.
+4. Either Thailand or Singapore, because the importer may choose whichever origin document is easier to obtain.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -90,10 +90,10 @@ Which statement best describes the document's role?
 
 POINTS: 1
 OPTIONS:
-1. It is the pro forma invoice: a preliminary document outlining the proposed goods, prices, and transaction terms before any final sale or shipment, which commits neither party; the buyer's commitment normally comes later, with the purchase order raised after internal approval.
-2. It is the commercial invoice, and its issue makes the sale binding and starts the payment period running.
-3. It is the purchase order, the seller's document that commits the buyer to buy and obliges immediate shipment.
-4. It is a draft contract of carriage, which the freight forwarder must confirm before any goods can be booked onto a vessel.
+1. It is the pro forma invoice, which sets out proposed terms before any sale and commits neither party.
+2. It is the commercial invoice, which makes the sale binding and starts the payment period running.
+3. It is the purchase order, the seller's document that commits the buyer and requires immediate shipment.
+4. It is a draft contract of carriage, which the forwarder must confirm before any goods can be booked.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -112,10 +112,10 @@ Which statement best evaluates the trader's position?
 
 POINTS: 1
 OPTIONS:
-1. The trader is right: goods dispatched from an ECOWAS member state to a buyer in another member state qualify for the scheme's preferential treatment, whatever their processing history.
+1. The trader is right, because goods sent from one ECOWAS member state to another qualify whatever their processing history.
 2. The trader is right, provided the repacking in Tema was done carefully and the new bags are properly labelled.
-3. The trader is wrong: preferential qualification requires the goods to be wholly obtained in, or substantially transformed in, the claiming country; goods produced elsewhere and merely repacked or passed through do not qualify, and issuing a preferential certificate for them would be a false declaration.
-4. The trader is wrong, because agricultural products such as rice can never qualify under a regional trade arrangement, whatever their processing history.
+3. The trader is wrong, because goods must be produced or substantially transformed in Ghana, and repacking is neither.
+4. The trader is wrong, because agricultural products such as rice can never qualify under a regional arrangement.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -134,10 +134,10 @@ Which option correctly assigns each question to the agreement that answers it?
 
 POINTS: 1
 OPTIONS:
-1. Payment belongs to the sales contract; preferential duty belongs to the trade agreements between the governments, applied through the goods' origin and documents; and the carriage terms belong to the contract of carriage between the shipper and the carrier.
-2. Payment belongs to the trade agreements between the governments; preferential duty belongs to the sales contract; and the carriage terms belong to the sales contract as well, since the seller prepares every document in the file.
-3. Payment belongs to the contract of carriage; preferential duty belongs to the trade agreements; and the carriage terms are set by the destination country's customs authorities.
-4. Payment belongs to the sales contract; preferential duty belongs to the contract of carriage; and the carriage terms are fixed by the trade agreements, because governments regulate carriers.
+1. Payment: the sales contract. Preferential duty: the governments' trade agreement. Carriage terms: the contract of carriage.
+2. Payment: the governments' trade agreement. Preferential duty: the sales contract. Carriage terms: the sales contract.
+3. Payment: the contract of carriage. Preferential duty: the governments' trade agreement. Carriage terms: destination customs.
+4. Payment: the sales contract. Preferential duty: the contract of carriage. Carriage terms: the governments' trade agreement.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -156,10 +156,10 @@ Which statement best describes who bears the loss?
 
 POINTS: 1
 OPTIONS:
-1. The buyer bears the loss, because the seller has paid the freight to Hamburg and arranged the insurance, so the goods were the buyer's concern from the moment the sale was agreed.
-2. The buyer bears the loss, because under a CIF sale risk passes when the container is handed to the freight forwarder at the terminal.
-3. The insurance company bears the loss, because the seller's insurance obligation under CIF covers the goods from the seller's factory gate onwards.
-4. The seller bears the loss, because under CIF risk passes only when the goods are on board the vessel at the port of shipment; damage in the terminal before loading is still at the seller's risk, even though the seller's freight obligation runs to Hamburg.
+1. The buyer, because the seller has paid the freight to Hamburg and arranged insurance for the buyer's benefit.
+2. The buyer, because under CIF risk passes when the container is handed over to the forwarder at the terminal.
+3. The insurer, because the seller's CIF insurance duty covers the goods from its factory gate onwards.
+4. The seller, because under CIF risk passes only when the goods are on board at the port of shipment.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -178,10 +178,10 @@ Which option best evaluates the colleague's proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is correct, because FOB is the standard rule for sea carriage and the destination is a European port.
-2. The proposal is flawed: FOB requires delivery on board the vessel at the port of shipment, while containerised cargo handed to the carrier at a terminal before the vessel arrives matches FCA, under which the seller delivers the goods, cleared for export, to the buyer's nominated carrier at the named place.
-3. The proposal is flawed: the parties should use EXW, because handing goods over at a terminal is the same as making them available at the seller's premises.
-4. The proposal is flawed only because the named place is incomplete; FOB would be correct once the destination port in Europe is named instead of Tema.
+1. It is correct, because FOB is the standard rule for sea carriage and the goods are going to a European port.
+2. It is flawed, because FOB needs delivery on board; FCA fits a container handed to the carrier at a terminal.
+3. It is flawed, because EXW fits better: a terminal handover is the same as collection at the seller's premises.
+4. It is flawed only in the named place, because FOB would be correct with the European destination port named instead.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -200,10 +200,10 @@ Which option best evaluates this position?
 
 POINTS: 1
 OPTIONS:
-1. The parties have made an error that the law will correct: under every Incoterms rule the seller must clear the goods for export, so the seller must perform the Indian export formalities after all.
-2. The outcome follows from EXW: export clearance is the buyer's obligation under this one rule — its great practical weakness, because the buyer must complete export formalities in a country where it does not operate — which is why plain EXW is widely regarded as impractical for international sales and a rule such as FCA usually fits better.
-3. The buyer can avoid the export formalities by instructing a freight forwarder to declare the machine as the forwarder's own goods.
-4. EXW passes the cost of export clearance to the buyer, but the export clearance itself remains the seller's obligation; only the paperwork's expense is the buyer's.
+1. The law will correct it, because under every Incoterms rule the seller must clear the goods for export.
+2. It follows from EXW, which leaves export clearance to the buyer; a rule such as FCA would usually fit better.
+3. The buyer can avoid it by having a freight forwarder declare the machine as the forwarder's own goods.
+4. It is only a matter of cost, because under EXW the seller still performs the clearance at the buyer's expense.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -222,10 +222,10 @@ Which statement best describes what this arrangement gives the exporter?
 
 POINTS: 1
 OPTIONS:
-1. A commitment from the collecting bank to pay the invoice if the buyer does not, because a bank that accepts a collection instruction steps into the buyer's place.
-2. Payment on shipment, because the exporter's bank pays against the bill of lading and recovers the funds from the buyer's bank afterwards.
-3. Transfer of the seller's ownership in the goods to the banks, which hold the cargo as the seller's agents until payment arrives.
-4. Control of the documents, and through them of the goods, until the buyer pays — the original ocean bill of lading being a document of title — but no promise from any bank to pay, since banks in a collection handle documents without generally guaranteeing payment.
+1. A commitment from the collecting bank to pay if the buyer does not, because it steps into the buyer's place.
+2. Payment on shipment, because the exporter's bank pays against the bill of lading and is repaid afterwards.
+3. Transfer of ownership to the banks, which hold the cargo as the seller's agents until payment arrives.
+4. Control of the documents, and so of the goods, until the buyer pays, but no promise of payment from a bank.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -244,10 +244,10 @@ Which statement best describes the exporter's position?
 
 POINTS: 1
 OPTIONS:
-1. The banks must pay the invoice, because releasing the documents against the accepted draft transferred the buyer's debt to the collecting bank.
-2. The acceptance of the draft was itself payment, so the exporter has no remaining claim against the buyer.
-3. The banks have no payment obligation: under a collection they handle documents without generally guaranteeing payment, the exporter's security was the buyer's promise to pay at maturity, and with the goods already sold the exporter is left pursuing an unpaid claim against the buyer.
-4. The banks must recover the goods, because the buyer's acceptance of a draft gives the exporter a claim on the cargo until the draft is paid at maturity.
+1. The banks must pay, because releasing the documents transferred the buyer's debt to the collecting bank.
+2. The exporter has no claim left against the buyer, because accepting the draft was itself payment.
+3. The banks owe nothing, so the exporter can only pursue the buyer on its unkept promise to pay at maturity.
+4. The banks must recover the goods, because acceptance gives the exporter a claim on the cargo until payment.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -267,9 +267,9 @@ Which statement best explains the position?
 POINTS: 1
 OPTIONS:
 1. The banks must pay, because the quality of the goods is what ultimately secures payment under a letter of credit.
-2. The banks must pay, because a difference between a trading name and a registered name is commercially minor and can never affect payment.
-3. The banks are not obliged to pay: they examine the documents on their face against the terms of the credit, a discrepancy frees them from the obligation to honour, and the exporter's practical remedy is to correct the document and re-present while the credit remains valid.
-4. The banks must pay and recover the amount from the buyer afterwards, because the buyer received the goods and the letter of credit ultimately charges the buyer for whatever is shipped.
+2. The banks must pay, because a trading name instead of a registered name is minor and can never affect payment.
+3. The banks may refuse, because the documents do not match the credit; the exporter can correct and re-present them.
+4. The banks must pay and then recover the money from the buyer, because the buyer has received the goods shipped.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.

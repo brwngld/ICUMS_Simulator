@@ -376,10 +376,10 @@ A new employee at a clearing and forwarding company in Tema describes the compan
 Which statement best describes the difference between a regulatory authority and a logistics service provider?
 POINTS: 1
 OPTIONS:
-1. Both are government bodies, because everyone who works at a port enforces the law.
-2. A regulatory authority is a public body that enforces the law, while a service provider is a commercial company hired to perform logistics services such as transport, warehousing or clearance support.
-3. A logistics service provider enforces customs laws on behalf of the government, while the regulatory authority arranges transportation for traders.
-4. There is no real difference between the two; the names simply describe the same organisations in different countries.
+1. Both are government bodies, because everyone who works at a port helps to enforce the law there.
+2. An authority is a public body that enforces the law; a service provider is a company hired to do logistics work.
+3. A service provider enforces customs laws for the government, while the authority arranges transport for traders.
+4. There is no real difference; the two names describe the same organisations in different countries.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -399,9 +399,9 @@ A consignment of imported fruit juice is assessed by customs, the duties are pai
 Which statement best explains the situation?
 POINTS: 1
 OPTIONS:
-1. Customs release confirms that every regulatory authority has approved the juice for sale.
-2. A customs release settles customs requirements only; other authorities, such as the food and medicines authority, may have separate requirements that must also be met before the product may be sold.
-3. Food products are not regulated, so the only control that ever applies is customs control.
+1. Customs release confirms that every regulatory authority has already approved the juice for sale to the public.
+2. Customs release settles customs requirements only; the food and medicines authority may have its own to meet.
+3. Food products are not specially regulated, so customs control is the only control that ever applies to juice.
 4. The juice must next be inspected by the port authority, which is the agency responsible for food safety.
 CORRECT: 2
 EXPLANATION:
@@ -421,9 +421,9 @@ Which option best explains which provider to choose and why?
 POINTS: 1
 OPTIONS:
 1. Provider B, because the lowest price always represents the best value in a logistics decision.
-2. Provider A, because the scope of service and reliability of a provider must match the requirements of the goods, and price is properly considered only after those requirements are met.
-3. Provider B, because frozen goods can be carried safely in any covered truck when the journey is short.
-4. Neither provider, because manufacturers should always transport their own goods using their own vehicles.
+2. Provider A, because its service fits what the goods need, and price is compared only after that.
+3. Provider B, because frozen goods can travel safely in any covered truck when the journey is short.
+4. Neither provider, because manufacturers should always transport their own goods in their own vehicles.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

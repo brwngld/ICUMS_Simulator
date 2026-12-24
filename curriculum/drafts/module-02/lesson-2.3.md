@@ -329,9 +329,9 @@ A country's main seaport is heavily congested, and importers in inland cities co
 Which option best explains how an inland container depot helps in this situation?
 POINTS: 1
 OPTIONS:
-1. It allows vessels to berth inland, so the seaport can eventually be closed.
-2. It receives containers by road or rail away from the crowded port, so importers clear and collect them inland and empties have somewhere to return, freeing space at the port.
-3. It stores only empty containers, so it has no effect on the flow of import cargo.
+1. It allows vessels to berth inland, so the congested seaport can eventually be closed to import cargo.
+2. It lets importers clear and collect containers inland, which frees space at the crowded port.
+3. It stores only empty containers, so it has no real effect on the flow of import cargo through the port.
 4. It removes the need for customs formalities, so containers no longer require clearance anywhere.
 CORRECT: 2
 EXPLANATION:
@@ -350,10 +350,10 @@ Two 20-foot containers of ceramic tiles are loaded in Shanghai on a large vessel
 Which option best describes what happened at the hub port?
 POINTS: 1
 OPTIONS:
-1. The cargo was warehoused, because it was kept within the port for a period of time.
-2. The cargo was transshipped: transferred from one vessel to another during its journey to the final destination.
-3. The cargo was deconsolidated, because the two containers were separated from the rest of the vessel's cargo.
-4. The cargo was distributed, because it was delivered to customers in the hub country.
+1. It was warehoused, because it was kept within the port area for a period of time.
+2. It was transshipped, because it moved from one vessel to another on its journey.
+3. It was deconsolidated, because the two containers were separated from the other cargo.
+4. It was distributed, because it was delivered to customers in the hub country.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
