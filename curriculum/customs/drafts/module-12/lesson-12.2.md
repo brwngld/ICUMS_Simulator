@@ -1,156 +1,208 @@
-=== KEY CONCEPT ===
-HEADING: The risk cycle: the method's order
-BODY:
-The risk deck's process slide states the cycle's order, and the learner holds it as the method: establish the context (the objectives and the criteria); identify the risks; analyse the likelihood and the consequence; evaluate and prioritise; treat the risks (select and apply the controls); and monitor and review — with documentation, communication and consultation supporting every stage.
+# Lesson 12.2: Risk identification, analysis, evaluation and risk registers
 
-The cycle's order is the method's discipline: the context is set before the risks are identified; the risks are identified before they are analysed; the analysis feeds the evaluation; the evaluation's priorities drive the treatment; and the treatment's outcomes are monitored and reviewed — feeding the context again. The cycle is the objectives' implementation: section 3(2)'s identifying and evaluating, and the counter-measures' development, are the cycle's steps in the Act's words. The supporting activities — the documentation, the communication, the consultation — run through every stage, because the cycle's product is the written record the next cycle reads.
+=== SUMMARY ===
+How does a team decide which risk to deal with first? This lesson follows the steps, from a first idea to a written register, with examples that you can also use in an agency.
 
-The learner's discipline: the risk work runs in the cycle's order — a register entry built before the context is set, or a treatment applied before the evaluation, is the method's breach before it is a work flaw.
-
-=== KEY CONCEPT ===
-HEADING: The register's anatomy: what an entry carries
-BODY:
-The risk register is the cycle's written product, and its anatomy follows the deck's method's parts.
-
-The risk's statement: the cause (the weakness or source of uncertainty), the event (the possible breach or harmful occurrence), and the impact (the effect on customs objectives) — the deck's risk definition's three parts, per entry. The analysis: the likelihood and the consequence assessed. The evaluation: the risk's priority against the criteria. The treatment: the controls selected and applied. The review: the outcomes monitored and the risk updated.
-
-The register's discipline: the entries are written, dated and owned — the documentation, communication and consultation the deck's process slide names as supporting every stage. A register entry whose cause, event and impact are stated can be analysed and treated; an entry that is only a worry cannot. The learner's practice: every risk the learner states is stated in the register's anatomy — cause, event, impact, analysis, treatment, review.
+=== OBJECTIVES ===
+- Put the steps of risk management in the right order.
+- Find risks by asking good questions.
+- Give a risk a simple score.
+- Choose one of four responses.
+- Read and write an entry in a risk register.
 
 === KEY CONCEPT ===
-HEADING: The data sources: the three levels
+HEADING: The steps
 BODY:
-Section 3(2)(b) states the counter-measures' basis: risk management criteria developed and updated regularly from international, national and local level data. The three levels are the criteria's sources, and the learner holds them as the data's geography.
+Risk management is a process, and the order is important:
 
-The international level: the conventions' and the WCO's frameworks' data — the patterns the international trade shows, the enforcement alerts the partners share. The national level: the country's trade data, the national seizure patterns, the revenue's risks. The local level: the port's and the post's own experience — the examination findings, the local traders' patterns, the terminal's specifics.
+1. **Set the context.** What are we trying to protect? How much risk can we accept?
+2. **Identify.** What could go wrong?
+3. **Analyse.** How likely is it, and how bad would it be?
+4. **Evaluate.** Which risks come first?
+5. **Treat.** What will we do about them?
 
-The levels' discipline: the criteria are developed and updated regularly — the provision's own phrase — and the update's inputs are the three levels' data. A criterion that never updates is a criterion the provision's phrase has left: the data's regular refresh is the criteria's life.
+Two activities continue during all five steps: **writing things down and talking** to the right people, and **checking** whether the answers are still true.
+
+Steps 2, 3 and 4 together are called **risk assessment**.
+
+People like to jump from step 2 to step 5. Somebody hears about one bad shipment of rice and says, "Examine all rice!" That may be the wrong answer. Perhaps the problem was one route, or one supplier. The middle steps protect us from expensive guesses.
 
 === KEY CONCEPT ===
-HEADING: Confidentiality: the register's protection in operation
+HEADING: Finding risks
 BODY:
-Section 3(4)'s confidentiality is the register's operating condition: the risk register, the risk profile and the other risk assessment data are confidential — and the register's work runs inside the protection.
+To find risks, begin with a goal and ask, "**What could stop this?**"
 
-The protection's operations: the register's entries are not disclosed to the traders the profiles target; the profiles' criteria are not revealed in the examinations' outcomes; the assessment data is not produced in the trader's disputes. The consultant's controlled access (section 3(5)) is the protection's designed exception: the expertise in, the confidentiality maintained.
+For the goal "collect the right duty", the answers may be:
 
-The learner's discipline: the risk work's documents are handled within the protection — the register's copies, the profiles' drafts, the assessment's data — and the discipline extends to the professional's conversations: the trader's question about the criteria is answered by the provision, and the professional's file does not carry the criteria's copies.
+- a wrong HS code;
+- a value that is too low;
+- a false origin;
+- transit goods that are sold in Ghana.
+
+For "protect the public", they may be fake medicine, unsafe electrical goods or weapons.
+
+Useful information comes from many places: old declarations, examination reports, seizures, laboratory results, other agencies, foreign customs administrations and the experience of the staff.
+
+Describe each risk in one complete sentence. "Cars" isn't a risk. This is better: "*Importers may give a later year of manufacture for used cars, so that they pay less duty.*"
+
+Now everybody can see the cause, the event and the harm. A clear sentence is half of the solution.
 
 === KEY CONCEPT ===
-HEADING: The legal references: where the deck points
+HEADING: How likely? How bad?
 BODY:
-The risk deck's legal-references slide states the course's legal background, and the learner should hold the references as the deck's own anchors.
+Next, look at two things: **likelihood** (how probable it is) and **consequence** (how much harm it would do).
 
-Risk management: Act 891 (2015), sections 3(1) to (4) and 121(8) to (9) — the mandate this lesson quotes, and the penalties' provision's subsections (named here, their content in Module 14). Selectivity and controls: L.I. 2248 (2016), regulations 16(1) to (5) and 17 — the subsidiary legislation's selectivity machinery. Post-clearance audit: Act 891, sections 7(1) to (7) and 9(6) — the audit's provisions and the records' subsection.
+A simple way is to give each one a score from 1 to 3 and multiply:
 
-The learner's discipline: the deck's references are the deck's own citations — and the lesson quotes the deck's references as the deck's, with the slides. The subsidiary legislation's content (the regulations' selectivity machinery) is the legal-anchors fact sheet's (ghana-legal-anchors.md, planned) — the instruments' content quoted from the instruments when written.
+> **Risk score = likelihood × consequence**
+
+| Risk | Likelihood | Consequence | Score |
+|---|---|---|---|
+| Spelling mistake in an address | 3 | 1 | 3 |
+| Value of phones declared too low | 3 | 2 | 6 |
+| Hidden explosives | 1 | 3 | 3 |
+
+The numbers help, but they don't think for you. The first and last risks both have a score of 3. Would you treat them in the same way? Of course not. Explosives are rare, but one mistake could kill people.
+
+So a score **starts** a discussion. Experience and good judgement must finish it.
+
+These numbers are only for learning. Customs sets its own scales, and it doesn't publish them.
 
 === KEY CONCEPT ===
-HEADING: The context: the cycle's first step
+HEADING: Four possible answers
 BODY:
-The deck's process slide begins the cycle with establishing the context, and the context's steps are the risk work's grounding.
+After the risks have been put in order, there are four main responses:
 
-State the objective at risk: revenue, security or facilitation — the objective whose harm the risk measures. Define the activity, the operating environment and the scope: where the risk lives and what the analysis covers. Assess the resources, the responsibilities and the existing controls: what the risk work has to work with. Set the risk criteria before assessing and comparing threats: the measures the evaluation will use.
+- **Accept.** The risk is small, so we live with it and keep watching.
+- **Control.** We do something to make it less likely or less harmful. Examination, training and better forms are examples.
+- **Transfer.** Another party carries part of it. An insurance policy or a bank guarantee does this.
+- **Avoid.** We stop the activity that creates the risk.
 
-The context's discipline: the criteria are set before the assessment — the evaluation's measures are chosen before the risks are compared, so the comparison's results are the criteria's results. The learner's practice: the context's statement is the risk work's first document — the objectives, the scope, the criteria — and the register's entries are assessed against the stated criteria, not against the assessor's mood.
+Which one is best? Think about the size of the risk, the cost of the answer and the benefit.
+
+An answer may cost more than the problem. If a mistake costs GHS 200 a year, it makes no sense to spend GHS 5,000 to prevent it.
+
+Notice that "transfer" doesn't remove everything. If your container is insured, the insurer may pay for the goods. But your customer is still waiting for them.
+
+=== KEY CONCEPT ===
+HEADING: The risk register
+BODY:
+A **risk register** is a list of risks with a plan for each one. A useful entry answers these questions:
+
+| Field | Question |
+|---|---|
+| Risk and cause | What could happen, and why? |
+| Rating | How likely and how bad? |
+| Existing controls | What do we do now? |
+| Treatment | What more will we do? |
+| **Owner** | Who is responsible? |
+| **Review date** | When will we look again? |
+
+The last two are often forgotten. A risk without an owner belongs to nobody. A register without a review date slowly becomes a history book.
+
+The registers of **Customs** are confidential, as you learned in lesson 12.1. But nothing stops an **agency** from keeping its own. A clearing agency also has risks: wrong codes, late documents, a client who doesn't pay, or a missed deadline.
 
 === WORKED EXAMPLE ===
-HEADING: A risk register entry built from a seizure pattern
+HEADING: A register for a small agency
 BODY:
-Step 1. The context. The examination team's context: the objective at risk is the import revenue; the scope is the bonded warehouse's removals; the criteria are the likelihood and the consequence scales the framework sets.
+**The situation.** Kafui manages an agency with five staff. Twice this year, a declaration was late, and clients paid extra charges. She wants to stop this.
 
-Step 2. The pattern found. Three examinations in two months find the same under-declaration pattern: goods declared at a lower classification's value, the trader's invoices reworked between lodgement and examination. The pattern is the risk's signal.
+**Step 1: Write the risk.** "Declarations may be late because clients send documents after the ship has arrived."
 
-Step 3. The entry built. The register's entry states the anatomy: the cause — the trader's invoice reworking; the event — the under-declared consignments' clearance; the impact — the revenue's loss on the value difference. The analysis: the likelihood (the pattern's recurrence) and the consequence (the duty's difference). The evaluation: the risk's priority against the criteria.
+**Step 2: Give a score.** It happens often: 3. The harm is medium: 2. The score is 3 × 2 = **6**.
 
-Step 4. The treatment selected. The treatment: the trader's next consignments examined; the invoices verified against the source documents; the pattern's finding recorded for the targeting. The treatment's basis: the criteria's data — the examinations' findings, the local level.
+**Step 3: Look at the control now.** Staff telephone the client when they remember.
 
-Step 5. The review set. The entry's review is dated: the treatment's outcomes monitored, the risk updated when the pattern changes. The confidentiality holds: the entry's contents stay in the register.
+**Step 4: Choose a treatment.** She decides to *control* it. A reminder goes to every client ten days before arrival.
 
-What does this example demonstrate? The register entry is the cycle's product — the context's criteria, the anatomy's parts, the treatment's selection, the review's date — and the entry's contents stay confidential.
+**Step 5: Name an owner and a date.** Joana is responsible. They will review it on 30 June.
 
-Key lesson: the risk stated in the register's anatomy is the risk the machinery can treat — the worry without the anatomy is the method's first gap.
+**Step 6: Review.** By June, late documents have fallen from six cases to one. The likelihood is now 1, so the score is 1 × 2 = **2**.
+
+**What this shows.** Kafui didn't buy a computer system. She wrote one good sentence, chose one action and gave one person the job.
 
 === WORKED EXAMPLE ===
-HEADING: A register abroad: the cycle's same order
+HEADING: Which one first?
 BODY:
-Step 1. The scene. A foreign administration's risk team builds a register entry for an emerging e-commerce risk: the small-parcel flow's growth outpacing the inspection capacity.
+**The situation.** A trainee team must put three risks in order. They have time to treat only one this month.
 
-Step 2. The cycle's order. The context: the objective (the revenue and the security), the scope (the express and postal flows), the criteria. The identification: the risk's cause (the flow's growth), the event (the undeclared or misdeclared parcels' clearance), the impact (the revenue and the security's exposure). The analysis and evaluation: the likelihood and consequence assessed against the criteria. The treatment: the advance-data checks, the selectivity's adjustments.
+| Risk | Likelihood | Consequence | Score |
+|---|---|---|---|
+| A. Fake medicine is declared as vitamins | 2 | 3 | 6 |
+| B. Weights are rounded to the nearest kilogram | 3 | 1 | 3 |
+| C. Used tyres are declared as new tyres | 2 | 2 | 4 |
 
-Step 3. The review's loop. The treatment's outcomes are monitored: the parcels' compliance measured, the risk updated — the cycle's review feeding the context again.
+**Step 1: Use the scores.** A is first, then C, then B.
 
-Step 4. The transfer. The cycle's order and the register's anatomy are the method's constants; the risks' subjects are the local layer. The learner who knows the cycle reads any administration's register correctly.
+**Step 2: Test the result with common sense.** Fake medicine can kill. Nobody in the team disagrees.
 
-What does this example demonstrate? The risk cycle's order is the international method — and the register's anatomy is its written product, in every administration that runs the method.
+**Step 3: Decide about the others.** For B, they choose to *accept* and watch. C goes on the list for next month.
 
-Key lesson: the cycle's order is portable; the risks' subjects are local — and the learner's skill is the order, applied to the local risks.
+**Step 4: Write down the reason.** If someone asks later why tyres had to wait, there is an answer.
+
+**What this shows.** To choose A is also to say "**not yet**" to C. That is difficult, but it is honest. A team that treats everything as urgent treats nothing well.
 
 === IMPORTANT NOTE ===
-HEADING: No score scales or templates from memory
+HEADING: A score isn't a fact about a person
 BODY:
-The risk work's scales — the likelihood's and consequence's scoring, the register's templates, the prioritisation's matrices — are the administration's and the framework's artifacts, and the lesson's discipline refuses them from memory: the deck's slides state the method's stages, and the scales' specifics are the administration's, cited when used. The spec's C4.6 governs the named systems; the spec's C4.1 governs the statutory statements. The learner's practice: the method's stages are stated (context, identify, analyse, evaluate, treat, review); the scales and templates are the administration's, cited; and the learner's register entries state the risks in the anatomy's parts without inventing scores the sources do not carry. The invented score is the register's fabricated fact — and the fabricated fact is the audit's finding, years later, in the file the section 9 duty kept.
+A high score means that a **situation** needs attention. It doesn't prove that a trader is dishonest.
 
-=== IMPORTANT NOTE ===
-HEADING: The register's secrecy is the trader's boundary too
-BODY:
-Section 3(4)'s confidentiality protects the register — and the learner must hold the protection against the professional's own habit of showing work: the register's entries, the profiles' drafts, the assessment's data are the confidential risk data, and their disclosure to the traders they target is the protection's breach. The trader's question — "what does the register say about me?" — is answered by the provision: the register is confidential. The professional's file: the risk work's documents are handled within the protection, the copies controlled, and the advice's risk statements are the provisions' and the findings' — never the register's criteria. The confidentiality is the trader's boundary, the professional's discipline, and the provision's own line — and the line's discipline is the register's value: the confidential criteria are the criteria the traders cannot game.
+Good risk work uses evidence about goods, documents and behaviour. It doesn't use tribe, religion, nationality or gossip.
 
 === MCQ 1 ===
 QUESTION:
-Which option best states the order of the risk cycle as the training deck's process slide presents it?
+Which three steps together are called risk assessment?
 
 POINTS: 1
 OPTIONS:
-1. Treat, review, identify, analyse, evaluate, context.
-2. Establish the context; identify the risks; analyse the likelihood and consequence; evaluate and prioritise; treat the risks; monitor and review — with documentation, communication and consultation supporting every stage.
-3. Identify, treat, review, context, analyse, evaluate — the order adapts to each risk.
-4. The cycle's order is not stated; the risks are worked as they arrive.
-CORRECT: 2
+1. Seizure, auction and payment
+2. Declaration, payment and release
+3. Identification, analysis and evaluation
+4. Treatment, insurance, transport and payment
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The training deck's process slides state the cycle's order: establishing the context (the objectives and the criteria); identifying the risks; analysing the likelihood and the consequence; evaluating and prioritising; treating the risks (selecting and applying the controls); and monitoring and reviewing the outcomes — with the documentation, communication and consultation supporting every stage. The order is the method's discipline: each step's output feeds the next, and the review feeds the context again.
+The correct answer is Answer 3. We find the risk, study it, and decide how important it is.
 
-Answer 1 inverts the cycle's start — the treatment runs after the analysis and evaluation. Answer 3's adaptive order is the method's breach: the cycle's stages run in their order, and the adaptation is within the stages, not across them. Answer 4 abandons the method the deck teaches and the provision's objectives require.
-
-The takeaway: the cycle's order is the method — context before identification, analysis before evaluation, treatment after, review throughout — and the learner's risk work runs in that order.
+Answers 1, 2 and 4 are other kinds of customs or business activity.
 
 === MCQ 2 ===
 QUESTION:
-A register entry states: "Trader X is a risk." Which option best states the entry's deficiency against the register's anatomy?
+A risk has a likelihood of 2 and a consequence of 3. What is its score with the method in this lesson?
 
 POINTS: 1
 OPTIONS:
-1. The entry is complete: the trader's name is the risk's identification.
-2. The entry lacks the anatomy: the risk's cause (the weakness or source of uncertainty), the event (the possible breach or harmful occurrence), and the impact (the effect on customs objectives) are unstated — and without the cause-event-impact statement, the risk cannot be analysed, evaluated or treated.
-3. The entry lacks only the trader's address.
-4. The entry is deficient because the trader's name should not appear in the register.
-CORRECT: 2
+1. 1
+2. 5
+3. 9
+4. 6
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. The training deck's risk definition states the anatomy: risk is the effect of uncertainty on objectives — with the cause (the weakness or source of uncertainty), the event (the possible breach or harmful occurrence), and the impact (the effect on customs objectives) distinguished. The register's entry carries the anatomy's parts: the cause stated, the event stated, the impact stated — and the analysis, the evaluation and the treatment follow the anatomy's facts.
+The correct answer is Answer 4. 2 × 3 = 6.
 
-Answer 1 accepts a name as a risk; the name is the subject, and the risk is the effect's statement. Answer 3 invents an address requirement the anatomy does not carry. Answer 4 misreads the confidentiality: the trader's name may appear in the register — the register is confidential (section 3(4)), not name-free.
-
-The takeaway: the risk's anatomy is the cause, the event and the impact — and the entry that states them is the entry the analysis, the evaluation and the treatment can work on.
+Answer 1 is the difference between the two numbers. Answer 2 adds them. Answer 3 is 3 × 3.
 
 === MCQ 3 ===
 QUESTION:
-Which option best states the three data levels section 3(2)(b) names for the counter-measures' criteria?
+Why should each entry in a risk register have an owner?
 
 POINTS: 1
 OPTIONS:
-1. Port, terminal and shed data only.
-2. International, national and local level data — the criteria developed and updated regularly from the three levels — per section 3(2)(b)'s own words.
-3. The trader's, the agent's and the carrier's data only.
-4. The levels are not stated; the criteria's sources are the officer's choice.
+1. So that the owner can be punished at once
+2. So that one person makes sure it is handled
+3. So that the risk can be sold to an insurance firm
+4. So that other staff never have to see it
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 3(2)(b) of Act 891 states the counter-measures' basis in its own words: developing counter-measures on the basis of risk management criteria developed and updated regularly from international, national and local level data. The three levels are the criteria's sources — the international patterns and frameworks, the national trade and seizure data, the local ports' and posts' own experience — and the provision's phrase adds the update discipline: the criteria developed and updated regularly.
+The correct answer is Answer 2. Without an owner, everyone thinks that someone else is dealing with it.
 
-Answer 1 narrows the levels to the port's geography; the provision's international and national levels are wider. Answer 3 narrows the levels to the trade's participants; the data's levels are the analysis's geographies. Answer 4 abandons the provision's stated sources for the officer's choice — the levels are the provision's.
+Answers 1, 3 and 4 aren't the purpose of naming an owner.
 
-The takeaway: the criteria's sources are the three levels, named by the provision — and the regular update is the criteria's life, stated in the same words.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Section 3. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- The risk cycle's order and the register's anatomy — CPC-RISK deck, process slides 17-21, quoted.
-- The data sources (international, national and local level data); the confidentiality; the consultants — ACT, s.3(2)(b), s.3(4), s.3(5), quoted.
-- The deck's legal references (Act 891 ss.3(1)-(4), 121(8)-(9); L.I. 2248 regs 16(1)-(5), 17; PCA ss.7(1)-(7), 9(6)) — CPC-RISK deck, slide 9, quoted.
-- The Authority, officer, proper officer defined — ACT, s.151.
-- The scales' and templates' specifics reserved to the administration's artifacts; the legal-anchors fact sheet (planned) carries the regulations' content — spec C4.6 and C4.7 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Steps, sources, likelihood and consequence, responses and register fields: your 2026 risk slides. The slides use a scale from 0 to 5 as an example. The lesson uses 1 to 3, which is easier, and says that the numbers are only for learning.
+- Confidential registers and profiles: section 3(4).
+- The warning about tribe, religion and nationality is my addition, not a sentence in the slides.
+- All people, companies and scores are fictional.

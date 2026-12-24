@@ -1,161 +1,199 @@
-=== KEY CONCEPT ===
-HEADING: Section 3's mandate: the risk-based control, quoted
-BODY:
-Section 3(1) of Act 891 provides: the Authority shall conduct customs controls including random checks. Section 3(2): a customs control conducted under subsection (1) shall primarily be based on risk management, with the objective of (a) identifying and evaluating risks, and (b) developing counter-measures on the basis of risk management criteria developed and updated regularly from international, national and local level data.
+# Lesson 12.1: Risk-management foundations, mandate and objectives
 
-The two provisions are the risk mandate's law: the control is conducted — including random checks — and the control's primary basis is risk management, with the objectives stated. The learner's reading: the Act does not permit a customs administration that examines everything; the Act requires a customs administration that manages risk, with random checks in the toolkit, and the objectives written into the provision.
+=== SUMMARY ===
+Customs can't open every container. This lesson explains how it decides where to look, what the law says about it, and why the same system can help an honest trader.
 
-The mandate's force is the module's foundation: the profiles, the registers, the targeting and the treatments of the next lessons are the mandate's implementation — and each lesson's machinery traces back to section 3's two provisions.
-
-=== KEY CONCEPT ===
-HEADING: The objectives: identify, evaluate, counter-measure
-BODY:
-Section 3(2)(a)-(b) states the risk mandate's two objectives, and the learner should hold them as the module's definition of done.
-
-The first objective: identifying and evaluating risks. The identification is the finding of what can go wrong — the risks to the revenue, the security and the facilitation; the evaluation is the measuring of which risks matter — the likelihood and the consequence.
-
-The second objective: developing counter-measures on the basis of risk management criteria developed and updated regularly from international, national and local level data. The counter-measures are the responses — the profiles, the checks, the treatments — and their basis is the data: international (the conventions, the WCO's frameworks), national (the national risk picture), and local (the port's and the post's own experience).
-
-The discipline the objectives teach: the counter-measures are data-driven and regularly updated — a counter-measure whose basis is habit rather than data is not the provision's counter-measure. The module's method — identify, analyse, evaluate, treat, review — is the objectives' implementation.
+=== OBJECTIVES ===
+- Explain what risk means in customs work.
+- Say why Customs doesn't examine everything.
+- Describe what section 3 of Act 891 asks Customs to do.
+- Name the four inspection channels.
+- Explain why some risk information is secret.
 
 === KEY CONCEPT ===
-HEADING: Why risk-based control, not uniform examination
+HEADING: What is a risk?
 BODY:
-The Act's choice of risk-based control over uniform examination is a design decision with reasons the trade's scale makes plain.
+You take an umbrella when the sky is dark. You don't know that it will rain, but it might, and you don't want to get wet. You have just managed a risk.
 
-The volumes: the training deck's workload exercise puts Tema's containers at roughly 500,000 TEUs a year — nearly two thousand TEUs per working day across the officer complement, and about two TEUs per officer per examination hour. Uniform examination of that flow is arithmetically impossible, and the deck's exercise makes the impossibility concrete: the officers' hours cannot cover the TEUs.
+A **risk** is something uncertain that could stop you from reaching your goal. It has three parts:
 
-The design's answer: the risk system selects the goods whose examination matters, the rest clear on documents, and the random checks of section 3(1) keep the system's selections unpredictable — so the trader cannot game a known pattern. The design's trade-off is the trader's certainty: the examination is selective by law, and the trader's protection is the release conditions, the objection machinery and the audit — not a right to uniform treatment.
+- a **cause**: a weakness or a reason;
+- an **event**: what could happen;
+- an **impact**: the harm that would follow.
 
-The learner's reading: the risk-based design is not an efficiency preference — it is the Act's stated method (section 3(2)), and its impossibility arithmetic is the deck's demonstration of why.
+Here is a customs example. The *cause* is a tax rate that makes smuggling attractive. The *event* is that a trader describes spirits as fruit juice. The *impact* is lost revenue, and perhaps danger to people's health.
+
+Customs has several goals at the same time. It collects revenue, protects the public, helps other agencies and keeps trade moving. So a risk isn't only about money. A cheap toy with poisonous paint may carry little duty, but the risk is high.
 
 === KEY CONCEPT ===
-HEADING: Joint control: the provision's international dimension
+HEADING: Why not check everything?
 BODY:
-Section 3(3) extends the risk mandate across borders: the Authority, in conjunction with cooperating foreign customs administrations, may carry out joint control and targeting activities based on risk management, to increase effectiveness in ensuring security in shipment and in combating transnational crime.
+Try a small exercise. Imagine a port that receives 1,200 containers a day. A full examination takes a team of officers three hours. In a working day, one team can finish two.
 
-The provision's subjects: the joint control and targeting — the two administrations' systems and officers working the same movements together — based on risk management. The purposes: shipment security and the combat of transnational crime. The learner's reading: the risk mandate is not confined to Ghana's border; the provision authorises the cross-border cooperation that modern corridors require, and the cooperation's basis is the same risk management the domestic control runs on.
+To examine everything, the port would need 1,200 ÷ 2 = **600 teams**, every day.
 
-The module's boundary: the cooperation's operational detail — the shared systems, the joint teams — is the named-system and institutions territory (the fact sheets, planned), and this lesson's provision is the authority's anchor. The learner states the provision's authorisation and waits for the fact sheets for the machinery.
+That isn't possible. Even if it were, containers would wait for weeks, food would spoil and prices would rise.
+
+The other extreme is to check nothing. Then dangerous goods would enter freely and honest traders would lose to dishonest ones.
+
+**Risk management** is the way between them. Most of the effort goes to the consignments that are most likely to cause serious harm. The others move faster.
+
+So when a client asks, "Why was my container chosen and not his?", the answer usually isn't luck or dislike. The two consignments didn't look the same to the system.
 
 === KEY CONCEPT ===
-HEADING: Confidentiality: the risk data's protection
+HEADING: What the law says
 BODY:
-Section 3(4) provides the risk data's protection: specific information regarding risk management, including the risk register, the risk profile and other risk assessment data, is confidential. Subsection (5) adds the controlled exception: the Authority may employ a consultant to assist in the development and implementation of risk management programmes, as long as the confidential information is protected from disclosure.
+Section 3 of Act 891 gives Customs this method. In plain words:
 
-The protection's subjects are named: the risk register (the recorded risks), the risk profile (the targeting criteria), and the other risk assessment data. The protection's reach: the trader cannot demand the criteria behind a selection, and the consultant's access is conditional on the protection's maintenance.
+- Customs carries out controls, **including random checks**.
+- These controls must be based **mainly on risk management**.
+- The aims are to **find and judge** risks, and to **develop measures** against them.
+- The rules must be updated regularly with information from Ghana and other countries.
+- Customs may work together with foreign customs administrations.
 
-The learner's discipline: the confidentiality is the trader's boundary and the professional's. The trader's demand to know why his consignment was selected is answered by the provision: the risk data is confidential. The professional's advice does not speculate about the criteria — the speculation is the confidentiality's breach in spirit, and the provision's protection is the answer's authority.
+Notice "random checks". Even a perfect trader can be selected sometimes. This has a purpose. If people knew that a certain kind of shipment was *never* checked, smugglers would use exactly that kind.
+
+Notice "updated regularly" too. A risk isn't fixed for ever. A product that was safe last year may become a problem after a new trick appears.
+
+International standards support the same idea. The Revised Kyoto Convention says that controls should be limited to what is necessary.
 
 === KEY CONCEPT ===
-HEADING: The deck's foundations: the mandate in practice
+HEADING: Four channels
 BODY:
-The risk deck grounds the mandate's practice in four frames the learner should carry.
+The Customs Regulations, 2016 turn risk into four **channels**:
 
-The customs mandate's objectives (the deck's slide 3): protect import revenue and facilitate secure international trade; support public health, product standards and State security; compile trade data and perform duties for partner agencies; apply risk assessment to select controls and review results. The risk's definition (slide 4): risk is the effect of uncertainty on objectives — with the cause, the event and the impact distinguished. The risk sources (slide 5): external events, people and knowledge, relationships, processes and systems. The purpose (slide 6): identify, assess and prioritise threats; direct scarce staff and equipment towards higher risks; reduce the likelihood or impact of non-compliance; record decisions and improve controls through feedback.
+| Channel | Risk | What happens |
+|---|---|---|
+| **Red** | High | Documents, scanning and physical inspection |
+| **Yellow** | Medium | Documents and scanning |
+| **Green** | Low | Documents only |
+| **Blue** | — | Checked after release, by audit |
 
-The deck's frame and the Act's mandate meet: the section 3 objectives are the deck's purpose's statutory form, and the deck's definitions are the practice's vocabulary. The learner holds both: the provision's words and the practice's frame.
+The regulations say that the channel must be followed strictly, unless there are reasonable grounds to use another one.
+
+Two points are often misunderstood.
+
+First, **Red isn't a punishment**. It doesn't mean that the importer has done something wrong. It means that more checks are needed before an answer can be given.
+
+Second, **Green isn't a certificate of innocence**. The documents are still checked, and Customs can come back after release.
+
+So don't tell a client, "You got Green, so everything is fine for ever." Say, "It can move faster now. Keep your records."
+
+=== KEY CONCEPT ===
+HEADING: Some things must stay secret
+BODY:
+Section 3 says that specific information about risk management is **confidential**. This includes the risk register, risk profiles and other assessment data. Lessons 12.2 and 12.3 explain these words.
+
+The reason is simple. If a thief knows which windows are locked, he will use the others.
+
+For an agent, this means:
+
+- **Don't ask** an officer to tell you why the system chose a consignment.
+- **Don't pay** anybody who offers such information.
+- **Don't guess** and present your guess to the client as a fact.
+
+Section 121 makes it an offence to release confidential risk information without authority.
+
+You can still do a lot. You can ask which **documents** are missing, which **question** needs an answer, and what the client must do next. These are normal questions about your own case. They don't touch the secret part.
 
 === WORKED EXAMPLE ===
-HEADING: A consignment's risk-based selection at Tema
+HEADING: Two containers of shoes
 BODY:
-Step 1. The arrival's data. A container vessel's manifest arrives electronically before the vessel: the goods, the origins, the routes, the traders — the advance data the control's first level reviews (the deck's control levels: pre-arrival, clearance, post-clearance, investigation).
+**The situation.** On the same day, two containers of shoes arrive. One goes to Green and the other to Red. The second importer, Mr Agyei, is angry. "They are the same goods!"
 
-Step 2. The system's selection. The risk system reads the manifest against the criteria: the goods' category, the route's pattern, the trader's history. One container is selected for examination; the rest are cleared on documents. The selection's basis is the risk data — confidential under section 3(4).
+**Step 1: Compare what is known.**
 
-Step 3. The examination. The proper officer examines the selected container: the goods against the declaration, the quantities against the packing list. The findings are recorded — the deck's clearance slide: record the grounds and the examination findings, for the feedback and the future targeting.
+| | Container 1 | Container 2 |
+|---|---|---|
+| Importer | Six years, good records | First shipment |
+| Description | "Men's leather shoes, sizes 40–45" | "Assorted goods" |
+| Price per pair | USD 14 | USD 0.60 |
 
-Step 4. The feedback's loop. The examination's findings feed the risk criteria: the trader's history updated, the route's pattern confirmed or corrected — the criteria "developed and updated regularly" per section 3(2)(b), in operation.
+**Step 2: See the difference.** The second description says almost nothing, and the price is very low.
 
-Step 5. The trader's view. The importer's other consignments clear on documents; the selection is not a pattern the trader can predict — the random checks of section 3(1) and the confidential criteria keep the system's selections unpredictable.
+**Step 3: Be careful.** His agent, Mawusi, doesn't know the real reason, and she says so. But she can see which parts of the file raise questions.
 
-What does this example demonstrate? The risk-based control's loop — data, selection, examination, feedback — is section 3's objectives in operation, and the confidentiality is the loop's protection.
+**Step 4: Act.** She prepares the proof of payment, the price list and a better description.
 
-Key lesson: the selection's why is confidential; the selection's lawfulness is section 3; and the trader's protection is the release conditions and the objection, not the criteria.
+**What this shows.** You can't see the secret rules. But you can make sure that your documents leave no easy questions.
 
 === WORKED EXAMPLE ===
-HEADING: Risk-based control abroad: the same architecture
+HEADING: The perfect importer
 BODY:
-Step 1. The scene. At a European administration, a consignment's declaration is lodged electronically before arrival: the advance data reviewed, the risk system selects, the goods clear on documents or are examined.
+**The situation.** A company has imported medical gloves for ten years without a problem. This month its container is selected for examination. The manager, Mrs Quansah, says, "After ten years, they don't trust us."
 
-Step 2. The architecture's identity. The selection's basis is the risk criteria; the criteria are updated from the administrations' data; the criteria are confidential to the administration. The WCO's Revised Kyoto Convention's Chapter 6 standards — which the deck quotes: controls limited to compliance needs; risk management in customs control; risk analysis guides the examination of high-risk cargo — are the architecture's international statement.
+**Step 1: Remember the law.** Section 3 allows **random checks**. Selection doesn't prove that there is suspicion.
 
-Step 3. The Ghana connection. Act 891's section 3 states the same architecture in Ghana's statute: the controls primarily risk-based, the objectives stated, the data's levels named. The learner's reading: the architecture is the international design, and section 3 is its Ghanaian statute.
+**Step 2: Think of other reasons.** The product may be under special attention because of false gloves from another country. The agent doesn't know, and must not pretend to know.
 
-Step 4. The trader's protection abroad. The trader's protections abroad mirror Ghana's: the release conditions, the objection machinery, the audit — and the selection's criteria are confidential there too.
+**Step 3: Make it easy.** The documents are ready, a person is available, and the container can be opened without delay.
 
-What does this example demonstrate? The risk-based architecture is the international design of customs control, and section 3 is its Ghanaian statement — the learner's knowledge is portable.
+**Step 4: Use the result.** The goods match the declaration. This good result also becomes information for the future.
 
-Key lesson: the architecture's concepts travel; the statute's words are the local anchor — and the learner holds both.
+**What this shows.** An examination without problems isn't wasted time. It is one more page in a good history.
 
 === IMPORTANT NOTE ===
-HEADING: The mandate's secrecy is the trader's boundary too
+HEADING: Risk management isn't a reason to relax
 BODY:
-Section 3(4)'s confidentiality protects the risk data from disclosure — and the learner must hold the protection against the client's natural demand: "why was my consignment selected?" The provision's answer is the answer: the specific information regarding risk management, including the risk register, the risk profile and other risk assessment data, is confidential. The professional's advice does not speculate about the criteria, does not infer the trader's category, and does not promise a selection pattern — the speculation is the confidentiality's breach in spirit, and the provision's protection is the answer's authority. The trader's protections are the release conditions of section 6(1) and the objection machinery of section 13 — stated, not the criteria; and the client whose consignment was selected is advised on the examination's course and the release's conditions, not on the selection's reasons.
+Some traders try to "learn the system" and hide behind a Green result. It is a dangerous plan. The rules change, random checks continue, and an audit may come later.
 
-=== IMPORTANT NOTE ===
-HEADING: The selectivity is the law's, not the officer's mood
-BODY:
-The risk-based control's selections are the system's and the criteria's — and the learner must hold the selection's lawfulness against the opposite confusion: that an individual officer selects by preference. The provision's method (section 3(2)) is the criteria's risk management; the officer's role is the proper officer's acts — the examination, the release — performed within the selection's framework, by the competence the definitions assign. The learner's discipline: an examination's lawfulness is the selection's lawfulness plus the proper officer's competence — and the trader's challenge to a selection is a challenge to the system's criteria, which section 3(4)'s confidentiality protects. The two disciplines — the system's criteria and the officer's competence — are the selection's law, and neither is the officer's mood: the mood is not a provision, and the provisions are what the border's acts cite.
+The only method that always works is a **true and complete** declaration.
 
 === MCQ 1 ===
 QUESTION:
-A trader demands to know the exact criteria behind his consignment's examination selection, citing his right to fair treatment. Which option best states the position under section 3?
+Why does Customs use risk management?
 
 POINTS: 1
 OPTIONS:
-1. The trader is right: the criteria must be disclosed for the examination to be lawful.
-2. The trader's demand is answered by section 3(4): the specific information regarding risk management, including the risk register, the risk profile and other risk assessment data, is confidential — and the trader's protections are the release conditions and the objection machinery, not the criteria's disclosure.
-3. The trader is right only if he requests the criteria in writing.
-4. The criteria are disclosed to licensed agents on request.
+1. To examine all goods with the same care
+2. To put most effort where harm is likely
+3. To make sure that no goods are checked
+4. To help all new importers to pay less duty
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 3(4) of Act 891 provides that specific information regarding risk management — including the risk register, the risk profile and other risk assessment data — is confidential. The trader's demand for the criteria is answered by the provision's protection: the criteria are the confidential risk data, and their disclosure is not the fairness mechanism the trader asserts. The trader's protections are the clearance's conditions (section 6(1)), the objection machinery (section 13), and the audit's records (sections 7 and 9).
+The correct answer is Answer 2. Officers and equipment are limited, so they are used where they are needed most.
 
-Answer 1 invents a disclosure right that the confidentiality provision denies. Answer 3 invents a writing-based cure for a confidentiality rule. Answer 4 invents an agent disclosure that no provision carries — the agents hold the same confidentiality the officers do.
-
-The takeaway: the risk data's confidentiality is statutory — the trader's protections run through the clearance's conditions and the dispute machinery, and the criteria stay behind section 3(4)'s wall.
+Answers 1 and 3 are the two extremes that risk management avoids. Answer 4 isn't one of its aims.
 
 === MCQ 2 ===
 QUESTION:
-Which option best states the two objectives section 3(2) sets for the risk-based control?
+A consignment is sent to the Yellow channel. What does this normally mean?
 
 POINTS: 1
 OPTIONS:
-1. Collect more revenue and reduce staff numbers.
-2. Identifying and evaluating risks, and developing counter-measures on the basis of risk-management criteria developed and updated regularly from international, national and local level data.
-3. Examining every consignment and prosecuting every discrepancy.
-4. Eliminating all risk from international trade.
-CORRECT: 2
+1. The documents are checked and the goods are scanned.
+2. The goods are released without a look at the papers.
+3. The goods are seized and moved to a State warehouse at once.
+4. The importer is accused of an offence by Customs.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. Section 3(2) of Act 891 states the risk-based control's objective in its own words: identifying and evaluating risks, and developing counter-measures on the basis of risk management criteria developed and updated regularly from international, national and local level data. The two objectives are the module's definition of done — the risks identified and evaluated, the counter-measures built on the data's levels and regularly updated.
+The correct answer is Answer 1. Yellow is for medium risk.
 
-Answer 1 substitutes revenue and staffing for the provision's objectives — the revenue's protection is the objectives' consequence, not their statement. Answer 3 is the uniform-examination design the provision's risk-based method replaces. Answer 4's elimination is not the objective — risks are identified, evaluated and countered, not eliminated; the uncertainty's effect is managed.
-
-The takeaway: the objectives are the provision's — identify and evaluate, counter-measure on the data's levels — and the module's machinery is their implementation.
+Answer 2 isn't true for any channel at the time of clearance. Answers 3 and 4 aren't results of a channel.
 
 === MCQ 3 ===
 QUESTION:
-The Authority engages a consultant to help build a new risk-profiling programme. Which option best states the condition section 3(5) attaches?
+An importer with a clean history is selected for examination. What is a correct explanation?
 
 POINTS: 1
 OPTIONS:
-1. No condition: consultants receive all risk data freely.
-2. The Authority may employ the consultant to assist in developing and implementing risk management programmes as long as the confidential information — the risk register, the risk profile and the other assessment data — is protected from disclosure.
-3. The consultant must be a foreign national.
-4. The consultant's engagement must be approved by the trader whose goods are profiled.
-CORRECT: 2
+1. The importer must have made a false declaration.
+2. The law allows a check only after an offence.
+3. The officer has made a mistake with the file.
+4. The law allows random checks on any trader.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 3(5) of Act 891 provides the consultant's controlled exception: the Authority may employ a consultant to assist in the development and implementation of risk management programmes, as long as confidential information is protected from disclosure. The subsection's structure is the confidentiality's design: the expertise may come in, the confidential data's protection is the condition of its use.
+The correct answer is Answer 4. Section 3 includes random checks.
 
-Answer 1 removes the condition the subsection states — the protection is the engagement's own term. Answer 3 invents a nationality requirement the provision does not carry. Answer 4 invents a trader-approval that would defeat the confidentiality — the profiled traders are exactly the people the criteria are protected from.
+Answers 1 and 3 are guesses without evidence. Answer 2 is untrue.
 
-The takeaway: the consultant's exception is conditional — the expertise in, the confidentiality maintained — and the provision's condition is the engagement's own term.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Section 3. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 16 and 17. File: gh-act-li-2016-2248-publication-document.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- Risk management's mandate (controls including random checks; primarily risk-based; the objectives; counter-measures from international, national and local data; joint control; confidentiality; consultants) — ACT, s.3(1)-(5), quoted.
-- The Authority, proper officer, officer defined — ACT, s.151, quoted.
-- The customs mandate's objectives; risk defined (cause, event, impact); the risk sources; the purpose's four points; the changing trading environment; the Tema workload exercise — CPC-RISK deck, slides 3-8, quoted.
-- The WCO SAFE and Revised Kyoto Convention Chapter 6 standards — CPC-RISK deck, slide 10, quoted (the international standards' statement).
-- The confidentiality's subjects (the risk register, the risk profile, other assessment data) — ACT, s.3(4), quoted.
-- Named-system facts (the selectivity systems, the screens) reserved to the ghana-electronic-systems fact sheet (planned) — spec C4.6 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Risk-based controls, random checks, updating, cooperation and confidentiality: section 3. Offence for releasing risk information: section 121(8).
+- The four channels: L.I. 2248, regulation 16. The regulation names an older system that chose the channel, so the lesson doesn't name a system.
+- Cause, event and impact, and the aims: your 2026 risk slides. The port exercise uses my own numbers.
+- All people and companies are fictional.

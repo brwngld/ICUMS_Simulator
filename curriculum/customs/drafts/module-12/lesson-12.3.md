@@ -1,157 +1,199 @@
-=== KEY CONCEPT ===
-HEADING: The profile versus the register
-BODY:
-The risk register records the risks; the risk profile operationalises them. The register's entry states the risk's anatomy — the cause, the event, the impact, the analysis, the treatment. The profile is the targeting instrument built from the entries: the criteria that decide, before a consignment arrives, which consignments deserve a look.
+# Lesson 12.3: Risk profiles, indicators, intelligence and targeting
 
-The deck's control levels frame the profile's place: pre-arrival (the advance data reviewed), clearance (the selected goods and documents checked), post-clearance (the declarations and records verified), investigation (the suspected offences pursued) — and the intelligence supports the decisions across all four levels. The profile is the pre-arrival and clearance levels' selection instrument: the criteria the system applies to the declarations as they arrive.
+=== SUMMARY ===
+A single strange detail may mean nothing. Several together may tell a story. This lesson explains how signs become a profile, how information becomes intelligence, and what an honest agent can learn from it.
 
-The learner's distinction: the register is the risk's record; the profile is the risk's application. The register's entry can exist without a profile; the profile is built from the entries' evaluated risks. The two instruments' life is the cycle's: the register's entries are the cycle's product, and the profiles are the cycle's application — the record feeding the instrument, the instrument applying the record's risks to the arriving consignments.
-
-=== KEY CONCEPT ===
-HEADING: The indicator types: what profiles read
-BODY:
-The profiles' indicators are the patterns the criteria read, and the lesson's categories are the practice's map — the deck's clearance and pre-arrival slides' signals.
-
-The trader's behaviour: the declarations' history, the amendments' pattern, the compliance record. The goods: the categories, the classifications' sensitivity, the restriction's presence. The origin and the route: the supply chain's geography, the transhipment's pattern, the corridor's risk. The value patterns: the prices against the market's, the valuation's history.
-
-The categories are the profile's read: a consignment's data points are read against the indicators' patterns, and the match's weight is the selection's basis. The categories are the deck's and the practice's — and the specific indicators' values are the administration's, confidential under section 3(4). The learner's read of any profile is at the categories' level: the goods' sensitivity, the trader's history, the route's geography — the categories name the pattern's kind, and the values are the administration's confidential data.
+=== OBJECTIVES ===
+- Explain what a risk indicator is.
+- Say how indicators are combined in a profile.
+- Tell the difference between information and intelligence.
+- Explain why profiles must be updated.
+- Check your own file for signs that raise questions.
 
 === KEY CONCEPT ===
-HEADING: Intelligence: the sources and the sharing
+HEADING: Indicators
 BODY:
-The profiles' criteria are fed by intelligence, and the sources' frame is the deck's and the provision's.
+A doctor looks for signs. A cough alone may be only dust. A cough with a high fever and pain in the chest is more serious.
 
-Section 3(3) provides the international sharing: the Authority, in conjunction with cooperating foreign customs administrations, may carry out joint control and targeting activities based on risk management — the cross-border intelligence's statutory basis. Section 3(2)(b) provides the data's levels: the international, the national and the local — the intelligence's geography.
+Customs also looks for signs. A **risk indicator** is a detail that suggests a closer look. It may concern:
 
-The deck's intelligence slide states its role: the intelligence supports the decisions across all four control levels — the pre-arrival's reviews, the clearance's checks, the post-clearance's audits, the investigations' pursuits. The learner's reading: the intelligence is the criteria's feed, and the confidentiality (section 3(4)) is the feed's protection — the intelligence's specifics are confidential, and the sharing's authority is the provision's.
+- the **goods**: a vague description, or a weight that doesn't fit;
+- the **value**: a price that is unusually low or high;
+- the **trader**: a first shipment, an unclear address, or a sudden change of business;
+- the **origin and route**: a strange detour, or papers that name different countries;
+- the **payment**: an unusual method, or a payer nobody has mentioned.
+
+An indicator **isn't proof**. Every trader has a first shipment one day. A low price may be a real sale at the end of a season.
+
+This is the most important sentence in this lesson: an indicator tells you **where to ask**, not **what to believe**.
 
 === KEY CONCEPT ===
-HEADING: Targeting: the selection's rule
+HEADING: From signs to a profile
 BODY:
-The targeting is the profile's application to the declarations: the criteria applied, the selections made, the treatments assigned. The selection's rule is section 3's: the controls are primarily risk-based (section 3(2)) and include random checks (section 3(1)) — the targeting is the risk's application, and the randomness is the design's protection against the known pattern's gaming.
+A **risk profile** brings several indicators together and says what should be done when they appear.
 
-The learner's reading of a selection: the selection's basis is the profile's criteria (confidential), applied to the consignment's data (the declaration's particulars, the trader's history, the route's pattern). The selection's lawfulness is the provision's method — and the trader's challenge is the confidentiality's boundary, answered by section 3(4).
+Here is an invented example for training:
 
-The discipline: the targeting's rule is the provisions' — the risk's primacy and the randomness's inclusion — and the learner's descriptions of the targeting state the rule, never the criteria.
+> *Risk:* spirits declared as fruit juice.
+> *Signs:* a new importer, glass bottles, and a weight that is too low for the number of cartons.
+> *Action:* check the documents and scan the container.
+> *Review:* after three months.
+
+Compare this with the risk **register** from lesson 12.2. The register is a list of all risks and plans. A profile is a **tool** for finding one kind of risk in real shipments.
+
+Using profiles to choose consignments is called **selectivity** or **targeting**. A computer can compare thousands of declarations with the profiles in a few seconds. Officers add their knowledge to the result.
+
+Real profiles are confidential. Nobody outside should have them, and an agent shouldn't look for them.
 
 === KEY CONCEPT ===
-HEADING: The confidentiality of the profiles
+HEADING: Information becomes intelligence
 BODY:
-Section 3(4)'s confidentiality is the profiles' operating condition, and the lesson's discipline is the profile's handling.
+"A blue truck passed at night." This is **information**. By itself, it isn't very useful.
 
-The protected subjects: the risk register, the risk profile, and the other risk assessment data. The protected operations: the profiles' criteria are not disclosed to the profiled traders; the profiles' drafts are handled within the protection; the profiles' effectiveness data is the administration's.
+Now somebody checks it. The same truck has passed three times, always without a declaration, and the driver works for a company under investigation. This is **intelligence**: information that has been checked and connected, so that someone can decide.
 
-The learner's practice: the profile's work is the administration's work, and the professional's advice does not carry the criteria. The trader's question — "why was I targeted?" — is answered by the provision's confidentiality, and the trader's remedies are the clearance's conditions and the dispute machinery. The confidentiality's boundary is the trader's and the professional's — and the profiles' work runs inside it. The protection's purpose is the targeting's integrity: the criteria the traders cannot see are the criteria the traders cannot game — and the confidential profile is the fair profile, applied to every consignment by the same unseen rule.
+The work goes round in a circle:
+
+1. **Direction:** what do we need to know?
+2. **Collection:** gather the facts.
+3. **Evaluation:** are they true, and what do they mean?
+4. **Sharing:** give the result to the people who need it.
+5. **Review:** did it help? What do we ask next?
+
+At step 3, two questions must be kept apart: *Is this source reliable?* and *Is this information correct?* An honest person can be mistaken, and an unreliable person can sometimes be right.
 
 === KEY CONCEPT ===
-HEADING: The profile's lifecycle: built, tested, retired
+HEADING: Where information comes from
 BODY:
-The profiles are artifacts with lives, and the deck's process cycle frames them: the profile is built from the register's evaluated risks (the context's criteria applied); tested against the declarations' outcomes (the selections' findings); and retired or updated when the criteria's data moves (the review's loop).
+Customs can use many sources:
 
-The lifecycle's discipline: the profile's criteria are the criteria's data's — the data updates, the criteria update; the criteria's "developed and updated regularly" (section 3(2)(b)) is the profile's lifecycle's statutory phrase. The profile that never updates is the criteria that never update — the provision's phrase left unperformed.
+| Source | Examples |
+|---|---|
+| Its own records | Declarations, manifests, examination and seizure reports |
+| Other agencies | Police, FDA, GSA |
+| Other countries | Foreign customs administrations and alerts |
+| The trade | Carriers, agents and public information |
 
-The learner's practice: the profiles' lifecycle is the administration's, and the learner's understanding of the lifecycle is the profile's reading — a profile's criteria are the data's current expression, not the data's permanent truth.
+Section 3 of Act 891 allows joint work with foreign customs administrations.
+
+Look at the first line again. **Your own declarations are a source.** Each one adds to the history of the importer and of the agency. Ten careful files build a picture. So do ten careless ones.
+
+Much of the checking can also begin **before arrival**, when the manifest and the advance data are received. So a mistake in an early document may already have done its work before the ship reaches Tema.
+
+=== KEY CONCEPT ===
+HEADING: Why a profile grows old
+BODY:
+A good profile can become a bad one. People who break the law change their methods. If officers look for spirits in juice cartons, the smuggler may use paint tins next time.
+
+Profiles can also be unfair by accident. If ninety honest traders are stopped for each dishonest one, the profile wastes everybody's time.
+
+So a profile must be **tested**: how many shipments were selected, and in how many was a problem found?
+
+Example: a profile selected 200 shipments, and officers found a problem in 6. That is 6 ÷ 200 = **3%**. Another profile selected 40, and 14 had a problem. That is 14 ÷ 40 = **35%**.
+
+The second profile is much sharper, although it selected fewer shipments.
+
+This is also why **random checks** remain. They can find the trick that nobody has thought of yet.
 
 === WORKED EXAMPLE ===
-HEADING: A profile built from a seizure pattern
+HEADING: Look at your own file first
 BODY:
-Step 1. The register's finding. The risk register's entry (lesson 12.2's example) states the under-declaration pattern: the trader's invoices reworked between lodgement and examination, the value differences' revenue exposure. The risk is evaluated and prioritised.
+**The situation.** Before he sends a declaration, Issah reads the file as if he were an officer. The client is importing "spare parts".
 
-Step 2. The profile built. The profile's criteria are built from the entry: the trader's consignments selected for examination; the invoices verified against the source documents; the goods' classifications checked against the descriptions. The criteria's statement is the profile's body — confidential under section 3(4).
+**Step 1: Write down what looks strange.**
 
-Step 3. The profile applied. The trader's next consignments are matched against the profile's criteria: the consignments selected, the examinations performed, the findings recorded — the deck's clearance slide's discipline: record the grounds and the findings, for the feedback and the future targeting.
+- "Spare parts" doesn't say for what.
+- The invoice gives an address without a street or telephone number.
+- Freight is USD 4,000, but the goods are worth only USD 1,500.
 
-Step 4. The feedback's loop. The examinations' findings feed the criteria: the pattern confirmed, the criteria's weights adjusted, the profile's effectiveness reviewed. The criteria's update is the section 3(2)(b) discipline in operation.
+**Step 2: Ask the client.** They are bumpers for buses. Bumpers are large and light, so the freight is high.
 
-Step 5. The confidentiality's hold. The profile's criteria, the trader's selection and the findings' pattern stay in the protected data — the trader's question answered by the provision, not by the criteria.
+**Step 3: Improve the file.** The seller sends an invoice with a full description, part numbers and address. Issah attaches the freight bill.
 
-What does this example demonstrate? The profile's lifecycle — built from the register, applied to the consignments, fed by the findings, confidential throughout — is the register's risk made operational.
+**Step 4: Declare.** The description now says exactly what the goods are.
 
-Key lesson: the profile is the register's application, and the criteria's confidentiality is its operating condition.
+**What this shows.** There was nothing wrong with the shipment. There was something wrong with the **story**. Issah didn't try to trick the system. He made the truth easier to see.
 
 === WORKED EXAMPLE ===
-HEADING: Targeting abroad: the same machinery
+HEADING: One sign or many?
 BODY:
-Step 1. The scene. A foreign administration's targeting system applies its profiles to the arriving declarations: the advance data read, the criteria applied, the selections made.
+**The situation.** Trainees receive two short files and must decide which one needs more checks.
 
-Step 2. The machinery's identity. The profiles' criteria are the administration's — built from the registers' risks, fed by the intelligence's sources, confidential to the administration. The selections' treatments are the control levels': pre-arrival's reviews, clearance's checks.
+**File A.** A new importer brings 300 school bags. The invoice is complete, the price is normal, and the goods came directly from the maker.
 
-Step 3. The trader's protections abroad. The trader's protections mirror Ghana's: the clearance's conditions, the objection machinery, the audit — and the criteria's confidentiality.
+*Signs:* one. It is a first shipment.
 
-Step 4. The transfer. The targeting's machinery is the international design; the profiles' criteria are the local layer. The learner who understands the machinery reads the foreign targeting correctly: the criteria are confidential, the selections are the risk's application, and the trader's protections are the provisions'. The machinery's parts transfer with the learner: the profiles built from the registers, the criteria fed by the intelligence, the selections applied to the arriving declarations, the findings fed back — the loop is the international design's, and the criteria are the local layer's.
+**File B.** An importer who normally sells cloth brings "health products". The price is one tenth of the normal price. The goods travelled through three ports, and the payer is a person whom nobody knows.
 
-What does this example demonstrate? The targeting's machinery is the risk mandate's application — and the confidentiality and the randomness are its design's protections.
+*Signs:* four. New kind of business, low price, strange route, unknown payer.
 
-Key lesson: the targeting's reading is the provisions' — the criteria are confidential, and the selections are the risk's application, abroad and at home.
+**The answer.** File B needs more attention. File A may still be checked, but one sign is weak.
+
+**A final question.** Is the importer in File B guilty? **Nobody knows yet.** That is exactly why a check is needed.
+
+**What this shows.** The number of signs matters, and so does how well they fit together.
 
 === IMPORTANT NOTE ===
-HEADING: Never quote a live criterion or threshold
+HEADING: Don't teach clients to hide
 BODY:
-The profiles' criteria and thresholds are the confidential risk data (section 3(4)), and the lesson's discipline refuses their quotation: the specific indicators' values, the selection's weights, the criteria's combinations are the administration's confidential data, and the learner's file does not carry them. The spec's rules govern: C4.6 (the named systems from anchors) and C4.5 (the institutional facts from sources). The learner's practice: the profile's work is described at the categories' level (the trader's behaviour, the goods, the origin and route, the value patterns) and the criteria's specifics are the administration's — cited when the sources state them, withheld when they do not. The confidentiality's discipline is the profile's handling, and the learner's file is inside it — the categories' level is the description's level, and the specifics' level is the administration's.
+You may use this lesson to make honest files clearer. You may not use it to help someone avoid a check, for example by dividing one shipment into several or by changing a description.
 
-=== IMPORTANT NOTE ===
-HEADING: The named systems wait for the fact sheet
-BODY:
-The targeting's named systems — the selectivity systems, the risk engines, the screening tools — are named-system facts, and the sourcing discipline (spec C4.6) governs them: the systems are named only from an anchor, a fact sheet, or a verified authoritative source. The systems fact sheet (ghana-electronic-systems.md, planned) will carry the named systems when written; the deck's legal-references slide names the selectivity's subsidiary legislation (L.I. 2248, regulations 16 and 17) — the legal-anchors fact sheet's content when written. The learner's discipline: the machinery's concepts are this lesson's; the systems' names are the fact sheet's; and the two are never confused — the concept's teaching is stable, and the systems' names are the sources'. The stability is the teaching's value: the concepts outlast the systems, and the learner's knowledge of the concepts reads every system the administration runs.
+An agent who does this isn't "clever with risk". He or she has become part of it.
 
 === MCQ 1 ===
 QUESTION:
-A trainee asks how a risk profile differs from a risk register. Which option best states the distinction?
+What does a risk indicator tell an officer?
 
 POINTS: 1
 OPTIONS:
-1. The register is confidential; the profile is published to traders.
-2. The register records the risks' anatomy (the cause, the event, the impact, the analysis, the treatment); the profile is the targeting instrument built from the register's evaluated risks — the criteria that decide, before a consignment arrives, which consignments deserve a look.
-3. The register is the traders' document; the profile is the officers'.
-4. There is no difference; the terms are interchangeable.
-CORRECT: 2
+1. That a closer look may be useful
+2. That the trader has broken the law
+3. That the goods must be destroyed
+4. That the duty has been paid twice
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's distinction block states the instruments' difference: the register records the risks' anatomy — the cause, the event, the impact, the analysis, the treatment, the review — per the deck's risk definition and the cycle's method. The profile is the targeting instrument built from the register's evaluated risks — the criteria applied to the arriving consignments, the selections made before the goods' clearance.
+The correct answer is Answer 1. An indicator is a sign and not proof.
 
-Answer 1 inverts the confidentiality: section 3(4) protects both the register and the profile — the risk data is confidential, and neither is published. Answer 3 misassigns the ownership: both are the administration's instruments. Answer 4 abandons the distinction the module's structure teaches — the register is the record, the profile is the application.
+Answer 2 is a conclusion that needs evidence. Answers 3 and 4 have nothing to do with an indicator.
 
-The takeaway: the register records the risk; the profile applies it — the record's anatomy and the application's criteria are different instruments, both confidential, both built from the same cycle.
-
-=== MCQ 3 ===
+=== MCQ 2 ===
 QUESTION:
-A trader demands the profile's criteria after his consignment is selected twice. Which option best states the response's authority?
+What changes information into intelligence?
 
 POINTS: 1
 OPTIONS:
-1. The criteria are disclosed after two selections, because the pattern suggests a targeting error.
-2. The criteria are disclosed to the trader's agent on written request.
-3. The refusal's authority is section 3(4): the risk profile and the other risk assessment data are confidential — and the trader's protections are the release conditions and the objection machinery, not the criteria's disclosure. The selection's twice-ness is the profile's operation, not a disclosure trigger.
-4. The criteria are disclosed if the trader pays the administration's costs.
+1. It is printed and placed in a file.
+2. It is told to as many people as possible.
+3. It is checked and connected with other facts.
+4. It is received from a person in another country.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. Section 3(4) of Act 891 provides that specific information regarding risk management — including the risk register, the risk profile and other risk assessment data — is confidential. The profile's criteria are the profile's data, and the trader's two selections are the profile's operation — the selections' repetition is not a disclosure trigger; the confidentiality's protection is the selection's condition.
+The correct answer is Answer 3. Intelligence has been evaluated, so that somebody can make a decision.
 
-Answer 1 invents a repetition-based disclosure rule that the provision's confidentiality refutes. Answer 2 invents an agent-disclosure that the confidentiality denies — the agents hold the same protection. Answer 4 invents a payment-based disclosure; the criteria's confidentiality is not a fee's subject.
-
-The takeaway: the profile's criteria are the confidential data — the trader's protections are the clearance's conditions and the dispute machinery, and the selections' repetition is the profile's operation, not the disclosure's trigger.
+Answer 1 changes only the form. Answer 2 may be harmful. Answer 4 describes a source, which must still be checked.
 
 === MCQ 3 ===
 QUESTION:
-The Authority plans a joint targeting operation with a neighbouring administration's customs service. Which option best states the provision that authorises the cooperation, and its basis?
+A profile selected 50 shipments, and a problem was found in 10. How often was it right?
 
 POINTS: 1
 OPTIONS:
-1. Section 13's objection machinery authorises the joint operation, because the traders may object.
-2. Section 3(3) provides the authorisation: the Authority, in conjunction with cooperating foreign customs administrations, may carry out joint control and targeting activities based on risk management — to increase effectiveness in ensuring security in shipment and in combating transnational crime.
-3. Section 53's State-warehouse machinery authorises the joint operation, because the goods are in custody.
-4. No provision authorises joint operations; the cooperation is informal only.
-CORRECT: 2
+1. 5%
+2. 10%
+3. 50%
+4. 20%
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 3(3) of Act 891 provides the cooperation's authorisation in its own words: the Authority, in conjunction with cooperating foreign customs administrations, may carry out joint control and targeting activities based on risk management — to increase effectiveness in ensuring security in shipment and in combating transnational crime. The provision's subjects are the joint control and the targeting; the basis is the risk management; and the purposes are the shipment's security and the transnational crime's combat. The operation's basis is the provision, and the provision's basis is the risk management — the same mandate the domestic targeting runs.
+The correct answer is Answer 4. 10 ÷ 50 = 20%.
 
-Answer 1 misplaces the authorisation in the objection machinery — the objection is the trader's remedy, and the cooperation's authorisation is section 3(3)'s. Answer 3 misplaces it in the deposit machinery — the State warehouse is the stalled goods' destination, not the cooperation's basis. Answer 4 abandons the provision's authorisation for an informality — the provision exists, and the joint operation's lawfulness is its words.
+Answer 1 divides 50 by 10 and calls it a percentage. Answers 2 and 3 repeat numbers from the question.
 
-The takeaway: the joint control's authorisation is section 3(3)'s — the cooperation's basis is the risk management, and the purposes are the security and the transnational crime's combat — and the learner states the provision with the operation.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 3 and 121. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- The risk profile and other assessment data's confidentiality — ACT, s.3(4), quoted; joint control and targeting — ACT, s.3(3), quoted; the random checks — ACT, s.3(1), quoted.
-- The Authority, proper officer, officer defined — ACT, s.151.
-- The control levels (pre-arrival, clearance, post-clearance, investigation) and the intelligence's role across them — CPC-RISK deck, slides 11-15, quoted.
-- The indicators' categories — CPC-RISK deck's clearance and pre-arrival slides, cited.
-- The selectivity's subsidiary legislation (L.I. 2248, regs 16 and 17) named — CPC-RISK deck, slide 9, quoted; the legal-anchors fact sheet (planned) carries the regulations' content.
-- The named systems (the selectivity systems, the risk engines) reserved to the ghana-electronic-systems fact sheet (planned) — spec C4.6 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Types of indicator, parts of a profile, sources, limits of profiles, and the intelligence steps: your 2026 risk slides.
+- Joint work with other countries and confidentiality: section 3(3) and (4).
+- The sample profile is invented for training. It isn't a real one.
+- All people, companies and figures are fictional.
