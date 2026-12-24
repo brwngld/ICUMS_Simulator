@@ -232,13 +232,13 @@ BODY:
 An importer in Kumasi awaits a 40-foot container of printing machinery, discharging at Tema. Its clearing agent prepares and lodges the customs declaration — and the interesting journey is made not by the container but by its data.
 
 Step 1: Assembling the data
-The agent gathers the commercial invoice, the packing list and the bill of lading details — the shipment file built across the paper lessons of this course, now handled as data: descriptions of the machinery, quantities, values, and the classification that drives assessment.
+The agent gathers the commercial invoice, the packing list and the bill of lading details — the shipment file built across the paper lessons of this course, now handled as data: descriptions of the machinery, quantities, values, and the classification that drives assessment. The agent has already created the consignment's Unique Consignment Reference, the UCR, in ICUMS, and every later record will quote it.
 
 Step 2: Lodging electronically
 The agent submits the customs declaration in ICUMS, Ghana's single-window e-customs platform. No form is printed and no counter is visited: the declaration is structured data lodged once, through the single-window approach Ghana operates for trade declarations, so that the information satisfies the regulatory requirements without being re-presented to each body separately.
 
 Step 3: Validation and assessment
-As the declaration enters, the system checks it — required fields present, formats and classifications in order: data validation doing the work of a first document check. The consignment is then classified, valued and assessed on the one platform, and ICUMS assigns a Unique Consignment Reference, the UCR, that tracks the consignment end to end. An error surfaces at this stage, when correcting it costs a re-lodgement, not a stalled container.
+As the declaration enters, the system checks it — required fields present, formats and classifications in order: data validation doing the work of a first document check. The consignment is then classified, valued and assessed on the one platform, under the UCR that tracks the consignment end to end. An error surfaces at this stage, when correcting it costs a re-lodgement, not a stalled container.
 
 Step 4: Payment
 ICUMS generates the tax bill for the assessed duties and taxes, and the importer pays at a participating bank against that bill — the payment recorded against the same electronic file, with no queue at the port.

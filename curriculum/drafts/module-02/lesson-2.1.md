@@ -200,9 +200,9 @@ A supply chain is easiest to understand by walking along it. The following examp
 
 Step 1: Production. A cocoa farmer in a cocoa-growing region of Ghana tends his trees, harvests the pods, and ferments and dries the beans. At this point he holds 20 bags of dried cocoa beans. The farmer is the producer, the person whose work brought the goods into existence.
 
-Step 2: The first sale. A local buying company that purchases cocoa from farmers in the district buys the farmer's 20 bags and collects beans from many other farms until it has a full lorry load. In this transaction the farmer is the supplier and the buying company is the buyer.
+Step 2: The first sale. A licensed buying company, authorised by the Ghana Cocoa Board (COCOBOD), buys the farmer's 20 bags and collects beans from many other farms until it has a full lorry load. In this transaction the farmer is the supplier and the buying company is the buyer.
 
-Step 3: Supply to the processor. The buying company delivers the beans to a cocoa processing factory located near Tema. The buying company is now the supplier, and the factory is the buyer.
+Step 3: Supply to the processor. In Ghana the buying company does not sell the beans to the factory directly. It delivers them to the Cocoa Marketing Company, COCOBOD's trading subsidiary, which sells them to a cocoa processing factory near Tema. The buying company is now the supplier to the Cocoa Marketing Company, which in turn supplies the factory.
 
 Step 4: Manufacture. The factory cleans, roasts, and grinds the beans and presses them into cocoa butter and cocoa powder, which are intermediate products, and uses them to produce finished chocolate bars packed in cartons. In this stage the factory is the manufacturer, and when it sells its output it acts as a supplier.
 

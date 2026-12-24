@@ -200,10 +200,10 @@ Coordination is the thread through all of this. The seller's factory, the forwar
 === WORKED EXAMPLE ===
 HEADING: One product, two buyers: why origin documentation decides the duty
 BODY:
-A fruit-processing company near Kumasi produces packaged fruit juice from fruit grown and processed in Ghana. It sells 1,200 cartons of the same juice to a wholesaler in Ouagadougou, Burkina Faso, and 1,200 cartons of the same juice to a distributor in Dubai. The product is identical; what differs is the paperwork. All figures in this example are illustrative for teaching purposes.
+A fruit-processing company near Kumasi produces packaged fruit juice from fruit grown and processed in Ghana. It sells 1,200 cartons of the same juice to a wholesaler in Lomé, Togo, and 1,200 cartons of the same juice to a distributor in Dubai. The product is identical; what differs is the paperwork. All figures in this example are illustrative for teaching purposes.
 
 Step 1: Two contracts are signed
-Each sale is recorded in its own contract: the goods, the quantity, the price, the delivery terms, the payment terms. The contract with the Ouagadougou wholesaler states that the goods are of Ghanaian origin and that the seller will provide the preferential certificate of origin required under the regional arrangement. The contract with the Dubai distributor lists the ordinary export documents, with a non-preferential certificate of origin.
+Each sale is recorded in its own contract: the goods, the quantity, the price, the delivery terms, the payment terms. The contract with the Lomé wholesaler states that the goods are of Ghanaian origin and that the seller will provide the preferential certificate of origin required under the regional arrangement. The contract with the Dubai distributor lists the ordinary export documents, with a non-preferential certificate of origin.
 
 Step 2: The qualification is checked before the promise is made
 Before promising preferential treatment, the exporter checks its goods against the rules of origin of the regional agreement. The fruit is wholly obtained in Ghana and the juice is processed and packaged at the Kumasi plant, so the goods qualify as originating. Only then does the certificate application go in.
@@ -212,10 +212,12 @@ Step 3: The certificates are obtained
 For the regional sale, the exporter obtains the preferential ECOWAS certificate of origin, evidencing that the goods are approved as originating in an ECOWAS member state under the ECOWAS Trade Liberalisation Scheme. For the Dubai sale, a non-preferential certificate of origin is issued, supporting ordinary customs treatment at destination.
 
 Step 4: The two borders
-The truck carrying the 1,200 cartons to Ouagadougou crosses the border with the preferential certificate in the file. The buyer clears the goods at reduced or zero duty, because the goods qualify and the document proves it. The consignment to Dubai arrives without any applicable preference, and the buyer pays full duty under the ordinary treatment that applies to goods from outside any agreement with its country.
+The truck carrying the 1,200 cartons to Lomé crosses the border with the preferential certificate in the file. The buyer clears the goods at reduced or zero duty, because the goods qualify and the document proves it. The consignment to Dubai arrives without any applicable preference, and the buyer pays full duty under the ordinary treatment that applies to goods from outside any agreement with its country.
 
 Step 5: The comparison
 Same company, same juice, same carton count. The duty outcomes differ entirely because of three things: an agreement between countries, goods that qualify under its origin rules, and the certificate that proves qualification.
+
+Membership matters too. Burkina Faso, Mali and Niger left ECOWAS on 29 January 2025, so an exporter selling there must check the treatment that currently applies before promising duty-free entry.
 
 What does this example demonstrate?
 

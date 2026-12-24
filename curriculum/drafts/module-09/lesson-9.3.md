@@ -78,7 +78,7 @@ This block assembles the pieces into the sequence a container follows from ship 
 
 2. The line's account is settled. Freight due at destination under the transport terms, together with the line's local charges, is paid to the line or its agent. Lesson 7.4, Shipping Charges, Freight Rates, and Surcharges, covered how freight and surcharges are built; here they matter as a gate on release.
 
-3. The line issues the delivery order and releases the container in the terminal's systems. The agent issues the DO to the entitled party and sends the release message the terminal records against the container number — from that moment, the line has no objection to the box leaving.
+3. The line issues the delivery order and releases the container in the terminal's systems. The line, or its port agent, issues the DO to the entitled party and sends the release message the terminal records against the container number — from that moment, the line has no objection to the box leaving.
 
 4. Customs release is obtained. This step usually runs in parallel with steps 2 and 3, and is treated in full later in this lesson.
 
@@ -182,7 +182,7 @@ Step 1: Arrival and notice. The vessel berths at Tema and the container joins th
 
 Step 2: Declaration and payment. The importer's licensed clearing agent lodges the customs declaration in ICUMS, Ghana's single-window e-customs platform. The system assesses the declaration and generates the tax bill, and the importer pays at a participating bank. The declaration falls in the low-risk channel: no examination, a documentary release.
 
-Step 3: The release basis. The sale moved on documents through the banking channel; the importer has already settled with its bank, which released the original bill of lading. At the line's Tema office the agent surrenders the original bill, settles the remaining charges due to the line, including the destination terminal handling charge, and issues the delivery order naming the importer's nominated collecting party, with a release reference the terminal can check.
+Step 3: The release basis. The sale moved on documents through the banking channel; the importer has already settled with its bank, which released the original bill of lading. At the line's Tema office the clearing agent surrenders the original bill and settles the remaining charges due to the line, including the destination terminal handling charge. The line then issues the delivery order naming the importer's nominated collecting party, with a release reference the terminal can check.
 
 Step 4: The terminal readies the box. With the line's release message, the customs release, and the charge position all recorded, the terminal's system shows the container available and its last free day. The agent books an interchange slot with a transporter for the following morning.
 
@@ -192,7 +192,7 @@ Where it went wrong: the arrival notice reached the agent two days after dischar
 
 What does this example demonstrate?
 
-Five organisations moved one box: the shipping line and its agent, customs through ICUMS, the terminal, and the transporter. The signatures trace the relay — the agent lodges and surrenders, the bank released the bill, the agent issues the delivery order, the driver signs the receipt — and the container moved only as fast as its slowest document.
+Five organisations moved one box: the shipping line and its agent, customs through ICUMS, the terminal, and the transporter. The signatures trace the relay — the clearing agent lodges and surrenders, the bank released the bill, the line issues the delivery order, the driver signs the receipt — and the container moved only as fast as its slowest document.
 
 Key lesson: start the paperwork when the vessel sails, not when it berths. Documents that travel with the cargo cost nothing; documents that lag cost days.
 

@@ -170,12 +170,12 @@ HEADING: Building the coordination plan for a gateway-to-landlocked-capital cons
 BODY:
 Consider, as an illustrative scenario, a consignment of electrical switchgear packed into a single forty-foot container, discharged at Tema Port for a trading company in Bamako, Mali. The goods arrived by sea from an overseas supplier; their onward journey to a landlocked market will be by road under a customs transit regime, as Lesson 12.2 described. All arrangements in this example are illustrative for teaching purposes.
 
-Step 1: Name the orchestrator and the parties. The shipper's buying terms leave the onward move to the buyer, who engages a forwarder at Tema as lead orchestrator. The party list: the ocean line and its port agent; the terminal operator; GRA Customs at entry; the transit customs offices along the route; a correspondent agent at destination; the road transporter; the banks behind the payment; the insurer.
+Step 1: Name the orchestrator and the parties. The shipper's buying terms leave the onward move to the buyer, who engages a forwarder at Tema as lead orchestrator. The party list: the ocean line and its port agent; the terminal operator; GRA Customs at Tema, where the transit begins; the transit customs offices along the route; a correspondent agent at destination; the road transporter; the banks behind the payment; the insurer.
 
 Step 2: Draw the milestone table. The orchestrator writes the journey as milestones, each with an owner, its documents, and its dependency:
 
-1. Port release — owner: Tema forwarder; documents: delivery order and release documents per Lesson 9.3; depends on arrival and on the entry assessment being in order.
-2. Transit regime preparation — owner: Tema forwarder with the correspondent agent; documents: the transit document of the regional road transit scheme, with the supporting guarantee and customs seals; depends on release.
+1. Transit declaration — owner: Tema forwarder with the correspondent agent; documents: the transit document of the regional road transit scheme, with the supporting guarantee; depends on the shipment documents being complete.
+2. Port release — owner: Tema forwarder; documents: delivery order and release documents per Lesson 9.3, with customs seals applied; depends on arrival, the line's release, and customs accepting the transit declaration and guarantee. No import duty is assessed in Ghana.
 3. Loading and departure — owner: transporter; documents: sealed load recorded on the transit papers; depends on milestone 2 being complete.
 4. Each border crossing — owner: the agent responsible for that border; documents: transit document and intact seals presented to transit customs; depends on departure.
 5. Arrival, destination clearance and delivery — owner: correspondent agent; documents: destination declaration and supporting papers; depends on the last crossing.

@@ -205,17 +205,17 @@ What does this example demonstrate? Packaging worked in levels, from jar to divi
 Key lesson: pack from the product outward, unitise for handling, match the container to the cargo's volume and weight, and mark the packages so that any handler, anywhere, can handle them correctly.
 
 === WORKED EXAMPLE ===
-HEADING: A handling failure: bagged cocoa damaged on the road to Tema
+HEADING: A handling failure: bagged cashew damaged on the road to Tema
 BODY:
 Not every movement goes well, and failures teach more than successes. All figures in this example are illustrative for teaching purposes.
 
-An exporter in Kumasi has sold 1,200 jute sacks of cocoa beans to a European buyer, for shipment through Tema Port. Each sack holds roughly 60 kilograms, so the consignment weighs about 72 tonnes and needs three truckloads for the journey south.
+An exporter in Kumasi has sold 900 jute sacks of raw cashew nuts to an overseas buyer, for shipment through Tema Port. Each sack holds roughly 80 kilograms, so the consignment weighs about 72 tonnes and needs three truckloads for the journey south.
 
 Step 1: The loading. To save time, the loading crew piles the sacks directly onto three open truck beds without pallets or dunnage, stacks them high to fit each load on one deck, and sets off without waterproof covers.
 
-Step 2: What went wrong. Three failures compound one another. First, the stacks are too high: on the rough road the truck's flexing drives the top sacks' weight into the bottom rows, and by Tema the lowest sacks have burst, spilling beans that are swept up and rebagged in whatever material is at hand. Second, the sacks sit directly on the bare bed, so road spray and a midday rainstorm soak the lower layers; wet jute stains, and damp cocoa is at risk of mould, which the buyer will reject. Third, nothing separates the sacks from the bed, the straps, or one another, so abrasion opens seams along the stack.
+Step 2: What went wrong. Three failures compound one another. First, the stacks are too high: on the rough road the truck's flexing drives the top sacks' weight into the bottom rows, and by Tema the lowest sacks have burst, spilling nuts that are swept up and rebagged in whatever material is at hand. Second, the sacks sit directly on the bare bed, so road spray and a midday rainstorm soak the lower layers; wet jute stains, and damp cashew is at risk of mould, which the buyer will reject. Third, nothing separates the sacks from the bed, the straps, or one another, so abrasion opens seams along the stack.
 
-Step 3: The consequences. At the port, the receiver's inspection notes burst and stained sacks, wet layers, and rebagged loose beans. The buyer raises a claim: part of the quantity is lost outright, more is discounted for suspected quality damage, and the exporter's recovery against the carrier is weakened because the way the goods were packed and loaded contributed to the loss. A loading job that saved an hour has cost a margin and a customer's confidence.
+Step 3: The consequences. At the port, the receiver's inspection notes burst and stained sacks, wet layers, and rebagged loose nuts. The buyer raises a claim: part of the quantity is lost outright, more is discounted for suspected quality damage, and the exporter's recovery against the carrier is weakened because the way the goods were packed and loaded contributed to the loss. A loading job that saved an hour has cost a margin and a customer's confidence.
 
 Step 4: What should have happened. The sacks should have travelled on pallets or at least on clean dunnage, stacked to a height the bottom sacks could bear, covered with waterproof sheeting for the whole journey, and repacked properly, not improvised on the dock, wherever damage appeared on the way.
 
