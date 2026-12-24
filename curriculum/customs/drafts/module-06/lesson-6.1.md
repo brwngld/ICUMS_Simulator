@@ -36,7 +36,7 @@ These two words sound alike, but they lead to very different advice.
 | Can a permit help? | No | Yes |
 | Example | Used mattresses | Medicine |
 
-Act 891 defines both, but it doesn't contain one complete list. The bans and conditions are found in **many different laws**. For example, one regulation bans certain second-hand goods, and the Public Health Act controls food and medicine.
+Act 891 defines both. Ghana's tariff book lists prohibited and restricted imports in its **Sixth Schedule**, but the list also points to **other laws**, so check those too. For example, one regulation bans certain second-hand goods, and the Public Health Act controls food and medicine.
 
 So a client's question, "Can I import this?", has three possible answers:
 

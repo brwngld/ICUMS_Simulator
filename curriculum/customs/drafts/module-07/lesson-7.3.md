@@ -1,159 +1,206 @@
-=== KEY CONCEPT ===
-HEADING: The classification workflow: five steps in order
-BODY:
-A classification is a workflow, and the steps run in order.
+# Lesson 7.3: Classification workflow, product descriptions and advance rulings
 
-Step one, the product description: what the goods actually are — composition, function, form, packaging — written precisely enough that a stranger could find them. Step two, the candidate headings: the schedule's headings whose terms could cover the description. Step three, the notes check: the section and chapter notes read against each candidate — Table 4's Chapter 2 note is the model, excluding goods the title would gather. Step four, the GRI applied: the rules in order, from GRI 1's headings-and-notes through the descent of GRI 6. Step five, the TSN: the row the descent lands on, whose columns carry the rates.
+=== SUMMARY ===
+Good classification begins with knowing the product, not with opening the tariff. This lesson gives a simple working method, shows how to write a useful description, and explains how to ask Customs for a decision before the goods arrive.
 
-The order is the method: a learner who starts at step five — looking for a TSN that "seems right" — is guessing, and the guess is what the officer's review tests. The learner who runs the steps can show the work: description, candidates, notes, rules, row — each step's output feeding the next.
-
-Section 12's advance-ruling machinery is the workflow's institutional echo: the statute's own request requirements (the next blocks) demand exactly the description the workflow's step one produces.
-
-=== KEY CONCEPT ===
-HEADING: What makes a description classification-grade
-BODY:
-The workflow's first step is where classifications are won or lost, and the Act itself states what a classification-grade description contains. Section 12(6)(a) — the advance-ruling provision's own list for classification requests — requires a complete description of the merchandise including: the packing weight; the chemical analysis; the description of the goods; the production and expiration date; the name and brand of the goods; the physical description; the function of the goods; the composition of the goods; and the characteristics of components.
-
-Read the list as the workflow's template. The composition and chemical analysis speak to what the goods are made of — the material questions GRI 2(b) and 3(b) ask. The function speaks to what the goods do — the purpose questions the headings' terms ask. The physical description and the packing weight speak to form and quantity. The production and expiration dates speak to condition. The name and brand identify the product in the market.
-
-A description carrying these elements is classification-grade: every question the headings, the notes and the rules ask can be answered from it. A description that is only a trade name is the opposite — and the statute's own list is the standard the learner's step one is measured against.
+=== OBJECTIVES ===
+- Follow a five-step method for classifying goods.
+- Ask the right questions about an unfamiliar product.
+- Turn a poor description into a useful one.
+- Explain what a customs advance ruling is and who may ask for one.
+- Say when a ruling can't be given.
 
 === KEY CONCEPT ===
-HEADING: The advance ruling: the Act's own provision
+HEADING: Five steps
 BODY:
-Section 12 provides the advance ruling, and its words are the provision's teaching. Subsection (1): the Commissioner-General may issue a written ruling applying the customs law to a particular set of facts submitted by an interested party. Subsection (2) defines the interested party: a person, or authorised agent of a person, who has a demonstrable interest in the questions presented, and an importer or exporter. Subsection (3): the ruling may relate to the tariff classification, customs value, country of origin of the goods, or to any other activity to which the customs law applies. Subsection (4): an interested party may request the ruling from the Commissioner-General.
+Classify every product in the same way, even when you think that you know the answer:
 
-The provision's scope is the lesson's scope: classification is one of the ruling's subjects, and the ruling's written form is its force — a written statement of the law's application to stated facts, issued before the transaction. The learner's reading: the advance ruling is the classification workflow's institutional version — the same facts, the same method, decided in advance and in writing.
+1. **Know the goods.** What are they, what are they made of, and what are they used for?
+2. **Find possible headings.** Write down two or three, not only the first one that you see.
+3. **Read the notes.** Check the notes to each section and chapter.
+4. **Apply the rules in order.** Choose the heading and then the subheading.
+5. **Record the reason.** Write one line that explains the choice.
 
-Where the provision defers detail to the Regulations, the lesson writes "as prescribed" — the same discipline the deferral family taught.
+Most mistakes happen in **step 1**, not in step 4. The agent understands the rules but has the wrong picture of the product.
+
+Doctors have a similar problem. A clever doctor who listens for only ten seconds may give excellent medicine for the wrong illness.
+
+Step 5 takes one minute and helps for years. When the same goods come again, you can check whether anything has changed. When Customs asks a question, you have the answer ready. When you are away, a colleague can understand what you did.
 
 === KEY CONCEPT ===
-HEADING: The request's contents: what section 12(5)-(6) demands
+HEADING: Questions that reveal the product
 BODY:
-Section 12(5) states the request's base contents: the request shall be in writing and include a statement of all relevant facts; the names and addresses of interested parties; the name of the port where the goods are expected to arrive or depart; and a description of the transaction in sufficient detail to allow the application of the customs laws.
+You can't classify a name. "Zenlo 500" tells you nothing. Ask questions until you could describe the product to someone on the telephone:
 
-Subsection (6) adds the classification request's extra requirements: in addition to subsection (5)'s contents, the request shall include a complete description of the merchandise — the packing weight, the chemical analysis, the description of the goods, the production and expiration date, the name and brand of the goods, the physical description, the function of the goods, the composition of the goods, and the characteristics of components.
+- **What is it?** Use an ordinary word, not only a brand.
+- **What is it made of?** Give percentages if there is a mixture.
+- **What does it do?** Name the main use.
+- **How does it work?** By hand, by electricity or with an engine?
+- **In what form does it come?** Powder, liquid, sheet, finished or in parts?
+- **How is it packed?** In bulk, or ready for sale in shops? What size?
+- **Who uses it?** A home, a factory or a hospital?
 
-The subsection (6) list is the classification-grade description from the earlier block, in the statute's own words — the statute demands for a ruling request exactly what the workflow demands for a classification. The learner's discipline: a ruling request assembled to subsection (6)'s list is a request the facts can be decided on; anything less is a request the ruling cannot lawfully answer.
+Different chapters care about different answers. For clothes, the **material** matters, and so does whether the cloth is **knitted or woven**. For shoes, the **sole** and the **upper** matter. For machines, the **function** matters. For food, ask how it has been **prepared**.
+
+Useful evidence includes a photograph, a technical data sheet, a label, a catalogue page or a sample. If the client says, "It's just a small machine," ask for a picture.
 
 === KEY CONCEPT ===
-HEADING: When a trader seeks a ruling
+HEADING: Writing a useful description
 BODY:
-The advance ruling's commercial logic is uncertainty priced in advance. The trader seeks the ruling when the goods are new or unusual — a composition the schedule's headings do not obviously cover; a product whose function crosses two headings' terms; a mixture whose essential character is arguable. In each case, the trader's choice is between declaring on a guess (and living with the assessment's consequences) or asking the law's question before the goods ship.
+A description on a declaration should let an officer reach the same code **without telephoning you**.
 
-The ruling's subjects — section 12(3) — cover the trader's three technical questions: tariff classification, customs value, country of origin. The classification ruling is this module's subject; the valuation and origin rulings are Modules 8 and 9's, where their provisions are taught.
+| Poor | Better |
+|---|---|
+| Shoes | Men's shoes, leather uppers, rubber soles, not covering the ankle |
+| Cloth | Woven fabric, 100% cotton, printed, 120 cm wide |
+| Rice | Wholly milled white rice, in 25 kg sacks |
+| Machine | Electric concrete mixer, 1.5 kW, new |
+| Assorted goods | A separate line for each product |
 
-The learner's advice formula: where the goods' classification is genuinely uncertain and the transaction is prospective, the ruling is the lawful route to certainty — requested in writing, under subsection (5)'s and (6)'s contents, with the facts complete. The alternative — declaring and objecting later — is lesson 7.4's dispute machinery, at the cost of a dispute.
+Notice what the better ones have in common. They mention the features that the **tariff** uses to separate one code from another.
+
+Extra words can also hide the truth. "Best quality modern imported item" is long and says nothing.
+
+Don't choose words to fit a code that you prefer. If the shoes have plastic uppers, write plastic. A misleading description is a false statement, even when each single word could be defended.
+
+"Assorted goods" or "general merchandise" should always make you stop. It usually means that nobody has looked properly.
 
 === KEY CONCEPT ===
-HEADING: The ruling's force: binding on the stated facts
+HEADING: The advance ruling
 BODY:
-Section 151's definition gives the ruling its name and nature: a "customs advance ruling" is a binding written statement issued by customs that interprets and applies customs laws and regulations to a specific set of facts upon application by a trade about a prospective transaction.
+Some products are difficult even for experts. Suppose a client plans to import a new type of solar lamp that also charges phones and plays the radio. Is it a lamp, a charger or a radio? The answer may change the duty for every shipment.
 
-Three limits are inside the definition, and they are the ruling's proper use. Binding: the ruling holds — the trader may rely on it. Specific set of facts: the ruling's force is exactly as wide as the facts stated in the request; a new composition, a different process, a changed product is a new question. Prospective transaction: the ruling speaks to what will be imported, not to disputes about what was.
+Section 12 of Act 891 allows a person to ask the Commissioner-General for a **customs advance ruling**. This is a **written decision** that applies customs law to a set of facts. It can deal with classification, customs value, origin and other customs matters.
 
-The learner's practice: a client relying on a ruling is advised to check the facts match — the ruling's facts are the ruling's boundary — and to keep the ruling in the consignment's file, because the officer's check reads it against the goods. A ruling applied beyond its facts is not a ruling; it is a misstatement with a stamp.
+An importer or exporter may ask, and so may another person with a real interest in the question, or an authorised agent.
+
+A ruling is useful because it is **binding**. Customs must follow it for goods cleared after it takes effect, until the Commissioner-General overturns it. The person who asked is bound by it too. You can't ask for a ruling and then ignore it because you don't like the answer.
+
+An unhappy applicant may ask for a **review**, or go to court, within thirty days.
+
+=== KEY CONCEPT ===
+HEADING: Asking for a ruling
+BODY:
+The request must be in **writing**. Under section 12, it includes:
+
+- all the relevant facts;
+- the names and addresses of the people involved;
+- the port where the goods are expected;
+- enough detail about the transaction.
+
+For classification, you must also describe the goods fully: their name and brand, their function, their physical appearance and what they are made of. If there is more than one material, give the share of each by weight, volume and value.
+
+Customs **can't** give a ruling when the question:
+
+- is about a shipment that is being cleared **now** or has already been cleared;
+- is only **imaginary**, with no real plan behind it;
+- is already before a **court**.
+
+The first point is the one that people miss. A ruling is for the **future**. When the container is already at the port and you disagree with the officer, the correct route is an objection, which lesson 7.4 explains.
+
+A ruling is only as good as the facts that you gave. If the product changes later, ask again.
 
 === WORKED EXAMPLE ===
-HEADING: A ruling request for a new product composition
+HEADING: "Please send me the code for shoes"
 BODY:
-Step 1. The uncertainty. A Ghanaian manufacturer develops a new snack bar: a baked cereal base with a yoghurt coating and dried fruit inclusions. The schedule's headings could be read toward cereals, toward yoghurt products, or toward confectionery — the composition is genuinely novel for classification.
+**The situation.** A client, Madam Dzifa, sends her agent, Kobby, a message: "What is the code for shoes? Urgent." Kobby could answer in ten seconds and probably be wrong.
 
-Step 2. The decision to ask. The trader's transaction is prospective — the product will be exported to a partner and imported back for packaging — and the classification's uncertainty is real. The agent advises the advance ruling: the lawful route to certainty before the goods move.
+**Step 1: Ask about the goods.** What are the uppers made of? What are the soles made of? Do they cover the ankle? Are they for a special sport?
 
-Step 3. The request assembled. To section 12(5)'s contents: the written request, the statement of all relevant facts, the parties' names and addresses, the port of arrival, the transaction's description. To subsection (6)'s list: the complete merchandise description — packing weight, the chemical analysis of the bar, the physical description, the function, the composition (cereal base, yoghurt coating, fruit inclusions with percentages), the components' characteristics, the production and expiration dates, the name and brand.
+**Step 2: Receive the facts.** She sends photographs. There are two types. Type 1 has leather uppers and rubber soles. Type 2 has cloth uppers and rubber soles.
 
-Step 4. The ruling applied. The Commissioner-General issues the written ruling applying the customs law to the stated facts. The trader classifies the product under the ruling for the prospective transactions, and the ruling's paper travels in the consignment's file.
+**Step 3: Find possible headings.** In Chapter 64, the headings are divided mainly by the material of the **upper** and the **sole**. Leather uppers lead to **64.03**. Textile uppers lead to **64.04**.
 
-Step 5. The boundary kept. When the trader later changes the composition — a new coating — the agent advises a new request: the ruling's facts are the old composition, and the new facts are a new question.
+**Step 4: Read the notes and choose the subheadings.** Kobby checks how the notes decide which material counts when an upper has more than one.
 
-What does this example demonstrate? The ruling request is the classification-grade description, assembled to the statute's own list — and the ruling's force is exactly its facts.
+**Step 5: Record and reply.** He sends her two codes, two descriptions and the reason for each.
 
-Key lesson: the ruling is certainty for stated facts; the facts change, the certainty lapses — and the file carries both.
+**What this shows.** There is no "code for shoes". There is a code for **these** shoes. Four questions turned an impossible request into two clear answers.
 
 === WORKED EXAMPLE ===
-HEADING: A binding ruling abroad, and its limits
+HEADING: Asking before buying
 BODY:
-Step 1. The scene. At a European administration, an importer requests a binding tariff information decision for a composite machine — a packaging machine with an integrated printer. The application carries the machine's technical documentation: function, composition, the components' characteristics.
+**The situation.** A company in Tema wants to import 40,000 solar lamps a year. Each lamp has a radio and a phone charger. Two agents have suggested two different headings, with different rates of duty.
 
-Step 2. The ruling issued. The administration issues its written decision: the machine's classification, with the reasoning under the GRI — the function's dominance, the heading's terms, the notes' application.
+**Step 1: See what is at stake.** A mistake would be repeated in every shipment. The company can't set a selling price without knowing the duty.
 
-Step 3. The limits in operation. A second importer later relies on the first's decision for a machine with a different printer type — and the administration distinguishes the cases: the facts differ, the decision's facts do not cover the new machine. The second importer requests its own decision.
+**Step 2: Check the timing.** Nothing has been shipped. The plan is real, because the company has a written offer from the supplier. A ruling is possible.
 
-Step 4. The transfer. The pattern is section 12's: the ruling binds on its facts; the new facts are the new request. The learner who understands the specificity limit reads any ruling correctly — as an answer to stated facts, not as a general licence.
+**Step 3: Prepare the facts.** The agent, Sefakor, collects a sample, a data sheet, pictures and the share of each component by weight, volume and value.
 
-What does this example demonstrate? The ruling's force is real and bounded: binding on the facts, prospective in application — and the boundary is enforced by the administrations that issue them.
+**Step 4: Be fair.** She presents both possible headings and the reasons for each. She doesn't hide the one with the higher duty.
 
-Key lesson: a ruling is an answer, not a doctrine — and the facts are what the answer belongs to.
+**Step 5: Use the answer.** The ruling arrives. The company uses it in every declaration and keeps a copy in each file.
+
+**Step 6: Watch for change.** A year later, the supplier adds a small fan. Sefakor asks whether the ruling still fits.
+
+**What this shows.** A good question asked early is cheaper than an argument repeated forty times.
 
 === IMPORTANT NOTE ===
-HEADING: The ruling binds the facts — new facts, new ruling
+HEADING: A colleague's opinion isn't a ruling
 BODY:
-Section 151's definition and section 12's words both fix the ruling's boundary to its facts: a binding written statement interpreting and applying the customs law to a specific set of facts. The learner's advice discipline is the boundary's enforcement: before a client relies on a ruling, the client's goods are checked against the ruling's stated facts — the composition, the function, the process. A match means the ruling applies; a difference means a new request. The failure mode is the extended reliance: a ruling for the 2024 composition applied to the 2026 reformulation, discovered at an audit or a border query. The ruling's paper in the file is not the protection; the facts' match is — and the file that notes both is the file the audit trusts.
+You can and should ask experienced people for advice. But a telephone call to an officer you know, or an answer in a WhatsApp group, doesn't bind Customs.
 
-=== IMPORTANT NOTE ===
-HEADING: Rulings are prospective; objections are retrospective
-BODY:
-The advance ruling and the objection are different instruments for different moments, and the learner's advice picks by the moment. Section 12's ruling speaks to a prospective transaction — the facts are submitted before the goods move, and the certainty is bought before the border. Section 13's objection speaks to a decision already made — the assessment the trader disagrees with, already taken. The confusion's cost is real: a trader with an uncertain classification for a future shipment who waits to object at the border has bought a dispute instead of a ruling; a trader who requests a ruling for goods already assessed has asked the wrong instrument. The lesson's formula: prospective facts, ruling (s.12); existing decision, objection (s.13) — and Module 14's dispute machinery extends the ladder beyond both.
+If a client's business depends on the code, get the decision in writing.
+
+If you do rely on advice, write down who gave it, when, and what facts you described. Often you will discover that you forgot to mention something important.
 
 === MCQ 1 ===
 QUESTION:
-A trader requests an advance ruling for a classification but submits only the product's trade name and a brochure photograph. Which option best states the position under section 12(6)?
+Which description is the most useful for classification?
 
 POINTS: 1
 OPTIONS:
-1. The request is complete: the trade name identifies the product in the market.
-2. The request is incomplete: section 12(6)(a) requires a complete description of the merchandise — the packing weight, the chemical analysis, the description, the production and expiration date, the name and brand, the physical description, the function, the composition, and the characteristics of components — and a trade name with a photograph carries almost none of it.
-3. The request is complete because photographs are better than descriptions.
-4. The request is incomplete only if the goods are restricted.
-CORRECT: 2
+1. High-quality clothes from a famous factory
+2. Assorted ladies' fashion, various colours
+3. New stock for our main shop in Accra
+4. Women's T-shirts, knitted, 100% cotton
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 12(6)(a) of Act 891 states the classification request's description requirements in its own words: a complete description of the merchandise including the packing weight, the chemical analysis, the description of the goods, the production and expiration date, the name and brand of the goods, the physical description, the function of the goods, the composition of the goods, and the characteristics of components. The list is the classification-grade description — the statute demanding for a ruling request exactly what the workflow's step one produces.
+The correct answer is Answer 4. It gives the type of garment, how the cloth is made and the material. These are the facts that the tariff uses.
 
-Answer 1 substitutes market identification for the merchandise description; the trade name tells the ruling nothing about composition or function. Answer 3 prefers a photograph over the statutory elements — the photograph may show form, but the chemical analysis and composition are stated requirements. Answer 4 invents a restricted-goods condition; subsection (6) applies to classification requests as such.
-
-The takeaway: the ruling request is measured against subsection (6)'s own list — the statute's template for a description the facts can be decided on.
+Answers 1, 2 and 3 sound positive but don't say what the goods are or what they are made of.
 
 === MCQ 2 ===
 QUESTION:
-A client relies on a ruling obtained for a snack bar composition, then reformulates the product with a new coating. The agent advises continued reliance on the ruling. Which option best evaluates the advice?
+When can a customs advance ruling be requested?
 
 POINTS: 1
 OPTIONS:
-1. The advice is correct: the ruling binds the product's classification permanently.
-2. The advice is wrong: the ruling binds on the specific set of facts stated in the request — section 151's definition and section 12's words — and a reformulated product presents new facts, which require a new request.
-3. The advice is wrong because rulings last only six months.
-4. The advice is correct if the coating's percentage is small.
+1. After the goods have been cleared and sold.
+2. Before a real import that is being planned.
+3. When the question is already before a court.
+4. When the question is only an imaginary one.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines the customs advance ruling as a binding written statement interpreting and applying the customs laws to a specific set of facts upon application by a trade about a prospective transaction — and section 12(1) states the same boundary in the provision's own words: a written ruling applying the customs law to a particular set of facts submitted by an interested party. The reformulation's new coating is a new fact set; the ruling's force does not extend to facts it was not issued on.
+The correct answer is Answer 2. A ruling is given in advance, for a real plan.
 
-Answer 1 converts a facts-bound ruling into a permanent licence — the boundary is the definition's own words. Answer 3 invents a six-month validity that no provision states; the ruling's life is its facts'. Answer 4 adds a materiality test for the reliance that the boundary does not carry — the new facts are a new question, whatever the percentage.
-
-The takeaway: the ruling's facts are the ruling's boundary — the client's check before reliance is the goods against the stated facts, and the new facts are the new request.
+Answers 1, 3 and 4 are cases in which section 12 says that a ruling can't be issued.
 
 === MCQ 3 ===
 QUESTION:
-A trader's goods have already been assessed at a classification the trader disagrees with. The trader asks for "an advance ruling to fix the assessment". Which option best states the correct instrument and route?
+At which step do most classification mistakes begin, according to this lesson?
 
 POINTS: 1
 OPTIONS:
-1. The advance ruling is the correct instrument: it can overturn an existing assessment.
-2. The objection under section 13 is the correct instrument: the advance ruling addresses prospective transactions — section 151's definition — while the disputed assessment is an existing decision, whose remedy is the objection machinery the Act provides.
-3. No remedy exists once an assessment has been made.
-4. The correct instrument is the bonded warehouse procedure.
-CORRECT: 2
+1. When the agent doesn't really know the goods.
+2. When the agent writes down the reason for the code.
+3. When the client pays the import duty.
+4. When the terminal delivers the container.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's prospective-versus-retrospective distinction carries the answer. Section 151 defines the advance ruling as a statement applying the customs laws to a specific set of facts about a prospective transaction — and section 12(3) states its subjects (classification, value, origin) for facts submitted in advance. An existing assessment is a decision already taken: its remedy is the objection machinery of section 13 — the dispute route Module 14 extends — not the prospective ruling.
+The correct answer is Answer 1. If the picture of the product is wrong, even perfect use of the rules gives the wrong code.
 
-Answer 1 gives the ruling a retrospective force its definition refuses. Answer 3 is false: section 13's objection exists for exactly this disagreement. Answer 4 confuses a warehousing procedure with a dispute instrument — the goods' storage does not address the classification's legality.
+Answer 2 helps to find mistakes and doesn't cause them. Answers 3 and 4 happen after classification.
 
-The takeaway: prospective facts get rulings (s.12); existing decisions get objections (s.13) — and the moment of the question picks the instrument.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Section 12, on advance rulings. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Act, 2015 (Act 891): abridged version. Read "Customs advance ruling". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- World Customs Organization: HS Nomenclature, 2022 edition. https://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools/hs-nomenclature-2022-edition.aspx
 
-=== FACTS & SOURCES ===
-- Customs advance ruling defined — ACT, s.151, quoted.
-- The advance-ruling provision (the ruling's subjects, the interested party, the request's contents, the classification description's list) — ACT, s.12(1)-(6), quoted.
-- The Harmonised System definition incorporating the GRI — ACT, s.151.
-- GRI 1's heading-and-notes test — WEB-verified 2026-11-17 (WCO published text), cited in lesson 7.2.
-- Objection — ACT, s.13 (cited as the retrospective route; Module 14 extends the ladder).
-- The workflow's steps — the module's method per the TIMETABLE's classification topics.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Advance ruling: section 12 of Act 891. Contents of a request: section 12(5) and (6). Binding effect: section 12(8) and (9). Cases with no ruling: section 12(10). Review within thirty days: section 12(12).
+- Regulation 181 of L.I. 2248 lets the Commissioner-General issue guidelines on advance rulings. None were found.
+- Footwear headings 64.03 and 64.04: Ghana's tariff book, dated 1 March 2024.
+- The five steps are a teaching method, not a list in the law.
+- The product name "Zenlo 500", all people, companies and consignments are fictional.
