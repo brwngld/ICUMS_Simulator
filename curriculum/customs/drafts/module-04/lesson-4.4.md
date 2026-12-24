@@ -1,162 +1,195 @@
-=== KEY CONCEPT ===
-HEADING: The suspense idea: duty deferred, control retained
-BODY:
-The deferral family's procedures postpone the duty question for goods that will leave. The suspense machinery postpones it for goods that stay — secured in a controlled place until the duty or the export settles them. Section 5(1)(d) names the place where it happens: the storage and processing of imported goods under bond, inside a customs-controlled area.
+# Lesson 4.4: Suspense procedures and movement under customs control
 
-"Suspense" is the idea the Act builds: the duty question hangs — suspended — while the goods sit secured, and it is resolved later by whatever the goods' destiny turns out to be. Entry into home use: duty paid. Re-exportation: duty never paid, because the goods left. The suspense is the wait between entry and resolution, and the machinery of sections 79 to 88 is how the wait is controlled.
+=== SUMMARY ===
+Sometimes the duty on goods can wait. This lesson explains how bonded warehousing holds duty in suspense, who is responsible for the goods, how long they can stay and how they may be moved while they are still under customs control.
 
-The learner's picture: a warehouse as a waiting room with a lock. The goods are in Ghana but not in its commerce; the revenue is not collected but not forgotten — it is secured; and every movement of the goods while they wait is a provision's business.
-
-=== KEY CONCEPT ===
-HEADING: The licence and the appointment
-BODY:
-Two provisions create the place. Section 47(1) — taught in lesson 1.3 as the licence contrast — provides the conditions: a building or place may be used as a private bonded warehouse only if it is duly licensed by the Commissioner-General, the keeper deposits the required bond, and the keeper pays the prescribed fees. Section 79 then provides the regime: the private bonded warehouse, defined in section 151 as a building or place appointed by the Commissioner-General and licensed to be a place where goods to be warehoused are secured.
-
-The two words carry two acts: appointed (the Commissioner-General selects the place) and licensed (the keeper is authorised to operate it). The keeper is defined too: the person licensed to operate a private bonded warehouse — the accountable professional of the whole regime.
-
-The licence is in an approved form (section 47(2)), and section 47(3) lets the Commissioner-General revoke it at any time — with the revocation's consequences for the goods following the section's own terms. The learner's reading: the bonded warehouse exists because two officials' acts — the appointment of the place and the licence of the keeper — brought it into the regime, and both acts can be revisited.
+=== OBJECTIVES ===
+- Explain what it means for duty to be suspended.
+- List the conditions for running a private bonded warehouse.
+- State how long different goods may stay in a bonded warehouse.
+- Describe how goods may be moved, repacked or sold while under bond.
+- Say what can happen when goods go missing.
 
 === KEY CONCEPT ===
-HEADING: The keeper's records
+HEADING: What "suspense" means
 BODY:
-Section 80 requires records to be kept in the bonded warehouse, and the requirement is the regime's spine. The goods under suspense are the revenue's security: every entry into the warehouse, every removal, every delivery must be on the keeper's records, because the records are how customs knows what is under suspense at any moment.
+When duty is **suspended**, it isn't due yet, but it hasn't disappeared. It is on hold until the goods reach the end of the procedure. Then one of two things usually happens:
 
-The lesson's record discipline from Module 2 applies with full force: the keeper's records are records within section 151's definition — information kept in the ordinary course of business pertaining to customs activity — and they are the regime's proof. An entry of goods not on the records is goods the security does not cover; a removal not recorded is goods that left the suspense without its machinery.
+- the goods enter Ghana's market, and the duty is paid; or
+- the goods leave the country, and the duty is not collected.
 
-The audit provisions connect here: section 7's post-clearance audit and the verification powers read the keeper's records, because the records are the regime's account of itself. A keeper whose records are complete can answer any question about the warehouse; a keeper whose records are incomplete is running a security the revenue cannot verify — which is why the record duty is not clerical but structural.
+A hotel bill is a good comparison. You enjoy the room now and settle the account when you leave. The hotel lets you do this because it has your details and perhaps a deposit.
+
+Customs works in a similar way. It lets the duty wait because it has **control** of the goods and **security** for the money. Control comes from locks, records and inspections. Security comes from a bond or guarantee.
+
+Several procedures suspend duty or work in this way: bonded warehousing, temporary admission, inward processing and transit. This lesson looks mainly at **bonded warehousing**. Module 10 studies it in more depth, and module 11 covers transit.
 
 === KEY CONCEPT ===
-HEADING: Movements: removals, entries, deliveries
+HEADING: The private bonded warehouse
 BODY:
-Goods under suspense still move, and the Act choreographs the movements.
+A **private bonded warehouse** is a building or place licensed by the Commissioner-General where imported goods can be stored before duty is paid.
 
-Section 85 governs removal from a transit shed or from one warehouse to another — goods changing controlled places under control, so the suspense travels with the goods. Section 88 provides the entry of warehoused goods — the moment the suspense ends by the goods entering home use, with duty paid. Section 86 provides delivery in special circumstances — the Act's own valve for cases the ordinary rules do not fit. Section 87 governs the stowing of goods — the physical arrangement inside the warehouse.
+Why would an importer use one? Suppose a trader imports 5,000 cartons of tinned fish but sells only 500 a month. Without a warehouse, she must find the duty for all 5,000 at the start. With one, she can pay as she takes goods out, and keep more money for her business.
 
-The choreography's principle: every movement of goods under suspense happens under a provision, because the movement is the security in motion. Goods moved lawfully carry their suspense with them; goods moved unlawfully leave the regime — and the next block's failure provisions are what meet them.
+Under section 47 of Act 891, nobody may use a place as a private bonded warehouse unless:
 
-The learner's operational picture: the warehouse's daily life is entries (s.79's secured goods arriving), removals (s.85's controlled transfers), stowings (s.87), entries into home use (s.88), and special deliveries (s.86) — each named, each recorded under section 80, each a provision's business.
+- it has been **licensed**;
+- the warehouse keeper has given the required **bond**;
+- the fees have been **paid**.
+
+The regulations add that each warehouse has a number. The words "Customs Bonded Warehouse" and the number must be displayed on it.
+
+Not everything can be stored there. The Minister may declare which kinds of goods can be warehoused without payment of duty. So check that your client's goods are allowed before you plan around a warehouse.
 
 === KEY CONCEPT ===
-HEADING: The failure modes the Act names
+HEADING: How long can goods stay?
 BODY:
-The suspense regime's vulnerabilities get their own provisions, and their sequence reads like a security manual.
+A bonded warehouse isn't a place to forget goods. Section 88 of Act 891 sets time limits, counted from the day on which the goods were warehoused:
 
-Section 81: goods not duly removed — goods that should have left the regime and did not. Section 82: unlawful access — persons in the warehouse who should not be there, next to the secured revenue. Section 83: unauthorised removal of goods — goods leaving the regime outside its machinery. Section 84: destruction and stealing of goods — the security's worst failures, with the Act's response.
+| Type of goods | Time limit |
+|---|---|
+| Perishable goods | 3 months |
+| General goods | 12 months |
+| Raw materials | 2 years |
 
-Each provision exists because the suspense is only as strong as its controls: the bond secures the duty (section 47(1)(b)), the records account for the goods (section 80), and the failure provisions name what happens when the controls are breached. The learner reads them as the regime's risk register, written into the Act: the things that can go wrong with secured goods, and the provisions that answer.
+Within that time, the goods must be entered and delivered for use in Ghana, for export, or as stores for a ship or aircraft. The Commissioner-General may approve a longer period.
 
-Module 10 develops the regime fully — the bonds, the acquittals, the reconciliation. What this lesson requires is the machinery tour: the sections exist, they name the failures, and the failures engage them.
+If goods aren't dealt with in time, an officer can move them to a State warehouse, where they may be sold.
+
+Don't confuse this with the **fourteen-day** rule. Once goods have been entered for another procedure or for export, or sold at auction, they must be moved. If they remain in the bonded warehouse for more than fourteen days, they are liable to forfeiture unless the delay is explained.
+
+So there are two clocks. One runs while the goods are stored. The other starts when you have done the paperwork to take them out.
 
 === KEY CONCEPT ===
-HEADING: The security machinery behind the suspense
+HEADING: What you may do while goods are under bond
 BODY:
-The bond that section 47(1)(b) requires is not an informal promise — it plugs into the Act's security machinery of sections 108 to 111: the forms of security (s.108), the surety (s.109), the release and cancellation of the guarantee (s.110), and the validity of the bond (s.111). Module 10 teaches the machinery in full; this lesson places it.
+Goods in a bonded warehouse belong to the importer, but the importer can't do whatever he likes with them. Permission comes first:
 
-The bond's job in the suspense regime: the duty that is deferred while the goods sit secured is guaranteed by the security — so if the goods leave the regime without their duty being settled, the guarantee answers. That is what makes the suspense safe for the revenue: the deferred question is not merely postponed; it is collateralised.
+- **Changing or repacking.** Goods must be kept in the packages in which they were imported. An importer who wants to repack them must give notice and get permission. An officer arranges supervision.
+- **Selling.** The owner may transfer the goods to someone else while they are still in the warehouse. Both people must complete and sign a transfer form.
+- **Moving.** Goods may go from one warehouse to another under the regulations and any conditions that Customs sets. The new warehouse must be able to receive them on arrival, before 7.30 p.m. from Monday to Friday, unless an officer directs otherwise.
+- **Taking goods out for a time.** The Commissioner-General may allow this without payment of duty, with a bond and conditions.
 
-The learner's reading of the chain: the licence (s.47), the bond (s.47(1)(b) via ss.108–111), the records (s.80), the movement provisions (ss.85–88), and the failure provisions (ss.81–84) — five pieces, one regime. The suspense is safe because each piece covers the next's gap, and Module 10 assembles them into the working whole.
+When goods under bond travel by road, a licensed **bonded carrier** does the work. Lesson 3.2 introduced this licence.
+
+Notice the pattern. Each action leaves a record. If somebody asks where the goods are, there should always be a document that answers.
+
+=== KEY CONCEPT ===
+HEADING: The warehouse keeper's duties
+BODY:
+The **warehouse keeper** runs the warehouse and answers to Customs for what is inside. The main duties are:
+
+- give the proper officer a receipt when goods arrive;
+- keep books and records at the warehouse, in the approved form;
+- show the records and the goods whenever a proper officer asks;
+- store the goods so that every package can be reached;
+- provide office space and other facilities that the officer needs.
+
+The penalties are heavy. If the person in charge can't produce goods that should be there, the penalty is **three hundred per cent of the duty**, and the duty itself must be paid as well.
+
+Here is what that means. If the missing goods carry duty of GHS 10,000, the penalty is GHS 30,000. With the duty, the total is GHS 40,000.
+
+Opening a bonded warehouse without authority also brings a penalty. Stealing or destroying goods in it is a crime, with a fine and up to ten years in prison.
+
+A good keeper therefore counts the stock regularly and doesn't wait for an officer to find a difference.
 
 === WORKED EXAMPLE ===
-HEADING: Goods warehoused pending a buyer, then entered and removed
+HEADING: Paying as you sell
 BODY:
-Step 1. The suspense begins. An importer's goods arrive without a buyer lined up. Rather than pay home-use duty on goods that may sit for months, the importer places them in a private bonded warehouse: the place is appointed and licensed (section 79, section 47), the keeper's bond secures the deferred duty, and the goods enter the suspense — secured, records opened under section 80, duty question hanging.
+**The situation.** Hajia Memuna imports 1,200 cartons of cooking oil. The duty and taxes come to GHS 60 a carton. She expects to sell 300 cartons a month. The goods are warehoused on 1 February.
 
-Step 2. The wait. The goods sit in the warehouse for four months. The keeper's records account for them throughout: their entry, their stowing (section 87), their position in the secured place. Nothing is owed yet; everything is secured.
+**Step 1: See the cost without a warehouse.** 1,200 × 60 = **GHS 72,000**, all due before the first carton is sold.
 
-Step 3. The buyer arrives. A buyer purchases the goods for the Ghanaian market. The exit from suspense is the entry of warehoused goods under section 88 — the goods enter home use, the duty is paid, and the suspense resolves the way the importer's new intention requires.
+**Step 2: Plan with a bonded warehouse.** She takes out 300 cartons each month and pays for those only: 300 × 60 = **GHS 18,000** a month.
 
-Step 4. The removal alternative. Had the buyer been abroad, the exit would have been section 85's removal — the goods moving under control to the port for re-exportation — with the suspense travelling with them until the departure closed it.
+**Step 3: Check the time limit.** Her agent treats the oil as general goods, with a limit of 12 months. At 300 a month, the stock will be finished in 4 months.
 
-Step 5. The keeper's closure. The keeper's records close the goods' entry: entered, duty paid, delivered. The warehouse's account reconciles, and the security's exposure for those goods ends.
+**Step 4: Compare the other costs.** The warehouse charges GHS 1,500 a month. Over 4 months, that is GHS 6,000. She must decide whether delaying the duty is worth that amount.
 
-What does this example demonstrate? The suspense regime is a duty-parking service with its own choreography — secure, record, wait, and exit by entry or removal.
+**Step 5: Remember each declaration.** Every month, the 300 cartons are declared for home use before they leave.
 
-Key lesson: the goods' destiny picks the exit — home use pays, re-exportation moves — and the keeper's records prove the whole story.
+**What this shows.** The warehouse didn't reduce her duty. She still pays GHS 72,000 in the end. It changed **when** she pays. For a small business, that can decide whether it can afford the shipment at all.
 
 === WORKED EXAMPLE ===
-HEADING: A bond's failure at a foreign warehouse
+HEADING: Forty cartons missing
 BODY:
-Step 1. The scene. At a foreign port's bonded warehouse, goods under suspense disappear: the keeper's records show them present, the physical count finds them gone. The regime's worst failure — the section 84 analogue: destruction and stealing of goods.
+**The situation.** An officer visits a bonded warehouse and asks to see a consignment of electric irons. The records show 500 cartons. Only 460 are there. The duty is GHS 150 a carton.
 
-Step 2. The security's answer. The warehouse's keeper had deposited the bond that the licensing required. Because the goods under suspense were collateralised, the revenue's claim runs to the security: the duty that the goods' disappearance puts at risk is answered by the bond, and the surety behind it (the machinery of sections 108 to 111 in Ghana's Act) is the claim's counterparty.
+**Step 1: Check the paper before anything else.** Mr Owusu, the keeper, looks for a declaration, a transfer form or a permission to move goods. He finds nothing for the 40 cartons.
 
-Step 3. The keeper's exposure. The keeper's records had shown the goods present — so the failure is the keeper's: the security regime exists because the keeper's accountability is the regime's own. The licence that allowed the keeper to operate is also the licence the authority can revisit.
+**Step 2: Ask the staff.** A new worker says that the owner's driver collected them on Saturday and "promised to bring the papers on Monday".
 
-Step 4. The transfer. Ghana's Act names the same failures — goods not duly removed (s.81), unlawful access (s.82), unauthorised removal (s.83), destruction and stealing (s.84) — and the same machinery answers: the bond, the surety, the guarantee's validity.
+**Step 3: Work out the cost.** Duty: 40 × 150 = **GHS 6,000**. Penalty: 300% of 6,000 = **GHS 18,000**. Total: **GHS 24,000**.
 
-What does this example demonstrate? The suspense is safe because it is collateralised: the failure of the physical control is answered by the security, and the keeper's accountability is the regime's design.
+**Step 4: Be honest.** Mr Owusu tells the officer what he has learned and gives a written statement. Changing the records now would be a second and worse offence.
 
-Key lesson: the bond is not paperwork — it is the reason the revenue can afford to wait.
+**Step 5: Close the gap.** He makes a new rule. No goods leave without a passed declaration, and two people check it at the door. He also counts the stock each Friday.
+
+**What this shows.** Nobody broke a lock. The goods left because one worker trusted a promise. In a bonded warehouse, the document must come before the truck.
 
 === IMPORTANT NOTE ===
-HEADING: Suspense stays; transit moves
+HEADING: These limits come from Act 891
 BODY:
-The learner's easiest confusion is between the suspense regime and transit, because both defer duty and both hold goods under control. The discriminator is the movement: warehousing keeps goods in a secured place — the suspense sits still, and the goods' exit is an entry into home use under section 88 or a re-exportation under section 89. Transit moves goods between places — the suspense travels with them under section 95's bond or bonded carrier, and the procedure closes at the exit with acquittal. The provisions signal the difference themselves: the warehousing machinery (ss.79–88) is about records, stowing and entries inside a place, while the transit machinery (s.95) is about bonds, carriers and routes between places. The learner who asks "do the goods stay or move?" has asked the question that picks the regime — and the answer decides which provisions the goods live under.
+The time limits in this lesson come from the Customs Act, 2015 (Act 891), as passed in 2015. Reports about the newer Customs Act, 2026 (Act 1179) say that it shortens some warehousing periods. We could not verify its text or see how it works in practice, so this lesson doesn't teach it.
 
-=== IMPORTANT NOTE ===
-HEADING: This is the tour; Module 10 is the regime
-BODY:
-This lesson walks the suspense machinery as Module 4's fourth stop — the idea, the licence, the records, the movements, the failures, the security. It deliberately stops short of the regime's full depth: the bonds' forms and acquittals, the reconciliation of reliefs and duty adjustments, the State warehouse's auction and allocation machinery — those are Module 10's lessons (10.1, 10.2, 10.4), and the brief's do-not-teach boundary keeps them there. The discipline is the anti-repetition rule working as designed: this lesson makes the machinery legible, and Module 10 makes it operational — a learner who needs to run a warehouse studies both, while a learner who needs only to recognise the regime has this one. Stopping at the tour is also a promise to the next wave: when Module 10's drafts arrive, they will build on these blocks without re-teaching them.
+Before you advise a client, ask Customs which limits apply on that day. Lesson 1.2 explains the position of the two Acts.
 
 === MCQ 1 ===
 QUESTION:
-A trader wants to store imported goods for several months without paying the home-use duty yet, and asks what kind of place makes that lawful. Which option best states the position under Act 891?
+Goods are stored in a bonded warehouse, and the duty is suspended. What does "suspended" mean here?
 
 POINTS: 1
 OPTIONS:
-1. Any secure private store can hold the goods under suspense, provided the trader pays rent.
-2. A private bonded warehouse — a building or place appointed by the Commissioner-General and licensed under section 47 and section 79, with the keeper's bond deposited — is the place the regime provides: goods to be warehoused are secured there, with the duty question suspended.
-3. The goods can be stored in a customs-controlled area indefinitely without any provision, because storage is a permitted activity.
-4. Suspense storage requires the goods to be re-exported within fourteen days.
+1. The duty was cancelled when the goods arrived.
+2. The duty is on hold until the procedure ends.
+3. The duty has been paid by the warehouse keeper.
+4. The duty is paid each day while goods are stored.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 47(1) of Act 891 provides the licensing conditions — due licence by the Commissioner-General, the keeper's deposited bond, the prescribed fees — and section 79 provides the private bonded warehouse, which section 151 defines as a building or place appointed by the Commissioner-General and licensed to be a place where goods to be warehoused are secured. The keeper — the person licensed to operate it — is the regime's accountable professional, and the suspense lives there: goods secured, duty deferred.
+The correct answer is Answer 2. Suspended duty is waiting. It becomes payable if the goods enter Ghana's market, and it isn't collected if they are properly exported.
 
-Answer 1 dissolves the regime into ordinary storage; the whole machinery (records, movements, failures, security) exists because the suspense needs a controlled place. Answer 3 half-knows the truth: section 5(1)(b) permits temporary storage in a customs-controlled area, but the bonded suspense of ss.79–88 is its own licensed machinery, not an indefinite permission. Answer 4 confuses the suspense with the fourteen-day rule of section 4(3), which governs entered goods in a controlled area — a different clock for a different state.
-
-The takeaway: the suspense lives in a defined place, created by defined acts — appointment, licence, bond — and the keeper's records make it verifiable.
+Answer 1 is wrong because the duty hasn't been cancelled. Answer 3 is wrong because the keeper gives a bond and doesn't pay the importer's duty. Answer 4 confuses duty with rent.
 
 === MCQ 2 ===
 QUESTION:
-Goods under suspense in a bonded warehouse are to be moved to another bonded warehouse in a different town. Which option best states what the Act requires?
+Under Act 891, how long may general goods normally stay in a bonded warehouse?
 
 POINTS: 1
 OPTIONS:
-1. The goods can simply be trucked to the new warehouse; the suspense does not care about movement.
-2. Section 85 governs the removal — goods moving from a transit shed or from one warehouse to another under control, so the suspense travels with the goods — and the keeper's records under section 80 must account for the movement at both ends.
-3. The goods must first enter home use and pay the duty, then be re-declared into the new warehouse.
-4. Section 85 forbids movement between warehouses entirely.
-CORRECT: 2
+1. Fourteen days
+2. Three months
+3. Two years
+4. Twelve months
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 85 of Act 891 governs the removal from a transit shed or from one warehouse to another — the provision that choreographs goods changing controlled places while staying under suspense. The movement is under control, so the duty question keeps hanging; the keeper's records under section 80 account for the goods at both ends, because the records are the regime's proof of what is secured where.
+The correct answer is Answer 4. Section 88 gives twelve months for general goods.
 
-Answer 1 dissolves the control that the suspense depends on — goods under suspense moved outside the machinery are the failure provisions' subject (s.83's unauthorised removal). Answer 3 forces a duty payment the regime exists to defer: the movement between secured places is precisely the case the suspension handles. Answer 4 is the opposite of the provision's text, which provides for the removal.
-
-The takeaway: the suspense travels with the goods when the movement travels with the provision — section 85 is the choreography, and the records are its proof.
+Answer 1 is the time for moving goods out after they have been entered for another procedure. Answer 2 is the limit for perishable goods. Answer 3 is the limit for raw materials.
 
 === MCQ 3 ===
 QUESTION:
-During a bonded warehouse's stock verification, goods recorded as present are found missing. Which option best states how the regime responds?
+A trader wants to repack goods that are in a bonded warehouse. What should he do first?
 
 POINTS: 1
 OPTIONS:
-1. The records are amended to remove the goods, and the matter ends.
-2. The regime's failure provisions engage: goods not duly removed (s.81) and the unauthorised removal and destruction/stealing provisions (ss.83-84) name the failures, and the security behind the suspense — the bond of s.47(1)(b), backed by ss.108-111 — answers the duty the missing goods put at risk.
-3. The missing goods are written off as a normal commercial loss for the keeper to absorb without any statutory consequence.
-4. The keeper's licence is automatically renewed to allow restocking.
-CORRECT: 2
+1. Give notice and get the officer's permission.
+2. Repack at night, when the warehouse is quiet.
+3. Ask the buyer to repack them inside the store.
+4. Move the goods to his shop and repack them there.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's failure provisions are the regime's answer to exactly this state: section 83's unauthorised removal and section 84's destruction and stealing of goods name the ways secured goods leave the regime unlawfully; section 81's goods not duly removed covers the goods that fail to leave when they should. The records under section 80 showed the goods present — so the disappearance is the regime's failure, and the security answers it: the bond deposited under section 47(1)(b) runs through the machinery of sections 108 to 111 (forms of security, surety, release and cancellation of the guarantee, validity of the bond), which is why the deferred duty is collateralised.
+The correct answer is Answer 1. The goods are still under customs control, so repacking needs notice, permission and supervision.
 
-Answer 1 amends the account to hide the failure — the false-statement direction, and the opposite of the records' purpose. Answer 3 treats a security failure as a commercial loss; the regime exists precisely because the revenue's exposure is not left to the keeper's absorptive capacity. Answer 4 invents a restocking renewal that no provision carries.
+Answer 2 would be an unauthorised act. Answer 3 is wrong because the buyer needs permission just as the owner does. Answer 4 would remove goods from the warehouse before they have been properly entered.
 
-The takeaway: the suspense is collateralised — the failure provisions name the breaches, and the bond answers the duty the breaches put at risk.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): abridged version. Read the part on private bonded warehouses. (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 47 and 79 to 88. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 44 to 53. (file: gh-act-li-2016-2248-publication-document.pdf)
+- Related lessons in the Logistics course: Module 8, Warehousing and Inventory Management.
 
-=== FACTS & SOURCES ===
-- Storage and processing of imported goods under bond — ACT, s.5(1)(d).
-- Private bonded warehouse licensing conditions (licence, bond, fees), approved form, revocation — ACT, s.47(1)-(3); private bonded warehouse and warehouse keeper defined — ACT, s.151.
-- The warehousing machinery — ACT, ss.79-88: s.79 private bonded warehouse; s.80 records; s.81 goods not duly removed; s.82 unlawful access; s.83 unauthorised removal; s.84 destruction and stealing; s.85 removal from transit shed or between warehouses; s.86 delivery in special circumstances; s.87 stowing; s.88 entry of warehoused goods.
-- Security machinery — ACT, ss.108-111 (forms of security, surety, release and cancellation of guarantee, validity of bond).
-- Records defined; post-clearance audit — ACT, s.151 and s.7.
-- Suspense versus transit distinction — ACT, s.95 (transit moves; ss.79-88 secure in place).
-- Regime depth (bonds, acquittal, reconciliation) reserved to Module 10 per the brief's do-not-teach boundary.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Licence, bond and fees: section 47 of Act 891. Goods that may be warehoused and packages: section 79. Records: section 80. Missing goods, penalty and the fourteen-day rule: section 81. Unauthorised opening: section 82. Destruction and stealing: section 84. Movement: section 85. Delivery without payment of duty: section 86. Stowing: section 87. Time limits: section 88.
+- Number and sign: L.I. 2248, regulation 45. Receipt: regulation 46. Receiving hours: regulation 47. Repacking: regulation 49. Transfer of ownership: regulation 50.
+- Shorter periods under Act 1179: news and committee reports only; not checked against the Act.
+- All people, companies, charges and consignments are fictional. The duty per carton is invented.
