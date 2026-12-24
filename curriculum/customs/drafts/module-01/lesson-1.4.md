@@ -57,6 +57,8 @@ The supporting documents include:
 
 Section 49 gives a time limit too. The declaration must be filed within **seven working days** from the final discharge of the goods. Final discharge means that all the goods meant for Ghana have been unloaded.
 
+If the declaration is sent, or the duty is paid, after the seven working days, the system adds an **interest charge**. It is charged once: (import duty + import VAT) ÷ 48.
+
 If a document is missing, the Commissioner-General may accept a provisional declaration with a deposit. This is a temporary solution, not a way to avoid producing the document.
 
 === KEY CONCEPT ===
@@ -185,6 +187,7 @@ Answer 1 is wrong because the master reports the ship and its cargo. Answers 3 a
 
 === FACTS & SOURCES (for the instructor, not shown to students) ===
 - Sections 16, 17, 21, 48 to 53 and 95 to 97, and the definitions of declaration, declarant, final discharge, time of import and time of export (section 151): Act 891 as passed in 2015.
+- Interest charge and its formula: current practice in the customs system (Bernard). It is not in Act 891 as passed in 2015.
 - Seven working days for the declaration and seven days for uncleared goods: also in the 2026 Customs Law slides (private). Act 923 of 2016 is reported to have amended section 49; its text was not available.
 - The day count starts on the day after final discharge. This is the usual way to count; the Act does not spell it out.
 - All people, companies and consignments are fictional.

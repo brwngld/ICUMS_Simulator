@@ -1,159 +1,204 @@
-=== KEY CONCEPT ===
-HEADING: Arrival: the obligations of the conveyance
-BODY:
-The cargo story at a border begins with the craft's own legal obligations, and section 16(1) states them. A conveyance arriving in the country shall come to a port, or to any other place allowed by the Commissioner-General in special circumstances, without touching at any other place in the country; on arriving at that port or place, it shall proceed quickly to the proper place of mooring or unloading as the nature of the port or place will admit, again without touching at any other place.
+# Lesson 3.3: Cargo arrival, manifesting, discharge and terminal handling
 
-Three obligations, each with a point. The destination is prescribed: a port, or a Commissioner-General-allowed place — the craft does not choose its entry point by convenience. The routing is direct: no touching at intermediate places, because every touch is an uncontrolled stop where goods can leave the craft unseen. The movement inward is prompt: the craft proceeds quickly to the mooring or unloading place, because a vessel loitering in the roads is a vessel whose cargo is outside the perimeter's full control.
+=== SUMMARY ===
+A ship can't simply arrive and start unloading. This lesson follows a ship from its arrival to the moment your container is stored in the terminal, and explains the reports, the manifest and the checks along the way.
 
-Section 151's definition of arrival — the point in time when a conveyance crosses the borders into the country — started the clock; section 16's obligations are the clock's first rules. Everything the cargo does next happens inside them.
-
-=== KEY CONCEPT ===
-HEADING: The report on arrival
-BODY:
-The craft does not just arrive — it declares what it has brought. Section 17 provides the report to be made on arrival of the conveyance: the master's statement of the craft and its cargo, the border's first written account of what has entered. Section 18 supplies the consequence side — the failure to make the report, or to account for packages reported, is itself dealt with by the Act.
-
-The report is the manifest chain's legal starting point. Everything downstream reconciles to it: the discharge list counts what was unloaded against what was reported; the declarations claim goods that the report brought in; the transport documents' counts must match the report's counts. The report is also the first document the officer reads when a question arises, because it is the craft's own statement — made by the person the Act holds responsible — of what the border is about to receive.
-
-Lesson 2.3 introduced the report as the master's paper; this lesson places it in the arrival sequence. The learner's discipline is unchanged: the report, the bills of lading and the packing lists are three views of the same goods, and they must agree.
+=== OBJECTIVES ===
+- Describe what a ship must do when it arrives in Ghana.
+- Say what the arrival report must show and when it is due.
+- Explain what a manifest is and why cargo can't be unloaded without it.
+- Follow a container from the ship to its place in the terminal.
+- Explain what happens when the cargo and the manifest don't agree.
 
 === KEY CONCEPT ===
-HEADING: Breaking bulk and unloading, under supervision
+HEADING: Arriving in Ghana
 BODY:
-The physical act of taking cargo off the craft is where the border first touches the goods, and the Act surrounds it with provisions. Section 20 governs the breaking of bulk — the opening of a craft's holds and the commencement of discharge. Section 21 provides for mooring and unloading: where the vessel ties up, and how the goods come ashore, under the supervision the provisions establish.
+Section 16 of Act 891 sets the rules for a ship, aircraft or other conveyance that arrives in the country. It must:
 
-Why the supervision matters: unloading is the moment the goods pass from the craft's custody into the port's custody — inside the customs-controlled area, where section 5(1)(a)'s permitted loading and unloading happens. A discharge that happens outside the supervision is not a procedural footnote; it is goods leaving one custody without entering the other, which is why section 41's forfeiture provision waits for goods unlawfully loaded or unloaded.
+1. come to a port, or to another place allowed by the Commissioner-General, without stopping anywhere else in the country first;
+2. go quickly to the proper place for mooring or unloading;
+3. stop at the point where officers board, if there is one.
 
-The learner's operational picture: the quay is a controlled interface. The bulk is broken lawfully, the cargo comes ashore lawfully, the counts reconcile, and the goods enter the temporary storage of section 5(1)(b) — undeclared goods included — until their declarations claim them.
+These rules have a clear purpose. If a ship could stop at a quiet beach on the way to Tema, goods could be taken off before anyone had counted them.
+
+After arriving at the proper place, the ship must stay there. It may move if an officer directs it to another place, or when it leaves for a voyage in line with the Act.
+
+The Commissioner-General may also say which part of the port a ship must use for mooring and unloading.
+
+What about emergencies? The Act allows a different place in special circumstances. A ship in danger from a storm isn't treated like one that hides in a creek. But the master should tell the authorities at once and be ready to explain.
 
 === KEY CONCEPT ===
-HEADING: The departure-side papers
+HEADING: The arrival report
 BODY:
-The cargo's paper duties do not end at the import side; the departing craft carries its own set, and the provisions mirror the arrival's.
+Within **twenty-four hours** after arriving from outside the country, the master or the ship's agent must report to Customs. The report covers the ship, its stores and its cargo. A ship that is empty must report too.
 
-Section 39 requires the master to deliver an account of cargo before departure: the outbound craft states what it is carrying out of the country, so the border can reconcile the goods leaving against the goods that were entered for export or in transit. Section 40 provides the transire — the document the master delivers on arrival for coastwise movements, the coastal trade's own paper.
+Section 17 says that some goods must be shown separately:
 
-The reconciliation discipline is the same as the arrival's, run in reverse: the account of cargo must match the export declarations and the transit documents for everything leaving on the craft. A container on the account with no export declaration behind it is an unexplained outbound movement; an export declaration for goods that never boarded is an entry with no movement. Both are discrepancies the papers themselves reveal — which is why the account exists.
+- goods in transit;
+- goods for an inland port;
+- goods that will be moved to another ship for re-export;
+- goods that will stay on board and leave again with the same ship.
 
-The learner's habit holds in both directions: report, bills, account — three views of the same goods, and they must agree.
+This separation helps Customs to know which goods should be cleared in Ghana and which are only passing through.
+
+If the ship will call at more than one port in Ghana, the master reports the whole cargo at the first port. Then, at each port, the master reports the part meant for that place.
+
+There are penalties for failing to report, for false details and for leaving things out. Goods that were not properly reported can be forfeited, unless there is an explanation that satisfies the Commissioner-General.
+
+The report is the ship's duty, not the importer's. Your client can't make it, but your client will feel the effect if it is late or wrong.
 
 === KEY CONCEPT ===
-HEADING: Unlawful loading and unloading: the forfeiture provision
+HEADING: The manifest
 BODY:
-The arrival sequence's provisions are not advisory, and section 41 is where their teeth are: goods unlawfully loaded or unloaded are liable to forfeiture. The provision's reach covers cargo worked outside the lawful sequence — unloaded before the report, loaded without the account, moved at a place that is not a port or an allowed place, discharged outside the supervision the Act establishes.
+A **manifest** is the list of all the cargo on a ship or aircraft. The carrier prepares it from the bills of lading or air waybills. For each consignment, it normally shows:
 
-The word to read carefully is liable: as with the fourteen-day rule, the provision creates exposure to forfeiture, and the machinery that follows — seizure, claims, disposal — runs on its own provisions, which Module 10 teaches. What section 41 adds to this lesson is the rule of the sequence: the arrival obligations, the report, the supervised discharge and the departure account are the lawful path, and cargo worked off the path is cargo in jeopardy.
+- the bill of lading number;
+- the shipper and the consignee;
+- the container and seal numbers;
+- a description of the goods;
+- the number of packages and the weight;
+- the ports of loading and discharge.
 
-The learner's operational takeaway is simple: the lawful sequence is also the safe sequence. A discharge performed inside the provisions produces reconciling papers; a discharge performed outside them produces goods the Act can take.
+The manifest is a condition for unloading. Under section 21, cargo from abroad may be unloaded only when the Commissioner-General has authorised it **and** the cargo manifest has been submitted. Unloading must also happen at an approved place and at permitted times. Cargo unloaded against these rules can be forfeited.
+
+The manifest matters to you because Customs can compare it with your declaration. If the manifest says 200 packages and you declare 180, a question will follow.
+
+The three documents should tell one story. The bill of lading covers one consignment. The manifest covers the whole ship. The declaration gives the importer's account. When a detail is wrong on the bill, the manifest will often have the same mistake.
 
 === KEY CONCEPT ===
-HEADING: Terminal handling: the operational layer
+HEADING: From the ship to the terminal
 BODY:
-Once the cargo is lawfully ashore, the terminal's operational layer takes over: the container is received from the quay, stacked in the yard's blocks, tracked through the terminal's system, and delivered against the release. The port operators deck describes this layer — the seaport as the link where the cargo changes custody from the vessel to the shore operation — and the learner should hold it as operations, not law.
+Unloading is also called **discharge**. For a container ship, it usually goes like this:
 
-The distinction matters because the terminal's handling is governed by the port's own terms: stacking plans, dwell-time rules, delivery sequences. The customs layer governs the legal state of the goods — declared or undeclared, released or held — while the terminal layer governs their physical position. The two layers meet at the handover: the delivery order against the cleared declaration is the moment the operational layer hands the goods back to the trade.
+1. The ship is guided to its **berth**, the place where it ties up.
+2. Cranes lift the containers off one by one.
+3. Staff check each container number and look at the seal and the condition of the box.
+4. The container is taken to the **yard**, where it is stacked.
+5. The terminal records where it was placed.
 
-The learner's diagnostic from lesson 3.1 applies here: a stuck container's cause is either a legal thread (undeclared, held, not released — customs) or an operational one (yard position, gate pass, tariff unpaid — terminal). The provisions of this lesson govern the first; the deck's operations govern the second; the professional names which one before proposing a remedy.
+Checking the cargo as it comes off is called a **tally**. The tally shows what really landed, and it is compared with the manifest.
+
+Different cargo needs different handling. Cars are driven off and parked. Bags are lifted in slings. Grain may be pumped or taken off with grabs. Refrigerated containers must be connected to power without delay.
+
+Another useful phrase is **breaking bulk**. In customs language, it means opening up the cargo or starting to unload it. Section 20 punishes a master who lets this happen without the knowledge and consent of the Commissioner-General. The cargo should reach the proper place just as it was packed.
+
+=== KEY CONCEPT ===
+HEADING: When the figures don't agree
+BODY:
+Sometimes the tally and the manifest are different. There are two basic cases:
+
+- **Short landed:** the manifest lists something that didn't come off the ship.
+- **Over landed:** something came off that isn't on the manifest.
+
+There can be an innocent reason. A container may have been left behind at another port, or unloaded at the wrong one. A number may have been typed badly. But there can also be a serious reason, such as theft or smuggling, so Customs will want an explanation.
+
+Section 18 puts the pressure on the ship. If a reported package isn't unloaded and dealt with properly, the master or agent must pay the duty on it. There is also a penalty of three hundred per cent of that duty, unless the failure is explained to the satisfaction of the Commissioner-General.
+
+If your client's cargo is short landed, act quickly:
+
+- tell the shipping line in writing;
+- ask for a written statement of what was landed;
+- inform the client and the insurer;
+- don't declare that goods arrived when you know they didn't.
 
 === WORKED EXAMPLE ===
-HEADING: An arrival day at Tema, step by step
+HEADING: A ship's first day at Tema
 BODY:
-Step 1. The approach. A container vessel crosses into Ghanaian waters bound for the Port of Tema — arrival under section 151's definition — and proceeds directly to the port: section 16(1)'s obligation, no touching at any other place.
+**The situation.** A container ship arrives from Spain at 6 a.m. on Tuesday. It has cargo for Tema, some containers for Burkina Faso, and others that will stay on board for Lagos. Abena works for the ship's agent.
 
-Step 2. The report. The master delivers the report under section 17: the craft, the voyage, and the cargo — 900 containers, each with its bill of lading. The report becomes the manifest chain's starting count.
+**Step 1: Work out the deadline.** The report is due within twenty-four hours, so by 6 a.m. on Wednesday. Abena prepared it before the ship came in.
 
-Step 3. The discharge. The vessel moors at the terminal — section 21's mooring and unloading — the bulk is broken under section 20's provisions, and the quay cranes lift the containers into the customs-controlled area. Section 5(1)(a) permits the unloading; section 5(1)(b) receives the containers into temporary storage, declared and undeclared alike.
+**Step 2: Separate the cargo.** She lists the goods for Ghana, the goods in transit to Burkina Faso and the goods staying on board. The law asks for these groups to be shown separately.
 
-Step 4. The reconciliation. The terminal's discharge list is read against the master's report and the bills of lading: 900 discharged, 900 reported, 900 on the bills. The counts agree — the craft's paper trail reconciles, and the goods sit lawfully in the yard awaiting their declarations.
+**Step 3: Check that the manifest has been submitted.** It has. She compares the total number of containers with the bills of lading and finds that they agree.
 
-Step 5. The contrast. Had a container been discharged at a beach outside the port, outside the report and the supervision, section 41's forfeiture provision would name it: goods unlawfully unloaded, in jeopardy from the moment they touched the sand.
+**Step 4: Wait for permission.** The crew is ready at 7 a.m., but unloading starts only when it has been authorised.
 
-What does this example demonstrate? The arrival sequence is a chain of lawful acts — arrive, report, discharge, store — and each act produces the paper the next act reconciles against.
+**Step 5: Follow the tally.** By evening, 312 containers should have come off. The tally says 312. Abena keeps the record in the ship's file.
 
-Key lesson: the lawful path and the reconciling path are the same path; walk one and you have the other.
+**What this shows.** Good preparation turned a strict deadline into a simple task. If Abena had begun the list after the ship arrived, one missing bill could have held up every importer on board.
 
 === WORKED EXAMPLE ===
-HEADING: An unexplained container found at a foreign port
+HEADING: The missing pallets
 BODY:
-Step 1. The discovery. At a European port, a routine reconciliation of a departing vessel's account of cargo against its loaded containers finds one container on the account that no export declaration covers — and one export declaration whose container is not on board.
+**The situation.** Ibrahim is an agent for a pharmacy chain. The air waybill shows 10 pallets of baby food. The cargo handlers at the airport find only 8.
 
-Step 2. The read. The officers treat the pair as one question: what happened to the container that was declared for export but never loaded — and what is the container that was loaded with no declaration? The account and the declarations disagree, and the discrepancy is found by the papers, not by a search.
+**Step 1: Confirm the facts.** Ibrahim asks for the written record of what was received. It says 8 pallets.
 
-Step 3. The resolution. The carrier's records show the declared container was rolled to a later sailing; the loaded container belongs to a consignment whose declaration was lodged at the previous port. The papers are corrected, the movements are documented, and the departure proceeds with a reconciled account.
+**Step 2: Tell the airline.** He writes the same day, gives the waybill number and asks where the other 2 pallets are.
 
-Step 4. The transfer. The scenario is not Ghanaian, and it teaches by parallel: section 39's account of cargo and the export declarations must reconcile in Ghana the same way. The papers that disagree are the papers that need correcting before the craft sails.
+**Step 3: Inform the client.** The pharmacy needs to know that its stock will be short. He also reminds it to tell the insurer, because claims have time limits.
 
-What does this example demonstrate? The departure-side reconciliation works internationally on the same logic: the account, the declarations and the physical load must tell one story.
+**Step 4: Take care with the declaration.** The client says, "Just declare all 10. The others will come." Ibrahim explains that a declaration must be true on the day it is made. He asks Customs how to deal with a part shipment and keeps the airline's letter as evidence.
 
-Key lesson: a container without a declaration, or a declaration without a container, is a question the border will ask — answer it with the papers before the craft sails.
+**Step 5: Follow up.** The airline finds the 2 pallets in Istanbul and sends them on Friday's flight.
+
+**What this shows.** Shortages do happen, and most have a simple cause. The written record made on the first day helped the client, the insurer and Customs to agree on what had happened.
 
 === IMPORTANT NOTE ===
-HEADING: The three views must tell one story
+HEADING: Don't mix up foreign and coastal voyages
 BODY:
-The master's report on arrival, the bills of lading, and the account of cargo before departure are three views of the same goods at three moments — and the system's reliability is that they tell one story. The report is the craft's account of what came in; the bills evidence the commercial consignments; the departure account states what leaves. Where the three agree, the cargo's custody chain is proven by paper. Where they disagree, the disagreement is a finding — an unexplained container, an undeclared movement, goods that left without papers — and the correction must establish the facts before any document is touched. The discipline from lesson 2.3 applies at the border's edge: find the truth, correct the paper, never align the paper to convenience.
+Act 891 has a separate set of rules for **coasting trade**, which means carrying goods between places inside Ghana, such as from Tema to Takoradi. Sections 31 to 42 deal with it. They speak of an "account of cargo" before departure and a paper called a **transire**, which the master shows on arrival.
 
-=== IMPORTANT NOTE ===
-HEADING: Coastwise trade is its own regime
-BODY:
-Sections 30 to 36 of Act 891 govern coastwise aircraft and ships — vessels moving goods between places within the country, the coastal trade. This lesson's arrival sequence is the international movement's; the coastwise regime has its own entry outward and clearance (s.30), permission requirements (s.32), name-display rules (s.33) and deviation rules (s.34). The learner's boundary discipline: do not blend the two. A vessel in the coastwise trade is not an arriving international conveyance, and its papers are the coastwise papers. When a client's movement is domestic-by-sea, the provisions that answer are ss.30–36; when it crosses the border, this lesson's provisions answer. Name the movement's kind first — international arrival, export, transit, or coastwise — and the right set of provisions follows.
+Those rules are for coasting ships and aircraft. They are not the rules for a ship arriving from China or Spain. For arrivals from abroad, use sections 16 to 23.
+
+When you quote a section, check the heading above it in the Act. It often tells you which kind of voyage the section covers.
 
 === MCQ 1 ===
 QUESTION:
-A vessel's captain, running behind schedule, stops overnight at an unapproved beach town to take on provisions before proceeding to Tema, where the cargo is to be discharged. Which option best states the position under section 16(1)?
+A ship from Brazil reaches Tema at noon on Monday. By when must the arrival report be made to Customs?
 
 POINTS: 1
 OPTIONS:
-1. The stop is lawful, because provisions are not cargo and the vessel may stop anywhere for supplies.
-2. The stop breaches section 16(1): the conveyance must come to a port, or a place allowed by the Commissioner-General in special circumstances, without touching at any other place in the country.
-3. The stop is lawful provided the vessel did not discharge any cargo at the beach.
-4. The stop is lawful because the master's discretion covers routing decisions entirely.
-CORRECT: 2
+1. By noon on Tuesday.
+2. By noon on Friday.
+3. By the next Monday.
+4. By the end of the month.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. Section 16(1) of Act 891 provides that a conveyance arriving in the country shall come to a port, or to any other place allowed by the Commissioner-General in special circumstances, without touching at any other place in the country, and shall proceed quickly to the proper place of mooring or unloading. The provision governs the craft's routing from the border crossing onward — and an unapproved overnight touch is a touching at another place.
+The correct answer is Answer 1. Section 17 of Act 891 gives the master or agent twenty-four hours after arrival from outside the country.
 
-Answer 1 invents a supplies exception the section does not carry; the craft's own needs are what the stores regime and the proper officer's permissions handle, not an unapproved routing. Answer 3 narrows the breach to discharge — the provision's wording covers the touching itself, before any question of cargo moves. Answer 4 mistakes commercial discretion for the statutory routing the border requires; the direct-arrival rule is what makes the report and the discharge reconcilable.
-
-The takeaway: the arrival's routing is prescribed — port or allowed place, direct, prompt — and every deviation is a provision engaged, whatever the vessel's motive.
+Answers 2, 3 and 4 all give more time than the law allows. Seven days is a limit used for other matters, such as goods that nobody has entered.
 
 === MCQ 2 ===
 QUESTION:
-The master's report on arrival states 640 packages discharged, while the bills of lading for the same vessel total 632. Which option best describes the professional response?
+A ship has berthed, but its cargo manifest has not been submitted. May the crew start unloading?
 
 POINTS: 1
 OPTIONS:
-1. The difference is a clerical rounding and can stand.
-2. The extra 8 packages reported but unaccounted by any bill are a discrepancy to resolve: establish what the 8 are from the craft's papers and the terminal's discharge list, correct the document that is wrong, and account for the goods — because the report, the bills and the discharge list are three views of the same goods that must agree.
-3. The bills of lading should be amended to add 8 packages immediately, without checking.
-4. The report controls and the bills are irrelevant to customs.
-CORRECT: 2
+1. Yes, if the importers are waiting at the port.
+2. Yes, because the manifest is only for the line.
+3. No, because the manifest must be submitted first.
+4. No, because ships can only be unloaded at night.
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The lesson's reconciliation discipline runs on the three views: the master's report under section 17 is the craft's statement of what arrived; the bills of lading evidence the consignments; the discharge list counts what came ashore. Eight packages on the report with no bill behind them are packages whose custody the papers do not account for — goods the border received without a commercial story. The response is the lesson 2.3 discipline applied at the quay: find the truth (what are the eight, whose are they, is the report or a bill wrong), correct the document that errs, and bring the goods onto some lawful paper — a declaration, an amendment, a stores entry — so the views tell one story.
+The correct answer is Answer 3. Section 21 of Act 891 requires both authorisation and a submitted manifest before cargo from abroad is unloaded.
 
-Answer 1 normalises an unexplained gap between the craft's own statement and the commercial papers. Answer 3 amends documents before establishing the facts — the false-statement direction. Answer 4 discards the commercial papers the reconciliation needs.
-
-The takeaway: a report-bill gap is eight questions, not a rounding — and each answer must end on some lawful paper.
+Answer 1 is wrong because waiting importers don't change the rule. Answer 2 is wrong because Customs relies on the manifest. Answer 4 describes a rule that doesn't exist, although unloading must happen at permitted times.
 
 === MCQ 3 ===
 QUESTION:
-A vessel's crew, without the proper officer's supervision or any report, unloads twelve cartons at night onto a private boat moored alongside. Which option best states the consequence under Act 891?
+The manifest lists 50 crates for a client, but the tally shows that only 48 came off the ship. What is this called?
 
 POINTS: 1
 OPTIONS:
-1. None, because the cartons were small and the quantity trivial.
-2. None, because the vessel had already made its arrival report for the rest of the cargo.
-3. The cartons are goods unlawfully unloaded and are liable to forfeiture under section 41 — the lawful sequence (report, supervised discharge inside the controlled area) was bypassed, and the forfeiture machinery of seizure, claims and disposal follows its own provisions.
-4. Only the master is liable personally, and the goods themselves are unaffected.
-CORRECT: 3
+1. Over landed cargo.
+2. Short landed cargo.
+3. Transhipped cargo.
+4. Bonded cargo.
+CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 3. Section 41 of Act 891 provides for the forfeiture of goods unlawfully loaded or unloaded — and the scenario is the provision's paradigm: cargo worked outside the lawful sequence, outside the supervised unloading of section 21, outside the customs-controlled area's permitted activities of section 5(1)(a), at a place and in a manner the arrival provisions do not authorise. The liability follows the goods.
+The correct answer is Answer 2. Cargo is short landed when something on the manifest doesn't come off the ship.
 
-Answer 1 invents a de minimis escape the provision does not contain; the unlawfulness is in the act, not the quantity. Answer 2 mistakes the report for a licence — the report brings the reported cargo into the lawful sequence; it does not authorise unreported unloading outside it. Answer 3 names the correct provision and its consequence. Answer 4 understates the exposure: forfeiture acts on the goods, and the persons responsible face the offence machinery separately.
+Answer 1 is the opposite: more cargo comes off than the manifest shows. Answer 3 is cargo moved from one conveyance to another. Answer 4 is cargo held under customs control before duty is paid.
 
-The takeaway: the lawful sequence is the goods' protection — cargo worked off the sequence is cargo in forfeiture's reach, whatever the quantity.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): abridged version. Read "Arrival and departure of conveyance". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 16 to 23. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Related lessons in the Logistics course: Module 9, Port and Terminal Operations.
 
-=== FACTS & SOURCES ===
-- Arrival defined; arrival obligations (port or allowed place, no touching, proceed quickly) — ACT, s.151 and s.16(1); report on arrival — ACT, s.17; failure to report or account — ACT, s.18.
-- Master defined — ACT, s.15; master's duties — ACT, s.19; breaking of bulk — ACT, s.20; mooring and unloading — ACT, s.21.
-- Account of cargo before departure — ACT, s.39; transire on arrival — ACT, s.40; forfeiture of goods unlawfully loaded or unloaded — ACT, s.41.
-- Permitted activities in a customs-controlled area (unloading; temporary storage of unreleased goods including undeclared and seized goods) — ACT, s.5(1)(a)-(b).
-- Coastwise regime (entry outward, permissions, name display, deviation) — ACT, ss.30-36.
-- The seaport as the link between the global supply chain and the shore operation — CPC-PORT deck, seaport slides.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Arrival: section 16 of Act 891. Report: section 17. Penalties and missing packages: section 18. Breaking bulk: section 20. Mooring, unloading and the manifest: section 21.
+- Correction to the old lesson: it taught sections 39, 40 and 41 (account of cargo, transire, forfeiture) as rules for ships arriving from abroad. In the Act they come under "Coasting trade".
+- Port and cargo operations: 2026 Role of Port Operators slides (private). Contents of a manifest, tally, short landed and over landed: general shipping practice.
+- All people, companies and consignments are fictional.

@@ -80,7 +80,9 @@ The Incoterm tells you what the invoice price already contains:
 - **CIF price:** freight and insurance are both included.
 - **EXW price:** the cost of getting the goods to the port and on board is missing too, so there is more to add.
 
-If the importer doesn't declare the insurance, section 67 allows it to be calculated at a set rate.
+Traders may use any Incoterm, but Customs breaks the value into three parts: **FOB, freight and insurance**. If the invoice is FOB, Customs adds freight and insurance. If it is CFR, Customs separates the FOB and the freight, then adds insurance.
+
+When the insurance has to be calculated, the rate is **0.875% of FOB plus freight**. For FOB of USD 20,000 and freight of USD 3,000, that is 23,000 × 0.875% = **USD 201.25**.
 
 A wrong term leads to a wrong value. Suppose an agent treats an FOB price as if it were CIF. The freight and insurance are left out, and too little duty is declared. The opposite mistake adds freight twice, and the client pays too much.
 
@@ -102,20 +104,20 @@ When a client asks which term is best, there is no single answer. Ask who can ge
 === WORKED EXAMPLE ===
 HEADING: One shipment, three invoices
 BODY:
-**The situation.** A trader is offered the same ceramic tiles on three different terms. The real costs are the same each time: goods on board USD 20,000, freight USD 3,000, insurance USD 200. What must be added to each invoice price to reach the CIF value?
+**The situation.** A trader is offered the same ceramic tiles on three different terms. The real costs are the same each time: goods on board USD 20,000, freight USD 3,000, and insurance USD 201.25 (0.875% of the first two). What must be added to each invoice price to reach the CIF value?
 
 **Offer 1: FOB Shanghai, USD 20,000.** Freight and insurance are both missing.
-20,000 + 3,000 + 200 = **USD 23,200**
+20,000 + 3,000 + 201.25 = **USD 23,201.25**
 
 **Offer 2: CFR Tema, USD 23,000.** Freight is already included. Only insurance is missing.
-23,000 + 200 = **USD 23,200**
+23,000 + 201.25 = **USD 23,201.25**
 
-**Offer 3: CIF Tema, USD 23,200.** Nothing is missing.
-**USD 23,200**
+**Offer 3: CIF Tema, USD 23,201.25.** Nothing is missing.
+**USD 23,201.25**
 
 **What about the duty?** The CIF value is the same in all three cases, so changing the term doesn't lower the duty. The FOB price only looks cheaper.
 
-**What if the agent forgets?** Suppose the agent declares USD 20,000 for Offer 1 and leaves out the rest. The value is short by USD 3,200. Customs will see "FOB" on the invoice and ask for the freight and insurance figures.
+**What if the agent forgets?** Suppose the agent declares USD 20,000 for Offer 1 and leaves out the rest. The value is short by USD 3,201.25. Customs will see "FOB" on the invoice and ask for the freight and insurance figures.
 
 **What this shows.** Never compare two prices until you have checked their terms. Bring them to the same basis first, and then decide.
 
@@ -201,6 +203,6 @@ Answer 1 is wrong because Customs isn't bound by the sale contract. Answer 3 is 
 
 === FACTS & SOURCES (for the instructor, not shown to students) ===
 - What Incoterms do, the 7 + 4 grouping, delivery points and risk under each rule: 2026 Shipping and Incoterms slides (private).
-- Additions to the price, and insurance calculated at a set rate when not declared: section 67(3) of Act 891.
+- Additions to the price, and insurance calculated at a set rate when not declared: section 67(3) of Act 891. The 0.875% rate is standard practice in the customs system.
 - CIF needs only basic insurance cover; Incoterms don't deal with ownership, price or payment; FCA is preferred for containers: Incoterms 2020, general trade knowledge.
 - All people, prices and consignments are fictional.

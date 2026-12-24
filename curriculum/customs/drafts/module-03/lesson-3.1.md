@@ -1,167 +1,199 @@
-=== KEY CONCEPT ===
-HEADING: The four actors at a seaport clearance
-BODY:
-A seaport clearance involves four kinds of actor, each holding a different legal position, and the clearance stalls the moment a learner cannot tell them apart.
+# Lesson 3.1: Customs, port authorities, terminal operators and shipping lines
 
-Customs — the Customs Division of the Ghana Revenue Authority — is the regulator: it controls the goods under Act 891, decides examination and release, and its decisions are statutory acts.
+=== SUMMARY ===
+Four main organisations work around every sea shipment: Customs, the port authority, the terminal operator and the shipping line. This lesson explains what each one does, what it can and can't decide, and whom to call when a consignment is stuck.
 
-The port authority owns and manages the harbour infrastructure: the berths, the quays, the common facilities. In Ghana the training deck names the Ghana Ports and Harbours Authority, with the Port of Tema and the Port of Takoradi as the country's gateways.
-
-Terminal operators run the working yards inside the port: they receive containers from the vessels, stack them, and hand them over against cleared declarations — an operational service performed inside the customs-controlled perimeter.
-
-Shipping lines carry the goods: their vessels bring the cargo in, their masters report it, and their equipment (the containers) often stays in the trade for years.
-
-One clearance, four capacities — regulator, landlord, handler, carrier — and every document the learner reads names one of them acting in one of those capacities.
+=== OBJECTIVES ===
+- Name the four main organisations in a seaport clearance and say what each one does.
+- Tell the difference between a legal decision and a commercial service.
+- Explain why Ghana's seaports matter to its neighbours as well as to Ghana.
+- Decide which organisation to contact about a particular problem.
 
 === KEY CONCEPT ===
-HEADING: The place definitions tell the actors apart
+HEADING: Four organisations, four jobs
 BODY:
-Lesson 1.3 taught the place definitions; this lesson uses them to sort the actors' powers, because at a working port the definitions are the map of who may do what.
+A new agent may think of "the port" as one body. It is really several organisations working in the same place:
 
-The port is designated by the Minister, by notice in the Gazette and two national newspapers — the political act that brings a harbour into the customs system. Within it, the approved places of loading and unloading are the quays and jetties where cargo may lawfully be worked. The customs-controlled areas inside the port — designated by the Commissioner-General or licensed under section 46 — are the perimeter where the Authority has control over goods, persons and conveyances, and where section 5(1)'s permitted activities happen: loading, unloading, inspection, assessment, clearing; temporary storage of unreleased goods; embarkation and disembarkation; storage and processing under bond.
+| Organisation | Main job | Question it answers |
+|---|---|---|
+| **Customs** | Applies customs law and collects duty | May these goods be released? |
+| **Port authority** | Runs and develops the port | How is the port managed? |
+| **Terminal operator** | Handles and stores the cargo | Where is the container? |
+| **Shipping line** | Carries the goods by sea | Who may collect them? |
 
-Read against the actors: the port authority's infrastructure hosts the designated places; the terminal operator works inside the customs-controlled area; customs controls what happens there; the shipping line's vessel is the conveyance that arrives. The definitions assign the legal positions — the actors simply occupy them.
+Think of a large hospital. The doctor, the building manager, the ward staff and the ambulance service all help the same patient, but you wouldn't ask the ambulance driver for a prescription.
+
+The port works the same way. Paying duty to Customs doesn't settle the shipping line's charges. Paying the shipping line doesn't give you customs release. A container normally leaves only when each organisation has finished its own part.
+
+Many delays happen because somebody finished three parts and forgot the fourth.
 
 === KEY CONCEPT ===
-HEADING: Ghana's seaports, as the deck presents them
+HEADING: The port authority
 BODY:
-The port operators deck gives the national picture in three verified strokes, and the learner should carry them with their source.
+A **port authority** manages a port as a whole. It looks after the harbour, the docks and other shared facilities. It controls the movement of ships, plans new building work and deals with safety and security. It may also lease space to private companies.
 
-Seaports are a vital link in the global supply chain, handling up to 90 percent of world freight. Ghana's seaports handle over 80 percent of the country's international trade, serving as economic gateways for domestic commerce and for landlocked West African neighbours whose cargo transits through Ghana. The gateways the deck names are the Port of Tema and the Port of Takoradi.
+In Ghana, this body is the **Ghana Ports and Harbours Authority (GPHA)**. It was set up by law in 1986 (PNDC Law 160) to build, plan, develop, manage, maintain, operate and control ports in Ghana. It works with private companies that provide services such as handling and storage.
 
-The shares matter to the learner's sense of scale: the border this programme teaches is, for most goods, a quay. When a later module discusses transit corridors, the landlocked-neighbour point explains why — much of what clears Tema is not staying in Ghana, and the transit procedures of Module 11 exist for it.
+The two main seaports are **Tema** and **Takoradi**. They bring in goods such as petroleum, machinery and vehicles. They send out cocoa, gold, manganese and bauxite. More than 80 per cent of Ghana's international trade passes through its seaports.
 
-What the deck's picture does not do is name private terminal operators or attribute operational claims to them — and this lesson follows that boundary deliberately, as the caution below records. The institutions fact sheet, when written, will carry the named-actor detail the decks do not provide.
+These ports also serve countries that have no coast, such as Burkina Faso, Mali and Niger. Goods for those countries may land in Ghana and continue by road. That is one reason why transit is an important part of customs work here.
+
+The port authority is not Customs. It can manage a berth, but it can't decide how much duty is owed.
 
 === KEY CONCEPT ===
-HEADING: Regulatory decisions versus operational services
+HEADING: The terminal operator
 BODY:
-The most useful distinction at a working port is between a regulatory decision and an operational service — and the learner must never conflate them.
+A **terminal** is the part of a port where a certain kind of cargo is handled. The **terminal operator** runs it from day to day. Its work includes:
 
-A regulatory decision is a statutory act by customs: to examine or exempt from examination, to release under section 6(1), to seize, to demand documents. It is governed by Act 891's provisions, it is made by the officer whose competence it is, and it can be objected to through the dispute machinery.
+- loading and unloading ships;
+- moving containers with cranes and other machines;
+- keeping a record of where each container is;
+- storing cargo until it is collected;
+- moving a container into position when Customs wants to examine it;
+- handing the cargo over at the gate.
 
-An operational service is a commercial act by the port or terminal: receiving a container from the vessel, stacking it, issuing the gate pass, handing it over. These are governed by the port's own terms, tariffs and procedures — commercial law, not Act 891.
+An operator may be public or private. Some specialise in containers, while others handle vehicles or bulk goods.
 
-The distinction resolves the common confusions. A delayed release is customs: its remedy is the clearance process, not the terminal. A delayed gate pass is the terminal: its remedy is the port's procedures. A container can be released by customs and still sit in the yard — released is a legal state, delivered is an operational one — and lesson 3.4 builds on exactly that gap.
+You will also hear the word **stevedore**. Stevedores are the people or companies that physically load and unload ships. A terminal operator may do this work itself or use another company.
+
+The terminal charges for its services. Those charges are not customs duty, and the money doesn't go to the State as tax. They pay for work such as lifting, moving and storing.
+
+A terminal operator can tell you that a container is in a particular row. It can't tell you that the goods inside have been legally released. It relies on Customs for that.
 
 === KEY CONCEPT ===
-HEADING: How the actors interlock in one clearance
+HEADING: The shipping line
 BODY:
-One container's clearance passes through all four actors in a fixed interlock, and each handover is a document moment.
+The **shipping line** operates the ships. It agrees to carry the goods, issues the bill of lading and brings the cargo to the port. It often owns or leases the containers too.
 
-The shipping line's vessel arrives and the master reports (section 17); the line's manifest names the container. The terminal operator lifts it from the vessel into the yard — inside the customs-controlled area, under section 5(1)'s permitted storage. The importer's agent lodges the declaration with the supporting file; customs examines or exempts from examination, and releases under section 6(1). The terminal issues the delivery order against the cleared declaration; the port authority's infrastructure gates the container out.
+When the ship arrives, the line, or its agent in Ghana, still has work to do. It gives Customs details of the cargo. It tells the notify party that the ship has come in. It collects any charges due under the contract. Then, when it is satisfied that the right person is collecting, it gives its own release.
 
-Four actors, four capacities, one chain: the line carried, the port hosted, the terminal handled, customs controlled. The chain's handovers are where hold-ups live — and the learner who can name which actor owns each handover can diagnose any stalled clearance: a documentation problem is customs's thread, a yard problem is the terminal's, a vessel problem is the line's.
+That release is often called a **delivery order**. It tells the terminal that the line agrees to the cargo being handed over.
 
-That diagnostic habit — name the actor, name the capacity, then name the provision or the tariff — is the professional skill this lesson exists to build.
+So there are two separate "yes" answers:
+
+1. **Customs release** means that Customs allows the goods to leave its control.
+2. **The line's release** means that the carrier agrees to hand the goods to this person.
+
+You need both. An importer with customs release but no original bill of lading may still be unable to collect. An importer with a delivery order but unpaid duty is stuck too.
 
 === KEY CONCEPT ===
-HEADING: Naming actors: the discipline of the sources
+HEADING: Legal decisions and commercial services
 BODY:
-This lesson names two institutions on the deck's authority — the Ghana Ports and Harbours Authority as the port authority, and the Port of Tema and the Port of Takoradi as the gateways — and it names nothing else, for a reason the programme makes explicit.
+It helps to sort every step into one of two groups.
 
-Institutional facts are anchor facts: who operates or regulates what comes only from an anchor, a fact sheet, or a verified authoritative source (spec C4.5). The institutions fact sheet that would carry the named detail — which terminal operators run which yards, which body licenses the agents, which agency controls which goods — is not yet written, so this lesson keeps every private actor generic: "the terminal operator", "the shipping line", "the carrier".
+A **legal decision** is made under the law. Examples are choosing goods for examination, deciding the duty, detaining goods and releasing them. In customs matters, these belong to Customs. You can't get a different answer by using another company. If you disagree, you use the objection or appeal process in the law.
 
-The discipline protects the learner twice. It prevents false claims — no operational statement is attached to a named private company that the sources do not support. And it teaches the verification habit: when the learner needs a named actor's role in practice, the answer comes from the fact sheet or an authoritative source, cited — never from memory or from the yard's rumour. Generic until sourced is the professional standard.
+A **commercial service** is work done for a fee. Examples are carrying, lifting, storing and delivering. These depend on contracts and published charges. If you disagree, you speak to the company and look at the contract or its list of charges.
+
+Sorting the problem this way tells you what to do next:
+
+- "The value has been increased" is a legal decision. Go to Customs with your evidence.
+- "We've been charged for two lifts" is a commercial service. Go to the terminal with the receipt.
+- "The line won't release without the original bill" is about the contract of carriage. Go to the shipping line.
+
+Other government agencies may also make legal decisions about certain goods. Module 6 covers them.
 
 === WORKED EXAMPLE ===
-HEADING: One container's journey through Tema's four actors
+HEADING: "The port is refusing to release my container"
 BODY:
-Step 1. The line. A shipping line's vessel berths at Tema carrying a container of automotive spare parts. The master reports the arrival under section 17; the line's manifest lists the container among the cargo.
+**The situation.** Mrs Asante imports cooking pots. She calls her agent, Kofi, and says, "The port is refusing to release my container." She has paid the duty and wants to complain to GPHA.
 
-Step 2. The port and the terminal. The Ghana Ports and Harbours Authority's harbour hosts the berth; the terminal operator lifts the container into the customs-controlled area and stacks it. Under section 5(1)(b), the temporary storage of goods not yet released — including undeclared goods — is a permitted activity, so the container's wait in the yard is lawful storage inside the perimeter.
+**Step 1: Ask what "the port" means.** Kofi asks who spoke to her. She says it was someone at the terminal gate.
 
-Step 3. The regulator. The importer's agent lodges the declaration with the supporting file. The proper officer reads the file, and the risk system selects the container for a document check only. No offence is found; the required documents are acquired; the Commissioner-General releases the goods under section 6(1).
+**Step 2: Check each organisation in turn.** He makes a short list:
 
-Step 4. The handover. The terminal issues the delivery order against the cleared declaration; the port's gate passes the container out. The operator's tariff charges the storage days; customs charges nothing for the release itself.
+| Organisation | Status |
+|---|---|
+| Customs | Duty paid, goods released |
+| Shipping line | Delivery order not yet issued |
+| Terminal operator | Container in the yard, waiting for the line's release |
+| Port authority | Nothing outstanding |
 
-Step 5. The diagnostic. A week later the agent's colleague asks why a different container is stuck. The answer names the actor: its declaration failed the document check — a customs thread, not a yard thread.
+**Step 3: Find the real cause.** The line is waiting for the original bill of lading. It is still on Mrs Asante's desk.
 
-What does this example demonstrate? The four actors' capacities are distinguishable at every handover, and each handover has its own paper.
+**Step 4: Act.** Kofi collects the bill and takes it to the line's office. The line's local charges are paid, and it issues the delivery order. The terminal can now arrange the handover.
 
-Key lesson: name the actor and the capacity first; the remedy follows the capacity, not the frustration.
+**What this shows.** Nobody was refusing anything. One organisation was waiting for a document. A complaint to GPHA would have used up a day and solved nothing. Kofi's list found the answer in a few minutes.
 
 === WORKED EXAMPLE ===
-HEADING: The same chain at a foreign gateway
+HEADING: Sorting five messages
 BODY:
-Step 1. The scene. At a major European gateway — the port complex that serves a continent's hinterland — the same four capacities exist: the state customs administration regulates; the port authority manages the harbours; private terminal operators run the yards under concession; the shipping lines call with their vessels.
+**The situation.** Efua manages files at a clearing agency. Five messages arrive on Monday morning. For each one, she decides which organisation to contact.
 
-Step 2. The interlock. A container is discharged, stacked in the terminal's yard, declared electronically by the importer's representative, selected for scanning by the customs administration, released, and gated out. Every handover matches Tema's chain: the master's report, the yard's storage inside the controlled perimeter, the declaration's particulars, the release decision, the delivery order. The actors' names change; the handover sequence does not.
+**Message 1: "Customs wants to see inside the container. When will it be moved to the examination area?"** The decision to examine belongs to Customs, but moving the box is the **terminal operator's** job. She contacts the terminal about the time and tells the officer.
 
-Step 3. What differs. The names differ, the tariffs differ, and the electronic systems differ. The legal architecture — a designated port, a controlled perimeter, a release decision, an operational handover — does not.
+**Message 2: "The bill of lading has the wrong consignee."** Only the carrier can amend its bill. She contacts the **shipping line**.
 
-Step 4. The lesson transferred. A learner who can diagnose a stuck container at Tema by actor and capacity can diagnose one at any gateway, because the capacities are universal even where the institutions are local.
+**Message 3: "Our goods were put under the wrong HS code."** This is a legal question about the declaration. She contacts **Customs** and prepares the evidence.
 
-What does this example demonstrate? The four-actor interlock is the international shape of a seaport clearance; only the institutions and tariffs are local.
+**Message 4: "The storage charge looks too high."** The terminal provided the storage. She asks the **terminal operator** for a breakdown.
 
-Key lesson: learn the capacities, and every port's clearance reads in your own language.
+**Message 5: "Is the harbour going to close for repairs next month?"** This concerns the port as a whole. She checks with the **port authority**.
+
+**What this shows.** Message 1 needed two organisations. That is common. Ask two questions each time: "Who decides?" and "Who does the work?" The answers may be different.
 
 === IMPORTANT NOTE ===
-HEADING: Name only what the sources name
+HEADING: Names and operators can change
 BODY:
-The discipline this lesson practised is worth stating as a rule: name only what the sources name. The deck named the port authority and the two ports, so this lesson named them; the deck did not name private terminal operators or shipping lines serving the trade, so this lesson described them generically — "the terminal operator", "the carrier". The rule exists because institutional errors are the errors that travel: a wrong operator name repeated in a client memo is a claim the professional must retract later, and a market-share figure quoted from memory is a figure no tariff page can verify. When the institutions fact sheet is written and verified, the named detail will come from it, with citations; until then, generic descriptions are not vagueness — they are accuracy at exactly the level the sources support, which is the only level a professional writes at.
+The jobs in this lesson stay much the same from year to year. The companies doing them may not. A terminal can change its operator, and a shipping line can change its agent in Ghana.
 
-=== IMPORTANT NOTE ===
-HEADING: Port charges and customs charges are different ledgers
-BODY:
-A container's stay at the port generates two kinds of charge, and the learner must keep the ledgers separate. The customs charges — duty, import VAT, levies — are statutory, imposed by Act 891 and the tariff, collected by the Authority, and each has its legal base. The port charges — storage, handling, garden dues — are commercial, set by the port authority's and terminal's published tariffs, and governed by contract and commercial law, not by the customs statute. Confusing the ledgers produces nonsense advice: customs does not set the storage rate, and the terminal does not owe the import duty. The only overlap is procedural — the cleared declaration is what lets the container out, and the terminal's release of the goods follows it. Two ledgers, two authorities, one gate.
+Before you send documents or money, confirm who is responsible for that ship and that terminal today. Use contact details from an official source, not from an old email. If you receive a message saying that bank details have changed, telephone the company on a number you already trust before you pay.
 
 === MCQ 1 ===
 QUESTION:
-A container has been sitting in the terminal yard for nine days. The importer's agent wants it moved for examination, the terminal says the yard's stacking plan controls movement timing, and the importer demands "customs order it out now". Which option best analyses the position?
+Customs has released a container, but the importer can't find out where it is in the yard. Who should be contacted first?
 
 POINTS: 1
 OPTIONS:
-1. The importer is right: customs controls the goods, so customs controls the yard's stacking plan.
-2. The terminal is right about everything, because the goods are on the terminal's land.
-3. Both threads are real and different: the terminal's stacking and movement procedures are its operational responsibility, while any examination decision is customs's regulatory one — the importer's demand must follow the thread that owns the delay.
-4. The importer has no remedy at all until the goods are released.
+1. Customs, because it released the container.
+2. The port authority, because it owns the box.
+3. The terminal operator, because it stores the cargo.
+4. The foreign seller, because it packed the container.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. The lesson's core distinction is regulatory decision versus operational service. Customs's control of the goods under Act 891 makes examination, release and related decisions statutory acts; the terminal's stacking plan, yard procedures and movement timing are operational services governed by the port's own terms. A container inside a customs-controlled area is subject to both — the Authority's control over the goods, and the operator's management of its yard — and the two threads answer different questions.
+The correct answer is Answer 3. The terminal operator stores the cargo and keeps a record of where each container is.
 
-Answer 1 collapses the threads: customs's control of the goods does not make customs the manager of the yard's physical operations. Answer 2 makes the opposite collapse — the land does not exempt the goods from the Authority's control under section 4 and section 5(1)(b)'s permitted storage. Answer 4 is false: the importer's remedies run through both threads, from the clearance process to the port's procedures.
-
-The takeaway: diagnose the delay by naming the thread — the regulatory delay is answered by the provisions, the operational delay by the port's procedures, and neither answers for the other.
+Answer 1 is wrong because Customs has already made its decision. Answer 2 is wrong because the port authority manages the port, and containers usually belong to shipping lines or leasing companies. Answer 4 is wrong because the seller doesn't know where the box is in the yard.
 
 === MCQ 2 ===
 QUESTION:
-Which of the following is a regulatory decision rather than an operational service?
+Which of these is a legal decision that belongs to Customs?
 
 POINTS: 1
 OPTIONS:
-1. The terminal issuing a delivery order against a cleared declaration.
-2. The port authority publishing its storage tariff for the year.
-3. The proper officer exempting a consignment from examination and the Commissioner-General releasing it under section 6(1).
-4. The shipping line nominating the vessel for the next voyage.
-CORRECT: 3
+1. Deciding how much duty is payable on the goods.
+2. Setting the fee for lifting a container by crane.
+3. Agreeing the freight for a voyage from Shanghai.
+4. Choosing which row a container will be stored in.
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 3. The lesson's distinction: a regulatory decision is a statutory act by customs, governed by Act 891's provisions and performed by the officer whose competence it is. Release under section 6(1) — the Commissioner-General may release declared goods as soon as they have been examined or exempted from examination, where no offence is found and the required documents are acquired — is the paradigm: a statutory act, with conditions, performed by a named authority.
+The correct answer is Answer 1. The duty is worked out under the law, and that decision belongs to Customs.
 
-Answer 1 is an operational handover — the terminal's service against the cleared declaration. Answer 2 is commercial: the port authority's tariff is its own published terms, not a customs provision. Answer 4 is a shipping-line commercial decision. All three are real acts by real actors — but they are not statutory customs decisions, and the learner must be able to say so.
-
-The takeaway: if the act's authority comes from a provision of Act 891 and is performed by the officer it names, it is regulatory; if it comes from a tariff or a contract, it is operational — and the remedies differ accordingly.
+Answer 2 is a charge for a terminal service. Answer 3 is agreed with the carrier in a contract. Answer 4 is part of the terminal operator's daily work.
 
 === MCQ 3 ===
 QUESTION:
-A learner states in a client memo: "The terminal operator at Tema is XYZ Company, and it processes 60 percent of the country's containers." No source in the programme's materials supports the claim. Which option best evaluates the statement?
+An importer has paid the duty and has customs release. Why might the terminal still not hand over the container?
 
 POINTS: 1
 OPTIONS:
-1. The statement is acceptable professional shorthand, because everyone in the trade knows the operator.
-2. The statement is acceptable if the learner believes it to be true.
-3. The statement violates the anchoring discipline: institutional facts come only from an anchor, a fact sheet, or a verified authoritative source (spec C4.5); the sources here name the port authority and the two ports, not a private operator or a market share — so the memo should describe the actor generically or verify and cite the claim.
-4. The statement is acceptable because market shares are public knowledge that needs no citation.
-CORRECT: 3
+1. Customs release ends at midnight on the day it is given.
+2. The port authority must first recalculate the duty.
+3. The terminal must buy the goods from the importer.
+4. The shipping line may not have given its own release.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. The writing spec's rule C4.5 governs institutional facts — who operates or regulates what — and requires them to come from an anchor, a fact sheet, or a verified authoritative source, with the same rule as the Logistics spec's institutional clause. The programme's sources name the Ghana Ports and Harbours Authority and the Ports of Tema and Takoradi; they do not name private terminal operators or market shares, so the memo asserts what nothing in the sources supports.
+The correct answer is Answer 4. Customs release and the line's release are separate. The line must be satisfied that the right person is collecting the cargo.
 
-Answer 1 substitutes trade familiarity for sourcing — the exact habit the rule exists to break, because familiarity is where unverified claims originate. Answer 2 makes belief the standard, which is the opposite of verification. Answer 4 asserts that public knowledge needs no citation, which is false in professional writing: the more "obvious" a claim, the less anyone checks it.
+Answer 1 describes a rule that doesn't exist. Answer 2 is wrong because the port authority doesn't decide duty. Answer 3 is wrong because the terminal stores goods and doesn't buy them.
 
-The takeaway: generic until sourced — describe the actor without the name, or verify the name and cite it. Both are professional; neither substitutes for the other.
+=== RESOURCES FOR STUDENTS ===
+- Ghana Ports and Harbours Authority: official website. https://www.ghanaports.gov.gh/
+- Customs Act, 2015 (Act 891): abridged version. Read "Release of goods". (file: 1_Abridged-version-of-Customs-Act.pdf)
+- Related lessons in the Logistics course: Module 9, Port and Terminal Operations.
 
-=== FACTS & SOURCES ===
-- Seaports handle up to 90 percent of world freight; Ghana's seaports handle over 80 percent of the country's international trade, serving as gateways for landlocked West African neighbours; the Port of Tema and the Port of Takoradi named as gateways — CPC-PORT deck, seaports slides.
-- Port, approved place of unloading/loading, customs-controlled area defined with designating authorities — ACT, s.151; designation of customs-controlled areas — ACT, s.4(1); licensing of private areas — ACT, s.46(1); permitted activities — ACT, s.5(1)(a)-(d).
-- Release conditions — ACT, s.6(1); master's report on arrival — ACT, s.17.
-- The Ghana Ports and Harbours Authority named as the port authority — CPC-PORT deck; institutional detail beyond the deck waits for the ghana-customs-institutions fact sheet (planned).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- GPHA, PNDC Law 160 of 1986, the roles of port authorities, operators, stevedores and lines, Tema and Takoradi, the main goods, and "over 80 per cent" of trade: 2026 Role of Port Operators slides (private).
+- Burkina Faso, Mali and Niger as the landlocked neighbours: general knowledge. The slides say only "landlocked West African neighbours".
+- Release by Customs: section 6 of Act 891. Delivery orders and the line's release: general shipping practice.
+- All people, companies and consignments are fictional.

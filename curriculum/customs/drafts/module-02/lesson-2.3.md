@@ -25,6 +25,8 @@ The third job makes the bill of lading powerful. Think of a cloakroom ticket at 
 
 That is why an original bill must be kept safe. If it is lost in the post, the importer may be the true owner of the goods and still be unable to collect them until the line's conditions are met. That can take time and money.
 
+The importer should contact the shipper at once. The shipper then asks the shipping line to issue a new bill, and the importer usually pays for the reprint. The line may set other conditions, so ask it early.
+
 === KEY CONCEPT ===
 HEADING: Reading a bill of lading
 BODY:
@@ -201,6 +203,7 @@ Answer 2 is wrong because collecting cargo depends on the transport document and
 === FACTS & SOURCES (for the instructor, not shown to students) ===
 - Bill of lading, air waybill (including non-negotiable) and certificate of origin (including chambers of commerce): 2026 Shipping and Incoterms slides (private).
 - Certificate of origin "where applicable": section 49(6)(d) of Act 891. Preferential and non-preferential rules: section 70.
+- What to do about a lost bill: practice described by Bernard. The line's exact conditions were not confirmed.
 - Order bills, endorsement, master and house bills, and sea waybills: general shipping practice.
 - Duty-free entry for qualifying ECOWAS goods: the ECOWAS trade scheme, already used in the Logistics course. Module 9 gives the detail.
 - All people, companies and consignments are fictional.
