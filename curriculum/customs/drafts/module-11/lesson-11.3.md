@@ -1,157 +1,203 @@
-=== KEY CONCEPT ===
-HEADING: The free zone defined: the Act's anchor to Act 504
-BODY:
-Section 151 defines the free zone in one sentence: a place designated as a free zone under the Free Zones Act, 1995 (Act 504). The definition is the Act's anchor — the customs law's free zone exists because another statute designates it — and the definition's brevity is the lesson's first teaching: the customs law's free-zone question is answered by reference to the designating statute.
+# Lesson 11.3: Free-zone legal framework, territoriality and approved operations
 
-Section 94 provides the customs law's free-zone provision, and the learner reads it as the customs side of the intersection: what Act 891 says about the place that Act 504 designated. The Free Zones Act itself is not among the programme's supplied sources — the scan deck (FREE ZONES (FZs).pdf) is a scan with no usable text layer — and the lesson's boundary follows: the customs law's provisions are taught; the designating statute's detail is stated as "under the Free Zones Act"; and the scan deck is read visually or treated as unavailable, with the draft saying which.
+=== SUMMARY ===
+Some factories in Ghana can import materials without paying duty, because they produce mainly for export. This lesson explains what a free zone is, which laws control it, and what a free zone company may and may not do.
 
-The learner's discipline: the free zone's customs treatment is Act 891's; the zone's designation, incentives and licensing are Act 504's — and the two statutes' boundary is the lesson's structure.
-
-=== KEY CONCEPT ===
-HEADING: Section 94: the customs law's free-zone provision
-BODY:
-Section 94 of Act 891 provides the customs side of the free zone, and the learner reads it as the customs question's answer: how the free zone sits inside the customs law's geography.
-
-The zone's goods' position: the goods in a free zone are not in free circulation — they are inside Ghana's territory but outside the customs territory's ordinary charge, until a provision brings them in. The zone's operations: the manufacturing, processing and services the zone's licence authorises, conducted under the zone's regime. The movements: the goods' entries into the zone, their movements within it, and their exits — to foreign markets or into the customs territory — each movement's provisions from the customs law.
-
-Section 94's brevity is its teaching: the customs law's free-zone treatment is the reference to Act 504 plus the movements' provisions — and the learner's free-zone questions are answered by the movements' machinery (ss.95-97), not by the zone's licence.
+=== OBJECTIVES ===
+- Explain what a free zone is.
+- Name the main laws and authorities.
+- Say why goods in a free zone are treated differently.
+- Describe what a free zone company may do.
+- Explain the 70 and 30 per cent rule.
 
 === KEY CONCEPT ===
-HEADING: Territoriality: the zone's goods and the customs charge
+HEADING: Inside the country, outside the tariff
 BODY:
-The free zone's territoriality is the concept the learner must hold: the zone is inside Ghana's territory but its goods are outside the customs territory's ordinary charge. The goods in the zone have not entered free circulation — the duty question is deferred by the zone's regime, exactly as the suspense regime defers it in the warehouse.
+A **free zone** is an area or a building in Ghana that has been officially declared as one. It may be a large fenced area with many companies. It may also be only one factory, called a **single-factory zone**.
 
-The concept's consequences: the goods in the zone are under customs control for their movements; the goods' exit to a foreign market carries no Ghanaian home-use duty (the goods never entered it); the goods' exit into the customs territory carries the home-use machinery (the declaration, the duty, the controls). The zone's goods' treatment is the deferral family's logic at territorial scale.
+The idea can seem strange at first. The free zone is **in Ghana**. Ghana's police, courts and laws still apply. But for import duty and taxes, goods there are generally treated as if they were still **outside** the customs territory.
 
-The learner's discrimination: the zone's goods are not duty-free in the sense of never dutiable — they are duty-deferred in the sense of not-yet-chargeable. The goods' exit decides the question: foreign market, no Ghanaian home-use duty; customs territory, the home-use machinery runs.
+Picture a room in your house with its own rules. It is still your house. But when something is carried from that room into the kitchen, it is checked at the door.
+
+That door is important. Goods may enter the zone from abroad without duty. When they pass through the door into the rest of Ghana, the normal rules begin.
+
+This is why a free zone needs clear borders. The law asks the developer to provide **fencing** to separate the zone from the national customs territory.
 
 === KEY CONCEPT ===
-HEADING: Approved operations: what the zone's licence authorises
+HEADING: Laws and authorities
 BODY:
-The free zone's operations are the licence's — the manufacturing, processing, trading and services the zone's authorisation permits — and the lesson's discipline is the sources': the scan deck (FREE ZONES (FZs).pdf) is a scan, read visually or treated as unavailable, and the Free Zones Act is not among the supplied sources.
+Section 94 of Act 891 is very short. It says that the **Free Zones Act, 1995 (Act 504)** applies to free zones. So you need both laws, and one more:
 
-What the lesson states: the zone's operations are authorised by the zone's designation and licence under Act 504 — the statute the customs law references; the customs law's interest is the goods' movements and their duty treatment; and the operations' detail is the zone regime's, outside this lesson's sources.
+| Law | What it adds |
+|---|---|
+| Act 504 | Licences, duty-free imports, sales and control |
+| Act 891 | General customs rules |
+| Exemptions Act, 2022 (Act 1083) | Conditions for keeping the tax benefit |
 
-The learner's practice: a zone operator's customs questions are answered by the movements' provisions (ss.94-97) and the definitions; a zone operator's licensing questions are answered by Act 504's machinery — outside this programme's sources, verified from the authoritative source when the advice needs it, cited.
+Two authorities work side by side:
+
+- The **Ghana Free Zones Authority** (GFZA) deals with licences and approvals.
+- **Customs** controls the goods: inside the zone, between zones, and on the road between a zone and a port or border.
+
+Customs officers may work at the company's site. They are called **resident officers**. They check goods that come in, supervise loading, and compare the records with the stock.
+
+A licence from the GFZA isn't permission to ignore Customs. A normal movement often needs **both**.
 
 === KEY CONCEPT ===
-HEADING: The zone's goods under the Act's definitions
+HEADING: What a company may do
 BODY:
-The free zone's goods are the customs definitions' goods: "cargo" (goods other than stores or passenger or crew baggage) when manifested; "import" (to bring or cause goods to be brought into the country) and "export" (the act of taking out goods from the country) when the goods cross the boundary; and the zone itself a "Free Zone" under the definition.
+Nobody may do business in a free zone without a **licence**. The applicant must be a registered company or partnership. The licence can't be passed to another person without approval.
 
-The definitions' work: the zone's goods' movements are imports and exports in the Act's sense where the movements cross the boundary — and the zone's internal movements are the zone regime's. The learner's reading: the zone's goods' story is told in the movements' vocabulary — into the zone (an import into the zone's regime), out to the foreign market (an export), into the customs territory (the home-use machinery's entry).
+The law allows many activities. A company may store, pack, mix, assemble, process and manufacture goods for **export**. It may also offer some services, such as information processing. It may not produce goods that harm the environment.
 
-The discipline: the definitions are read for the goods' movements, and the zone's internal detail is the zone regime's. The learner's free-zone analysis is the movements' analysis: which movement, which provisions, which duty treatment.
+What does it gain?
+
+- Its imports into the zone are free of duty and taxes.
+- The law gives other tax benefits, which are outside this course.
+
+What must it do in return?
+
+- Do the work described in its licence.
+- Keep proper records of materials, production, sales and waste.
+- Give the officers space and access.
+- Send its reports on time.
+
+A company that is licensed to make soap can't suddenly import cars "for the zone". The benefit belongs to the **approved activity**, not to the owner.
 
 === KEY CONCEPT ===
-HEADING: The free zone and the transit's distinction
+HEADING: The 70 and 30 per cent rule
 BODY:
-The free zone and the transit are both duty-deferral geographies, and the learner's discriminator is the goods' relationship to the place.
+Free zones exist mainly to **promote exports**. Two laws turn this aim into numbers:
 
-Transit: the goods cross the territory — moving from one entry to another exit, never staying, the procedure's closure at the acquittal. The free zone: the goods stay — entering the zone's regime for the zone's operations (manufacturing, processing, trading), the goods' stay under the zone's licence, and the goods' exits as the destiny decides.
+- Act 504 allows up to **30 per cent** of the yearly production to be sold in Ghana.
+- Act 1083 expects at least **70 per cent** of the output to be exported, or another percentage if the licence says so.
 
-The provisions signal it: transit's machinery (section 95) is bonds, carriers and routes; the free zone's machinery (section 94) is the reference to Act 504 and the movements' provisions. The learner's question: do the goods cross or stay? The crossing is transit; the stay is the zone.
+Example: a factory produces 40,000 boxes in a year.
+
+- Highest local sales: 40,000 × 30% = **12,000 boxes**
+- Lowest exports: 40,000 × 70% = **28,000 boxes**
+
+What if it fails? Act 1083 says that a company that doesn't export enough must pay **three hundred per cent of all taxes due**. That could close a business.
+
+So the company must look at the figures **during** the year. In December it is too late to discover that exports were weak.
+
+Damaged goods, rejected goods and samples that are sold in Ghana are counted in the 30 per cent. "They were only rejects" doesn't remove them from the sum.
+
+=== KEY CONCEPT ===
+HEADING: Goods that go missing
+BODY:
+Goods in a free zone carry duty that hasn't been paid. That is why every kilogram must be explained.
+
+Section 27 of Act 504 says that if goods are missing **without an acceptable explanation**, the company may have to pay the duty at the current rate. A penalty can be added.
+
+A factory's explanation is usually found in its **production records**. Suppose that 1,000 kg of plastic should make 9,500 cups, with some normal waste. If the factory reports 8,000 cups, where did the rest go? It may be waste. It may also have been sold through the back gate.
+
+Officers use this comparison between materials, finished goods and waste. A company should do it first, every month.
+
+Smuggling goods into or out of a free zone is a crime under Act 504, with a possible prison sentence.
+
+The simple lesson is this: a free zone gives freedom from **duty**. It doesn't give freedom from **questions**.
 
 === WORKED EXAMPLE ===
-HEADING: A manufacturer in a zone: inputs in, outputs out
+HEADING: Is this a job for a free zone?
 BODY:
-Step 1. The zone's operation. A manufacturer operates in a designated free zone: its inputs are imported into the zone, its outputs are exported to foreign markets. The zone's designation under Act 504 and the licence authorise the operation.
+**The situation.** Three business owners ask Kwesi whether a free zone licence would suit them.
 
-Step 2. The inputs' entry. The inputs are imported into the zone — the goods enter the zone's regime, not free circulation: no home-use duty, because the goods' destiny is the zone's operations and the export. The goods are under customs control for their movements, per the zone's regime.
+**Owner 1, Fatima,** will dry mangoes and export about 85% of them. The rest will be sold in Ghana.
 
-Step 3. The production. The inputs are manufactured into the outputs inside the zone — the zone's authorised operation, under the zone's licence. The customs law's interest is the movements; the production is the zone's.
+*Kwesi's view:* it fits. More than 70% is exported, and less than 30% is sold here.
 
-Step 4. The outputs' export. The outputs are exported to the foreign markets — the goods leave the zone for export, and no Ghanaian home-use duty attaches, because the goods never entered free circulation. The export's provisions (section 97) frame the movement.
+**Owner 2, Mr Lamptey,** will assemble fans. He expects to sell 80% in Kumasi and Accra.
 
-Step 5. The boundary case. One output is sold into the Ghanaian market instead of being exported: the goods enter the customs territory — the home-use machinery runs (the declaration, the duty, the controls), because the goods' destiny changed to free circulation.
+*Kwesi's view:* it doesn't fit. His market is Ghana. He would break the rule in the first year.
 
-What does this example demonstrate? The zone's goods' treatment follows their movements: inputs in without home-use duty, outputs out without it, and the market sale triggering the machinery the deferral deferred.
+**Owner 3, Gifty,** will make shoes, half for export and half for Ghana.
 
-Key lesson: the zone defers the duty; the goods' exit decides whether it is never paid (export) or paid now (the territory's market).
+*Kwesi's view:* not as planned. She would need to export at least 70%, unless her licence gives another figure. She should speak to the GFZA before she decides.
+
+**What this shows.** The first question isn't "Do you want to save duty?" Everybody does. It is "**Who are your customers?**"
 
 === WORKED EXAMPLE ===
-HEADING: A zone's flow abroad, and the same logic
+HEADING: The plastic that didn't become cups
 BODY:
-Step 1. The scene. A free-zone manufacturer in a foreign zone imports components duty-suspended, manufactures devices, and exports them globally — with one shipment delivered into the zone state's domestic market.
+**The situation.** A free zone factory imported 20,000 kg of plastic without duty. Each cup needs 0.02 kg. The records show 900,000 cups and 1,000 kg of waste.
 
-Step 2. The domestic shipment's treatment. The domestic shipment's goods leave the zone for the state's market: the state's customs machinery runs — the declaration, the duties, the controls — because the goods' destiny is free circulation.
+**Step 1: Calculate the plastic in the cups.** 900,000 × 0.02 = **18,000 kg**.
 
-Step 3. The export shipments' treatment. The global exports leave the zone without the state's home-use duty — the goods never entered the state's free circulation, and the zone's regime carried them.
+**Step 2: Add the waste.** 18,000 + 1,000 = **19,000 kg**.
 
-Step 4. The transfer. The architecture is Ghana's section 94's: the zone's goods outside the ordinary charge, the movements' provisions governing the exits, the market sale triggering the machinery. The learner's analysis is the movements', wherever the zone — and the zone's regime's detail (the licence's scope, the incentives' terms) is the designating statute's, outside the customs lesson's claims. The movements' provisions are the customs lesson's, and the learner's file names them per movement.
+**Step 3: Compare.** 20,000 − 19,000 = **1,000 kg** isn't explained.
 
-What does this example demonstrate? The free zone's goods' treatment is the movements' — the exits decide the duty — and the architecture is the international shape, with the rates local.
+**Step 4: Look for the answer.** The manager, Dela, checks the store and finds 700 kg that nobody had counted. Now 300 kg is still missing.
 
-Key lesson: the zone is the deferral's geography; the exits are the duty's decision — and the learner's analysis is the movements', not the zone's marketing.
+**Step 5: Report honestly.** She writes down what she found, tells the resident officer and keeps looking. Duty may be due on the 300 kg.
+
+**What this shows.** The first answer was wrong because the **count** was wrong. Always check the store before you accuse anyone. But don't hide the part that you can't explain.
 
 === IMPORTANT NOTE ===
-HEADING: The Free Zones Act is not among the sources — the boundary stated
+HEADING: Rules for free zones may change
 BODY:
-The Free Zones Act, 1995 (Act 504) is the statute the customs law's free-zone definition references — and it is not among the programme's supplied sources. The lesson's boundary: the customs law's free-zone treatment is Act 891's (section 94 and the definitions); the zone's designation, licensing, incentives and operations are Act 504's — stated as "under the Free Zones Act" without the Act's content, because the content's source is not supplied. The learner's practice: the zone's licensing and incentive questions are verified from Act 504 or the authoritative source when the advice needs them, cited; the customs questions are answered from Act 891's provisions. The boundary is stated in the file, and the advice that crosses it says it is crossing.
+This lesson uses Act 504, Act 891 and Act 1083. The newer Customs Act, 2026 (Act 1179) is reported to have more detailed rules for free zones, including time limits for materials. We could not verify its text, so this lesson doesn't teach them.
 
-=== IMPORTANT NOTE ===
-HEADING: The zone's incentives are not this lesson's claims
-BODY:
-The free zones' incentives — the tax holidays, the exemption schedules, the repatriation terms — are Act 504's and the zone regime's content, and the sources do not carry them. The lesson's discipline: no incentive is stated, no holiday is named, no exemption is claimed beyond what Act 891's provisions state. The spec's rules govern: C4.5 (institutional and statutory facts from anchors or verified sources) and C4.7 (instruments matched exactly). The learner's practice: a client's zone-incentive question is answered from Act 504 or the zone authority's published processes — verified, cited — and the customs lesson's answer is the movements' treatment, which is this lesson's. The boundary's positive form: the customs treatment is fully stateable from Act 891's provisions — the deferral, the movements, the exits — and the client's customs questions are answered completely inside this lesson's sources.
+Before you advise a company, ask the GFZA and Customs.
 
 === MCQ 1 ===
 QUESTION:
-A client asks what makes a place "a free zone" for customs purposes. Which option best states the answer from the Act's definition?
+How are goods in a free zone generally treated for import duty?
 
 POINTS: 1
 OPTIONS:
-1. The place is a free zone because customs does not operate there.
-2. A free zone is a place designated as a free zone under the Free Zones Act, 1995 (Act 504) — section 151's definition: the customs law's free zone exists because the designating statute designated it.
-3. A free zone is any warehouse bonded by the Commissioner-General.
-4. A free zone is any area where goods are stored before export.
-CORRECT: 2
+1. As goods that have been sold in Ghana
+2. As goods that have been seized by the Customs Division
+3. As goods that no authority may examine
+4. As goods still outside the customs territory
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines the Free Zone as a place designated as a free zone under the Free Zones Act, 1995 (Act 504). The definition's structure is the answer: the customs law's free zone exists by reference to the designating statute — the place's designation under Act 504 is what makes it the customs law's free zone, and section 94 provides the customs side of the designated place.
+The correct answer is Answer 4. The zone is in Ghana, but duty isn't charged until goods enter the rest of the country.
 
-Answer 1 mistakes the customs presence for the designation — the zone is designated by Act 504's machinery, and the customs law's provisions apply to it. Answer 3 confuses the bonded warehouse (the suspense regime's place, section 79) with the free zone (the designated territory). Answer 4 invents a storage-based definition that no provision carries.
-
-The takeaway: the free zone's existence is the designating statute's act — Act 504's designation — and the customs law's provisions (section 94 and the movements) govern the goods' treatment inside it.
+Answer 1 would make duty payable. Answers 2 and 3 are untrue.
 
 === MCQ 2 ===
 QUESTION:
-A zone manufacturer sells part of its output into the Ghanaian market instead of exporting it. Which option best states the customs treatment of the sold output?
+A free zone company makes 10,000 chairs in a year. How many may normally be sold in Ghana?
 
 POINTS: 1
 OPTIONS:
-1. The sold output enters the market free of duty, because it was made in a free zone.
-2. The sold output enters the customs territory: the home-use machinery runs — the declaration, the duty, the controls — because the goods' destiny changed to free circulation; the zone's deferral held while the goods stayed in the zone and exported.
-3. The sold output remains zone goods, because the zone's licence covers its sales.
-4. The sold output's duty is halved, because the zone's regime grants concessions.
+1. 7,000 at most
+2. 3,000 at most
+3. 5,000 at most
+4. 10,000 at most
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The lesson's territoriality block states the concept: the zone's goods are outside the customs territory's ordinary charge while they stay in the zone — the duty question deferred — and the goods' exit decides it. The export to the foreign market carries no home-use duty (the goods never entered free circulation); the sale into the customs territory is the goods' entry into free circulation — the home-use machinery runs, the duty is charged, and the deferral ends.
+The correct answer is Answer 2. 10,000 × 30% = 3,000.
 
-Answer 1 mistakes the zone's regime for a duty exemption on the market sale; the deferral's logic is the exit's decision. Answer 3 extends the zone's licence to the market sale — the licence authorises the zone's operations, and the market sale is the customs territory's entry. Answer 4 invents a concession the sources do not state.
-
-The takeaway: the zone defers the duty; the exit decides it — the export's exit is the deferral's closure without payment, and the market's exit is the deferral's end with payment.
+Answer 1 is the lowest number for export. Answers 3 and 4 are above the limit.
 
 === MCQ 3 ===
 QUESTION:
-A learner must distinguish a free zone from a transit movement, where both defer duty. Which option best states the discriminator?
+Who controls the movement of goods between a port and a free zone?
 
 POINTS: 1
 OPTIONS:
-1. The regimes are chosen by the goods' value.
-2. The discriminator is the goods' relationship to the place: transit's goods cross the territory — moving from entry to exit, never staying, the procedure closed at the acquittal; the free zone's goods stay — entering the zone's regime for its operations, under the zone's licence, with the exits as the destiny decides. The provisions signal it: transit's machinery is bonds, carriers and routes (s.95); the free zone's is the reference to Act 504 and the movements' provisions (s.94).
-3. The regimes are chosen by the trader's preference.
-4. The regimes are identical; the names differ by region.
-CORRECT: 2
+1. The owner of the truck
+2. The company's customers
+3. The Customs Division
+4. The seller of the goods
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The lesson's distinction block states the discriminator: the goods' relationship to the place. Transit's goods cross — section 95's machinery is the bonds, the bonded carriers and the convention routes, and the procedure's closure is the acquittal at the exit. The free zone's goods stay — section 94's provision references Act 504's designated place, and the goods' regime is the zone's operations, with the exits (to foreign markets or the customs territory) deciding the duty. The goods' relationship to the place is the regimes' difference.
+The correct answer is Answer 3. Act 504 gives Customs control of goods inside zones, between zones, and between a zone and a point of entry or exit.
 
-Answer 1 and Answer 3 invent choice tests that no provision carries — the goods' movement and destiny pick the regime. Answer 4 dissolves a distinction the Act builds in separate provisions with different referenced statutes.
+Answers 1, 2 and 4 don't have this power.
 
-The takeaway: the goods cross, transit governs; the goods stay, the zone governs — and the provisions' shapes (bonds and routes; the Act 504 reference and the movements) are the regimes' signatures.
+=== RESOURCES FOR STUDENTS ===
+- Free Zones Act, 1995 (Act 504). Sections 7 to 27. https://gra.gov.gh/wp-content/uploads/2020/10/Free-Zones-Act-1995-Act-504.pdf
+- Exemptions Act, 2022 (Act 1083). Section 13. https://gra.gov.gh/wp-content/uploads/2023/04/Ghana-Exemption-ACT-2022-2-1.pdf
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Section 94. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Ghana Free Zones Authority. https://gfza.gov.gh/
 
-=== FACTS & SOURCES ===
-- Free Zone defined (a place designated as a free zone under the Free Zones Act, 1995 (Act 504)); import and export defined; cargo defined — ACT, s.151, quoted.
-- The free-zone provision — ACT, s.94, quoted ("The provisions of the Free Zones Act, 1995 (Act 504) apply to a free zone in this Act").
-- The movements' provisions — ACT, ss.95-97, quoted (transit's modes, transhipment's responsibilities, exports).
-- CPC-FZ (FREE ZONES (FZs).pdf) is a scan with no usable text layer — read visually or treated as unavailable, per spec C3 (verified: the extracted text is empty page markers).
-- The Free Zones Act, 1995 (Act 504) is not among the supplied sources — the zone's designation, licensing and incentives stated as "under the Free Zones Act" without content, per spec C4.5 and C4.7.
-- Anti-repetition: the transit and transhipment procedures are lessons 11.1-11.2's; the deferral logic is Module 4's (spec §7).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Fencing: section 9(2)(c) of Act 504. Licence: sections 12 and 20. Activities: section 13. Duty-free imports: section 22. 30% and rejected goods: section 23. Customs control: section 26. Missing goods: section 27.
+- 70% and three hundred per cent: section 13(2) of Act 1083.
+- Resident officers, returns and the smuggling penalty: your 2026 free zones slides. The slides give section 24 for the 30/70 rule, but in the text of Act 504 that I read, it is section 23.
+- Act 504 also has income tax benefits. The lesson leaves them out because later tax laws may have changed them.
+- All people, companies and figures are fictional.

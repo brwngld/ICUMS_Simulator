@@ -1,159 +1,185 @@
-=== KEY CONCEPT ===
-HEADING: The three crossings, mapped
-BODY:
-The free zone's goods move in three directions, and each crossing has its own customs treatment: zone to zone (goods moving between designated places, staying within the zone regime); zone to foreign market (the goods exported, leaving Ghana's territory without home-use duty); and zone to the customs territory (the goods entering free circulation, the home-use machinery running).
+# Lesson 11.4: Movements between free zones, the customs territory and foreign markets
 
-The crossings' provisions are the movements' provisions: section 94's free-zone frame, sections 95 and 96's controlled movements, section 97's exports. The learner's map: for each crossing, name the movement (into the zone, out to the market, into the territory), name the provisions that carry it, and name the duty treatment the movement produces.
+=== SUMMARY ===
+Goods in a free zone don't stay there for ever. This lesson follows them through each door: in from abroad, out for export, into Ghana, to another zone, or to destruction. Each door has its own rule.
 
-The map's discipline: the crossings are the goods' destiny's branches — and the branch picked is the duty's decision. The goods that export pay no home-use duty; the goods that enter the territory pay the home-use machinery's; the goods that move zone to zone stay in the deferral.
-
-=== KEY CONCEPT ===
-HEADING: Zone to zone: the goods' move between designated places
-BODY:
-The goods' move between free zones stays within the zone regime: the goods leave one designated place and enter another, the deferral continuing across the move. The movement's provisions are the controlled-movement machinery — the goods under customs control for the move, the identification travelling with them, the records accounting at both ends.
-
-The learner's discipline: the zone-to-zone move is the suspense regime's removal at zone scale — the goods' deferral travelling with them, the movement's provisions naming the control. The records' discipline (section 9; the zone's records) accounts for the goods at both ends, and the movement's proof is the goods' identity through the transfer.
-
-The practice's care: the zone-to-zone move's documentation names both zones, the goods, and the deferral's continuation — because the movement that looks like an import (goods leaving one place for another) is legally the deferral's continuation, and the file must show it.
+=== OBJECTIVES ===
+- Describe how goods enter a free zone.
+- Name four ways in which goods can leave.
+- Say when duty becomes payable.
+- Choose the right approval for each movement.
+- Explain why origin needs special care.
 
 === KEY CONCEPT ===
-HEADING: Zone to the foreign market: the export crossing
+HEADING: Goods coming in
 BODY:
-The goods' exit from the zone to a foreign market is the export crossing: section 97's provisions frame it — goods placed on board for consignment outside the country (the vessel branch), the declaration passed and the goods crossing the boundary (the overland branch). The zone's goods leaving for the foreign market are exports — and no Ghanaian home-use duty attaches, because the goods never entered free circulation.
+Materials can reach a free zone company from two directions.
 
-The crossing's evidence: the export declaration, the transport document, the goods' identification through the exit — the export machinery's file. The learner's discipline: the zone's export is the export machinery's movement, and the zone's regime carried the goods to it without the duty — the deferral's closure by departure.
+**From abroad.** The company asks the GFZA for approval to import. A declaration is then made to Customs. The goods are examined, the container is sealed, and it travels to the zone with a tracking device. A **removal bond** protects the duty on the road. At the site, the resident officer checks the container and seal numbers before the goods are unloaded.
 
-The commercial value: the zone's manufacturer's exports are the zone regime's product — the inputs entered without home-use duty, manufactured in the zone, exported without it. The duty's question was deferred by the zone and answered by the export: never paid, because never due.
+**From Ghana.** Act 504 says that a sale by a local business to a free zone company is treated as an **export**. This surprises many people. A farmer near Akosombo who sells pineapples to a juice factory in Tema's free zone has, in law, sold them outside the national customs territory.
+
+So the same truck, on the same road, may carry an "export" although it never leaves Ghana.
+
+If the quantity that arrives isn't the quantity on the papers, stop. The officer secures the goods, records the difference and reports it.
 
 === KEY CONCEPT ===
-HEADING: Zone to the customs territory: the home-use crossing
+HEADING: Four ways out
 BODY:
-The goods' exit from the zone into Ghana's free circulation is the home-use crossing: the goods' destiny changed to the Ghanaian market, and the home-use machinery runs — the declaration under section 49, the duty assessed on the customs value, the controls under section 3, the release under section 6(1).
+Goods may leave a free zone company's premises in four ways:
 
-The crossing's duty question: the goods' value and classification are determined as for any home-use entry — the zone's deferral ends, and the duty is charged as if the goods were entering from abroad, because free circulation is what the entry achieves. The origin question may travel with the goods (Module 9's machinery): the zone's processing's effect on the goods' origin is the origin rules' question.
+| Way out | What happens to import duty |
+|---|---|
+| **Export** | None is due if the goods really leave. |
+| **Local sale** in Ghana | It is payable, because this is an import. |
+| **Transfer** to another free zone | It stays suspended. |
+| **Destruction** under supervision | It isn't collected if the destruction is approved and proved. |
 
-The learner's discipline: the zone-to-territory crossing is the home-use machinery's entry — the deferral's end by payment — and the file's trail is the home-use clearance's: declaration, value, classification, duty, controls, release.
+There is no fifth door. "A gift to a friend", "samples for the shop" and "staff bonus" all put goods into the Ghanaian market. They must be treated as local sales.
+
+For every movement, ask three questions:
+
+1. Which door is this?
+2. Who must approve it?
+3. Which paper will show, one year from now, that it was done properly?
 
 === KEY CONCEPT ===
-HEADING: The documentation chain per crossing
+HEADING: Selling in Ghana
 BODY:
-Each crossing's documentation chain is the movement's proof, and the learner's file states the chain per crossing.
+When a free zone company sells to a customer in Ghana, the goods pass from the zone into the national customs territory. Act 504 says that this is an **import**. The normal import rules apply.
 
-Zone to zone: the movement's declaration between the zones, the goods' identification, the records at both ends — the deferral's continuation proven. Zone to the foreign market: the export declaration, the transport document, the goods' identification through the exit — the export's proof. Zone to the territory: the home-use declaration, the supporting file (section 14), the customs value's build (Module 8's machinery), the duty's assessment and payment (section 73), the release under section 6(1).
+The usual order is:
 
-The chains' common discipline: the goods' identification through the crossing — the goods that left the zone are the goods that arrived at the destination, proven by the documents. The chain's consistency is the crossing's proof, and the file's trail is the crossing's defence.
+1. The company asks the **GFZA** for approval.
+2. A declaration is made to **Customs**, and duty and taxes are paid.
+3. The resident officer examines the goods and supervises loading.
+4. The goods leave, and the register is updated.
 
-The learner's deliverable: the crossing's file, per crossing, with the chain stated and the duty treatment named — the crossing's proof and its treatment in one file.
+Example: the customs value of the goods is GHS 200,000 and the duty rate is 20%. The import duty is **GHS 40,000**. VAT and the levies are added in the normal way, as you learned in lesson 8.3.
+
+The sale also uses up part of the **30 per cent** limit. So two checks are needed before the sales team says yes: *Can the customer accept a price with duty?* and *Is there room under the limit?*
 
 === KEY CONCEPT ===
-HEADING: The transit's role in the zone's movements
+HEADING: Export, transfer and destruction
 BODY:
-The zone's goods' movements can run through the transit procedure where the geography requires it: the zone's goods moved to a port for export, crossing the territory under control. Section 95's transit machinery applies — the goods under bond or bonded carrier, the identification travelling, the acquittal at the exit.
+**Export.** The declaration is checked, the officer supervises loading, and a bond and tracking device protect the movement to the port or border. The movement must be **closed** at the exit point, as in transit. Without that proof, the company can't show that it reached 70 per cent.
 
-The learner's reading: the transit procedure is the controlled movement's machinery, and the zone's goods' movement through the territory is the movement the transit procedure carries. The zone's deferral and the transit's security are layered: the goods' duty question is deferred by the zone, secured by the transit's bond for the crossing, and closed by the export.
+**Transfer between zones.** Both companies are in free zones, so the duty stays suspended. But the goods travel through ordinary Ghana, where they could be sold. That is why Customs controls this journey too. An approval, a declaration and a seal are needed, even if the two factories are neighbours.
 
-The practice's discipline: the layered movement's file states both layers — the zone's deferral and the transit's security — and the goods' acquittal closes the transit while the zone's account closes the deferral. The layered movement is the zone's practical reality, and the file's layers are the practice's proof.
+**Destruction.** Goods may be expired, or damaged beyond use. The company can't simply burn them behind the factory. It asks for approval. Customs and other agencies, such as the EPA, watch the destruction, and a **destruction certificate** is issued.
+
+Without the certificate, the goods are only *missing*. You know from lesson 11.3 what that can mean.
+
+=== KEY CONCEPT ===
+HEADING: What about origin?
+BODY:
+A shirt made in a free zone in Tema was made in Ghana. Can its exporter ask for an ECOWAS preference when it is sold in Côte d'Ivoire?
+
+Lesson 9.2 gave the answer. Under the ECOWAS rules, goods made in a **free zone** can't have community origin. The buyer will probably have to pay the normal duty.
+
+Other agreements have their **own** rules. A free zone product may be treated differently under the agreement with the European Union or under AfCFTA. Never carry an answer from one agreement to another. Open the rule, or ask Customs.
+
+This matters before the **price** is agreed. An exporter who promises "no duty for you" and is wrong may lose the customer, or pay the difference.
+
+The order of thinking is always the same: first the **movement**, then the **duty** in Ghana, then the rules in the **country of the buyer**.
 
 === WORKED EXAMPLE ===
-HEADING: A zone manufacturer's three flows
+HEADING: One factory, four trucks
 BODY:
-Step 1. The inputs' flow. A zone manufacturer imports components into the zone: the goods enter the zone's regime — no home-use duty, the goods under the zone's control. The flow's file: the entry's papers, the zone's records.
+**The situation.** Abla manages shipping for a free zone company that makes plastic chairs. Four trucks are waiting.
 
-Step 2. The production flow. The components are manufactured into devices inside the zone — the zone's authorised operation, the goods' transformation within the deferral. The records continue: the inputs consumed, the devices produced.
+**Truck 1** goes to Tema port for a buyer in Senegal. *Export.* She checks the declaration, the bond and the tracking device.
 
-Step 3. The export flow. The devices are exported to foreign markets — section 97's export machinery: the goods placed on board for consignment outside the country. No home-use duty: the goods never entered free circulation. The export's file: the declarations, the transport documents, the goods' identification through the exit.
+**Truck 2** goes to a hotel in Ho. *Local sale.* She needs GFZA approval, a declaration, and payment of duty and taxes.
 
-Step 4. The local flow. One shipment of devices is sold into the Ghanaian market — the goods leaving the zone for free circulation. The home-use machinery runs: the declaration, the customs value's build, the duty assessed and paid (section 73), the release under section 6(1). The origin question (Module 9's machinery) travels with the goods: the zone's processing's effect on the devices' origin.
+**Truck 3** goes to a packing company in another free zone. *Transfer.* The duty stays suspended, but Customs must control the journey.
 
-Step 5. The map's confirmation. The three flows are the three crossings: the inputs' entry into the zone's deferral, the exports' exit without duty, the market's entry with the machinery. The zone's deferral held through all three, and the exits decided the duty.
+**Truck 4** carries broken chairs to a waste site. *Destruction.* She needs approval and officers to watch. She stops the truck, because nobody has given a date.
 
-What does this example demonstrate? The zone's goods' story is the crossings' story — the deferral held, the exports free, the market sale charged — and the movements' provisions are the crossings' law.
+**Result.** Three trucks leave. The fourth is unloaded.
 
-Key lesson: the zone's deferral is the constant; the crossings are the decision — and the learner's file names each crossing and its treatment.
+**What this shows.** The chairs are the same. The **destination** decides the rules. A person who only sees "four trucks of chairs" will make a mistake.
 
 === WORKED EXAMPLE ===
-HEADING: A zone's export flow abroad, with the local sale's machinery
+HEADING: The order that was too big
 BODY:
-Step 1. The scene. A free-zone manufacturer abroad imports components duty-suspended, manufactures devices, exports most of them globally, and sells a shipment into the zone state's domestic market.
+**The situation.** A company makes 10,000 crates of juice in a year. By October it has sold 2,400 crates in Ghana. A supermarket in Accra now wants 800 more.
 
-Step 2. The exports' treatment. The global exports leave the zone without the state's home-use duty — the goods never entered the state's free circulation, and the zone's regime carried them to the exits.
+**Step 1: Find the limit.** 10,000 × 30% = **3,000 crates**.
 
-Step 3. The local sale's treatment. The domestic shipment's goods leave the zone for the state's market: the state's customs machinery runs — the declaration, the duties, the controls — because the goods' destiny is free circulation.
+**Step 2: Add the new order.** 2,400 + 800 = **3,200 crates**. That is 200 above the limit.
 
-Step 4. The transfer. The architecture is Ghana's section 94's: the zone's goods outside the ordinary charge, the movements' provisions governing the exits, the market sale triggering the machinery. The learner's analysis is the movements', wherever the zone — and the rates are the local layer, labelled and verified wherever they are quoted. The architecture's portability is the lesson's asset: the learner who reads Ghana's crossings reads the foreign zone's crossings, because the movements' logic is the same order and the rates are the local layer's to supply.
+**Step 3: Find what is possible.** 3,000 − 2,400 = **600 crates**.
 
-What does this example demonstrate? The zone's goods' duty question is the exits' question — and the local sale's machinery is the same machinery Ghana's home-use crossing runs.
+**Step 4: Test the yearly figure.** Will production really reach 10,000? If only 9,000 are made, the limit falls to 2,700, and just 300 crates are left.
 
-Key lesson: the zone's deferral is the geography's; the exits are the duty's; and the local sale's machinery is the home-use machinery, wherever it runs.
+**Step 5: Offer an answer.** The sales manager offers 300 crates now, with duty and taxes in the price, and promises to look again in December.
+
+**What this shows.** The limit follows the **real** production of the year. A careful manager leaves some space.
 
 === IMPORTANT NOTE ===
-HEADING: The zone's incentives are not this lesson's claims
+HEADING: The gate needs papers in both directions
 BODY:
-The free zones' incentives — the tax holidays, the exemption schedules, the repatriation terms — are Act 504's and the zone regime's content, and the sources do not carry them. The lesson's discipline: no incentive is stated, no holiday is named, no exemption is claimed beyond what Act 891's provisions state. The spec's rules govern: C4.5 (institutional and statutory facts from anchors or verified sources) and C4.7 (instruments matched exactly). The learner's practice: a client's zone-incentive question is answered from Act 504 or the zone authority's published processes — verified, cited — and the customs lesson's answer is the movements' treatment, which is this lesson's. The boundary is the lesson's stated limit, and the client's incentive questions are the boundary's other side.
+People watch what goes out of a free zone and forget what comes in. Tools, spare parts and even empty containers should be recorded when they enter. Otherwise it will be difficult to prove that they were yours when they leave.
 
-=== IMPORTANT NOTE ===
-HEADING: The origin question travels with the zone's goods
-BODY:
-The zone's processing raises the goods' origin question — the inputs' origins and the zone's transformation are the origin analysis's materials — and the question is Module 9's machinery: the wholly-obtained and last-substantial-transformation concepts (section 70(3)-(4)), the preferential and non-preferential families, the proof machinery (section 70(5)-(6)). This lesson's boundary: the zone's goods' origin question is named as the crossing's companion — the market sale's goods carry their origin claim into the home-use clearance — and the origin machinery is Module 9's file. The learner's discipline: the crossing's customs machinery is this lesson's; the origin question's answer is Module 9's machinery — the wholly obtained and last substantial transformation concepts, the preferential and non-preferential families — and the zone goods' file carries both questions' papers: the crossing's provisions and the origin's evidence, together.
+If you can't name the door and the approval, the goods shouldn't move.
 
 === MCQ 1 ===
 QUESTION:
-A zone manufacturer's goods are exported to a foreign market. Which option best states the duty treatment and its reason?
+A free zone company sells goods to a shop in Kumasi. How does Act 504 treat this sale?
 
 POINTS: 1
 OPTIONS:
-1. The goods pay the home-use duty, because they were manufactured in Ghana.
-2. The goods pay no home-use duty: the goods never entered free circulation — the zone's regime carried them — and the export's machinery (section 97) frames the movement; the deferral's question is answered by the departure.
-3. The goods pay the home-use duty at half the rate.
-4. The goods' duty depends on the buyer's country.
-CORRECT: 2
+1. As an import into Ghana
+2. As an export from Ghana
+3. As a transfer between zones
+4. As a movement in transit
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's territoriality block states the concept: the zone's goods are outside the customs territory's ordinary charge while they stay in the zone — the duty question deferred — and the goods' exit decides it. The export to the foreign market is the exit whose answer is "never due": the goods never entered free circulation, so the home-use duty's question never arose. Section 97's provisions frame the export's movement, and the zone's regime carried the goods to it.
+The correct answer is Answer 1. The goods enter the national customs territory, so the import rules apply and duty is payable.
 
-Answer 1 charges the home-use duty on goods whose destiny was the export — the deferral's logic and the zone's regime both point the other way. Answer 3 invents a reduced rate the sources do not state. Answer 4 substitutes the buyer's market for the goods' treatment; the export's machinery is Ghana's, and the buyer's country's duties are the destination's own.
-
-The takeaway: the zone's deferral holds until the goods' exit — and the export's exit answers the deferred question with "never due", because the goods never entered free circulation.
+Answer 2 is for goods sold abroad. Answer 3 is between two free zone companies. Answer 4 is for goods that cross the country.
 
 === MCQ 2 ===
 QUESTION:
-The same zone manufacturer sells a shipment of the goods into the Ghanaian market. Which option best states the machinery that runs, and why?
+Expired materials must be destroyed. What does the company need as proof?
 
 POINTS: 1
 OPTIONS:
-1. No machinery: the goods are already in Ghana, being in the zone.
-2. The home-use machinery runs: the declaration under section 49, the customs value's build (Module 8's additions and conversion), the duty assessed on the row's rates, the controls under section 3, and the release under section 6(1) — because the goods' exit into free circulation is the deferral's end, and the zone's goods' entry into the market is the home-use entry.
-3. The transit machinery runs, because the goods move from the zone to the market.
-4. The goods' machinery is the zone's licence, which covers the sale.
-CORRECT: 2
+1. A photograph of the empty store
+2. A new licence from the GFZA
+3. A destruction certificate
+4. A certificate of origin
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The lesson's territory-crossing block states the machinery: the goods' exit from the zone into Ghana's free circulation runs the home-use machinery — the declaration under section 49, the customs value built under Module 8's rules, the duty assessed on the row's rates and settled under section 73, the controls under section 3, and the release under section 6(1). The goods' exit into free circulation is the deferral's end: the zone's deferral held while the goods stayed in the zone, and the market's entry is the entry the machinery serves.
+The correct answer is Answer 3. It shows that the goods were destroyed under supervision.
 
-Answer 1 mistakes the zone's territory for the customs territory's absence — the goods' entry into free circulation is the machinery's event. Answer 3 confuses the transit's crossing procedure with the market entry — the goods' destiny here is free circulation, not a crossing. Answer 4 dissolves the machinery into the zone's licence — the licence authorises the zone's operations, and the market entry is the customs machinery's.
-
-The takeaway: the zone-to-territory crossing is the home-use entry — the deferral's end by payment — and the machinery is the home-use machinery, run fully.
+Answer 1 proves only that the goods aren't there. Answers 2 and 4 are for other purposes.
 
 === MCQ 3 ===
 QUESTION:
-A learner must distinguish the zone-to-zone movement from a home-use entry, where both move goods between places. Which option best states the discriminator?
+Goods move from one free zone to another. Why does Customs still control the journey?
 
 POINTS: 1
 OPTIONS:
-1. The regimes are chosen by the goods' value.
-2. The discriminator is the goods' destiny: the zone-to-zone movement continues the deferral — the goods stay within the zone regime, the duty question still deferred — while the home-use entry ends the deferral — the goods enter free circulation with the duty paid. The provisions signal it: the zone-to-zone movement's file names both zones and the deferral's continuation; the home-use entry's file names the declaration, the value, and the duty's settlement.
-3. The regimes are chosen by the trader's preference.
-4. The regimes are identical; the names differ by the goods' kind.
+1. Because the duty was paid twice at the port
+2. Because they could be sold on the way
+3. Because the two zones are in different countries
+4. Because free zone goods are always dangerous
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The lesson's crossings map states the discriminator: the goods' destiny. The zone-to-zone movement keeps the goods within the zone regime — the deferral's continuation, the duty question still deferred, the file naming both zones and the continuation. The home-use entry ends the deferral — the goods enter free circulation with the duty paid, the file naming the declaration, the value's build, and the settlement under section 73. The goods' destiny is what the files name, and the files' difference is the regimes' difference.
+The correct answer is Answer 2. The truck passes through the ordinary customs territory with goods on which no duty has been paid.
 
-Answer 1 and Answer 3 invent choice tests that no provision carries — the goods' destiny picks the regime. Answer 4 dissolves a distinction the movements' provisions build: the zone's deferral and the home-use entry are different legal states.
+Answers 1, 3 and 4 are untrue.
 
-The takeaway: the goods' destiny picks the regime — the deferral's continuation or the free circulation's entry — and the file's contents are the regimes' signatures.
+=== RESOURCES FOR STUDENTS ===
+- Free Zones Act, 1995 (Act 504). Sections 22 to 27. https://gra.gov.gh/wp-content/uploads/2020/10/Free-Zones-Act-1995-Act-504.pdf
+- ECOWAS Supplementary Act on rules of origin, 2018. Article 9. https://etls.ecowas.int/wp-content/uploads/2020/10/SUP-ACT-FIXING-RULES-ORIGIN-2018-ENG.pdf
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 94 and 97. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
 
-=== FACTS & SOURCES ===
-- Free Zone, import, export, duty defined — ACT, s.151, quoted.
-- The free-zone provision — ACT, s.94, quoted; the movements' provisions — ACT, ss.95-97, quoted.
-- Home use — ACT, s.74; the declaration — ACT, s.49; documents — ACT, s.14; the customs value's build — ACT, s.67(3)-(4), s.69 (Module 8's machinery, cited); liability and payment — ACT, ss.71, 73; release — ACT, s.6(1).
-- The origin machinery for the zone goods — ACT, s.70(3)-(6) (Module 9's file, cited as the crossing's companion).
-- CPC-FZ (FREE ZONES (FZs).pdf) is a scan — read visually or treated as unavailable, per spec C3 (verified: the extracted text is empty page markers).
-- The zone's incentives reserved to Act 504 and verified sources — spec C4.5 and C4.7 applied; the origin machinery reserved to Module 9 — spec §7 anti-repetition.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Local sale as import and the 30% limit: section 23 of Act 504. Sale from Ghana to a zone as export: section 24. Control between zones and points of entry: section 26.
+- The four ways out, approvals, removal bond, tracking and destruction: your 2026 free zones slides. Form numbers and procedure codes are left out because the course is theory only.
+- Free zone goods and ECOWAS origin: Supplementary Act A/SA.7/12/18, article 9.
+- Gifts, samples and staff items treated as local sales is my reading of section 23, not a sentence in the Act.
+- All people, companies and figures are fictional.

@@ -1,163 +1,200 @@
-=== KEY CONCEPT ===
-HEADING: Transit: the crossing procedure and its three lawful modes
-BODY:
-Section 95(1) of Act 891 provides the transit procedure: a person may move goods imported into the country from one port of entry to another port within the country, in three lawful ways.
+# Lesson 11.1: Transit and transhipment concepts, routes and documentation
 
-(a) Under a bond or by a bonded carrier, or by both, without the payment of duty — the duty secured rather than paid, the carrier licensed (section 45's bonded carrier, defined in section 151 as the carrier licensed to transport bonded goods within the country). (b) In accordance with the Customs Convention on the International Transport of Goods under Cover of TIR Carnets, provided the movement began or is to end outside Ghana, or runs between two points in Ghana through another country's territory — the Act incorporating the international convention for corridor movements. (c) In accordance with the ATA carnet and temporary-admission conventions.
+=== SUMMARY ===
+Some goods arrive in Ghana but aren't meant for Ghana. They cross the country, or change from one ship to another, and leave again. This lesson explains these two procedures and the papers that go with them.
 
-The unifying idea: the goods cross Ghana without entering its commerce, the revenue is secured rather than collected, and the procedure's machinery — the bond, the carrier, the convention — is what the border trusts instead of the payment.
-
-The learner's reading of the modes: the bond route is the domestic corridor's; the TIR route is the international convention's; the ATA route is the temporary-admission goods'. Each mode's evidence is its own paper.
-
-=== KEY CONCEPT ===
-HEADING: Transhipment: the same-port transfer
-BODY:
-Section 96(1) provides transhipment: a person may transfer goods that are imported from an importing conveyance to an exporting conveyance within the same port of entry, without the payment of duty. No inland movement at all — the goods change vessels inside the port, and the transfer's security is structural: the goods never leave the port's control.
-
-Section 96(2) places the responsibility on the declarant: the person who declares the goods and places them under the transhipment procedure is responsible for the unloading of the goods and securing them in a customs-controlled area approved for that purpose; for compliance with any measures required to ensure the identification of the goods; and for their loading onto the exporting conveyance.
-
-The contrast with transit is the discriminator: transit moves goods between ports under bond or convention; transhipment moves them between conveyances inside one port, under the declarant's personal responsibility. Both defer duty; both require the goods to leave as declared; neither places the goods in free circulation.
-
-The learner's diagnostic: same port, two conveyances, no duty — transhipment. Cross-country, secured movement — transit. The geography identifies the procedure.
+=== OBJECTIVES ===
+- Explain transit and transhipment in simple words.
+- Tell the two procedures apart.
+- Name the ways in which transit may be carried out.
+- List the main documents for a transit movement.
+- Say who is responsible for the goods on the way.
 
 === KEY CONCEPT ===
-HEADING: The defined places and craft of the procedures
+HEADING: What transit means
 BODY:
-The procedures' vocabulary is the Act's definitions, and the learner holds them exactly.
+Imagine a traveller who lands in Accra and takes a bus to Ouagadougou. She passes through Ghana, but Ghana isn't the end of her journey.
 
-The transit-shed: a building in a customs-controlled area, designated by the Commissioner-General by notice in writing, for the deposit of un-entered, un-declared goods — the goods' first controlled place when the transit begins. The customs-controlled area: the perimeter where the Authority has control over goods, persons and conveyances — the shed lives inside it. The bonded carrier: the carrier licensed to transport bonded goods within the country — the transit's licensed mover. Cargo: goods other than stores or passenger or crew baggage — the manifest chain's declared goods.
+**Transit** is the same idea for goods. They arrive at an approved port, travel along an approved route, and leave at an approved exit point for another country.
 
-The definitions' work: the transit's goods are deposited in the transit-shed (a controlled building), moved by the bonded carrier (a licensed mover), inside the controlled perimeter (the area), and manifested as cargo (the declared goods). Each definition names a piece of the movement's legal furniture — and the learner's reading of any transit operation checks the pieces: the shed designated, the carrier licensed, the area's control, the cargo manifested.
+Two things follow:
+
+- The goods **don't enter the market** in Ghana. Nobody may sell or use them here.
+- Duty and taxes are **suspended**. They aren't collected, as long as the goods really leave.
+
+Why does Ghana allow this? Countries such as Burkina Faso, Mali and Niger have no sea. Their importers need a port. Transit also brings work to Ghana's ports, drivers, agents and banks.
+
+The danger is just as clear. If transit goods are sold in Ghana, nobody has paid duty, and honest importers must compete with cheaper goods. This is called **diversion**. Almost every transit rule exists to prevent it.
 
 === KEY CONCEPT ===
-HEADING: The contrast with home use: what the procedures defer
+HEADING: What transhipment means
 BODY:
-The procedures are understood against the default they differ from, and the default is home use (section 74): duty paid, free circulation.
+**Transhipment** is a change from one conveyance to another. Section 96 of Act 891 says that goods may be moved from an importing conveyance to an exporting conveyance **within the same port of entry**, without payment of duty.
 
-Transit defers the duty and defers the entry: the goods never enter free circulation — they cross. The deferral's security is the bond or the convention's guarantee; the deferral's closure is the acquittal at the exit. Transhipment defers the duty and skips the entry: the goods change vessels and leave as they came. The deferral's security is the port's control and the declarant's responsibility for identification and loading.
+For example, a large ship brings a container to Tema. Three days later, a smaller ship takes it to Monrovia. The container never leaves the port area.
 
-Home use pays; transit and transhipment secure. The learner's discrimination test: did the goods enter free circulation? Home use yes; transit and transhipment no. Did the goods move inland? Transit yes; transhipment no. The two questions pick the procedure — and the procedure's provisions follow.
+| | Transit | Transhipment |
+|---|---|---|
+| Movement | **Across** the country | **Within** one port |
+| Usual transport in Ghana | By road | A short move in the port |
+| Enters the local market? | No | No |
+| Security needed? | Yes | Yes |
 
-The module's map: section 74's home use is the root; sections 95 and 96 are the crossing procedures; and the free zones (section 94) are the territory variant — the next lessons' subject.
+The person who declares transhipment must have the goods unloaded and kept in an approved controlled area, make sure that they can be identified, and load them on the next conveyance **in time**.
+
+An easy way to remember: tran**sit** crosses the country. Tran**ship**ment changes the ship.
 
 === KEY CONCEPT ===
-HEADING: The documentation chain: report, declaration, acquittal
+HEADING: Different kinds of transit
 BODY:
-The transit movement's paper runs the cargo's chain: the master's report on arrival (section 17) brings the goods in; the transit declaration places them under the procedure with the bond or carrier's security; the movement's documents identify the goods through the corridor; and the acquittal at the exit closes the procedure — the goods out as declared.
+Section 95 of Act 891 allows transit in several ways:
 
-The declarations' linkage rule (Module 5) applies: the transit declaration links to the reported consignment, and the goods' identity travels with the movement — the seals, the marks, the documents matching the report and the bills. The acquittal's proof is the movement's closure: the goods that entered under the procedure left under it, and the security's release follows the acquittal.
+- under a **bond**, or with a **bonded carrier**, or both;
+- under the **TIR** convention, an international system for road transport;
+- under an **ATA carnet**, a document for goods that travel temporarily, such as exhibition items;
+- by **post**, under the postal agreements;
+- under the **ECOWAS** procedures, including the Inter-State Road Transit scheme (**ISRT**).
 
-The learner's discipline: the transit file is the movement's story — report, declaration, security, identification, acquittal — and the file's completeness is the procedure's proof. A transit without its acquittal is a movement the system still counts as open.
+In daily work, you will mostly meet the first and the last. The fact that the Act names a system doesn't prove that every office uses it. If a client asks for a TIR or ATA movement, ask Customs first whether it is available.
+
+Not all goods can travel in this way. The regulations exclude **explosives and prohibited goods** from the normal procedure. Section 95 also bans transit of goods that an ECOWAS protocol or an international convention prohibits. Restricted goods may need a special permit and more security.
 
 === KEY CONCEPT ===
-HEADING: The scan boundary: CPC-TRANSIT read visually or unavailable
+HEADING: Routes and time
 BODY:
-The transit deck (Transit and Transhipment.pdf) is a scan with no usable text layer — verified: its extracted text is empty page markers. Spec C3's rule governs: the scan is read visually (render the page, read the image) or treated as unavailable, and any draft or advice using it says which it did.
+A transit truck can't take any road it likes. Section 95 allows the Commissioner-General to **prescribe the route**. The regulations say that the goods must go directly, without leaving the approved route, and must reach the place named in the entry **within the required time**.
 
-The lesson's discipline: the Act's provisions carry the procedures' legal content — section 95's three modes, section 96's transfer rules — and the deck's operational detail is quoted only if the pages are visually read, with the page cited. The learner's practice: the provisions are the spine; the deck's practice claims wait for the visual read; and the route names, corridor details and border-post specifics wait for the institutions fact sheet (ghana-customs-institutions.md, planned).
+Think of the route as part of the permission. A driver who turns off the road to visit his family has broken the conditions, even if the seals are perfect.
 
-The boundary's positive side: the Act's transit and transhipment provisions are complete enough to teach the procedures' legal substance — the three modes, the declarant's responsibilities, the security — without the scan. The scan is the practice layer, and its absence does not thin the law: the provisions carry the procedures' content, and the learner's knowledge of them is the knowledge the border's work runs on. The visual read remains available when a specific deck claim matters — rendered, read, cited, stated.
+Of course, things happen. A bridge may be closed, or an engine may fail. The rule isn't that nothing can go wrong. The rule is that Customs must be **told**.
+
+The regulations add another important point. Goods in transit must be entered at the **first port or place** in Ghana where they arrive. You can't take them inland and do the papers later.
+
+If transit goods aren't exported, or declared for another procedure, within the time allowed, they can be treated as **abandoned**.
+
+=== KEY CONCEPT ===
+HEADING: Documents and responsibility
+BODY:
+A transit file normally contains:
+
+- the bill of lading or air waybill;
+- the commercial invoice and packing list;
+- the importer's tax number in the country of destination;
+- the **transit declaration**;
+- the **guarantee** or bond;
+- the **road manifest**, which describes what the truck carries.
+
+The papers must show the same goods and the same final country. If the bill of lading ends in Tema and nothing mentions another country, an officer will ask why this is transit.
+
+Who is responsible? Section 95 names more than one person. The one who **declares** the goods must present them intact at the office of destination, follow the rules and provide the guarantee. A **carrier or recipient** who accepts goods, knowing that they are in transit, must also present them intact and on time.
+
+So a driver can't say, "I only drive." And an agent can't say, "The truck has left, so my work is finished."
 
 === WORKED EXAMPLE ===
-HEADING: A corridor movement: Tema to a landlocked buyer, under bond
+HEADING: Transit or transhipment?
 BODY:
-Step 1. The intention. A forwarder moves machinery discharged at Tema to a buyer beyond Ghana's northern border. The goods will not enter Ghanaian commerce: the procedure is transit under section 95(1)(a) — the movement under a bond, by a bonded carrier, or both, without payment of duty.
+**The situation.** Three jobs arrive on Esi's desk.
 
-Step 2. The security assembled. The transit declaration is lodged with the bond in place; the carrier moving the goods is licensed — the bonded carrier's definition satisfied. The goods are secured in the transit-shed pending the departure: the shed's designation, the deposit.
+**Job 1.** A container of medicine arrives at Tema. A truck will take it through Paga to Burkina Faso.
 
-Step 3. The identification travels. The goods are sealed and their documents identify them: the seals, the marks and the accompanying papers match the report and the bills — the linkage rule of Module 5, applied to a moving consignment. The declarant's responsibilities mirror section 96(2)'s: unloading, securing, identification, loading.
+*Answer:* **transit**. It crosses Ghana by road.
 
-Step 4. The crossing. The truck crosses Ghana under control. At the northern border post, the customs administration confirms the goods leaving match the goods that entered: the transit procedure is acquitted, and the security's release follows the acquittal.
+**Job 2.** Machine parts arrive at Tema on one ship and leave for Freetown on another ship.
 
-Step 5. The buyer's side. The goods enter the destination country under its import procedures — the transit's closure is the import's opening, and the two procedures join at the border.
+*Answer:* **transhipment**. The goods change ships in the same port.
 
-What does this example demonstrate? Transit is import's opposite twin: the same control spine, the duty secured instead of collected, and the acquittal instead of the release into the market.
+**Job 3.** Tiles arrive at Tema. The buyer in Kumasi will sell most of them in Ghana and "perhaps send some to Mali later".
 
-Key lesson: identification and acquittal are the corridor's law — the goods must be provably the same at exit as they were at entry.
+*Answer:* **neither**. These goods are for a buyer in Ghana. They need an import declaration. If some are sent to Mali one day, that will be a separate export.
+
+**What this shows.** Esi looked at the **plan for the goods**, not at the words that the client used. "Perhaps later" isn't transit. The final destination must be known, and it must be true.
 
 === WORKED EXAMPLE ===
-HEADING: A TIR movement across multiple territories
+HEADING: The missing destination
 BODY:
-Step 1. The convention's route. A European forwarder moves goods from Hamburg through several territories to a West African buyer. The movement's documents run under the TIR Carnets convention — the convention Act 891's section 95(1)(b) names, for movements that began or end outside Ghana or cross another territory.
+**The situation.** Yussif prepares a transit declaration for 600 bags of sugar for a buyer in Niamey, Niger. Before he sends it, he compares the documents.
 
-Step 2. The carnet's role. The TIR carnet is the movement's guarantee document: the convention's machinery secures the duties across the territories, so the goods move sealed under the carnet's cover without each territory collecting its own security.
+| Document | Final destination |
+|---|---|
+| Invoice | Niamey |
+| Packing list | Niamey |
+| Bill of lading | Tema |
 
-Step 3. The transit's local entry. The goods' passage through Ghana runs under section 95(1)(b) — the convention route — with the Act's transit provisions applying: the goods under control, the identification measures, the acquittal at the exit.
+**Step 1: See the problem.** The bill of lading doesn't show that the goods will continue to Niger.
 
-Step 4. The learner's reading. The TIR movement shows the convention route's shape: the international guarantee carries the duty question across territories, and the national provisions govern the goods' passage through each.
+**Step 2: Think like an officer.** Sugar is easy to sell in Ghana. A missing destination looks like a risk of diversion.
 
-What does this example demonstrate? The Act's incorporation of the TIR convention (section 95(1)(b)) is the corridor procedure's international mode — the same goods, the same control, the guarantee from the convention.
+**Step 3: Ask the shipper.** The seller forgot to give the line the full address. The line can correct its documents.
 
-Key lesson: the modes differ in their security's source — bond, TIR, ATA — and the provisions' control is the constant.
+**Step 4: Wait for the correction.** Yussif doesn't write "Niamey" on the bill of lading himself.
+
+**Step 5: Check the rest.** He also confirms the buyer's tax number in Niger and the exit point.
+
+**What this shows.** Transit begins with a clear story: from where, through where, to where. All papers must tell it.
 
 === IMPORTANT NOTE ===
-HEADING: The goods never enter commerce — that is the procedure's point
+HEADING: The rules on transit are changing
 BODY:
-Transit and transhipment are defined by what the goods do not do: they do not enter free circulation. The learner's common confusion is reading the procedures as imports with extra steps — but the procedures' whole design is the goods' non-entry: the duty not paid because the goods do not stay, the control not relaxed because the goods do not enter. The practical consequences follow: the goods' sale in Ghana under transit or transhipment is the procedure's breach — the goods' destiny was the exit, and the market is not it. The learner's advice discipline: the transit or transhipment client's obligations are the movement's obligations — the security, the identification, the acquittal — and the goods' market sale is a different procedure (home use), not a casual change of plan.
+This lesson follows Act 891 and the Customs Regulations, 2016. The newer Customs Act, 2026 (Act 1179) may change some transit rules. We could not verify its text or see how it works in practice.
 
-=== IMPORTANT NOTE ===
-HEADING: The routes and posts wait for the fact sheet
-BODY:
-The corridor's named routes, border posts and approved transit paths are institutional facts, and the sourcing discipline (spec C4.5) governs them: the routes are named only from an anchor, a fact sheet, or a verified authoritative source. The institutions fact sheet (ghana-customs-institutions.md, planned) will carry the named corridors and posts when written; the transit deck (a scan) may carry route detail read visually, with the pages cited. Until then, this lesson's routes are generic: "one port of entry to another", "the corridor", "the exit" — the Act's own terms. The learner's discipline: the procedure's law is the sections; the routes are the practice layer; and the practice layer's claims are sourced or generic, never remembered. The visual read's availability is the discipline's resource — the pages rendered and read when a deck claim matters, the read stated in the file — and the provisions are the knowledge that outlasts the interface: the learner who knows the sections reads any deck's pages faster, because the law's structure organises the practice's detail.
+Burkina Faso, Mali and Niger also left ECOWAS in January 2025. Before you plan a movement, ask Customs which transit scheme applies to that country on that day.
 
 === MCQ 1 ===
 QUESTION:
-A forwarder's goods arrive at Tema bound for a Burkina Faso buyer. The forwarder wants to move them inland without paying Ghanaian duty. Which option best states the lawful route under section 95(1)?
+What does transit mean?
 
 POINTS: 1
 OPTIONS:
-1. Declare the goods for home use, pay the duty, and claim a refund when the goods leave.
-2. Move the goods under the transit procedure: section 95(1)(a) — under a bond or by a bonded carrier, or both, without payment of duty — or, where the convention applies, under the TIR carnet route of section 95(1)(b).
-3. Move the goods without any procedure, because they will leave Ghana anyway.
-4. Declare the goods for transhipment, because the destination is outside Ghana.
+1. Goods are stored in Ghana until they are sold.
+2. Goods cross Ghana on the way to another country.
+3. Goods are made in Ghana and sold in another one.
+4. Goods return to Ghana after a repair in another country.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 95(1) of Act 891 provides the transit procedure for goods moved from one port of entry to another port within the country: under a bond or by a bonded carrier, or both, without the payment of duty — or, where the movement began or ends outside Ghana, under the TIR Carnets convention the subsection names. The corridor movement's goods cross Ghana without entering its commerce, and the transit procedure is the lawful route for exactly that movement.
+The correct answer is Answer 2. The goods arrive, cross the country under control and leave.
 
-Answer 1 buys certainty at the cost of the transit procedure's purpose — the duty's payment and refund is not the transit's design; the deferral is. Answer 3 is the unlawful movement: goods crossing the country outside the transit procedure are goods the border's machinery does not account for. Answer 4 confuses transhipment's geography — section 96's transfer is within the same port of entry, not across the country.
-
-The takeaway: the corridor's lawful route is the transit procedure — the bond or the convention's security, the goods under control, the acquittal at the exit.
+Answer 1 is closer to warehousing. Answer 3 is export. Answer 4 is re-importation.
 
 === MCQ 2 ===
 QUESTION:
-Under section 96(2), which responsibilities fall on the person who declares goods and places them under the transhipment procedure?
+A container leaves one ship and is loaded on another ship in the same port. What is this called?
 
 POINTS: 1
 OPTIONS:
-1. Only the payment of the transhipment duty.
-2. The unloading of the goods and securing them in an approved customs-controlled area; compliance with the measures required to ensure the goods' identification; and the loading onto the exporting conveyance.
-3. The construction of a new warehouse for the goods.
-4. Nothing: the shipping line carries all transhipment responsibilities.
-CORRECT: 2
+1. Home use
+2. Road transit
+3. Inward processing
+4. Transhipment
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 96(2) of Act 891 states the declarant's responsibilities in its own words: the unloading of the goods and securing them in a customs-controlled area approved for that purpose; compliance with any measures required to ensure the identification of the goods; and the loading of the goods onto the exporting conveyance. The declarant's responsibility is the transfer's security: the goods identified, secured, and loaded as declared.
+The correct answer is Answer 4. Section 96 describes the transfer from one conveyance to another in the same port of entry.
 
-Answer 1 invents a duty payment — section 96(1) provides the transfer without payment of duty. Answer 3 invents a construction obligation that no provision carries. Answer 4 dissolves the declarant's responsibilities into the line's — the shipping line carries the goods, and the declarant answers for the procedure.
-
-The takeaway: the transhipment's declarant owns the transfer's security — the unloading, the identification, the loading — and the responsibilities are the provision's own list.
+Answer 1 is for goods that stay in Ghana. Answer 2 crosses the country. Answer 3 is for goods that will be processed and exported.
 
 === MCQ 3 ===
 QUESTION:
-A trader's goods arrive at Tema under a transit declaration from a neighbouring country's port. The trader then sells the goods in Accra instead of moving them to the exit. Which option best states the position?
+Who may choose the road that a transit truck must follow?
 
 POINTS: 1
 OPTIONS:
-1. The sale is lawful: transit goods may be sold at any point before the exit.
-2. The sale is the procedure's breach: transit goods do not enter free circulation — the goods' destiny under the procedure was the exit, and the market sale places them in Ghanaian commerce without the home-use entry and its duty.
-3. The sale is lawful if the buyer is also a transit trader.
-4. The sale is lawful because the goods' seals were intact.
-CORRECT: 2
+1. The Commissioner-General
+2. The driver of the truck
+3. The company that sold the goods
+4. The buyer's own bank
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's non-entry block states the procedures' design: transit goods do not enter free circulation — the duty not paid because the goods do not stay, the control not relaxed because the goods do not enter. The goods' sale in Accra is the goods' entry into Ghanaian commerce without the home-use entry and its duty: the procedure's destiny was the exit, and the market is not it. The breach engages the machinery the procedures' failures carry — the security answers, and the unlawful dealing is the Act's subject.
+The correct answer is Answer 1. Section 95 allows the Commissioner-General to prescribe the route.
 
-Answer 1 invents a sale permission the procedure's design refutes. Answer 3's buyer identity is irrelevant — the goods' entry into commerce is the breach, whatever the buyer. Answer 4 mistakes the identification for the permission: the intact seals prove the goods' identity, not the sale's lawfulness.
+Answers 2, 3 and 4 have no power to change it.
 
-The takeaway: transit and transhipment goods do not enter free circulation — the market sale is the procedure's breach, and the lawful sale is a different procedure with its duty.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 95 and 96. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 117 to 122. File: gh-act-li-2016-2248-publication-document.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- Transit (the three modes: bond/bonded carrier/both; TIR Carnets convention; ATA carnet and temporary-admission conventions) — ACT, s.95(1)(a)-(c), quoted.
-- Transhipment (the same-port transfer; the declarant's responsibilities: unloading, securing, identification, loading) — ACT, s.96(1)-(2), quoted.
-- Transit-shed, customs-controlled area, bonded carrier, cargo defined — ACT, s.151, quoted.
-- The report on arrival — ACT, s.17; home use as the contrast — ACT, s.74.
-- CPC-TRANSIT is a scan with no usable text layer — read visually or treated as unavailable, per spec C3 (verified: the extracted text is empty page markers).
-- The corridors' and posts' named routes wait for the ghana-customs-institutions fact sheet (planned) — spec C4.5 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Transit, its five forms, responsibility, prohibited goods and route: section 95. Transhipment: section 96.
+- First port or place, explosives and prohibited goods, goods treated as abandoned: L.I. 2248, regulation 117. Direct route and time: regulation 118(2).
+- Purpose, diversion and the list of documents: your 2026 transit slides.
+- Whether TIR and ATA are used in Ghana today wasn't confirmed, so the lesson tells students to ask.
+- All people are fictional.
