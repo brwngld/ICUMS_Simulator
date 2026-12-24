@@ -269,10 +269,10 @@ A manager at a bottling company in Accra spends part of her week negotiating bot
 Which statement best describes the difference between the manager's supply chain management work and the logistics team's work?
 POINTS: 1
 OPTIONS:
-1. Supply chain management and logistics are two names for the same activities, and companies simply choose whichever term they prefer.
-2. Supply chain management covers sourcing, procurement, production planning, and coordination across companies, while logistics focuses on the movement and storage of goods within that wider scope.
-3. Logistics manages the activities of suppliers and customers, while supply chain management manages only the company's own warehouses and vehicles.
-4. Supply chain management replaces the need for logistics once a company grows large enough to work with other businesses.
+1. They are two names for the same activities, so a company can choose whichever term it prefers to use.
+2. Supply chain management plans and coordinates across companies; logistics moves and stores goods within that plan.
+3. Logistics coordinates suppliers and customers, while supply chain management runs the company's own warehouses and vehicles.
+4. Supply chain management replaces logistics once a company grows large enough to work with many other businesses.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -290,10 +290,10 @@ Shops in Tamale normally sell a steady total of about 100 cartons of cooking oil
 Which option best explains how coordination among the supply chain participants would have improved this situation?
 POINTS: 1
 OPTIONS:
-1. Coordinated sharing of actual sales information and agreed replenishment schedules would have kept orders close to real demand, avoiding excess stock, wasted production, and a later swing to shortage.
-2. Nothing needed improving, because larger orders prove that customers want more products and the chain should always follow them.
-3. The problem was caused by slow transportation and could have been avoided by arranging faster vehicles.
-4. Coordination among the participants could have prevented the rumour from ever arising in the market.
+1. Sharing real sales figures and agreeing replenishment schedules would have kept orders close to true demand.
+2. Nothing needed improving, because larger orders prove that demand has grown and the chain should follow them.
+3. Faster vehicles would have solved it, because slow transport between the plant and Tamale caused the problem.
+4. Closer coordination would have stopped the rumour from ever starting among the shops and their customers.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -311,10 +311,10 @@ In the chain that moves a bottle of cooking oil from farms to a shop in Accra, t
 Which statement best describes the role these logistics activities play in the wider supply chain?
 POINTS: 1
 OPTIONS:
-1. They matter only to the distributor and have no effect on the farms, the mill, or the bottling plant.
-2. They are logistics activities, so they sit outside supply chain management.
-3. They turn the supply chain's plans into reliable product availability, supporting the performance of every participant that depends on timely, complete deliveries.
-4. They remove the need for coordination among the chain's participants, because good execution is sufficient on its own.
+1. They matter only to the distributor, and have no effect on the farms, the mill, or the bottling plant.
+2. They are logistics activities, so they sit outside supply chain management and are judged separately.
+3. They turn the chain's plans into products on the shelf, which every other participant depends on.
+4. They remove the need for coordination among participants, because good execution is enough on its own.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

@@ -30,11 +30,11 @@ OPTIONS:
 4. The two documents are interchangeable for this purpose, because both state a quantity of 50, so either can be used to claim for two missing cartons.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Shipping marks exist for exactly this moment. Sequential numbering, AB/ACCRA/1 to AB/ACCRA/50, means a missing package announces itself: the consignee can write, precisely and checkably, that the cartons bearing marks 37 and 41 were never received, and the claim stands on a record both parties can verify. The packing list is the counting sheet for both ends of the journey — the dispatch warehouse counts against it, the receiving warehouse counts in reverse — and the marks tie each physical carton to its line on the list.
 
-The commercial invoice still matters, but for the money side of the claim: its quantity of 50 and its total invoice value establish what was sold and what is at stake. Answer 1 is wrong to reduce the claim to value alone — a refund demand must be tied to identified packages, and an invoice cannot identify them. Answer 3 abandons documents the lesson shows are built for this job; no carrier's internal record is needed to prove which numbered cartons are absent. Answer 4 dissolves the lesson's founding distinction: the two documents agreeing on 50 is what makes the shortage visible, but only the packing list's marks and contents do the identifying work.
+The commercial invoice still matters, but for the money side of the claim: its quantity of 50 and its total invoice value establish what was sold and what is at stake. Answer A is wrong to reduce the claim to value alone — a refund demand must be tied to identified packages, and an invoice cannot identify them. Answer C abandons documents the lesson shows are built for this job; no carrier's internal record is needed to prove which numbered cartons are absent. Answer D dissolves the lesson's founding distinction: the two documents agreeing on 50 is what makes the shortage visible, but only the packing list's marks and contents do the identifying work.
 
 The takeaway: the invoice tells what the shipment was worth; the packing list and its shipping marks tell what is physically present, package by package — and a precise claim needs the second story.
 
@@ -52,11 +52,11 @@ OPTIONS:
 4. A commercial invoice must not be issued now, because once a pro forma invoice has been sent for a transaction, the sale may only ever be documented by that document.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The difference between the two documents lies in timing and function, not appearance. A pro forma invoice is issued before the sale is final: a quotation in invoice form, setting out proposed goods, prices and terms so the buyer can confirm the deal, arrange payment, or apply for permits or foreign exchange. It is not a demand for payment and not a customs document. The commercial invoice is issued for the actual shipment: it demands payment for goods actually sold, records the transaction in both parties' books, and grounds the customs valuation at import. By letting the pro forma drift into use as the shipping invoice, the exporter has left customs valuing the goods on a document that was never issued for the shipment at all, and the buyer holds nothing that records the sale.
 
-Answer 1 mistakes shared fields for shared function; the same parties and prices appear on both, yet only one declares a completed sale. Answer 2 is impossible in the direction it proposes: the buyer cannot issue the seller's document of the sale. Answer 4 invents a rule that a pro forma freezes the paperwork forever; the professional habit is the opposite.
+Answer A mistakes shared fields for shared function; the same parties and prices appear on both, yet only one declares a completed sale. Answer B is impossible in the direction it proposes: the buyer cannot issue the seller's document of the sale. Answer D invents a rule that a pro forma freezes the paperwork forever; the professional habit is the opposite.
 
 The takeaway: a pro forma may start the file, but the commercial invoice, issued for the actual consignment, is the only invoice that travels with the goods — the pro forma proposes, the commercial invoice declares.
 
@@ -74,11 +74,11 @@ OPTIONS:
 4. The two documents of a shipment tell different stories by design, so the invoice presented to customs may legitimately state a different value from the invoice on which the buyer pays.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The lesson's rule is short: one sale, one invoice, one set of true figures, wherever those figures are asked for. Deliberately declaring a false value on a customs document is misdeclaration, and manipulated trade documents are a recognised fraud and compliance exposure in international trade. The consequences reach in every direction: customs that discovers two versions of one invoice can hold or seize the goods and impose penalties; the buyer's accounts, audit trail and three-way match are corrupted by records that contradict the declaration; where banks are paying against documents, the contradictory papers put the payment itself at risk; and the two versions always find each other eventually — a payment for one amount, a declaration for another, an audit comparing files.
 
-Answer 2 assumes customs examines one page in isolation and discovery is unlikely; hope of not being caught is not a control. Answer 3 invents a cost-based defence that exists nowhere in this lesson; a false declaration does not become true because the figure would still cover costs. Answer 4 misapplies the commercial-versus-physical distinction: the invoice and the packing list tell two stories about one set of facts, and neither is permitted to state a value that is not true.
+Answer B assumes customs examines one page in isolation and discovery is unlikely; hope of not being caught is not a control. Answer C invents a cost-based defence that exists nowhere in this lesson; a false declaration does not become true because the figure would still cover costs. Answer D misapplies the commercial-versus-physical distinction: the invoice and the packing list tell two stories about one set of facts, and neither is permitted to state a value that is not true.
 
 The takeaway: where a genuine error exists, the correction is made openly — cancel or credit the erroneous document and issue a corrected one — never by preparing a second truth.
 
@@ -96,11 +96,11 @@ OPTIONS:
 4. The sale is possible only if the trader first asks the shipping line to reissue the bill of lading naming the new buyer as consignee, because a consignment can never change hands while the voyage is under way.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The negotiable, or order, bill of lading is the document of title described in this lesson: consigned to order rather than to a named party, it transfers control by endorsement — a signature on the document's reverse — together with handing over the original. Whoever rightfully holds the original, duly endorsed, controls the right to delivery, because the carrier releases the cargo against an original, not against arguments or copies. That is why the original can travel the banking chain under documents-against-payment while the cargo sits uncollectable at the destination, and it is also why cargo can be sold in transit: a trader holding the original can endorse and hand it to a new buyer, who steps into control of goods it has never seen. No reissue is needed.
 
-Answer 1 confuses the document's stories: the bill is evidence of the contract of carriage, not of the sale, and says nothing about price, payment terms or ownership. Answer 3 inverts the mechanism; possession of the cargo at the port is not the test, presentation of the original is, which is precisely what keeps an unpaid exporter in control. Answer 4 describes amendment thinking; with an order bill the endorsement itself moves the control, and the carrier's obligation to release follows the document.
+Answer A confuses the document's stories: the bill is evidence of the contract of carriage, not of the sale, and says nothing about price, payment terms or ownership. Answer C inverts the mechanism; possession of the cargo at the port is not the test, presentation of the original is, which is precisely what keeps an unpaid exporter in control. Answer D describes amendment thinking; with an order bill the endorsement itself moves the control, and the carrier's obligation to release follows the document.
 
 The takeaway: with a negotiable bill, the original is the cargo in law — endorse it and control moves with it.
 
@@ -118,11 +118,11 @@ OPTIONS:
 4. The request should be refused, but only because machinery may never travel on a claused bill; the consignment must be re-booked on the next vessel.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 A clean bill bears no remarks about the condition of the goods or their packaging; a claused bill carries a remark recording a defect seen at receipt. The clause is the carrier protecting itself, in public, on the face of the document, and the receipt covers apparent condition — the condition visible on ordinary outward inspection — which is exactly what the tally examined. Torn and re-strapped pallets belong on the record, alongside an insurance claim, and pressing the clause off the document is something no exporter should attempt and no honest carrier would accept. The commercial weight is real: banks handling letters of credit require a clean bill of lading, so a claused bill is a discrepancy, and payment under the credit is delayed until the buyer decides whether to accept the documents despite the remark.
 
-Answer 1 misreads what the receipt records: apparent condition is the outside of the packaging, precisely what the checkers saw, and the remark stands whatever is true of the machines inside. Answer 2 hopes for a cure the lesson closes off: the clause is drawn at receipt, and nothing at arrival can un-record it. Answer 4 invents a prohibition on carrying such cargo; a claused bill still documents a real shipment — it simply carries consequences the seller pays for.
+Answer A misreads what the receipt records: apparent condition is the outside of the packaging, precisely what the checkers saw, and the remark stands whatever is true of the machines inside. Answer B hopes for a cure the lesson closes off: the clause is drawn at receipt, and nothing at arrival can un-record it. Answer D invents a prohibition on carrying such cargo; a claused bill still documents a real shipment — it simply carries consequences the seller pays for.
 
 The takeaway: the clean-versus-claused line is drawn at receipt; protect the clean bill at the origin end, with packaging and honest tallies.
 
@@ -140,11 +140,11 @@ OPTIONS:
 4. Air cargo needs no transport document for a letter of credit, because the air waybill is not a document of title and therefore plays no part in documentary presentations.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Documents follow contracts, and there are two levels of contract whenever a forwarder stands between the shipper and the carrier. The airline issues its master air waybill covering the cargo accepted under the airline's contract of carriage — here, the whole consolidated consignment — and the forwarder, its customer at that level, issues a house air waybill to each shipper for that shipper's individual consignment, showing the exporter as shipper and the exporter's own parties. The practical questions for a shipper are exactly the ones the exporter is asking: which document covers my goods, who issued it, and will my bank accept it? Under a letter of credit the exporter tenders its house waybill, not the airline's master, because the house document is the one that names the exporter's parties and travels with its own contract. The same two-level pattern governs sea consolidation, with the master and house bills of lading.
 
-Answer 1 reverses the issuers: airlines issue master documents; the house level belongs to the forwarder. Answer 3 denies the house level entirely and hands a shipper a document that neither names its parties nor evidences its own contract. Answer 4 over-extends a true fact — the air waybill is never a document of title — into a false conclusion; a waybill that controls nothing still receipts the cargo, evidences the carriage and is routinely required by credits.
+Answer A reverses the issuers: airlines issue master documents; the house level belongs to the forwarder. Answer C denies the house level entirely and hands a shipper a document that neither names its parties nor evidences its own contract. Answer D over-extends a true fact — the air waybill is never a document of title — into a false conclusion; a waybill that controls nothing still receipts the cargo, evidences the carriage and is routinely required by credits.
 
 The takeaway: in any consolidation, know which document is yours, who issued it, and what your bank or buyer will accept.
 
@@ -162,11 +162,11 @@ OPTIONS:
 4. Preferential certificates are issued through the authorities and procedures each agreement designates, against the exporter's qualifying records — never written up by the trader for the occasion; a self-issued certificate would be a false document even though the goods themselves qualify.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 A preferential certificate of origin is not stationery; it is a claim with legal consequences — the assertion that the state owes less duty because these goods qualify under a specific agreement. Two disciplines attach. First, the claim must be true before the paper exists: qualification is decided by the exporter's records — what was grown where, what inputs came from abroad, what processing happened in the factory — and this manufacturer's records do support qualification. Second, the paper must come through the proper channel: preferential certificates are issued through the authorities and procedures each agreement designates, never written up by the trader for the occasion. A certificate typed on company letterhead is a false document even where the goods qualify, because the document itself asserts something no authorised body has certified.
 
-Answer 1 treats qualification as the whole test; it is necessary, but the claim must still be made on the proper document through the designated procedures. Answer 2 assigns the document to the wrong side: the certificate is export-side, earned by the exporter's records, not created by the buyer claiming the preference. Answer 3 reaches for the wrong instrument entirely — a non-preferential certificate states origin for ordinary customs treatment and supports no duty-free claim — and misstates who issues preferential certificates.
+Answer A treats qualification as the whole test; it is necessary, but the claim must still be made on the proper document through the designated procedures. Answer B assigns the document to the wrong side: the certificate is export-side, earned by the exporter's records, not created by the buyer claiming the preference. Answer C reaches for the wrong instrument entirely — a non-preferential certificate states origin for ordinary customs treatment and supports no duty-free claim — and misstates who issues preferential certificates.
 
 The takeaway: the certificate follows qualification and the designated procedure; preference is earned by the goods and evidenced by the proper paper, never the reverse.
 
@@ -184,11 +184,11 @@ OPTIONS:
 4. The plan is sound, because the distributor's existing authorisation for its current product lines extends automatically to the new line, since a permit is held by the company rather than by the product.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The timing principle for permits is absolute in practice: the approval is obtained before the goods are ordered or shipped, not after they arrive, and a permit obtained after arrival is a delay at best and may be no use at all. The manager's plan inverts this: shipping on Friday's sailing and applying during the transit means the consignment will reach Tema supported by nothing, because the declaration file must carry the authorisation, and documents travel before goods. This is why the professional discipline is to establish the complete document list while the deal is being shaped — before prices are quoted and dates fixed — because every certificate and permit on the list takes time to obtain, and its absence costs far more than its presence. The regulator's approval is part of the order, not part of the clearance.
 
-Answer 2 sets the deadline at declaration; the rule is earlier still, and the plan already fails it. Answer 3 ties the permit to physical examination; a document check queries the file too, and a declaration without its required permit is incomplete whatever channel the consignment takes. Answer 4 confuses permit scope: an approval is specific to the product, the holder and its period of validity, so an existing authorisation for one line does not extend to a new one.
+Answer B sets the deadline at declaration; the rule is earlier still, and the plan already fails it. Answer C ties the permit to physical examination; a document check queries the file too, and a declaration without its required permit is incomplete whatever channel the consignment takes. Answer D confuses permit scope: an approval is specific to the product, the holder and its period of validity, so an existing authorisation for one line does not extend to a new one.
 
 The takeaway: the regulatory gate comes first — secure the approval, then order and ship.
 
@@ -206,11 +206,11 @@ OPTIONS:
 4. Both certificates are obtained on arrival: the destination's authorities inspect the goods and issue them at import, which is why they can safely be left until the vessels sail.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 Two errors are corrected at once. The first is vocabulary: in the language of international health rules, sanitary measures protect human and animal health, while phytosanitary measures protect plant health — phyto means plant. Potted ornamental plants are plant products and travel on a phytosanitary certificate; cheese, a product of animal origin, travels on a health certificate. The second error is the issuing body: these certificates are issued by the competent authority of the exporting country — the plant-protection authority for the phytosanitary certificate, an authorised body for the health certificate — not by a laboratory the trader hires. Both are issued against checks on the actual consignment, and both are obtained before shipment and travel with the file, because the destination checks them as part of import clearance.
 
-Answer 1 erases the distinction the memory rule exists for; one certificate cannot speak for both plant health and food safety. Answer 2 confuses these regulatory certificates with commercial inspection certificates, whose contents are contractual and whose examiners are independent inspectors often appointed by the buyer — a different document answering a different question. Answer 4 inverts the timing: the certificates attest the consignment at export, because that is the only moment the issuing authority can see what it is certifying, and they generally cannot be created after arrival.
+Answer A erases the distinction the memory rule exists for; one certificate cannot speak for both plant health and food safety. Answer B confuses these regulatory certificates with commercial inspection certificates, whose contents are contractual and whose examiners are independent inspectors often appointed by the buyer — a different document answering a different question. Answer D inverts the timing: the certificates attest the consignment at export, because that is the only moment the issuing authority can see what it is certifying, and they generally cannot be created after arrival.
 
 The takeaway: match the certificate to what the goods are, and the issuing body to the certificate — earned at export, not repaired at import.
 
@@ -228,11 +228,11 @@ OPTIONS:
 4. The bill of lading itself, specifically the shipped-on-board notation and its date, which is the carrier's confirmation that the goods were loaded on board the named vessel.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The set-check discipline begins with knowing which document can answer which question, and loading is the bill of lading's own fact. A document bearing a shipped-on-board notation, confirming that the goods have been loaded on board the specified vessel, says more than one that merely acknowledges receipt alongside or before loading: the notation is the carrier's confirmation that the cargo is on its way, and the notation's date fixes the loading. This is exactly why payment terms and letters of credit frequently demand a shipped-on-board document, and why the agent can resolve the bank's question from the transport document alone.
 
-Answer 1 reaches for the invoice date, which fixes the sale's timeline — payment periods are counted from it and accounting records anchored on it — and says nothing about carriage. Answer 2 takes the packing list's package count for a loading record; the list is the physical script of what should be inside each package, and it is silent on when, or whether, the container was stowed. Answer 3 offers an inference where evidence is required: an insurance certificate evidences cover, not carriage, and a cover date implies nothing about the vessel.
+Answer A reaches for the invoice date, which fixes the sale's timeline — payment periods are counted from it and accounting records anchored on it — and says nothing about carriage. Answer B takes the packing list's package count for a loading record; the list is the physical script of what should be inside each package, and it is silent on when, or whether, the container was stowed. Answer C offers an inference where evidence is required: an insurance certificate evidences cover, not carriage, and a cover date implies nothing about the vessel.
 
 The takeaway: in a set-check, first ask which document is even capable of answering the question — receipt, value, cover or loading — and then read that entry, rather than guessing across the file.
 
@@ -250,11 +250,11 @@ OPTIONS:
 4. The discrepancy is immaterial, because regulators match permits to the products they cover rather than to the traders named on them.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The permit is the authority's document, and the remedy follows the amendment rule: the issuer fixes it. A document amendment is an authorised correction made by the party entitled to make it, through proper channels — the carrier's agent for transport documents, the authority for permits, the exporter for invoices — so the importer applies to the authority that granted the permit for a corrected or formally amended document in the registered name. A hand correction by anyone else is not an amendment but an unauthorised alteration, and it damages the document twice: it destroys authenticity, because the page no longer proves the issuer said what it contains, and it raises the worse question of what else in the file was altered. Documents functioning as official certificates can be invalidated outright by apparent alteration.
 
-Answer 1 is the pen trap in its plainest form; factual accuracy is not the test, authority is — the change may be true, but no one is entitled to make it by hand. Answer 3 is the same trap retyped: the agent prepares and lodges the declaration, but a permit annexed to it is nobody's to reissue except its issuer's. Answer 4 dismisses identity, yet the documentary system runs on it: regulators match permits to the trader they name, and the mismatch between permit holder and declared consignee is precisely what the officer's query flagged.
+Answer A is the pen trap in its plainest form; factual accuracy is not the test, authority is — the change may be true, but no one is entitled to make it by hand. Answer C is the same trap retyped: the agent prepares and lodges the declaration, but a permit annexed to it is nobody's to reissue except its issuer's. Answer D dismisses identity, yet the documentary system runs on it: regulators match permits to the trader they name, and the mismatch between permit holder and declared consignee is precisely what the officer's query flagged.
 
 The takeaway: report to the issuer, let the issuer fix it, keep both versions — and run the set-check on receipt, while the mismatch was still free to repair.
 
@@ -272,11 +272,11 @@ OPTIONS:
 4. The clerk should have verified the file only once, after the vessel sailed, because that is the first moment all the facts are final.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 Verification asks two questions of every file, and the clerk ran only the first. The single-document check — blank fields, names, dates, arithmetic — passed, because a transposed total can be internally flawless on every page it lands on. The second stage is the set check: corresponding details are compared element by element — parties, descriptions of goods, quantities and weights, marks and numbers, ports and places, dates — because the test is data consistency, the agreement of corresponding information across related documents. Weights in particular propagate: one wrong figure travels from the packing list into the transport document, the customs declaration and any weight certificate, so the set must be re-checked the moment it completes, while a correction is still a reprint and a corrected instruction rather than a refusal notice at the bank or a query at the border.
 
-Answer 1 states the exact misconception: internal correctness is half the examination, agreement is the other half, and corresponding figures differing between documents is a discrepancy, not a licence. Answers 2 and 4 invert the timing economics in opposite directions: verification is possible and cheapest before issue and while the goods are at sea, and it does not wait for arrival or sailing to make the facts final — a discrepancy found early is fixed by the issuer in minutes, while the same finding later costs days, fees and goodwill.
+Answer A states the exact misconception: internal correctness is half the examination, agreement is the other half, and corresponding figures differing between documents is a discrepancy, not a licence. Answers B and D invert the timing economics in opposite directions: verification is possible and cheapest before issue and while the goods are at sea, and it does not wait for arrival or sailing to make the facts final — a discrepancy found early is fixed by the issuer in minutes, while the same finding later costs days, fees and goodwill.
 
 The takeaway: check each page, then check the set — the file you release must agree with itself.
 

@@ -29,11 +29,11 @@ OPTIONS:
 4. Whichever shape is chosen, formal zones are optional, because the flow of work itself keeps the goods in order.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The lesson's design factors put site and building shape first: the doors, the yard and the frontage decide between U-flow and through-flow before any other decision is made. Through-flow enters at one end and leaves at the opposite end, which demands dock doors on two sides with yard access at both and a building deep enough for the flow to spread out; this site, with a single access road and one possible frontage, cannot support that. U-flow is designed for exactly this constraint: receiving and dispatch share one dock face, the doors serve inbound traffic in the morning and outbound traffic in the afternoon, supervision is concentrated, and the zones across the bottom of the U keep the two flows from crossing.
 
-Answer 1 treats a layout preference as a requirement to rebuild the site; the lesson teaches fitting the shape to the land, not the land to the shape. Answer 3 is simply false: sharing doors is the defining feature of U-flow, and its workable condition is zone arrangement, not impossibility. Answer 4 removes the discipline both shapes depend on; zones arranged in the order of the work are what make either shape flow.
+Answer A treats a layout preference as a requirement to rebuild the site; the lesson teaches fitting the shape to the land, not the land to the shape. Answer C is simply false: sharing doors is the defining feature of U-flow, and its workable condition is zone arrangement, not impossibility. Answer D removes the discipline both shapes depend on; zones arranged in the order of the work are what make either shape flow.
 
 The takeaway: the site chooses the shape, and the zoning makes the shape work.
 
@@ -51,11 +51,11 @@ OPTIONS:
 4. No operating change can help a full warehouse; the only solution is immediate relocation to a larger building.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson's important note is direct: every square metre must earn its keep, but cramming is the worse error. Space utilisation is the effective use of available space for storage and operational activities, and it is a balance rather than a maximum. When every rack position is full, received goods have nowhere to be put away and wait on the floor, exactly as this warehouse's receiving queue shows. When aisles lose their designed width, forklifts slow and scrape; when staging areas are colonised, dispatch queues in the walkways. Each friction taxes every order while the building looks impressively full. Well-run operations plan to run high but not absolute utilisation, keeping spare locations for the day's arrivals, and the lesson closes the thought: capacity is how much the warehouse can flow while holding, not how much it can hold at a squeeze.
 
-Answer 1 embraces the misconception the note dismantles, and densifying by narrowing aisles deepens every one of the frictions described. Answer 2 adds power to congested routes; the problem is distance and blockage, not machine shortage. Answer 4 surrenders prematurely: re-slotting, clearing the aisles and protecting the staging areas routinely recover performance, as the Kumasi re-slotting example showed, before any capital question arises.
+Answer A embraces the misconception the note dismantles, and densifying by narrowing aisles deepens every one of the frictions described. Answer B adds power to congested routes; the problem is distance and blockage, not machine shortage. Answer D surrenders prematurely: re-slotting, clearing the aisles and protecting the staging areas routinely recover performance, as the Kumasi re-slotting example showed, before any capital question arises.
 
 The takeaway: a full warehouse is not a productive one; manage utilisation as a balance that protects flow.
 
@@ -73,11 +73,11 @@ OPTIONS:
 4. Return the load to the supplier, because a missed departure voids the pre-allocation and the goods can no longer be delivered to the stores.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Cross-docking moves goods from the receiving dock directly to the shipping dock with little or no storage, and the lesson's Rotterdam example is explicit that it lives on four conditions: pre-allocation and labelling, a schedule that holds, dock capacity and labour, and information that arrives before the goods. Here the allocation information is intact, but the timing condition has broken: the outbound trailers have gone. The lesson's rule for a broken condition is that the load reverts to ordinary warehousing. Put-away into reserve and a normal pick for the stores' next scheduled departure adds handling, but it is the controlled path; the goods are recorded, located and protected while they wait.
 
-Answer 1 forces the cross-dock by camping on the dock: the pallets sit unrecorded as pickable stock, congest the receiving area and block the next delivery, and the goods still wait a day. Answer 3 keeps goods moving but sends them to the wrong stores, converting a timing miss into customer-facing misdelivery. Answer 4 discards a perfectly deliverable load; a missed evening is served by the next scheduled run, not by reversal.
+Answer A forces the cross-dock by camping on the dock: the pallets sit unrecorded as pickable stock, congest the receiving area and block the next delivery, and the goods still wait a day. Answer C keeps goods moving but sends them to the wrong stores, converting a timing miss into customer-facing misdelivery. Answer D discards a perfectly deliverable load; a missed evening is served by the next scheduled run, not by reversal.
 
 The takeaway: cross-docking is earned in advance by timing and information, and when either slips, the disciplined answer is put-away, not improvisation.
 
@@ -95,11 +95,11 @@ OPTIONS:
 4. The branch should withhold payment for its entire next delivery from this supplier until the six missing cartons are delivered.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson's worked example of the two branches makes the position plain: the delivery note signed at the dock is the record against which every later claim is judged, and signed-then-queried is signed-then-lost. The clean signature attests 80 cartons received, so the branch's claim now argues with a signed statement the supplier also holds. The correct response is still honesty and speed: make the stock record true, report the shortage to the supplier at once, and assemble what evidence exists, the put-away count, the unloading records, any photographs, and the driver's own records. Even weakened evidence promptly presented can succeed, as Branch B's supplier eventually engaging its dispatch records shows, but the branch has lost the leverage the dock annotation would have given it.
 
-Answer 1 confuses internal consistency with truth; both documents agreeing merely repeats the same error. Answer 2 commits the second lesson's quiet keying habit: forcing the record down hides the loss, abandons any recovery, and leaves the cause invisible. Answer 4 is a disproportionate remedy unrelated to the lesson's discipline, penalising future orders for a documented failure to record at the dock.
+Answer A confuses internal consistency with truth; both documents agreeing merely repeats the same error. Answer B commits the second lesson's quiet keying habit: forcing the record down hides the loss, abandons any recovery, and leaves the cause invisible. Answer D is a disproportionate remedy unrelated to the lesson's discipline, penalising future orders for a documented failure to record at the dock.
 
 The takeaway: record the discrepancy before the signature, because the signature is the moment the evidence is fixed; after it, the truth arrives late and unarmed.
 
@@ -117,11 +117,11 @@ OPTIONS:
 4. Wave picking: releasing orders for picking in scheduled groups aligned to the 10:00, 13:00 and 16:00 departures, so picking work lands against each cut-off instead of colliding with it.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The lesson defines wave picking as a timing policy rather than a route: orders are released in scheduled groups aligned to departure times, carrier cut-offs or workload peaks, so the warehouse is not picking at dawn what sails at dusk, nor drowning at the carrier cut-off. This profile is its exact case: total capacity is sufficient, but arrival-order picking lets work pile up against the afternoon departure. Releasing waves aligned to the three departures spreads the day's orders so that each van's orders are complete before its cut-off, converting the daily scramble into a planned rhythm.
 
-Answer 1 reaches for the right family but the wrong tool: batch picking cuts walking when there are many small orders, yet it says nothing about when work is released, so the 16:00 pile-up survives. Answer 2 overclaims what zones do; zone picking organises travel in large buildings with long pick faces and adds handoff coordination, and no zone design guarantees completion against a clock. Answer 3 buys more labour to solve a scheduling problem, and arrival-order discrete picking would still bunch work against the final cut-off.
+Answer A reaches for the right family but the wrong tool: batch picking cuts walking when there are many small orders, yet it says nothing about when work is released, so the 16:00 pile-up survives. Answer B overclaims what zones do; zone picking organises travel in large buildings with long pick faces and adds handoff coordination, and no zone design guarantees completion against a clock. Answer C buys more labour to solve a scheduling problem, and arrival-order discrete picking would still bunch work against the final cut-off.
 
 The takeaway: when the binding constraint is the departure schedule rather than travel or labour, wave the orders to the clock.
 
@@ -139,11 +139,11 @@ OPTIONS:
 4. Refuse the delivery and return all 40 cartons to the supplier without recording them, so the incomplete paperwork never enters the warehouse's records at all.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The lesson's three doors at the dock are put away, cross-docking and quarantine, and this consignment qualifies for the third door twice over: damaged items and deliveries with incomplete documentation both go to a separate quarantine area, kept apart physically and in the system, until the question is resolved. Quarantined stock is not available stock; mixing the two is how a warehouse sells goods it should have rejected, or ships goods whose status nobody has verified. Recording the arrival and holding the consignment preserves the evidence, keeps the receiving area moving, and lets the damage assessment and the paperwork query run their course before anything is accepted.
 
-Answer 2 splits the consignment on a physical criterion alone, but the missing delivery note queries the whole delivery, not six cartons, and the lesson names incomplete documentation itself as a ground for quarantine. Answer 3 misapplies cross-docking, which suits goods already verified and pre-allocated, not an unaccepted delivery with a live condition query. Answer 4 destroys the record; the receiving discipline is to record what actually happened, and an unrecorded return surrenders the evidence the company needs for the claim.
+Answer B splits the consignment on a physical criterion alone, but the missing delivery note queries the whole delivery, not six cartons, and the lesson names incomplete documentation itself as a ground for quarantine. Answer C misapplies cross-docking, which suits goods already verified and pre-allocated, not an unaccepted delivery with a live condition query. Answer D destroys the record; the receiving discipline is to record what actually happened, and an unrecorded return surrenders the evidence the company needs for the claim.
 
 The takeaway: goods that cannot yet be accepted are not rejected or rushed out; they are recorded, quarantined and resolved.
 
@@ -161,11 +161,11 @@ OPTIONS:
 4. The order does not matter, because both batches are within date and neither will expire while in use.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The medicine carries expiry dates, so the first-expired, first-out rule governs and the arrival order is the wrong master. The arithmetic shows why the divergence matters here. Under FEFO, Batch Q is issued from February and its 60 cartons cover two months, finishing at the end of March, a full three months before its end-of-June expiry; Batch P then runs comfortably towards its far later date. Under the storekeeper's arrival order, Batch P's 120 cartons occupy January to April, and Batch Q is left with May and June, precisely 60 cartons of demand, to clear its 60 cartons: zero slack. One slow month of dispensing strands short-dated medicine on the shelf, which is the write-off, disposal and safety risk the lesson's FEFO rule and monthly expiry sweep exist to prevent.
 
-Answer 1 states the misconception the lesson dismantles: arrival order governs only where no expiry date does. Answer 3 invents a quantity rule that no rotation discipline recognises; batch size says nothing about which units expire first. Answer 4 ignores that within-date is not enough, because the question is which batch is left exposed as its date approaches.
+Answer A states the misconception the lesson dismantles: arrival order governs only where no expiry date does. Answer C invents a quantity rule that no rotation discipline recognises; batch size says nothing about which units expire first. Answer D ignores that within-date is not enough, because the question is which batch is left exposed as its date approaches.
 
 The takeaway: when goods carry dates, the expiry date orders the shelf, and the earlier arrival waits its turn.
 
@@ -183,11 +183,11 @@ OPTIONS:
 4. At 60 bags, because the safety stock alone is the level at which the shelf can no longer protect the business.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The reorder point is the expected demand during the lead time plus the safety stock. The lead-time demand is 45 bags a week across the three-week lead time, which is 135 bags, and adding the chosen 60-bag buffer gives a trigger of 195 bags. When the recorded stock falls to that level the order is placed, so the shelf, buffer included, carries the trader through the three weeks even if a week runs warm or the truck runs late. Ordering earlier than 195 piles stock that is not needed; ordering later gambles the buffer on nothing going wrong.
 
-Answer 1 is the attractive half-answer: 135 bags covers only the average lead-time demand, so the first heavy week or delayed delivery stocks the trader out, which is precisely the failure safety stock exists to prevent. Answer 2 doubles the buffer without a decision to raise the service level; the lesson teaches that the buffer is chosen once, deliberately, and added once, and that pushing protection higher costs disproportionately more. Answer 4 orders at the buffer line itself, which would exhaust even the safety stock before the delivery arrives.
+Answer A is the attractive half-answer: 135 bags covers only the average lead-time demand, so the first heavy week or delayed delivery stocks the trader out, which is precisely the failure safety stock exists to prevent. Answer B doubles the buffer without a decision to raise the service level; the lesson teaches that the buffer is chosen once, deliberately, and added once, and that pushing protection higher costs disproportionately more. Answer D orders at the buffer line itself, which would exhaust even the safety stock before the delivery arrives.
 
 The takeaway: the trigger fires at lead-time demand plus the chosen buffer, once, and both inputs are reviewed when demand, lead times or service ambitions move.
 
@@ -205,11 +205,11 @@ OPTIONS:
 4. The weakness is that only one stocktake is taken per year; hiring counters to run the annual count more than once will keep the records true.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The lesson opens by separating two terms beginners merge. Inventory management is the planning, monitoring and control of inventory to maintain availability and minimise cost: the managerial questions of how much, how much to buy, and when. Inventory control is the procedures and systems used to track, safeguard and maintain accurate records of stock: the operational discipline of counting what arrives, recording what leaves and keeping book and shelf in agreement. This business answers the managerial questions well and neglects the discipline that makes those answers stand on anything. Promises are made against records that overstate the shelf, so the company sells goods it does not have, and discrepancies grow silently between counts, which is why the losses surfaced cold at the annual count.
 
-Answer 2 erases the distinction the lesson exists to teach; strong purchasing judgement with weak control is exactly the combination the lesson describes as deciding on fiction. Answer 3 misreads the symptom: stock that cannot be found or promised is a record and control failure, not evidence of excess quantity. Answer 4 treats control as a counting event; counting tests the records, but control is built from the documents and movements made every day between counts.
+Answer B erases the distinction the lesson exists to teach; strong purchasing judgement with weak control is exactly the combination the lesson describes as deciding on fiction. Answer C misreads the symptom: stock that cannot be found or promised is a record and control failure, not evidence of excess quantity. Answer D treats control as a counting event; counting tests the records, but control is built from the documents and movements made every day between counts.
 
 The takeaway: management decides, control makes the records true enough for the decisions to stand on, and the business needs both.
 
@@ -227,11 +227,11 @@ OPTIONS:
 4. Unit-of-measure confusion: the record kept perfect arithmetic while the units underneath it were mixed, so the units, not the staff, must be checked first, with one agreed unit per record, the unit stated on every document, and conversions printed for receiving.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The lesson's important note calls unit-of-measure confusion the quietest way to lose stock, and this is its exact signature. Records count numbers while shelves hold things, and the unit of measure is the translation between them. Keying 720 bottles into a record kept in cartons overstated the receipt by 690 cartons on paper, and because every later issue was posted correctly in cartons, the arithmetic stayed internally perfect while the units underneath remained mixed. The result is a loss or surplus far larger than any physical event, which traces to nothing, which is why the lesson's rule is to check the units before blaming the staff: a mixed unit is a record-keeping fault, found in the documents, not on the shelf. The prevention is the note's rule set: one agreed unit per stock record, the unit stated beside every quantity on the GRN, transfer notes, pick lists and count sheets, and conversions printed so receiving counts in the unit the record expects.
 
-Answer 1 invents a culprit the pattern does not support; theft leaves no paper surplus of this scale. Answer 2 mislocates stock rather than overstatement, and the variance here is in total, not between locations. Answer 3 reasons from the record's neatness, but neat arithmetic is precisely the trap.
+Answer A invents a culprit the pattern does not support; theft leaves no paper surplus of this scale. Answer B mislocates stock rather than overstatement, and the variance here is in total, not between locations. Answer C reasons from the record's neatness, but neat arithmetic is precisely the trap.
 
 The takeaway: when a variance refuses to trace, interrogate the units before the people.
 
@@ -249,11 +249,11 @@ OPTIONS:
 4. The entire consignment should be returned unopened, because a delivery larger than the order is unacceptable in any circumstance.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The lesson's reconciliation block states the payment gate: before a company pays a supplier's invoice, careful practice matches three documents, the purchase order, the goods received note and the invoice, and payment is released only when they agree, with discrepancies investigated first. Here the match fails on quantity from the excess side: the order says 90, the receipt and invoice say 105. The dock did its part by counting and recording the true figure; the accounts team's part is to hold payment, not refuse it, and query the difference with the supplier's dispatch records to establish whether the excess was intended. If the goods are kept, the documents are brought into agreement, by amending the order or raising the proper additional authorisation, and the match completes before payment. The warehouse paperwork is the company's evidence in exactly the way the Accra cooking-oil example showed.
 
-Answer 1 pays against two of three documents; the purchase order is the third leg of the match, not an optional witness. Answer 3 reaches the order quantity by the wrong road: keeping 15 undocumented cartons creates an unexplained paper surplus in stock and an unpaid obligation, which is how excesses become the discrepancies the lesson warns about. Answer 4 destroys value and relationship over a resolvable difference; over-delivery is investigated, not auto-rejected.
+Answer A pays against two of three documents; the purchase order is the third leg of the match, not an optional witness. Answer C reaches the order quantity by the wrong road: keeping 15 undocumented cartons creates an unexplained paper surplus in stock and an unpaid obligation, which is how excesses become the discrepancies the lesson warns about. Answer D destroys value and relationship over a resolvable difference; over-delivery is investigated, not auto-rejected.
 
 The takeaway: the three documents must agree before money moves, and the discrepancy is resolved, never absorbed.
 
@@ -271,11 +271,11 @@ OPTIONS:
 4. The variances will be resolved by the annual wall-to-wall stocktake, which will investigate six months of differences at once and reset the records to a counted truth.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson's important note names forcing records to agree as the most damaging habit in warehouse recordkeeping, and the supervisor's report is its portrait: an adjustment is the conclusion of an investigation, never a shortcut around one. Three consequences follow. The real cause survives and will produce the next variance, and the next. Genuine losses, theft and damage included, dissolve into a general pool where no pattern can be seen and nobody is accountable. And the audit trail, a chronological record of who changed what and when, shows a balance corrected repeatedly, without recorded reasons, around each month-end, the exact pattern the lesson says changes the question from why this stock is short to who is hiding what. The reconciliation procedure is compare, recount, trace the movements through their documents, adjust with a stated reason and an authoriser's approval, and fix the cause; the note adds that small recurring variances deserve as much attention as one large one, precisely because nobody investigates what looks trivial.
 
-Answer 1 accepts the tolerance myth the lesson dismantles. Answer 2 leaps to punishment without investigation, inverting the counting-as-diagnosis discipline; the Rotterdam bearing example found a process fault, not thieves. Answer 4 postpones a traceable pattern until its trail has gone cold, the exact weakness cycle counting exists to remove.
+Answer A accepts the tolerance myth the lesson dismantles. Answer B leaps to punishment without investigation, inverting the counting-as-diagnosis discipline; the Rotterdam bearing example found a process fault, not thieves. Answer D postpones a traceable pattern until its trail has gone cold, the exact weakness cycle counting exists to remove.
 
 The takeaway: a variance is a question, not a verdict, and a repeated small question at the same location is the loudest signal in the building.
 

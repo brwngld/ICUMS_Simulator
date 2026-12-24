@@ -30,11 +30,11 @@ OPTIONS:
 4. Nobody is answerable, because goods carried by sea travel entirely at the cargo owner's risk and no claim can ever be made for them.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The lesson's allocation is that blame follows responsibility. The carriage was performed by the carrier under its contract of carriage, and responsibility for the condition of goods while they are being carried attaches to the carrier within the limits of that contract. The forwarder booked on time, prepared accurate documents, and handed the goods to a competently selected carrier, so its record shows the diligence that is an agent's standard: it answers for the quality of its arranging, and on these facts the arranging was sound. Claims for the damage itself are examined against the transport document and the contract of carriage, and any recovery through cargo insurance is a process of its own.
 
-Answer 1 is the exact misconception the lesson dismantles: organising a shipment does not make the forwarder the carrier, and the arranger is not automatically to blame for everything that happens between two ports. Answer 3 misaddresses the complaint: the shipping agent is appointed to represent the shipping line in a designated port and works for the line's port business, not for cargo owners, so it is the wrong addressee for a cargo problem. Answer 4 overcorrects into despair; the goods are not beyond remedy, and the contract of carriage is precisely where a claim begins.
+Answer A is the exact misconception the lesson dismantles: organising a shipment does not make the forwarder the carrier, and the arranger is not automatically to blame for everything that happens between two ports. Answer C misaddresses the complaint: the shipping agent is appointed to represent the shipping line in a designated port and works for the line's port business, not for cargo owners, so it is the wrong addressee for a cargo problem. Answer D overcorrects into despair; the goods are not beyond remedy, and the contract of carriage is precisely where a claim begins.
 
 The takeaway: the arranger answers for the arranging, the carrier for the carrying — name the role correctly before demanding the remedy.
 
@@ -52,11 +52,11 @@ OPTIONS:
 4. The service bought decides the responsibility taken: the first forwarder, acting as agent, answers for the quality of its arranging — competence, timely booking, accurate documents, honest communication — while the second, acting as principal by issuing its own transport document and contracting for the movement, takes on carrier-like responsibility for what it has promised.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The distinction turns on one question: is the forwarder arranging someone else's carriage, or answering for the movement itself? The first forwarder booked carriage performed by a shipping line and arranged the surrounding services on the customer's instructions, so it acts as an agent, and its standard is diligence: competence in its field, timely booking, accurate documents, and honest communication. The second forwarder issued its own transport document and contracted to be responsible for the movement, so it acts as a principal and takes on carrier-like responsibility for what it has promised. This is more common than beginners expect: forwarders handling consolidated cargo issue their own house bills of lading to the shipper while the ocean carrier issues its master bill to the forwarder, and forwarders accepting end-to-end multimodal movements act the same way.
 
-Answer 1 denies the second case entirely; a principal forwarder has taken real responsibility for the movement. Answer 2 erases the distinction from the other side: booking space as an agent does not turn a forwarder into a carrier. Answer 3 confuses transport responsibility with customs accountability — issuing a transport document never makes a forwarder the importer of record; accountability to the destination customs administration stays with the importer or whichever party the transaction's terms make responsible.
+Answer A denies the second case entirely; a principal forwarder has taken real responsibility for the movement. Answer B erases the distinction from the other side: booking space as an agent does not turn a forwarder into a carrier. Answer C confuses transport responsibility with customs accountability — issuing a transport document never makes a forwarder the importer of record; accountability to the destination customs administration stays with the importer or whichever party the transaction's terms make responsible.
 
 The takeaway: before judging a forwarder's responsibility, ask which service was bought — the arranging, or the movement itself.
 
@@ -74,11 +74,11 @@ OPTIONS:
 4. The shipping line that carried the goods is accountable, because the customs declaration must agree with the transport document it issued.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Representation does not transfer accountability. In Ghana the licensed clearing agent lodges the customs declaration in ICUMS and arranges duty payment, but does so on the importer's behalf; the party accountable to the customs administration is the importer, and the underlying duty to provide truthful and accurate information remains with the importer. The agent's role is a customs role — preparing and lodging the declaration with professional diligence — not a promise that the information behind it is true. The agent's own duties are separate and real: to ask the right questions, to check what it reasonably can, and to warn the customer early; but diligence on the agent's side and honesty on the importer's are two obligations, not one transferable one.
 
-Answer 1 makes lodging a declaration the same as becoming the importer of record; it is not, any more than a forwarder organising a shipment becomes the importer. Answer 3 is the comfortable misconception the lesson warns against: supplying the data is the client's contribution, but the accountability question — who answers to customs for a false declaration — is answered by who the importer is, not by who typed the fields. Answer 4 assigns accountability to the wrong function entirely; the shipping line carried the goods and plays no part in the truthfulness of the import declaration.
+Answer A makes lodging a declaration the same as becoming the importer of record; it is not, any more than a forwarder organising a shipment becomes the importer. Answer C is the comfortable misconception the lesson warns against: supplying the data is the client's contribution, but the accountability question — who answers to customs for a false declaration — is answered by who the importer is, not by who typed the fields. Answer D assigns accountability to the wrong function entirely; the shipping line carried the goods and plays no part in the truthfulness of the import declaration.
 
 The takeaway: the declarant lodges, the importer answers — handing information to a licensed professional does not hand away the duty to tell the truth.
 
@@ -96,11 +96,11 @@ OPTIONS:
 4. The lines should be merged into one unnamed lump sum, because itemised charges conceal the true price from the customer.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 A quotation's lines belong to three families, and the trainee has met all three. The freight rate is the core price of the movement itself: the ocean charge for carrying the cargo, built on its pricing basis. Surcharges are additional charges attached to the main carriage that recover specified costs or operating conditions: the bunker adjustment factor reflects the cost of the fuel a vessel burns, the currency adjustment factor reflects exchange-rate movements, and the ISPS charge recovers the cost of security measures required in ports and on ships; they can change when the underlying cost changes, which is one reason quotations carry validity periods. Local and additional service charges — terminal handling at origin and again at destination, the documentation fee for issuing the bill of lading, and their fellows — cover the handling and services at each end that sit outside the main carriage. Itemisation is a courtesy to the customer: named lines let a reader spot what is excluded before accepting, which is the last cheap moment to do so.
 
-Answer 1 is wrong because these charges are not optional; cargo cannot move without terminal handling, security, and documents. Answer 2 mistakes commercial charges for taxes; customs duties are a separate matter and sit in the exclusions. Answer 4 is backwards: an unnamed lump sum is what hides exclusions, and the lesson's warning is precisely that a headline-only quotation is incomplete, not cheaper.
+Answer A is wrong because these charges are not optional; cargo cannot move without terminal handling, security, and documents. Answer B mistakes commercial charges for taxes; customs duties are a separate matter and sit in the exclusions. Answer D is backwards: an unnamed lump sum is what hides exclusions, and the lesson's warning is precisely that a headline-only quotation is incomplete, not cheaper.
 
 The takeaway: name the family of every line — rate, surcharge, or local charge — and read the exclusions before the price.
 
@@ -118,11 +118,11 @@ OPTIONS:
 4. Reject both offers, because quotations that cover different scopes may never be compared or accepted, and a fresh tender is the only permitted course.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The comparison method is to make the quotations comparable first, then weigh price, transit time, service coverage, and conditions together. Quote 1's headline stops at the port; the destination terminal handling, clearance assistance, and delivery it omits will arrive anyway, either as a second invoice or as a stoppage at destination until they are paid, and adding them back brings the true cost close to Quote 2. Its transhipment adds a connection that can slip against a fixed installation date, and its transit is longer besides. Its validity of seven days expires before the importer's ten-day internal approval could even accept it, so the price would need reconfirmation — and where scopes are unequal, the honest course is to ask for a re-quote on identical terms. On these facts Quote 2, dearer on paper, is the better total cost under dependable conditions.
 
-Answer 2 worships the headline; the lowest figure is frequently not the lowest cost once exclusions are priced. Answer 3 treats the differences as cosmetic, but the exclusions are certain to be charged and the schedule risk lands on the installation date itself. Answer 4 overstates the rule; different scopes are normal, and the remedy is to correct the comparison, not to abandon both offers.
+Answer B worships the headline; the lowest figure is frequently not the lowest cost once exclusions are priced. Answer C treats the differences as cosmetic, but the exclusions are certain to be charged and the schedule risk lands on the installation date itself. Answer D overstates the rule; different scopes are normal, and the remedy is to correct the comparison, not to abandon both offers.
 
 The takeaway: compare like with like, add back what is missing, weigh time and reliability against the deadline, and respect the validity date.
 
@@ -140,11 +140,11 @@ OPTIONS:
 4. The carrier must rebook the container on the next sailing at no extra cost, because the booking confirmation's guarantees cannot be defeated by a trucking delay.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The two cut-offs protect different things, and both bind. The cargo cut-off is the deadline by which the packed container, with its verified gross mass declared, must be inside the terminal or container freight station, because the terminal needs time to plan the stowage of the vessel. The documentation cut-off is the deadline for finalising the shipping instructions from which the bill of lading is prepared. The exporter met the second and missed the first: paperwork cannot load a container, and a container that misses the cargo cut-off physically misses the vessel. The usual outcome is a rollover to the next sailing — about a week of transit on a weekly service — with possible additional handling or storage costs, and every downstream plan slipping with it. Prevention is procedural: work backwards from both dates on the booking confirmation, confirm trucking against the earlier of them, and escalate before a deadline passes rather than after it.
 
-Answer 1 treats the documentation cut-off as the only deadline; the confirmation states both, for the shipper to plan around. Answer 3 forgets that a confirmed booking is space on a planned service, not a guarantee of loading whatever happens. Answer 4 invents a remedy that does not exist; a missed cut-off is a missed cut-off, whatever caused the delay.
+Answer A treats the documentation cut-off as the only deadline; the confirmation states both, for the shipper to plan around. Answer C forgets that a confirmed booking is space on a planned service, not a guarantee of loading whatever happens. Answer D invents a remedy that does not exist; a missed cut-off is a missed cut-off, whatever caused the delay.
 
 The takeaway: cargo can be perfectly documented and still miss the vessel — the cargo cut-off is a physical deadline, not a formality.
 
@@ -162,11 +162,11 @@ OPTIONS:
 4. The packing list names the true buyer and therefore overrides the transport document automatically, so clearance can proceed on the packing list without any amendment.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The flow from instruction to document is mechanical, and that is its danger: the carrier's documentation staff do not investigate the goods, they read the shipping instructions and produce the transport document from them, and that document feeds the manifest and must agree with the customs declaration at destination. The bill of lading is a receipt for the goods, evidence of the contract of carriage, and a document of title — possession of the original controls the right to claim the goods — so release and clearance follow the paper, and a document naming a party with nothing to do with the transaction invites questions and holds. Correcting it after the sailing means an amendment through the carrier, with fees, administration, and a container waiting while identity checks run. All of it was preventable at the only free moment: checking the instructions against the invoice and packing list, name against name, before the documentation cut-off.
 
-Answer 1 blames the wrong party; the carrier documents what it is told, and the instructions are the shipper's authoritative statement, which the shipper owns when wrong. Answer 2 understates a field that controls delivery. Answer 4 invents an override that does not exist; documents do not correct each other automatically.
+Answer A blames the wrong party; the carrier documents what it is told, and the instructions are the shipper's authoritative statement, which the shipper owns when wrong. Answer B understates a field that controls delivery. Answer D invents an override that does not exist; documents do not correct each other automatically.
 
 The takeaway: the instruction is the head of the document chain — catch the error there, where catching it is free.
 
@@ -184,11 +184,11 @@ OPTIONS:
 4. The exporter holds the house bill of lading issued by the consolidating forwarder, which contracted with the exporter for its consignment; the carrier issued one master bill of lading to the forwarder for the sealed container, showing the forwarder as shipper and its destination agent as consignee.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The documents mirror the contracts. The exporter's contract is with the consolidating forwarder, which answers for the movement as principal, so the exporter holds the house bill of lading the forwarder issued for its consignment — showing its own parties, cargo description, marks, and quantities. The forwarder in turn contracted with the ocean line for the whole sealed container, so the carrier issued exactly one master bill of lading, to the forwarder, showing the forwarder as its customer and the forwarder's Antwerp agent as the party to receive the box, commonly described as said to contain the house consignments. That house document is what the exporter presents to its bank, and at destination the consignee claims the goods against it from the forwarder's agent, who deconsolidates the container.
 
-Answer 1 confuses performing the carriage with contracting for it; the line never contracted with the exporter, so its document never reaches the exporter's hands. Answer 2 invents a sharing of the carrier's document that does not happen; the master covers one unit for one customer, the consolidator. Answer 3 reverses the sequence: documents issue in both directions before the container sails, which is exactly why the bank can be paid against paperwork for goods still at sea.
+Answer A confuses performing the carriage with contracting for it; the line never contracted with the exporter, so its document never reaches the exporter's hands. Answer B invents a sharing of the carrier's document that does not happen; the master covers one unit for one customer, the consolidator. Answer C reverses the sequence: documents issue in both directions before the container sails, which is exactly why the bank can be paid against paperwork for goods still at sea.
 
 The takeaway: one container, one master held by the consolidator, one house per shipper — the paper follows the contracts, and the LCL exporter's paper is the house bill.
 
@@ -206,11 +206,11 @@ OPTIONS:
 4. The two quotations cannot both be honest, because LCL and FCL are calculated from the same single tariff line.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Both men are describing the same product from different ends. An LCL rate genuinely costs more per unit of volume than an FCL rate, for structural reasons: it must recover the work the consolidator does that the line never sees — receiving many shippers' lots, handling each consignment at the origin container freight station, weighing and measuring it, building the container, breaking it at the destination, separating and storing the consignments, and issuing a separate house document for every customer. But the small shipper pays that higher unit price only on the space actually used: two pallets are rated on about six cubic metres, not on a whole container, so the LCL total comes far below the cost of booking a box that would travel mostly air. FCL wins the comparison when the goods fill most of the container; the per-unit line alone never decides.
 
-Answer 2 lifts a per-unit fact into a total-cost conclusion, which is exactly the trader's error. Answer 3 makes the mirror-image error, treating sharing as automatically cheaper; for a nearly full box it is not, which is why the forwarder advises growing shippers to revisit the choice honestly. Answer 4 is simply false: LCL and FCL are different products priced on different bases, and both quotations can be honest.
+Answer B lifts a per-unit fact into a total-cost conclusion, which is exactly the trader's error. Answer C makes the mirror-image error, treating sharing as automatically cheaper; for a nearly full box it is not, which is why the forwarder advises growing shippers to revisit the choice honestly. Answer D is simply false: LCL and FCL are different products priced on different bases, and both quotations can be honest.
 
 The takeaway: LCL is the small shipper's bargain and FCL the nearly-full shipper's — decide on the total cost for your consignment, not the unit rate.
 
@@ -228,11 +228,11 @@ OPTIONS:
 4. Forwarder A's milestone plan prevents the missed connection, so its client's container makes the onward sailing after all, while only B's cargo is rolled.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Active monitoring means working to the milestone plan: every open shipment has expected milestones with expected dates, a named person confirms each as it falls due, and any milestone not confirmed by its date is treated as a question to investigate, not as news to wait for. When Forwarder A's transhipment alert fires, the exception sequence runs in order — identify, investigate, communicate, resolve — and investigate comes before communicating, because telling a customer something that later proves wrong costs more credibility than a later answer costs patience. Having verified the missed connection and the realistic new dates, A tells its client the same day, with options and a promised next update; the client, which has done nothing wrong, still hears the problem from its forwarder, with time to plan. That is the position good service is given from: the forwarder normally knows before the customer does.
 
-Answer 1 waits for someone else to break the news; carriers record status events against references, but passivity cedes the forwarder's duty to watch and inform. Answer 3 is passive tracking described as a virtue; its predictable failures are exactly this one — the client notices first and gets answers from memory or stale screens. Answer 4 confuses detecting an exception with preventing it; the plan alerts, it does not keep a congested hub from sailing.
+Answer A waits for someone else to break the news; carriers record status events against references, but passivity cedes the forwarder's duty to watch and inform. Answer C is passive tracking described as a virtue; its predictable failures are exactly this one — the client notices first and gets answers from memory or stale screens. Answer D confuses detecting an exception with preventing it; the plan alerts, it does not keep a congested hub from sailing.
 
 The takeaway: the exception is the same in both offices; the service differs in who knows first, who verifies, and who speaks early.
 
@@ -250,11 +250,11 @@ OPTIONS:
 4. The proposal must be rejected: an invented milestone fails immediately, again when the truth emerges, and finally in the record; the professional answer states what is verified, admits what is not yet known, and commits to a time to report back after checking.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The rule has no exceptions: never guess, and never invent a milestone, a cause, or a date to calm a customer. The invented reassurance fails three times. It fails immediately, because the customer acts on it — rebooking deliveries and promising its own customers dates that rest on nothing. It fails again when the truth emerges, because the customer learns that this office, under pressure, says things that are not true, and every future statement from it is discounted accordingly. And it fails in the record, because the falsehood entered the file as confidently as a fact, and a file that mixes invention with fact protects nobody in a dispute. The professional formula costs nothing: state what is verified, state plainly what is not yet known, and commit to a time — check the milestone plan and the carrier, then call back by a named hour.
 
-Answer 1 exempts emergencies, which is exactly when the rule binds hardest; the invented answer is always available, and that availability is the danger. Answer 2 replaces verification with belief, and belief presented as fact is still a falsehood the customer will act on. Answer 3 confuses honesty with silence; saying nothing abandons the customer to its fear, while the verified-so-far answer preserves trust and sets a real obligation.
+Answer A exempts emergencies, which is exactly when the rule binds hardest; the invented answer is always available, and that availability is the danger. Answer B replaces verification with belief, and belief presented as fact is still a falsehood the customer will act on. Answer C confuses honesty with silence; saying nothing abandons the customer to its fear, while the verified-so-far answer preserves trust and sets a real obligation.
 
 The takeaway: you may not know, and you must not invent — verify, then speak, with a deadline for the rest.
 
@@ -272,11 +272,11 @@ OPTIONS:
 4. The difference is luck: X's vessel suffered the longer delay, and the two clients' expectations were identical.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Expectations are managed at booking, and the two forwarders managed them differently. Transit times, ETDs, and ETAs are estimates: honest projections of what normal operating conditions should produce, not guaranteed appointments. X sold certainty the ocean cannot offer, so when weather moved the vessel the client heard a promise breaking, and reacted to a betrayal. Y's client had accepted the three-part bargain at booking — dates are estimates under normal conditions, cut-offs and documentation deadlines are firm, and the forwarder's commitment is not to control the ocean but to report the truth promptly, verified — so the same news arrived as information to plan around: a revised estimate, its verified cause, and a promised next update. A customer told the truth early interprets a delay as the operation of the world; a customer sold certainty interprets the same delay as a failure of trust.
 
-Answer 2 mistakes the estimate for a guarantee; the E on the ETA is the industry's honest word for uncertainty. Answer 3 mistakes expectation for indifference; Y's client still adjusts its plans, it was simply never promised the impossible. Answer 4 denies the mechanism the scenario isolates: the delays are similar, and only the expectations differ.
+Answer B mistakes the estimate for a guarantee; the E on the ETA is the industry's honest word for uncertainty. Answer C mistakes expectation for indifference; Y's client still adjusts its plans, it was simply never promised the impossible. Answer D denies the mechanism the scenario isolates: the delays are similar, and only the expectations differ.
 
 The takeaway: manage expectations at booking — tell the truth early, so that the truth, when it changes, is trusted.
 

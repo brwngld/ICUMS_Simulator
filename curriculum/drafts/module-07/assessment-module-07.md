@@ -29,11 +29,11 @@ OPTIONS:
 4. The cut-off exists so that the terminal can raise its invoices; once the shipper settles the terminal charges, the container can still make the sailing.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 A sailing is an engineered operation planned from its cut-off position, and the lesson names the three bodies of data that must be final before the plan can be built: the stowage plan, which decides where every container sits aboard and depends on verified weights; the export declaration and the vessel's manifest data, which must be complete before departure; and the VGM verification for every box. Once the cut-off passes, the plan is closed. A container that arrives afterwards is, in the lesson's words, a container the plan never accounted for, and the remedy is a rollover to the next sailing, about a week later on a weekly service.
 
-Answer 1 treats the refusal as discretionary, but the gate is not queue discipline; it exists so that the plans can be built from facts, and a plan cannot be rebuilt around a box that gates in late. Answer 3 seizes the partial truth that VGM matters and ignores that the weights are one of three data sets that close with the cut-off, alongside stowage and manifest information. Answer 4 mistakes an operational planning deadline for a billing milestone; settlement does not rebuild a stowage plan.
+Answer A treats the refusal as discretionary, but the gate is not queue discipline; it exists so that the plans can be built from facts, and a plan cannot be rebuilt around a box that gates in late. Answer C seizes the partial truth that VGM matters and ignores that the weights are one of three data sets that close with the cut-off, alongside stowage and manifest information. Answer D mistakes an operational planning deadline for a billing milestone; settlement does not rebuild a stowage plan.
 
 The takeaway: the cargo cut-off is immovable because the whole sailing's loading plan is built from the cut-off position, so plan to beat it by a day.
 
@@ -51,11 +51,11 @@ OPTIONS:
 4. Consignee details are purely a destination customs matter, so the ocean cut-offs have no bearing on changing them.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson teaches two separate clocks before a sailing. The cargo cut-off closes the terminal's gate against the packed container and its declared VGM; the documentation cut-off is the deadline for finalising the shipping instruction, the consignee, cargo description, weights, marks and container details from which the carrier prepares the bill of lading. Gate-in satisfies only the first clock. After the documentation cut-off, the details stand as submitted for the vessel's papers, so a consignee change is an amendment to be requested and confirmed with the carrier, subject to the carrier's procedures and costs, never a quiet edit assumed to have taken effect.
 
-Answer 1 collapses the two deadlines into one and assumes a change can wait until arrival; the transport document is prepared, issued and used long before the vessel berths at destination. Answer 2 swings to the opposite extreme: the lesson says alterations after the cut-off are amendments, which are possible but must be arranged, not impossible. Answer 4 misplaces the responsibility; the consignee appears on the carrier's transport document, which is prepared at origin from the shipping instruction.
+Answer A collapses the two deadlines into one and assumes a change can wait until arrival; the transport document is prepared, issued and used long before the vessel berths at destination. Answer B swings to the opposite extreme: the lesson says alterations after the cut-off are amendments, which are possible but must be arranged, not impossible. Answer D misplaces the responsibility; the consignee appears on the carrier's transport document, which is prepared at origin from the shipping instruction.
 
 The takeaway: beating the cargo cut-off does not clear the paperwork; both cut-offs govern, and each sailing's actual dates are read from the booking confirmation.
 
@@ -73,11 +73,11 @@ OPTIONS:
 4. The port of loading must be Tema, because it is the larger container port and every service on the coast loads there first.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 A port rotation is the planned sequence of ports a vessel visits, read in calling order, and the service repeats its rotation voyage after voyage. On the leg that concerns this trader, the vessel sails from Europe, calls at Tema, then Lome, and returns to Rotterdam: the port of loading is Lome, where the cargo is loaded aboard, and the port of discharge is Rotterdam, where it is unloaded. Reading the rotation is also how a shipper confirms that a service can carry the cargo at all: both the origin and the destination must appear in the string, in the right order for the direction of the shipment.
 
-Answer 2 reads the published list as a diary of the whole loop and forgets that the rotation repeats; the first port listed is not the loading port for every direction of trade. Answer 3 invents a rule; a rotation lists each port once per loop precisely because the service returns to it voyage after voyage. Answer 4 substitutes commercial folklore for the schedule: a port's prominence in the region has no bearing on which ports a named service calls, or in what order.
+Answer B reads the published list as a diary of the whole loop and forgets that the rotation repeats; the first port listed is not the loading port for every direction of trade. Answer C invents a rule; a rotation lists each port once per loop precisely because the service returns to it voyage after voyage. Answer D substitutes commercial folklore for the schedule: a port's prominence in the region has no bearing on which ports a named service calls, or in what order.
 
 The takeaway: read the rotation in calling order for the direction of the cargo, and the port of loading and port of discharge identify themselves.
 
@@ -95,11 +95,11 @@ OPTIONS:
 4. The consignment pays a share of the whole unit load's chargeable weight, because once the cartons are built into an aircraft pallet they are charged as part of that unit load.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Chargeable weight is the greater of the actual gross weight and the volumetric weight, applied to the consignment's own figures. The volumetric weight of one carton is 50 x 40 x 30, which is 60,000 cubic centimetres, divided by the IATA divisor of 6,000: 10 kilograms. Five identical cartons give a total volumetric weight of 50 kilograms against a total gross weight of 70 kilograms. The actual weight is greater, so the consignment is charged on 70 chargeable kilograms. This is the mirror image of the light, bulky case the lesson dramatised: here the cargo exhausts the aircraft's payload before its space, so the scales, not the tape measure, decide the freight.
 
-Answer 1 commits the inverse of the lesson's cardinal error: volumetric weight does not always govern; the rule is a comparison, and this time the actual weight wins. Answer 3 adds the two measures together, but they are alternatives in a comparison, never a sum; adding them would charge the same kilograms twice. Answer 4 merges the consignment into its unit load, but chargeable weight is assessed on each consignment's own weights, not on the consolidated unit load it later travels in.
+Answer A commits the inverse of the lesson's cardinal error: volumetric weight does not always govern; the rule is a comparison, and this time the actual weight wins. Answer C adds the two measures together, but they are alternatives in a comparison, never a sum; adding them would charge the same kilograms twice. Answer D merges the consignment into its unit load, but chargeable weight is assessed on each consignment's own weights, not on the consolidated unit load it later travels in.
 
 The takeaway: compute both weights for the consignment, charge the greater, and never assume in advance which one will win.
 
@@ -117,11 +117,11 @@ OPTIONS:
 4. Acceptance compares the physical consignment with the documents and the booking, and the three must agree, so the discrepancy stops acceptance until it is resolved, and the cargo does not fly until then.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 Cargo acceptance is the airline's gatekeeping process, performed by the airline or its ground handling agent at the terminal, and its decisive principle is that the goods, the documents and the booking must agree. The physical check counts the pieces against the document, so a consignment presenting ten cartons against twelve on the air waybill data and the booking is a discrepancy that stops the process until it is resolved: the documents are corrected or the missing pieces are found. Until then the consignment is not accepted, and if the fault is not fixed before the acceptance cut-off, the cargo misses the flight, whatever the departure board says.
 
-Answer 1 treats a confirmed booking as a guarantee of acceptance, but the booking assures space on the flight; acceptance is a separate gate that the consignment itself must pass. Answer 2 waves the discrepancy through, yet goods and a document that contradicts them are exactly what acceptance exists to stop, because the paperwork travels with the cargo into customs at the destination. Answer 3 hands the count to the forwarder, but the count at acceptance is the airline-side comparison of the physical goods against the document.
+Answer A treats a confirmed booking as a guarantee of acceptance, but the booking assures space on the flight; acceptance is a separate gate that the consignment itself must pass. Answer B waves the discrepancy through, yet goods and a document that contradicts them are exactly what acceptance exists to stop, because the paperwork travels with the cargo into customs at the destination. Answer C hands the count to the forwarder, but the count at acceptance is the airline-side comparison of the physical goods against the document.
 
 The takeaway: at acceptance the consignment is measured against its papers, and any disagreement stops the process until goods and papers agree.
 
@@ -139,11 +139,11 @@ OPTIONS:
 4. Consignments on dedicated freighter aircraft are exempt from screening, because no passengers are carried on the flight.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Air cargo is security cargo: no consignment may be loaded unless its security status is established. The lesson teaches two broad routes, described generically because each country implements them through its own national regime. Cargo from an approved trusted shipper, commonly described as a known consignor, enters the air side on the strength of that shipper's assessed supply-chain controls, and the approval is conditional on maintaining the required procedures. Every other consignment must be screened, by scanning equipment or physical examination, before or at acceptance into the air side, and the status travels with the cargo as data and paperwork. Cargo whose status cannot be established is not loaded; it waits, which in practice can mean a missed flight.
 
-Answer 2 narrows security to dangerous goods, but screening examines cargo for prohibited articles whatever the commodity. Answer 3 converts an assessed approval into a self-declaration, which is precisely what the concept does not allow: trusted-shipper status is earned through sustained compliant procedures, not asserted at the desk. Answer 4 invents a freighter exemption; the security concern is the loaded aircraft and the air cargo chain, not the passenger cabin alone.
+Answer B narrows security to dangerous goods, but screening examines cargo for prohibited articles whatever the commodity. Answer C converts an assessed approval into a self-declaration, which is precisely what the concept does not allow: trusted-shipper status is earned through sustained compliant procedures, not asserted at the desk. Answer D invents a freighter exemption; the security concern is the loaded aircraft and the air cargo chain, not the passenger cabin alone.
 
 The takeaway: security status is part of the acceptance picture, so allow time for it before the cut-off and never assume it can be claimed on the day.
 
@@ -161,11 +161,11 @@ OPTIONS:
 4. One forty-foot dry container for everything, because cargo securing straps can restrain the excavator safely between the cartons.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson's selection rule turns on the cargo's own dimensions. An excavator wider than a standard container's internal width is out-of-gauge cargo, and out-of-gauge cargo points to a flat rack: a platform with fixed or collapsible end structures but no sides and no roof, built for items that are wider, longer or simply not rectangular, with lashing, securing and weather protection planned as part of the loading. The spare parts are ordinary general cargo with no special requirement, so they take a dry container beside the flat rack.
 
-Answer 2 is the attractive trap, and it fails on one word: width. An open-top has a removable roof for top loading, which answers cargo that is too tall for the door aperture or too awkward to load through doors, but its sides are fixed, so cargo wider than the box cannot sit inside it. Answer 1 fails because a high cube adds height on the same footprint; the internal width is unchanged, and no amount of extra height admits a load that is too wide. Answer 4 ignores both the width and the lesson's compatibility rule: heavy machinery braced among fragile cartons is an inadvisable mix even if it physically fit.
+Answer B is the attractive trap, and it fails on one word: width. An open-top has a removable roof for top loading, which answers cargo that is too tall for the door aperture or too awkward to load through doors, but its sides are fixed, so cargo wider than the box cannot sit inside it. Answer A fails because a high cube adds height on the same footprint; the internal width is unchanged, and no amount of extra height admits a load that is too wide. Answer D ignores both the width and the lesson's compatibility rule: heavy machinery braced among fragile cartons is an inadvisable mix even if it physically fit.
 
 The takeaway: characterise the cargo first, then choose the box; top loading answers height, and only a flat rack answers width.
 
@@ -183,11 +183,11 @@ OPTIONS:
 4. Volume is irrelevant to the decision; the exporter should simply alternate between FCL and LCL from one shipment to the next.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The lesson's first decision factor is volume against a full box: a twenty-foot container offers about 33 cubic metres, and three pallets of roughly 8 cubic metres use only a fraction of it, which makes the consignment a natural LCL. An LCL shipment occupies part of a container and is consolidated with other shippers' cargo at a container freight station, and the consolidated box is sealed and moves as one unit, exactly like any container. The choice should then weigh the remaining factors: cost per unit, handling risk at stuffing and deconsolidation, the earlier CFS cut-off, and cargo sensitivity.
 
-Answer 1 asserts that FCL is always cheaper; the lesson teaches the opposite shape: at low volumes the LCL share usually costs less in total, and the crossing point arrives well before a box is full, so the exporter would pay for space it does not use. Answer 3 describes LCL cargo as unsealable, but the seal travels on the consolidated container's doors, not on individual consignments, and the container number identifies the box wherever it moves. Answer 4 replaces the decision with a habit; the five factors exist because the shipment, not a formula, decides.
+Answer A asserts that FCL is always cheaper; the lesson teaches the opposite shape: at low volumes the LCL share usually costs less in total, and the crossing point arrives well before a box is full, so the exporter would pay for space it does not use. Answer C describes LCL cargo as unsealable, but the seal travels on the consolidated container's doors, not on individual consignments, and the container number identifies the box wherever it moves. Answer D replaces the decision with a habit; the five factors exist because the shipment, not a formula, decides.
 
 The takeaway: neither FCL nor LCL is universally right; small, occasional volumes are LCL's natural ground, packed well for the neighbours a shared box brings.
 
@@ -205,11 +205,11 @@ OPTIONS:
 4. Four TEU, because the high cube counts as one FEU, generally equal to two TEU, and each twenty-foot box counts as one TEU.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The twenty-foot equivalent unit measures nominal length: one TEU is one nominal twenty-foot container, and one FEU is one nominal forty-foot container, generally equal to two TEUs. The booking covers one forty-foot box and two twenty-foot boxes: the forty-foot high cube counts as one FEU, that is two TEU, and each twenty-foot box counts as one TEU, giving four TEU in total. The high cube's extra height changes nothing, because the unit measures the nominal length, not the volume; the lesson makes this explicit when it notes that a forty-foot high cube still counts as one FEU despite standing a foot taller than the standard box.
 
-Answer 1 counts physical boxes, which confuses the number of units handled with the capacity measure in which vessels, ports and the industry count their business. Answer 2 awards the high cube a third unit for its extra height, but the TEU has no volumetric exchange rate; the high cube's roughly 75 to 76 cubic metres change the cargo plan, not the count. Answer 3 ties the count to the fill, yet TEU and FEU measure container capacity, not the cargo actually carried; an empty forty-foot box is still one FEU.
+Answer A counts physical boxes, which confuses the number of units handled with the capacity measure in which vessels, ports and the industry count their business. Answer B awards the high cube a third unit for its extra height, but the TEU has no volumetric exchange rate; the high cube's roughly 75 to 76 cubic metres change the cargo plan, not the count. Answer C ties the count to the fill, yet TEU and FEU measure container capacity, not the cargo actually carried; an empty forty-foot box is still one FEU.
 
 The takeaway: count TEUs from the nominal length of the boxes booked, and let a high cube's height influence the load plan, never the arithmetic.
 
@@ -227,11 +227,11 @@ OPTIONS:
 4. On the number of crates, because consolidated cargo is charged by the handling unit rather than by weight or measurement.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Weight or measurement rating exists because a consignment can exhaust either the vessel's weight allowance or its space, so the tariff charges whichever measure produces the higher quantity: weight in metric tonnes against measurement in cubic metres, the greater becoming the revenue tonnes charged. Six crates weighing 9 tonnes and measuring 8 cubic metres convert to 9 against 8, so the weight wins and the consignment is charged on 9 revenue tonnes. This is the dense-cargo mirror image of the lesson's worked case, in which light plastic household goods paid on 6.8 cubic metres rather than 2.4 tonnes; the method is identical, only the winner changes with the cargo.
 
-Answer 1 assumes LCL is always charged on space, which would undercharge exactly the dense cargo that fills a box's weight allowance long before its volume; weight governs only when it is the greater figure, as it is here. Answer 3 adds the two measures, but they are alternatives in a comparison, never combined; adding them would charge part of the consignment twice. Answer 4 invents a per-package basis, while consolidation rates are built on the consignment's weight or measurement.
+Answer A assumes LCL is always charged on space, which would undercharge exactly the dense cargo that fills a box's weight allowance long before its volume; weight governs only when it is the greater figure, as it is here. Answer C adds the two measures, but they are alternatives in a comparison, never combined; adding them would charge part of the consignment twice. Answer D invents a per-package basis, while consolidation rates are built on the consignment's weight or measurement.
 
 The takeaway: under W/M, convert the consignment to both tonnes and cubic metres, charge the higher, and let the figures, not the cargo's appearance, choose the basis.
 
@@ -249,11 +249,11 @@ OPTIONS:
 4. Forwarder Q should be chosen automatically, because a door-to-door quotation is always better value than a port-to-port quotation regardless of the figures.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The two quotations are built on different scopes, so the headline comparison measures scope, not value. Rebuilt to equal scope, Forwarder P's offer is 2,300 plus the 480 US dollars of destination charges it excludes, which is 2,780; Forwarder Q's 2,700 already covers the door. On equal scope Q is 80 US dollars cheaper, and the colleague's 400-dollar saving reverses once the destination tail is priced. The lesson's reading method is exactly this rebuild: read each quotation down to its lines, base freight, surcharges and origin local charges, add the destination charges it excludes, and compare only totals that cover the same scope, before weighing conditions such as validity.
 
-Answer 1 repeats the headline error and pairs it with the lesson's most expensive assumption, that destination charges are minor extras; the local tail can rival the main carriage itself. Answer 2 abandons comparison altogether and forfeits the line-by-line discipline that makes quotations readable. Answer 4 buys inclusiveness as such, yet door to door is not automatically value; Q wins here on the rebuilt figures, not on its scope label.
+Answer A repeats the headline error and pairs it with the lesson's most expensive assumption, that destination charges are minor extras; the local tail can rival the main carriage itself. Answer B abandons comparison altogether and forfeits the line-by-line discipline that makes quotations readable. Answer D buys inclusiveness as such, yet door to door is not automatically value; Q wins here on the rebuilt figures, not on its scope label.
 
 The takeaway: rebuild both quotations to the same scope, then compare price, then conditions; a low headline measures what is missing, not what is saved.
 
@@ -271,11 +271,11 @@ OPTIONS:
 4. Freight collect, with the buyer free to take delivery on arrival and settle the freight afterwards at its convenience.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 A freight collect designation indicates that the charges are payable at destination, or by the designated receiving party, under the agreed arrangement. The lesson links the marking to the sales terms: under Incoterms 2020 the E and F rules place the arrangement of the main carriage with the buyer, and where the buyer arranges the carriage the movement is commonly booked on collect terms so the carrier recovers its charges at the far end. Because carriers release cargo against settlement, the exporter should confirm before booking that the buyer can and will pay promptly, since a slow or unreachable consignee strands the cargo at destination, out of the exporter's control.
 
-Answer 2 flips the logic: freight prepaid marks charges settled at or before shipment, which follows the seller arranging the carriage under the C and D rules, not this sale. Answer 3 declares the marking a formality, but prepaid and collect decide who pays and at which end, and the marking on the document, not the parties' assumption, is the authority. Answer 4 detaches payment from delivery, yet release of the cargo is precisely what awaits settlement; collect is not open credit after arrival.
+Answer B flips the logic: freight prepaid marks charges settled at or before shipment, which follows the seller arranging the carriage under the C and D rules, not this sale. Answer C declares the marking a formality, but prepaid and collect decide who pays and at which end, and the marking on the document, not the parties' assumption, is the authority. Answer D detaches payment from delivery, yet release of the cargo is precisely what awaits settlement; collect is not open credit after arrival.
 
 The takeaway: prepaid or collect follows the party that arranges the main carriage, is verified before booking, and is marked consistently on the documents.
 

@@ -225,17 +225,20 @@ def add_body(doc, text: str, style=None):
     return doc
 
 
-def add_mcq(doc, idx: int, q: dict, label: str = "Practice Question"):
+def add_mcq(doc, idx: int, q: dict, label: str = "Practice Question", letters: bool = False):
+    def shown(n):
+        return chr(64 + n) if letters and isinstance(n, int) else n
+
     p = doc.add_paragraph()
     run = p.add_run(f"{label} {idx}")
     run.bold = True
     add_body(doc, q["question"])
     for i, opt in enumerate(q["options"], 1):
         marker = " ✓" if i == q.get("correct") else ""
-        para = doc.add_paragraph(f"{i}. {opt}{marker}")
+        para = doc.add_paragraph(f"{shown(i)}. {opt}{marker}")
         para.paragraph_format.left_indent = Pt(18)
     cp = doc.add_paragraph()
-    r = cp.add_run(f"Correct answer: Answer {q.get('correct', '?')}")
+    r = cp.add_run(f"Correct answer: Answer {shown(q.get('correct', '?'))}")
     r.bold = True
     ep = doc.add_paragraph()
     er = ep.add_run("Explanation")
@@ -352,7 +355,7 @@ def build_module(n: int):
             p = doc.add_paragraph()
             r = p.add_run(f"Question {i} (tests lesson {q.get('lesson', '?')})")
             r.bold = True
-            add_mcq(doc, i, q, label="")
+            add_mcq(doc, i, q, label="", letters=True)
 
     OUT.mkdir(exist_ok=True)
     fname = OUT / f"Course {n} placeholder.docx"

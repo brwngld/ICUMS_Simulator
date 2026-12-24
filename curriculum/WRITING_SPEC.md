@@ -214,14 +214,15 @@ OPTIONS:
 4. ...
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 ...
 ```
 
 - Slightly harder than lesson knowledge checks: application and
   discrimination across concepts, still answerable by a learner who studied
   the module. At least one scenario question per lesson. Same fact-safety
-  rules (section 5), same explanation style (section 6).
+  rules (section 5), same explanation style (section 6), except that
+  explanations use letters (Answer A to D), as the assessment screen does.
 - Open each file with a coverage map: one line per question naming the
   lesson and the objective/term it tests, so the owner can see balance at a
   glance.

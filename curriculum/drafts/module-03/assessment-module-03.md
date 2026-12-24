@@ -28,11 +28,11 @@ OPTIONS:
 4. Collection of the goods from the supplier; export formalities in the exporting country; the main international carriage; verification of the goods and proof of delivery at the buyer's warehouse; release of the goods by the importing country's customs.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The stages of the journey run in a fixed order, and the three formal milestones hold the key positions. Goods are collected from the supplier and moved inland to the export point; the exporting country's formalities must then be completed, because the goods may not lawfully leave until the export declaration is in order. The main international carriage follows, and only on arrival do the importing country's formalities begin. Release is the gate between the arrival stages and everything that comes after: until customs grants it, containers cannot leave the terminal and consignments cannot leave a customs facility. Verification and the proof of delivery come last, closing the journey at the buyer's own premises.
 
-Each flawed option fails on exactly one transposition. Answer 1 places export formalities after the main carriage, as if goods could sail first and be cleared to leave afterwards. Answer 2 places import release before the main carriage, although release can only follow arrival in the importing country. Answer 4 places verification before release, which would deliver goods that are still under customs control.
+Each flawed option fails on exactly one transposition. Answer A places export formalities after the main carriage, as if goods could sail first and be cleared to leave afterwards. Answer B places import release before the main carriage, although release can only follow arrival in the importing country. Answer D places verification before release, which would deliver goods that are still under customs control.
 
 The takeaway: collection and clearance at origin, carriage, release at destination, then verification. Learn the gates, not just the list.
 
@@ -49,11 +49,11 @@ OPTIONS:
 4. The manufacturer shares the container with other shippers and pays only for the space its pallets occupy, accepting an extra handling point at each end and the need for accurate marking so that its consignment can be identified and separated at the destination.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 Consolidation combines the goods of several shippers into one container or vehicle so that each pays only for the space its goods occupy; it is the standard service for consignments too small to fill a container. The saving has a price the lesson states plainly: consolidation adds an extra handling point at each end, because the combined load must be built at origin and separated again at destination, and it depends on accurate marking, because every consignment in the combined load must be identifiable so that it can be recovered when the load is separated at the container freight station. This is the handoff idea at work: at the deconsolidation handoff, goods, marks and documents must agree, or consignments end up in the wrong pile.
 
-Answer 1 reverses the handling truth: consolidated cargo is handled more, not less, which is why packaging and marks matter more, not less. Answer 2 misdescribes the service as the manufacturer's own sealed container, which is the full container load this small consignment is trying to avoid. Answer 3 repeats a stubborn misconception: export formalities completed at origin never replace import formalities and release in the destination country.
+Answer A reverses the handling truth: consolidated cargo is handled more, not less, which is why packaging and marks matter more, not less. Answer B misdescribes the service as the manufacturer's own sealed container, which is the full container load this small consignment is trying to avoid. Answer C repeats a stubborn misconception: export formalities completed at origin never replace import formalities and release in the destination country.
 
 The takeaway: consolidation trades a freight saving for extra handling and a hard dependence on accurate marking at every handoff.
 
@@ -70,11 +70,11 @@ OPTIONS:
 4. The goods must be waiting for a customs inspection that no one can influence, so the importer was right to wait.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Shipment tracking monitors the location and progress of goods; it does not itself perform any stage of the journey. The lesson's warning is exact: tracking shows location and status, but it does not clear customs, correct a wrong document, or load a truck. Control over a journey comes from what participants do with tracking information. The arrived event here is real, but arrival only opens the destination stages: the import declaration must be lodged, any duties and taxes settled, release obtained, and collection transport arranged. Because nobody acted, the goods sit after arrival, and once the allowed free period ends, storage and related charges begin to accumulate day by day.
 
-Answer 1 blames the system, but the event is genuine; what failed is the response to it. Answer 3 confuses custody with responsibility: the carrier carries the goods, yet the import formalities belong to the importer's side, and responsibility follows the trade terms agreed in the contract rather than the physical location of the goods. Answer 4 treats delay as untouchable, but the importer's own action, a prompt declaration and a truck booked against the expected release, was exactly what the situation demanded.
+Answer A blames the system, but the event is genuine; what failed is the response to it. Answer C confuses custody with responsibility: the carrier carries the goods, yet the import formalities belong to the importer's side, and responsibility follows the trade terms agreed in the contract rather than the physical location of the goods. Answer D treats delay as untouchable, but the importer's own action, a prompt declaration and a truck booked against the expected release, was exactly what the situation demanded.
 
 The takeaway: a party who watches a tracking screen without acting on it has observation, not control.
 
@@ -91,11 +91,11 @@ OPTIONS:
 4. All three parts by sea, because a single order should travel by a single mode at the lowest cost per unit.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Mode selection matches each part of the demand to the mode whose profile fits it. The launch quantity must hit a fixed date, and a missed launch forfeits sales, so it justifies air freight, the fastest and most expensive mode, used for the smallest part of the volume. The season's replenishment is the middle case the lesson describes precisely: too time-sensitive to spend weeks at sea, not urgent enough to justify flying, which is exactly where rail sits, faster than sea and cheaper than air, where the network connects the regions. The bulk of the volume is planned months in advance and not urgent, so it takes sea freight, the slowest mode but the lowest cost per unit over long distance, and that cheapness matters most at the largest quantity.
 
-Answer 2 puts the bulk on the most expensive mode and the launch on the slowest, inverting every profile. Answer 3 is the same inversion in the other direction. Answer 4 fails because one order may sensibly travel by several modes; the lesson's comparison is a ladder on which each part of the demand finds its rung, and cost per unit is only one factor among urgency, quantity, and reliability.
+Answer B puts the bulk on the most expensive mode and the launch on the slowest, inverting every profile. Answer C is the same inversion in the other direction. Answer D fails because one order may sensibly travel by several modes; the lesson's comparison is a ladder on which each part of the demand finds its rung, and cost per unit is only one factor among urgency, quantity, and reliability.
 
 The takeaway: mode selection is a portfolio decision; place each part of the order on the speed-and-cost ladder.
 
@@ -112,11 +112,11 @@ OPTIONS:
 4. It is multimodal and intermodal at the same time, because packing the goods in one container automatically creates a single contract with one responsible operator.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The two terms answer different questions. Intermodal transport describes how the goods physically travel: in one and the same loading unit, typically a container, across two or more modes without the goods themselves being handled at the changes of mode. Multimodal transport describes how the journey is contracted: carriage by at least two modes under a single multimodal transport contract, with one operator responsible for the goods from origin to destination. The movement described keeps the goods in one sealed container from factory to warehouse, which is intermodal in physical form, but the contracts were arranged separately for each leg, so no single operator answers for the whole journey and the multimodal definition is not met.
 
-Answer 1 commits the most common confusion in this topic: the number of modes does not make a journey multimodal; the single contract and the single responsible operator do. Answer 2 dismisses the arrangement as one mode with extras, ignoring that a deliberate combination of modes is exactly what both terms describe. Answer 4 asserts the very equivalence the lesson denies: packing goods in a container says nothing about contracts, and the two features are independent even though both can appear in one shipment.
+Answer A commits the most common confusion in this topic: the number of modes does not make a journey multimodal; the single contract and the single responsible operator do. Answer B dismisses the arrangement as one mode with extras, ignoring that a deliberate combination of modes is exactly what both terms describe. Answer D asserts the very equivalence the lesson denies: packing goods in a container says nothing about contracts, and the two features are independent even though both can appear in one shipment.
 
 The takeaway: ask who is responsible and under how many contracts, and whether the goods are handled at the changes of mode; the answers, not the labels, name the arrangement.
 
@@ -133,11 +133,11 @@ OPTIONS:
 4. Air freight should take over the inland leg, because it is the fastest mode and therefore the appropriate mode for every part of a journey.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Every mode runs on its own transport network, its system of routes, facilities and connections, and every network has edges. The sea network runs between ports, and the lesson states plainly that a port is never the final destination. A warehouse at a specific street address in an inland city lies outside the sea network, however good the ocean service is, so the journey cannot end with the vessel. Road freight's network is the only one that reaches ordinary addresses, which is why road carries the first and last legs of nearly every international journey and performs the last-mile delivery almost always.
 
-Answer 1 describes a door-to-door sea service that does not exist; the quality of the booking does not extend a network. Answer 3 invents a rule about port areas: containers are routinely trucked or railed inland as whole sealed units, and no mode is confined to the port by permission. Answer 4 assigns the inland leg to air freight, whose network is the most limited of all, joining cargo airports only, and whose cost profile fits no ordinary inland delivery.
+Answer A describes a door-to-door sea service that does not exist; the quality of the booking does not extend a network. Answer C invents a rule about port areas: containers are routinely trucked or railed inland as whole sealed units, and no mode is confined to the port by permission. Answer D assigns the inland leg to air freight, whose network is the most limited of all, joining cargo airports only, and whose cost profile fits no ordinary inland delivery.
 
 The takeaway: map the networks before costing the options; the modes that do not physically connect origin to destination are not cheaper alternatives, they are not alternatives at all.
 
@@ -154,11 +154,11 @@ OPTIONS:
 4. The drummed butter is liquid bulk and the tankered butter is general cargo, because the size of the contract decides the classification.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Classification follows the form in which the goods travel, not the identity or the value of the product. In sealed steel drums, the butter moves as countable, packaged units, each drum handled, marked and checked individually, which is general cargo. Pumped loose into the heated tank of a tanker, the butter passes directly into the carrying compartment with no packaging at all, and nothing separates the goods from the tank; that is the definition of liquid bulk. The product has not changed, only the form in which it travels, and the classification changes with it, taking its packaging, handling equipment, storage arrangements and documents along.
 
-Answer 2 is the beginner error the lesson's important note dismantles: cargo type is not a permanent property stamped on the product. Answer 3 misreads both forms: drums are transport packaging, not standardised freight containers, and cargo pumped into a vessel's tank is the textbook case of bulk rather than containerised cargo. Answer 4 swaps the two classes and then justifies the swap by contract size, which plays no part in classification; a larger contract changes the quantity, not the form of travel.
+Answer B is the beginner error the lesson's important note dismantles: cargo type is not a permanent property stamped on the product. Answer C misreads both forms: drums are transport packaging, not standardised freight containers, and cargo pumped into a vessel's tank is the textbook case of bulk rather than containerised cargo. Answer D swaps the two classes and then justifies the swap by contract size, which plays no part in classification; a larger contract changes the quantity, not the form of travel.
 
 The takeaway: ask how the goods will travel, in packages or loose, in a hold or in a tank, and classify from that answer.
 
@@ -175,11 +175,11 @@ OPTIONS:
 4. The change is needed only because sea freight is slower than air freight, so the cartons simply need to be made heavier to survive the longer time.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 Packaging serves protection and handling across the entire journey, so it must be matched to every stress the chain will apply, not to the name of the mode alone. The lesson's own contrast is exactly this one: a carton adequate for a short, dry air trip may fail on an ocean voyage of weeks through humid, salt-laden air, stacked beneath other cargo and lifted repeatedly between truck, warehouse and ship. Export packaging is therefore normally sturdier than packaging for a short local delivery, and protection against moisture becomes part of the design rather than an optional extra.
 
-Answer 1 is the assumption the lesson corrects: packaging is not standard across journeys, because journeys differ in what they do to the box. Answer 2 narrows journey-matched packaging to dangerous goods; regulation does impose certified packaging on dangerous goods, but every consignment's packaging must still suit its own chain, as perishables, fragile goods and ordinary exports all show. Answer 4 reduces the problem to time, yet weeks in a dry, unstacked store would harm nothing; the enemies are moisture, compression and repeated handling, and the design must answer those specific stresses.
+Answer A is the assumption the lesson corrects: packaging is not standard across journeys, because journeys differ in what they do to the box. Answer B narrows journey-matched packaging to dangerous goods; regulation does impose certified packaging on dangerous goods, but every consignment's packaging must still suit its own chain, as perishables, fragile goods and ordinary exports all show. Answer D reduces the problem to time, yet weeks in a dry, unstacked store would harm nothing; the enemies are moisture, compression and repeated handling, and the design must answer those specific stresses.
 
 The takeaway: matching packaging to the mode and to every handling step along the chain is a core logistics decision, not an afterthought.
 
@@ -196,11 +196,11 @@ OPTIONS:
 4. Nothing was wrong with the cartons, because the container number and seal number on the outside of the container identify every package inside it.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Cargo marking turns an anonymous box into an addressed, instructable unit. Identification marks, the consignee's code, the destination, the package number within the consignment, tie each package to its consignment and to the shipping documents, which record the same marks, counts and weights. At deconsolidation the receiver separates the combined load precisely by reading the marks against the documents: carton 137 of 1,000 is expected, counted and signed for because the documents say it exists. Where the marks are absent, the check has nothing to read, the consignment cannot be attributed, and the result is delay, misdelivery or a disputed claim. This is also why the journey lesson calls consolidation a service that depends on accurate marking.
 
-Answer 1 blames the station's staff, but the failure was created at packing, and the staff did exactly what the process requires by checking the cargo against the documents. Answer 3 confuses the layers of marking: hazard labels carry safety information for handlers and emergency services, not consignment identity. Answer 4 fails because the container and seal numbers identify the box, not the several shippers' consignments mixed inside a consolidated load.
+Answer A blames the station's staff, but the failure was created at packing, and the staff did exactly what the process requires by checking the cargo against the documents. Answer C confuses the layers of marking: hazard labels carry safety information for handlers and emergency services, not consignment identity. Answer D fails because the container and seal numbers identify the box, not the several shippers' consignments mixed inside a consolidated load.
 
 The takeaway: mark the packages to match the documents; a package that cannot be identified from its marks will sooner or later be handled wrongly.
 
@@ -217,11 +217,11 @@ OPTIONS:
 4. The bill of lading, which itemises the contents of every carton the carrier received.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The two commercial-family documents describe the same consignment from two angles, and the lesson's division is sharp: the commercial invoice describes the sale, while the packing list describes the boxes. The invoice records the parties, the description, the quantities, the unit prices and the total value, and the currency; it leads payment and supports customs valuation. The packing list is deliberately physical: how many cartons, how many units each carton contains, gross and net weights, dimensions and the arrangement on pallets, and it carries no prices, because its purpose is not financial. Warehouse staff pick, count and receive against it, carriers plan loading and stowage from it, and customs compare what is physically present against it.
 
-Answer 1 assumes the invoice covers the physical detail, but its figures serve the transaction, and nothing on it tells the team how the cartons are packed. Answer 3 misstates the pro forma invoice twice: it is issued before dispatch, as a quotation in invoice form, to confirm terms or arrange payment, not after delivery. Answer 4 gives the bill of lading a function it does not have; it acknowledges receipt of the goods and evidences the contract of carriage, and it does not itemise the contents of each carton.
+Answer A assumes the invoice covers the physical detail, but its figures serve the transaction, and nothing on it tells the team how the cartons are packed. Answer C misstates the pro forma invoice twice: it is issued before dispatch, as a quotation in invoice form, to confirm terms or arrange payment, not after delivery. Answer D gives the bill of lading a function it does not have; it acknowledges receipt of the goods and evidences the contract of carriage, and it does not itemise the contents of each carton.
 
 The takeaway: the invoice is for the sale, the packing list is for the boxes, and the two must agree completely.
 
@@ -238,11 +238,11 @@ OPTIONS:
 4. The sea container is claimed with the properly issued original bill of lading, because certain forms of that document control who may claim delivery of the goods, while the air cargo is delivered to the consignee named on the air waybill without an original being presented, because the air waybill is non-negotiable and not a document of title.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The bill of lading is the classic document serving three functions: receipt for the goods, evidence of the contract of carriage, and, for certain forms, document of title. The title function is what makes the original valuable: possession of the properly issued original controls who may claim delivery at destination, which is why goods travelling under it can even be sold while still at sea. The air waybill shares the first two functions only. It is always non-negotiable and never a document of title, so there is no original to present at the destination airport: the cargo is delivered to the consignee named on the document, and the agent's work is to complete the import formalities, not to surrender a title paper.
 
-Answer 1 generalises the title function to every transport document, which is precisely the trap; only certain ocean bills carry it, and neither the air waybill nor the road consignment note does. Answer 2 imagines delivery without records, but every handover is made against documents. Answer 3 swaps the characters of the two documents entirely.
+Answer A generalises the title function to every transport document, which is precisely the trap; only certain ocean bills carry it, and neither the air waybill nor the road consignment note does. Answer B imagines delivery without records, but every handover is made against documents. Answer C swaps the characters of the two documents entirely.
 
 The takeaway: receipt and evidence of contract belong to every transport document; the document-of-title function belongs to the ocean bill of lading alone.
 
@@ -259,11 +259,11 @@ OPTIONS:
 4. Pay for 296 cartons and consider the matter closed without informing the distributor, because a payment below the invoice amount requires no explanation.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 Before paying, a buyer matches three records: the order, the delivery record and the invoice. This three-way match exists precisely for the situation described. The order says 300, the invoice says 300, but the delivery record, honestly made at the handover and countersigned by the driver, says 296 received and 4 short. The match therefore fails for the missing cartons, and payment for 300 should be held until the shortage is resolved under the agreed terms, against the evidence both parties signed. The proof of delivery can do this job only because the discrepancy was recorded at the moment of delivery, while the driver was still present.
 
-Answer 1 treats the invoice as governing payment, but the invoice records the sale, not the receipt; payment follows evidence of what was actually delivered. Answer 2 proposes the one thing the lesson forbids: altering the record so that the documents agree. A record changed to match the invoice is not a record but a guess with a signature on it, and the buyer loses the evidence needed to resolve the claim. Answer 4 quietly underpays and closes the matter, yet discrepancies must be reported and resolved openly, because an unexplained difference leaves both parties' records wrong.
+Answer A treats the invoice as governing payment, but the invoice records the sale, not the receipt; payment follows evidence of what was actually delivered. Answer B proposes the one thing the lesson forbids: altering the record so that the documents agree. A record changed to match the invoice is not a record but a guess with a signature on it, and the buyer loses the evidence needed to resolve the claim. Answer D quietly underpays and closes the matter, yet discrepancies must be reported and resolved openly, because an unexplained difference leaves both parties' records wrong.
 
 The takeaway: sign for what you counted, match documents against each other, and let payment follow the verified record.
 

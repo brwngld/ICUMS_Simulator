@@ -65,7 +65,9 @@ def check_mcq(payload: str, where: str, problems: list, tag: str):
     c = int(corr.group(1))
     if not 1 <= c <= 4:
         problems.append(f"{where}/{tag}: CORRECT {c} out of range")
-    opener = f"The correct answer is Answer {c}"
+    # The assessment screen letters its options; lesson checks number them.
+    shown = chr(64 + c) if tag.startswith("Q") else c
+    opener = f"The correct answer is Answer {shown}"
     if not expl.group(1).strip().startswith(opener):
         problems.append(f"{where}/{tag}: explanation does not open with '{opener}'")
     w = words(expl.group(1))

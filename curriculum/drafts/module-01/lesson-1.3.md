@@ -253,10 +253,10 @@ A pharmacy in Kumasi orders 20 cartons of temperature-sensitive medicines from a
 Which option best describes what went wrong?
 POINTS: 1
 OPTIONS:
-1. The delivery failed the right condition, because the goods were not kept in the state required for them to remain usable.
-2. The delivery failed the right quantity, because the medicines could no longer be confirmed as usable on arrival.
-3. The delivery failed the right time, because medicines should always be delivered overnight.
-4. The delivery failed the right customer, because the driver was not authorised to handle medicines.
+1. It failed the right condition, because the goods were not kept in the state they needed to stay usable.
+2. It failed the right quantity, because medicines that may be unusable cannot be counted as delivered.
+3. It failed the right time, because temperature-sensitive medicines should always be delivered overnight.
+4. It failed the right customer, because the driver was not authorised to handle or store medicines.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -274,10 +274,10 @@ A company in Takoradi must import non-urgent spare parts needed for planned main
 Which statement best describes a sound application of the seven rights in this decision?
 POINTS: 1
 OPTIONS:
-1. Air freight should always be chosen, because the right time means delivering goods as fast as possible in every situation.
-2. Sea freight should always be chosen, because the right cost means selecting the cheapest option in every situation.
-3. The manager should choose the option that meets the required maintenance date at the most sustainable cost, balancing the right time against the right cost.
-4. Neither time nor cost matters here, because the seven rights apply only to urgent shipments.
+1. Choose air freight, because the right time means delivering goods as fast as possible in every situation.
+2. Choose sea freight, because the right cost means selecting the cheapest option in every situation.
+3. Choose whichever option meets the required maintenance date at the most sustainable cost.
+4. Choose either one, because the seven rights apply only to urgent shipments and these parts are not urgent.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -295,10 +295,10 @@ A dispatch officer in Tema is preparing a consignment of 150 cartons of cooking 
 According to the seven rights of logistics, which option best describes what the officer should confirm before the truck departs?
 POINTS: 1
 OPTIONS:
-1. That the truck is available and fuelled, since transport arrangements are the only matter a dispatch officer controls.
-2. That the goods are the cheapest brand in the warehouse, even if the customer ordered a different brand.
-3. That the delivery documents are complete, since product, quantity, and condition can all be checked after the goods arrive.
-4. That the goods are the exact products ordered, counted against the order and properly packed, and that the delivery note shows the correct destination, consignee, required date, and agreed cost arrangement.
+1. That the truck is fuelled, roadworthy, and available, since transport is the only matter a dispatch officer controls.
+2. That the goods are the cheapest suitable brand in the warehouse, even if the customer ordered a different one.
+3. That the delivery documents are complete, since product, quantity, and condition can be checked after arrival.
+4. That the goods match the order in type, count, and packing, and the note shows the right place, customer, date, and cost.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4.

@@ -29,11 +29,11 @@ OPTIONS:
 4. The manufacturer must compensate, because a seller always insures the goods until collection is complete, so the seller's insurers must answer for damage occurring before the truck departs.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson's three-step sequence runs: identify the risk, allocate it by the trade term, then ask who insures. Under EXW the risk passes to the buyer when the goods are placed at the buyer's disposal at the seller's premises. From that moment the machine's exposure — the collection, the loading, and the journey — belongs to the buyer, whose own crew and contractor were performing the lift. The party holding the risk on each leg is the party whose money is exposed and the natural buyer of cover for it, so arranging insurance for the collection was the buyer's own decision to take or skip; EXW, like every rule except CIF and CIP, contains no duty on the seller to insure at all.
 
-Answer 1 moves the risk onto the physical ground: responsibility under a trade term follows the agreed transfer point, not the location where the loss happened, and the machine stood at the buyer's disposal before the lift began. Answer 2 overstates carrier liability, which is neither automatic nor unlimited — the carriage rules and the contract attach defences and limits — and the trucking firm here is the buyer's own contractor, engaged on the buyer's terms. Answer 4 invents an insurance obligation running until collection is complete; only CIF and CIP oblige a seller to insure, and neither the seller's premises nor the incomplete loading creates one.
+Answer A moves the risk onto the physical ground: responsibility under a trade term follows the agreed transfer point, not the location where the loss happened, and the machine stood at the buyer's disposal before the lift began. Answer B overstates carrier liability, which is neither automatic nor unlimited — the carriage rules and the contract attach defences and limits — and the trucking firm here is the buyer's own contractor, engaged on the buyer's terms. Answer D invents an insurance obligation running until collection is complete; only CIF and CIP oblige a seller to insure, and neither the seller's premises nor the incomplete loading creates one.
 
 The takeaway: fix the risk-transfer point before asking who pays and who insures; on an EXW collection the buyer owns the risk from the moment the goods stand at its disposal.
 
@@ -51,11 +51,11 @@ OPTIONS:
 4. The CIP policy complies and the CIF policy falls short, because sea-only CIF demands the widest cover while multimodal CIP, whose risks are spread across more carriers, demands only (C).
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Only two of the eleven Incoterms 2020 rules contain a duty to insure: CIF and CIP. The duty fixes a minimum level for each. Under CIF the seller must insure at minimum Institute Cargo Clauses (C) for the buyer's benefit; under CIP the seller must insure at the higher (A) level, reflecting CIP's use across all modes and commonly for higher-value, damage-prone consignments. The bulk consignment sold on CIF is therefore correctly covered at (C), and the sanitary ware sold on CIP is not: whatever one thinks of the cargo's character, (C) sits below the minimum the CIP rule itself imposes. The duty is a floor and not a ceiling — the parties may agree more, and the cargo's character may justify more — but the term's minimum binds where the contract is silent.
 
-Answer 1 dissolves the minimums by pretending the rules name no level; both rules name theirs, and the ladder exists precisely so the level can be stated. Answer 3 reverses the logic: the stated levels are minimums the parties may exceed, never maximums they may not. Answer 4 swaps the two duties, reasoning from mode breadth to cover breadth; the allocation is fixed by the rules themselves, and no sea-versus-multimodal argument lowers the CIP requirement.
+Answer A dissolves the minimums by pretending the rules name no level; both rules name theirs, and the ladder exists precisely so the level can be stated. Answer C reverses the logic: the stated levels are minimums the parties may exceed, never maximums they may not. Answer D swaps the two duties, reasoning from mode breadth to cover breadth; the allocation is fixed by the rules themselves, and no sea-versus-multimodal argument lowers the CIP requirement.
 
 The takeaway: under CIF check the certificate for (C) or better, under CIP for (A) or better — and the buyer's proof is the certificate of insurance the term entitles it to receive.
 
@@ -73,11 +73,11 @@ OPTIONS:
 4. Importer M claims its sacrifice through the general average adjustment, and Importer N contributes in proportion to the value its cargo brought safe to the adventure, because the sacrifice preserved the common adventure; cargo owners ordinarily post security for their contributions, typically through their insurers, before delivery.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 General average is the maritime principle, codified in the York-Antwerp Rules, under which a voluntary sacrifice, such as cargo jettisoned to lighten a vessel, or an extraordinary expense, deliberately made to preserve the common adventure from a common peril, is shared proportionally among the ship, the cargo, and the freight interests that the rescue saved. The jettison freed a vessel whose hull, remaining cargo, and earnings the sacrifice preserved, so every cargo interest contributes roughly in proportion to the value its cargo brought safe to the adventure. Importer M's claim for the containers lost overboard and Importer N's contribution are settled inside the same adjustment, and security is ordinarily required before the goods move. The lesson adds the ladder connection: general average sacrifice is a recognised peril covered even at the narrowest level, Institute Cargo Clauses (C).
 
-Answer 1 applies ordinary own-loss intuition on both sides at once; the point of the sharing rule is that the rescue was made for everyone who benefited, the touched and untouched alike. Answer 2 demands a consent the principle never asks for; the master's authority to sacrifice in the common peril is exactly what general average exists to price. Answer 3 confuses general average with total loss; the rule operates when the adventure is saved, not when it is lost.
+Answer A applies ordinary own-loss intuition on both sides at once; the point of the sharing rule is that the rescue was made for everyone who benefited, the touched and untouched alike. Answer B demands a consent the principle never asks for; the master's authority to sacrifice in the common peril is exactly what general average exists to price. Answer C confuses general average with total loss; the rule operates when the adventure is saved, not when it is lost.
 
 The takeaway: a rescue for one is a charge on all, and an untouched cargo owner's policy, even at (C), turns the demand into a filed problem instead of a funded one.
 
@@ -95,11 +95,11 @@ OPTIONS:
 4. The first failure is at the terminal: responsibility passed to the carrier's trained acceptance staff the moment the container left the gate, so the shipper's file cannot affect the consignment's compliance afterwards.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Classification is the foundation of dangerous-goods compliance, and the shipper owns it personally: the safety data sheet is read, the rulebook applied, and the results — the hazard class, the UN number, the proper shipping name, and the packing group where one applies — stand behind everything that follows. The performance standard of the packaging is selected for the classified hazard; the marks state the UN number and proper shipping name the classification produced; the hazard label announces the class; and the declaration declares those facts in the form the modal rulebook prescribes. A consignment classified from a marketing flyer has skipped the only step that generates the facts, so the marks, the label and the declaration present outputs without a foundation — and the declaration, the shipper's own statement, names no UN number or proper shipping name at all.
 
-Answer 2 repeats the substitution error the lesson's closing note dismantles: the safety data sheet is the starting point for deciding whether goods are regulated, never a substitute for the declaration, and a marketing flyer is not a safety data sheet at all. Answer 3 separates containment from communication; packaging alone makes no consignment compliant, because the chain exists so that every handler and responder knows what is inside. Answer 4 misplaces the duty: the trained acceptance check is a gate that catches failures, and it presupposes — it does not replace — the shipper's work before the gate.
+Answer B repeats the substitution error the lesson's closing note dismantles: the safety data sheet is the starting point for deciding whether goods are regulated, never a substitute for the declaration, and a marketing flyer is not a safety data sheet at all. Answer C separates containment from communication; packaging alone makes no consignment compliant, because the chain exists so that every handler and responder knows what is inside. Answer D misplaces the duty: the trained acceptance check is a gate that catches failures, and it presupposes — it does not replace — the shipper's work before the gate.
 
 The takeaway: SDS first, classification second, declaration third, and nothing shipped until all three agree.
 
@@ -117,11 +117,11 @@ OPTIONS:
 4. Solvent Y presents the greater danger, because the higher numeral denotes the higher danger, in the same way that the hazard class numbers climb from 1 to 9.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 A packing group is a statement about the substance: within its class, packing group I denotes great danger, II medium danger, and III minor danger. Solvent X is therefore graded the more dangerous of the two class 3 liquids, and the grading does real work downstream: it selects the performance standard the UN-performance packaging must meet, it appears on the dangerous goods declaration, and it informs the stowage and segregation decisions taken around both consignments. It grades how dangerous, never how big.
 
-Answer 1 is the misreading the lesson isolates early: the group determines the performance the packaging must deliver, not a drum size, which follows the product and the journey. Answer 2 strips the entries of meaning; the packing group is precisely the instrument that distinguishes two substances sharing one class, which is why it travels on the documents. Answer 4 inverts the scale: the ladder's letters climb with protection, but the packing-group numerals run the other way, I above II above III, and nothing in the rulebooks reads group III as more dangerous than group I.
+Answer A is the misreading the lesson isolates early: the group determines the performance the packaging must deliver, not a drum size, which follows the product and the journey. Answer B strips the entries of meaning; the packing group is precisely the instrument that distinguishes two substances sharing one class, which is why it travels on the documents. Answer D inverts the scale: the ladder's letters climb with protection, but the packing-group numerals run the other way, I above II above III, and nothing in the rulebooks reads group III as more dangerous than group I.
 
 The takeaway: read the packing group as the substance's danger rating within its class — I the greatest, III the least — and let it set the packaging standard and the care around the consignment; and remember that for classes 1, 2 and 7 no packing group exists at all.
 
@@ -139,11 +139,11 @@ OPTIONS:
 4. The pairing would be acceptable if the two consignments travelled on separate pallets, since segregation requires only that incompatible goods do not touch.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Segregation is the separation of incompatible dangerous goods according to applicable safety requirements, and the flammable-liquid-and-oxidiser pairing is the classic incompatibility the lesson teaches: one supplies the fuel for a fire, the other the oxidiser that feeds it, and sealed together in a container at sea each makes the other's failure worse. The check is procedural and documentary, and it has a place in the process: before the container is packed, while the plan is still on paper, the classes present are checked for compatibility under the applicable requirements — the same consolidation discipline that treats groupage as a documented checking process rather than a loading exercise. Caught at that moment, the fix costs a re-booking and a telephone call instead of a stowage decision nobody would defend afterwards.
 
-Answer 1 substitutes experience for the check. Long experience of quiet voyages is exactly the trap the lesson's counterfactual dismantles: most voyages pass without incident, which is why incompatible consolidations accumulate — the absence of disaster reads as proof of safety until the day a leaking drum and heat in the hold meet an oxidiser. Answer 3 promotes the container walls into a segregation solution; the closed container is precisely the enclosed space in which the combination is worst. Answer 4 reduces segregation to touching, which the applicable requirements do not do.
+Answer A substitutes experience for the check. Long experience of quiet voyages is exactly the trap the lesson's counterfactual dismantles: most voyages pass without incident, which is why incompatible consolidations accumulate — the absence of disaster reads as proof of safety until the day a leaking drum and heat in the hold meet an oxidiser. Answer C promotes the container walls into a segregation solution; the closed container is precisely the enclosed space in which the combination is worst. Answer D reduces segregation to touching, which the applicable requirements do not do.
 
 The takeaway: the consolidation check is documentary, it happens before packing, and it is never satisfied by years of nothing having happened yet.
 
@@ -161,11 +161,11 @@ OPTIONS:
 4. The driver should cut off the replacement seal, fit a new seal of his own, note the new number on the delivery documents, and complete the delivery so the vehicle is not delayed further.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The seal discipline treats a seal that disagrees with the documents as a stop event — but the lesson's second boundary matters here: the discipline does not forbid breaking a seal, it forbids breaking one without a story. Whenever a seal must be broken and replaced before delivery, the event is documented at the time: who broke it, on whose authority, why, when and where, who witnessed it, and the numbers of both the old seal and the new. The transit examination's record carries exactly those elements, so the mismatch on the doors is explained continuity rather than an unexplained story, and the delivery proceeds to its normal checks.
 
-Answer 2 overreaches in the opposite direction: a documented, authoritative break is not tampering, and treating every recorded examination as a refusal would break legitimate trade. Answer 3 accepts memory in place of record; a recollection is a story told after the fact, and the lesson's rule is that records written at the time locate the break in the chain while a story told later locates nothing — to the next stranger who checks the seal, an undocumented replacement is indistinguishable from tampering. Answer 4 performs the silent break-and-replace the discipline condemns: it destroys physical evidence and fabricates documentary continuity.
+Answer B overreaches in the opposite direction: a documented, authoritative break is not tampering, and treating every recorded examination as a refusal would break legitimate trade. Answer C accepts memory in place of record; a recollection is a story told after the fact, and the lesson's rule is that records written at the time locate the break in the chain while a story told later locates nothing — to the next stranger who checks the seal, an undocumented replacement is indistinguishable from tampering. Answer D performs the silent break-and-replace the discipline condemns: it destroys physical evidence and fabricates documentary continuity.
 
 The takeaway: a seal may be broken, but never silently; the story must be written down at the time, with both numbers, so that continuity — not contradiction — faces the next checker.
 
@@ -183,11 +183,11 @@ OPTIONS:
 4. Exporter P can use its records — supervised packing, the pack verified against the list before sealing, the seal applied and recorded at packing, and signed handovers to known parties — to show what it packed and where its control ended, so an insertion can be demonstrated to have happened to it; Exporter Q, unable to account for its own load, cannot draw that line.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The container carries the shipper's name and the shipper's declaration, and if prohibited goods inserted after packing are found inside, the discovery happens against that shipper first — to customs, to the carrier, and to the buyer. Innocence is therefore an outcome the shipper must be able to demonstrate, not a status anyone grants on request. Exporter P's controls are the demonstration: supervised packing means the shipper knew what entered the container; the pack verified against the packing list fixed the record at the moment of greatest knowledge; the high-security seal applied and recorded at packing froze that moment into evidence; and signed handovers to vetted parties protected the evidence along the chain. Those records let P show what it packed and where its control ended, so the insertion can be demonstrated to have happened to it rather than because of it.
 
-Answer 1 is the fatalism the lesson exists to prevent: identical discoveries are not identical positions, because one shipper can produce the trail and the other cannot. Answer 2 overstates the seal into an absolute guarantee; any seal can be broken, and its number is evidence, not a certificate of inviolability. Answer 3 invents strangers to the transaction; the parties who must be answered are the ones whose systems carry the consignment.
+Answer A is the fatalism the lesson exists to prevent: identical discoveries are not identical positions, because one shipper can produce the trail and the other cannot. Answer B overstates the seal into an absolute guarantee; any seal can be broken, and its number is evidence, not a certificate of inviolability. Answer C invents strangers to the transaction; the parties who must be answered are the ones whose systems carry the consignment.
 
 The takeaway: integrity discipline is self-protection — it is how the honest operator proves it was honest when someone else was not.
 
@@ -205,11 +205,11 @@ OPTIONS:
 4. Decline every change of instruction once a consignment is moving, since delivery details can never be altered after dispatch under any circumstances.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 Documentation and data fraud is mostly impersonation: falsified release or delivery instructions, manipulated consignment details, documents altered after issuance. The controls are procedural. Instruction verification requires that a change of delivery details received by email be verified by calling the counterparty on a known number — one taken from the company's own records, not from the suspect message — before it is acted on. The three-way match states the same logic generally: instruction, physical reality, and record must agree before goods move. Call-back verification costs minutes; a diverted load costs the load.
 
-Answer 1 authenticates by style and a familiar signature, which is exactly what a competent impersonation copies; nothing inside the email itself proves who sent it. Answer 3 verifies the instruction through the instruction's own channel: a reply from the same address, or the same compromise, confirms nothing, and an email exchange is not the independent second source the discipline requires. Answer 4 overcorrects into a rule no operation can run on; changes of instruction are legitimate and often urgent, and the discipline governs how they are verified, not whether they may exist.
+Answer A authenticates by style and a familiar signature, which is exactly what a competent impersonation copies; nothing inside the email itself proves who sent it. Answer C verifies the instruction through the instruction's own channel: a reply from the same address, or the same compromise, confirms nothing, and an email exchange is not the independent second source the discipline requires. Answer D overcorrects into a rule no operation can run on; changes of instruction are legitimate and often urgent, and the discipline governs how they are verified, not whether they may exist.
 
 The takeaway: an emailed change of delivery details is verified on a known number before a wheel turns — and instruction, record, and reality must agree before goods move.
 
@@ -227,11 +227,11 @@ OPTIONS:
 4. Repack the undamaged stock into sound cartons to protect its saleability, clean the yard before the spill spreads, and file the incident report once the outcome of any claim is known.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The incident-response framework has six movements in order: detect early, contain and make safe, preserve evidence, notify the right parties, resolve and record, and learn and improve. The leaking flammable drum invokes the second movement's absolute priority — safety precedes commerce, always — and the dangerous-goods handling taught in Lesson 11.2 governs the stabilisation before any claim is discussed. Only then is evidence preserved: photographs before anything is moved or cleaned, the damaged goods and their packaging retained and segregated, nothing repaired or repacked — because the surveyor surveys what is preserved, and a scene tidied is evidence destroyed. Notification follows, each party within its own process: the forwarder and carrier, the insurer by claim notification while the evidence is fresh, and the authorities a dangerous-goods incident brings in — with safety-related notification preceding commercial notification.
 
-Answer 1 holds a live flammable leak hostage to claims instructions and inverts the ordering: commercial notification is one movement among several, and none precedes containment. Answer 2 photographs first, treating evidence as more urgent than the people in the yard; a stabilised scene can still be photographed, and a protected scene is itself the stronger evidence. Answer 4 performs the exact destruction the lesson's Important Note condemns — repacking, cleaning, and withholding the report until the claim's outcome — converting an investigable incident into an unexplained loss.
+Answer A holds a live flammable leak hostage to claims instructions and inverts the ordering: commercial notification is one movement among several, and none precedes containment. Answer B photographs first, treating evidence as more urgent than the people in the yard; a stabilised scene can still be photographed, and a protected scene is itself the stronger evidence. Answer D performs the exact destruction the lesson's Important Note condemns — repacking, cleaning, and withholding the report until the claim's outcome — converting an investigable incident into an unexplained loss.
 
 The takeaway: make safe, preserve as found, then notify every channel it concerns — the order is the discipline.
 
@@ -249,11 +249,11 @@ OPTIONS:
 4. The surplus should be left to surface in the annual stock count's variances at year end, since customs requirements apply only to shortages, never to extra goods.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 A discrepancy is any disagreement between what the records say and what the goods show, and the lesson is explicit that the definition runs both ways: an over shipment is not a windfall but a shipment containing more goods than the records specify, creating record and customs discrepancies that must be declared and regularised, not quietly absorbed. The reconciliation reflex — records before adjustments — treats the surplus as a question the documents must answer: checked across the invoice, the packing list, the purchase order, and the supplier's dispatch papers, and traced before any stock figure moves. Only on the strength of that investigation does the record change — perhaps an invoice correction follows, perhaps cartons belonging to another order are found mixed into the load — and the incident then closes, as every incident should, with a root cause and corrective and preventive action on the process that let the count disagree.
 
-Answer 2 books the surplus as gain: it treats discrepancies as losses only, which the over-shipment teaching refutes, and it hides an unexplained variance inside a stock figure. Answer 3 destroys the investigation before it begins, returning the goods uncounted and unexplained. Answer 4 postpones the question into the annual count's tolerances and rests on a falsehood — customs requirements do not apply only to shortages.
+Answer B books the surplus as gain: it treats discrepancies as losses only, which the over-shipment teaching refutes, and it hides an unexplained variance inside a stock figure. Answer C destroys the investigation before it begins, returning the goods uncounted and unexplained. Answer D postpones the question into the annual count's tolerances and rests on a falsehood — customs requirements do not apply only to shortages.
 
 The takeaway: investigate before you adjust, in either direction; a record that balances today by absorbing a question has stored the question, not answered it.
 
@@ -271,11 +271,11 @@ OPTIONS:
 4. The affected bookings are identified, and each client is re-planned early — the named, dated cause, a revised estimated arrival built on the expected reopening, and the options: hold for the new date, supply from alternative stock, or expedite a critical portion by a faster mode — while mitigation is chosen with total-cost eyes and the event is recorded, so that quotations, transit-time assumptions and the contingency plan are updated rather than silently returning to the old map.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The lesson names the Ever Given grounding — 23 March 2021, freed on 29 March 2021, six days and seven hours of blocked waterway, hundreds of vessels queued — as proof that delay is systemic rather than personal failure: no trader caused it, and the delays arrived anyway. The professional response is a method, not an apology. Detect: pull the affected bookings against the queued sailings. Re-plan the promise early: each client receives the same three-part message — the named, dated cause, a revised estimated arrival built on the expected reopening, and the options — hold for the new date, supply from alternative stock or safety stock, or expedite a critical portion by a faster mode. Mitigate with total-cost eyes: extra transit keeps capital afloat longer, so choices such as air-freighting a critical portion are made by the party that pays, from the options presented. Record: the event, the decisions, and the permanent update to quotations, transit-time assumptions, and the contingency plan, so the operation does not silently return to the old map.
 
-Answer 1 converts a systemic event into silence; clients building production and sales plans around the promise must not discover the delay from their own dock. Answer 2 deflects instead of managing, leaving clients without revised dates or options. Answer 3 spends a client's money unilaterally and notifies afterwards; mitigation is offered, not imposed.
+Answer A converts a systemic event into silence; clients building production and sales plans around the promise must not discover the delay from their own dock. Answer B deflects instead of managing, leaving clients without revised dates or options. Answer C spends a client's money unilaterally and notifies afterwards; mitigation is offered, not imposed.
 
 The takeaway: when the system shifts, re-plan the promise before it is missed — and never let the assumptions behind it quietly return to the old map.
 

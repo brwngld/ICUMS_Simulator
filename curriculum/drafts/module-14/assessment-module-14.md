@@ -29,11 +29,11 @@ OPTIONS:
 4. The report has identified a real duplication: one of the three systems should be removed, because a well-run company needs a single system holding the value, the quantity and the load in one record.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The lesson's division of labour is learned through the question each system answers. The ERP is the transactional backbone — finance, purchasing, sales, inventory — so it answers what the company owns, owes, sells and spends, and its delivery is a value and an invoice line. The WMS answers where every item is and who moved it: a quantity at a bin location, together with the pick and put-away tasks that touched it. The TMS answers how each shipment moves and what it costs: a load, a carrier and a set of charges. Three different figures for one delivery are therefore the systems working as designed, each holding the authoritative version of the truth for its own domain — the system-of-record idea — and integration means every department reads the view it needs from one coordinated record, not that three copies agree to the decimal.
 
-Answer 1 turns a design principle into a fault report and would send the company hunting for an interface defect that does not exist. Answer 3 collapses the specialties into the ERP, whose stock figure is a value and cannot say which bin or which task. Answer 4 removes a specialty the business needs; the systems are meant to keep their own fields of mastery while exchanging orders, confirmations and charges.
+Answer A turns a design principle into a fault report and would send the company hunting for an interface defect that does not exist. Answer C collapses the specialties into the ERP, whose stock figure is a value and cannot say which bin or which task. Answer D removes a specialty the business needs; the systems are meant to keep their own fields of mastery while exchanging orders, confirmations and charges.
 
 The takeaway: ask which question each system exists to answer, and expect the same delivery to be a value, a task and a load.
 
@@ -51,11 +51,11 @@ OPTIONS:
 4. The proposal treats the symptom and destroys the evidence: the likeliest cause is an unrecorded movement — the system sees confirmations, not cartons — so the discipline is to investigate the bin's recent history, correct at source, and only then adjust, with the adjustment visible and attributable behind access control; most system errors in logistics are record-keeping errors wearing a system's name.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 A system of record is truthful only while every physical movement is recorded as it happens: the WMS does not see the cartons, it sees the confirmation transactions. Cartons missing from an honest bin usually mean an unrecorded move — stock shifted during congestion, or parked in an overflow corner without a scan — and the lesson's rule is that most system errors are record-keeping errors wearing a system's name. The discipline therefore runs: investigate the bin's recent transactions and the physical overflow areas, find the cause, correct it at source, and only then adjust the record — keeping the adjustment behind access control so that it is visible and attributable. This is the reconciliation discipline of the paper warehouse, unchanged in spirit, with the system now scheduling the counts and keeping the trail.
 
-Answer 1 performs the adjustment-first shortcut the lesson warns against: figures forced into balance make the report look right while the cause survives to misdirect the next shift. Answer 2 reaches for the private notebook, which becomes the real system of record the moment it exists, demoting the software to decoration. Answer 3 confuses authorisation with accuracy: approval rights make an adjustment attributable, not correct.
+Answer A performs the adjustment-first shortcut the lesson warns against: figures forced into balance make the report look right while the cause survives to misdirect the next shift. Answer B reaches for the private notebook, which becomes the real system of record the moment it exists, demoting the software to decoration. Answer C confuses authorisation with accuracy: approval rights make an adjustment attributable, not correct.
 
 The takeaway: when the screen disagrees with the shelf, ask which record failed and why — the adjustment is the last step, not the first.
 
@@ -73,11 +73,11 @@ OPTIONS:
 4. The proposal should be replaced by a stronger one: the TMS should silently correct any invoice line that differs from the contract and pay the corrected amount, sparing both parties the investigation.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Freight audit is the function that pays the contract, not the invoice. The TMS reads every line of the carrier's billing against two references — the rate contract and the shipments actually executed — and flags any variance: a base rate above the agreed figure, a surcharge outside the documented table, a charge for a load that was never tendered. Nothing is paid while a variance stands; the query goes to the carrier, the correction is re-checked in the system, and only then does the invoice pass to finance for settlement with its audit trail attached. The value of the control is its completeness — every line of every invoice, every time — which is precisely what the proposal abandons.
 
-Answer 2 presumes what the audit exists to verify: the lesson's worked example found an entire month billed above contract because an outdated tariff was applied in good faith, plus one load invoiced twice with no matching execution record. Answer 3 accepts the manual sample as equivalent, but sampling is exactly the weakness that made the system audit worth building; the manual desk checked a few invoices a month, and the variances it missed were nobody's fault and everybody's cost. Answer 4 has the system silently altering another party's invoice; the audit compares, flags, holds and keeps the evidence — the carrier corrects its own billing.
+Answer B presumes what the audit exists to verify: the lesson's worked example found an entire month billed above contract because an outdated tariff was applied in good faith, plus one load invoiced twice with no matching execution record. Answer C accepts the manual sample as equivalent, but sampling is exactly the weakness that made the system audit worth building; the manual desk checked a few invoices a month, and the variances it missed were nobody's fault and everybody's cost. Answer D has the system silently altering another party's invoice; the audit compares, flags, holds and keeps the evidence — the carrier corrects its own billing.
 
 The takeaway: pay the contract, not the invoice, and let no invoice pass unchecked.
 
@@ -95,11 +95,11 @@ OPTIONS:
 4. The advertisement is inaccurate because EDI requires both trading partners to run identical software, which the brokerage and its suppliers evidently do not.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 Electronic data interchange has three defining elements, and the brokerage's process fails all three. EDI is computer-to-computer: the message passes into the partner's system and the receiving software reads and processes it itself. It is structured: every piece of data sits in a defined place, so the receiving system knows exactly where the quantity, the price and the delivery date are. And it uses agreed standards, so a message composed by one side is interpreted identically by the other. An emailed PDF is none of these: a person must open it, read it and re-type it, which means every re-keying error and every hand-off delay that EDI exists to remove is still present — the transaction merely travels faster on its first step.
 
-Answer 1 accepts the claim because documents move electronically, which is the exact misconception the computer-to-computer element dismantles. Answer 2 confuses the image of a document with a structured message: a scan is an image, however it was produced, and no format standard makes an image machine-readable as data. Answer 4 blames the wrong thing — partners never need identical software; interoperability between different systems is precisely what the published standards, UN/EDIFACT and ANSI X12, supply, which is why a buyer can trade with hundreds of suppliers running different programs.
+Answer A accepts the claim because documents move electronically, which is the exact misconception the computer-to-computer element dismantles. Answer B confuses the image of a document with a structured message: a scan is an image, however it was produced, and no format standard makes an image machine-readable as data. Answer D blames the wrong thing — partners never need identical software; interoperability between different systems is precisely what the published standards, UN/EDIFACT and ANSI X12, supply, which is why a buyer can trade with hundreds of suppliers running different programs.
 
 The takeaway: EDI is judged by whether the receiving system reads the message without human hands, not by whether a document travelled.
 
@@ -117,11 +117,11 @@ OPTIONS:
 4. The remark misses the message family: the notice is the invoice message, so filing it delays payment and the matching against the purchase order.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The advance shipping notice — DESADV in UN/EDIFACT, the 856 in ANSI X12 — is in effect the digital packing list, and its entire advantage is timing: it travels ahead of the goods. Received while the truck is still on the road, it is matched against the purchase order at data level, so a picking error or a quantity disagreement surfaces days before delivery, while the supplier can still correct it cheaply, and the warehouse can build its expected-receipt list. On arrival, each pallet is confirmed by scanning its SSCC label against that list, and the goods receipt assembles itself from the scans instead of from counting and keying. The paper packing list rode with or behind the cargo; the ASN arrives first — that is the whole difference, and it is what makes receiving prepared rather than paperless.
 
-Answer 1 accepts the remark and demotes the notice to an insurance copy for lost paperwork. Answer 3 asserts the impossibility that the pre-matching flow disproves: the data can be checked precisely because the goods have not yet arrived. Answer 4 confuses the message families — the invoice is a separate message, INVOIC or the 810, matched afterwards in the three-way match of purchase order, goods receipt and invoice.
+Answer A accepts the remark and demotes the notice to an insurance copy for lost paperwork. Answer C asserts the impossibility that the pre-matching flow disproves: the data can be checked precisely because the goods have not yet arrived. Answer D confuses the message families — the invoice is a separate message, INVOIC or the 810, matched afterwards in the three-way match of purchase order, goods receipt and invoice.
 
 The takeaway: the value of the advance shipping notice lies entirely ahead of the truck.
 
@@ -139,11 +139,11 @@ OPTIONS:
 4. The proposal fails on the dividing line between the two document families: the air waybill is non-negotiable — a receipt and evidence of contract conferring no control of the cargo — so its electronic form needed only procedure and agreement, while a negotiable bill is a document of title that works through possession and endorsement; a scanned PDF can be neither possessed nor controlled, so a valid electronic bill needs a system of control and a legal framework recognising the record, on MLETR principles, with the position varying by country.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 Documents do not digitalise equally because they do not carry equal legal weight. The exporter's easy experiences — the e-AWB and electronic certificates of origin — were non-negotiable documents: receipts and evidence of contract that name parties and record events but confer no control of the cargo, so their replacement required procedure and agreed standards, and it has succeeded at scale. A negotiable bill of lading is the hard case: a document of title, in which possession of the original, properly endorsed, is what controls the goods and transfers ownership mid-journey. A scanned PDF is a picture of that document — it cannot be possessed in the legal sense, endorsed from holder to holder, or controlled — so however crisp the image, it cannot do the bill's work. A genuine electronic bill of lading needs a system establishing who controls the record and a legal framework giving that control the force of possession, on the MLETR principles of legal recognition, functional equivalence and technology neutrality — and because MLETR is a template whose national adoption varies, the legal basis must be confirmed for the specific trade before committing.
 
-Answer 1 generalises the easy case across the dividing line that defines it. Answer 2 upgrades the scan with certification, but endorsement requires possession and control, which no image supports. Answer 3 overcorrects into impossibility, which the e-B/L's existence where law and contract support it disproves.
+Answer A generalises the easy case across the dividing line that defines it. Answer B upgrades the scan with certification, but endorsement requires possession and control, which no image supports. Answer C overcorrects into impossibility, which the e-B/L's existence where law and contract support it disproves.
 
 The takeaway: scanning changes the medium; only law and control change what a record can do.
 
@@ -161,11 +161,11 @@ OPTIONS:
 4. The proposal is unnecessary because the company already enjoys event-driven visibility: the drivers answer promptly when called, which shows events are already flowing into a shared record.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 Visibility is a ladder of three cumulative rungs, and the scenario names the bottom one: every answer requires a telephone call, visibility exists only while someone is asking, and the customer waits — reactive tracking, the manual discipline performed by hand. The next rung is event-driven visibility, in which the shipment reports itself: milestone events recorded once, at source, at the moment they happen — dispatch scans, position reports, sensor readings — flowing to every authorised party without a call. Predictive visibility sits on top, estimating arrival from live conditions so delays are known in time to replan. The rungs cannot be skipped: prediction rests on clean events, and automating on top of an ask-and-wait operation simply delivers absent or wrong answers faster.
 
-Answer 1 endorses the skip and assumes a forecast can substitute for the record it must be computed from. Answer 2 dismisses the technology wholesale and answers a capability gap with headcount, restoring the cost per question that reactive tracking charges — and no number of telephonists makes an answer arrive before the customer asks. Answer 4 misreads prompt human answers as an event stream: however quick the driver is to answer, the record still begins with a request, and no shared event history accumulates.
+Answer A endorses the skip and assumes a forecast can substitute for the record it must be computed from. Answer B dismisses the technology wholesale and answers a capability gap with headcount, restoring the cost per question that reactive tracking charges — and no number of telephonists makes an answer arrive before the customer asks. Answer D misreads prompt human answers as an event stream: however quick the driver is to answer, the record still begins with a request, and no shared event history accumulates.
 
 The takeaway: climb the ladder in order — let the shipment report itself before asking the system to predict.
 
@@ -183,11 +183,11 @@ OPTIONS:
 4. The proposal is wrong for a different reason: the SSCC should replace the GTIN altogether, because a label on a pallet can carry only one identity at a time.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The proposal collapses the distinction between the two identities the lesson separates. The GTIN, the Global Trade Item Number, identifies the trade item — the product at any packaging level — and it is deliberately shared: every carton of the same product carries the same GTIN, which is how any party in any country recognises the item. The SSCC, the Serial Shipping Container Code, is an 18-digit number identifying a logistics unit — one pallet, container or wrapped load handled as a single physical unit — and its serial nature is the point: each unit built receives its own number, which ties that physical pallet to its contents, its order, and every event scanned against it from packing to receipt. Identical SSCC labels across all pallets of a product would destroy the serial, leaving the system unable to say which pallet is which — no meaningful receipt scanning, no event trail, no custody record when a unit goes missing.
 
-Answer 2 assigns the SSCC the GTIN's job, identifying the product rather than the unit. Answer 3 confuses the reading technology with the identity: RFID is a way of reading a number by radio instead of optics, and the number itself must still be unique. Answer 4 offers the wrong cure — replacing the GTIN — when the two identifiers answer different questions and travel together, the item and the unit it rides on.
+Answer B assigns the SSCC the GTIN's job, identifying the product rather than the unit. Answer C confuses the reading technology with the identity: RFID is a way of reading a number by radio instead of optics, and the number itself must still be unique. Answer D offers the wrong cure — replacing the GTIN — when the two identifiers answer different questions and travel together, the item and the unit it rides on.
 
 The takeaway: the GTIN names the item, the SSCC names the unit, and a serial identity must never repeat.
 
@@ -205,11 +205,11 @@ OPTIONS:
 4. The alerts were raised but no response process existed behind them: an alert needs a named owner on every shift, the authority and a written playbook to act, a response window with escalation, and tuning to retire the alerts that never lead to action — without these, an alert that reaches everybody reaches in effect nobody, and constant noise trains the organisation to ignore the channel.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 The lesson's rule is that an alert is the beginning of a response, not the response itself, and four things must be decided before the first alert fires: a named owner staffed on every shift the cargo moves; the authority to act, with the corrective instructions written down in advance as a playbook; a response window with escalation if acknowledgement or action does not happen; and tuning, because every alert costs attention and attention is finite. The scenario fails all four: alerts arrived in an unowned mailbox, nobody held authority, and sensor-fault alerts that never led to action had taught everybody to dismiss the channel — alert fatigue, the standard failure mode of visible operations. The deeper principle is the one this module keeps repeating: automation amplifies the process it is given, so an alert system layered on an absent response process amplifies the absence.
 
-Answer 1 blames the sensors, but the technology raised correct alerts — the loss lies in what never answered them. Answer 2 would deepen the fatigue, because thresholds firing on every reading teach dismissal fastest. Answer 3 adds mailboxes without adding ownership; distribution was never the defect, and wider copying only multiplies the noise.
+Answer A blames the sensors, but the technology raised correct alerts — the loss lies in what never answered them. Answer B would deepen the fatigue, because thresholds firing on every reading teach dismissal fastest. Answer C adds mailboxes without adding ownership; distribution was never the defect, and wider copying only multiplies the noise.
 
 The takeaway: design who verifies, who acts and who escalates before the technology fires — an alert without a responder is noise.
 
@@ -227,11 +227,11 @@ OPTIONS:
 4. The ladder should be climbed in reverse: prescriptive replenishment comes first because it acts, and the descriptive reports are produced afterwards to justify the decisions.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The analytics ladder ranks analytics by the question it answers — what happened, why did it happen, what will happen, what should be done — and it is climbed in that order. Descriptive reports come first because they are built from history recorded completely and consistently, and they establish what the operation actually does; diagnostic grouping comes second, concentrating the stockouts by product, supplier, day or order quantity until a cause shows; prediction and prescription come last, and each stage inherits the quality of the one beneath it. A model trained on history nobody has examined will faithfully reproduce errors nobody has corrected — the lesson's phrase is that prediction without description is guessing dressed in mathematics, and a confident forecast built on unreliable records is a fiction formatted as a number.
 
-Answer 1 buys the tool before the question, the tools-first thinking the lesson names as the second standard failure; dashboards serve questions, they do not precede them. Answer 3 credits advanced methods with powers the lesson denies them: a model repeats the pattern it is fed and never cleans it. Answer 4 reverses the ladder entirely, recommending actions against a future nobody has estimated and a history nobody has read.
+Answer A buys the tool before the question, the tools-first thinking the lesson names as the second standard failure; dashboards serve questions, they do not precede them. Answer C credits advanced methods with powers the lesson denies them: a model repeats the pattern it is fed and never cleans it. Answer D reverses the ladder entirely, recommending actions against a future nobody has estimated and a history nobody has read.
 
 The takeaway: reports first, diagnosis second, prediction third, prescription last — each rung earns the right to the next.
 
@@ -249,11 +249,11 @@ OPTIONS:
 4. Sign for the full fleet, because a competitor in the same market recently adopted similar robots, and matching a competitor's technology protects market position whatever the provider's own situation.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 The four questions convert enthusiasm into evidence, in order. What problem does it solve: the provider must name a specific, measurable problem first, because technology adopted without a named problem buys an answer and then goes hunting for a question. What does it really cost: the subscription is the opening bid, and integration, training, process change and maintenance frequently exceed the visible fee. Is the ecosystem ready: which systems must the robots work with, and can the facility maintain the equipment. What would a pilot prove: a bounded trial — one zone, one shift pattern — with success measures defined before it begins, scaled only if the measures are met. The frame also disciplines fit: the same machines dropped into a disorganised layout simply automate the disorganisation, because automation amplifies whatever process it is given — and an unmeasured picking operation cannot even say what improvement would count as success.
 
-Answer 2 worships the demonstration, which is precisely the curated performance the lesson's absolute rule prohibits: never buy the demo — pilot, measure, then scale; a vendor's model warehouse is not the provider's facility. Answer 3 refuses without questions, but an honest evaluation can end in a bounded pilot, and one genuine bottleneck automated may serve a small operation well. Answer 4 answers a strategy question as a fashion question.
+Answer B worships the demonstration, which is precisely the curated performance the lesson's absolute rule prohibits: never buy the demo — pilot, measure, then scale; a vendor's model warehouse is not the provider's facility. Answer C refuses without questions, but an honest evaluation can end in a bounded pilot, and one genuine bottleneck automated may serve a small operation well. Answer D answers a strategy question as a fashion question.
 
 The takeaway: name the problem, count the whole cost, check readiness, pilot with measures — then decide.
 
@@ -271,11 +271,11 @@ OPTIONS:
 4. The argument is sound for certificates of origin but not for bills of lading, because certificates of origin are documents of title and bills of lading are not.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson teaches the promise and the caution in one breath. The promise: a distributed ledger gives parties who do not fully trust one another — exporter, importer, bank, customs — one shared record whose entries cannot be quietly altered, an obvious attraction for certificates of origin and the bill-of-lading chain, and one way to establish who controls an electronic record. The caution is structural: a ledger guarantees that an entry has not been altered since it was entered; it cannot guarantee that the entry was true in the first place. A mistaken or forged certificate recorded on the platform is preserved with perfect integrity, so the manager's argument mistakes tamper-evidence for truth. The second caution is adoption: the platform delivers value only once the counterparties, banks and authorities who must actually use the record are on it, and legal recognition of electronic trade documents varies by country — the questions the four-question evaluation frame exists to ask before joining.
 
-Answer 1 equates the two properties the lesson separates. Answer 2 inverts the finding: the ledger is not less trustworthy than private copies — it removes their quiet divergence — but it is simply not a truth machine. Answer 4 misstates document law: the bill of lading is the document of title; certificates of origin are not.
+Answer A equates the two properties the lesson separates. Answer B inverts the finding: the ledger is not less trustworthy than private copies — it removes their quiet divergence — but it is simply not a truth machine. Answer D misstates document law: the bill of lading is the document of title; certificates of origin are not.
 
 The takeaway: a shared ledger secures the record after entry; the truth at entry still depends on the discipline of whoever supplies it.
 

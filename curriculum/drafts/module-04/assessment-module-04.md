@@ -30,11 +30,11 @@ OPTIONS:
 4. The nationality of the carrier: goods carried by a Ghanaian haulier become imports, while goods carried by a foreign haulier remain transit goods.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 The lesson's central distinction is that goods arriving at a country's port are not automatically that country's imports; the test is the customs procedure the goods are declared under, not the geography. The first container is entered for home consumption: duties and taxes are assessed on it, and once released it joins the local market as an import. The second is declared under a transit arrangement: it is never entered for consumption in Ghana, moves sealed and documented under customs control along the corridor, and its duties are secured by a guarantee and collected at the destination.
 
-Answer 2 is the exact misconception the lesson dismantles: physical arrival at a port does not make goods imports, otherwise every landlocked neighbour's cargo would be taxed twice and the coastal ports would be useless to it. Answer 1 invents a value threshold; nothing in the lesson treats value as the deciding factor. Answer 4 invents a carrier-nationality test; the haulier's identity has no bearing on the procedure the goods are declared for.
+Answer B is the exact misconception the lesson dismantles: physical arrival at a port does not make goods imports, otherwise every landlocked neighbour's cargo would be taxed twice and the coastal ports would be useless to it. Answer A invents a value threshold; nothing in the lesson treats value as the deciding factor. Answer D invents a carrier-nationality test; the haulier's identity has no bearing on the procedure the goods are declared for.
 
 The takeaway: the declaration decides the treatment, so the trade type of every movement must be fixed, and declared, before the goods arrive.
 
@@ -52,11 +52,11 @@ OPTIONS:
 4. No duty is owed on transit goods anywhere: because the goods have already crossed one border, the destination country must release them without assessing import duties.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 Transit exists to solve a geography problem. Several of Ghana's neighbours, such as Burkina Faso, Mali, and Niger, have no seaport, so their overseas goods must arrive at a coastal port and cross one or more neighbouring countries. If the passing country assessed import duties, the goods would be charged twice, once in transit and again at the real destination, and the coastal ports would be useless to landlocked traders. The answer is duty suspension: the goods cross under customs control without being entered for consumption, and the duties they owe are collected where they will actually be consumed. The movement travels with four ingredients: a single transit document (in West Africa, the ISRT triptyque), a customs seal, a guarantee covering the duties at risk, and prescribed routes and time limits. The guarantee answers the colleague's second question: if the goods disappear into the market of a passing country, its customs can recover the duty from the guarantor, and the guarantee is released only when the transit is properly closed at destination.
 
-Answer 2 is wrong because the fees Ghana earns do not replace the duty, and the shipping line is not the party standing behind the guarantee. Answer 3 invents a border duty that never arises in the transit country. Answer 4 erases the duty altogether; it is owed, and the destination country assesses and collects it on import.
+Answer B is wrong because the fees Ghana earns do not replace the duty, and the shipping line is not the party standing behind the guarantee. Answer C invents a border duty that never arises in the transit country. Answer D erases the duty altogether; it is owed, and the destination country assesses and collects it on import.
 
 The takeaway: transit suspends duty, it never cancels it, and the guarantee is what keeps the suspension safe.
 
@@ -74,11 +74,11 @@ OPTIONS:
 4. Either Thailand or Singapore, because origin is a labelling choice the importer may make to suit whichever document is easiest to obtain.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The country of origin is the country in which goods are considered to have originated under applicable rules of origin: where they were grown, produced, or substantially transformed. The rice was grown and milled in Thailand, so its origin remains Thailand even though it was transhipped in Singapore, exactly as the lesson's own illustration states. Origin matters because duties, trade statistics, and preferential treatment are all decided against it, and the certificate of origin in the shipment file is the document that attests it.
 
-Answer 1 mistakes the shipment point for the origin; the port a consignment is forwarded from says nothing about where the goods were produced. Answer 3 confuses origin with destination: the country of destination is where the goods are intended to be delivered and entered, and entering them there does not rewrite where they came from. Answer 4 treats origin as a matter of convenience, but origin is determined under the applicable rules of origin, not chosen by the importer; a wrong origin on a certificate can change the duty, which is why origin documents carry financial weight.
+Answer A mistakes the shipment point for the origin; the port a consignment is forwarded from says nothing about where the goods were produced. Answer C confuses origin with destination: the country of destination is where the goods are intended to be delivered and entered, and entering them there does not rewrite where they came from. Answer D treats origin as a matter of convenience, but origin is determined under the applicable rules of origin, not chosen by the importer; a wrong origin on a certificate can change the duty, which is why origin documents carry financial weight.
 
 The takeaway: origin follows production, not the shipping route, and every document in the file must state it consistently.
 
@@ -96,11 +96,11 @@ OPTIONS:
 4. It is a draft contract of carriage, which the freight forwarder must confirm before any goods can be booked onto a vessel.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 An international transaction hardens step by step: enquiry, quotation, then the pro forma invoice, a preliminary document outlining the proposed goods, prices, and transaction terms before any final sale or shipment. It is a quotation in invoice form, and its purposes match the buyer's needs in the scenario exactly: confirming the deal internally, arranging funds or permits, and checking that every proposed condition is acceptable. It commits neither party. The buyer's commitment normally arrives later, with the purchase order raised only after internal approval, because the purchase order commits the organisation to buy. The transaction is established when the seller confirms that order or the parties sign a fuller contract.
 
-Answer 2 confuses the pro forma with the commercial invoice, which states the goods, quantities, prices, and terms of a concluded sale and travels with the shipment; it does not create the deal. Answer 3 reverses the parties: the purchase order is the buyer's document, issued by the buyer, which is precisely why it waits for the buyer's internal approval. Answer 4 belongs to the wrong document family altogether; carriage documents govern the carrier's work, not the formation of the sale.
+Answer B confuses the pro forma with the commercial invoice, which states the goods, quantities, prices, and terms of a concluded sale and travels with the shipment; it does not create the deal. Answer C reverses the parties: the purchase order is the buyer's document, issued by the buyer, which is precisely why it waits for the buyer's internal approval. Answer D belongs to the wrong document family altogether; carriage documents govern the carrier's work, not the formation of the sale.
 
 The takeaway: the transaction exists commercially before the goods move — by the time a container is stuffed, everything about the sale should already be agreed in writing.
 
@@ -118,11 +118,11 @@ OPTIONS:
 4. The trader is wrong, because agricultural products such as rice can never qualify under a regional trade arrangement, whatever their processing history.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 An agreement between countries does not exempt a shipment by itself. Three requirements stand between the agreement on paper and a reduced duty at the border: the agreement must cover the goods; the goods must genuinely qualify under its rules of origin; and the claim must be evidenced by the required preferential certificate of origin, issued through the proper channel. The origin rules recognise two core tests: wholly obtained goods, and goods substantially transformed in the claiming country. The lesson is explicit that goods produced elsewhere and merely repacked or passed through do not qualify, however they are described. Repacking foreign rice in Tema is not substantial transformation, so the goods do not qualify, and the certificate the trader wants cannot properly be issued. The integrity edge applies in full: a certificate of origin must reflect genuine qualification, and obtaining one for goods that do not qualify is a false declaration with consequences that outlast any single shipment.
 
-Answer 1 treats dispatch from a member state as qualification, but the origin rules, not the dispatch point, decide. Answer 2 invents a standard of careful repacking; the obstacle is the processing, not the packing. Answer 4 invents a product exclusion that does not exist; rice processed substantially within a member state can qualify — this rice simply did not.
+Answer A treats dispatch from a member state as qualification, but the origin rules, not the dispatch point, decide. Answer B invents a standard of careful repacking; the obstacle is the processing, not the packing. Answer D invents a product exclusion that does not exist; rice processed substantially within a member state can qualify — this rice simply did not.
 
 The takeaway: the agreement opens the door, the goods must fit through it, and the certificate is the key.
 
@@ -140,11 +140,11 @@ OPTIONS:
 4. Payment belongs to the sales contract; preferential duty belongs to the contract of carriage; and the carriage terms are fixed by the trade agreements, because governments regulate carriers.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 1.
+The correct answer is Answer A.
 
 A single shipment rests on several agreements at once, and the lesson's final note teaches the trader to hear which agreement a question belongs to. The sales contract, binding only the buyer and the seller who signed it, governs the commercial deal: goods, price, delivery terms, payment terms, and documents — so when the buyer must pay lives there. The trade agreements between governments govern the conditions at the border: whether the goods may receive preferential duty treatment, under what origin rules and what documentation — neither the buyer nor the seller signed them, and they promise nothing about anyone's payment. The contract of carriage, between the shipper and the carrier, governs the movement itself: what is carried, to which port or place, and under what terms — the carrier is not a party to the sales contract and does not care when the buyer pays.
 
-Answer 2 assigns payment to the layer that never touches it and hands the sales contract the border's job. Answer 3 makes the carrier the creditor of the price and gives carriage terms to customs, which is a party to no commercial agreement at all. Answer 4 gives preferential duty to the carriage contract and lets governments fix private carriage terms.
+Answer B assigns payment to the layer that never touches it and hands the sales contract the border's job. Answer C makes the carrier the creditor of the price and gives carriage terms to customs, which is a party to no commercial agreement at all. Answer D gives preferential duty to the carriage contract and lets governments fix private carriage terms.
 
 The takeaway: payment lives in the sales contract, the border lives in the governments' agreements, and the movement lives in the contract of carriage.
 
@@ -162,11 +162,11 @@ OPTIONS:
 4. The seller bears the loss, because under CIF risk passes only when the goods are on board the vessel at the port of shipment; damage in the terminal before loading is still at the seller's risk, even though the seller's freight obligation runs to Hamburg.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 Under CIF the seller contracts and pays the freight to the named destination port and must obtain the specified minimum insurance for the buyer's risk, but the risk itself passes when the goods are on board the vessel at the port of shipment — Tema, in this scenario. While the container stands in the terminal before loading, it is still at the seller's risk, whatever the seller's freight obligation says. This is the C-rule principle read from its other side: the cost line and the risk line are two separate lines, and under CFR and CIF they do not sit together. Paying for carriage to Hamburg does not put the destination-side risk on the seller, and equally it does not put the pre-loading risk on the buyer.
 
-Answer 1 states the classic trap in full: freight paid to destination is a cost obligation, not an early transfer of risk. Answer 2 invents a transfer point; handover to the first carrier is where risk passes under CPT and CIP, the any-mode counterparts of CFR and CIF, not under CIF itself. Answer 3 misreads the insurance: the CIF insurance duty exists for the buyer's risk from shipment onwards; it does not extend back over the seller's pre-loading risk, and it does not decide whose loss it is — the rule does.
+Answer A states the classic trap in full: freight paid to destination is a cost obligation, not an early transfer of risk. Answer B invents a transfer point; handover to the first carrier is where risk passes under CPT and CIP, the any-mode counterparts of CFR and CIF, not under CIF itself. Answer C misreads the insurance: the CIF insurance duty exists for the buyer's risk from shipment onwards; it does not extend back over the seller's pre-loading risk, and it does not decide whose loss it is — the rule does.
 
 The takeaway: quote the C rule with its edition, then ask two questions — where do costs run, and where does risk pass.
 
@@ -184,11 +184,11 @@ OPTIONS:
 4. The proposal is flawed only because the named place is incomplete; FOB would be correct once the destination port in Europe is named instead of Tema.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 The eleven Incoterms 2020 rules divide into two families: four rules intended only for sea and inland waterway transport (FAS, FOB, CFR, CIF) and seven suitable for any mode (EXW, FCA, CPT, CIP, DAP, DPU, DDP). But choosing the right rule asks more than whether the goods will touch the sea. FOB requires delivery on board the vessel at the port of shipment, and containerised cargo is normally handed to the carrier at a terminal before the vessel arrives. The lesson's drafting note is direct: choosing FOB for a container handed over at a terminal writes an obligation into the contract that does not match the physical operation. FCA describes exactly the delivery that actually happens: the seller delivers the goods, cleared for export, to the carrier nominated by the buyer at the named place, and the buyer arranges and pays the main carriage.
 
-Answer 1 treats the sea leg as decisive, but the rule must match the manner of delivery, not merely the destination. Answer 3 reaches for the wrong end of the scale: EXW would leave collection, loading, and export clearance to the buyer from the seller's premises, a very different allocation. Answer 4 misreads the named place; FOB's named place is the port of shipment, and naming a destination port does not repair the mismatch.
+Answer A treats the sea leg as decisive, but the rule must match the manner of delivery, not merely the destination. Answer C reaches for the wrong end of the scale: EXW would leave collection, loading, and export clearance to the buyer from the seller's premises, a very different allocation. Answer D misreads the named place; FOB's named place is the port of shipment, and naming a destination port does not repair the mismatch.
 
 The takeaway: identify where and how the goods will actually be delivered, choose from the family that describes that delivery, and always cite the edition.
 
@@ -206,11 +206,11 @@ OPTIONS:
 4. EXW passes the cost of export clearance to the buyer, but the export clearance itself remains the seller's obligation; only the paperwork's expense is the buyer's.
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2.
+The correct answer is Answer B.
 
 EXW is the seller's minimum: the seller produces, packs, and places the goods at the buyer's disposal at its premises, and from that point the buyer assumes most transportation responsibilities and risks. Export clearance is the buyer's obligation under EXW — the only one of the eleven rules under which the seller does not clear the goods for export — so the buyer must complete export formalities in a country where it does not operate. That allocation is exactly what the rule provides, and it is why the lesson calls export clearance the rule's great practical weakness and regards plain EXW as impractical for most international sales. Where the buyer cannot take on export clearance, a rule such as FCA usually fits better: the seller delivers the goods, cleared for export, to the carrier the buyer nominates, while the buyer keeps control of the main carriage.
 
-Answer 1 states the general pattern and forgets its exception; export clearance falls to the seller under every rule except EXW, and no law rewrites the rule the parties chose. Answer 3 invents an unlawful workaround; a declaration must describe the true position. Answer 4 splits an obligation that cannot be split: under EXW the export formalities, not merely their cost, belong to the buyer.
+Answer A states the general pattern and forgets its exception; export clearance falls to the seller under every rule except EXW, and no law rewrites the rule the parties chose. Answer C invents an unlawful workaround; a declaration must describe the true position. Answer D splits an obligation that cannot be split: under EXW the export formalities, not merely their cost, belong to the buyer.
 
 The takeaway: choose the rule whose obligations a party can actually perform, and read the three letters carefully before signing.
 
@@ -228,11 +228,11 @@ OPTIONS:
 4. Control of the documents, and through them of the goods, until the buyer pays — the original ocean bill of lading being a document of title — but no promise from any bank to pay, since banks in a collection handle documents without generally guaranteeing payment.
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4.
+The correct answer is Answer D.
 
 A documentary collection works through document control. The exporter ships the goods and hands the documents — commercial invoice, transport document, certificates — to its bank with a collection instruction; the documents travel to a bank in the buyer's country; and the buyer must pay before the bank releases them. Because the original ocean bill of lading is a document of title, whoever holds it controls the right to claim delivery: while the documents sit with the banks, the buyer cannot collect the cargo. That is what D/P gives the exporter — more protection than open account. What it does not give is a promise: the banks handle the documents without generally guaranteeing payment, acting, in the lesson's image, as a postal service for documents. If the buyer refuses to pay, the banks will not pay from their own funds, and the exporter may face cargo sitting at a distant destination.
 
-Answer 1 crosses the clean dividing line the lesson draws: only under a letter of credit does a bank commit, and then against complying documents, never by stepping into the buyer's place. Answer 2 invents financing the banks do not provide; the exporter's bank remits what it receives. Answer 3 confuses control of delivery with ownership, which the contract and the law governing it decide.
+Answer A crosses the clean dividing line the lesson draws: only under a letter of credit does a bank commit, and then against complying documents, never by stepping into the buyer's place. Answer B invents financing the banks do not provide; the exporter's bank remits what it receives. Answer C confuses control of delivery with ownership, which the contract and the law governing it decide.
 
 The takeaway: a collection buys supervision and document control, not payment security.
 
@@ -250,11 +250,11 @@ OPTIONS:
 4. The banks must recover the goods, because the buyer's acceptance of a draft gives the exporter a claim on the cargo until the draft is paid at maturity.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 Under D/A the documents are released against acceptance of a time draft — the buyer's formal undertaking to pay at maturity. Acceptance is a promise, not money, and the buyer can take the documents, clear the goods, and even sell them long before maturity. That is precisely the difference the lesson draws between D/P (pay to get the documents: cash before cargo) and D/A (sign a promise to get the documents: the goods go on a promise), which is why D/A is always riskier for the exporter. Here the promise failed. Under a collection the banks handle documents according to the collection instruction without generally guaranteeing payment; they never step into the buyer's shoes, and they still have not promised anything after a default at maturity. The exporter's security was the buyer's signature on the draft, and with the cargo sold the realistic course is to pursue the buyer for the unpaid claim.
 
-Answer 1 assigns the banks a commitment they never gave; that kind of commitment exists only under a letter of credit. Answer 2 mistook acceptance for settlement; if acceptance were payment, there would be nothing for the draft to promise at maturity. Answer 4 invents a claim on the cargo that no arrangement in the lesson provides.
+Answer A assigns the banks a commitment they never gave; that kind of commitment exists only under a letter of credit. Answer B mistook acceptance for settlement; if acceptance were payment, there would be nothing for the draft to promise at maturity. Answer D invents a claim on the cargo that no arrangement in the lesson provides.
 
 The takeaway: D/P keeps the goods as leverage; D/A gives them away on a promise, and the exporter carries the risk that the promise is not kept.
 
@@ -272,11 +272,11 @@ OPTIONS:
 4. The banks must pay and recover the amount from the buyer afterwards, because the buyer received the goods and the letter of credit ultimately charges the buyer for whatever is shipped.
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3.
+The correct answer is Answer C.
 
 A letter of credit is an undertaking to honour a complying presentation of documents. The banks examine the documents on their face — on what the documents themselves state — within a maximum of five banking days, and if the presentation does not comply with the credit, the bank is not obliged to pay; it must give a single notice of refusal listing all the discrepancies. A discrepancy is any failure of the documents to match the credit, and the lesson's own example is exactly this one: a certificate naming a party differently from the way the credit names it. The principle runs in both directions: banks deal in documents, not goods, so perfect goods with flawed papers are as far from payment as flawed goods with perfect papers. The practical remedy is the exporter's: cure the discrepancy and re-present while the credit remains valid.
 
-Answer 1 inverts the whole instrument: the quality of the goods secures nothing under a credit, just as the credit guarantees nothing about quality. Answer 2 asks the banks to weigh commercial significance, but compliance is judged on the documents against the credit's wording, not on materiality. Answer 4 invents an arrangement that contradicts the credit's independence from the sales contract.
+Answer A inverts the whole instrument: the quality of the goods secures nothing under a credit, just as the credit guarantees nothing about quality. Answer B asks the banks to weigh commercial significance, but compliance is judged on the documents against the credit's wording, not on materiality. Answer D invents an arrangement that contradicts the credit's independence from the sales contract.
 
 The takeaway: document accuracy is the price of the undertaking — read the credit on arrival and produce every document to match its exact wording.
 

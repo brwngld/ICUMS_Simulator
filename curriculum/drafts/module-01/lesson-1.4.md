@@ -293,10 +293,10 @@ A supermarket chain in Accra collects unsold expired goods from its branches and
 Which option best describes these movements?
 POINTS: 1
 OPTIONS:
-1. Inbound logistics, because goods are arriving at the distribution centre.
-2. Outbound logistics, because the goods originally belonged to the supermarket chain.
-3. Reverse logistics, because goods and packaging are flowing backwards through the chain for disposal and reuse.
-4. Third-party logistics, because the supermarket is using trucks to perform the work.
+1. Inbound logistics, because the goods and the crates are arriving at the distribution centre.
+2. Outbound logistics, because the goods originally belonged to the supermarket chain itself.
+3. Reverse logistics, because goods and packaging are flowing back for disposal and reuse.
+4. Third-party logistics, because the supermarket is using trucks to carry out the work.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -318,10 +318,10 @@ A shea butter producer in Tamale engages a logistics services company to store i
 Which option best describes this arrangement?
 POINTS: 1
 OPTIONS:
-1. Reverse logistics, because the producer's goods will eventually travel back from customers.
-2. Third-party logistics, because the producer has outsourced logistics activities to an external specialist provider.
-3. Inbound logistics, because services are flowing into the producer's business.
-4. A full transfer of responsibility, because the provider now answers to the producer's customers for delivery failures.
+1. Reverse logistics, because some of the producer's goods will eventually travel back from customers.
+2. Third-party logistics, because the producer has outsourced these activities to an outside specialist.
+3. Inbound logistics, because storage, transport, and clearance services are flowing into the business.
+4. A full transfer of responsibility, because the provider now answers to customers for delivery failures.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -343,10 +343,10 @@ A beverage factory in Accra loads 400 crates of bottled drinks onto a truck and 
 Which statement best explains how these movements should be classified?
 POINTS: 1
 OPTIONS:
-1. Both movements are outbound logistics, because finished goods are moving toward the final consumer.
-2. The delivery from the factory is outbound logistics for the factory, and the wholesaler's later deliveries to shops are outbound logistics for the wholesaler; each movement is classified relative to the business performing it.
-3. Both movements are inbound logistics for the wholesaler, because the goods pass through the wholesaler's premises.
-4. The movements are third-party logistics, because a truck performs the carriage between the businesses.
+1. Both movements are outbound logistics in the same sense, because finished goods are moving toward the final consumer.
+2. Each movement is outbound for the business that sends the goods: first the factory, then the wholesaler.
+3. Both movements are inbound logistics for the wholesaler, because the crates pass through its premises.
+4. Both movements are third-party logistics, because a truck carries the crates between separate businesses.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
