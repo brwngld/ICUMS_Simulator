@@ -285,10 +285,10 @@ A food distributor in Tema receives an advance shipping notice two days before a
 Which statement best describes what the advance shipping notice has enabled?
 POINTS: 1
 OPTIONS:
-1. The distributor no longer needs to check the goods on arrival, because electronically transmitted data is always correct.
-2. The distributor has received an invoice that can be paid immediately without any matching.
-3. The distributor can match the incoming shipment to the purchase order before the truck arrives, so receiving becomes the verification of an announcement rather than discovery and re-keying at the dock.
-4. The distributor can skip issuing a purchase order, because the advance shipping notice replaces the order.
+1. The distributor no longer needs to check the goods, because data sent electronically is always correct.
+2. The distributor has received an invoice, which can be paid immediately without any further matching.
+3. The distributor can match the delivery to its order in advance, and then verify it when it arrives.
+4. The distributor can skip the purchase order, because the advance shipping notice takes its place.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -306,10 +306,10 @@ A manufacturer in Accra connects its order system directly to a supplier's syste
 Which option best explains the failure?
 POINTS: 1
 OPTIONS:
-1. The companies lacked a sufficiently fast network connection for exchanging business documents.
-2. The systems were not interoperable: without an agreed electronic data standard defining the structure and meaning of every field, one system's message cannot be interpreted by the other.
-3. Electronic exchange of purchase orders is unsuitable for manufacturers and should be reserved for very large retailers.
-4. The supplier should have printed each incoming message and filed it before processing it.
+1. The companies' network connection was not fast enough for exchanging their business documents.
+2. The companies had no agreed data standard, so neither system could interpret the other's messages.
+3. The companies were too small, because electronic orders are suitable only for very large retailers.
+4. The companies did not print and file each incoming message before it was passed on for processing.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -327,10 +327,10 @@ An exporter in Hamburg intends to use an electronic bill of lading for a consign
 Which statement best describes the position?
 POINTS: 1
 OPTIONS:
-1. A scanned PDF is a copy, not a transferable record: a valid electronic bill of lading requires a system of control and a legal framework that recognises the electronic record as performing the bill's functions, such as one based on the principles of the MLETR.
-2. A scanned PDF is fully equivalent to the original bill of lading, because digital documentation means converting paper documents into electronic images.
-3. An electronic bill of lading is legally impossible in every country, so parties must always courier paper originals.
-4. The bill of lading can be replaced by an advance shipping notice, because both documents describe the goods that were shipped.
+1. The PDF is only a copy, because a valid electronic bill needs a control system and legal recognition.
+2. The PDF is equal to the original, because digital documentation means turning paper into images.
+3. The PDF is useless, because electronic bills of lading are legally impossible in every country.
+4. The PDF is unnecessary, because an advance shipping notice can take the place of the bill of lading.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

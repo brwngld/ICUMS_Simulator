@@ -251,10 +251,10 @@ A distributor's monthly delivery report shows that on-time-in-full performance o
 Which type of analytics does the manager's next step represent?
 POINTS: 1
 OPTIONS:
-1. Descriptive analytics, because the manager is working from a monthly report of historical data.
-2. Predictive analytics, because falling performance is likely to continue into future months.
-3. Diagnostic analytics, because the manager is investigating why the failures occurred by grouping them for structured comparison.
-4. Prescriptive analytics, because the manager intends to change the route plan once the cause is known.
+1. Descriptive analytics, because the manager is working from a monthly report of past data.
+2. Predictive analytics, because the falling performance is likely to continue into future months.
+3. Diagnostic analytics, because the manager is looking for the reason why the failures occurred.
+4. Prescriptive analytics, because the manager intends to change the route plan afterwards.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -272,10 +272,10 @@ At a logistics conference in Accra, a vendor demonstrates an advanced analytics 
 Which statement best describes the professionally sound response?
 POINTS: 1
 OPTIONS:
-1. Sign quickly, because adopting visible technology early is itself a competitive advantage, whatever the current state of the records.
-2. Start by defining the operational problems worth solving, put the records on a disciplined footing, and only then evaluate tools — including a measured pilot before any major commitment.
-3. Refuse all new technology permanently, because systems demonstrated at conferences never work in real operations.
-4. Ask several competitors to adopt the platform first, then copy whichever configuration becomes the market standard.
+1. Sign quickly, because adopting new technology early is an advantage whatever the state of the records.
+2. Define the problem and put the records in order first, and then test any tool in a measured pilot.
+3. Refuse all new technology, because systems shown at conferences never work in real operations.
+4. Let several competitors adopt the platform first, and then copy whichever version becomes standard.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -293,10 +293,10 @@ A pharmaceutical distributor in Kumasi builds a demand-forecasting model for its
 Which option best explains the result?
 POINTS: 1
 OPTIONS:
-1. Demand for pharmaceutical products is inherently impossible to forecast, so no model could perform well.
-2. The model learned from records that do not reflect reality, so it faithfully reproduced the recording errors — the records must be corrected at source before the forecasts can be trusted.
-3. The distributor should replace the model with a more advanced one, because more advanced tools can overcome weak underlying data.
-4. The distributor should abandon forecasting altogether and rely entirely on the purchasing officer's intuition.
+1. Demand for medicines is impossible to forecast, so no model of any kind could have performed well.
+2. The model learned from inaccurate records, so these must be corrected before it can be trusted.
+3. The model is too simple, because a more advanced one could overcome weak underlying data.
+4. The whole approach is wrong, because the purchasing officer's intuition is a better guide.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

@@ -295,10 +295,10 @@ A producer of shea butter in Tamale ships palletised consignments to distributor
 Which option best describes the sound strategic analysis of this make-or-buy decision?
 POINTS: 1
 OPTIONS:
-1. The decision should weigh capability, volume, control and capital: seasonal volumes would leave owned vehicles idle for much of the year while capital sits locked in them, so contracting transport — with reliability held in place through agreed performance measures — is likely the sounder position.
-2. The company should buy the fleet, because owning vehicles is always cheaper in the long run than paying a service provider for the same journeys.
-3. The company should outsource all transport and stop monitoring deliveries afterwards, because a contract transfers accountability for delivery performance to the provider.
-4. The company should decide purely by choosing whichever transport provider submits the lowest quotation, since price is the only factor that matters.
+1. Contract the transport under agreed performance measures, because owned trucks would stand idle for months.
+2. Buy the fleet, because owning vehicles is always cheaper in the long run than paying a service provider.
+3. Outsource and stop monitoring, because a contract transfers accountability for delivery to the provider.
+4. Choose whichever provider gives the lowest quotation, because price is the only factor that matters here.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -316,10 +316,10 @@ A distributor in Accra is selecting a provider for regional distribution. Two pr
 Which statement best describes sound provider selection in this situation?
 POINTS: 1
 OPTIONS:
-1. Price is the first criterion in provider selection, so the lowest bid should win unless a competitor matches it exactly.
-2. Selection should weigh all the specified criteria — reliability, capacity, compliance, systems and service quality — and compare the bids on total cost of ownership, because service failures carry costs that can exceed the price gap.
-3. The largest and best-known provider available should be appointed, because the size of a company guarantees its performance.
-4. The contract should be split equally between the two providers so that neither is disappointed and no difficult choice has to be made.
+1. The lowest bid should win, because price is the first criterion unless a competitor matches it exactly.
+2. All the criteria should be weighed with total cost, because poor service can cost more than the saving.
+3. The largest and best-known provider should win, because the size of a company guarantees its performance.
+4. The work should be split equally, so that neither provider is disappointed and no hard choice is needed.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -337,10 +337,10 @@ A manufacturer depends on a single logistics provider for all of its transport a
 Which option is NOT a sound response to excessive dependence on a single service provider?
 POINTS: 1
 OPTIONS:
-1. Qualifying a second provider on the critical lanes, so that volume can be shifted deliberately if the incumbent fails.
-2. Blending contracted rates for core volumes with spot purchases for peaks, so that no single provider holds all the capacity the business needs.
-3. Cancelling the incumbent's contract immediately and moving all volume to a new provider found at short notice, without evaluation, specification or transition arrangements.
-4. Holding regular performance reviews with the incumbent, so that warning signs of failure surface while options to respond still exist.
+1. Qualifying a second provider on the critical lanes, so that volume can be moved if the first one fails.
+2. Mixing contracted rates with spot purchases for peaks, so that no one provider holds all the capacity.
+3. Cancelling the contract at once and moving everything to a new provider that has not been evaluated.
+4. Holding regular performance reviews, so that warning signs appear while there is still time to respond.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

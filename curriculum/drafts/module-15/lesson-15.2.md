@@ -234,10 +234,10 @@ A manager of a Kumasi-based distribution company receives a draft logistics cont
 Which option best describes the change that would make this commitment manageable?
 POINTS: 1
 OPTIONS:
-1. The commitment should be shortened, because shorter clauses leave less room for disagreement about their meaning.
-2. The commitment should state the indicator, the measurement formula, the system the data comes from, and the remedy that applies when the target is missed.
-3. The commitment should be reviewed by a lawyer, who will define "promptly" and "competitive" in legally precise language.
-4. The commitment should be moved into a cover letter, so the main contract stays simple and easy to read.
+1. Make it shorter, because shorter clauses leave less room for disagreement about what they mean.
+2. State the indicator, its formula, the source of the data, and the remedy if the target is missed.
+3. Send it to a lawyer, who can define "promptly" and "competitive" in legally precise language.
+4. Move it into a cover letter, so that the main contract stays simple and is easy for all to read.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -255,10 +255,10 @@ A frozen-food importer in Tema holds a warehousing and distribution contract who
 Which statement best describes how the customer should respond?
 POINTS: 1
 OPTIONS:
-1. Terminate the contract immediately for cause, because two missed months prove the provider cannot recover.
-2. Apply the escalation ladder as written: apply the service credit for the consecutive misses, track the corrective-action plan to closure, and reserve termination for persistent failure with no effective plan.
+1. Terminate the contract for cause, because two missed months prove that the provider cannot recover.
+2. Apply the agreed credit, follow the corrective plan, and keep termination for persistent failure.
 3. Waive the credit this month to preserve goodwill, and ask the provider to try harder next quarter.
-4. Renegotiate the on-time in-full target downwards so the provider can meet it while the recovery continues.
+4. Lower the target for now, so that the provider can meet it while the recovery is still under way.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -276,10 +276,10 @@ A pharmaceutical distributor in Accra reviews its cold-chain distribution contra
 Which statement best describes this situation?
 POINTS: 1
 OPTIONS:
-1. The contract is in full compliance, because performance against the indicators is the only measure of compliance in a service contract.
-2. The reporting and insurance duties are courtesies outside the contract, so only the missed indicators could ever carry consequences.
-3. The performance targets were met, but contractual obligations were not: compliance covers duties as well as scores, so the reporting and insurance failures require escalation even though the indicators are green.
-4. The situation shows the SLA is worthless and should be replaced with a purely legal agreement enforced through the courts.
+1. The contract is fully complied with, because the indicators are the only measure of compliance.
+2. The reports and insurance are courtesies, so only missed indicators could carry any consequences.
+3. The targets were met but other duties were not, so the report and insurance failures need escalating.
+4. The SLA has proved worthless, so it should be replaced by a legal agreement enforced in court.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.

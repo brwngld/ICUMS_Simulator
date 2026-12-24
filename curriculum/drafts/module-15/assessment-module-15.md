@@ -23,10 +23,10 @@ Which option best describes the sound make-or-buy analysis of this proposal?
 
 POINTS: 1
 OPTIONS:
-1. The outsourcing should proceed, because capability, volume, control and capital are secondary considerations next to the quotation: a provider offering any complete transport service at a lower rate has, by that fact alone, proved itself the better source.
-2. The four factors must each be answered honestly, and here they point against full outsourcing: the company already possesses specialist cold-chain capability; its volumes are large and steady enough to keep owned resources busy; the flow is customer-critical and tightly regulated, which argues for keeping it close or holding control through strict performance measures; and available capital weakens the saving argument — so the sounder position is to retain the activity, or outsource only parts of it under measurable commitments.
-3. The outsourcing should proceed, because a service contract transfers accountability for delivery performance to the provider, and the wholesaler would no longer need to monitor deliveries or retain internal knowledge of the operation.
-4. The decision should turn on the control factor alone: because the flow is regulated, no logistics activity of any kind may ever be outsourced by any business, whatever the other factors show.
+1. It should proceed, because a provider offering a lower rate has proved that it is the better source.
+2. It should not proceed in full, because the skill, steady volume and need for control favour keeping it.
+3. It should proceed, because the contract makes the provider accountable and monitoring can then stop.
+4. It should not proceed, because no business may ever outsource any activity that is regulated.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -43,10 +43,10 @@ Which option best assesses the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because weights are only arithmetic and changing them after the scores are known simply corrects a drafting error; the documentation can be updated to match the new totals.
-2. The proposal is sound, because price is the only criterion that can be verified objectively, so it must always carry the greatest weight in any evaluation framework.
-3. The scoring should be abandoned and the award decided on the reference checks alone, since what customers say is more reliable than any arithmetic.
-4. The proposal should be rejected: the weights were agreed before any proposal was opened precisely to keep the evaluation honest, defensible and immune to pressure, and price is considered last — weighed against a genuinely comparable service and its total cost of ownership over the contract term, not against the other bidders' quotations alone.
+1. It is sound, because weights are only arithmetic and the documents can be updated to match new totals.
+2. It is sound, because price is the only objective criterion and must always carry the greatest weight.
+3. It is unsound, because the scoring should be dropped and the award decided on reference checks alone.
+4. It is unsound, because weights are fixed before the bids are opened to keep the evaluation honest.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -63,10 +63,10 @@ Which option best assesses the response?
 
 POINTS: 1
 OPTIONS:
-1. The response is wrong: outsourcing transfers the task, not the accountability — the end customer experiences the failure as the manufacturer's own, so the manufacturer must manage the provider actively through the agreed measures and remedies, repair the customer relationship, and retain enough internal knowledge to specify, judge and, if necessary, replace the provider.
-2. The response is correct: a service contract allocates the customer experience to the provider, so the retail chain's only proper course is to pursue the provider under the provider's own contract.
-3. The response is wrong, but for the opposite reason: ownership is the only real form of control, so the manufacturer must cancel the contract and rebuild its own fleet at once, before any customer conversation takes place.
-4. The response is correct, provided the manufacturer also withholds the provider's entire invoice for the period, since improvised penalties are the remedy the contract intended for misses of this kind.
+1. It is wrong, because the task was outsourced but the manufacturer still answers to its own customer.
+2. It is correct, because the contract gives the customer experience to the provider, who must be pursued.
+3. It is wrong, because only ownership gives control and the company must rebuild its own fleet at once.
+4. It is correct, provided that the manufacturer also withholds the provider's whole invoice as a penalty.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -83,10 +83,10 @@ Which option best assesses that judgement?
 
 POINTS: 1
 OPTIONS:
-1. The judgement is correct: a stated percentage is the definition of a measurable commitment, and no further drafting is required once a target appears in the document.
-2. The commitment should be strengthened by adding more indicators — a dozen or more KPIs covering every aspect of the service — because a contract carrying many measures cannot be disputed.
-3. The judgement is premature: a number alone is not yet a commitment — the clause still needs the indicator's formula, under which an order counts only if delivered both on time and in full; the counting window with rule-bound exclusions; the defined data source and measurer; the reporting cadence; and the pre-agreed remedy that applies when the target is missed. Without the source, every miss becomes an argument about arithmetic; without a remedy, the target is a wish.
-4. The judgement is premature because percentages are never enforceable; the clause should be replaced by a general duty to deliver promptly, drafted in legally precise language.
+1. It is correct, because a stated percentage is what makes a commitment measurable and enforceable.
+2. It is premature, because the contract needs a dozen or more indicators before it is beyond dispute.
+3. It is premature, because the clause still lacks a formula, a data source, and an agreed remedy.
+4. It is premature, because percentages are never enforceable and a general duty should replace them.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -103,10 +103,10 @@ Which option best describes the correct response under the agreement?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound: a first miss should be answered with the strongest available consequence, because severity at the start prevents every later failure.
-2. The proposal bypasses the machinery both parties agreed: a first miss is review territory under the ladder — the result is tabled at the operational meeting, the provider's explanation is logged, and a corrective action is agreed and tracked to closure — while the credits wait for the consecutive-miss threshold and the exit trigger waits for sustained, uncorrected failure; improvising harsher measures teaches both sides that the document is decorative.
-3. The miss should simply be ignored, because service-level targets are statistical averages that carry no consequence unless they are missed repeatedly for a whole year.
-4. The target should be renegotiated downwards at once, so that the provider is not discouraged and the relationship is preserved while performance is restored.
+1. Withhold the payment as proposed, because a severe response at the start prevents every later failure.
+2. Review the miss at the operational meeting and agree a corrective action, as the ladder's first step.
+3. Ignore the miss, because targets are averages that matter only if they are missed for a whole year.
+4. Lower the target at once, so that the provider is not discouraged and the relationship is preserved.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -123,10 +123,10 @@ Which option best assesses the managing director's position?
 
 POINTS: 1
 OPTIONS:
-1. The position is correct: any result below a target stated in the service-level agreement is by definition a breach of a contractual obligation, and escalation to legal mechanisms is the required next step.
-2. The position is correct in substance but premature in timing: the lawyers should be engaged and the termination letters prepared the moment the second month's scores arrive, whatever the corrective-action plans show.
-3. The position is wrong because service-level targets are voluntary aspirations with no contractual force, so no consequence of any kind can ever follow a missed target.
-4. The position confuses two things the contract keeps apart: a missed performance standard is a measured service failure answered through the SLA's machinery — review, corrective-action plan, service credits — while escalation and the dispute provisions are reserved for failures of obligation and for persistent failure that survives correction; treating ordinary misses as legal ruptures destroys the ladder's purpose, which is to keep failures management matters.
+1. It is correct, because any result below an agreed target is a breach that must go to legal mechanisms.
+2. It is correct but early, because the lawyers should start when the second month's scores have arrived.
+3. It is wrong, because service targets are voluntary and no consequence can ever follow from a miss.
+4. It is wrong, because missed targets go through review and correction before any legal step is taken.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -143,10 +143,10 @@ Which option correctly classifies the four actions?
 
 POINTS: 1
 OPTIONS:
-1. Vehicle servicing and drainage clearing are risk prevention; qualifying the second supplier and documenting the alternative corridor are contingency planning; the insurance premium is risk transfer; pumping out the depot and restoring the route afterwards is disaster recovery.
-2. Vehicle servicing and drainage clearing are contingency planning; qualifying the second supplier and documenting the alternative corridor are risk prevention; the insurance premium is contingency planning; pumping out the depot and restoring the route afterwards is risk prevention.
-3. All four actions are risk prevention, because each was arranged before or shortly after the event with the aim of reducing the company's losses.
-4. The insurance premium is disaster recovery, because the compensation restores the money after the loss; the other three actions are contingency planning, because all of them prepare alternatives.
+1. Servicing and drainage: prevention. Second supplier and route: contingency. Insurance: transfer. Repairs: recovery.
+2. Servicing and drainage: contingency. Second supplier and route: prevention. Insurance: contingency. Repairs: prevention.
+3. All four are risk prevention, because each was arranged with the aim of reducing the company's losses.
+4. Insurance is disaster recovery, because it restores the money; the other three are contingency planning.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -163,10 +163,10 @@ Which option correctly identifies the two objectives and assesses the backup arr
 
 POINTS: 1
 OPTIONS:
-1. The one-day restoration target is the recovery point objective and the one-hour data-loss limit is the recovery time objective; the nightly backup satisfies both, because a backup made every night is by definition an hourly one.
-2. Both objectives are recovery time objectives, because both measure the speed with which the system returns to service; the backup frequency is an operational detail with no connection to either objective.
-3. The one-day restoration target is the recovery time objective and the one-hour data-loss limit is the recovery point objective — and the nightly backup cannot honour them: a failure late in the working day puts many hours of transactions at risk, far beyond the one-hour limit, so the backup regime and the recovery arrangements must be redesigned to meet the objectives and then verified by testing.
-4. The two objectives were set wrongly, because recovery objectives can only be defined after a failure has shown what is realistically achievable; the nightly backup should continue untouched until then.
+1. One day is the recovery point and one hour the recovery time; the nightly backup satisfies both of them.
+2. Both are recovery time objectives, and how often the backup runs has no connection with either of them.
+3. One day is the recovery time and one hour the recovery point; the nightly backup cannot meet the second.
+4. Both were set wrongly, because objectives can be defined only after a failure shows what is achievable.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -183,10 +183,10 @@ Which option best assesses the reassurance?
 
 POINTS: 1
 OPTIONS:
-1. The reassurance is correct: dependence is counted by the number of contracts signed, and three shipping lines with two agents is a diversified arrangement that needs no further review.
-2. The reassurance is wrong, and the remedy is to eliminate every concentration immediately, whatever the cost, because any concentration at all is a mistake no professional operation may carry.
-3. The reassurance is wrong only about the clerk: people can always be replaced at short notice, so they are never single points of failure; the corridor, the terminal and the system are safe because no failure has yet occurred there.
-4. The reassurance counts diversification at the wrong level: the concentration map traces each critical activity's dependencies down to the physical chain, so the single corridor, the single terminal, the single clearance system and the clerk's unique knowledge are the true single points of failure — each to be circled, then covered by mitigations whose standing cost is accepted the way an insurance premium is accepted, with the map redrawn annually as the business changes.
+1. It is correct, because three shipping lines and two agents make a diversified arrangement by any count.
+2. It is wrong, because any concentration is a mistake and all of it must be removed whatever the cost.
+3. It is mostly right, because people can be replaced quickly and no port or system there has failed yet.
+4. It is wrong, because everything still depends on one corridor, one terminal, one system and one clerk.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -203,10 +203,10 @@ Which option best describes the professionally sound response?
 
 POINTS: 1
 OPTIONS:
-1. Both requests should be accepted: the mode ranking is precise enough to yield exact percentage savings, and figures published by other organisations are the most defensible possible targets.
-2. Both requests should be declined: the directional ranking — sea the lowest-emitting main mode per tonne-kilometre, then rail, then road, with air by far the highest — states direction only, because the size of the gaps varies with the vessel, the vehicle, the load carried, the fuel and the method of measurement, so no honest exact figure exists; the company measures its own indicators, such as fuel per tonne-kilometre and the share of tonne-kilometres moved by each mode, and trends them against its own baseline, declining to import numbers produced under other conditions.
-3. The publication request should be declined, but for a different reason: no claim of any kind can be made, because the directional ranking of the modes is not reliable knowledge and the change may equally have increased emissions.
-4. Both requests should be accepted in part: the percentage can be published provided the company counts only the emissions of vehicles it owns itself, since emissions created by purchased sea freight belong to nobody.
+1. Accept both, because the ranking of modes gives exact savings and published targets are easy to defend.
+2. Decline both, because the exact saving is not known and targets should come from the company's own data.
+3. Decline the first, because the ranking of modes is unreliable and emissions may in fact have increased.
+4. Accept both in part, because only emissions from vehicles that the company itself owns need to be counted.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -223,10 +223,10 @@ Which option best describes the situation and the professional response?
 
 POINTS: 1
 OPTIONS:
-1. The payment demanded would be a bribe, not a facilitation payment: it is sought to change the outcome of the inspection and pass goods that should be examined and corrected — and even a genuine facilitation payment would breach the code, which prohibits both; the response is to decline courteously, escalate through the declared procedure, record the approach factually, and correct the document discrepancy through the proper channel.
-2. The payment would be an ordinary facilitation payment, because it is small, routine and common at the post, and it may properly be recorded in the trip expenses as a standard border cost.
-3. The payment would be an ordinary facilitation payment, because it would only affect the timing of the release and not the decision itself, and timing alone is never a matter of integrity.
-4. The agent should pay to protect the consignment and then say nothing internally, because reporting the approach would expose the company to scrutiny without changing what happened at the post.
+1. It is a bribe, because it would change the inspection's outcome; decline, report it, and fix the document.
+2. It is a facilitation payment, because it is small and routine; pay it and record it as a border cost.
+3. It is a facilitation payment, because it affects only the timing, and timing is not a matter of integrity.
+4. It is a bribe, but the agent should pay it and say nothing, because reporting it would only bring scrutiny.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -243,10 +243,10 @@ Which sequence best applies PDCA as the module teaches it?
 
 POINTS: 1
 OPTIONS:
-1. Launch a fuel-awareness campaign across the fleet with posters and a launch event, review the total fuel bill after a year, and repeat the campaign if the figure disappoints.
-2. Purchase more efficient vehicles immediately, because equipment is the only real cause of fuel consumption, and compare the new vehicles' consumption with the old fleet's when the first invoices arrive.
-3. Measure fuel per tonne-kilometre to establish a baseline, apply root cause analysis to find the biggest underlying cause — for example, a high share of empty return legs — trial a backhaul arrangement on one lane, re-measure against the baseline after an agreed period, then standardise what worked and repeat the cycle on the next-biggest cause.
-4. Retrain all drivers once on general fuel-efficient driving, then measure total fuel consumption a single time at the end of the year to record the result of the training.
+1. Launch a fuel-awareness campaign, review the fuel bill after a year, and repeat it if there is no change.
+2. Buy more efficient vehicles, and compare their fuel use with the old fleet's when the invoices arrive.
+3. Measure fuel use, find the biggest cause, trial a fix on one lane, measure again, and then standardise.
+4. Retrain all the drivers once on efficient driving, and measure total fuel use at the end of the year.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.

@@ -307,10 +307,10 @@ A trading company in Accra imports all of its goods through a single overseas co
 Which statement best describes the weakness in this reasoning?
 POINTS: 1
 OPTIONS:
-1. Insurance compensates financial loss after an event, but it does not keep goods moving, customers served or the operation running, so the corridor, terminal and warehouse remain single points of failure carrying unmanaged risk.
-2. Insurance is unnecessary for trading companies, because well-run businesses can always find alternative suppliers and routes without preparing them in advance.
-3. Disruptions are random and impossible to anticipate, so no preparation can improve the outcome and continuity spending is wasted in every case.
-4. The company should immediately replace all of its single dependencies, whatever the cost, because any concentration at all is unacceptable in a professional supply chain.
+1. Insurance pays for losses afterwards, but it does not keep goods moving or customers served meanwhile.
+2. Insurance is unnecessary, because well-run businesses can always find other suppliers and routes in time.
+3. Disruptions are random, so no preparation can improve the outcome and any spending on it is wasted.
+4. Every single dependency must be replaced at once, because no concentration is acceptable at any cost.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.
@@ -328,10 +328,10 @@ Ahead of the rainy season, the manager of a distribution business in Kumasi prop
 Which action is best described as contingency planning rather than risk prevention or disaster recovery?
 POINTS: 1
 OPTIONS:
-1. Clearing the warehouse drainage and repairing the roof before the rains arrive, to make flooding less likely.
-2. Documenting an alternative transport corridor and a second qualified supplier that can be activated if flooding closes the primary route.
-3. After a flood, pumping out the warehouse, drying the stock, and restoring the racking and systems to normal operation.
-4. Paying the annual insurance premium under which flood damage to stored stock would be compensated.
+1. Clearing the warehouse drainage and repairing the roof before the rains, to make flooding less likely.
+2. Documenting another route and qualifying a second supplier, ready for use if flooding closes the first.
+3. Pumping out the warehouse after a flood, drying the stock, and restoring the racking and the systems.
+4. Paying the annual insurance premium, under which flood damage to stored stock would be compensated.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -349,10 +349,10 @@ During a disruption, the ordering system of a wholesale business fails. Before t
 Which option correctly identifies these two targets?
 POINTS: 1
 OPTIONS:
-1. The two-day restoration target is the recovery time objective, and the four-hour data-loss limit is the recovery point objective.
-2. The two-day restoration target is the recovery point objective, and the four-hour data-loss limit is the recovery time objective.
-3. Both targets are recovery time objectives, because both measure how quickly the system returns to normal service.
-4. Both targets are service levels owed to customers under the supply contract, and they have no role in continuity management.
+1. Two days is the recovery time objective, and four hours is the recovery point objective.
+2. Two days is the recovery point objective, and four hours is the recovery time objective.
+3. Both are recovery time objectives, because both measure how fast the system comes back.
+4. Both are service levels owed to customers, and have no role in continuity management.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

@@ -270,10 +270,10 @@ At 01:00, a distributor's duty officer receives an exception alert: a reefer tra
 Which statement best describes what must happen for the visibility system to have value in this situation?
 POINTS: 1
 OPTIONS:
-1. The alert should be acknowledged in the system, so that the record shows the notification was received and read.
-2. A named duty officer should verify whether the reading reflects a genuine excursion, issue a corrective instruction, and record the outcome, because the alert is only the trigger for a designed human response.
-3. The system should be left to correct the temperature automatically, since sensor data is more reliable than human intervention.
-4. The distributor should take no action until delivery and then inspect the cartons at the receiving warehouse, because sensor readings taken at night are unreliable.
+1. The alert should be acknowledged in the system, so that the record shows it was received and read.
+2. A named officer should check the reading, give a corrective instruction, and record the outcome.
+3. The system should be left to correct the temperature itself, since sensors are more reliable than people.
+4. Nothing should be done until delivery, because sensor readings that are taken at night are unreliable.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -291,10 +291,10 @@ At a Tema warehouse, a receiver scans the single label on a stretch-wrapped pall
 Which statement best describes what the SSCC on that label did?
 POINTS: 1
 OPTIONS:
-1. It identified each individual product inside the cartons, replacing the need for product-level item numbers.
-2. It is the barcode symbol printed on the label, and any barcode scanned anywhere returns the same information.
-3. It is an 18-digit number that uniquely identifies the logistics unit itself, tying the physical pallet to its data so that every party reading the same number means the same pallet.
-4. It transferred custody and ownership of the pallet to the receiver at the moment of scanning.
+1. It identified each product inside the cartons, so that product-level item numbers are no longer needed.
+2. It acted as the printed barcode symbol, which returns the same information wherever it is scanned.
+3. It gave this one pallet a unique number, so that every party scanning it sees the data for that pallet.
+4. It transferred custody and ownership of the pallet to the receiver at the moment it was scanned.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -312,10 +312,10 @@ A logistics manager in Accra lists the office's daily frustrations: retyping sup
 Which statement best describes which of these activities suit workflow automation, and what remains for people?
 POINTS: 1
 OPTIONS:
-1. High-volume, repetitive, rule-definable activities suit automation, and the staff's work shifts to handling the exceptions and improving the process.
-2. Any activity performed slowly enough by staff can be automated once the software is sufficiently advanced, leaving no logistics staff in the office process.
-3. Only physical tasks such as warehouse picking can be automated; office paperwork must always remain manual because documents need human reading.
-4. Automating an error-prone process will repair it, because software does not repeat the mistakes that people make.
+1. Repetitive tasks with clear rules suit automation, while people handle exceptions and improvements.
+2. Any slow task suits automation once software is advanced enough, so no office staff will be needed.
+3. Only physical tasks such as picking suit automation, because documents always need a human reader.
+4. Error-prone tasks suit automation best, because software repairs the mistakes that people make.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

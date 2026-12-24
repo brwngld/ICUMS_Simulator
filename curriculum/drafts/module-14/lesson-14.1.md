@@ -254,10 +254,10 @@ A building-materials warehouse in Takoradi has a recurring problem: pickers spen
 Which option best explains how a warehouse management system addresses this problem?
 POINTS: 1
 OPTIONS:
-1. It rearranges the physical warehouse layout automatically so that fast-moving items end up in the most convenient locations without human decisions.
-2. It keeps a recorded location for every item, directs put-away to assigned bins with scan confirmation, and points picking to the recorded location, so record and reality stay aligned.
-3. It removes the need for cycle counting and stock reconciliation, because a computerised record cannot drift from physical reality.
-4. It values the stock for the finance department, replacing the accountant's ledger with a system-calculated stock figure.
+1. It rearranges the warehouse layout automatically, so that fast-moving items end up in convenient places.
+2. It records a location for every item and directs put-away and picking to it, confirmed by scanning.
+3. It removes the need for cycle counts and reconciliation, because a computerised record cannot drift.
+4. It values the stock for the finance department, replacing the accountant's ledger with its own figure.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -275,10 +275,10 @@ A carrier's monthly invoice reaches a Tema manufacturer: every base-rate line is
 Which statement best describes what the TMS freight-audit function does with this invoice?
 POINTS: 1
 OPTIONS:
-1. It pays the invoice automatically to protect the carrier relationship, since the carrier's own billing is presumed correct.
-2. It adjusts the invoice lines silently to match the contract and pays the corrected amount without informing the carrier.
-3. It compares each invoice line against the contracted rates and the executed shipments, flags the variances, and holds payment until the differences are investigated and resolved.
-4. It renegotiates the rate contract with the carrier for the next period, since the carrier has demonstrated that the current rates are out of date.
+1. It pays the invoice automatically, since the carrier's own billing is presumed to be correct.
+2. It corrects the lines silently to match the contract, and pays the lower amount to the carrier.
+3. It checks each line against the contract and the loads moved, and holds payment on any differences.
+4. It renegotiates the rate contract for the next period, since the current rates are out of date.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -296,10 +296,10 @@ Six months after going live with a new WMS, a distribution company finds that st
 Which statement best explains what actually went wrong?
 POINTS: 1
 OPTIONS:
-1. The implementation failed on its foundations — unclean master data, thin training, and no ownership of adoption — so people built workarounds that turned paper back into the real record; the remedy is data quality and training, not necessarily a different product.
-2. The system cleans its own master data within the first months of operation, so the discrepancies should have disappeared without management action.
-3. Paper notebooks and system records can safely coexist permanently, since the notebooks provide a useful secondary record whenever the system is slow.
-4. Access control is the cause of the problem, and granting every employee the right to adjust any record would restore trust in the system.
+1. Poor data, thin training and weak ownership led people to work around the system and return to paper.
+2. The system should have cleaned its own master data in the first months, so the software must be faulty.
+3. Nothing serious went wrong, because paper notebooks can safely serve as a permanent second record.
+4. Access control was too strict, and letting every employee adjust any record would restore trust in it.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer 1.

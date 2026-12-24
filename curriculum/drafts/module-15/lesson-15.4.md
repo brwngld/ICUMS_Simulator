@@ -298,10 +298,10 @@ Which option best describes the soundest response?
 
 POINTS: 1
 OPTIONS:
-1. Move everything to smaller and more frequent air consignments, so that each shipment carries less and the impact of any single flight is reduced.
-2. Shift the regular replenishment volume to sea freight, keep air freight for urgent and launch consignments, and track cost and emissions trends over time.
-3. Continue using air freight for everything, because air is the lowest-emitting mode per tonne-kilometre of the main transport modes.
-4. Switch all volume to sea freight and accept that urgent consignments must now wait several weeks like everything else.
+1. Send smaller and more frequent air consignments, so that the impact of any single flight is reduced.
+2. Move the regular stock to sea freight, keep air for urgent orders, and track cost and emissions.
+3. Keep using air freight for everything, because it has the lowest emissions per tonne-kilometre.
+4. Move everything to sea freight, and accept that urgent consignments must now wait several weeks.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.
@@ -320,10 +320,10 @@ Which response aligns with the lesson?
 
 POINTS: 1
 OPTIONS:
-1. Make the payment and record it in the trip expenses as a normal border cost, since the perishable cargo justifies protecting the cold chain.
-2. Make the payment without concern, because it would only change the timing of a routine action and not the decision itself.
-3. Decline courteously, escalate through the company's declared procedure, record the event factually, and let the clearance follow the proper channel.
-4. Tell the driver to abandon the declared route and use a quieter crossing where no inspection queue is likely.
+1. Make the payment and record it as a normal border cost, since the perishable cargo justifies it.
+2. Make the payment, because it changes only the timing of a routine action and not the decision.
+3. Decline politely, report it through the company's procedure, and wait for the proper clearance.
+4. Leave the queue, and tell the driver to use a quieter crossing where no inspection is likely.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer 3.
@@ -342,10 +342,10 @@ Which sequence best applies PDCA as the lesson teaches it?
 
 POINTS: 1
 OPTIONS:
-1. Launch an awareness campaign with posters and meetings across all departments, then review overall performance after a year.
-2. Measure the errors to identify the biggest underlying cause, trial a small corrective change, re-measure against the baseline after an agreed period, then standardise what worked and repeat on the next cause.
-3. Retrain all pickers immediately on general accuracy, then measure the error rate once at the end of the year.
-4. Wait for the annual stock count to reveal the size of the problem, then commission a consultancy study before acting.
+1. Launch an awareness campaign across all departments, and review overall performance after a year.
+2. Measure to find the main cause, test a small change, measure again, and make it standard if it works.
+3. Retrain all the pickers immediately on accuracy, and measure the error rate at the end of the year.
+4. Wait for the annual stock count to show the size of the problem, and then commission a full study.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer 2.

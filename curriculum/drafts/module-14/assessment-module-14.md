@@ -23,10 +23,10 @@ Which option best assesses the report?
 
 POINTS: 1
 OPTIONS:
-1. The report is correct: the three systems should quote identical figures for the same delivery, and any difference proves an interface fault that must be repaired before the implementation can be called complete.
-2. The report mistakes design for defect: the ERP answers what the company owns, owes, sells and spends, so its figure is a value; the WMS answers where every item is and who moved it, so its figure is a quantity at a bin with the tasks that touched it; the TMS answers how each shipment moves and at what cost, so its figure is a load, a carrier and a set of charges — and integration means one truth shared across specialties, not three identical copies.
-3. The report is partly right: only the ERP's figure can be trusted, because the ERP is the transactional backbone, and the WMS and TMS are display tools whose figures need not reconcile with anything.
-4. The report has identified a real duplication: one of the three systems should be removed, because a well-run company needs a single system holding the value, the quantity and the load in one record.
+1. It is correct, because all three systems should quote identical figures and any difference proves a fault.
+2. It is mistaken, because each system answers a different question: value, stock location, or transport.
+3. It is partly right, because only the ERP can be trusted and the other two are merely display tools.
+4. It is correct, because one system should hold everything and one of the three ought to be removed.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -45,10 +45,10 @@ Which option best assesses the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound: the physical count is the truth, so correcting the record to match it at once is exactly what a system of record is for.
-2. The discrepancy proves the WMS software is unreliable, and the team should keep a private paper list of true locations until the vendor repairs the product.
-3. The proposal is sound provided a supervisor with adjustment rights enters the correction, because an approved adjustment is by definition a trustworthy one.
-4. The proposal treats the symptom and destroys the evidence: the likeliest cause is an unrecorded movement — the system sees confirmations, not cartons — so the discipline is to investigate the bin's recent history, correct at source, and only then adjust, with the adjustment visible and attributable behind access control; most system errors in logistics are record-keeping errors wearing a system's name.
+1. It is sound, because the physical count is the truth and the record should match it at once.
+2. It is unsound, because the software is unreliable and the team should keep its own paper list.
+3. It is sound if a supervisor enters it, because an approved adjustment can always be trusted.
+4. It is unsound, because the cause must be traced before the record is adjusted with approval.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -67,10 +67,10 @@ Which option best evaluates the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal removes the control that pays the contract rather than the invoice: freight audit compares every line of every invoice against the rate contract and the shipments actually executed, flags variances — rates above contract, charges without an execution record — and holds payment until they are resolved, a completeness that reading the carrier's own summary cannot reproduce.
-2. The proposal is sound, because a signed contract guarantees that invoices conform to it, and re-checking the invoice lines against the contract merely duplicates the carrier's own billing checks.
-3. The proposal should be softened, not adopted: finance should sample a few invoices each month against the contract, since a sample gives the same assurance as a complete check at a fraction of the effort.
-4. The proposal should be replaced by a stronger one: the TMS should silently correct any invoice line that differs from the contract and pay the corrected amount, sparing both parties the investigation.
+1. It removes a real control, because the audit checks every line against the contract and the loads moved.
+2. It is sound, because a signed contract guarantees that the carrier's invoices will conform to its rates.
+3. It should be softened, because sampling a few invoices each month gives the same assurance for less work.
+4. It should be replaced, because the TMS could correct any wrong line silently and pay the right amount.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -89,10 +89,10 @@ Which option best assesses the advertisement?
 
 POINTS: 1
 OPTIONS:
-1. The advertisement is accurate, because EDI means exchanging documents between organisations electronically, and emailed documents do exactly that.
-2. The advertisement would be accurate if the PDFs were scanned from paper rather than created digitally, since scanned documents are the standard EDI format.
-3. The advertisement is inaccurate: EDI is the computer-to-computer exchange of structured business documents in agreed standard formats, in which the receiving system reads and processes the message itself — an emailed PDF still needs a person to open, read and re-type it, so the re-keying errors and delays EDI exists to remove are all still present.
-4. The advertisement is inaccurate because EDI requires both trading partners to run identical software, which the brokerage and its suppliers evidently do not.
+1. It is accurate, because EDI means exchanging documents electronically and email does exactly that.
+2. It would be accurate if the PDFs were scanned from paper, because scans are the standard EDI format.
+3. It is inaccurate, because EDI passes structured data between computers with no re-typing by clerks.
+4. It is inaccurate, because EDI requires both trading partners to be running identical software.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -111,10 +111,10 @@ Which option best assesses the remark?
 
 POINTS: 1
 OPTIONS:
-1. The remark is correct: the advance shipping notice merely repeats the packing list electronically, so it is useful only as a replacement if the paper copy is lost.
-2. The remark misses the notice's defining property — it travels ahead of the goods: matched against the purchase order at data level while the truck is still on the road, it lets the warehouse resolve discrepancies in advance and receive by scanning each pallet's SSCC label against a prepared expected-receipt list, turning receiving from a discovery into the verification of an announcement.
-3. The remark is correct in practice: electronic data cannot be checked against the purchase order until the goods can be counted, so the notice becomes useful only on arrival at the dock.
-4. The remark misses the message family: the notice is the invoice message, so filing it delays payment and the matching against the purchase order.
+1. It is correct, because the notice only repeats the packing list and is useful if the paper is lost.
+2. It misses the point, because the notice arrives first and can be matched to the order in advance.
+3. It is correct in practice, because data cannot be checked until the goods have been counted.
+4. It misses the point, because the notice is really the invoice and filing it will delay payment.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -133,10 +133,10 @@ Which option best assesses the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is sound, because the electronic air waybill and the electronic bill of lading are the same kind of change — replacing paper with an electronic image — and what succeeded for one transport document succeeds for all.
-2. The proposal is sound provided the scan is high-resolution and certified by the forwarder, after which the PDF can be endorsed from holder to holder like a paper original.
-3. The proposal is unnecessary because negotiable bills of lading can never be replaced by electronic records in any trade, so paper originals must always be couriered.
-4. The proposal fails on the dividing line between the two document families: the air waybill is non-negotiable — a receipt and evidence of contract conferring no control of the cargo — so its electronic form needed only procedure and agreement, while a negotiable bill is a document of title that works through possession and endorsement; a scanned PDF can be neither possessed nor controlled, so a valid electronic bill needs a system of control and a legal framework recognising the record, on MLETR principles, with the position varying by country.
+1. It is sound, because what worked for the air waybill will also work for an ocean bill of lading.
+2. It is sound if the scan is certified by the forwarder, because it can then be endorsed like paper.
+3. It is pointless, because negotiable bills can never be replaced by electronic records in any trade.
+4. It fails, because a negotiable bill gives control of the goods and an emailed PDF cannot do that.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -155,10 +155,10 @@ Which option best evaluates the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is right: a predictive ETA makes the intermediate steps unnecessary, because a good forecast of arrival answers every question the customer could ask.
-2. The proposal is wrong because predictive ETA is unreliable technology that no operation should adopt; the company should instead employ more telephonists to answer customers faster.
-3. The proposal skips rungs: the company sits on the reactive rung — visibility exists only while someone is asking — and the next step is event-driven visibility, milestones recorded at source by scans, position reports and sensors so the shipment reports itself; prediction rests on clean events and cannot usefully be automated on top of an ask-and-wait operation.
-4. The proposal is unnecessary because the company already enjoys event-driven visibility: the drivers answer promptly when called, which shows events are already flowing into a shared record.
+1. It is right, because a good arrival forecast answers every question that a customer could ask.
+2. It is wrong, because predictive ETA is unreliable and more telephonists would serve customers better.
+3. It skips a step, because reliable event records must come first and predictions are built on them.
+4. It is unnecessary, because drivers who answer promptly already provide event-driven visibility.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
@@ -177,10 +177,10 @@ Which option best assesses the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal confuses the two identifiers: the product is identified by its GTIN — the number encoded in the item's barcode, shared by every unit of that item — while the SSCC is an 18-digit serial that must be unique to each logistics unit, so every pallet needs its own SSCC label to tie that physical pallet to its own contents, order and event history.
-2. The proposal is sound, because the SSCC identifies the product inside the pallets, so one label per product is the economical design.
-3. The proposal is sound provided the labels are RFID tags rather than printed barcodes, since RFID identification does not require the number to be unique.
-4. The proposal is wrong for a different reason: the SSCC should replace the GTIN altogether, because a label on a pallet can carry only one identity at a time.
+1. It is wrong, because an SSCC must be unique to each pallet, while the GTIN identifies the product.
+2. It is sound, because the SSCC identifies the product, so one label for each product is enough.
+3. It is sound if RFID tags are used, because RFID does not require the number to be unique.
+4. It is wrong, because the SSCC should replace the GTIN, as a label can carry only one identity.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -199,10 +199,10 @@ Which option best explains the failure?
 
 POINTS: 1
 OPTIONS:
-1. The technology failed: condition sensors cannot detect genuine temperature excursions, so the loss was unavoidable.
-2. The threshold was set too high, and lowering it so that every reading outside the band raised an alert would have prevented the loss.
-3. The failure was distribution, not process: the alerts should also have been sent to every employee's individual mailbox, so that somebody is bound to see each one.
-4. The alerts were raised but no response process existed behind them: an alert needs a named owner on every shift, the authority and a written playbook to act, a response window with escalation, and tuning to retire the alerts that never lead to action — without these, an alert that reaches everybody reaches in effect nobody, and constant noise trains the organisation to ignore the channel.
+1. The sensors failed, because they cannot detect a real temperature excursion while a truck is moving.
+2. The threshold was too high, and an alert for every reading outside the band would have prevented it.
+3. The alerts went to too few people, and sending them to every employee would have prevented the loss.
+4. Nobody was responsible for the alerts, and constant false alarms had taught people to ignore them.
 CORRECT: 4
 EXPLANATION:
 The correct answer is Answer D.
@@ -221,10 +221,10 @@ Which option best evaluates the proposal?
 
 POINTS: 1
 OPTIONS:
-1. The proposal is premature but for a different reason: the depot should first buy a business-intelligence platform, because dashboards must exist before any question can be asked of the data.
-2. The proposal inverts the ladder: analytics climbs in order — descriptive reports first, built on history recorded completely and consistently; then diagnostic grouping to find why the stockouts concentrate; then prediction, then prescription — and each rung inherits the quality of the one beneath, so a model trained on history nobody has examined will faithfully reproduce errors nobody has corrected.
-3. The proposal is sound, because advanced methods can infer patterns from incomplete records and will clean the stock data as a by-product of learning from it.
-4. The ladder should be climbed in reverse: prescriptive replenishment comes first because it acts, and the descriptive reports are produced afterwards to justify the decisions.
+1. It is premature, because a business-intelligence platform must be bought before any question is asked.
+2. It starts at the wrong end, because the records and basic reports must come before advanced models.
+3. It is sound, because advanced methods can learn from incomplete records and clean them on the way.
+4. It is sound, because automatic replenishment should come first and the reports can justify it later.
 CORRECT: 2
 EXPLANATION:
 The correct answer is Answer B.
@@ -243,10 +243,10 @@ Which option best describes the professionally sound response?
 
 POINTS: 1
 OPTIONS:
-1. Apply the four questions before any commitment: name the specific, measurable problem the robots would solve; count the total cost beyond the subscription — integration, training, process change, maintenance; check the readiness conditions the equipment depends on; and run a bounded pilot — one zone, with success measures defined in advance — scaling only what the measures support.
-2. Sign for the full fleet but skip the pilot, because a working demonstration is stronger evidence than a small in-house trial, and the discount rewards speed.
-3. Decline permanently, because robotics cannot be justified in any facility whose layout is imperfect, and no facility's layout is ever perfect.
-4. Sign for the full fleet, because a competitor in the same market recently adopted similar robots, and matching a competitor's technology protects market position whatever the provider's own situation.
+1. Define the problem, count the full cost, check that the site is ready, and run a small measured pilot.
+2. Sign without a pilot, because a working demonstration is stronger evidence and the discount will end.
+3. Decline permanently, because robots cannot be justified in any facility with an imperfect layout.
+4. Sign for the full fleet, because a competitor has adopted robots and its position must be matched.
 CORRECT: 1
 EXPLANATION:
 The correct answer is Answer A.
@@ -265,10 +265,10 @@ Which option best assesses the argument?
 
 POINTS: 1
 OPTIONS:
-1. The argument is sound, because tamper-evidence and truth are the same property, which is precisely why a shared ledger can replace verification of the certificates themselves.
-2. The argument proves too little: a blockchain allows records to be rewritten freely by its administrators, so certificates on it are less trustworthy than paper originals in a filing cabinet.
-3. The argument overstates the technology: a distributed ledger is tamper-evident — entries cannot be quietly changed after entry — but it cannot guarantee that an entry was true in the first place; the promise for trade documents is one shared record among parties who do not fully trust each other, and the platform delivers value only where counterparties, banks and authorities actually use it and the law recognises the record.
-4. The argument is sound for certificates of origin but not for bills of lading, because certificates of origin are documents of title and bills of lading are not.
+1. It is sound, because a record that cannot be altered is by the same token a record that is true.
+2. It is wrong, because administrators can rewrite a blockchain freely, so paper is more trustworthy.
+3. It goes too far, because a ledger shows that an entry was not changed, not that it was true.
+4. It is sound here, because certificates of origin are documents of title and bills of lading are not.
 CORRECT: 3
 EXPLANATION:
 The correct answer is Answer C.
