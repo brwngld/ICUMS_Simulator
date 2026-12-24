@@ -1,158 +1,215 @@
-=== KEY CONCEPT ===
-HEADING: The charge stack, as the sources present it
-BODY:
-A home-use clearance settles more than one charge, and the sources present the stack's structure together. The scan's extracted tax-element table — the FULL DUTY CALCULATIONS source's first page — shows the structure with its bases: import duty, on the applicable HS CIF; import VAT, on the CIF plus the import duty; the processing fee, on the CIF; the ECOWAS levy, on the CIF.
+# Lesson 8.3: Import duty, VAT, levies, fees and their tax bases
 
-The structure's teaching point is the bases: import duty sits on the CIF — the cost, insurance and freight build — while the import VAT sits on the duty-inclusive base, CIF plus the duty already charged. The other charges each sit on their own base. The learner's discipline: every charge is stated with its base, and the base is what the arithmetic multiplies — Module 8.4's worked example runs the stack line by line.
+=== SUMMARY ===
+Importers often speak about "the duty" as if it were one payment. In fact, a tax bill has many lines, and each line has its own rate and its own base. This lesson explains the main charges, what each one is calculated on, and why the order matters.
 
-The stack's figures are the sources' — and every rate the learner quotes carries the spec's C4.2 label: illustrative of the structure, verify the rate in force. The structure is the lesson's; the rates are the schedule's.
-
-=== KEY CONCEPT ===
-HEADING: Where each charge comes from in the Act
-BODY:
-The stack's provisions are the Act's own, and each charge traces to one.
-
-The imposition: section 1(1) imposes duties and taxes on prescribed goods imported or exported at the Harmonised System rate; subsection (2)(a) adds that the imposed duties and taxes may include any other tax, duty or levy on goods prescribed under any other enactment — the provision that carries the levies. The exemptions: section 2 — duties and taxes are not chargeable on exempt goods specified in the Harmonised System; the persons, organisations and institutions in the respective Schedules are exempt; a removal article is exempt from duty.
-
-The liability: section 71 provides when a person incurs a customs liability — the goods entered for consumption and the declaration accepted; the goods unlawfully introduced; the goods unlawfully removed; the failure to comply with a procedure's conditions; the free-zone goods used other than as permitted. The calculation: section 72 — the duty determined on the rules applicable at the time the liability was incurred, taking into account the customs value, quantity, nature and origin of the goods.
-
-The learner's trace: every charge in the stack names its provision, and the trace is the file's first discipline.
+=== OBJECTIVES ===
+- Explain the difference between a rate and a base.
+- Name the main charges on an import into Ghana.
+- Say which charges use CIF, CIF plus duty, or FOB.
+- Explain why VAT is calculated after import duty.
+- Describe the interest charge for late action.
 
 === KEY CONCEPT ===
-HEADING: Liability: when the obligation begins
+HEADING: Every charge has a rate and a base
 BODY:
-Section 71(1) states the moments a customs liability is incurred, and the list is the lifecycle's legal anchors.
+To calculate a charge, you need two things:
 
-(a) Imported goods subject to duties are entered for consumption by that person and the declaration is accepted — the lodgement-and-acceptance moment. (b) Goods are unlawfully introduced into the country by that person. (c) Goods are unlawfully removed from a customs-controlled area or a free zone to another part of the country. (d) That person fails to comply with the conditions governing the use of a customs procedure the goods were placed under. (e) Goods imported in a free zone or customs-controlled area are used, consumed or lost other than as permitted.
+- the **rate**, which is usually a percentage;
+- the **base**, which is the amount to which the rate applies.
 
-Subsection (2) fixes the payers: the importer or the importer's agent for the entered goods; the person who imported or aided the unlawful introduction; and so on through the list's cases.
+> **Charge = base × rate**
 
-The learner's reading: liability begins at the entry's acceptance — before payment, before release — and the unlawful cases incur it without any entry at all. The deferral procedures' goods incur liability on their own moments, which is why their security matters.
+Most students remember the rates. Most mistakes are in the **base**. Fifteen per cent of the wrong number is the wrong answer, even if the calculator works perfectly.
+
+Think of a market trader who gives you "10 per cent off". Ten per cent off what? Is it one item, or everything in your bag? Until you know that, the percentage tells you little.
+
+Import charges in Ghana use three main bases:
+
+| Base | Used for |
+|---|---|
+| CIF | Import duty and several levies |
+| CIF + import duty | VAT, NHIL and the GETFund levy |
+| FOB | The network charge |
+
+Learn this small table well. Rates may change in any national budget, but understanding the bases will let you follow the change.
 
 === KEY CONCEPT ===
-HEADING: Calculation: the rules at the moment
+HEADING: Charges on the CIF value
 BODY:
-Section 72 provides the calculation's rules, and its disciplines are specific.
+**Import duty** comes first. Its rate depends on the HS code. Under the ECOWAS Common External Tariff, the rates are 0, 5, 10, 20 and 35 per cent.
 
-Subsection (2): a person determines the amount of duty on the basis of the rules for calculation applicable at the time the customs liability was incurred — the moment's rules, not the clearance date's. Subsection (3): where storage or usual-handling costs have been incurred within the country for goods under a customs procedure, they are not taken into account — the wait's costs stay out of the value. Subsection (4): a package or covering is considered a separate article where, in the Commissioner-General's opinion, it is not the usual or proper package for the goods, or is designed for a separate use. Subsection (5): the customs value, quantity, nature and origin of the goods are taken into account in the calculation.
+Other charges also use the CIF, with one rate for most goods. Your training table shows these:
 
-The learner's reading: the calculation takes the four inputs — value, quantity, nature, origin — and excludes the domestic wait's costs. Each discipline is a provision, and the file cites them.
+| Charge | Rate |
+|---|---|
+| Special Import Levy | 2% |
+| Inspection fee | 1% |
+| Withholding tax on imports | 1% |
+| EXIM levy | 0.75% |
+| ECOWAS levy | 0.5% |
+| African Union levy | 0.2% |
+
+Each has its own purpose. The EXIM levy, for example, supports the Ghana Export-Import Bank. The ECOWAS and African Union levies help to pay for the work of those organisations.
+
+A **processing fee** of 1% of CIF also exists. It doesn't appear on every bill, so check whether it applies to your goods.
+
+The small rates look harmless. Together, the six in the table make **5.45%** of the CIF. A client who hears only about "20 per cent duty" will be surprised, so always tell clients about the whole bill.
 
 === KEY CONCEPT ===
-HEADING: The workbook's rate columns, per TSN
+HEADING: Charges on CIF plus duty
 BODY:
-The tariff workbook's columns carry the stack's rates, row by row. Table 4's bovine-meat row 0201.30.00.00 carries CET ID 35 and VAT 15 with SU Kg; Table 230's ceramic rows — heading 69.07's TSNs 6907.21.00.00 through 6907.40.00.00 — carry CET ID 20 and VAT 15 with SU m2. The IE column carries the import-excision entry where the goods carry excise.
+Three charges use a larger base. First add the import duty to the CIF. Then apply:
 
-The per-TSN structure is the stack's address system: the same VAT rate appears across many rows, the CET IDs differ by goods, and the excision entries appear only where the schedule places them. The learner's reading: the row is the rate source for the goods' classification, cited to its table — and every rate quoted is the row's, labelled illustrative of the structure per spec C4.2.
+- **VAT** (Value Added Tax): 15%;
+- **NHIL** (National Health Insurance Levy): 2.5%;
+- **GETFund levy** (Ghana Education Trust Fund): 2.5%.
 
-The exemption side sits in the same schedule: section 2's exempt goods are those specified in the Harmonised System — the schedule's own exemptions — and the learner reads them from the schedule, not from a memorised list.
+Together they make **20%** of the CIF plus duty.
+
+Why is the duty included? VAT is a tax on the value of goods as they enter the Ghanaian market. By then, the duty has become part of what the goods cost.
+
+So the **order** is important. You can't calculate VAT until you know the import duty. And if the import duty is wrong, because of a wrong HS code perhaps, then the VAT, the NHIL and the GETFund levy will be wrong too. One mistake becomes four.
+
+Some goods are exempt from VAT. In the tariff book, the VAT column for them is empty. The law on VAT changed with the Value Added Tax Act, 2025 (Act 1151), so check the current law and don't rely only on an older book.
 
 === KEY CONCEPT ===
-HEADING: The exemptions: the stack's zero rows
+HEADING: The network charge and fixed fees
 BODY:
-Section 2 provides the exemptions, and the learner should hold them as the stack's zero rows.
+The **network charge** pays for the electronic system. It is **0.4% of the FOB**, and not of the CIF. This is one reason why Customs needs to know the FOB separately.
 
-Subsection (1): duties and taxes are not chargeable on exempt goods specified in the Harmonised System. Subsection (2): the persons, organisations and institutions specified in the respective Schedules are exempt from the payment of duties and taxes. Subsection (3): a removal article is exempt from duty — and section 151's removal-article definition is long and precise, with its own exclusions: arms, ammunition, motor vehicles, spare parts and building materials are not removal articles, whatever their owner's intentions.
+It also has small charges of its own, because it is payment for a service. VAT at 15%, NHIL at 2.5% and the GETFund levy at 2.5% are calculated **on the network charge**.
 
-The exemptions' discipline: the exempt goods are specified in the schedule — looked up, not recited; the exempt persons are in the Schedules — verified, not assumed; and the removal article is a defined category with its own exclusions, quoted from the definition. The zero row is as much a row as any rate row, and the file's trace names it.
+For an FOB of GHS 100,000:
+
+- network charge: 100,000 × 0.4% = GHS 400;
+- VAT on it: 400 × 15% = GHS 60;
+- NHIL on it: 400 × 2.5% = GHS 10;
+- GETFund levy on it: 400 × 2.5% = GHS 10.
+
+The total is **GHS 480**.
+
+Finally, some fees are **fixed amounts** for each declaration and don't depend on value. The training table shows GHS 12 for the Ghana Shippers' Authority and GHS 5 for an electronic form.
+
+Other amounts may be added in particular cases. Vehicles, for example, have their own charges, and a fee for disinfection may be charged for each container.
+
+=== KEY CONCEPT ===
+HEADING: The interest charge
+BODY:
+Lesson 1.4 explained that a declaration should be made within **seven working days** after the final discharge of the goods. When the declaration is sent, or the duty is paid, after that time, the system adds an **interest charge**:
+
+> **Interest = (import duty + import VAT) ÷ 48**
+
+Note three points:
+
+- It uses only **import duty and import VAT**, not the whole bill.
+- It is charged **once**. It isn't repeated each month.
+- It may appear **after** you have paid the first bill. If the bill was prepared in time but paid late, the system creates the interest charge straight after the payment.
+
+The last point surprises people. The client pays, believes that everything is finished, and then sees another bill. Tell the client about it before it happens.
+
+Interest is only one cost of being late. Storage at the terminal and the shipping line's charges may grow every day, as lesson 3.4 explained. Those are often much larger.
 
 === WORKED EXAMPLE ===
-HEADING: The stack on a tiles consignment, structure first
+HEADING: Finding the wrong base
 BODY:
-Step 1. The base. The tiles' customs value was built in lesson 8.2: the FOB invoice, the freight and insurance added, the assists added, the conversion at the Bank of Ghana rate — the value in cedis, on which the stack computes.
+**The situation.** Selorm, a trainee, calculates the VAT for goods with a CIF of GHS 80,000. The import duty rate is 10%. He writes: "80,000 × 15% = GHS 12,000." His supervisor, Maame, asks him to check it.
 
-Step 2. The classification. The goods classify to Table 230's row — TSN 6907.21.00.00, SU m2, CET ID 20, VAT 15 — the row cited to its table.
+**Step 1: What is the base for VAT?** It is CIF **plus import duty**.
 
-Step 3. The stack's lines. Import duty: the CET rate on the customs value. Import VAT: the VAT rate on the duty-inclusive base — the customs value plus the import duty. Processing fee: on the customs value. ECOWAS levy: on the customs value. Each line's base is stated, and each rate is the row's or the schedule's — labelled illustrative of the structure.
+**Step 2: Calculate the duty.** 80,000 × 10% = GHS 8,000.
 
-Step 4. The exemptions checked. The goods are not exempt goods under section 2(1); the importer is not a scheduled person under 2(2); the goods are not a removal article under 2(3). The stack computes in full.
+**Step 3: Find the base.** 80,000 + 8,000 = GHS 88,000.
 
-Step 5. The trace. Every line names its provision and its rate source: the imposition (s.1(1)), the other charges' hook (s.1(2)(a)), the liability (s.71(1)(a) — entered and accepted), the calculation (s.72), the row (Table 230).
+**Step 4: Calculate the VAT again.** 88,000 × 15% = **GHS 13,200**.
 
-What does this example demonstrate? The stack is a structure of bases and provisions — every line stated with its base and traced to its source, before any arithmetic runs.
+**Step 5: Correct the related lines.** NHIL and the GETFund levy use the same base. Each is 88,000 × 2.5% = **GHS 2,200**. Selorm had written GHS 2,000 for each.
 
-Key lesson: the stack's discipline is the trace; the arithmetic is Module 8.4's, run on a structure this lesson stated.
+**Step 6: Measure the mistake.** VAT was GHS 1,200 too low, and the other two were GHS 200 too low each. The total is **GHS 1,600**.
+
+**What this shows.** Selorm knew every rate. He used one wrong base, and three lines were wrong. The client would have been given a bill that was too small, and then an unpleasant surprise.
 
 === WORKED EXAMPLE ===
-HEADING: The same bases at a foreign border
+HEADING: "The duty is 20 per cent"
 BODY:
-Step 1. The scene. A European border computes the same consignment's stack: the customs duty on the value, the VAT on the duty-inclusive base, and the member-state's charges on their bases.
+**The situation.** Baaba wants to import curtains with a CIF of GHS 50,000. A friend tells her, "The duty is 20 per cent, so bring GHS 10,000." She asks her agent, Nuhu, to confirm it.
 
-Step 2. The same structure. The bases' architecture is the lesson's: the duty on the goods' value, the VAT on the duty-inclusive base — the value plus the duty — and the other charges on their own bases. The rates are the Union's and the member state's; the structure is the shared design. The exemptions' discipline is shared too: the exempt goods are looked up in the schedule, not recited.
+**Step 1: Import duty.** 50,000 × 20% = GHS 10,000. The friend is right about this line.
 
-Step 3. The learner's transfer. The stack's teaching — every charge with its base, every base with its provision — is what makes the foreign stack readable: the names change, the bases' logic does not. The trader's file states the value, the classification's row, and each charge's base, and the foreign officer's check reads the same three things the Ghanaian officer's does.
+**Step 2: VAT, NHIL and GETFund.** The base is 60,000. Together they are 20%: GHS 12,000.
 
-What does this example demonstrate? The charge stack's architecture is international; the rates are local — and the learner's skill is the structure, applied to any schedule, with every figure verified against the local rate in force.
+**Step 3: The six levies and charges on CIF.** 50,000 × 5.45% = GHS 2,725.
 
-Key lesson: learn the bases and the provisions; the rates are the schedule's, verified and labelled wherever they are quoted — and the structure is what makes any border's stack legible.
+**Step 4: Add them.** 10,000 + 12,000 + 2,725 = **GHS 24,725**, before the network charge and the fixed fees.
+
+**Step 5: Explain it.** Nuhu tells her: "Twenty per cent is only the first line. Plan for about half of the CIF value, and I will give you an exact figure when we have all the documents."
+
+**What this shows.** Her friend didn't lie. He answered a different question. "What is the duty rate?" and "How much will I pay?" aren't the same.
 
 === IMPORTANT NOTE ===
-HEADING: Every rate carries its label
+HEADING: Rates have a date
 BODY:
-The spec's C4.2 rule is this lesson's loudest discipline: duty, VAT and levy rates may be stated only from the TARIFF rows or a rate the lesson is explicitly working through, and each must be labelled illustrative of the structure, verify the rate in force. The reason is the edition: the supplied schedule is the 2024 refresh of a 2017 base, and the two differ on excise lines — a rate quoted without its label is a rate nobody can check. The learner's file states the row, the table, the figure, and the label; the client's expectation is set by the label; and the verification is the rate-in-force check the professional performs before reliance. A rate without its label is a rate from memory — and the spec bans that outright.
+The rates in this lesson come from a 2026 training table. Governments change taxes, sometimes in the middle of a year. A levy that you know may end, and a new one may begin.
 
-=== IMPORTANT NOTE ===
-HEADING: The IE column: where excise lives, and why the edition matters
-BODY:
-The workbook's IE column carries the import-excision entries — the excise charges the schedule places on specific goods. The column's rows are sparse: many rows carry no IE entry, and the entries appear where the schedule places them. The edition caveat bites hardest here: the 2017 base and the 2024 refresh differ on excise lines — which is exactly the IE column's territory — so an excise figure read from the 2017-base workbook is a figure the 2024 refresh may have moved. The learner's discipline: an excise charge is stated with its row, its table, and its edition label — and the rate-in-force verification is performed before the excise line reaches a client. The structure is the lesson's; the excise figures are the schedule's, labelled; and the two are never confused.
+Learn the **bases** and the **order**. Then check the current **rates** with the Ghana Revenue Authority before you give a client a figure. On every estimate, write the date and the words "subject to change".
 
 === MCQ 1 ===
 QUESTION:
-On which base is the import VAT computed, as the sources' tax-element table shows?
+What is the base for import VAT?
 
 POINTS: 1
 OPTIONS:
-1. On the FOB value alone.
-2. On the CIF plus the import duty — the duty-inclusive base.
-3. On the CIF alone, the same as the import duty's base.
-4. On the goods' selling price in the market.
-CORRECT: 2
+1. The CIF value plus the import duty
+2. The FOB value plus the freight
+3. The import duty without the CIF
+4. The FOB value without the insurance
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The FULL DUTY CALCULATIONS source's extracted tax-element table states the stack's bases: import duty on the applicable HS CIF; import VAT on the CIF plus the import duty; the processing fee on the CIF; the ECOWAS levy on the CIF. The import VAT's base is duty-inclusive — the customs value plus the duty already charged — which is the structure's teaching point: the VAT's base includes the duty.
+The correct answer is Answer 1. VAT is calculated after import duty, on the CIF and the duty together.
 
-Answer 1 misstates the base as FOB; the table's base is the CIF — the cost, insurance and freight build. Answer 3 halves the structure: the VAT's base is not the VAT's own base — it is the duty-inclusive one, and the difference is the stack's teaching point. Answer 4 substitutes a market price that no customs base uses.
-
-The takeaway: the bases are the stack's structure — duty on the CIF, VAT on the duty-inclusive base, the other charges on theirs — and every base is stated before the arithmetic runs.
+Answers 2 and 4 leave out part of the value. Answer 3 leaves out the goods themselves.
 
 === MCQ 2 ===
 QUESTION:
-Which of the following is NOT a moment at which section 71(1) provides that a person incurs a customs liability?
+Which charge is calculated on the FOB value?
 
 POINTS: 1
 OPTIONS:
-1. Imported goods subject to duties are entered for consumption by that person and the declaration is accepted.
-2. Imported goods are unlawfully introduced into the country by that person.
-3. The person's goods are inspected and found conforming at the border.
-4. That person fails to comply with the conditions governing the use of a customs procedure the goods were placed under.
+1. The ECOWAS levy
+2. The import duty
+3. The network charge
+4. The Special Import Levy
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 3. Section 71(1) of Act 891 lists the liability moments: imported goods subject to duties entered for consumption and the declaration accepted; goods unlawfully introduced into the country; goods unlawfully removed from a customs-controlled area or free zone; the failure to comply with the conditions governing a customs procedure's use; and goods in a free zone or customs-controlled area used, consumed or lost other than as permitted. A conforming inspection is none of these — it is the control decision that precedes release.
+The correct answer is Answer 3. The network charge is 0.4% of the FOB.
 
-Answers 1, 2 and 4 restate the provision's own moments: the entry-and-acceptance, the unlawful introduction, and the procedure-condition failure.
-
-The takeaway: liability begins at the entry's acceptance and runs through the unlawful cases — the conforming inspection is the control, not a liability moment — and the learner reads the list as the provision states it.
+Answers 1, 2 and 4 are all calculated on the CIF.
 
 === MCQ 3 ===
 QUESTION:
-A client claims his goods are exempt from duty "because they are for my personal use". Which option best states the exemption position under section 2?
+Import duty is GHS 24,000 and import VAT is GHS 21,600. The duty is paid late. What is the interest charge?
 
 POINTS: 1
 OPTIONS:
-1. The client is right: personal use is an exemption category.
-2. The client is right if the goods are electrical appliances.
-3. The exemptions are defined states: duties and taxes are not chargeable on exempt goods specified in the Harmonised System (s.2(1)); the persons, organisations and institutions specified in the respective Schedules are exempt (s.2(2)); and a removal article is exempt from duty (s.2(3)) — with the removal article's definition excluding arms, ammunition, motor vehicles, spare parts and building materials. Personal use alone is none of these; the client's goods must be looked up in the schedule.
-4. The client is right if the goods arrive by post.
-CORRECT: 3
+1. GHS 500 every month
+2. GHS 450 only once
+3. GHS 950 every month
+4. GHS 950 only once
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. Section 2 of Act 891 states the exemptions in its own terms: subsection (1) — duties and taxes are not chargeable on exempt goods specified in the Harmonised System; subsection (2) — the persons, organisations and institutions specified in the respective Schedules are exempt; subsection (3) — a removal article is exempt from duty. The removal article's definition in section 151 is precise, and its exclusions are the definition's teeth: arms, ammunition, motor vehicles, spare parts and building materials are not removal articles, whatever their use.
+The correct answer is Answer 4. (24,000 + 21,600) ÷ 48 = 950, and it is charged once.
 
-Answer 1 invents a personal-use category the section does not carry. Answer 2 invents a goods-category exemption; the exemptions live in the schedule, not in a goods type's name. Answer 4 invents a postal carve-out; the postal shipment provisions (section 64's territory) govern procedure, not exemption.
+Answer 1 uses only the duty and repeats it. Answer 2 uses only the VAT. Answer 3 has the right amount but repeats it.
 
-The takeaway: the exemptions are looked up — the schedule's exempt goods, the Schedules' exempt persons, the defined removal article — and "personal use" is none of them until the schedule says so.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 1, 2, 71 and 72. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Value Added Tax Act, 2025 (Act 1151). Section 45 gives the taxable value of imports. https://gra.gov.gh/wp-content/uploads/2026/01/VALUE-ADDED-TAX-ACT-2025-ACT-1151.pdf
+- Ghana Revenue Authority: customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- The charge stack's structure and bases (import duty on HS CIF; import VAT on CIF + duty; processing fee; ECOWAS levy) — FULL DUTY CALCULATIONS - AKYA, extracted first-page tax-element table, cited; figures labelled illustrative per spec C4.2.
-- Imposition — ACT, s.1(1)-(2)(a); exemptions — ACT, s.2(1)-(3); liability — ACT, s.71(1)-(2); calculation — ACT, s.72(2)-(5); payment — ACT, s.73 (cited as the stack's settlement).
-- Removal article defined — ACT, s.151, quoted (the exclusions listed).
-- Table 4 row 0201.30.00.00 (CET ID 35, VAT 15); Table 230's ceramic rows (TSNs 6907.21-6907.40, SU m2, CET ID 20, VAT 15) — TARIFF, verified 2026-11-17.
-- Duty defined — ACT, s.151.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Rates and bases: "Full Duty Calculations" training table. They match the simulator, except the processing fee: the table shows 1% of CIF, and the simulator charges 0%.
+- Section 45 of Act 1151 says that the VAT base includes "the import duties and taxes other than the Tax". The table and the simulator add only the import duty. The lesson follows the table.
+- VAT at fifteen per cent: Act 1151. ECOWAS rate bands: the Common External Tariff.
+- Interest charge: standard practice in the customs system. It isn't in the parts of Act 891 that were read.
+- Purposes of the levies are general knowledge.
+- All people and prices are fictional.

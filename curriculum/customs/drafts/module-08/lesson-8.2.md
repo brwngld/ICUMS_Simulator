@@ -1,168 +1,226 @@
-=== KEY CONCEPT ===
-HEADING: The additions section 67(3) makes to the price
-BODY:
-Section 67(3) adjusts the customs value to include three cost groups, and the adjustments are where the Incoterm meets the law.
+# Lesson 8.2: CIF, FOB, assists, additions, deductions and exchange rates
 
-(a) The cost of transport for importing the goods into the country — the freight that brought them. (b) Charges for loading, unloading and handling associated with that transport. (c) The rate of insurance, calculated as the relevant enactment provides, where the importer fails to declare the insurance paid.
+=== SUMMARY ===
+The number at the bottom of an invoice is only the starting point. This lesson shows how to turn it into a customs value: what to add, what to leave out, how to find the FOB, freight and insurance, and how to change the result into cedis.
 
-The additions' logic is the customs value's base: the transaction value is the price — and the law adds to it the costs of getting the goods to Ghana that the price may not include. An FOB invoice prices the goods at the loading port; the freight and the insurance were the buyer's costs; section 67(3) adds them back, so the customs value reaches the base the charges are computed on. A CIF invoice already carries the freight and insurance — the additions have less to add, because the price includes them.
-
-The learner's reading: the additions are not a penalty or a surcharge — they are the law bringing the value to the base, and the Incoterm tells the officer which lines the addition touches.
-
-=== KEY CONCEPT ===
-HEADING: The additions of subsection (4): packing, commissions, containers, assists
-BODY:
-Section 67(4) lists the additions made to the price paid or payable where they are incurred by the buyer but are not already included in the price.
-
-(a) The cost of packing, whether for labour or materials. (b) Commissions and brokerage — except the buying commission. (c) The cost of containers treated as being one with the goods for customs purposes. (d) The value, apportioned as appropriate, of goods and services supplied directly or indirectly by the buyer free of charge or at a reduced cost for use in the production or sale for export of the imported goods: the materials, components and parts incorporated in the goods; the tools, dies and moulds; the materials consumed in the production; and the engineering, development, artwork, design work and plans and sketches undertaken outside the country necessary for the production.
-
-The list's principle: costs the buyer incurred for the goods' production and sale-for-export are part of what the goods cost, whether or not they appear on the invoice. The assists — the buyer's moulds, the buyer's designs — are value the buyer supplied, and the law adds them.
-
-The learner's reading: the additions run "where they are incurred by the buyer but are not already included" — the condition is checked for each line, and the invoice's terms decide what is already in.
+=== OBJECTIVES ===
+- Build a CIF value from an FOB, CFR or CIF invoice.
+- Calculate the insurance when it hasn't been declared.
+- Identify costs that must be added to the price.
+- Explain what an assist is.
+- Say which costs may be left out, and how to prove them.
 
 === KEY CONCEPT ===
-HEADING: Buying commission and selling commission: the defined split
+HEADING: Three parts: FOB, freight and insurance
 BODY:
-Section 151 defines the two commissions, and the definitions place them on opposite sides of the value.
+In Ghana, the customs value includes the cost of bringing the goods **to the country**. It has three parts:
 
-A "buying commission" is a fee paid by an importer to the agent of the importer for the service of representing the importer in the purchase of the goods being valued. A "selling commission" is fees paid to the agent of the seller for services performed in connection with selling the imported goods.
+> **Customs value (CIF) = FOB + freight + insurance**
 
-The placement follows the definitions: the buying commission is the buyer's own purchasing representation — a cost of buying, not a cost of the goods — and section 67(4)(b) expressly excepts it from the commissions added. The selling commission is paid for selling the goods — a cost of getting them sold, incurred for the seller's benefit — and it is inside the value the additions capture.
+- **FOB** is the cost of the goods, loaded and ready to leave.
+- **Freight** is the cost of the main transport to Ghana.
+- **Insurance** covers the goods during that journey.
 
-The learner's discrimination test: whose agent, and for what? The buyer's purchasing agent's fee is excepted; the seller's selling agent's fee is added. The two definitions are the test's text, and the file's evidence is whose agent the fee paid.
+Lesson 2.4 introduced the delivery terms. The term on the invoice tells you which parts are already in the price:
+
+| Invoice term | Already included | Still to find |
+|---|---|---|
+| FOB | Goods | Freight and insurance |
+| CFR | Goods and freight | Insurance |
+| CIF | All three | Nothing, but show the parts |
+
+Customs needs **each part separately**, even when the invoice gives one CIF figure. One reason is that some charges are calculated on the FOB and not on the CIF.
+
+The delivery term changes who pays the transport company. It shouldn't change the customs value of the goods.
 
 === KEY CONCEPT ===
-HEADING: The assists: value the buyer supplied
+HEADING: When insurance isn't shown
 BODY:
-Section 67(4)(d)'s assists are the additions list's most technical lines, and the learner should hold them as four families.
+Many small importers don't buy insurance, or can't show what they paid. The value still needs an insurance figure. Section 67 says that it is then calculated at a set rate.
 
-The materials, components and parts incorporated in the imported goods — supplied by the buyer free of charge or at reduced cost. The tools, dies and moulds supplied for the production. The materials consumed in the production. The engineering, development, artwork, design work and plans and sketches undertaken outside the country, necessary for the production.
+The rate used in practice is **0.875%** of the FOB and freight together:
 
-Each family is value the buyer contributed to the goods' making — value that would otherwise hide in the seller's lower price. The apportionment is the provision's own: "the value, apportioned as appropriate" — the assists' value is apportioned to the imported goods' share of the production.
+> **Insurance = (FOB + freight) × 0.875%**
 
-The learner's practice: assists are found by asking the buyer what they supplied to the producer — materials, tooling, designs — and each answer is tested against the families, apportioned, and added where the condition (free of charge or reduced cost, for the production or sale for export) is met.
+For an FOB of USD 10,000 and freight of USD 2,000:
+
+12,000 × 0.875% = **USD 105**
+
+So the CIF is 10,000 + 2,000 + 105 = **USD 12,105**.
+
+Two mistakes are common:
+
+- **Forgetting the freight.** The percentage applies to both amounts together and not to the FOB alone.
+- **Moving the decimal point.** 0.875% is **less than one per cent**. On a calculator, multiply by 0.00875. If your insurance is nearly as large as the goods, you have pressed the wrong key.
+
+This calculation gives a figure for Customs. It **doesn't protect the cargo**. If the ship sinks, nobody will pay the importer because of a number on a declaration.
 
 === KEY CONCEPT ===
-HEADING: The exchange rate: the conversion provision
+HEADING: Costs that must be added
 BODY:
-Section 69 provides the conversion rule: where the conversion of currency is necessary for the determination of the customs value, the Commissioner-General shall use the current rate of exchange determined by the Bank of Ghana.
+Some buyers pay certain costs separately, so the invoice price looks smaller than the real cost. Section 67 says that these must be added if they aren't already in the price:
 
-Two disciplines follow. The rate's source is fixed: the Bank of Ghana's determined rate — not the trader's bank's rate, not the invoice's rate, not a remembered rate. And the conversion's moment is the determination's moment: the customs value is determined in cedis at the prescribed rate, and the file states the rate used.
+- **packing**, both the materials and the labour;
+- **commissions and brokerage**, except a buying commission;
+- **containers** that are treated as one with the goods, such as special bottles;
+- **assists**, which are explained below;
+- **royalties and licence fees** that the buyer must pay as a condition of the sale;
+- **part of the later sales** that goes back to the seller.
 
-The learner's practice: an invoice in dollars is converted at the Bank of Ghana's determined rate — the rate stated in the file, with its source — and the illustrative figures in this module's worked examples carry the spec's C4.3 label: money is illustrative and the example says so. The rate is never quoted from memory; the provision points to the Bank of Ghana's determination, and the verification is that determination's record.
+The two commissions are easy to mix up. Ask **whose agent** the person is:
+
+- A **selling commission** is paid to the **seller's** agent. Add it.
+- A **buying commission** is paid by the importer to the **importer's own** agent, who helps to buy the goods. Don't add it.
+
+The word "commission" on a bill doesn't tell you which one it is. Read the contract and see who gave the instructions.
 
 === KEY CONCEPT ===
-HEADING: The Incoterm bridge: reading the invoice for the build
+HEADING: Assists
 BODY:
-Lesson 2.4 taught the delivery terms as allocations; this lesson uses them, because the additions' map is the term's map.
+Imagine that you ask a tailor to make a dress, but you bring the cloth yourself. The tailor charges only for sewing. The bill isn't the full value of the dress, because your cloth is in it too.
 
-An FOB invoice prices the goods at the loading port: the freight and insurance to Ghana were the buyer's costs — and section 67(3)(a)-(c)'s additions bring them in. A CIF invoice prices the goods with cost, insurance and freight included — the additions have already been made by the price, and the officer's check confirms the term's coverage. The buyer's assists and commissions run across both terms: they are checked under section 67(4) whatever the delivery term is.
+An **assist** works in the same way. The buyer gives the factory something **free or at a reduced price** to help to produce the goods. It can be:
 
-The bridge's lesson: the Incoterm tells the officer where the invoice stops; section 67 tells the officer where the value must reach. The difference between the two is the additions' work — and the agent's file states the term, the invoice's lines, and the additions applied, so the build is transparent.
+- materials or parts that go into the goods;
+- tools, dies and moulds;
+- materials that are used up during production;
+- design, engineering or artwork done **outside Ghana**.
 
-The learner's deliverable: a value build that shows the invoice, the term, the additions, and the base — every line sourced to its provision.
+The factory's price is lower because of this help, so the value of the help is **added**.
+
+Often the assist is used for more than one shipment. Then only a **fair share** is added. If a mould worth USD 8,000 will make 40,000 cups, and this shipment has 10,000 cups, one way is to add a quarter: USD 2,000.
+
+Clients rarely mention assists, because they don't know the word. So ask an ordinary question: "**Did you send the factory anything to help it to make these goods?**"
+
+=== KEY CONCEPT ===
+HEADING: Costs to leave out, and changing the currency
+BODY:
+Some costs belong to the time **after** the goods reach Ghana. Under section 67, these can be left out if they are shown **separately** from the price:
+
+- transport inside Ghana after arrival;
+- building, installing, maintenance or technical help after importation;
+- duties and taxes payable in Ghana.
+
+The word "separately" is important. If an invoice says only "Machine, delivered and installed: USD 50,000", Customs can't guess how much was for installation. Ask the supplier to show each amount.
+
+**Changing the currency.** Rates are applied in cedis, so foreign amounts must be converted. Section 69 says that Customs uses the current rate determined by the **Bank of Ghana**. You don't use the rate at a forex bureau or the one that your client's bank gave.
+
+> **Value in cedis = value in foreign currency × exchange rate**
+
+Rates move, so an estimate that you made last month may no longer be right. Always write down the rate and its date.
 
 === WORKED EXAMPLE ===
-HEADING: Tiles on FOB: the additions built
+HEADING: Plastic buckets and hidden costs
 BODY:
-Step 1. The invoice. The Kumasi trader's tiles are invoiced at 40,000 dollars, FOB the foreign loading port — the term of lesson 2.4's example. The price covers the goods to the vessel's rail; the freight and insurance are the buyer's.
+**The situation.** Mansa's company imports 2,000 plastic buckets. The invoice says FOB USD 30,000. Freight is USD 2,400. No insurance is shown. Her agent, Kojo, asks what else was paid and learns this:
 
-Step 2. The transport additions. The freight to Tema is 3,200 dollars, the marine insurance 200 dollars: section 67(3)(a) adds the transport cost, and 67(3)(c) adds the insurance — the importer declared it, so the declared figure enters.
+- Export packing, billed separately: USD 400
+- Commission to the **seller's** agent: USD 600
+- Fee to Mansa's **own** buying agent: USD 500
+- A mould that Mansa sent to the factory free: worth USD 5,000, for making 10,000 buckets
 
-Step 3. The buyer-cost additions. The buyer supplied the tile designs to the producer for the export production — section 67(4)(d)'s engineering and design family. The design work's apportioned value, 500 dollars, is added; the buyer's buying commission to its purchasing agent, 300 dollars, is excepted under 67(4)(b) and stays out.
+**Step 1: Add the packing.** USD 400.
 
-Step 4. The conversion. The additions' total is converted at the Bank of Ghana's determined rate under section 69 — the rate stated in the file — and the customs value reaches its base in cedis.
+**Step 2: Sort the commissions.** Add the USD 600. Leave out the USD 500, because it is a buying commission.
 
-Step 5. The transparency. The build shows every line: invoice 40,000; freight 3,200; insurance 200; designs 500; buying commission excepted; the conversion rate stated. The officer reads the build, and the term's map matches the additions.
+**Step 3: Share the mould.** This shipment has 2,000 of the 10,000 buckets, so add one-fifth: USD 1,000.
 
-What does this example demonstrate? The FOB term tells the build what the invoice omits, and section 67's additions bring the omitted costs in — with the excepted commission staying out.
+**Step 4: Find the adjusted FOB.** 30,000 + 400 + 600 + 1,000 = **USD 32,000**.
 
-Key lesson: the term maps the additions; the provisions justify them; and the build's every line is sourced.
+**Step 5: Calculate the insurance.** (32,000 + 2,400) × 0.875% = **USD 301**.
+
+**Step 6: Find the CIF.** 32,000 + 2,400 + 301 = **USD 34,701**.
+
+**What this shows.** The invoice was real, but it wasn't complete. Four simple questions found another USD 2,000.
 
 === WORKED EXAMPLE ===
-HEADING: A CIF invoice read at a foreign border
+HEADING: The oven that was delivered and installed
 BODY:
-Step 1. The invoice. A European importer's goods arrive on a CIF invoice: cost, insurance and freight included — the term's allocations from lesson 2.4.
+**The situation.** A baker in Kumasi buys an oven. The invoice shows one amount: "Oven, delivered to Kumasi and installed: USD 18,900". Her agent, Dela, knows that some of this may not belong in the customs value.
 
-Step 2. The check. The administration's valuation reads the term: the CIF price already carries the transport and insurance — the additions' work is confirming the invoice's coverage, not adding fresh lines. The buyer's assists and commissions are checked under the corresponding provisions, because the term does not remove that check.
+**Step 1: Ask for the parts.** The supplier sends a corrected invoice before the declaration is made:
 
-Step 3. The distinction held. The administration's file shows the term, the invoice's lines, and the additions' state: nothing to add where the term included, additions applied where the buyer's costs ran outside.
+| Item | USD |
+|---|---|
+| Oven, FOB | 15,000 |
+| Freight to Tema | 1,850 |
+| Insurance | 150 |
+| Transport from Tema to Kumasi | 700 |
+| Installation | 1,200 |
+| **Total** | **18,900** |
 
-Step 4. The transfer. The reading is the same reading Ghana's section 67(3) produces: the term tells the officer what is in; the provisions tell the officer what must be in; and the build reconciles the two. The buyer's assists and commissions are checked under the corresponding provisions in both jurisdictions — the delivery term does not remove that check, because the buyer's contributions run across every term.
+**Step 2: Leave out what happens after arrival.** Transport inside Ghana and installation are now shown separately: 700 + 1,200 = USD 1,900.
 
-What does this example demonstrate? The Incoterm's allocations and the valuation's additions are two readings of the same costs — the term for the parties, the provisions for the value — and the professional reads both before the base is built.
+**Step 3: Find the customs value.** 15,000 + 1,850 + 150 = **USD 17,000**.
 
-Key lesson: the term does not decide the value; it decides which lines the value build checks — and the checks run whatever the term says, because the assists and the commissions are the buyer's contributions, not the invoice's.
+**Step 4: Convert it.** With an example rate of GHS 12 to the dollar, 17,000 × 12 = **GHS 204,000**.
+
+**What this shows.** The baker still pays the supplier USD 18,900, but the customs value is USD 17,000. The saving was lawful, because the costs were real, separate and proved.
 
 === IMPORTANT NOTE ===
-HEADING: The additions are statutory — no invented lists
+HEADING: Don't divide a price just to save duty
 BODY:
-Section 67(3) and (4) state the additions, and the lesson's lists are the section's lists: transport, loading, unloading, handling, insurance; packing, commissions except the buying commission, containers, the assists' families. A cost the section does not name is not added because a tariff practice adds it, or because another country's rules add it — the additions are the section's, and the file's build cites each added line to its paragraph. The spec's C4.1 discipline applies to the additions as to every statutory statement: the provision is named, and the named provision is the authority. An addition the file cannot cite is an addition the file cannot make — and the learner who invents a cost line has made the valuation's first fabrication.
+The parts of a price must be true. A supplier can't move USD 5,000 from "oven" to "installation" because installation isn't in the customs value. That is a false invoice, even if the total is correct.
 
-=== IMPORTANT NOTE ===
-HEADING: Storage costs within the country stay out
-BODY:
-Section 72(3) provides the exclusion from the other end: where costs for storage or usual forms of handling have been incurred within the country in respect of goods placed under a customs procedure, they are not taken into account for the calculation of the amount of duty. The provision's logic is the suspense regime's: the costs of the goods' controlled wait are the procedure's costs, not the goods' value. The learner's discrimination: the international transport and insurance that brought the goods in are additions (section 67(3)); the storage and handling after arrival under the procedure are excluded (section 72(3)). The two provisions are the same valuation's two ends — the journey added, the wait excluded — and the file that cites both is the file that builds and excludes correctly.
+Ask yourself whether the figure makes sense. If the installation costs more than the oven, Customs will ask, and so should you.
 
 === MCQ 1 ===
 QUESTION:
-An importer's buying commission of 300 dollars was paid to the importer's purchasing agent. Which option best states whether the commission is added to the customs value?
+FOB is USD 6,000 and freight is USD 2,000. No insurance is declared. What insurance is calculated at 0.875%?
 
 POINTS: 1
 OPTIONS:
-1. It is added, because all commissions are part of the price.
-2. It is not added: section 67(4)(b) adds commissions and brokerage "except the buying commission", and section 151 defines the buying commission as the fee paid by the importer to the importer's agent for representing the importer in the purchase — the buyer's own purchasing representation stays out.
-3. It is added only if the purchasing agent is foreign.
-4. It is not added because commissions are always excepted.
-CORRECT: 2
+1. USD 52.50
+2. USD 17.50
+3. USD 700
+4. USD 70
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 67(4)(b) of Act 891 adds commissions and brokerage incurred by the buyer but not already included in the price — with the express exception of the buying commission — and section 151 defines the buying commission as the fee paid by the importer to the importer's agent for the service of representing the importer in the purchase of the goods being valued. The exception is the definition's own: the buyer's purchasing representation is a cost of buying, not a cost of the goods.
+The correct answer is Answer 4. (6,000 + 2,000) × 0.00875 = 70.
 
-Answer 1 reads "commissions and brokerage" without the exception — the exception is in the provision's text. Answer 3 invents a nationality test for the agent; the test is whose agent and for what service. Answer 4 overcorrects into a general exception: the selling commission — defined as fees paid to the seller's agent for selling services — is added, and the definition's split is the placement.
-
-The takeaway: the two commission definitions are the placement's text — the buyer's purchasing fee excepted, the seller's selling fee added — and the file's evidence is whose agent the fee paid.
+Answer 1 uses only the FOB. Answer 2 uses only the freight. Answer 3 has the decimal point in the wrong place.
 
 === MCQ 2 ===
 QUESTION:
-The buyer supplied the producer with moulds and design drawings for the export production of the goods, free of charge. Which option best states the treatment under section 67(4)(d)?
+Which payment is normally left out of the customs value?
 
 POINTS: 1
 OPTIONS:
-1. Nothing is added, because the buyer's generosity is not a payment.
-2. The moulds and designs are assists — goods and services supplied by the buyer free of charge for use in the production or sale for export of the imported goods — and their value, apportioned as appropriate, is added: the tools, dies and moulds family, and the engineering, development, artwork, design work and plans family.
-3. Only the moulds are added; design drawings are never value.
-4. The assists are added only if the seller invoices them.
+1. Commission paid to the seller's agent
+2. A fee paid to the importer's own buying agent
+3. The cost of packing the goods for export
+4. A licence fee that is a condition of the sale
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. Section 67(4)(d) of Act 891 adds the value, apportioned as appropriate, of goods and services supplied directly or indirectly by the buyer free of charge or at a reduced cost for use in connection with the production or sale for export of the imported goods — and its families are exactly the scenario's: materials, components and parts incorporated in the goods; tools, dies and moulds; materials consumed in the production; and engineering, development, artwork, design work and plans and sketches undertaken outside the country necessary for the production. The moulds are the tools-and-dies family; the drawings are the design family.
+The correct answer is Answer 2. A buying commission is excepted from the additions in section 67.
 
-Answer 1 mistakes the absence of an invoice for the absence of value — the assists' whole purpose is to capture value supplied without charge. Answer 3 splits the families against the provision's list, which names the design work expressly. Answer 4 invents a seller-invoice condition; the condition is the buyer's free-or-reduced-cost supply for the production.
-
-The takeaway: the assists capture the buyer's contribution to the making — free of charge is the trigger, the families are the list, and the apportionment is the provision's own rule.
+Answers 1, 3 and 4 are all added when they aren't already in the price.
 
 === MCQ 3 ===
 QUESTION:
-An invoice is in dollars, and the customs value must be determined in cedis. Which option best states the conversion rule under Act 891?
+A buyer sends a factory free buttons to sew on the shirts that it is making for her. What are the buttons?
 
 POINTS: 1
 OPTIONS:
-1. The trader's bank's rate on the invoice date.
-2. The invoice's stated rate.
-3. Section 69: the Commissioner-General shall use the current rate of exchange determined by the Bank of Ghana — the source is fixed, the rate is stated in the file, and the worked examples' figures are labelled illustrative per spec C4.3.
-4. The rate is whichever the declarant declares, because the declarant determines the duty.
-CORRECT: 3
+1. An assist, so their value is added
+2. A gift, so their value is ignored
+3. A deposit, so their value is deducted
+4. A sample, so the shirts become free
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 3. Section 69 of Act 891 provides: where the conversion of currency is necessary for the determination of the customs value, the Commissioner-General shall use the current rate of exchange determined by the Bank of Ghana. The provision fixes the rate's source — the Bank of Ghana's determination — and the learner's file states the rate used, with its source, for the conversion the value build performed.
+The correct answer is Answer 1. The buttons are materials supplied free by the buyer and used in the goods. They made the factory's price lower.
 
-Answer 1 substitutes the trader's bank for the statutory source. Answer 2 lets the invoice fix the rate — the invoice states the commercial terms, and the conversion provision states the customs rate. Answer 4 confuses section 72(1)'s acceptance of the declarant's determined duty with a free choice of exchange rate — the declarant determines on the rules applicable, and section 69 is one of them.
+Answers 2, 3 and 4 use everyday words that don't fit what happened.
 
-The takeaway: the conversion's source is the Bank of Ghana's determined rate — stated in the file, never remembered, and the illustrative figures carry their label.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 67 and 69. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- World Trade Organization: customs valuation. https://www.wto.org/english/tratop_e/cusval_e/cusval_e.htm
+- Bank of Ghana. https://www.bog.gov.gh/
 
-=== FACTS & SOURCES ===
-- The additions: transport, loading/unloading/handling, insurance where not declared — ACT, s.67(3)(a)-(c); packing, commissions except buying commission, containers, the assists' families — ACT, s.67(4)(a)-(d), quoted.
-- Buying commission and selling commission defined — ACT, s.151, quoted.
-- Exchange rate: the Bank of Ghana's determined rate — ACT, s.69, quoted.
-- Storage and handling costs within the country excluded from the calculation — ACT, s.72(3).
-- Customs value of imported goods, duty defined — ACT, s.151.
-- The Incoterm allocations (FOB, CIF) — CPC-TT deck, quoted in lesson 2.4; the bridge is this lesson's application of them.
-- Money in examples illustrative — spec C4.3; the additions' list is the section's — spec C4.1 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Transport, handling and insurance added: section 67(3) of Act 891. Other additions, including assists: section 67(4). Costs left out: section 67(5). Exchange rate: section 69.
+- Buying and selling commission: section 151.
+- The 0.875% rate is standard practice in the customs system. Section 67(3)(c) says only that a set rate is used.
+- Sharing the value of a mould by the number of pieces is one common way. The Act says "apportioned as appropriate".
+- The exchange rate of GHS 12 is only an example.
+- All people, companies and prices are fictional.

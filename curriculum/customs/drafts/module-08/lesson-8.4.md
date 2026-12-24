@@ -1,157 +1,228 @@
-=== KEY CONCEPT ===
-HEADING: The worked build: from invoice to customs value
-BODY:
-Module 8.1 and 8.2 built the value's pieces; this lesson assembles them on a real consignment, line by line, with every figure sourced and every rate labelled.
+# Lesson 8.4: Worked customs value and full-duty calculations
 
-The build's order is the provisions': the invoice first (the transaction value, section 67(1)-(2)); the additions second (section 67(3)'s transport, loading and insurance; section 67(4)'s packing, commissions, containers, assists); the conversion third (section 69's Bank of Ghana rate); and the customs value fourth — the base the stack computes on. The build's file shows each line with its provision, because the value's transparency is the valuation's defence.
+=== SUMMARY ===
+This lesson brings the whole module together. You will take one shipment from its invoice to its final tax bill, line by line, and learn how to check the answer before a client or a customs officer finds the mistake.
 
-The goods for the worked example are the Kumasi trader's tiles — the consignment Module 2 and 8.2 have followed: 2,000 square metres of ceramic tiles, invoiced FOB the foreign loading port at 40,000 dollars, freight 3,200 dollars, marine insurance 200 dollars, the buyer's design assist apportioned at 500 dollars, the buying commission of 300 dollars excepted.
-
-=== KEY CONCEPT ===
-HEADING: The conversion and the base
-BODY:
-The build's third step is the conversion, and section 69 fixes its rule: the Commissioner-General uses the current rate of exchange determined by the Bank of Ghana. The worked example's rate is illustrative — 12.41 cedis to the dollar, labelled per spec C4.3 — and the file's real figure is the Bank's determined rate on the determination date, stated with its source.
-
-The arithmetic, illustrative and labelled: the additions' total is 40,000 + 3,200 + 200 + 500 = 43,900 dollars; the excepted buying commission stays out. Converted at the illustrative rate: 43,900 × 12.41 = 544,799 cedis. The customs value is 544,799 cedis — the base the stack computes on, stated to the file with its build.
-
-The learner's discipline: the conversion's rate is stated with its source; the build's lines are stated with their provisions; and the base is stated before the stack's arithmetic begins — because the stack multiplies what the base supplies.
+=== OBJECTIVES ===
+- Follow a fixed order for a full calculation.
+- Convert FOB, freight and insurance into cedis.
+- Calculate each charge on its correct base.
+- Add the interest charge when it applies.
+- Check a result quickly with simple tests.
 
 === KEY CONCEPT ===
-HEADING: The classification's row and the stack's rates
+HEADING: Seven steps, always in the same order
 BODY:
-The stack's rates come from the classification's row, and the tiles' row is verified: Table 230 of the workbook, heading 69.07, TSN 6907.21.00.00 — SU m2, CET ID 20, VAT 15. The classification's trail (Module 7's method) cites the table and the TSN; the stack's rates read from that row.
+A long calculation is only a row of short ones. Use the same order every time:
 
-The rates in the worked example are the row's — CET ID 20, VAT 15 — and they carry the spec's C4.2 label: illustrative of the structure, verify the rate in force. The edition caveat stands: the workbook is the 2017 base with the 2024 refresh, and the two differ on excise lines — the tiles' row carries no IE entry, so the excise caveat's bite is elsewhere; where an excise line exists, its figure carries the double label.
+1. **Check the facts.** Read the invoice, the delivery term, the HS code and the documents.
+2. **Find the value.** FOB, freight and insurance, with any additions from lesson 8.2.
+3. **Convert to cedis.** Use the official rate.
+4. **Calculate import duty.** CIF × the rate for the HS code.
+5. **Calculate VAT, NHIL and GETFund.** Use CIF plus duty.
+6. **Calculate the other charges.** Some use CIF, the network charge uses FOB, and some are fixed.
+7. **Add and check.**
 
-The learner's discipline: the row is cited; the rates are the row's; and the label is on every figure — because the stack's arithmetic is only as trustworthy as the sources behind its rates.
+Don't begin at step 4 because the client is in a hurry. If step 1 or 2 is wrong, every number after it is wrong as well, however neat it looks.
+
+Write one line for each charge, with its base, its rate and its result. A single total on a piece of paper can't be checked by anyone, including you next week.
 
 === KEY CONCEPT ===
-HEADING: The stack computed, line by line
+HEADING: From invoice to cedis
 BODY:
-The stack runs on the base and the row's rates, line by line.
+We will use one shipment for the whole lesson. It is 5,000 knitted cotton T-shirts.
 
-Line one, import duty: the CET rate on the customs value — 20 percent of 544,799 cedis = 108,959.80 cedis (illustrative, per the row's CET ID 20). Line two, import VAT: the VAT rate on the duty-inclusive base — 15 percent of (544,799 + 108,959.80) = 15 percent of 653,758.80 = 98,063.82 cedis (illustrative). Line three, the processing fee: on the customs value, at the rate the schedule's structure carries. Line four, the ECOWAS levy: on the customs value, at the rate the structure carries.
+- Invoice: **FOB USD 20,000**
+- Freight: **USD 2,000**
+- Insurance: not declared
+- Tariff line: **6109.10.00.00**, import duty 20%, VAT 15%
+- Example exchange rate: **GHS 12** to the dollar
 
-Each line states its base and its rate, and the stack's total is the sum — the amount section 73's payment settles. The arithmetic's every figure is illustrative and labelled: the worked example teaches the lines' order and bases, and the real figures come from the row and the rate in force.
+**Insurance:** (20,000 + 2,000) × 0.875% = **USD 192.50**
+
+Now convert each part:
+
+| Part | USD | GHS |
+|---|---|---|
+| FOB | 20,000.00 | 240,000.00 |
+| Freight | 2,000.00 | 24,000.00 |
+| Insurance | 192.50 | 2,310.00 |
+| **CIF** | **22,192.50** | **266,310.00** |
+
+Keep the FOB and the CIF in cedis near you. You will need both.
+
+Here is a quick test: 22,192.50 × 12 should give the same CIF as the three converted parts added together. It does.
 
 === KEY CONCEPT ===
-HEADING: Verification: the trail and the rate in force
+HEADING: The four large lines
 BODY:
-The worked example's file is the trail discipline applied to money: the build's lines cited to section 67; the conversion cited to section 69 with the rate's source; the row cited to Table 230 with the TSN; the stack's lines stated with their bases; and the figures labelled illustrative. The trail is what the audit reads, years later — and the trail's completeness is the valuation's defence.
+**Import duty** uses the CIF:
 
-The rate-in-force verification is the file's final step before reliance: the row's figures are the workbook's — the 2017 base with the 2024 refresh — and the client's reliance on a duty figure is preceded by the check the spec requires: the rate in force, verified against the current source, cited. The verification's absence is the figure's absence: an unverified rate is a labelled illustration, and the client is told exactly that.
+266,310.00 × 20% = **GHS 53,262.00**
 
-The learner's deliverable: a stack whose every line is sourced, whose every rate is labelled, and whose reliance is preceded by the verification — the file that answers the audit and the client with the same papers.
+Next, find the larger base:
+
+266,310.00 + 53,262.00 = **GHS 319,572.00**
+
+Three charges use it:
+
+| Charge | Rate | GHS |
+|---|---|---|
+| VAT | 15% | 47,935.80 |
+| NHIL | 2.5% | 7,989.30 |
+| GETFund levy | 2.5% | 7,989.30 |
+
+With the import duty, these four lines come to **GHS 117,176.40**. That is most of the bill.
+
+So if you have only two minutes to check someone's work, look at these four lines first. A mistake in the African Union levy may cost a few cedis. A mistake in the duty changes thousands, and then changes the next three lines too.
 
 === KEY CONCEPT ===
-HEADING: The uncertainties named: where the example's numbers are soft
+HEADING: The smaller lines and the total
 BODY:
-The worked example's honesty is its uncertainties, stated: the rate in force (the edition caveat — the workbook's 2017 base with the 2024 refresh differs on excise lines); the exchange rate (the illustrative 12.41 stands for the Bank of Ghana's determined rate on the day); the fees and levies' current rates (the scan's table is the structure's illustration). The learner's file names all three — because the client's reliance on a duty figure must know which figures are soft before the reliance hardens.
+**On the CIF** of GHS 266,310.00:
 
-The method is hard where the numbers are soft: the additions' provisions, the bases, the stack's order — all statutory or verified. The numbers are the schedule's and the Bank's, verified before reliance. The learner who states the method confidently and the numbers cautiously has stated the profession's actual position — and the client who understands it has been advised, not flattered.
+| Charge | Rate | GHS |
+|---|---|---|
+| Special Import Levy | 2% | 5,326.20 |
+| Inspection fee | 1% | 2,663.10 |
+| Withholding tax | 1% | 2,663.10 |
+| EXIM levy | 0.75% | 1,997.33 |
+| ECOWAS levy | 0.5% | 1,331.55 |
+| African Union levy | 0.2% | 532.62 |
+| **Total** | | **14,513.90** |
+
+**On the FOB** of GHS 240,000.00, the network charge at 0.4% is GHS 960.00. Its VAT is 144.00, its NHIL is 24.00 and its GETFund levy is 24.00. Together: **GHS 1,152.00**.
+
+**Fixed fees:** 12.00 + 5.00 = **GHS 17.00**
+
+Now add the groups:
+
+| Group | GHS |
+|---|---|
+| Duty, VAT, NHIL and GETFund | 117,176.40 |
+| Charges on CIF | 14,513.90 |
+| Network charge group | 1,152.00 |
+| Fixed fees | 17.00 |
+| **Total** | **132,859.30** |
+
+We have assumed that no processing fee and no other special charges apply.
+
+=== KEY CONCEPT ===
+HEADING: Checking the answer
+BODY:
+Before you send a figure to anyone, use these quick tests:
+
+- **The size test.** For goods with 20% duty and full VAT, the total should be about **half of the CIF**. Here, 132,859.30 is about 50% of 266,310.00. If you get 15% or 150%, look again.
+- **The relation test.** NHIL and the GETFund levy should be equal, because they have the same base and rate. VAT should be **six times** either one.
+- **The base test.** VAT must be bigger than 15% of the CIF whenever there is any import duty.
+- **The unit test.** Did you mix dollars and cedis in one line?
+
+These tests don't prove that the answer is right. They catch the mistakes that are easy to make at the end of a long day.
+
+An estimate is still an estimate. The rate of exchange may change, and Customs may change the value or the code. Give the client the figure **with your assumptions**: "This is based on code 6109.10.00.00, today's rate and the documents that you gave me."
 
 === WORKED EXAMPLE ===
-HEADING: The tiles' full-duty calculation, line by line
+HEADING: The same shirts, paid late
 BODY:
-Step 1. The build. The invoice 40,000 dollars FOB; freight 3,200; insurance 200; the design assist 500; the buying commission 300 excepted. Additions per section 67(3) and (4). Total: 43,900 dollars.
+**The situation.** The T-shirts are declared on time, and the bill of GHS 132,859.30 is ready. The importer, Mr Tetteh, waits for a customer's payment and pays after the seven working days have ended. He believes that nothing more is due.
 
-Step 2. The conversion. At the illustrative Bank of Ghana rate of 12.41 (section 69; the real figure is the Bank's determined rate): 43,900 × 12.41 = 544,799 cedis. The customs value: 544,799 cedis.
+**Step 1: Does the interest charge apply?** Yes. The declaration was in time, but the payment was late.
 
-Step 3. The classification. Table 230, heading 69.07, TSN 6907.21.00.00 — SU m2, CET ID 20, VAT 15. The row cited; the rates the row's; the label applied.
+**Step 2: Take the correct two lines.** Import duty is 53,262.00 and import VAT is 47,935.80.
 
-Step 4. Line one — import duty. The CET rate on the customs value: 20 percent of 544,799.00 = 108,959.80 cedis (illustrative).
+**Step 3: Add them.** 53,262.00 + 47,935.80 = 101,197.80.
 
-Step 5. Line two — import VAT. The VAT rate on the duty-inclusive base: 15 percent of (544,799.00 + 108,959.80) = 15 percent of 653,758.80 = 98,063.82 cedis (illustrative).
+**Step 4: Divide by 48.** 101,197.80 ÷ 48 = **GHS 2,108.29**.
 
-Step 6. Lines three and four — the processing fee and the ECOWAS levy. Each on the customs value, at the rates the structure carries: the fee and the levy computed on 544,799.00 (illustrative).
+**Step 5: Find the new total.** 132,859.30 + 2,108.29 = **GHS 134,967.59**.
 
-Step 7. The total. The stack's sum is the amount section 73's payment settles — and the file's trail states every line: the build's provisions, the conversion's rate and source, the row's table and TSN, the stack's bases, and the illustrative labels on every figure.
+**Step 6: Warn him about the rest.** The interest is charged once, but storage and the shipping line's charges may continue until the container leaves and is returned.
 
-What does this example demonstrate? The full-duty calculation is the module's pieces assembled on one consignment — every line sourced, every rate labelled, the base stated before the arithmetic.
-
-Key lesson: the calculation is a trail of lines — build, convert, classify, stack — and the trail is what the client relies on and the audit reads.
+**What this shows.** The agent should have explained this **before** the date passed. "Pay by Thursday, or about GHS 2,100 will be added" is useful advice. The same sentence on Friday is only bad news.
 
 === WORKED EXAMPLE ===
-HEADING: The same stack abroad: structure transfer
+HEADING: Three estimates, one shipment
 BODY:
-Step 1. The scene. The same tiles clear at a European border: the value built under the Union's valuation provisions, the row from the Union's nomenclature, the VAT on the duty-inclusive base per the Union's directive.
+**The situation.** Mr Tetteh asked three trainees for an estimate of the import VAT on the T-shirts. He received three answers:
 
-Step 2. The structure's identity. The build's lines are the same: the transaction value, the transport and insurance additions, the conversion, the base. The stack's lines are the same: the duty, the VAT on the duty-inclusive base, the charges on their bases. The rates are the Union's and the member state's — the local layer.
+- Adzo: GHS 36,000.00
+- Bashir: GHS 39,946.50
+- Comfort: GHS 47,935.80
 
-Step 3. The learner's transfer. The structure this module taught — build, convert, classify, stack — is the structure the foreign border runs. The names and rates differ; the order and the bases do not. The additions' discipline is shared: the transport and insurance added, the buyer's contributions checked, the conversion at the prescribed rate. The stack's discipline is shared: every charge with its base, the duty-inclusive base for the VAT, the figures labelled with their edition.
+**Step 1: Find Adzo's base.** 36,000.00 ÷ 15% = 240,000.00. She used the **FOB**.
 
-What does this example demonstrate? The valuation and stack architecture is international — the rates are the local layer, and the method is the portable asset. The learner who ran the tiles' build in cedis can read the foreign border's build in euros, because the provisions' order is the same order.
+**Step 2: Find Bashir's base.** 39,946.50 ÷ 15% = 266,310.00. He used the **CIF** and forgot the import duty.
 
-Key lesson: the method travels; the figures are verified locally. The professional who knows the structure reads any border's stack — and labels every figure, wherever the border.
+**Step 3: Find Comfort's base.** 47,935.80 ÷ 15% = 319,572.00. She used **CIF plus import duty**, which is correct.
+
+**Step 4: Explain the difference.** Bashir's figure is GHS 7,989.30 too low. That is exactly 15% of the import duty that he forgot.
+
+**What this shows.** Divide a result by its rate, and you find the base that the person used. This works on any line of a bill. You can find another person's mistake, or your own, without repeating the whole calculation.
 
 === IMPORTANT NOTE ===
-HEADING: The figures are illustrative — the example says so
+HEADING: These figures are for practice
 BODY:
-Spec C4.3's rule runs the worked example: money in examples is illustrative, and the example says so — the opening statement of lesson 8.4's build announces it, and every figure inherits it. The invoice's 40,000 dollars, the freight's 3,200, the conversion's 12.41, the row's CET ID 20 and VAT 15, the stack's computed lines — each figure carries the illustrative label or the example's blanket statement. The reason is the learner's reliance: a worked example's numbers are the numbers a learner will remember, and an unlabelled figure is a figure remembered as fact. The spec's discipline: the example teaches the structure; the figures are the structure's demonstration; and the label is on every figure, so the learner's memory carries the method and the caveat together — structure remembered as method, figures remembered as illustrations.
+The exchange rate, the prices and the shipment are invented. The tax rates come from a 2026 training table and the 2024 tariff book. Real rates can change at any time.
 
-=== IMPORTANT NOTE ===
-HEADING: Where the numbers come from — the scan's table, cited
-BODY:
-The worked example's stack structure — duty on the CIF, VAT on the duty-inclusive base, the fee and levy on the CIF — comes from the FULL DUTY CALCULATIONS source's extracted tax-element table: import duty on the applicable HS CIF; import VAT on the CIF plus the import duty; the processing fee; the ECOWAS levy. The table is cited, and its figures are illustrative per C4.2. The scan's other pages are visual-read or unavailable (spec C3), and the worked example says which it did — this one treated the scan's extracted table as its source and the rest as unavailable. The learner's discipline: the structure's source is cited; the scan's limits are stated; and the figures that matter are verified against the rate in force — the trail's last step before reliance, and the step that separates the professional's figure from the remembered one.
+Learn the **method** here. For real work, take the current rates from the Ghana Revenue Authority, and compare your estimate with the bill that the system produces. If they are different, find out why before the client pays.
 
 === MCQ 1 ===
 QUESTION:
-A consignment's customs value is 544,799 cedis, and its row carries CET ID 20 and VAT 15. Which option best states the import VAT's base and amount, as the sources' structure shows?
+CIF is GHS 100,000 and import duty is 20%. What is the import VAT at 15%?
 
 POINTS: 1
 OPTIONS:
-1. VAT on the customs value alone: 15 percent of 544,799.00.
-2. VAT on the duty-inclusive base: the customs value plus the import duty — 15 percent of (544,799.00 + 108,959.80) = 98,063.82 cedis (illustrative), because the sources' tax-element table states the import VAT's base as the CIF plus the import duty.
-3. VAT on the FOB value alone.
-4. VAT on the goods' market selling price.
+1. GHS 15,000
+2. GHS 18,000
+3. GHS 35,000
+4. GHS 3,000
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The FULL DUTY CALCULATIONS source's extracted tax-element table states the stack's bases: import duty on the applicable HS CIF; import VAT on the CIF plus the import duty. The scenario's duty — 20 percent of 544,799.00 = 108,959.80 cedis, from the row's CET ID — is added to the customs value, and the VAT's 15 percent computes on the duty-inclusive base: 653,758.80 × 15 percent = 98,063.82 cedis. The figures are illustrative and labelled per spec C4.3 and C4.2.
+The correct answer is Answer 2. Duty is 20,000, so the base is 120,000. 120,000 × 15% = 18,000.
 
-Answer 1 computes the VAT on the value alone — the base the table states for the duty, not for the VAT. Answer 3 returns to the FOB figure, which the additions (section 67(3)) have already brought past. Answer 4 substitutes a market price that no customs base uses.
-
-The takeaway: the duty-inclusive base is the stack's structure — the VAT computes on the value plus the duty — and the sources' table is where the bases are stated.
+Answer 1 uses the CIF alone. Answer 3 adds the two rates together. Answer 4 applies 15% to the duty only.
 
 === MCQ 2 ===
 QUESTION:
-Which option best states where the exchange rate for the customs value's conversion comes from?
+A bill shows NHIL of GHS 500 and a GETFund import levy of GHS 650 for the same goods. What should you think?
 
 POINTS: 1
 OPTIONS:
-1. The rate stated on the commercial invoice.
-2. Section 69: the current rate of exchange determined by the Bank of Ghana — the source fixed by the provision, stated in the file, with the worked examples' figures labelled illustrative per spec C4.3.
-3. The rate the shipping line used for the freight.
-4. The average of the month's rates, computed by the agent.
-CORRECT: 2
+1. Both are right, because levies are never equal.
+2. NHIL is always wrong when it is a round number.
+3. The bill is too small to be worth checking.
+4. One may be wrong, because both share a rate and a base.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 69 of Act 891 provides: where the conversion of currency is necessary for the determination of the customs value, the Commissioner-General shall use the current rate of exchange determined by the Bank of Ghana. The provision fixes the source, and the learner's file states the rate with that source; the worked examples' figures carry spec C4.3's illustrative label, because the example's rate stands for the Bank's determination.
+The correct answer is Answer 4. Both are 2.5% of CIF plus import duty, so they should normally be the same.
 
-Answer 1 substitutes the trader's bank's rate for the statutory source. Answer 3 substitutes the carrier's rate — the freight's currency conversion is a commercial matter, and the customs value's conversion is section 69's. Answer 4 invents an averaging method no provision carries.
-
-The takeaway: the conversion's rate is the Bank of Ghana's determination — sourced, stated, and labelled where the examples illustrate it.
+Answers 1 and 2 aren't rules. Answer 3 is wrong because a small mistake may show a larger one behind it.
 
 === MCQ 3 ===
 QUESTION:
-A client relies on the agent's duty figure without a rate-in-force verification. The workbook's figures are the 2017 base with the 2024 refresh. Which option best evaluates the reliance?
+Which step must come before import VAT is calculated?
 
 POINTS: 1
 OPTIONS:
-1. The reliance is safe: the workbook's figures are printed and therefore current.
-2. The reliance is unsafe as it stands: the workbook is the 2017 base with the 2024 refresh differing on excise lines — the figures are illustrative of the structure per spec C4.2 — and the client's reliance requires the rate-in-force verification, performed against the current source and cited, before the figure hardens into advice.
-3. The reliance is safe because the client is a long-standing customer.
-4. The reliance is unsafe because duty figures can never be stated to clients.
-CORRECT: 2
+1. Adding the fixed fees for the declaration
+2. Calculating the VAT on the network charge
+3. Calculating the import duty on the goods
+4. Adding the interest charge for late payment
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The spec's C4.2 rule governs: duty, VAT and levy rates may be stated only from the TARIFF rows or a rate the lesson is explicitly working through, and each must be labelled illustrative of the structure, verify the rate in force — because the supplied schedule is the 2024 refresh of a 2017 base and the two differ on excise lines. The client's reliance on the agent's figure is the reliance the rule exists to manage: the figure is verified against the rate in force, the verification is cited, and only then does the figure harden into advice.
+The correct answer is Answer 3. Import duty is part of the base for VAT, so it must be known first.
 
-Answer 1 mistakes printing for currency — the front matter's discipline applies to the workbook's figures as to the Act's. Answer 3 substitutes the relationship for the verification. Answer 4 overcorrects into silence: figures are stated, verified, cited and labelled — the rule manages the statement, it does not ban it.
+Answers 1, 2 and 4 aren't part of the base for import VAT.
 
-The takeaway: the labelled figure is the structure's teacher; the verified rate is the client's advice — and the two are never confused.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 67 to 73. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Value Added Tax Act, 2025 (Act 1151). https://gra.gov.gh/wp-content/uploads/2026/01/VALUE-ADDED-TAX-ACT-2025-ACT-1151.pdf
+- Ghana Revenue Authority: customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- The tiles' row: Table 230, heading 69.07, TSN 6907.21.00.00, SU m2, CET ID 20, VAT 15 — TARIFF, Table 230, verified 2026-11-17.
-- The stack's bases (import duty on HS CIF; import VAT on CIF + duty; processing fee; ECOWAS levy) — FULL DUTY CALCULATIONS - AKYA, extracted tax-element table, cited; the scan's other pages visual-read or unavailable per spec C3.
-- The additions — ACT, s.67(3)-(4); the conversion — ACT, s.69, quoted; liability — ACT, s.71(1)(a); calculation — ACT, s.72; payment — ACT, s.73; customs value and duty defined — ACT, s.151.
-- The Incoterm allocations (FOB) — CPC-TT deck, quoted in lesson 2.4.
-- Money illustrative and labelled — spec C4.3; rates illustrative and labelled — spec C4.2; the unverified figure never hardens into advice.
-- Anti-repetition: the valuation method's hierarchy is lesson 8.1's; the additions' detail is 8.2's; this lesson assembles them.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Rates and bases: "Full Duty Calculations" training table, which matches the simulator except for the processing fee.
+- T-shirt line and rates: Ghana's tariff book, dated 1 March 2024.
+- All sums were worked out by script, rounding each line to two decimal places.
+- If a 1% processing fee applied, it would add GHS 2,663.10.
+- Interest charge: standard practice in the customs system.
+- All people, companies and prices are fictional. GHS 12 to the dollar is only an example.
