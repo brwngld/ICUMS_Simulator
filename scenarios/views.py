@@ -34,7 +34,7 @@ from . import simulator_session
 
 COUNTRY_DISPLAY_NAMES = dict(COUNTRY_CODES)
 from .currency import CURRENCY_NAMES, current_rates, rate_valid_until, rates_for, refresh_if_due
-from .customs_process import processing_history, receive_boe
+from .customs_process import QUERY_ACTION, processing_history, query_waits_for_declarant, receive_boe
 from .demonstration_boe_actions import recorded_boe_action
 from .demonstration_record_actions import own_records, record_action, recorded_action, recording_session
 from .models import CUSTOMS_ZONES
@@ -3556,6 +3556,8 @@ def _boe_declaration_context(declaration):
         **_boe_assessment_context(declaration),
         "objections": list(declaration.objections.select_related("replied_by").prefetch_related("files")),
         "customs_history": [] if is_draft else processing_history(declaration),
+        # Read by the guided practical, which explains it (hybrid.CommonError); nothing is shown here.
+        "sim_notice": QUERY_ACTION if not is_draft and query_waits_for_declarant(declaration) else "",
     }
 
 

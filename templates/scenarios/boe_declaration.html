@@ -4,6 +4,7 @@
 {% block sim_wrap_class %}sim-page stack{% endblock %}
 {% block sim_main_class %}stack{% endblock %}
 {% block simulator_content %}
+{% if sim_notice %}<span hidden data-sim-notice="{{ sim_notice }}"></span>{% endif %}
 <div class="cargo-main">
       <div class="cargo-content">
         <nav class="boe-tabs" aria-label="Declaration sections">

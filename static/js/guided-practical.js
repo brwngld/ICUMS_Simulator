@@ -412,6 +412,8 @@
   function complete() {
     if (done.has(current)) return;
     done.add(current);
+    var problem = $("[data-guide-error]");
+    if (problem && !problem.dataset.stays) closeError();
     furthest = Math.max(furthest, Math.min(current + 1, steps.length - 1));
     render();
     // A finished step moves straight on; the learner can always step back.
@@ -508,6 +510,66 @@
     }
   }
 
+  /* --- Errors the simulator shows (2026-12-22) ----------------------------------------
+     The instructors' Common errors list explains them: an entry is shown when
+     a message in the frame contains one of its phrases. Messages come as
+     browser alerts, the Warning popup, error lines, and a page's own notice. */
+  var MESSAGES = "#sim-warning-message, [role='alert'], .form-status.is-error, [data-sim-notice]";
+  var errorsNode = document.getElementById("guide-errors");
+  var knownErrors = errorsNode ? JSON.parse(errorsNode.textContent || "[]") : [];
+  function plain(text) {
+    return String(text || "").replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+  function errorFor(message) {
+    var text = plain(message);
+    if (!text) return null;
+    return knownErrors.filter(function (entry) {
+      return entry.phrases.some(function (phrase) { return text.indexOf(plain(phrase)) !== -1; });
+    })[0] || null;
+  }
+  function explain(message, stays) {
+    var entry = errorFor(message);
+    var card = $("[data-guide-error]");
+    if (!entry || !card) return;
+    $("[data-guide-error-title]").textContent = entry.title;
+    $("[data-guide-error-why]").textContent = entry.why;
+    $("[data-guide-error-todo]").textContent = entry.todo;
+    card.hidden = false;
+    // A page's own notice (an open Correction Query) outlasts the step that opened the page.
+    card.dataset.stays = stays ? "1" : "";
+    card.scrollIntoView({ block: "nearest" });
+  }
+  function closeError() {
+    var card = $("[data-guide-error]");
+    if (card) card.hidden = true;
+  }
+  function read(node) {
+    if (!node || node.nodeType !== 1 || !node.matches(MESSAGES) || (node.hidden && !node.hasAttribute("data-sim-notice"))) return;
+    var notice = node.getAttribute("data-sim-notice");
+    explain(notice || node.textContent, Boolean(notice));
+  }
+  function watchMessages(doc) {
+    if (!knownErrors.length) return;
+    var view = doc.defaultView;
+    var alertBox = view.alert;
+    view.alert = function (message) {
+      explain(message);
+      return alertBox.call(view, message);
+    };
+    Array.prototype.forEach.call(doc.querySelectorAll(MESSAGES), read);
+    new view.MutationObserver(function (changes) {
+      changes.forEach(function (change) {
+        var node = change.target.nodeType === 1 ? change.target : change.target.parentElement;
+        read(node && node.closest(MESSAGES));
+        Array.prototype.forEach.call(change.addedNodes, function (added) {
+          if (added.nodeType !== 1) return;
+          read(added);
+          Array.prototype.forEach.call(added.querySelectorAll(MESSAGES), read);
+        });
+      });
+    }).observe(doc.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  }
+
   /* --- Watching the simulator ------------------------------------------------------- */
   var watched = null;
   function watch() {
@@ -515,6 +577,7 @@
     if (!doc || doc === watched) return;
     watched = doc;
     addStyle(doc);
+    watchMessages(doc);
     var onChange = function () { if (!done.has(current)) window.setTimeout(function () { evaluate(false); }, 0); };
     doc.addEventListener("input", onChange, true);
     doc.addEventListener("change", onChange, true);
@@ -556,6 +619,7 @@
   on("[data-guide-back]", function () { go(current - 1); });
   on("[data-guide-check]", check);
   on("[data-guide-manual]", complete);
+  on("[data-guide-error-close]", closeError);
   on("[data-guide-show]", function () { highlight(true); });
   on("[data-guide-goto]", function () {
     var step = steps[current];

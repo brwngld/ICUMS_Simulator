@@ -27,6 +27,7 @@ from . import updates as update_services
 from . import verification
 from .models import (
     AssessmentAttempt,
+    CommonError,
     FinalAssessment,
     FinalAttempt,
     LessonAssessment,
@@ -197,6 +198,7 @@ def lesson_workspace_context(lesson, attempt=None, review_mode=False):
         "module_number": modules.index(lesson.module_id) + 1 if lesson.module_id in modules else None,
         "step_views": step_views,
         "guide_steps": guide_steps,
+        "guide_errors": CommonError.for_guide(),
         "frame_url": frame_url,
         "is_guided": is_guided,
         "materials": list(lesson.materials.order_by("order", "id")) if is_guided else [],

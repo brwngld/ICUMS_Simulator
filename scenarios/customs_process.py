@@ -83,6 +83,12 @@ def process_state(declaration):
     return {"done": done, "picked": picked, "query_open": query_open, "amendment_waiting": waiting}
 
 
+def query_waits_for_declarant(declaration):
+    """Whether Customs sent a Correction Query the declarant has not answered with a Simple Amendment."""
+    state = process_state(declaration)
+    return state["query_open"] and not state["amendment_waiting"]
+
+
 class CustomsStepError(Exception):
     """The step cannot be recorded; the message is shown to the instructor."""
 

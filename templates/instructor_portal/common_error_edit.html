@@ -1,0 +1,21 @@
+{% extends "core/base_student.html" %}
+{% block title %}{{ entry.title|default:"Add an error" }} · Customs Training Simulator{% endblock %}{% block workspace_name %}Common errors{% endblock %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head"><div><p class="eyebrow eyebrow--brand">Common errors</p><h1 class="h1">{{ entry.title|default:"Add an error" }}</h1></div></header>
+  <form class="card stack" style="gap:16px;max-width:760px" method="post">{% csrf_token %}
+    {% for field in form %}{% if field.name != "is_active" %}
+    <div class="stack" style="gap:4px">
+      <label for="{{ field.id_for_label }}"><strong>{{ field.label }}</strong></label>
+      {% if field.name == "phrases" %}<span class="small muted">Copy a part of the simulator's message that never changes, so leave out numbers. If the message can be worded in different ways, put each on its own line.</span>{% endif %}
+      {{ field }}
+      {% for error in field.errors %}<p class="form-status is-error" role="alert">{{ error }}</p>{% endfor %}
+    </div>
+    {% endif %}{% endfor %}
+    <label class="row" style="gap:10px">{{ form.is_active }}<span>{{ form.is_active.label }}</span></label>
+    <div class="row row--between"><a class="btn btn--secondary" href="{% url 'common-errors' %}">Cancel</a><button class="btn btn--primary" type="submit">Save</button></div>
+  </form>
+</main>
+</div>
+{% endblock %}

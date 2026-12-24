@@ -1506,3 +1506,36 @@ class DemonstrationEvent(models.Model):
 
     def __str__(self):
         return f"{self.sequence} · {self.event_type} · {self.action_code or self.route_name}"
+
+
+class CommonError(models.Model):
+    """An error the simulator shows, explained to students in the guided practical (2026-12-22).
+
+    Instructors keep the list on the Common errors page. The guide shows an
+    entry when a message in the simulator contains one of its ``phrases``.
+    """
+
+    title = models.CharField("name", max_length=120)
+    phrases = models.TextField("words in the message")
+    why = models.TextField("why it appears")
+    what_to_do = models.TextField("what to do")
+    is_active = models.BooleanField("show to students", default=True)
+    changed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    changed_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("id",)
+
+    def __str__(self):
+        return self.title
+
+    def phrase_list(self):
+        return [line.strip() for line in self.phrases.splitlines() if line.strip()]
+
+    @classmethod
+    def for_guide(cls):
+        """What the guide needs of every entry shown to students."""
+        return [
+            {"title": row.title, "phrases": row.phrase_list(), "why": row.why, "todo": row.what_to_do}
+            for row in cls.objects.filter(is_active=True)
+        ]

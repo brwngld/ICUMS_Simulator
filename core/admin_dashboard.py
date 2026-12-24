@@ -225,6 +225,7 @@ def _admin_navigation():
                     {"title": "Procedure codes", "link": reverse_lazy("admin:scenarios_customsprocedurecode_changelist"), "permission": _model_perm("scenarios", "customsprocedurecode")},
                     {"title": "HS codes", "link": reverse_lazy("admin:scenarios_ghanahscode_changelist"), "permission": _model_perm("scenarios", "ghanahscode")},
                     {"title": "Currency rates", "link": reverse_lazy("currency-rates"), "permission": _model_perm("scenarios", "currencyrate")},
+                    {"title": "Common errors", "link": reverse_lazy("common-errors"), "permission": _model_perm("hybrid", "commonerror")},
                     {"title": "Port codes", "link": reverse_lazy("admin:scenarios_portcode_changelist"), "permission": _model_perm("scenarios", "portcode")},
                     {"title": "Tax codes", "link": reverse_lazy("admin:assessment_taxcode_changelist"), "permission": _model_perm("assessment", "taxcode")},
                     {"title": "MDA agencies", "link": reverse_lazy("admin:scenarios_mdaagency_changelist"), "permission": _model_perm("scenarios", "mdaagency")},
@@ -446,6 +447,7 @@ def learner_sidebar(request):
             {"title": "BL & Manifests", "link": reverse("instructor-cargo"), "icon": "file"},
             {"title": "Payments", "link": reverse("instructor-payments"), "icon": "receipt"},
             {"title": "Currency rates", "link": reverse("currency-rates"), "icon": "coins"},
+            {"title": "Common errors", "link": reverse("common-errors"), "icon": "help"},
             {"title": "Theory builder", "link": reverse("course-builder") + "?path=theory", "icon": "file"},
             {"title": "Theory & Practical builder", "link": reverse("hybrid-builder"), "icon": "layers"},
             {"title": "Reference Library", "link": reverse("hybrid-reference-library-page"), "icon": "book"},
@@ -474,6 +476,7 @@ def instructor_sidebar(request):
     payments = reverse("instructor-payments")
     cargo = reverse("instructor-cargo")
     currency = reverse("currency-rates")
+    errors = reverse("common-errors")
     hybrid = reverse("hybrid-builder")
     library = reverse("hybrid-reference-library-page")
     if path == dashboard:
@@ -490,6 +493,8 @@ def instructor_sidebar(request):
         current = "payments"
     elif path.startswith(currency):
         current = "currency"
+    elif path.startswith(errors):
+        current = "errors"
     elif path.startswith(library):
         current = "library"
     elif path.startswith(hybrid):
@@ -509,6 +514,7 @@ def instructor_sidebar(request):
         {"key": "cargo", "title": "BL & Manifests", "link": cargo, "icon": "file"},
         {"key": "payments", "title": "Payments", "link": payments, "icon": "receipt"},
         {"key": "currency", "title": "Currency rates", "link": currency, "icon": "coins"},
+        {"key": "errors", "title": "Common errors", "link": errors, "icon": "help"},
         {"key": "library", "title": "Reference Library", "link": library, "icon": "book"},
         {"key": "simulator", "title": "Open simulator", "link": reverse("simulator-portal"), "icon": "monitor"},
     ]
@@ -635,6 +641,9 @@ _BREADCRUMB_BUILDERS = {
         _crumb(f"BL {ctx['bl'].number}"),
     ],
     "currency-rates": lambda ctx: [_instructor_crumb(), _crumb("Currency rates")],
+    "common-errors": lambda ctx: [_instructor_crumb(), _crumb("Common errors")],
+    "common-error-add": lambda ctx: [_instructor_crumb(), _crumb("Common errors", reverse("common-errors")), _crumb("Add an error")],
+    "common-error-edit": lambda ctx: [_instructor_crumb(), _crumb("Common errors", reverse("common-errors")), _crumb(ctx["entry"].title)],
     "customs-desk-boe": lambda ctx: [
         _instructor_crumb(),
         _crumb("Customs desk", reverse("customs-desk")),

@@ -1,0 +1,27 @@
+{% extends "core/base_student.html" %}
+{% block title %}Common errors · Customs Training Simulator{% endblock %}{% block workspace_name %}Common errors{% endblock %}
+{% comment %}
+The errors the guided practical explains to students (2026-12-22): instructors
+add, edit and switch them off here (instructor_portal/common_errors.py).
+{% endcomment %}
+{% block messages %}{% endblock %}
+{% block content %}
+<div class="cd cd-page cd-instructor">
+<main class="cd-page-body">
+  <header class="cd-page-head">
+    <div><p class="eyebrow eyebrow--brand">Simulator</p><h1 class="h1">Common errors</h1><p class="muted">When a student gets one of these messages in a guided practical, the guide explains it and says what to do.</p></div>
+    <a class="btn btn--primary" href="{% url 'common-error-add' %}">Add an error</a>
+  </header>
+  {% if messages %}{% for message in messages %}<p class="form-status{% if message.level_tag == 'error' %} is-error{% endif %}" role="status">{{ message }}</p>{% endfor %}{% endif %}
+  <section class="card card--flush" aria-label="Common errors">
+    <div class="table-wrap"><table class="table">
+      <thead><tr><th scope="col">Error</th><th scope="col">Why it appears</th><th scope="col">What to do</th><th scope="col">Shown to students</th><th scope="col"><span class="sr-only">Edit</span></th></tr></thead>
+      <tbody>
+        {% for error in errors %}<tr><td><strong>{{ error.title }}</strong></td><td>{{ error.why }}</td><td>{{ error.what_to_do }}</td><td>{% if error.is_active %}<span class="pill pill--success">On</span>{% else %}<span class="pill">Off</span>{% endif %}</td><td><a class="btn btn--secondary btn--sm" href="{% url 'common-error-edit' error.pk %}" aria-label="Edit {{ error.title }}">Edit</a></td></tr>
+        {% empty %}<tr class="empty-row"><td colspan="5">No errors have been added.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </section>
+</main>
+</div>
+{% endblock %}

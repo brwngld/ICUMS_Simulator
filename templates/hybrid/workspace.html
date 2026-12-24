@@ -21,6 +21,7 @@ hybrid-workspace.js.
 <div class="cd-page-body">
   {% if attempt %}{{ attempt|json_script:"hybrid-attempt-data" }}{% endif %}
   {{ guide_steps|json_script:"guide-steps" }}
+  {{ guide_errors|json_script:"guide-errors" }}
   <form id="hyb-csrf" hidden>{% csrf_token %}</form>
   {% if preview_mode %}<p class="form-status" role="note">Instructor preview — learners see this once the course is published. Nothing you do here is saved, and saves are not checked.</p>{% endif %}
   {% if can_practise_again %}
@@ -91,6 +92,12 @@ hybrid-workspace.js.
               </article>
             {% endfor %}
 
+            <section class="tp-result tp-result--fail" data-guide-error role="alert" hidden>
+              <strong data-guide-error-title></strong>
+              <span class="small"><b>Why it appears:</b> <span data-guide-error-why></span></span>
+              <span class="small"><b>What to do:</b> <span data-guide-error-todo></span></span>
+              <span><button class="btn btn--secondary btn--sm" type="button" data-guide-error-close>Close</button></span>
+            </section>
             <p class="tp-guide-status small" data-guide-status role="status" aria-live="polite"></p>
             <div class="row row--wrap tp-guide-help" data-guide-help hidden>
               <button class="btn btn--secondary btn--sm" type="button" data-guide-goto hidden>Take me there</button>
@@ -190,6 +197,6 @@ hybrid-workspace.js.
 })();
 </script>
 <script src="{% static 'js/hybrid-workspace.js' %}?v=20261203-1" defer></script>
-<script src="{% static 'js/guided-practical.js' %}?v=20261222-2" defer></script>
+<script src="{% static 'js/guided-practical.js' %}?v=20261222-3" defer></script>
 <script src="{% static 'js/hybrid-attribution.js' %}?v=20261029-1" defer></script>
 {% endblock %}
