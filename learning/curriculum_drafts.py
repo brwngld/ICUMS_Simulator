@@ -139,7 +139,9 @@ def _resources(text):
         bullet = BULLET.match(line)
         if not bullet:
             continue
-        entry = bullet.group(1).strip()
+        # "… File: name.pdf" names a file on the author's computer: keep the
+        # reference, never the file name.
+        entry = re.sub(r"\s*\bFile: \S+$", "", bullet.group(1).strip())
         url = URL.search(entry)
         if url:
             found.append((entry.replace(url.group(), "").strip(), url.group()))

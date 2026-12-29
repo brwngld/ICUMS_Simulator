@@ -8,7 +8,7 @@ from assessments.models import Assessment
 from instructor_portal.views import _course_issues
 from learning.curriculum_drafts import DraftError, _question, to_html
 from learning.management.commands.import_curriculum import CUSTOMS, LOGISTICS
-from learning.models import ContentBlock, Course, Lesson, Module
+from learning.models import ContentBlock, Course, Lesson, Module, Resource
 from onboarding.models import Programme, ProgrammeVersion
 
 
@@ -59,6 +59,7 @@ def test_customs_import_builds_a_complete_unpublished_draft():
     assert _final(version).items.filter(source_module__isnull=False).count() == 60
     assert _course_issues(version) == []
     assert not ContentBlock.objects.filter(body__contains="**").exists()
+    assert not Resource.objects.filter(title__icontains=".pdf").exists()
     version.refresh_from_db()
     assert version.status == "draft"
     assert not version.modules.filter(is_published=True).exists() and not lessons.filter(is_published=True).exists()
