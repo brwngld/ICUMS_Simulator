@@ -1,8 +1,22 @@
 # Implementation Status
 
-## Verified on 24 September 2026
+## Verified on 29 December 2026
 
-The current implementation passes Django's system checks, has no ungenerated model changes, and passes 86 automated tests.
+Django's system check reports no issues, there are no ungenerated model changes, and the automated suite gives 1,834 passed and 1 skipped.
+
+The phase sections below describe what each phase delivered, corrected where later work changed it. Work since September 2026 has its own sections near the end.
+
+## Where things stand
+
+| Area | State |
+|---|---|
+| Theory courses, tests and resits | Working |
+| Practical simulator, UCR to BOE payment | Working; the exceptions are under [Not built yet](#not-built-yet) |
+| Guided practicals and demonstration studio | Working; a fresh recording from UCR to payment is the next check |
+| Instructor tools, including the customs desk | Working |
+| Logistics course content | 15 modules and 60 lessons loaded; programme still a draft |
+| Customs course content | Written as documents, not loaded; modules 1–12 rewritten in December 2026, modules 13–15 still the November drafts |
+| Hosting | The VPS still uses SQLite. Moving it to PostgreSQL is planned; the settings and migration guide are in the repository |
 
 ## Phase 1 foundation
 
@@ -10,7 +24,7 @@ The current implementation passes Django's system checks, has no ungenerated mod
 - Custom UUID-based user model established in the first migration
 - Student, Instructor, and Administrator groups created by data migration
 - Multiple roles per user
-- SQLite local configuration and PostgreSQL production configuration
+- PostgreSQL configuration for local and hosted use, with SQLite still supported and used in memory by the tests
 - Separate local, test, and production settings
 - Authentication, authorization baseline, CSRF protection, and security headers
 - Persistent training-simulator notice
@@ -34,14 +48,14 @@ The current implementation passes Django's system checks, has no ungenerated mod
 - Block-by-block lesson navigation and saved position
 - Embedded knowledge checks with immediate explanatory feedback and append-only responses
 - Versioned objective questions and answer options
-- Untimed module and final-theory assessment types
+- Module and final-theory assessment types, with an optional time limit (added December 2026)
 - Programme-level assessment authorization
 - Assessment locking until all published module lessons are complete
 - Append-only numbered attempts and individual responses
 - Question sets frozen when an assessment attempt begins
 - Optional randomized question ordering retained in the frozen attempt
 - Configurable maximum-attempt policy
-- Elapsed-time recording that is excluded from scoring
+- Elapsed-time recording that is excluded from scoring; a timed sitting is submitted when its time runs out
 - Automatic pass/fail evaluation and module completion
 - Remediation-resource display for incorrect responses
 - Final-theory examination locked until all published modules are complete
@@ -56,14 +70,16 @@ The current implementation passes Django's system checks, has no ungenerated mod
 
 - Multiple-answer and manually reviewed short-response questions
 - Rich instructor feedback and remediation-assignment forms
-- Question-bank selection rules in addition to ordering randomization
-- Additional publishing validation and a formal content-version duplication workflow
 - More detailed student profile/onboarding fields once requirements are confirmed
-- Product-owner-approved theory content replacing fictional placeholders
+- Publishing the Logistics and Customs programmes to replace fictional placeholder content
 
-## Next recommended implementation increment
+## Next steps
 
-Review the complete fictional theory, guided practice, independent competency, and certificate journey in the browser. The next implementation gate is Phase 6 PostgreSQL and hosted-deployment readiness. Product-owner reference screenshots and the supplied Ghana tariff PDF have been incorporated into the practical workspace; subject-matter-expert validation of the adapted layouts and authoritative customs rules remains outstanding.
+1. Record one full demonstration from UCR to payment in the demonstration studio, and fix what it shows.
+2. Build Post Entry, recordable in the studio from the start.
+3. Finish rewriting customs modules 13–15, then load the customs course and publish both programmes.
+
+Subject-matter-expert validation of the adapted layouts and customs rules is still outstanding.
 
 ## Phase 3 practical engine
 
@@ -86,13 +102,12 @@ Review the complete fictional theory, guided practice, independent competency, a
 - End-to-end automated gate-out test including parallel shipping-line work
 - First screenshot-informed practical workspace shell with deliberately different simulator branding and colours
 - Responsive left navigation, tracking area, service shortcuts, reference panels, fictional rates, notices, and activity chart
-- Frontend-only prototype access without programme/orientation gating or separate practical credentials during workflow discovery
+- Simulator access through a separate credential that an instructor issues, valid until the 1st of the next month
 
 ## Phase 3 limitations
 
 - The seeded Import workflow is illustrative, not an authoritative customs rule.
 - The practical layout is conceptual and not yet structurally validated against real ICUMS references.
-- Structured document displays are implemented; PDF/image document viewing comes later.
 - Practical attempt limits are configurable; more detailed restart/abandonment policies remain future work.
 - Practical screen structure remains conceptual.
 
@@ -135,7 +150,7 @@ Review the complete fictional theory, guided practice, independent competency, a
 - Student dashboard link to the training record and certificate
 - Instructor approval service, screen action, and audit event when policy requires it
 - Read-only completion and certificate records in Django Admin
-- Local SQLite database and uploaded-media ZIP backup command
+- Local SQLite database and uploaded-media ZIP backup command (SQLite only; kept for the VPS until it moves to PostgreSQL)
 - Explicit-confirmation restore command with a pre-restore database safety copy
 - Production-style loopback serving through Waitress with collected static assets served by WhiteNoise
 - Automated semantic checks for language, main landmark, one primary heading, labelled login controls, and a keyboard skip link
@@ -143,7 +158,7 @@ Review the complete fictional theory, guided practice, independent competency, a
 
 ## Phase 5 decisions still TBC
 
-- Final product name, visual identity, certificate wording, signatures, and verification method
+- Certificate wording, signatures, and verification method
 - Whether instructor approval should be enabled for the first production cohort
 - Retention, revocation, and re-issue policies
 - Formal assisted-technology acceptance testing on deployment hardware
@@ -155,14 +170,66 @@ Review the complete fictional theory, guided practice, independent competency, a
 - UCR declarations with free-zone regimes, derived declarations, document attachments, optional UCR numbering with renumbered sequences, a draft-expiry management command, and backend-backed UCR lookup
 - Consignment application covering exporter, consignee, notification, and warehouse parties with a dedicated item-entry form
 - Item entry with HS code and description lookup over the seeded Ghana tariff, goods state, quantities, packages, origin, weights, currency and FOB values inherited from the invoice tab, remarks, and automatic NCY values in GHS
-- Ghana HS-code reference of 4,854 ten-digit tariff lines extracted from the supplied tariff PDF, seeded by data migration, with partial code and case-insensitive description search, 2-digit, 4-digit, and 10-digit views, and pagination
+- Ghana HS-code reference extracted from the supplied tariff PDF and extended with the 2024 tariff update (6,137 codes), seeded by data migration, with partial code and case-insensitive description search, 2-digit, 4-digit, and 10-digit views, and pagination
 - Admin-managed port codes
 - MDA application workflow with seeded core agencies, agency processes, and consignment-linked MDA requests
 - Bill of lading and commercial document editors with structured cargo items and document lines, and generated sample PDF documents
 - Responsive sidebar collapse below 64rem so the practical workspace keeps its full available width on half-screen windows
 
-### Current practical limitations
+## Added October to December 2026
+
+### Theory
+
+- Redesigned Theory builder: a course has its own level, and its modules pick from the levels it covers
+- One-page lesson editor, student preview, and publishing from the course page
+- Lesson quizzes give feedback only
+- Module tests draw up to 12 questions and final exams up to 20, with attempt limits and a resit request the instructor can allow
+- Publishing changes moves learners onto the new version
+
+### Practical simulator
+
+- BOE declaration with its Invoice, Item, Documents, Tax and Summary tabs, a printout, and code and port searches
+- BOE numbers by regime, month and year; exchange rates that follow the rate in force until payment
+- CL. Plan checks against cargo tracking, for PMD and DPM
+- Nine-step customs processing shown on the Customs Response tab, then assessment, Accept or Object, tax bills and payment
+- Simple amendment and cancellation request
+- Cargo tracking for students, fed by the instructor's BL and manifest records
+- Opt In/Out requests with bills and payment; GSA and FDA applications
+- Interface for the DTRD upfront VAT application, including Create Application By BOE Info
+
+### Guided practicals and demonstration studio
+
+- Theory & Practical courses with interactive practicals, guided material study, lesson assessments and finals
+- Recording of an instructor's work in the simulator, converted into guide steps the instructor can edit
+- Recording of the actions after Submit, and of Clone, Amend, Delete and copy
+- Common errors: when a known simulator message appears, the guide explains it; instructors keep the list
+
+### Instructor and account tools
+
+- Student list, profiles, enrolment withdrawal, simulator access, and student removal
+- Customs desk for processing BOEs, with classification and valuation, correction queries and replies to objections
+- Payments, currency rates (manual or automatic), and BL and manifests
+- Student IDs, notifications, and sign-out after 30 idle minutes
+
+### Whole application
+
+- Clear Desk design across the learner, instructor and simulator pages, with a dark theme
+- Help assistant for students, instructors and administrators; the service and model are chosen in Advanced Admin
+- Public homepage with robots.txt and sitemap
+
+## Not built yet
+
+- Post Entry: the search pages exist, the process does not
+- Removing upfront VAT through a post entry once a DTRD application is approved
+- UCL (uncleared cargo) release request
+- Vehicle values worked out from HDV, discount and depreciation
+- CL. Plan flow when the final destination is MPS
+- Interest charge and State Warehouse Rent bills
+- Document packs for guided lessons; other open studio items are in the [demonstration guide plan](demonstration-guide-plan.md)
+- A backup command for PostgreSQL, needed once the VPS moves to it
+
+## Current practical limitations
 
 - All practical records, reference data, and documents are fictional; no real ICUMS connection, submission, or payment exists.
-- Cargo tracking, BOE status, direct delivery, and service-request screens remain frontend prototypes whose searches do not reach the backend, per the practical reference log.
+- Direct delivery, service request, exporter registration, master application, FCIE, letter of commitment, UCR transfer and the cargo reference pages (BOE status and vessel schedule among them) are screens only: they do not save or find records.
 - Practical screen structure consists of deliberately adapted references awaiting subject-matter-expert validation before any claim of structural fidelity to the real system.
