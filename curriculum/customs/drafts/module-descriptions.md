@@ -1,6 +1,6 @@
 # Customs module descriptions
 
-For approval. Students see each one at the top of the module page. Every description is drawn from the summaries of that module's four lessons.
+Approved by Bernard on 2026-12-29. Students see each one at the top of the module page. Every description is drawn from the summaries of that module's four lessons.
 
 1. **Customs Foundations and the Legal Mandate.** This module explains what Customs does in Ghana and the laws that guide its work. You will learn who holds customs powers, where goods may enter and be stored, and the stages a consignment passes through from arrival to release.
 2. **Trade, Shipping and Clearance Documents.** This module covers how goods travel and the papers that travel with them. You will learn to read and compare invoices, packing lists, transport documents and certificates of origin, and to understand trade terms such as FOB and CIF.

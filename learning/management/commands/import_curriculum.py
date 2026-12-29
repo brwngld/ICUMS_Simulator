@@ -19,7 +19,7 @@ from assessments.models import AnswerOption, Assessment, LessonCheck, Question, 
 from instructor_portal.forms import AssessmentQuestionForm, LessonPracticeQuestionForm
 from instructor_portal.levels import LABELS, ensure_levels
 from instructor_portal.views import _ensure_final_exam, _unique_slug
-from learning.curriculum_drafts import DraftError, read_lesson, read_questions
+from learning.curriculum_drafts import DraftError, read_descriptions, read_lesson, read_questions
 from learning.models import ContentBlock, Lesson, Module, Resource
 from onboarding.models import Programme, ProgrammeVersion
 
@@ -105,6 +105,7 @@ class Command(BaseCommand):
             programme.use_in_between_levels = True
             programme.save(update_fields=("use_in_between_levels",))
         levels = {row.difficulty: row for row in ensure_levels(version)}
+        descriptions = read_descriptions(drafts / "module-descriptions.md")
         files, number = [], 0
         for key, title, goal, module_titles in CUSTOMS_LEVELS:
             if key not in levels:
@@ -116,7 +117,11 @@ class Command(BaseCommand):
             level.save(update_fields=("title", "description"))
             for module_title in module_titles:
                 number += 1
-                files += self._module(version, level, number, module_title, drafts / f"module-{number:02d}")
+                if module_title not in descriptions:
+                    raise DraftError(f"“{module_title}” has no description.")
+                files += self._module(
+                    version, level, number, module_title, descriptions[module_title], drafts / f"module-{number:02d}",
+                )
         self.stdout.write(f"{number} modules, {Lesson.objects.filter(module__programme_version=version).count()} lessons")
         self._final(version, drafts / "final-exam.md")
         if files:
@@ -124,9 +129,10 @@ class Command(BaseCommand):
             for line in sorted(set(line[line.index("(file:"):] for line in files)):
                 self.stdout.write(f"  {line}")
 
-    def _module(self, version, level, number, title, folder):
+    def _module(self, version, level, number, title, description, folder):
         module = Module.objects.create(
-            programme_version=version, course=level, title=title, difficulty=level.difficulty, order=number,
+            programme_version=version, course=level, title=title, description=description,
+            difficulty=level.difficulty, order=number,
             code=_unique_slug(Module, "code", title, programme_version=version),
         )
         lessons, files = {}, []

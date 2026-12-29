@@ -178,6 +178,14 @@ def read_lesson(path):
     return lesson
 
 
+def read_descriptions(path):
+    """Module title -> description, from lines like "1. **Title.** Text"."""
+    found = dict(re.findall(r"^\d+\. \*\*(.+?)\.\*\* (.+)$", path.read_text(encoding="utf-8"), re.M))
+    if not found:
+        raise DraftError(f"{path.name}: no module descriptions found.")
+    return {title: text.strip() for title, text in found.items()}
+
+
 def read_questions(path):
     """The questions of a module test or a final exam, with their module and lesson numbers."""
     questions = []

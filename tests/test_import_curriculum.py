@@ -53,6 +53,7 @@ def test_customs_import_builds_a_complete_unpublished_draft():
     _run("customs")
     lessons = Lesson.objects.filter(module__programme_version=version)
     assert (version.modules.count(), lessons.count()) == (15, 60)
+    assert all(module.description.startswith("This module") for module in version.modules.all())
     assert all(lesson.knowledge_checks.count() == 3 for lesson in lessons)
     tests = version.assessments.filter(assessment_type=Assessment.Type.MODULE)
     assert [test.items.filter(source_lesson__module=test.module).count() for test in tests] == [12] * 15
