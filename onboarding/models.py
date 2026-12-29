@@ -1,6 +1,7 @@
 import uuid
 
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 
 
@@ -136,6 +137,17 @@ class Enrolment(models.Model):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=("student", "programme_version"), name="unique_student_programme_enrolment")]
+
+    def clean(self):
+        """The admin forms refuse a new enrolment in a course still being
+        written. Enrolments that already exist can still be edited."""
+        super().clean()
+        if (
+            self._state.adding
+            and self.programme_version_id
+            and self.programme_version.status == ProgrammeVersion.Status.DRAFT
+        ):
+            raise ValidationError({"programme_version": "This course is still a draft. Publish it before enrolling a student."})
 
     def __str__(self):
         return f"{self.student} — {self.programme_version}"

@@ -37,6 +37,37 @@ def test_admin_can_create_and_enrol_student_from_user_screen(client):
 
 
 @pytest.mark.django_db
+def test_admin_cannot_enrol_a_student_in_a_draft(client):
+    administrator = User.objects.create_superuser(username="draft-admin", email="draft-admin@example.test", password="admin-password")
+    programme = Programme.objects.create(name="Unfinished Programme", code="unfinished")
+    version = ProgrammeVersion.objects.create(programme=programme, version=1)
+    student = User.objects.create_user(username="early-student", email="early@example.test", password="student-password")
+    client.force_login(administrator)
+    data = {"student": str(student.pk), "programme_version": str(version.pk), "status": Enrolment.Status.ACTIVE}
+    response = client.post(reverse("admin:onboarding_enrolment_add"), data)
+    assert response.status_code == 200 and "still a draft" in response.content.decode()
+    assert not Enrolment.objects.exists()
+
+    client.post(
+        reverse("admin:accounts_user_add"),
+        {
+            "username": "too-early", "password1": "secure-test-password-417", "password2": "secure-test-password-417",
+            "enrolments-TOTAL_FORMS": "1", "enrolments-INITIAL_FORMS": "0",
+            "enrolments-MIN_NUM_FORMS": "0", "enrolments-MAX_NUM_FORMS": "1000",
+            "enrolments-0-programme_version": str(version.pk), "enrolments-0-status": Enrolment.Status.ACTIVE, "_save": "Save",
+        },
+    )
+    assert not Enrolment.objects.exists()
+
+    # One made before this rule can still be withdrawn.
+    enrolment = Enrolment.objects.create(student=student, programme_version=version)
+    data["status"] = Enrolment.Status.WITHDRAWN
+    client.post(reverse("admin:onboarding_enrolment_change", args=(enrolment.pk,)), data)
+    enrolment.refresh_from_db()
+    assert enrolment.status == Enrolment.Status.WITHDRAWN
+
+
+@pytest.mark.django_db
 def test_admin_enrolment_history_cannot_be_deleted(client):
     administrator = User.objects.create_superuser(username="admin-two", email="admin-two@example.test", password="admin-password")
     programme = Programme.objects.create(name="Protected Programme", code="protected-programme")
