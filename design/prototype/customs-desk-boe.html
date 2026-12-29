@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs desk · BOE · Clear Desk prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="js/app.js" defer></script>
+<style>
+  /* Customs desk BOE page (prototype, 2026-12-19). Page-only styles; tokens from css/tokens.css. */
+  .cdx-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-start; justify-content: space-between; }
+  .cdx-head__meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .cdx-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .cdx-stats > div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-14); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .cdx-stats strong { font-size: var(--fs-18); }
+  .cdx-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; align-items: start; }
+  .cdx-aside { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+  .cdx-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .cdx-step { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 7px 0; position: relative; }
+  .cdx-step::before { content: ""; position: absolute; left: 12px; top: 30px; bottom: -6px; width: 2px; background: var(--line); }
+  .cdx-step:last-child::before { display: none; }
+  .cdx-step__dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-12); font-weight: 700; border: 2px solid var(--line-strong); background: var(--surface); color: var(--muted); position: relative; z-index: 1; }
+  .cdx-step.is-done .cdx-step__dot { background: var(--success); border-color: var(--success); color: #fff; }
+  .cdx-step.is-done::before { background: var(--success); }
+  .cdx-step.is-now .cdx-step__dot { border-color: var(--primary); color: var(--primary-700); background: var(--primary-50); }
+  .cdx-step__text { display: flex; flex-direction: column; font-size: var(--fs-13); }
+  .cdx-step.is-now .cdx-step__text strong { color: var(--primary-700); }
+  .cdx-now { border: 1.5px solid var(--primary-300); border-radius: var(--r-10); padding: 12px; background: var(--primary-50); display: flex; flex-direction: column; gap: 10px; }
+  .cdx-item { border: 1px solid var(--line); border-radius: var(--r-14); background: var(--surface); overflow: hidden; }
+  .cdx-item + .cdx-item { margin-top: 14px; }
+  .cdx-item__head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line-soft); }
+  .cdx-compare { display: grid; grid-template-columns: 1fr 1fr; }
+  .cdx-side { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .cdx-side + .cdx-side { border-left: 1px solid var(--line-soft); background: var(--primary-50); }
+  .cdx-side h3 { font-size: var(--fs-13); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .cdx-side + .cdx-side h3 { color: var(--primary-700); }
+  .cdx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cdx-grid .field--wide { grid-column: 1 / -1; }
+  .cdx-ro { min-height: 40px; display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-8, 8px); background: var(--surface); font-size: var(--fs-14); }
+  .cdx-ro.is-changed, .input.is-changed { border-color: var(--warn); box-shadow: 0 0 0 1px var(--warn); }
+  .cdx-hs { display: flex; gap: 6px; }
+  .cdx-hs .input { flex: 1; }
+  .cdx-sub { font-size: var(--fs-12); color: var(--muted); }
+  .cdx-vehicle { border-top: 1px dashed var(--line-strong); padding-top: 10px; }
+  .cdx-item__foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 12px 16px; border-top: 1px solid var(--line-soft); }
+  .cdx-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .cdx-request { border-left: 4px solid var(--warn); }
+  .cdx-list-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .cdx-list-tools .input { flex: 1 1 240px; }
+  .cdx-list-tools .select { width: auto; }
+  .cdx-list tbody tr { cursor: pointer; }
+  .cdx-list tbody tr:hover { background: var(--line-soft); }
+  .cdx-list tbody tr[aria-selected="true"] { background: var(--primary-50); box-shadow: inset 3px 0 0 var(--primary); }
+  .cdx-list td { vertical-align: top; }
+  .cdx-arrow { color: var(--muted); }
+  .cdx-pager { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 0 16px; }
+  .cdx-editor { border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (max-width: 760px) { .cdx-list th:nth-child(2), .cdx-list td:nth-child(2) { display: none; } }
+  @media (max-width: 1080px) { .cdx-layout { grid-template-columns: 1fr; } .cdx-aside { position: static; } }
+  @media (max-width: 760px) { .cdx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cdx-compare { grid-template-columns: 1fr; } .cdx-side + .cdx-side { border-left: 0; border-top: 1px solid var(--line-soft); } }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <nav id="main-nav" class="sidebar" aria-label="Instructor">
+    <div class="row">
+      <a class="brand" href="index.html"><span class="brand__mark"><svg class="icon"><use href="#i-layers"></use></svg></span><span>ICUMS Simulator<br><span class="tiny muted" style="font-weight:500">Instructor</span></span></a>
+      <button type="button" class="icon-btn sidebar__close" data-nav-close aria-label="Close menu"><svg class="icon"><use href="#i-x"></use></svg></button>
+    </div>
+    <a class="nav-link" href="instructor-dashboard.html">Student progress</a>
+    <a class="nav-link" href="#">Theory builder</a>
+    <a class="nav-link" href="#">Theory &amp; Practical builder</a>
+    <a class="nav-link" href="#">Demonstration Studio</a>
+    <a class="nav-link" href="#" aria-current="page">Customs desk</a>
+    <a class="nav-link" href="#">Assessments</a>
+    <a class="nav-link" href="#">Simulator access</a>
+  </nav>
+  <button type="button" class="scrim" data-nav-close aria-label="Close menu" tabindex="-1"></button>
+
+  <div class="app__main">
+    <header class="topbar">
+      <button type="button" class="icon-btn nav-toggle" data-nav-toggle aria-controls="main-nav" aria-expanded="true" aria-label="Collapse sidebar">
+        <svg class="icon i-menu"><use href="#i-menu"></use></svg><svg class="icon i-panel"><use href="#i-panel"></use></svg>
+      </button>
+      <div class="topbar__title"><small>Instructor workspace</small><strong>Customs desk</strong></div>
+      <span class="notice-chip">TRAINING SIMULATOR — NOT OFFICIAL ICUMS</span>
+      <button type="button" class="icon-btn" aria-label="Notifications"><svg class="icon"><use href="#i-bell"></use></svg></button>
+      <button type="button" class="avatar-btn" aria-label="Account menu for Kofi Owusu"><span class="avatar">KO</span></button>
+    </header>
+
+    <main class="page">
+      <a class="small" href="#">← Customs desk</a>
+
+      <!-- 1. Who and where: the BOE, the student, the step it is at. -->
+      <div class="cdx-head">
+        <div class="stack" style="gap:6px">
+          <p class="eyebrow eyebrow--brand">Ama Mensah · STU-0412</p>
+          <h1 class="h1">BOE 4122600017</h1>
+          <div class="cdx-head__meta small muted">
+            <span>Job No. 2612190004GCH000004</span><span>Regime 40</span><span>CL. Plan DPM</span><span>Ver. 0</span>
+            <span class="pill pill--brand">Step 5 of 9 · Assign Valuation Officer</span>
+          </div>
+        </div>
+        <div class="row row--wrap"><a class="btn btn--secondary" href="#">Open the BOE as the student sees it</a><a class="btn btn--secondary" href="#">Print</a></div>
+      </div>
+
+      <!-- 2. The money at a glance: declared against assessed. -->
+      <section class="cdx-stats" aria-label="Tax summary">
+        <div><span class="small muted">Declared Payable Tax (GHS)</span><strong>41,820.50</strong></div>
+        <div><span class="small muted">Assessed Payable Tax (GHS)</span><strong>47,316.20</strong></div>
+        <div><span class="small muted">Difference (GHS)</span><strong class="c-warn">+5,495.70</strong></div>
+        <div><span class="small muted">Items changed by Customs</span><strong>3 of 100</strong></div>
+      </section>
+
+      <div class="cdx-layout">
+        <!-- 3. The work: tabs. -->
+        <section class="card card--flush" aria-label="Declaration">
+          <div class="tabs" role="tablist" aria-label="BOE">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="t-cv" id="tab-cv" type="button">Classification &amp; Valuation</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="t-decl" id="tab-decl" type="button">Declaration</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="t-docs" id="tab-docs" type="button">Documents (4)</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="t-hist" id="tab-hist" type="button">Processing History</button>
+          </div>
+
+          <div id="t-cv" role="tabpanel" aria-labelledby="tab-cv" style="padding:16px">
+            <p class="small muted" style="margin-bottom:14px">Declared is what the student sent. Change the Assessed side to classify or value an item; a changed value sets the Valuation Method to 6. Open from Accepted until Assessment.</p>
+
+            <!-- The items as one compact list: find, filter and page through them; click one to work on it below. -->
+            <div class="cdx-list-tools">
+              <label class="sr-only" for="it-q">Find an item</label>
+              <input class="input" id="it-q" type="search" placeholder="Item No., description or HS code">
+              <label class="sr-only" for="it-f">Show</label>
+              <select class="select" id="it-f"><option value="all">All items</option><option value="changed">Changed by Customs</option><option value="same">As declared</option><option value="vehicle">Vehicles</option></select>
+            </div>
+            <div class="table-wrap cdx-list"><table class="table">
+              <thead><tr><th scope="col">Item No.</th><th scope="col">Description</th><th scope="col">HS Code</th><th scope="col" class="cdx-num">CIF (GHS)</th><th scope="col" class="cdx-num">Payable Tax (GHS)</th><th scope="col">Status</th></tr></thead>
+              <tbody id="it-rows"></tbody>
+            </table></div>
+            <div class="cdx-pager small">
+              <span id="it-total"></span>
+              <span class="row" style="gap:6px"><button class="btn btn--secondary btn--sm" id="it-prev-page" type="button">‹ Previous</button><span id="it-page"></span><button class="btn btn--secondary btn--sm" id="it-next-page" type="button">Next ›</button></span>
+              <label class="row" style="gap:6px">Rows <select class="select" id="it-size" style="width:auto"><option>10</option><option>20</option><option>50</option></select></label>
+            </div>
+
+            <div class="cdx-editor">
+              <div class="row row--between row--wrap" style="gap:8px;margin-bottom:10px">
+                <strong class="small" id="it-position"></strong>
+                <span class="row" style="gap:6px"><button class="btn btn--secondary btn--sm" id="it-prev" type="button">‹ Previous item</button><button class="btn btn--secondary btn--sm" id="it-next" type="button">Next item ›</button></span>
+              </div>
+            <!-- Item 1: ordinary goods, HS and value changed. -->
+            <article class="cdx-item" data-editor="goods">
+              <div class="cdx-item__head">
+                <div data-editor-title><strong>Item 0001</strong> · STEEL BOLTS AND NUTS <span class="cdx-sub">· 1,200 KGM · Origin CN</span></div>
+                <span class="pill pill--warn">Changed by Customs</span>
+              </div>
+              <div class="cdx-compare">
+                <div class="cdx-side">
+                  <h3>Declared</h3>
+                  <div class="cdx-grid">
+                    <div class="field field--wide"><span class="label">HS Code</span><div class="cdx-ro">7318150000</div><span class="cdx-sub">Other screws and bolts · Duty 10%</span></div>
+                    <div class="field field--wide"><span class="label">Valuation Method</span><div class="cdx-ro">1. Transaction Value</div></div>
+                    <div class="field"><span class="label">FOB (USD)</span><div class="cdx-ro cdx-num">8,400.00</div></div>
+                    <div class="field"><span class="label">Freight (USD)</span><div class="cdx-ro cdx-num">600.00</div></div>
+                    <div class="field"><span class="label">Insurance (USD)</span><div class="cdx-ro cdx-num">90.00</div></div>
+                    <div class="field"><span class="label">Other Costs (USD)</span><div class="cdx-ro cdx-num">0.00</div></div>
+                    <div class="field field--wide"><span class="label">CIF</span><div class="cdx-ro cdx-num">9,090.00 USD · 109,080.00 GHS</div></div>
+                  </div>
+                </div>
+                <div class="cdx-side">
+                  <h3>Assessed</h3>
+                  <div class="cdx-grid">
+                    <div class="field field--wide"><label class="label" for="hs-1">HS Code</label><div class="cdx-hs"><input class="input is-changed" id="hs-1" value="7318160000"><button class="btn btn--secondary" type="button">Search</button></div><span class="cdx-sub">Nuts · Duty 20%</span></div>
+                    <div class="field field--wide"><span class="label">Valuation Method</span><div class="cdx-ro is-changed">6. Fall-back Value</div></div>
+                    <div class="field"><label class="label" for="fob-1">FOB (USD)</label><input class="input cdx-num is-changed" id="fob-1" value="9,600.00"></div>
+                    <div class="field"><label class="label" for="fr-1">Freight (USD)</label><input class="input cdx-num" id="fr-1" value="600.00"></div>
+                    <div class="field"><label class="label" for="in-1">Insurance (USD)</label><input class="input cdx-num" id="in-1" value="90.00"></div>
+                    <div class="field"><label class="label" for="oc-1">Other Costs (USD)</label><input class="input cdx-num" id="oc-1" value="0.00"></div>
+                    <div class="field field--wide"><span class="label">CIF</span><div class="cdx-ro cdx-num">10,290.00 USD · 123,480.00 GHS</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cdx-item__foot">
+                <span class="small">Payable Tax: <span class="muted">declared 30,540.20 →</span> <strong>assessed 36,035.90 GHS</strong></span>
+                <div class="row"><button class="btn btn--secondary" type="button">Use the declared figures</button><button class="btn btn--secondary" type="button">Save</button><button class="btn btn--primary" type="button" data-save-next>Save and next item</button></div>
+              </div>
+            </article>
+            <!-- Item 2: a vehicle, with the vehicle values. -->
+            <article class="cdx-item" data-editor="vehicle" hidden>
+              <div class="cdx-item__head">
+                <div data-editor-title><strong>Item 0002</strong> · USED SALOON CAR, 1.8L PETROL <span class="cdx-sub">· 1 UNIT · Origin US · Chassis TRN-CH-0042</span></div>
+                <span class="pill pill--neutral">As declared</span>
+              </div>
+              <div class="cdx-compare">
+                <div class="cdx-side">
+                  <h3>Declared</h3>
+                  <div class="cdx-grid">
+                    <div class="field field--wide"><span class="label">HS Code</span><div class="cdx-ro">8703239000</div><span class="cdx-sub">Vehicles, 1,500–3,000 cc · Duty 20%</span></div>
+                    <div class="field field--wide"><span class="label">Valuation Method</span><div class="cdx-ro">1. Transaction Value</div></div>
+                    <div class="field"><span class="label">FOB (USD)</span><div class="cdx-ro cdx-num">6,500.00</div></div>
+                    <div class="field"><span class="label">Freight (USD)</span><div class="cdx-ro cdx-num">1,200.00</div></div>
+                    <div class="field"><span class="label">Insurance (USD)</span><div class="cdx-ro cdx-num">65.00</div></div>
+                    <div class="field"><span class="label">Other Costs (USD)</span><div class="cdx-ro cdx-num">0.00</div></div>
+                    <div class="field field--wide cdx-vehicle"><span class="label">HDV · Vehicle Discount · Depreciated</span><div class="cdx-ro cdx-num">0.00 · 0% · 0%</div></div>
+                  </div>
+                </div>
+                <div class="cdx-side">
+                  <h3>Assessed</h3>
+                  <div class="cdx-grid">
+                    <div class="field field--wide"><label class="label" for="hs-2">HS Code</label><div class="cdx-hs"><input class="input" id="hs-2" value="8703239000"><button class="btn btn--secondary" type="button">Search</button></div><span class="cdx-sub">Vehicles, 1,500–3,000 cc · Duty 20%</span></div>
+                    <div class="field field--wide"><span class="label">Valuation Method</span><div class="cdx-ro">1. Transaction Value</div></div>
+                    <div class="field"><label class="label" for="fob-2">FOB (USD)</label><input class="input cdx-num" id="fob-2" value="6,500.00"></div>
+                    <div class="field"><label class="label" for="fr-2">Freight (USD)</label><input class="input cdx-num" id="fr-2" value="1,200.00"></div>
+                    <div class="field"><label class="label" for="in-2">Insurance (USD)</label><input class="input cdx-num" id="in-2" value="65.00"></div>
+                    <div class="field"><label class="label" for="oc-2">Other Costs (USD)</label><input class="input cdx-num" id="oc-2" value="0.00"></div>
+                    <div class="field cdx-vehicle"><label class="label" for="hdv-2">HDV (USD)</label><input class="input cdx-num" id="hdv-2" placeholder="0.00"></div>
+                    <div class="field cdx-vehicle"><label class="label" for="disc-2">Vehicle Discount (%)</label><input class="input cdx-num" id="disc-2" placeholder="0"></div>
+                    <div class="field field--wide"><label class="label" for="dep-2">Depreciated (% of HDV)</label><input class="input cdx-num" id="dep-2" placeholder="0"><span class="cdx-sub">Shown on the student's Assessment tab. The calculation from HDV comes later.</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="cdx-item__foot">
+                <span class="small">Payable Tax: <strong>11,280.30 GHS</strong></span>
+                <div class="row"><button class="btn btn--secondary" type="button">Save</button><button class="btn btn--primary" type="button" data-save-next>Save and next item</button></div>
+              </div>
+            </article>
+            </div>
+          </div>
+
+          <div id="t-decl" role="tabpanel" aria-labelledby="tab-decl" style="padding:16px" hidden>
+            <div class="kv"><span>Importer</span><span>TRN TRADING LTD · C0000000001</span><span>Exporter</span><span>SAMPLE EXPORTS CO.</span><span>BL/AWB No.</span><span>SMPL2612004</span><span>Manifest No.</span><span>26MAE000004</span><span>Currency</span><span>USD · 12.0000</span><span>Customs Office</span><span>TMA1 · Tema Port</span></div>
+          </div>
+          <div id="t-docs" role="tabpanel" aria-labelledby="tab-docs" style="padding:16px" hidden>
+            <div class="table-wrap"><table class="table"><thead><tr><th>Document</th><th>Reference No.</th><th>File</th></tr></thead><tbody>
+              <tr><td>003, Invoice</td><td>INV-TRN-0042</td><td><a href="#">invoice.pdf</a></td></tr>
+              <tr><td>705, Bill of Lading</td><td>SMPL2612004</td><td><a href="#">bl.pdf</a></td></tr>
+            </tbody></table></div>
+          </div>
+          <div id="t-hist" role="tabpanel" aria-labelledby="tab-hist" style="padding:16px" hidden>
+            <div class="table-wrap"><table class="table"><thead><tr><th>No.</th><th>Date/Time</th><th>Process</th><th>Action</th><th>Remarks</th><th>Recorded by</th></tr></thead><tbody>
+              <tr><td>1</td><td>19/12/2026 09:12:04</td><td>BOE Received</td><td>BOE Received</td><td></td><td>System</td></tr>
+              <tr><td>2</td><td>19/12/2026 09:30:11</td><td>Assigned</td><td>Assign Classification Officer</td><td></td><td>Kofi Owusu</td></tr>
+              <tr><td>3</td><td>19/12/2026 09:30:11</td><td>Accepted</td><td></td><td></td><td>Kofi Owusu</td></tr>
+              <tr><td>4</td><td>19/12/2026 10:02:47</td><td>Verified</td><td>Register Classification Result</td><td></td><td>Kofi Owusu</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <!-- 4. The process: steps, the next action, and anything waiting on the officer. -->
+        <aside class="cdx-aside" aria-label="Process">
+          <section class="card cdx-request stack" style="gap:10px" aria-labelledby="req-h">
+            <div class="row row--between"><h2 class="h2" id="req-h" style="font-size:var(--fs-16)">Simple Amendment</h2><span class="pill pill--warn">Waiting</span></div>
+            <p class="small muted">Ver. 1 · 19/12/2026 11:04 · 2 changes</p>
+            <a class="small" href="#">See what changed</a>
+            <textarea class="textarea" rows="2" placeholder="Remarks" aria-label="Remarks"></textarea>
+            <div class="row"><button class="btn btn--primary" type="button">Approve</button><button class="btn btn--secondary" type="button">Reject</button></div>
+          </section>
+
+          <section class="card stack" style="gap:12px" aria-labelledby="proc-h">
+            <h2 class="h2" id="proc-h" style="font-size:var(--fs-16)">Process</h2>
+            <ol class="cdx-steps">
+              <li class="cdx-step is-done"><span class="cdx-step__dot">✓</span><span class="cdx-step__text"><strong>BOE Received</strong><span class="muted">Automatic</span></span></li>
+              <li class="cdx-step is-done"><span class="cdx-step__dot">✓</span><span class="cdx-step__text"><strong>Assign Classification Officer</strong></span></li>
+              <li class="cdx-step is-done"><span class="cdx-step__dot">✓</span><span class="cdx-step__text"><strong>Accepted</strong></span></li>
+              <li class="cdx-step is-done"><span class="cdx-step__dot">✓</span><span class="cdx-step__text"><strong>Register Classification Result</strong></span></li>
+              <li class="cdx-step is-now"><span class="cdx-step__dot">5</span><span class="cdx-step__text"><strong>Assign Valuation Officer</strong><span class="muted">Now</span></span></li>
+              <li class="cdx-step"><span class="cdx-step__dot">6</span><span class="cdx-step__text"><strong>Register Verification Result</strong></span></li>
+              <li class="cdx-step"><span class="cdx-step__dot">7</span><span class="cdx-step__text"><strong>Assign Verification Approval Supervisor</strong></span></li>
+              <li class="cdx-step"><span class="cdx-step__dot">8</span><span class="cdx-step__text"><strong>Risk Selectivity</strong></span></li>
+              <li class="cdx-step"><span class="cdx-step__dot">9</span><span class="cdx-step__text"><strong>Assessment</strong></span></li>
+            </ol>
+            <div class="cdx-now">
+              <strong class="small">Assign Valuation Officer</strong>
+              <span class="small muted">The valuation officer checks the values against the invoice. Change them under Classification &amp; Valuation first.</span>
+              <button class="btn btn--primary btn--block" type="button" disabled>Complete this step</button>
+              <span class="small muted">Waiting for the Simple Amendment to be answered.</span>
+            </div>
+            <details>
+              <summary class="small" style="cursor:pointer;font-weight:600">Send a Correction Query</summary>
+              <div class="stack" style="gap:8px;margin-top:8px"><textarea class="textarea" rows="3" aria-label="The correction the declarant must make" placeholder="The correction the declarant must make"></textarea><button class="btn btn--secondary" type="button">Send Correction Query</button></div>
+            </details>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+  document.querySelectorAll('[role="tab"]').forEach((tab) => tab.addEventListener("click", () => {
+    document.querySelectorAll('[role="tab"]').forEach((other) => {
+      other.setAttribute("aria-selected", String(other === tab));
+      document.getElementById(other.getAttribute("aria-controls")).hidden = other !== tab;
+    });
+  }));
+</script>
+<script>
+  // 100 fictional items to show the list, the filter and the paging.
+  const words = ["STEEL BOLTS AND NUTS", "PLASTIC BUCKETS", "COTTON T-SHIRTS", "LED BULBS", "CERAMIC TILES", "RICE, 25KG BAGS", "COPPER CABLE", "TOMATO PASTE"];
+  const items = Array.from({ length: 100 }, (_, i) => {
+    const vehicle = i === 1;
+    const changed = [0, 17, 53].includes(i);
+    const hs = vehicle ? "8703239000" : String(7318150000 + i * 1013).slice(0, 10);
+    const cif = (8000 + i * 731) * 12;
+    return { no: String(i + 1).padStart(4, "0"), desc: vehicle ? "USED SALOON CAR, 1.8L PETROL" : words[i % words.length], hs,
+      hsNew: changed ? String(Number(hs) + 10000) : hs, cif, cifNew: changed ? Math.round(cif * 1.13) : cif, vehicle, changed };
+  });
+  const money = (n) => n.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  let page = 0, selected = 0;
+  const $ = (id) => document.getElementById(id);
+  const shown = () => {
+    const q = $("it-q").value.trim().toLowerCase(), f = $("it-f").value;
+    return items.map((item, index) => ({ ...item, index })).filter((item) =>
+      (!q || `${item.no} ${item.desc} ${item.hs} ${item.hsNew}`.toLowerCase().includes(q)) &&
+      (f === "all" || (f === "changed" && item.changed) || (f === "same" && !item.changed) || (f === "vehicle" && item.vehicle)));
+  };
+  function draw() {
+    const list = shown(), size = Number($("it-size").value), pages = Math.max(1, Math.ceil(list.length / size));
+    page = Math.min(page, pages - 1);
+    $("it-rows").innerHTML = list.slice(page * size, page * size + size).map((item) => `<tr data-index="${item.index}" aria-selected="${item.index === selected}">
+      <td><strong>${item.no}</strong></td><td>${item.desc}</td>
+      <td>${item.changed ? `${item.hs} <span class="cdx-arrow">→</span> <strong>${item.hsNew}</strong>` : item.hs}</td>
+      <td class="cdx-num">${item.changed ? `<span class="muted">${money(item.cif)}</span><br><strong>${money(item.cifNew)}</strong>` : money(item.cif)}</td>
+      <td class="cdx-num">${money(item.cifNew * 0.33)}</td>
+      <td>${item.changed ? '<span class="pill pill--warn">Changed</span>' : '<span class="pill pill--neutral">As declared</span>'}${item.vehicle ? ' <span class="pill pill--brand">Vehicle</span>' : ""}</td></tr>`).join("")
+      || '<tr><td colspan="6" class="muted">No item matches.</td></tr>';
+    $("it-total").textContent = `Total: ${list.length}`;
+    $("it-page").textContent = `Page ${page + 1} / ${pages}`;
+    const item = items[selected];
+    $("it-position").textContent = `Item ${item.no} of ${items.length}`;
+    document.querySelector('[data-editor="goods"]').hidden = item.vehicle;
+    document.querySelector('[data-editor="vehicle"]').hidden = !item.vehicle;
+    document.querySelectorAll("[data-editor-title]").forEach((title) => { title.innerHTML = `<strong>Item ${item.no}</strong> · ${item.desc}`; });
+  }
+  const select = (index) => { selected = Math.max(0, Math.min(items.length - 1, index)); page = Math.floor(shown().findIndex((item) => item.index === selected) / Number($("it-size").value)) || 0; draw(); };
+  $("it-rows").addEventListener("click", (event) => { const row = event.target.closest("tr[data-index]"); if (row) select(Number(row.dataset.index)); });
+  $("it-q").addEventListener("input", () => { page = 0; draw(); });
+  $("it-f").addEventListener("change", () => { page = 0; draw(); });
+  $("it-size").addEventListener("change", () => { page = 0; draw(); });
+  $("it-prev-page").addEventListener("click", () => { page = Math.max(0, page - 1); draw(); });
+  $("it-next-page").addEventListener("click", () => { page += 1; draw(); });
+  $("it-prev").addEventListener("click", () => select(selected - 1));
+  $("it-next").addEventListener("click", () => select(selected + 1));
+  document.querySelectorAll("[data-save-next]").forEach((button) => button.addEventListener("click", () => select(selected + 1)));
+  draw();
+</script>
+</body>
+</html>

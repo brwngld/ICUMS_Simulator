@@ -7,6 +7,8 @@ credential. The assertions hold the section order, status wording and data
 binding the redesign introduced.
 """
 
+from datetime import timedelta
+
 import pytest
 from django.contrib.auth.models import Group
 from django.urls import reverse
@@ -76,6 +78,10 @@ def dashboard_setup(db, client):
 
     credential, _ = SimulatorCredential.objects.get_or_create(user=user)
     credential.issue()
+    # Access really ends on the 1st of next month, so late in a month it would
+    # already count as expiring. Keep it active whatever day the test runs.
+    credential.expires_at = timezone.now() + timedelta(days=20)
+    credential.save(update_fields=("expires_at",))
     return {"client": client, "user": user, "enrolment": enrolment, "modules": modules}
 
 
