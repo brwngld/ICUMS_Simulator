@@ -1,157 +1,210 @@
-=== KEY CONCEPT ===
-HEADING: The false statement: the foundation definition
-BODY:
-Section 151's false-statement definition is the offences' foundation: a statement made with respect to goods subject to customs control that is false or misleading in a material respect, or a material omission from a required statement or document with respect to goods subject to customs control.
+# Lesson 14.2: Amendments, cancellations, offences and administrative penalties
 
-The definition's two limbs carry the offences' architecture: the false-or-misleading statement (the declaration's particulars, the documents' contents) and the material omission (the required statement's or document's gaps). The materiality is the limbs' measure: the difference that affects the customs decision — the classification, the value, the origin, the procedure — is material; the clerical slip is not.
+=== SUMMARY ===
+Everybody makes mistakes. The law treats a mistake that you correct very differently from a lie that somebody discovers. This lesson explains how declarations are corrected, which actions are offences, and how penalties work.
 
-The offences' provisions build on the definition: the misdeclarations, the falsifications, the concealments — each offence's subject is the statement's or document's falsity, and the definition's materiality is the offences' threshold. The learner's discipline: the false statement's definition is the offences' foundation — and the foundation's materiality is the advice's first question.
-
-=== KEY CONCEPT ===
-HEADING: The offence architecture: sections 121 to 143, mapped
-BODY:
-The Act's offence machinery runs from section 121 to section 143, and the learner's map is the sections' own subjects.
-
-Section 121: the general penalties — the contravention without a specific punishment's provision, and the prohibited or restricted goods' import and export offences. Section 122: the goods used contrary to authorised purpose. Section 123: the falsification, alteration and forgery of customs documents and marks. Sections 124 to 126: the seizure and forfeiture, the claims, the disposal. Section 127: the prohibitions on the roads' conveyance. Sections 128 to 138: the border offences — the shooting at the conveyance and the officers, the offender going armed, the obstruction, the impersonation, the running of goods, the concealment. Section 139: the bribes. Section 140: the civil proceedings. Section 142: the procedure in small value cases. Section 143: the criminal proceedings.
-
-The learner's map's discipline: the sections are named with their subjects — and the amounts' and penalties' figures are the C4.4 rule's: the mechanism stated, the amounts withheld until verified against the amendments.
+=== OBJECTIVES ===
+- Choose between amending and cancelling a declaration.
+- Explain what a false statement is.
+- Recognise the main customs offences.
+- Describe how a penalty is worked out under Act 891.
+- Act correctly when you find an error after release.
 
 === KEY CONCEPT ===
-HEADING: The amendments and cancellations: the correction's routes
+HEADING: Correct it or cancel it?
 BODY:
-The declaration's errors have lawful corrections, and the learner's advice names the routes: the amendments through the environment's machinery (the lodged declaration's correction before and after release, per the processes the Act and the environment provide), and the cancellations — the declaration's invalidation, which section 73(5)(b) names among the liability's extinctions.
+Lesson 5.2 introduced two ways to deal with a declaration that is no longer right. Here they are side by side:
 
-The correction's discipline: the amendment's route is the error's lawful cure — and the amendment's trail is the audit's reading. The false statement's route is not the amendment: the material misstatement is the offence machinery's subject, and the amendment is the honest error's correction. The learner's discrimination: the honest error's amendment is the machinery's work; the false statement's concealment is the offence's — and the client's advice names which case the client's error is.
+| | Amend | Cancel |
+|---|---|---|
+| Purpose | Correct some information | Remove the whole declaration |
+| Example | 1,100 boxes, not 1,000 | The goods will go to a bonded warehouse and not to a shop |
+| Who decides | Allowed until the door closes | An officer, after a written application |
 
-The boundary's discipline: the amendment's machinery's detail is the named-systems fact sheet's and Module 14's; this lesson's scope is the routes' naming and the discrimination's teaching.
+The door for an amendment closes when the officer has:
+
+- told you that the goods will be **examined**;
+- found that the declaration is **incorrect**; or
+- **released** the goods.
+
+To cancel, you must satisfy the officer that the goods will go under another procedure at once, or that the declared procedure is no longer justified.
+
+Neither way is a tool for escaping. You can't cancel a declaration because the container was chosen for examination. And you can't amend a true value because the duty is too high.
 
 === KEY CONCEPT ===
-HEADING: The unapplied amendments: the amounts' ban's reason
+HEADING: What is a false statement?
 BODY:
-The Act's front matter states the reason the penalty amounts are banned: the text is legislation as at 18 May 2015, with the outstanding amendments not yet applied — Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020, Act 1083 of 2022. The amendments are exactly what move the monetary penalties: the fine's amounts, the penalty units' values, the imprisonment's terms.
+A false statement isn't only a sentence that is untrue. Under Act 891, it can be:
 
-The rule's statement (spec C4.4): the offence and the mechanism are stated from the Act; the amounts are not stated unless verified against the amending Acts or the current schedule, with the citation. The learner's file: the offence's provision named, the mechanism stated, the amount's verification noted as pending — and the client's reliance on an unverified amount is the advice's failure.
+- a statement that is **false**;
+- a statement that is **misleading** in an important way;
+- an important fact that was **left out**.
 
-The front matter's quotation is the rule's authority: the Act's own note is the reason's statement, and the lesson quotes it where the amounts' question arises.
+The third one surprises people. Look at three descriptions of the same goods, which are 300 used laptops:
+
+| Description | Problem |
+|---|---|
+| "300 desk lamps" | False |
+| "Computer equipment, new and used", when all are used | Misleading |
+| "300 laptops" | Leaves out that they are used |
+
+All three can lead the officer to a wrong decision.
+
+Does the agent have to know that the statement is false? For some offences, the Act uses the word "knows". For others, it doesn't. Section 148 says that, unless a rule asks for it, it **isn't necessary to prove** that the person knew.
+
+So "I didn't know" is a weak defence. "I asked, and here is the answer in writing" is a much better position.
 
 === KEY CONCEPT ===
-HEADING: The border offences: the enforcement's subjects
+HEADING: The main offences
 BODY:
-Sections 128 to 138 name the border offences, and the learner's map is the sections' subjects — named, not priced.
+Act 891 has a long list. These are the ones that touch ordinary clearance work:
 
-Section 128: shooting at a conveyance in the Authority's service. Section 129: shooting at or harming an officer acting in duty. Section 130: the offender going armed. Section 131: obstructing an officer. Section 132: interfering with customs gear or goods found at sea. Section 133: impersonating an officer. Section 134: assembling to run goods. Sections 135 and 136: the ship and the vehicle forfeited for the offence during the chase. Section 137: uncustomed or prohibited goods offered for sale. Section 138: concealing goods.
+| Section | What it covers |
+|---|---|
+| 121 | Importing or exporting against a prohibition or restriction, and **evading duty** |
+| 122 | Using goods for something other than the **purpose** for which duty was reduced |
+| 123 | **False or changed documents**, forged seals and signatures, information known to be false |
+| 131 | **Obstructing** an officer, or warning an offender |
+| 133 | **Pretending** to be an officer |
+| 137 | Offering prohibited goods, or goods on which duty wasn't paid, **for sale** |
+| 138 | **Hiding** goods, or packages that don't match the entry |
+| 139 | Giving or taking a **bribe** |
 
-The offences' subjects are the enforcement's risks: the violence against the officers and the conveyances, the impersonations, the running and the concealment. The learner's discipline: the offences are named with their sections — the mechanisms stated, the amounts withheld per C4.4 — and the offences' map is the enforcement's vocabulary.
+Notice how many people are included. Section 121 speaks of a person who is "involved" in the act. That can be the importer, the driver, the person who stores the goods, or the agent.
+
+The vehicle may be in danger too. Under section 124, a vehicle or ship that is used to move such goods can be forfeited.
 
 === KEY CONCEPT ===
-HEADING: The bribes and the civil proceedings
+HEADING: How penalties work
 BODY:
-Section 139 states the bribes offence: giving, offering or agreeing to give a bribe, gratuity, recompense or reward to an officer; giving an unauthorised fee; inducing the officer to connive at evading the Act's provisions or to neglect duty. The offence's statement is the profession's ethics' legal floor — and Module 15.1's ethics lesson builds on it.
+There are two roads, and Act 891 sometimes allows both.
 
-Section 140 provides the civil proceedings: the Commissioner-General may sue for, determine, enforce or recover the duties, taxes, penalties, levies, fees, charges, interest, rents, expenses, seizures and forfeitures by the civil proceedings. Subsection (2): the bond's security is not a stay of the proceedings. Subsection (3): the civil proceedings' recovery does not relieve the criminal liability where the contravention is also a crime.
+**The administrative road.** Customs imposes a penalty without a trial. For the acts in section 121(2), such as evading duty, it is **not more than three hundred per cent** of the duty evaded. It can be imposed whether or not the person is prosecuted.
 
-The learner's reading: the revenue's recovery runs on two tracks — the civil proceedings' recovery and the criminal proceedings' where the offence is criminal — and the tracks' independence is subsection (3)'s statement.
+**The court road.** The person is prosecuted. The court may order a fine or prison.
+
+In both cases, the **goods** may be forfeited as well.
+
+"Not more than" gives a ceiling and not a fixed price. Section 121(6) allows the Commissioner-General to **reduce or cancel** a penalty, or give back seized goods, before a court case begins. A clear explanation, a clean history and an early report can help. They don't give anybody a right to a smaller penalty.
+
+Some penalties are written in **penalty units**. This is a unit that the law uses in place of an amount in cedis, so that one change can update every fine. Always check its present value.
+
+The Act also says that a person isn't punished twice for the same act.
+
+=== KEY CONCEPT ===
+HEADING: You find a mistake after release
+BODY:
+It is Thursday. You are filing papers, and you see that last month's declaration was wrong. The goods are in the shop. What now?
+
+1. **Stop and check.** Is it really an error? Look at the source document.
+2. **Measure it.** How much duty is missing, or how much was paid too much?
+3. **Tell the client**, in writing, on the same day.
+4. **Go to Customs** and ask how to put it right. The goods have been released, so you can't simply amend.
+5. **Look for others.** Was the same mistake made on earlier shipments?
+6. **Repair the cause.**
+
+What if the client says, "Nobody noticed. Leave it"? Explain that an audit can come years later, and that silence now will look like a plan. Write down your advice.
+
+You can't force a client to be honest. But you can refuse to file the next declaration in the same wrong way.
 
 === WORKED EXAMPLE ===
-HEADING: A false declaration's machinery walked
+HEADING: The price of a hidden pallet
 BODY:
-Step 1. The finding. A consignment's examination finds the declared goods' description materially false: the declared "agricultural machinery" is recovered vehicles. The false statement's definition is engaged — the statement false in a material respect, with respect to goods subject to customs control.
+**The situation.** An importer declares 10 pallets of tiles. There are really 16. The duty and taxes on the declared pallets are GHS 25,000. On all the pallets, they are GHS 40,000.
 
-Step 2. The offence's provision named. The machinery's provisions are named: the false declaration's offence under the Act's penalties provisions, and the goods' liability to forfeiture (section 124's machinery). The mechanism is stated: the offence, the goods' forfeiture, the recovery.
+**Step 1: Find the duty evaded.** 40,000 − 25,000 = **GHS 15,000**.
 
-Step 3. The amounts' withholding. The penalties' amounts are not stated: the supplied Act's figures are the 2015 text's, and the amendments' verification is pending — spec C4.4's rule. The file states the offence and the mechanism; the amounts' verification is noted as pending.
+**Step 2: Find the highest penalty.** Section 121 allows up to 300%. 15,000 × 3 = **GHS 45,000**.
 
-Step 4. The trader's remedies. The trader's remedies are the machinery's: the claim's rights under section 125 (the notice's original or the statutory declaration), and the objection's route where the assessment is disputed (section 13). The remedies' statement is the machinery's, not the offence's excuse.
+**Step 3: Add the missing duty.** 15,000 + 45,000 = **GHS 60,000**, on top of the GHS 25,000 already paid.
 
-Step 5. The boundary. The prosecution's machinery — the criminal proceedings (section 143), the small-value procedure (section 142) — is named as the machinery's extension, and the machinery's detail is the boundary's other file.
+**Step 4: Remember the goods.** The tiles can also be forfeited. Then the importer loses what he paid to the seller as well.
 
-What does this example demonstrate? The false declaration's machinery is stated at the mechanism's level — the offence named, the forfeiture's machinery cited, the amounts withheld per C4.4, the remedies stated.
+**Step 5: Compare.** The importer wanted to save GHS 15,000. In the worst case, he pays four times that amount and loses the tiles.
 
-Key lesson: the machinery's statement is the lesson's deliverable — the offence named, the amounts withheld, the remedies stated, and the boundary named.
+**What this shows.** This is the ceiling and not a prediction. But a client who sees these four lines usually stops asking for "a small discount" on the quantity.
 
 === WORKED EXAMPLE ===
-HEADING: The bribe's offer and the refusal's paper
+HEADING: The school's computers
 BODY:
-Step 1. The offer. A clearing intermediary offers an officer an unauthorised reward to neglect a consignment's examination — section 139's offence's subject: the inducement to connive at evading the Act's provisions or to neglect the duty.
+**The situation.** A school imports 60 computers free of duty for its pupils. The duty would have been GHS 30,000. A year later, the bursar plans to sell 20 of them to an internet café. He asks Dzifa, an agent, to write a receipt.
 
-Step 2. The offence's statement. The provision's mechanism is stated: the offer is the offence — the giving, offering or agreeing to give the bribe or the unauthorised reward, or the inducement to connive or neglect. The offence's amounts are the C4.4 rule's: withheld until verified.
+**Step 1: Ask how they came in.** They were free of duty because they were **for the school**.
 
-Step 3. The refusal's paper. The officer's refusal is recorded — the offer's report made, the refusal's paper the officer's protection and the administration's record. The profession's ethics (Module 15.1) build on the provision's floor: the bribe's offence is the ethics' legal floor, and the refusal's paper is the floor's evidence.
+**Step 2: Find the rule.** Section 122 deals with goods that are sold or used for another purpose. They can be forfeited.
 
-Step 4. The learner's boundary. The prosecution's machinery is Module 14's and the criminal procedure's (section 143); the amounts are the C4.4 rule's. This lesson's scope: the offence's statement and the refusal's paper's role.
+**Step 3: Find the penalty.** It is equal to one hundred per cent of the duty on the goods. For 20 of 60 computers, the duty is 30,000 × 20 ÷ 60 = **GHS 10,000**. The penalty would be **GHS 10,000** too.
 
-What does this example demonstrate? The bribe's offence is the ethics' legal floor — the offer is the offence, the refusal's paper is the officer's protection, and the amounts are the C4.4 rule's.
+**Step 4: Give the advice.** "Don't sell yet. Write to Customs first and ask whether the sale is possible if the duty is paid."
 
-Key lesson: the floor's statement is the lesson's; the refusal's paper is the officer's; and the amounts wait for their verification.
+**Step 5: Refuse the receipt.** Dzifa won't write a paper that hides the sale.
+
+**What this shows.** The school hasn't broken the rule yet. Good advice **before** the sale costs nothing.
 
 === IMPORTANT NOTE ===
-HEADING: The amounts' ban: the rule stated and applied
+HEADING: The amounts can change
 BODY:
-Spec C4.4's rule is this module's loudest discipline: the offence and the mechanism are stated from the Act; the fine amounts, the penalty units' values and the imprisonment terms are not stated unless verified against the amending Acts or the current schedule, with the citation. The rule's reason is the Act's front matter: the five unapplied amendments are exactly the monetary penalties' movers — the fine's amounts, the penalty units' values, the imprisonment's terms are the amendments' recurring subjects, and a 2015-text figure is a figure the amendments may have moved. The learner's practice: the offence named, the mechanism stated, the amounts withheld with the verification's note — and the client's reliance on an unverified amount is the advice's failure. The ban's application is the module's: every offence's statement in this module states the mechanism and withholds the amount, and the client's questions about the amounts are answered by the verification's route, not by the memory's figure.
+The percentages in this lesson come from Act 891 as it was passed in 2015. The Act has been amended several times. The newer Customs Act, 2026 (Act 1179) may also change offences and penalties. We could not verify its text, so this lesson doesn't teach it.
 
-=== IMPORTANT NOTE ===
-HEADING: The amendments' verification: the route named
-BODY:
-The amounts' verification's route is the amending Acts and the current schedule: Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020, Act 1083 of 2022 — the front matter's list — and the current penalty schedule's provisions. The verification's product: the figure with its source's citation — the amending Act's section or the schedule's entry. The learner's practice: the verification's route is named to the client ("the figure is verified against the amending Acts or the current schedule, and the citation states which"), and the unverified figure is the labelled figure — the supplied Act's, pending the verification. The route's naming is the advice's honesty, and the verification is the advice's condition — the figure without its verification's citation is the figure the client cannot check, and the unchecked figure is the advice's weakness.
+Use this lesson to **recognise** a danger. For a real case, check the current law, and if a client may be prosecuted, send him or her to a **lawyer**.
 
 === MCQ 1 ===
 QUESTION:
-An agent's client asks: "What is the exact fine for importing goods contrary to the restriction?" Which option best states the agent's answer under spec C4.4?
+An agent writes "300 laptops" but knows that all of them are used. What is wrong?
 
 POINTS: 1
 OPTIONS:
-1. The exact fine is stated in section 121 of Act 891, and the agent quotes it.
-2. The agent states the offence and the mechanism (the contravention of the restriction under the Act's penalties provisions) and withholds the amount: the supplied Act's figures are the 2015 text's, with five amendments unapplied — the amounts are verified against the amending Acts or the current schedule, with the citation, before they are stated.
-3. The agent doubles the printed fine, because the amendments always increase penalties.
-4. The agent refuses to discuss penalties in any form.
-CORRECT: 2
+1. Nothing, because the number of laptops is correct.
+2. The word "laptops" may not be used in a declaration.
+3. An important fact about the goods has been left out.
+4. The agent should have written the price in the description.
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. Spec C4.4's rule governs: the offence and the mechanism are stated from the Act; the amounts are not stated unless verified against the amending Acts or the current schedule, with the citation. The reason is the Act's front matter: the text is legislation as at 18 May 2015, with the five unapplied amendments (Act 923 of 2016, Act 949 of 2017, Act 957 of 2017, Act 1014 of 2020, Act 1083 of 2022) — and the monetary penalties are exactly what such amendments move.
+The correct answer is Answer 3. Leaving out an important fact can also be a false statement.
 
-Answer 1 quotes the 2015 text's figure as current — the front matter's warning is the quote's refutation. Answer 3 invents a direction for the amendments — the amendments' changes are verified, not assumed. Answer 4 overcorrects into silence: the offence and the mechanism are stated, and the amounts' verification is the advice's condition.
-
-The takeaway: the offence and the mechanism are the agent's statement; the amounts are the verification's product — and the unverified amount is the labelled figure, not the advice.
+Answer 1 looks only at the quantity. Answers 2 and 4 aren't rules about descriptions.
 
 === MCQ 2 ===
 QUESTION:
-Which option best states the false statement's definition's two limbs, and the offences' foundation?
+The duty evaded is GHS 8,000. What is the highest penalty under the 300% rule in section 121?
 
 POINTS: 1
 OPTIONS:
-1. The false statement is the understatement of the goods' value only.
-2. Section 151's definition has two limbs: the statement false or misleading in a material respect, and the material omission from a required statement or document — with respect to goods subject to customs control; the materiality is the limbs' measure, and the offences' provisions build on the definition.
-3. The false statement is the trader's intention to deceive, proven beyond doubt.
-4. The false statement's limbs are the customs value's and the origin's only.
-CORRECT: 2
+1. GHS 24,000
+2. GHS 8,300
+3. GHS 11,000
+4. GHS 32,000
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. Section 151 of Act 891 defines the false statement as a statement made with respect to goods subject to customs control that is false or misleading in a material respect, or a material omission from a required statement or document with respect to goods subject to customs control. The two limbs are the offences' foundation: the false-or-misleading statement and the material omission — and the materiality is the limbs' measure: the difference that affects the customs decision.
+The correct answer is Answer 1. Three hundred per cent is three times the amount: 8,000 × 3 = 24,000.
 
-Answer 1 narrows the statement to the value; the definition's reach is every material particular. Answer 3 substitutes the intention's proof for the statement's materiality — the definition's test is the statement's material falsity, not the mind's state. Answer 4 narrows the limbs to the value and the origin; the definition's reach is every required statement and document.
-
-The takeaway: the definition's two limbs — the material falsity and the material omission — are the offences' foundation, and the materiality is the limbs' measure.
+Answers 2 and 3 add 300 or 3,000 to the duty. Answer 4 is the penalty and the missing duty together.
 
 === MCQ 3 ===
 QUESTION:
-Which option best states the civil proceedings' relationship to the criminal proceedings, under section 140(3)?
+An agent finds an error in a declaration after the goods have been released. What should happen first?
 
 POINTS: 1
 OPTIONS:
-1. The civil recovery relieves the criminal liability: the payment ends the prosecution.
-2. The bond's security stays the criminal proceedings until the surety pays.
-3. Section 140(3) provides that the proceedings to recover an amount under the Act do not relieve the person from the liability to the criminal proceedings where the contravention is also a criminal offence under any other law — the tracks are independent.
-4. The criminal proceedings stay until the civil proceedings' appeal is exhausted.
-CORRECT: 3
+1. The agent should cancel the declaration without a reason.
+2. The agent should wait, because an audit may never come.
+3. The agent should change the invoice to match the declaration.
+4. The agent should check the facts and then inform the client.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 3. Section 140(3) of Act 891 provides the tracks' independence in its own words: proceedings to recover any amount incurred under the Act do not relieve a person from liability to criminal proceedings where a contravention of the Act is also a criminal offence under any other law. The revenue's recovery and the criminal prosecution are independent tracks: the payment's recovery does not relieve the prosecution, and the prosecution does not stay the recovery.
+The correct answer is Answer 4. After that, they go to Customs and ask how to put it right.
 
-Answer 1 invents a relief the subsection denies — the tracks' independence is the subsection's statement. Answer 2 invents a bond-based stay that section 140(2) expressly refuses: the bond's security is not a stay of the proceedings. Answer 4 invents an appeal-based stay that no provision states.
+Answer 1 isn't possible, because an officer needs a legal reason. Answer 2 hides the problem, and Answer 3 creates a false document.
 
-The takeaway: the tracks are independent — the recovery's payment does not relieve the prosecution, and the bond's security does not stay the proceedings: the subsection's and section 140(2)'s words are the tracks' law.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 121 to 124 and 131 to 148. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulation 89. File: gh-act-li-2016-2248-publication-document.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- False statement, uncustomed goods, prohibited goods, restricted goods, declaration defined — ACT, s.151, quoted.
-- The offence architecture's sections — ACT, ss.121-143, quoted or cited (s.121 penalties; s.122 authorised purpose; s.123 falsification; ss.124-126 seizure/claims/disposal; s.127 prohibitions; ss.128-138 the border offences; s.139 bribes; s.140 civil proceedings; s.142 small value; s.143 criminal proceedings).
-- The front matter's unapplied amendments — ACT front matter, quoted (the C4.4 ban's reason).
-- The liability's extinctions — ACT, s.73(5)(b) (the declaration's invalidation named).
-- The records' duty — ACT, s.9; the objection — ACT, s.13 (the remedies' routes).
-- The penalty amounts withheld per spec C4.4 — the verification's route named (the amending Acts and the current schedule, cited); the offence machinery's detail reserved to the Module 14.2 scope's own statement.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Amending and cancelling: L.I. 2248, regulation 89(2) and (3). False statement: section 151.
+- Knowledge: section 148(4). Not punished twice: section 146(3).
+- 300% and prosecution: section 121(2) and (3). Reducing a penalty: section 121(6). Special purpose, forfeiture and 100%: section 122. False documents: section 123. Vehicles and ships: section 124(1).
+- The minimum and maximum prison terms and fines aren't printed, because the amendments to Act 891 weren't checked line by line.
+- Post entry is left out, as agreed. The lesson says "ask Customs how to put it right".
+- All people, companies and figures are fictional. "Duty" in the sums means all duty and taxes on the goods.

@@ -1,160 +1,214 @@
-=== KEY CONCEPT ===
-HEADING: The record-keeping duty: section 9's reach
-BODY:
-Section 9(1) states the duty's holders and form: an owner, importer, consignee, exporter, entry filer or any other person required to keep records under the Act shall maintain the records in their original form, which includes the electronic form, unless the Commissioner-General approves an alternative method of storage.
+# Lesson 14.1: Records, audit trails and post-clearance audit
 
-The duty's holders are the clearance's cast: the owner, the importer, the consignee, the exporter, the entry filer, the agent (section 9(2)(c)'s customs house agent expressly included). The duty's form is the records' original form — including the electronic form — with the alternative storage by approval.
+=== SUMMARY ===
+Two years after a shipment, somebody asks, "Why did you write this number?" This lesson shows how to keep records that can answer. You will also learn how Customs chooses whom to audit, and what the auditors want to see.
 
-Section 9(3) states the records' subjects: the records required in connection with the importation or exportation of goods; the transportation under bond or the storage; the collection or payment of duty; the drawback claims; the refund claims — the trail's subjects are the trade's activities, and the definition of record (section 151) carries the width: statements, declarations, documents, data, books, papers, correspondence, accounts, financial accounting data.
-
-The learner's discipline: the records' duty is the clearance's aftermath's first provision — the file that cleared the goods is the file the duty keeps.
-
-=== KEY CONCEPT ===
-HEADING: The retention period: the duty's clock
-BODY:
-Section 9's retention period is the duty's clock: the records are maintained for the period the provision states — the statutory deadline stated with its section (spec C4.1's rule applied to the retention as to every deadline).
-
-The deck's legal-references slide states the PCA's provisions: Act 891, sections 7(1) to (7) and 9(6) — the audit's machinery and the records' subsection. The learner's discipline: the retention period is quoted from section 9's own text — the subsection's period stated with the section — and the records' clock's start is the activity's date.
-
-The discipline's practice: the trader's retention schedule is the provision's period, dated from the activity — and the records' disposal before the period's end is the duty's breach. The clock's statement is the advice's: the client's records are kept for the provision's period, stated with the section, and the client's disposal waits for the period's end.
+=== OBJECTIVES ===
+- Say what a record is and who must keep it.
+- Work out how long a record must be kept.
+- Build an audit trail for one consignment.
+- Explain your duty when Customs asks for information.
+- Prepare a client for a post-clearance audit.
 
 === KEY CONCEPT ===
-HEADING: The provision of information: section 11's duties
+HEADING: What is a record?
 BODY:
-Section 11 provides the information duties, and the learner holds them as the clearance's information law.
+Many people think that a record is a stamped paper in a folder. The meaning in Act 891 is much wider. A **record** is any information kept in the normal course of business that has to do with a customs activity.
 
-Subsection (1): a person involved in a customs formality or control shall, at the Commissioner-General's request and within the specified time limit, provide the requisite documents and information in an appropriate form, and any other assistance necessary for the completion of the formalities or controls. Subsection (2): the person providing information is responsible for its accuracy and completeness, the authenticity of the documents provided, and the compliance with the procedure's requirements. Subsection (3): the information provided by an agent binds the agent to the same obligations.
+So these are all records:
 
-Subsections (4) to (6) state the confidentiality's two directions: the Authority treats the received information as confidential, protected by official secrecy; the Authority does not disclose the received information without the provider's written permission, except as the law provides; and the Authority may communicate the confidential information to another customs authority under an international agreement ensuring adequate data protection.
+- declarations, invoices and packing lists;
+- contracts and purchase orders;
+- emails and letters;
+- bank payments, accounts and stock books;
+- an electronic file that was never printed.
 
-The learner's discipline: the information's duties are the provision's — provide at the request, answer for the accuracy, and the confidentiality runs both ways.
+Section 9 says who must keep them. The list includes the **owner**, the **importer**, the **consignee** and the **exporter**. It also covers people who store or carry goods under bond, and the **customs house agent**.
+
+Both the client and the agent have this duty. "My agent has the papers" isn't a complete answer from an importer. "I gave everything back to the client" isn't a complete answer from an agent.
+
+A message that says "Send the goods, I will pay the other half later" may look unimportant. In an audit, it may explain the whole price.
 
 === KEY CONCEPT ===
-HEADING: The post-clearance audit: section 7's machinery
+HEADING: Six years, but from when?
 BODY:
-Section 7 provides the PCA's machinery, and the provisions are the audit's frame.
+You have often read that records are kept for **six years**. The law gives a starting point for each case:
 
-Subsection (1): the Authority may conduct a post-clearance audit after the release of goods. Subsection (2): the Commissioner-General may select a person for the audit based on the person's risk profile, and authorise the audit for compliance measurement purposes in an appropriate area, or on any other persons directly or indirectly involved in the transactions. Subsection (3): the Authority may check the goods or the means of conveyance identified at the audit. Subsection (4): the Authority shall provide advance written notice of the audit, in the prescribed form. Subsection (5): the audited person may meet the auditors formally before the final report's preparation, and is entitled to receive a copy of the final report in the prescribed form. Subsections (6) and (7): the underpayment's notice where the audit finds additional duty; the excess's refund where the audit finds overpayment.
+| Rule | The six years begin |
+|---|---|
+| Section 9 of Act 891 | On the date of the activity that created the record |
+| Regulation 84, registered users | On the date when the declaration was filed |
+| Regulation 22, customs house agents | After the import or export of the goods |
 
-The machinery's disciplines: the audit's selection is the risk profile's; the notice is advance and written; the audited person meets the auditors and receives the report; and the audit's findings run both ways — the underpayment's notice and the excess's refund. The learner's reading: the PCA's machinery is the trader's protections as much as the Authority's powers.
+The dates are usually close together, but they aren't always the same. A safe habit is to count from the **last** of them.
+
+Suppose that a declaration was filed on 10 March 2026, and the last payment to the seller was made on 5 May 2026. If the whole file is kept until **after 5 May 2032**, both dates are covered.
+
+Records must be kept in their **original form**. An electronic record is allowed. If you want to store records in another way, the Commissioner-General must approve it.
+
+Don't throw a file away because the six years have ended if an audit, an objection or a court case about it is still open.
 
 === KEY CONCEPT ===
-HEADING: The audit trail: the file the PCA reads
+HEADING: An audit trail
 BODY:
-The PCA's reading is the trail the trader kept, and the trail's parts are the clearance's life in records.
+A child who walks through wet sand leaves footprints. You can follow them back to the place where the walk began. An **audit trail** works in the same way. It lets another person follow each number on a declaration back to its source.
 
-The declaration's particulars and their supporting file (section 14's documents — the invoice, the transport document, the packing list, the certificates); the correspondence with the agencies and the suppliers; the accounts and the financial data behind the values; the payments' evidence; and the amendments' and corrections' trail. Section 151's record definition carries the width, and the electronic record's definition carries the medium: the trail's electronic form is records like the paper's.
+Take the customs value. The trail may look like this:
 
-The learner's discipline: the audit trail is assembled as the clearance runs — the file that answers the PCA's questions is the file that was complete at the lodgement, verified before the statements were made, and retained for the audit window. The trail's completeness is the PCA's answer — and the PCA's machinery (section 7(5)'s meeting and report) is the trader's chance to walk the trail with the auditors.
+1. the CIF on the declaration;
+2. your calculation sheet;
+3. the invoice, the freight bill and the insurance paper;
+4. the contract or order;
+5. the bank transfer.
+
+If every step is there, the number can be defended. If step 5 shows a different amount, there is a question, and you should find it before the auditor does.
+
+Some decisions leave no document by themselves. Why was this HS code chosen? Who agreed that the goods were new? Write a short **file note** with the date, the question, the answer and the name of the person who gave it.
+
+Two lines written today are worth more than two pages remembered in three years.
 
 === KEY CONCEPT ===
-HEADING: The PCA's place in the risk framework
+HEADING: When Customs asks for information
 BODY:
-The PCA is the risk framework's post-clearance level — the deck's four levels' last: the pre-arrival's review of the advance data, the clearance's check of the selected goods and documents, the post-clearance's verification of the declarations and records, and the investigation's pursuit of the suspected offences. The intelligence supports the decisions across all four levels, and the PCA's targeting is the framework's: the traders and commodities with evidence of higher risk.
+Section 11 says that people involved in customs work must give the documents, information and help that the Commissioner-General asks for, **within the time given**.
 
-The PCA's place in the module's map: the risk decision's treatment whose subject outlives the goods — the goods are released, and the trail's records are the treatment's subject. The trader's section 9 duty is the treatment's preparation: the records kept are the audit's reading.
+The person who gives information is responsible for three things:
 
-The learner's discipline: the framework's four levels are the control's geography — and the PCA is the level whose subject is the past's records. The trader's prepared position is the trail's completeness, stated and retained.
+- it is **accurate and complete**;
+- the documents are **genuine**;
+- the rules of the procedure were followed.
+
+If an **agent** gives the information, the agent has the same duties. So read a client's document before you send it. Passing on a paper without looking at it isn't a neutral act.
+
+The section also protects the trader. Customs must treat the information as **confidential**. Normally it can't give it to others without written permission. There are exceptions, such as an agreement with a foreign customs authority.
+
+What if you need more time? Ask **before** the date, in writing, and explain what is missing. Silence looks like refusal.
+
+And answer the question that was asked. If Customs wants the invoice, send the invoice. Don't send 300 pages and hope that somebody finds it.
+
+=== KEY CONCEPT ===
+HEADING: Who is audited, and what they show
+BODY:
+Lesson 12.4 described the steps of a post-clearance audit. The Customs Regulations, 2016 add **why** somebody may be chosen:
+
+- by **random** selection;
+- because customs rules weren't followed;
+- because of **trade intelligence**, which means information about a trade or a trader;
+- to follow up a procedure that was left unfinished at a port.
+
+Random selection is on the list. So a notice isn't proof that something is wrong.
+
+The regulations also name documents to show:
+
+- the bill of lading or air waybill;
+- the bill of entry, which is the declaration;
+- the supplier's invoice;
+- the packing list;
+- any classification and valuation report, and other documents that Customs considers necessary.
+
+"Other documents" is an open door. Auditors often want to see the money and the stock, because these show what really happened.
+
+A good preparation is to choose one old shipment every few months and play the auditor yourself. Can you find the whole file in ten minutes? If you can't, you have learned something useful without paying for it.
 
 === WORKED EXAMPLE ===
-HEADING: The PCA's machinery walked on a trader's file
+HEADING: One hundred and forty extra blenders
 BODY:
-Step 1. The selection. The Commissioner-General selects a trader for a post-clearance audit based on the trader's risk profile — section 7(2)(a)'s selection — for the audit's compliance-measurement purpose in the trader's product area.
+**The situation.** Naa Densua sells blenders. She receives an audit notice. Before the meeting, her agent, Kofi, compares what came in with what went out.
 
-Step 2. The notice. The Authority provides advance written notice of the audit in the prescribed form — section 7(4)'s requirement. The trader's file's preparation begins: the records' assembly for the audit's window.
+**Step 1: Add the imports.** Three declarations show 400, 350 and 250 blenders. Total: **1,000**.
 
-Step 3. The audit's run. The auditors review the accounts, vouchers, declarations and commercial records — the deck's PCA practice — and check the goods or means of conveyance identified at the audit (section 7(3)). The trader's trail is the audit's reading: the declarations' particulars, the supporting file, the payments.
+**Step 2: Add the sales and the stock.** She sold 1,050, and 90 are still in the shop. Total: **1,140**.
 
-Step 4. The meeting. The trader meets the auditors formally before the final report's preparation — section 7(5)'s entitlement — and the trader's explanations are the audit's record before the report fixes it.
+**Step 3: Compare.** 1,140 − 1,000 = **140 more** than were declared.
 
-Step 5. The report and its outcomes. The trader receives the final report's copy (section 7(5)). Where the audit finds additional duty, the underpayment's notice issues (section 7(6)); where the audit finds overpayment, the excess is refunded (section 7(7)). The audit's findings run both ways — and the trader's file is the findings' test.
+**Step 4: Don't guess.** It could look as if 140 blenders were never declared. Kofi asks where else she buys.
 
-What does this example demonstrate? The PCA's machinery is the trader's protections as much as the Authority's powers — the notice, the meeting, the report's copy, and the findings' both-way consequences.
+**Step 5: Find the record.** In April, she bought 140 blenders from another importer in Accra. She has the receipt and the bank transfer.
 
-Key lesson: the audit's file is the trail the trader kept — and the PCA's machinery's every stage gives the trader the trail's reading before the outcome fixes.
+**Step 6: Add it to the file.** Kofi writes a short note and puts the two papers behind it.
+
+**What this shows.** The auditors would have made the same sum. The difference was honest, but only the **receipt** could prove it.
 
 === WORKED EXAMPLE ===
-HEADING: The information duties in an audit's request
+HEADING: Two files for the same question
 BODY:
-Step 1. The request. The Commissioner-General requests, under section 11(1), the trader's documents and information for a control — within the specified time limit, in the appropriate form, with the assistance necessary for the control's completion.
+**The situation.** Customs asks two agents about the value of machines that were cleared three years ago. In both cases, the declared freight was USD 900.
 
-Step 2. The provision's duties. The trader provides the documents — and section 11(2)'s responsibilities attach: the accuracy and completeness of the information, the authenticity of the documents, the compliance with the procedure's requirements. The agent's provision binds the agent (section 11(3)) — the agent's provision is the agent's responsibility.
+**Agent 1** finds the declaration and the invoice. The freight bill isn't there. "I think that the client told me on the phone," he says. The shipping line's bill, which Customs already has, shows USD 1,900.
 
-Step 3. The confidentiality's both ways. The Authority treats the received information as confidential — section 11(4)'s official secrecy — and does not disclose it without the provider's written permission (section 11(5)), except the international sharing under the adequate-protection agreements (section 11(6)).
+**Agent 2** opens her file. It holds the freight bill for USD 900 and a note: "12 May. Asked the client whether anything else was paid to the shipping line. Answer by email: no. Email printed, page 7."
 
-Step 4. The learner's discipline. The information's provision is the trader's responsibility statement — and the confidentiality's both-ways structure is the trader's protection: the Authority's secrecy is the provided information's protection.
+**Step 1: Compare the facts.** Agent 1 can't show where his number came from. Agent 2 can.
 
-What does this example demonstrate? Section 11's duties are the clearance's information law — the provision's request, the accuracy's responsibility, the confidentiality's both ways — and the PCA's reading runs on the provided information's accuracy.
+**Step 2: Compare the results.** Agent 1's client may have to pay more duty, and the agent has to explain himself. Agent 2 answers in one email.
 
-Key lesson: the information provided is the responsibility's statement — and the confidentiality's both-ways structure is the provision's protection of the provider.
+**Step 3: Find the real difference.** It wasn't intelligence or luck. It was one question and one note.
+
+**What this shows.** A good file protects the client. It also protects **you**.
 
 === IMPORTANT NOTE ===
-HEADING: The retention period: quoted from section 9, not remembered
+HEADING: Never repair an old file
 BODY:
-Section 9's retention period is the records' clock, and the learner's discipline is the period's quotation from the section's own text — the subsection's period stated with the section, per spec C4.1's rule for the statutory deadlines. The period's statement from memory is the period's guess — and the guessed period is the disposal's risk: the records disposed before the period's end are the duty's breach, and the records kept beyond it are the trader's unnecessary burden. The learner's file states the period with the section, and the client's retention schedule is the period's implementation — the schedule dated from the activity, the period's end diarised, and the disposal's evidence retained with the schedule's papers. The clock's discipline is the retention's: the period's end is the disposal's gate, and the gate's date is the file's.
+When an audit notice arrives, some people are tempted to write a missing letter and give it an old date. Don't. A false document is a much bigger problem than a missing one.
 
-=== IMPORTANT NOTE ===
-HEADING: The PCA's findings run both ways
-BODY:
-Section 7's machinery's findings run both ways — the underpayment's notice (subsection (6)) and the excess's refund (subsection (7)) — and the learner's reading of the PCA is the both-ways reading: the audit is not the trader's adversary's machinery; it is the liability's correction machinery, whose findings correct in both directions. The trader's prepared trail is the both-ways machinery's fairness: the trail that shows the overpayment is the trail whose refund section 7(7) provides, and the trail that shows the underpayment is the trader's early warning before the notice's interest runs. The learner's advice: the PCA's file is the trader's protection — the trail's completeness is the both-ways findings' fairness, and the file's retention is the fairness's condition. The both-ways reading is also the trader's incentive: the audit's correctness is the trader's interest, because the overpayment's refund is the trader's money.
+If something is missing, say so. Ask the seller, the bank or the shipping line for a copy, and write on it the date when you received it.
 
 === MCQ 1 ===
 QUESTION:
-Which option best states the record-keeping duty's holders and form under section 9?
+Which of these is a record under Act 891?
 
 POINTS: 1
 OPTIONS:
-1. Only the importer keeps records, in paper form only.
-2. Section 9(1): an owner, importer, consignee, exporter, entry filer or any other person required to keep records shall maintain the records in their original form, which includes the electronic form, unless the Commissioner-General approves an alternative method of storage — and section 9(2)(c) expressly includes the customs house agent among the persons producing records.
-3. Only licensed agents keep records, and only for their own declarations.
-4. The records' form is the trader's choice, with no approval machinery.
-CORRECT: 2
+1. Only a declaration with an official stamp
+2. Only a paper that Customs has asked to see
+3. An email about the price of imported goods
+4. A newspaper story about a new shipping line
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. Section 9(1) of Act 891 states the duty's holders and form: the owner, importer, consignee, exporter, entry filer or any other person required to keep records maintains the records in their original form, which includes the electronic form, unless the Commissioner-General approves an alternative storage method. Section 9(2)(c) expressly includes the agent — including the customs house agent — among the persons producing the records for examination, inspection and audit.
+The correct answer is Answer 3. A record is any information kept in the normal course of business that has to do with a customs activity.
 
-Answer 1 narrows the holders to the importer and the form to paper — the provision's list is wider, and the electronic form is expressly included. Answer 3 narrows the holders to the agents and their own declarations — the agents' records duty covers the agency's work. Answer 4 abandons the approval machinery — the alternative storage is the Commissioner-General's approval's subject.
-
-The takeaway: the records' duty is the clearance cast's — the owner through the agent — and the form is the original form including the electronic, with the alternative storage's approval machinery.
+Answers 1 and 2 are too narrow. Answer 4 isn't information about the trader's own business.
 
 === MCQ 2 ===
 QUESTION:
-Which option best states the PCA's machinery's protections for the audited trader, under section 7?
+A client gives an agent an invoice, and the agent sends it to Customs. Who is responsible for giving accurate information?
 
 POINTS: 1
 OPTIONS:
-1. The PCA's machinery gives the trader no protections; the audit is the Authority's unilateral review.
-2. The machinery's protections are section 7(4)'s advance written notice in the prescribed form, section 7(5)'s meeting with the auditors before the final report's preparation and the copy of the final report, and the findings' both-way consequences — the underpayment's notice (subsection (6)) and the excess's refund (subsection (7)).
-3. The machinery's only protection is the trader's right to refuse the audit.
-4. The machinery's protections are the trader's right to choose the auditors.
-CORRECT: 2
+1. The agent too, because section 11 also binds agents
+2. Nobody, because the invoice was made in another country
+3. Only the seller, because he typed and signed the invoice
+4. Only the officer, because he accepted it without a question
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. Section 7 of Act 891 states the PCA's machinery's protections in its own provisions: subsection (4) — the advance written notice of the audit in the prescribed form; subsection (5) — the audited person's formal meeting with the auditors before the final report's preparation, and the entitlement to the final report's copy in the prescribed form; subsections (6) and (7) — the findings' both-way consequences: the underpayment's notice where additional duty is found, and the excess's refund where overpayment is found.
+The correct answer is Answer 1. An agent who provides information has the same duties as the person he or she represents.
 
-Answer 1 abandons the protections the provisions state — the PCA's machinery is the trader's protections as much as the Authority's powers. Answer 3 invents a refusal right that the provision does not carry — the audit's protections are the notice, the meeting and the report, not a refusal. Answer 4 invents an auditor-choice right that no provision carries.
-
-The takeaway: the PCA's machinery's protections are the notice, the meeting, the report's copy, and the both-way findings — and the trader's prepared trail is the machinery's fairness' subject.
+Answers 2, 3 and 4 move the duty to somebody else, and the section doesn't allow this.
 
 === MCQ 3 ===
 QUESTION:
-A trader's agent provides information to the Authority during a control. Which option best states the agent's position under section 11?
+An auditor asks for a freight bill that can't be found. What is the best thing to do?
 
 POINTS: 1
 OPTIONS:
-1. The agent bears no responsibility: the information is the client's.
-2. Section 11(3) provides that the information provided by an agent binds the agent to the section's obligations — the accuracy and completeness of the information, the authenticity of the documents, and the compliance with the procedure's requirements — and section 11(4)-(5) provides the confidentiality's protection for the received information.
-3. The agent's responsibility is limited to the documents' delivery.
-4. The agent's responsibility ends when the declaration is lodged.
-CORRECT: 2
+1. Make a new bill and give it the old date.
+2. Wait and hope that the auditor will forget it.
+3. Send all other papers without a word about it.
+4. Say so, and ask the shipping line for a copy.
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. Section 11(3) of Act 891 provides that where information is provided by an agent of the person concerned, the agent is bound by the section's obligations — and the obligations are subsection (2)'s: the accuracy and completeness of the information, the authenticity of the documents provided, and the compliance with the procedure's requirements. Section 11(4)-(5) provides the confidentiality's protection: the Authority treats the received information as confidential and does not disclose it without the provider's written permission, except as the law provides.
+The correct answer is Answer 4. It is honest, and it may solve the problem.
 
-Answer 1 transfers the responsibility to the client; the agent's provision binds the agent. Answer 3 narrows the responsibility to delivery; the obligations are the accuracy's, the authenticity's and the compliance's. Answer 4 ends the responsibility at the lodgement; the information's duties run through the control's completion.
+Answer 1 creates a false document. Answers 2 and 3 hide the problem from the auditor.
 
-The takeaway: the agent's provision binds the agent to the section's obligations — the accuracy, the authenticity, the compliance — and the confidentiality protects the provided information both ways.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 7, 9 and 11, and section 151 for the meaning of "record". https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 13, 14, 22 and 84. File: gh-act-li-2016-2248-publication-document.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
 
-=== FACTS & SOURCES ===
-- The record-keeping duty and the records' subjects — ACT, s.9(1)-(3), quoted; the provision of information's duties and the confidentiality — ACT, s.11(1)-(7), quoted; the PCA's machinery — ACT, s.7(1)-(7), quoted.
-- Record, electronic record, declaration defined — ACT, s.151, quoted.
-- The PCA's practice — CPC-RISK deck, slide 15, quoted; the legal references (Act 891 ss.7(1)-(7), 9(6)) — CPC-RISK deck, slide 9, quoted.
-- The four control levels — CPC-RISK deck, slide 12, quoted.
-- The audit's practice detail reserved to lesson 14.1's scope here and Module 14's machinery; the retention period quoted from section 9's own text — spec C4.1 applied.
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Record: section 151. Who keeps records, original form and six years: section 9. Information, the agent's duties and confidentiality: section 11.
+- Reasons for selection: L.I. 2248, regulation 13. Documents to show: regulation 14, which lists the classification and valuation report. You told me that agents don't attach one, so the lesson says "any".
+- Agents' records: regulation 22. Registered users: regulation 84.
+- Keeping a file while a case is open, file notes and testing an old file are good practice, not rules read in the Act.
+- All people, companies and figures are fictional.
