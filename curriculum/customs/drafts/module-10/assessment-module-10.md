@@ -126,7 +126,7 @@ OPTIONS:
 4. Twelve months after the export
 CORRECT: 3
 EXPLANATION:
-The correct answer is Answer C. Section 104 gives ninety days from the date of release.
+The correct answer is Answer C. Section 104 gives ninety days from the date of release. In practice, file within thirty days to be safe.
 
 Answer A is the period for keeping records. Answer B belongs to uncleared goods. Answer D is the period for a drawback claim.
 

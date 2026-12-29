@@ -7,7 +7,7 @@ You believe that Customs is wrong. Being right isn't enough. You must also use t
 - Decide whether a problem needs a question, a ruling or an objection.
 - List the decisions to which a person may object.
 - Count the time limits for an objection and an appeal.
-- Explain why the duty is normally paid first.
+- Explain why a wrong assessment should be challenged before payment.
 - Choose the right way for seized goods and for a licence.
 
 === KEY CONCEPT ===
@@ -52,21 +52,20 @@ You may ask for more time, but you must ask in writing **before** the thirty day
 "The duty is too high" isn't a reason. "The value includes USD 1,500 for installation in Kumasi, which the invoice shows separately" is.
 
 === KEY CONCEPT ===
-HEADING: Pay first, argue later
+HEADING: Challenge the assessment before you pay
 BODY:
-This rule surprises many importers. For **import duties and taxes**, an objection isn't considered until the person has paid what is owed, **including the full amount in dispute**.
+Suppose that the duty assessed on the goods looks too high. **Don't pay yet.** In practice, this is the moment to appeal to Customs and ask for the assessment to be reviewed. You don't need to pay in order to ask.
 
-For other taxes, the law asks for thirty per cent of the disputed amount. Don't mix up the two rules.
+There are two possible results:
 
-The Commissioner-General **may** change or suspend this condition, for example in exchange for security. This is a decision for Customs and not a right of the importer. If the client can't pay, make this request early and explain why.
+- Customs agrees and **reduces** the duty. The client pays the new amount.
+- Customs **doesn't** reduce it. Then the client must pay in full to get the goods.
 
-What does it mean in practice?
+Why not pay first and argue later? Because getting money back is **another process**. The client must file for a refund, and in practice ten per cent **of the money due back** is kept as an **administrative charge**. Lesson 10.3 explained refunds.
 
-- The client needs **money** for the dispute, and not only an argument.
-- Paying doesn't mean that the client agrees. Say so clearly in the objection.
-- The other conditions for release still apply.
+The **formal objection** has a stricter rule. Under Act 915, an objection about import duties and taxes isn't considered until everything owed is paid, **including the full amount in dispute**. For other taxes, it is thirty per cent of the disputed amount. The Commissioner-General **may** change or suspend this condition, but that isn't a right of the importer.
 
-If the objection succeeds, the extra amount should come back. So keep the proof of payment with the objection, and not in another office.
+So use the time before payment well. And remember that the thirty days for an objection are already running.
 
 === KEY CONCEPT ===
 HEADING: From the answer to the appeal
@@ -120,23 +119,23 @@ BODY:
 **What this shows.** Yayra wrote three dates in her diary on the first day. The argument about the code was difficult. The dates were easy, but only because she counted them **in time**.
 
 === WORKED EXAMPLE ===
-HEADING: Is it worth it?
+HEADING: Before the money leaves
 BODY:
-**The situation.** Customs assesses GHS 48,000 on a shipment of shelves. Mrs Amoako believes that GHS 30,000 is correct. "I won't pay a pesewa until they agree," she says.
+**The situation.** Customs assesses GHS 48,000 on a shipment of shelves. Mrs Amoako believes that GHS 30,000 is correct. "Shall I pay now and ask for the rest later?" she asks.
 
 **Step 1: Find the amount in dispute.** 48,000 − 30,000 = **GHS 18,000**.
 
-**Step 2: Explain the rule.** For import duty, she must normally pay the full GHS 48,000 before her objection is considered.
+**Step 2: Don't pay yet.** If she pays GHS 48,000 and wins later, she must claim a refund. The charge would be 18,000 × 10% = GHS 1,800, so she would get back only **GHS 16,200**.
 
-**Step 3: Look at the cost of waiting.** The container costs her GHS 700 a day in storage and other charges. In 30 days, that is **GHS 21,000**. It is more than the amount in dispute.
+**Step 3: Appeal with evidence.** Her agent sends the maker's drawing and a photo of the label, and asks Customs to review the code.
 
-**Step 4: Look at the evidence.** She has the maker's drawing and a photo of the label. They support her code well.
+**Step 4: Watch the cost of waiting.** Storage and other charges are GHS 700 a day. Five days cost **GHS 3,500**, but thirty days cost **GHS 21,000**. That is more than the amount in dispute.
 
-**Step 5: Look ahead.** She will import the same shelves every three months. A ruling could settle the question for future shipments.
+**Step 5: Follow the answer.** If Customs accepts GHS 30,000, she pays that. If not, she must pay GHS 48,000 to take the shelves. She can still send a formal objection within the thirty days.
 
-**Step 6: Decide.** She pays, takes the shelves, objects within thirty days and asks for a ruling for the next order.
+**Step 6: Look ahead.** She imports the same shelves every three months. A ruling could settle the question for future shipments.
 
-**What this shows.** She didn't give up. She separated the **goods**, which can't wait, from the **argument**, which can.
+**What this shows.** The best time to question an assessment is **before** payment. But waiting costs money too, so the evidence must be ready on the first day.
 
 === IMPORTANT NOTE ===
 HEADING: Check the limits on the day
@@ -163,19 +162,19 @@ Sixty days (Answer 1) is the time for the answer to an objection. Six years (Ans
 
 === MCQ 2 ===
 QUESTION:
-What must an importer normally do before an objection about import duty is considered?
+A client believes that the duty assessed on his goods is too high. He hasn't paid yet. What is the best first step?
 
 POINTS: 1
 OPTIONS:
-1. Return the goods to the seller
-2. Pay thirty per cent of the disputed duty
-3. Take the case to a court in Accra
-4. Pay all of the duty, also the disputed part
+1. Pay in full, and ask for the difference later
+2. Leave the goods at the port until Customs calls
+3. Pay only the part that he believes is correct
+4. Ask Customs to review it before he pays
 CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 4. For import duties and taxes, the full disputed amount must normally be paid.
+The correct answer is Answer 4. Customs may reduce the duty. If it doesn't, he must pay in full.
 
-Answer 2 is the rule for other taxes. Answers 1 and 3 aren't conditions for an objection.
+Answer 1 leads to a refund claim, where an administrative charge is kept. Answer 2 only adds storage costs. Answer 3 doesn't release the goods.
 
 === MCQ 3 ===
 QUESTION:
@@ -201,6 +200,7 @@ Answers 2, 3 and 4 don't follow from the section.
 === FACTS & SOURCES (for the instructor, not shown to students) ===
 - Decisions that can be challenged: section 13(1). The procedure follows the general revenue law: section 13(4).
 - Thirty days, extension, full payment for import duties, thirty per cent for other taxes, and waiver: Act 915, section 42. Sixty days and the notice when no answer comes: section 43. Board and court: section 44, as replaced by Act 1029 (2020). Read in the version dated 2 April 2025 on AfricanLII.
+- Appealing an assessment before payment, paying in full if it isn't reduced, and the ten per cent administrative charge on a refund: current practice, from the instructor (29 December 2026): the charge is ten per cent of the money due back, both when an appeal succeeds after payment and when the client stops the clearance after paying. The ten per cent isn't in section 104 of Act 891 and wasn't found in L.I. 2248.
 - Review of a ruling: section 12(12). Seizure: section 124(6) to (9). Licence: L.I. 2248, regulation 32.
 - Act 891 gives thirty days for the review of a seizure decision but no period for going to court after it.
 - Dates: 4 May + 30 = 3 June. 28 May + 60 = 27 July. 20 July + 30 = 19 August.

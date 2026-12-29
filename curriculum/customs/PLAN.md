@@ -184,6 +184,10 @@ briefs are authored here from the curriculum document plus the source files.
       to end; the ethics' floor quoted (ss.11(1)-(7), 13, 140(3), 143) with the C4.4
       amounts ban held and the conduct instruments reserved to the planned
       legal-anchors fact sheet per C4.5/C4.7.
+- [x] Module tests, 15 × 12 — questions and answers checked against the lessons 2026-12-29;
+      two explanations corrected (modules 4 and 10).
+- [x] Final exam, 60 questions, one per lesson → `curriculum/customs/drafts/final-exam.md`
+      (2026-12-29). Check and rebuild with `curriculum/tools/final_exam.py customs`.
 - [x] Module assessments, 15 → one per module after its four lessons (15 of 15:
       assessments for M1–M15 complete)
 - [x] Fact-check and errata pass per module (complete 2026-11-19, M1–M15). M1:
@@ -229,8 +233,8 @@ briefs are authored here from the curriculum document plus the source files.
       November drafts described above. Each lesson now has a summary, objectives, 5 Key
       Concepts, 2 Worked Examples, an Important Note, 3 MCQs and resources. The Word
       builder now reads everything from the drafts and renders bold, lists and tables;
-      all 15 docx + pdf were rebuilt. `qa_customs.py` still checks the November format,
-      so it reports issues on the rewritten lessons.
+      all 15 docx + pdf were rebuilt. `qa_customs.py` checks this new format, and
+      all 75 files pass.
 
 - [x] Module 1 calibration set
 

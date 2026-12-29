@@ -226,4 +226,5 @@ The correct answer is Answer B.
 - Open each file with a coverage map: one line per question naming the
   lesson and the objective/term it tests, so the owner can see balance at a
   glance.
-- Do not write a final/programme examination unless the owner asks.
+- The final exam is `drafts/final-exam.md`, written at the owner's request
+  (2026-12-29). Check and rebuild it with `tools/final_exam.py logistics`.

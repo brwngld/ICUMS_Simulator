@@ -74,9 +74,16 @@ Section 104 allows a refund in several situations. The most common are:
 - **The goods were sent without the buyer's consent.**
 - **The goods were lost by accident** in a customs-controlled area or a warehouse.
 
-The time limit is short. A claim must be made within **ninety days** after the goods are released. When Customs finds that too much duty was paid, it has ninety days to give the money back.
+The time limit is short. A claim must be made within **ninety days** after the goods are released. That is the law, but file within **thirty days** to be safe. When Customs finds that too much duty was paid, it has ninety days to give the money back.
 
 Bring the prescribed form and evidence of the overpayment, such as the declaration, the tax bill, the receipt and the correct document. The regulations don't allow a claim for a single amount of GHS 50 or less.
+
+Don't expect all of the money back. In practice, ten per cent of the refund is kept as an **administrative charge**:
+
+- An appeal succeeds after payment: ten per cent of the **difference**.
+- The client pays and then stops the clearance: ten per cent of the **whole amount paid**.
+
+So if an assessment looks too high, question it **before** you pay. Lesson 14.3 shows how.
 
 The rule works in the other direction too. If Customs finds that too **little** was paid, it can ask for the difference. The person has thirty days to pay and fifteen days to appeal.
 
@@ -107,13 +114,15 @@ BODY:
 - Correct: 48,000 × 20% = GHS 9,600
 - Difference: **GHS 7,200**
 
-**Step 2: Check the other taxes.** VAT and the levies were also calculated on the wrong value, so the total refund will be larger.
+**Step 2: Check the other taxes.** VAT and the levies were also calculated on the wrong value, so the total overpayment is larger.
 
-**Step 3: Check the time.** Ninety days after 3 March is **1 June**. There is still time, but not a lot.
+**Step 3: Take off the administrative charge.** In practice, it is ten per cent of the refund. On the import duty alone, that is 7,200 × 10% = GHS 720, so GHS 7,200 − 720 = **GHS 6,480** comes back.
 
-**Step 4: Prepare the claim.** Ebo attaches the invoice, the declaration, the tax bill, the receipt and a letter that explains the mistake honestly.
+**Step 4: Check the time.** Ninety days after 3 March is **1 June**. There is still time, but not a lot.
 
-**What this shows.** The mistake took one second. Correcting it takes a complete file and a date in the calendar.
+**Step 5: Prepare the claim.** Ebo attaches the invoice, the declaration, the tax bill, the receipt and a letter that explains the mistake honestly.
+
+**What this shows.** The mistake took one second. Correcting it takes a complete file and a date in the calendar, and the client still loses the administrative charge.
 
 === WORKED EXAMPLE ===
 HEADING: Which relief fits?
@@ -190,7 +199,10 @@ Answer 1 forgets this. Answer 2 is wrong because the stay must be **at least** t
 
 === FACTS & SOURCES (for the instructor, not shown to students) ===
 - Removal articles: section 107. Abatement: section 105. Refund, ninety days, thirty days and fifteen days: section 104. Drawback, twelve months and what counts as export: section 106.
+- Ninety days to claim a refund, counted from release: section 104(10), and GRA's import duty refund page (read on 29 December 2026). https://gra.gov.gh/customs/import-duty-refund/
+- Filing within thirty days is cautious advice from the instructor's practice, not a limit found in Act 891 or L.I. 2248.
 - Form, evidence and the GHS 50 limit for refunds: L.I. 2248, regulation 159. Identity of goods for drawback: regulations 163 and 165.
+- Ten per cent administrative charge on refunds: current practice, from the instructor (29 December 2026): the charge is ten per cent of the money due back, both when an appeal succeeds after payment and when the client stops the clearance after paying. It isn't in section 104 of Act 891 and wasn't found in L.I. 2248.
 - Act 1083 repealed Parts A and B of the Third Schedule to Act 891 and kept the other exemptions in the Act.
 - Section 106 says "all or part" of the duty, so the drawback example shows the largest amount and not a promise.
 - All people and companies are fictional.

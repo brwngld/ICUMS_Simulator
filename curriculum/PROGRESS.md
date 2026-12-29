@@ -10,7 +10,7 @@ Structure (confirmed in DB and instructor portal): every course = 3 modules;
 every module = 4 lessons + 1 module assessment. Lesson requirements per the
 portal: 5 fixed sections per lesson and at least 1 knowledge-check question
 (we produce 3 per lesson). Platform supports module assessments (70% default
-pass) and a programme-wide final exam (NOT requested — do not create one).
+pass) and a programme-wide final exam (requested 2026-12-29: `drafts/final-exam.md`, 60 questions, one per lesson).
 
 Status legend: [ ] todo · [~] in progress · [x] done
 

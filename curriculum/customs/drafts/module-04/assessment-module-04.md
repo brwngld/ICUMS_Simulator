@@ -30,7 +30,7 @@ OPTIONS:
 4. On the day when the foreign buyer paid.
 CORRECT: 1
 EXPLANATION:
-The correct answer is Answer A. For goods leaving by road, the declaration must be passed **and** the goods must cross the border. Both were complete on Wednesday.
+The correct answer is Answer A. For goods leaving by road, the declaration must be passed and the goods must cross the border. Both were complete on Wednesday.
 
 Answer B is only the arrival at the border. Answer C is only the first of the two parts. Answer D is wrong because payment doesn't fix the date of export.
 
