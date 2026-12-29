@@ -149,7 +149,7 @@ HEADING: Don't promise what another office decides
 BODY:
 You may prepare a perfect application, but the decision belongs to the agency. Never tell a client, "The permit will be ready on Thursday." Say, "I applied on Monday, and I will check on Thursday."
 
-Never offer or accept money to make a decision come faster. Pay only official fees, through official channels, and keep the receipt. Lesson 14.3 returns to this subject.
+Never offer or accept money to make a decision come faster. Pay only official fees, through official channels, and keep the receipt. Lesson 15.1 returns to this subject.
 
 === MCQ 1 ===
 QUESTION:

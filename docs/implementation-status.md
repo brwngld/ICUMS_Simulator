@@ -15,7 +15,7 @@ The phase sections below describe what each phase delivered, corrected where lat
 | Guided practicals and demonstration studio | Working; a fresh recording from UCR to payment is the next check |
 | Instructor tools, including the customs desk | Working |
 | Logistics course content | 15 modules and 60 lessons loaded; programme still a draft |
-| Customs course content | Written as documents, not loaded; modules 1–12 rewritten in December 2026, modules 13–15 still the November drafts |
+| Customs course content | Written as documents, not loaded; all 15 modules rewritten in plain English in December 2026 |
 | Hosting | The VPS still uses SQLite. Moving it to PostgreSQL is planned; the settings and migration guide are in the repository |
 
 ## Phase 1 foundation
@@ -77,7 +77,7 @@ The phase sections below describe what each phase delivered, corrected where lat
 
 1. Record one full demonstration from UCR to payment in the demonstration studio, and fix what it shows.
 2. Build Post Entry, recordable in the studio from the start.
-3. Finish rewriting customs modules 13–15, then load the customs course and publish both programmes.
+3. Review the rewritten customs lessons, enter them through the Theory Builder, then publish both programmes.
 
 Subject-matter-expert validation of the adapted layouts and customs rules is still outstanding.
 

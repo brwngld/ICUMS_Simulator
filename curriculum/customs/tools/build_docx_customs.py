@@ -3,14 +3,14 @@
 Usage:  python curriculum/customs/tools/build_docx_customs.py 1 2 3 ...
 
 Reads:
-  curriculum/customs/lesson_briefs/module-NN/lesson-N.M.md   (titles, summaries, objectives, key terms)
-  curriculum/customs/drafts/module-NN/lesson-N.M.md          (teaching blocks + MCQs)
+  curriculum/customs/drafts/module-NN/lesson-N.M.md          (the whole lesson)
   curriculum/customs/drafts/module-NN/assessment-module-NN.md (module assessment, optional)
 
 Writes: curriculum/customs/docx/Course C - Module NN - <Module Title>.docx
 
 Adapted from curriculum/tools/build_docx.py (the approved Logistics pipeline),
-with the customs paths, module map and brief section names.
+with the customs paths and module map. The lessons were rewritten in December
+2026, so everything now comes from the drafts, not the November lesson briefs.
 """
 from __future__ import annotations
 
@@ -22,7 +22,6 @@ from docx import Document
 from docx.shared import Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]  # curriculum/customs
-BRIEFS = ROOT / "lesson_briefs"
 DRAFTS = ROOT / "drafts"
 OUT = ROOT / "docx"
 
@@ -118,7 +117,7 @@ def parse_mcq(payload: str):
 
 def parse_lesson_draft(path: Path):
     chunks = parse_blocks(path.read_text(encoding="utf-8"))
-    out = {"blocks": [], "mcqs": [], "facts": [], "proposed_terms": [], "title": None}
+    out = {"blocks": [], "mcqs": [], "facts": [], "title": "", "summary": "", "objectives": "", "resources": ""}
     for kind, payload in chunks:
         if kind in BLOCK_TYPES:
             heading, body = parse_teaching_block(payload)
@@ -127,9 +126,11 @@ def parse_lesson_draft(path: Path):
             out["mcqs"].append(payload)
         elif kind.startswith("FACTS"):
             out["facts"] = [ln.strip().lstrip("- ").strip() for ln in payload.splitlines() if ln.strip().startswith("-")]
-        elif "PROPOSED KEY TERMS" in kind:
-            out["proposed_terms"] = [ln.strip() for ln in payload.splitlines() if "::" in ln]
-    m = re.search(r"^#\s*(.+)$", path.read_text(encoding="utf-8"), re.M)
+        elif kind in ("SUMMARY", "OBJECTIVES"):
+            out[kind.lower()] = payload.strip()
+        elif kind.startswith("RESOURCES"):
+            out["resources"] = payload.strip()
+    m = re.search(r"^#\s*Lesson\s*[\d.]+:\s*(.+)$", path.read_text(encoding="utf-8"), re.M)
     if m:
         out["title"] = m.group(1).strip()
     return out
@@ -138,48 +139,87 @@ def parse_lesson_draft(path: Path):
 def parse_assessment(path: Path):
     text = path.read_text(encoding="utf-8")
     chunks = parse_blocks(text)
-    intro = text.split("===")[0].strip() if "===" in text else text.strip()
+    intro = re.sub(r"^#.*\n", "", text.split("===")[0]).strip()
     questions = []
     for kind, payload in chunks:
         if kind.startswith("ASSESSMENT Q"):
-            m = re.search(r"tests lesson\s*([\d.]+)", kind, re.I)
+            m = re.search(r"lesson\s*([\d.]+)", kind, re.I)
             q = parse_mcq(payload)
             q["lesson"] = m.group(1) if m else "?"
             questions.append(q)
     return intro, questions
 
 
-def section(text: str, name: str) -> str:
-    m = re.search(rf"^## {re.escape(name)}\s*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
-    return m.group(1).strip() if m else ""
+INLINE_RE = re.compile(r"(\*\*.+?\*\*|(?<!\*)\*[^*\s][^*]*\*(?!\*))")
+BULLET_RE = re.compile(r"^\s*-\s+(.*)$")
+NUMBER_RE = re.compile(r"^\s*(\d+\.)\s+(.*)$")
 
 
-def parse_brief(path: Path):
-    text = path.read_text(encoding="utf-8")
-    title = ""
-    m = re.search(r"^#\s*LESSON BRIEF\s*([\d.]+)\s*[—-]\s*(.+)$", text, re.M)
-    if m:
-        title = m.group(2).strip()
-    summary = section(text, "Summary") or section(text, "Summary (from curriculum)")
-    objectives = section(text, "Learning Objectives") or section(text, "Learning Objectives (from curriculum)")
-    key_terms = section(text, "Key Terms") or section(text, "Key Terms (from curriculum)")
-    return title, summary, objectives, key_terms
+def add_inline(p, text: str, bold=False):
+    """Write text into a paragraph, turning **bold** and *italic* into runs."""
+    for part in INLINE_RE.split(text):
+        if part.startswith("**") and part.endswith("**") and len(part) > 4:
+            p.add_run(part[2:-2]).bold = True
+        elif part.startswith("*") and part.endswith("*") and len(part) > 2:
+            p.add_run(part[1:-1]).italic = True
+        elif part:
+            p.add_run(part).bold = bold or None
 
 
-def add_body(doc, text: str, style=None):
-    for para in re.split(r"\n\s*\n", text):
-        para = para.strip()
-        if not para:
+def add_table(doc, lines):
+    rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in lines]
+    rows = [r for r in rows if not all(re.fullmatch(r":?-{2,}:?", c) for c in r)]
+    table = doc.add_table(rows=len(rows), cols=max(len(r) for r in rows), style="Table Grid")
+    for r_i, row in enumerate(rows):
+        for c_i, cell in enumerate(row):
+            add_inline(table.cell(r_i, c_i).paragraphs[0], cell, bold=r_i == 0)
+    doc.add_paragraph()
+
+
+def add_body(doc, text: str):
+    """Render a draft body: paragraphs, lists, quotes and tables."""
+    lines, i, p, kind = text.splitlines(), 0, None, None
+    while i < len(lines):
+        line = lines[i]
+        if line.lstrip().startswith("|"):
+            j = i
+            while j < len(lines) and lines[j].lstrip().startswith("|"):
+                j += 1
+            add_table(doc, lines[i:j])
+            i, p, kind = j, None, None
             continue
-        p = doc.add_paragraph(style=style)
-        for i, line in enumerate(para.splitlines()):
-            if i:
+        i += 1
+        bullet, number = BULLET_RE.match(line), NUMBER_RE.match(line)
+        if not line.strip() or line.strip() == ">":
+            p = None
+        elif bullet:
+            p, kind = doc.add_paragraph(style="List Bullet"), "list"
+            add_inline(p, bullet.group(1))
+        elif number:
+            # Typed numbers, because Word would carry one count through the file.
+            p, kind = doc.add_paragraph(), "list"
+            p.paragraph_format.left_indent = Pt(36)
+            p.paragraph_format.first_line_indent = Pt(-18)
+            p.paragraph_format.tab_stops.add_tab_stop(Pt(36))
+            add_inline(p, f"{number.group(1)}\t{number.group(2)}")
+        elif line.startswith(">"):
+            if p is not None and kind == "quote":
                 p.add_run().add_break()
-            p.add_run(line.strip())
-    return doc
+            else:
+                p, kind = doc.add_paragraph(), "quote"
+                p.paragraph_format.left_indent = Pt(24)
+            add_inline(p, line[1:].strip())
+        elif p is not None and kind == "text":
+            p.add_run().add_break()
+            add_inline(p, line.strip())
+        elif p is not None and kind == "list":
+            add_inline(p, " " + line.strip())
+        else:
+            p, kind = doc.add_paragraph(), "text"
+            add_inline(p, line.strip())
 
 
-def add_mcq(doc, idx: int, q: dict, label: str = "Practice Question"):
+def add_mcq(doc, idx: int, q: dict, label: str = "Practice Question", names: str = "1234"):
     if label:
         p = doc.add_paragraph()
         run = p.add_run(f"{label} {idx}")
@@ -187,10 +227,10 @@ def add_mcq(doc, idx: int, q: dict, label: str = "Practice Question"):
     add_body(doc, q["question"])
     for i, opt in enumerate(q["options"], 1):
         marker = " ✓" if i == q.get("correct") else ""
-        para = doc.add_paragraph(f"{i}. {opt}{marker}")
+        para = doc.add_paragraph(f"{names[i - 1]}. {opt}{marker}")
         para.paragraph_format.left_indent = Pt(18)
     cp = doc.add_paragraph()
-    r = cp.add_run(f"Correct answer: Answer {q.get('correct', '?')}")
+    r = cp.add_run(f"Correct answer: Answer {names[q['correct'] - 1]}")
     r.bold = True
     ep = doc.add_paragraph()
     er = ep.add_run("Explanation")
@@ -229,41 +269,17 @@ def build_module(n: int):
     n_questions = 0
     for lesson_idx in range(1, 5):
         lid = f"{n}.{lesson_idx}"
-        brief_path = BRIEFS / mdir / f"lesson-{lid}.md"
-        if not brief_path.exists():
-            continue
-        title, summary, objectives, key_terms = parse_brief(brief_path)
-
         draft_path = DRAFTS / mdir / f"lesson-{lid}.md"
         if not draft_path.exists():
             continue
         draft = parse_lesson_draft(draft_path)
         counts_total = (counts_total[0] + len(draft["blocks"]), counts_total[1] + len(draft["mcqs"]))
 
-        doc.add_heading(f"Lesson {lid} — {title}", 1)
-        if summary:
-            doc.add_heading("Summary", 2)
-            add_body(doc, summary)
-        if objectives:
-            doc.add_heading("Learning objectives", 2)
-            for ln in objectives.splitlines():
-                if ln.strip():
-                    doc.add_paragraph(ln.strip(), style="List Bullet")
-        if key_terms and "::" in key_terms:
-            doc.add_heading("Key terms", 2)
-            for ln in key_terms.splitlines():
-                if "::" in ln:
-                    term, definition = ln.split("::", 1)
-                    p = doc.add_paragraph()
-                    p.add_run(term.strip() + " — ").bold = True
-                    p.add_run(definition.strip())
-        elif draft["proposed_terms"]:
-            doc.add_heading("Key terms (PROPOSED — for your approval)", 2)
-            for ln in draft["proposed_terms"]:
-                term, definition = ln.split("::", 1)
-                p = doc.add_paragraph()
-                p.add_run(term.strip() + " — ").bold = True
-                p.add_run(definition.strip())
+        doc.add_heading(f"Lesson {lid} — {draft['title']}", 1)
+        doc.add_heading("Summary", 2)
+        add_body(doc, draft["summary"])
+        doc.add_heading("Learning objectives", 2)
+        add_body(doc, draft["objectives"])
 
         doc.add_heading("Teaching content", 2)
         for btype, heading, body in draft["blocks"]:
@@ -282,6 +298,10 @@ def build_module(n: int):
             for i, payload in enumerate(draft["mcqs"], 1):
                 add_mcq(doc, i, parse_mcq(payload))
 
+        if draft["resources"]:
+            doc.add_heading("Resources for students", 2)
+            add_body(doc, draft["resources"])
+
         if draft["facts"]:
             doc.add_heading("Fact-check appendix (audit notes — not for entry)", 3)
             for f in draft["facts"]:
@@ -299,13 +319,13 @@ def build_module(n: int):
         lr = lead.add_run("Enter via the instructor portal's Configure assessment step. "
                           "Green ticks mark correct answers — do not enter them; enter options as-is.")
         lr.italic = True
-        if intro and not intro.startswith("#"):
+        if intro:
             add_body(doc, intro)
         for i, q in enumerate(questions, 1):
             p = doc.add_paragraph()
             r = p.add_run(f"Question {i} (tests lesson {q.get('lesson', '?')})")
             r.bold = True
-            add_mcq(doc, i, q, label="")
+            add_mcq(doc, i, q, label="", names="ABCD")
 
     OUT.mkdir(exist_ok=True)
     course_no = course.split("—")[0].strip()
@@ -316,12 +336,15 @@ def build_module(n: int):
 
 def main():
     mods = [int(a) for a in sys.argv[1:]] or sorted(MODULES)
+    failed = False
     for n in mods:
         try:
             fname, (blocks, mcqs), aqs = build_module(n)
             print(f"Module {n:02d}: wrote {fname.name} ({blocks} blocks, {mcqs} lesson MCQs, {aqs} assessment questions)")
         except Exception as e:
+            failed = True
             print(f"Module {n:02d}: FAILED — {type(e).__name__}: {e}")
+    sys.exit(1 if failed else 0)
 
 
 if __name__ == "__main__":

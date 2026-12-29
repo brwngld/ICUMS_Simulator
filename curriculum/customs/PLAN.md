@@ -225,6 +225,13 @@ briefs are authored here from the curriculum document plus the source files.
       grey audit appendices. Content spot-checks on the sampled pages matched the
       Act (ss.3(2)(b), 6(1), 7, 14, 50, 75, 93, 95/96, 125).
 
+- [x] Plain-English rewrite of all 15 modules (complete 2026-12-29). It replaces the
+      November drafts described above. Each lesson now has a summary, objectives, 5 Key
+      Concepts, 2 Worked Examples, an Important Note, 3 MCQs and resources. The Word
+      builder now reads everything from the drafts and renders bold, lists and tables;
+      all 15 docx + pdf were rebuilt. `qa_customs.py` still checks the November format,
+      so it reports issues on the rewritten lessons.
+
 - [x] Module 1 calibration set
 
 ## Module 1 calibration set
