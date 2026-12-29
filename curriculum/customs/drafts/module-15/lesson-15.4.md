@@ -1,157 +1,218 @@
-=== KEY CONCEPT ===
-HEADING: The capstone's rule: no new facts, every step traced
-BODY:
-The capstone case's rule is the programme's discipline's culmination: no new facts are taught — every element traces to a lesson and a provision the programme has already taught. The case's steps run the programme's spine: the consignment's arrival (Module 1's concepts), the declaration's preparation (Module 5's rules), the classification's descent (Module 7's method), the valuation's build (Module 8's machinery), the origin's claim (Module 9's concepts), the agency's threads (Module 6's controls), the release's conditions (section 6(1)), and the file's retention (section 9's duty).
+# Lesson 15.4: End-to-end customs clearance capstone case
 
-The capstone's teaching: the programme's provisions applied to one consignment, end to end — and the case's file is the provisions' trail: every step named, every claim sourced, every figure labelled. The capstone's failure mode is the re-teaching: a step that needs a fact the programme has not taught is the step's error, not the programme's.
+=== SUMMARY ===
+This is the last lesson. There are no new rules in it. You will follow one container of electric kettles from the first phone call to the closed file, and use what you have learned in the whole course.
 
-The learner's deliverable: the case's file — the provisions' trail, the crossings' treatments, the threads' closures — and the file's completeness is the programme's completion's demonstration.
-
-=== KEY CONCEPT ===
-HEADING: The consignment's arrival and the declaration's preparation
-BODY:
-The case's consignment: a Ghanaian importer's container of mixed FMCG goods — food products, cosmetics, household chemicals — arriving at Tema from a foreign supplier. The case's opening: the consignment's identification (the bill of lading's consignment), the pre-entry lodged before arrival (section 50's entry prior to importation), the supporting file assembled (section 14's documents: the invoice, the transport document, the packing list, the agencies' registrations and permits).
-
-The opening's disciplines: the consignment's link to the reported goods (the linkage rule of Module 5); the declaration's particulars verified against the file (the Module 2 discipline); the agencies' threads opened (the FDA's registrations for the food and cosmetics, the GSA's requirements for the household chemicals).
-
-The learner's step: the arrival's provisions stated (s.16's obligations, s.17's report), the pre-entry's linkage confirmed, the supporting file's completeness checked — the case's first stage's trail stated and cited.
+=== OBJECTIVES ===
+- Plan a clearance before the goods are shipped.
+- Prepare a value and a full duty calculation.
+- Solve two problems in the right order.
+- Check the conditions for release and delivery.
+- Close a file that will survive an audit.
 
 === KEY CONCEPT ===
-HEADING: The classification and valuation applied
+HEADING: The first call
 BODY:
-The case's classification: the goods' descriptions run the Module 7 workflow — the candidate headings, the notes checked (Table 4's Chapter 2 note model), the GRI applied, the TSNs landed. Each classification's trail cited: the table, the heading, the TSN, the rules applied.
+It is 20 April. Mrs Ofosu sells kitchen goods in Kumasi. She wants to import **1,200 electric kettles** from a factory in China. She calls Edem, who works for a licensed agency.
 
-The case's valuation: the customs value built from the invoice — the FOB price, the transport additions (section 67(3)), the buyer-cost additions (section 67(4)), the conversion at the Bank of Ghana rate (section 69) — and the stack's rates read from the verified rows (Table 230's ceramic rows' model). Each figure labelled illustrative per the spec's rules.
+Edem doesn't talk about duty first. He does this:
 
-The learner's step: the classification's trail and the valuation's build stated and cited — the programme's Modules 7 and 8 applied to the case's goods, and the trails' citations are the case's evidence.
+1. **The client** (lesson 15.2). He asks for her company papers, her tax number and a letter of authority.
+2. **The goods** (lesson 7.3). He asks for a catalogue, the model number, the power and photos. They are new kettles, **model K17**.
+3. **The controls** (lessons 6.2 and 13.2). Kettles are electrical goods, so the GSA is interested. He sends the GSA a question about registration, certificates and tests.
+4. **The contract** (lesson 2.4). The price is FOB. She pays for the freight herself.
+
+He then writes to her: "Please don't ship until the GSA has answered."
+
+Notice what he has **not** done yet. He hasn't given her a date, and he hasn't guessed the duty.
 
 === KEY CONCEPT ===
-HEADING: The agencies' threads and the release's conditions
+HEADING: The papers arrive
 BODY:
-The case's agency threads: the food products' FDA registration evidenced; the cosmetics' FDA registration evidenced; the household chemicals' GSA conformity evidenced. The threads' evidence in the declaration's file, and the officer's check reading the threads against the goods.
+The GSA answers, and Mrs Ofosu registers. The factory gets a **Certificate of Conformity (CoC)**. The ship leaves, and the documents come by email.
 
-The release's conditions: section 6(1)'s checklist — the goods examined or exempted (the agency inspections' findings and the risk system's selection), no offence found, the required documents acquired (the agencies' evidence in the file), the stated conditions met. The release's assembly is the threads' closures' product: each thread's condition met, and the release's conditions met.
+Edem puts them side by side, as in lesson 2.2:
 
-The learner's step: the threads' closures stated and cited — the agencies' evidence's verification, the conditions' satisfaction — and the release's conditions' assembly is the case's release's trail.
+| | Invoice | Packing list | Bill of lading | CoC |
+|---|---|---|---|---|
+| Goods | Electric kettles | Electric kettles | Electric kettles | Electric kettles |
+| Quantity | 1,200 | 1,200 | 100 cartons | 1,200 |
+| Model | K17 | K17 | (not shown) | **K15** |
+
+100 cartons with 12 kettles in each make 1,200. This is correct.
+
+But the CoC names another **model**. Is it a typing mistake, or a certificate for other goods? Edem doesn't know. A certificate for K15 proves nothing about K17.
+
+He finds something else in Mrs Ofosu's emails: "I also paid the factory USD 240 for stronger export boxes." The invoice doesn't show this amount.
+
+So there are **two threads**: a certificate and a value. He writes both in his case map.
 
 === KEY CONCEPT ===
-HEADING: The file's retention and the capstone's closing
+HEADING: The value
 BODY:
-The case's closing: the goods released, the file retained — the trail's records kept for the audit window (section 9's duty), the trail's completeness maintained (the Module 2 discipline's file), and the capstone's closing statement: the consignment's file is the programme's completion's demonstration.
+**Classification.** Edem follows the method from module 7. The tariff book names kettles under heading 85.16, in line **8516.79.10.00**. The import duty is 20%, and VAT is 15%.
 
-The closing's disciplines: the file's retention (section 9's period stated with the section); the file's completeness (the trail's cross-references); the capstone's closing's demonstration (the programme's provisions applied, the case's file complete). The learner's deliverable: the case's file — the programme's provisions' trail, the case's goods' story, the clearance's completion's demonstration.
+**Value.** From lesson 8.2, he knows that export **packing** belongs to the customs value, also when it is billed separately.
 
-The capstone's closing: the programme's completion is the case's file's completeness — the provisions' trail stated, the goods' story told, the clearance's completion demonstrated. The learner's reading: the file is the programme's demonstration — and the programme's completion is the file's completeness's product.
+| Part | USD |
+|---|---|
+| Kettles: 1,200 × 8.00 | 9,600.00 |
+| Export packing | 240.00 |
+| **FOB value** | **9,840.00** |
+| Freight | 1,160.00 |
+| Insurance: 11,000 × 0.875% | 96.25 |
+| **CIF** | **11,096.25** |
+
+With an example rate of **GHS 12** to the dollar:
+
+- FOB: 9,840.00 × 12 = **GHS 118,080.00**
+- CIF: 11,096.25 × 12 = **GHS 133,155.00**
+
+He writes a file note: "Packing USD 240 added. Source: client's email and bank transfer." He asks the factory for an invoice for the packing, so that the declaration has a proper document.
 
 === KEY CONCEPT ===
-HEADING: The capstone's complications: the case's tested threads
+HEADING: The bill
 BODY:
-The capstone's case includes the complications the programme's threads test: the restricted good's permit's delay (the agency thread's management, Module 6.4's discipline); the classification's uncertainty (the ruling's request, Module 7.3's machinery); the valuation's query (the additions' build's documentation, Module 8's trail). Each complication's resolution is the programme's machinery's application: the threads worked in parallel (Module 14.4's discipline), the instruments chosen by the moment, the file's trail extended.
+Edem uses the order from lesson 8.4:
 
-The complications' disciplines: the threads worked in parallel (the separate files, the owners named); the instruments chosen by the moment (the ruling's prospective, the objection's retrospective); the file's trail extended (the complications' papers). The learner's practice: the complications' resolutions stated and cited — the programme's machinery's application on the case's complications. The complications' resolutions' trail is the case's file's extension: each complication's resolution's paper filed with the case's papers, and the file's trail the complications' closures' evidence.
+| Charge | Base | GHS |
+|---|---|---|
+| Import duty, 20% | CIF | 26,631.00 |
+| VAT, 15% | CIF + duty = 159,786.00 | 23,967.90 |
+| NHIL, 2.5% | CIF + duty | 3,994.65 |
+| GETFund levy, 2.5% | CIF + duty | 3,994.65 |
+| Six levies and fees, 5.45% together | CIF | 7,256.95 |
+| Network charge, 0.4%, with its own VAT and levies | FOB | 566.79 |
+| Fixed fees | | 17.00 |
+| **Total** | | **66,428.94** |
+
+**Quick test.** The total should be about half of the CIF. 66,428.94 ÷ 133,155.00 is about 50%. Good.
+
+He sends the estimate with his assumptions: the code, the rate of the day and the documents that he has. He adds, "If the duty is paid late, there will be an interest charge."
+
+For these goods, it would be (26,631.00 + 23,967.90) ÷ 48 = **GHS 1,054.14**.
+
+Mrs Ofosu now knows how much money she needs, **before** the ship arrives.
+
+=== KEY CONCEPT ===
+HEADING: From arrival to delivery
+BODY:
+The ship finishes unloading on **Monday, 1 June**. The last day for the declaration is the seventh working day: **Wednesday, 10 June**. (We assume that there are no public holidays.) Edem files on 2 June.
+
+- **3 June.** The GSA has questions, and Customs selects the container for a physical examination. Edem tells the client that selection isn't an accusation (lesson 12.1).
+- **5 June.** The container is opened. Customs and the GSA inspect together. The count is 1,200, and the model is K17.
+- **8 June.** Mrs Ofosu pays the duty.
+- **9 June.** The GSA agrees. Customs **releases** the goods.
+
+Edem checks the four points of section 6: no offence, documents complete, permits obtained, duty paid.
+
+But **release isn't delivery** (lesson 3.4). He confirms the shipping line's and the terminal's charges, and only then books the truck. On 11 June, the kettles leave the port. The empty container goes back in time.
 
 === WORKED EXAMPLE ===
-HEADING: The capstone case's trail: the consignment's file, end to end
+HEADING: The wrong model on the certificate
 BODY:
-Step 1. The opening's papers. The pre-entry lodged before arrival (section 50), the supporting file assembled (section 14's documents: the invoice, the bill of lading, the packing list, the agencies' registrations), the consignment's reference linking the declaration to the reported goods (Module 5's linkage rule).
+**The situation.** Go back to May. The ship is on the water, and the CoC says K15, not K17.
 
-Step 2. The classification's trail. The goods' descriptions run the Module 7 workflow: the candidate headings checked, the notes read (Table 230's ceramics, Table 4's meats), the GRI applied, the TSNs landed — each classification's trail cited to the table, the heading, the TSN.
+**Step 1: Don't change the paper.** One small correction in a PDF would be easy. It would also be a **false document**.
 
-Step 3. The valuation's build. The customs value built: the FOB invoice, the transport additions (section 67(3)), the buyer-cost additions (section 67(4)), the conversion at the Bank of Ghana rate (section 69) — the build's lines cited to the provisions and the row's rates.
+**Step 2: Ask the source.** Edem writes to the factory and to the body that issued the certificate. He sends the invoice and a photo of the label.
 
-Step 4. The agencies' closures. The FDA's registrations verified for the food and cosmetics; the GSA's conformity certificates verified for the household chemicals; the permits' evidence in the file — the threads' closures' evidence assembled.
+**Step 3: Get an answer.** The issuing body checks its test report. The kettles that were tested were K17, and the certificate had a typing mistake. It issues a **corrected certificate** with a new number.
 
-Step 5. The release and the file. The risk system exempts the goods from examination; no offence found; the documents acquired; the stated conditions met — section 6(1)'s release. The goods leave customs control into free circulation, and the file's trail is the clearance's completion's demonstration: the provisions' trail, the goods' story, the file's completeness.
+**Step 4: Keep both.** The old one stays in the file, with the emails that explain the change.
 
-What does this example demonstrate? The capstone's trail is the programme's provisions applied end to end — every step named, every claim sourced, the file's completeness the programme's demonstration.
+**Step 5: Prepare for "no".** What if K17 had never been tested? Then he would tell the client and ask the GSA at once what is possible. He has already written this in the case map.
 
-Key lesson: the capstone's file is the programme's completion's demonstration — and the file's completeness is the learner's deliverable.
+**What this shows.** The problem was solved on the ocean and not in the port. Three weeks earlier, it cost three emails. In Tema, it would have cost storage **every day**.
 
 === WORKED EXAMPLE ===
-HEADING: The capstone's complications: the tested threads' resolutions
+HEADING: Closing the file
 BODY:
-Step 1. The complication's identification. The case's complications are identified: one product's FDA registration is pending; one classification's heading is genuinely uncertain; the valuation's freight figure is queried by the officer.
+**The situation.** It is 15 June. Mrs Ofosu is happy, and Edem has a new client on the phone. He still has one hour of work on the kettles.
 
-Step 2. The registration's thread. The FDA registration's pending state: the goods' release waits for the registration's completion (the stated condition's satisfaction) — the thread's management per Module 6.4's discipline: the agency's process escalated, the thread's clock dated.
+**Step 1: Put the file in order.**
 
-Step 3. The classification's thread. The uncertain heading's resolution: the advance ruling requested (section 12(5)-(6)'s contents, Module 7.3's machinery) — the prospective certainty bought before the goods' declaration. The ruling's paper in the file.
+- Letter of authority and instructions
+- Invoice, packing invoice, packing list and bill of lading
+- Both certificates, and the emails
+- Calculation sheet with the rate and its date
+- Declaration, examination record, payment and release
 
-Step 4. The valuation's thread. The freight figure's query's resolution: the build's documentation submitted — the additions' provisions cited, the conversion's rate sourced, the build's transparency's evidence provided. The query's resolution's paper in the file.
+**Step 2: Test the trail.** He chooses one number: FOB USD 9,840. Declaration → calculation → two invoices → bank transfer. It works.
 
-Step 5. The complications' closures. The threads' closures assembled: the registration completed (the stated condition met), the ruling issued (the classification's certainty), the valuation confirmed (the build's transparency) — and the release's conditions assemble with the complications' closures.
+**Step 3: Write the date.** The last document is from 15 June 2026. The file must be kept until **after 15 June 2032**.
 
-What does this example demonstrate? The complications' resolutions are the programme's machinery's applications — the threads' parallel work, the instruments' sequence, the file's trail extended.
+**Step 4: Learn something.** The packing cost was found by accident, in an email. He adds a question to the agency's form for new shipments: "Did you pay the seller for anything that isn't on the invoice?"
 
-Key lesson: the complications test the programme's machinery — and the machinery's applications are the complications' resolutions, stated and cited.
+**Step 5: Help the client.** He sends her a copy of the file. She must keep records too.
+
+**What this shows.** A case ends when the **file** is complete, and not when the truck leaves.
 
 === IMPORTANT NOTE ===
-HEADING: The capstone's boundary: the programme's completion, not the practice's
+HEADING: What you take with you
 BODY:
-The capstone's case teaches the programme's provisions applied end to end — and the case's boundary is the programme's: the case's file is the provisions' trail, and the practice's detail (the screens, the systems, the portals) is the practical track's and the fact sheets'. The spec's C7 boundary applies where the case's steps touch the electronic environment: the steps' rules stated, the screens' detail deferred. The learner's discipline: the capstone's provisions are the programme's; the practice's detail is the fact sheets' and the practical track's — and the boundary is stated in the case's file. The boundary's discipline: the capstone's provisions are the programme's; the practice's detail is the fact sheets' and the practical track's — and the boundary is stated in the case's file. The boundary's statement is the capstone's honesty: the provisions' trail is the case's completeness, and the practice's detail is the boundary's statement — the two stated separately, and the client's questions placed on the boundary's map.
+The names, prices, dates and exchange rate in this case are invented. Rates, lists and laws change, and you should check them every time.
 
-=== IMPORTANT NOTE ===
-HEADING: The capstone's figures and parties: illustrative and generic
-BODY:
-The capstone's figures are illustrative per spec C4.3 (the money labelled), the rates labelled per C4.2 (illustrative of the structure), and the penalty amounts withheld per C4.4. The capstone's parties are generic per spec C5: the trader, the supplier, the agencies — no real company, no real officer, no real shipment. The case's realism is the facts' realism: the goods' descriptions, the provisions' applications, the complications' resolutions — stated and cited, with the figures and parties labelled and generic. The capstone's honesty is the labels' and the generic names' discipline: the figures and the parties labelled as what they are — the teaching's demonstration, not the client's actual figures and parties — and the labels' discipline is the programme's honesty's product.
+Some things don't change. Know your client. Describe the goods truthfully. Ask early. Count the days. Write it down. If you do these five things, you will be a person whom clients and Customs can trust.
 
 === MCQ 1 ===
 QUESTION:
-The capstone case's goods include a restricted product whose agency permit is pending. Which option best states the case's treatment of this complication?
+Why did Edem add USD 240 to the price of the kettles?
 
 POINTS: 1
 OPTIONS:
-1. The complication is ignored: the goods' release proceeds without the permit.
-2. The complication's resolution is the programme's machinery's application: the permit's thread's management (Module 6.4's discipline — the agency's process escalated, the thread's clock dated), and the release's stated condition waiting for the permit's completion — section 6(1)'s conjunctive conditions.
-3. The complication is resolved by the trader's promise of the permit's arrival.
-4. The complication is resolved by re-classifying the goods as unrestricted.
-CORRECT: 2
+1. Because a higher value gives a faster release
+2. Because the freight was missing on the invoice
+3. Because every invoice must be increased by 2.5%
+4. Because export packing is part of the customs value
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. The capstone's complications' rule: the complications' resolutions are the programme's machinery's applications. The permit's pending state is the agency thread's management — Module 6.4's discipline: the agency's process escalated, the thread's evidence assembled, the clock dated. The release's stated conditions include the agency's allowance — and the release waits for the permit's completion, because section 6(1)'s conditions are conjunctive.
+The correct answer is Answer 4. The buyer paid for the packing separately, so it had to be added.
 
-Answer 1 abandons the stated condition — the release's conjunctive conditions refuse the incomplete assembly. Answer 3 substitutes the trader's promise for the agency's evidence — the stated condition's satisfaction is the agency's allowance evidenced, not the trader's promise. Answer 4's re-classification is the false statement's risk: the goods' category is the goods' fact, and the re-classification to evade the condition is the offence machinery's subject.
-
-The takeaway: the complications' resolutions are the programme's machinery's applications — the threads' management, the conditions' satisfaction, and the release waiting for the last thread's closure.
+Answers 1 and 3 aren't rules. In Answer 2, freight is a different cost, which he added on its own line.
 
 === MCQ 2 ===
 QUESTION:
-The capstone case's classification step lands on a TSN whose heading is genuinely uncertain — the composition crosses two headings' terms. Which option best states the case's treatment of this complication?
+The CoC showed model K15, but the goods were model K17. What was the right action?
 
 POINTS: 1
 OPTIONS:
-1. The case ignores the uncertainty and declares the lower-duty row.
-2. The complication's resolution is the programme's machinery's application: the advance ruling requested under section 12(5)-(6) — the classification-grade description, the relevant facts, the prospective transaction — and the ruling's certainty bought before the goods' declaration, with the ruling's paper in the case's file.
-3. The complication is resolved by the officer's preference at the border.
-4. The complication is resolved by the competitor's TSN's adoption.
-CORRECT: 2
+1. To declare the goods as K15, as on the certificate
+2. To correct the number in the PDF and print it again
+3. To ask the body that issued it to check and correct it
+4. To say nothing until the GSA discovered the difference
+CORRECT: 3
 EXPLANATION:
-The correct answer is Answer 2. The capstone's complications' rule: the complications' resolutions are the programme's machinery's applications. The classification's uncertainty is the advance ruling's subject — section 12(5)-(6)'s contents (the relevant facts' statement, the classification-grade description) and Module 7.3's machinery (the ruling's request, the written ruling's issue, the ruling's binding on the stated facts). The ruling's paper is the case's file's extension — the complications' resolution's paper.
+The correct answer is Answer 3. Only the body that issued the certificate can correct it.
 
-Answer 1 declares the lower-duty row on an uncertain classification — the false statement's risk and the dispute's creation. Answer 3 substitutes the officer's preference for the rules' method — the classification's method is the GRI's, and the officer's preference is not the method. Answer 4 adopts the competitor's TSN without the trail — the competitor's classification is the competitor's goods' classification, and the trader's goods' classification is the trader's trail's.
-
-The takeaway: the complications' resolutions are the programme's machinery's applications — the ruling's request for the uncertain classification, the ruling's paper in the case's file.
+Answer 1 is a false declaration, and Answer 2 is a false document. Answer 4 moves the problem to the port, where every day costs money.
 
 === MCQ 3 ===
 QUESTION:
-The capstone case's file's completeness is the programme's completion's demonstration. Which option best states what the file's completeness contains?
+Customs has released the kettles. What must Edem still check before he books the truck?
 
 POINTS: 1
 OPTIONS:
-1. The file's completeness is the declaration's single page.
-2. The file's completeness is the programme's trail: the consignment's identification and linkage, the classification's trails cited to the tables, the valuation's build cited to the provisions and the rows, the agencies' evidence's closures, the release's conditions' assembly, and the retention's papers — the provisions' trail, the goods' story, the clearance's completion's demonstration.
-3. The file's completeness is the officer's examination's notes only.
-4. The file's completeness is the trader's opinion of the clearance's quality.
-CORRECT: 2
+1. That the shipping line's and terminal's charges are settled
+2. That the kettles have been sold to customers in Kumasi
+3. That a post-clearance audit of the client has finished
+4. That the six years for keeping the records have ended
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The capstone's closing block states the file's completeness: the consignment's identification and linkage (Module 5's rule), the classification's trails cited to the tables and the rules (Module 7's method), the valuation's build cited to the provisions and the rows (Module 8's machinery), the agencies' evidence's closures (Module 6's threads), the release's conditions' assembly (section 6(1)), and the retention's papers (section 9's duty). The file's completeness is the programme's completion's demonstration — the provisions' trail, the goods' story, the clearance's completion.
+The correct answer is Answer 1. Release by Customs and delivery by the terminal are two different steps.
 
-Answer 1 narrows the file to the declaration's page; the trail's completeness is the file's whole. Answer 3 narrows the file to the officer's notes; the trail's completeness is the provisions' trail. Answer 4 substitutes the trader's opinion for the trail's completeness — the file's completeness is the papers' completeness, not the opinion's.
+Answer 2 is the client's business. Answers 3 and 4 may come long after delivery.
 
-The takeaway: the capstone's file's completeness is the programme's trail — the consignment's identification, the classification's trails, the valuation's build, the agencies' closures, the release's conditions, and the retention's papers: the programme's completion's demonstration.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 6, 9, 49 and 67. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 82 to 90. File: gh-act-li-2016-2248-publication-document.pdf
+- Ghana Revenue Authority: Customs. https://gra.gov.gh/customs/
+- Ghana Standards Authority. https://gsa.gov.gh/
 
-=== FACTS & SOURCES ===
-- The capstone's provisions: the programme's lessons' provisions cited per step — ACT, ss.16, 17, 49, 50, 14, 6(1), 67(3)-(4), 69, 71-73, 74, 118(1), 6(1), 9 — each step's provision named in the trail.
-- The classification's trails cited to the workbook's tables — TARIFF, Tables 4, 230 (the verified rows).
-- The valuation's build cited to the additions' provisions and the conversion's rate — ACT, ss.67(3)-(4), 69.
-- The agencies' evidence cited to the decks — CPC-FDA and CPC-GSA decks, cited with slides.
-- The capstone's figures illustrative per spec C4.3 and labelled per C4.2; the parties generic per spec C5; the penalty amounts withheld per spec C4.4; the practice's detail deferred per spec C7.
-- Anti-repetition: the capstone's steps cite the programme's lessons — no lesson's content re-taught, every step's lesson named (spec §7 applied at the capstone's scale).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- The case uses rules from earlier lessons, which are named in the text. Declaration within seven working days: section 49. Release: section 6. Records: section 9. Packing: section 67.
+- Kettles, line 8516.79.10.00, duty 20% and VAT 15%: your tariff book. The other rates are those of lessons 8.3 and 8.4.
+- The levies line by line: 2,663.10 + 1,331.55 + 1,331.55 + 998.66 + 665.78 + 266.31 = 7,256.95. The network charge: 472.32 + 70.85 + 11.81 + 11.81 = 566.79.
+- The seven working days after Monday, 1 June 2026 are 2 to 5 and 8 to 10 June.
+- Whether the GSA tests kettles isn't stated. They aren't on the short high-risk list in lesson 6.2, so the lesson only says that Edem asks.
+- All people, companies, prices and the exchange rate are fictional.

@@ -1,157 +1,215 @@
-=== KEY CONCEPT ===
-HEADING: The due-diligence standard: the client and the goods known
-BODY:
-The agent's first duty is to know the client and the goods before declaring them: the advice built on unverified facts becomes the agent's false statement. The due-diligence standard is the profession's verification at the engagement's start — the client's identity and trade verified, the goods' description, composition and condition obtained from the source, and the procedure's fitness checked before the first declaration.
+# Lesson 15.2: Client due diligence, advisory work and evidence management
 
-The standard's discipline: the client's identity verified (who is the trader, what is the trade); the goods' classification-grade description obtained (section 12(6)(a)'s list applied at the engagement's start); the procedure's fitness checked (which regime the goods' destiny requires); and the engagement's authority documented (section 44's paper).
+=== SUMMARY ===
+Before you declare goods, you should know who the client is, what the goods are and why the price makes sense. This lesson shows how to check these things politely, how to give advice that people can use, and how to keep the proof.
 
-The learner's deliverable: the engagement's due-diligence file — the client's verification, the goods' description, the procedure's fitness — assembled before the first declaration, and the file's completeness is the engagement's defence.
-
-=== KEY CONCEPT ===
-HEADING: The advisory standard: the provision or the verified source
-BODY:
-The agent's advisory work's standard is the programme's anchoring discipline applied to the advice: the advice traces to a provision or a verified source — the Act's section, the deck's slide, the verified instrument's text — never to "it usually works". The standard's discipline: the advice's every claim carries its source, and the claim without its source is the advice's gap.
-
-The standard's practice: the client's question is answered by the provision's statement or the verified source's citation — the classification's advice citing the rules and the rows, the valuation's advice citing the additions and the bases, the origin's advice citing the concepts and the regimes. The advice's gap's rule: a less specific example beats a plausible falsehood (spec C4.10's rule), and a cut claim beats a wrong one.
-
-The learner's discipline: the advisory work's standard is the programme's discipline at the client's scale — and the learner's practice is the programme's practice, one client at a time.
+=== OBJECTIVES ===
+- Check a new client before the first declaration.
+- Ask questions that reveal a problem early.
+- Separate what you know from what you assume.
+- Write clear advice for a client.
+- Keep evidence that another person can understand.
 
 === KEY CONCEPT ===
-HEADING: Evidence management: the file's life
+HEADING: Know your client
 BODY:
-The evidence management's provisions are sections 9 and 11: the records' keeping (section 9's duty — the records maintained in their original form, including the electronic form, for the retention period the provision states) and the information's provision (section 11's duties — the documents and information provided at the Commissioner-General's request).
+A bank doesn't open an account for a person whom it can't identify. An agent should be just as careful. This careful checking is called **due diligence**.
 
-The evidence's discipline: the file's assembly at the clearance (the supporting documents verified before lodgement), the file's retention past the release (section 9's duty, for the audit window of section 7), and the file's production at the Authority's request (section 11's machinery). The evidence's life is the engagement's: the file that clears the goods is the file that answers the audit, the dispute and the client's questions.
+For a new client, find out:
 
-The learner's practice: the evidence's file is the engagement's spine — assembled at the start, verified at the lodgement, retained past the release, produced at the request. The file's completeness is the engagement's discipline's product.
+| Question | What can show it |
+|---|---|
+| **Who** are you? | Company papers, identity card, tax number |
+| **Who may sign** for you? | A letter from a director |
+| **What** do you do? | The type of business, a shop, a website |
+| **What** are you importing? | Order, catalogue, photos |
+| **Who pays**, and how much? | Contract, bank transfer |
+
+Do the answers fit together? A hairdresser who imports hair dryers makes sense. A hairdresser who imports 20 tonnes of chemicals may have a good reason, but you should hear it.
+
+Do this for old clients too, when something **changes**: a new product, a new country, a new person who gives the instructions.
+
+It isn't an insult. Say, "We ask everybody." And make sure that this is true.
 
 === KEY CONCEPT ===
-HEADING: The false statement's reach into the advisory work
+HEADING: Signs that you should slow down
 BODY:
-The advisory work's statements are the declarations' statements' sources: the advice that the goods classify here, that the value is this, that the origin is that — each statement is the declaration's particulars' basis. The false-statement definition's reach is the advisory work's: the advice's material errors become the declaration's material errors, and the advisor's responsibility is the declaration's responsibility's source.
+One strange detail may mean nothing. Several together mean that you should stop and ask. Examples are:
 
-The learner's discipline: the advisory work's statements are verified before they are advised — the classification's advice citing the rules and the rows (Module 7's trail), the valuation's advice citing the additions and the bases (Module 8's trail), the origin's advice citing the concepts and the regimes (Module 9's trail). The advice's trail is the declaration's trail's source — and the declaration's trail is the false statement's test.
+- the client is in a great hurry and becomes angry at a simple question;
+- nobody wants to give a name or an address;
+- the description is vague, and the client says, "You know how to write it";
+- the price is far below that of similar goods;
+- the person who pays has no connection with the buyer;
+- the client offers a fee that is much too high.
 
-The practice's discipline: the advisory work's statements are the programme's anchoring discipline at the client's scale: every claim sourced, every figure labelled, every threshold quoted from the instrument or withheld.
+What do you do then?
+
+1. **Ask** an open question: "Can you help me to understand the price?"
+2. **Check** the answer against a document.
+3. **Decide:** go on, ask for more, or refuse.
+
+You aren't a police officer, and you mustn't treat every client as a thief. But remember lesson 14.1. When you pass information to Customs, you are responsible for its accuracy too.
 
 === KEY CONCEPT ===
-HEADING: The engagement's authority: the scope's discipline
+HEADING: Good advice has a source
 BODY:
-The engagement's written authority (section 44) is the scope's discipline: the agent's work is the authority's work — the consignments cleared, the procedures selected, the disputes managed — and the work outside the authority's scope is the agent's own risk.
+Compare two answers to the question "Do I need a permit?"
 
-The scope's discipline: the authority document's terms are the engagement's terms — the client's instructions' statement — and the agent's work is checked against the scope before each act. The scope's exceedance is the agent's own act: the act the authority does not cover is the act the agent performs at the agent's risk.
+> "No, I don't think so. My last client didn't."
 
-The learner's practice: the authority's scope is read at the engagement's start and checked at each act — the consignment's clearance within the scope, the procedure's selection within the scope, the dispute's management within the scope. The scope's exceedance's discipline: the agent's advice to the client is the scope's expansion's request — the authority's amendment, not the act's performance outside it. The amendment's paper is the scope's expansion's evidence: the client's written instruction for the new consignment, the authority's paper amended, and the act performed within the amended scope — the amendment's trail the engagement's file's extension.
+> "The product is a food, so the FDA controls it. I checked its list on 6 May. You need product registration and then an import permit."
+
+The second answer has a **source** and a **date**. If the rule changes in August, everybody can see why the May advice was different.
+
+Good advice makes three things clear:
+
+- **What we know:** facts with a document behind them.
+- **What we assume:** for example, "if the exchange rate stays the same".
+- **What we don't know:** "The FDA hasn't told us how long the test will take."
+
+People often hide the third part, because they are afraid to look weak. In fact, clients trust an agent more when he or she says, "I don't know yet. I will ask, and I will tell you tomorrow."
+
+And know your limits. A difficult tax plan needs a tax adviser. A possible prosecution needs a lawyer.
 
 === KEY CONCEPT ===
-HEADING: The evidence's retention and the audit's preparation
+HEADING: Writing to a client
 BODY:
-The evidence's retention is the audit's preparation: the records kept for the audit window (section 7's machinery, section 9's duty), the trail's completeness maintained, and the audit's questions' answers ready before the audit's request.
+A client reads your message on a phone, between two meetings. Make it easy:
 
-The retention's discipline: the records kept — the declarations' trail, the supporting documents, the payments' evidence, the certificates — for the period the provision states. The completeness's discipline: the trail's parts assembled and cross-referenced (the Module 2 discipline at the engagement's scale). The preparation's discipline: the audit's questions' answers stated in the file before the audit's request — the trail's completeness is the audit's readiness.
+1. **The answer first.** "You can't ship yet."
+2. **The reason**, in one or two sentences.
+3. **What the client must do**, with a date.
+4. **What it may cost** if nothing happens.
 
-The learner's deliverable: the engagement's evidence file — the clearance's trail, the retention's schedule, the audit's readiness — and the file's completeness is the engagement's professional standard's product.
+Put important advice in **writing**. After a phone call, send a short message: "As we discussed today, please don't ship until the permit is ready."
+
+Avoid the special words of our work, or explain them. "Your BoE is on hold pending MDA clearance" is perfect for a colleague. For a client, write, "Customs can't release the goods until the FDA agrees."
+
+Never promise a **result** that isn't yours to give. You can promise what **you** will do: "I will send the papers before noon."
+
+=== KEY CONCEPT ===
+HEADING: Evidence that speaks for itself
+BODY:
+Imagine that you are ill for a month. Can a colleague open your file and understand the case without calling you? That is the test of good evidence.
+
+For each consignment, keep:
+
+- the client's **authority** and instructions;
+- the **documents**, in the version that you used;
+- your **questions** and the answers;
+- your **advice**, also the advice that the client didn't follow;
+- the declaration, payments and release.
+
+A few simple habits make the difference:
+
+- Give files clear **names**: "2026-05-12 invoice 884 corrected" is better than "scan3".
+- Keep the **old version** when a corrected one arrives, and write why it changed.
+- Never change an original.
+- Save phone messages outside the phone. Phones are lost.
+
+If the goods themselves are the question, evidence can also come from a test. Customs has its own **laboratory** and may take samples. For the client, a report from a recognised laboratory **before** shipment can prevent a long argument.
 
 === WORKED EXAMPLE ===
-HEADING: A new client's due diligence and first declaration
+HEADING: The uncle's electronics
 BODY:
-Step 1. The client's verification. A new client approaches the agent with a consignment of pumps. The agent verifies the client's identity and trade: the importer's registration, the trade's nature, the goods' source — the engagement's due-diligence file opened.
+**The situation.** A young man, Kwabena, wants to clear "electronics" for his uncle. He offers double the normal fee if it is finished this week.
 
-Step 2. The goods' description. The agent obtains the pumps' classification-grade description: the composition, the function, the physical form, the packing weight — section 12(6)(a)'s list applied at the engagement's start. The description's completeness is the classification's preparation.
+**Step 1: Notice the signs.** The description is vague, the fee is too high, and he is in a hurry. That is three.
 
-Step 3. The procedure's fitness. The goods' destiny is the Ghanaian market: the procedure is home use (section 74). The agent checks the goods' restrictions: none indicated. The procedure's fitness is confirmed.
+**Step 2: Ask politely.** Akosua, the agent, asks for the uncle's name, a letter of authority, the invoice and photos.
 
-Step 4. The authority documented. The client's written authority is obtained — section 44's paper: the engagement's scope (the pumps' clearance at the stated port), the client's instruction. The authority is filed with the engagement's file.
+**Step 3: Look at the answers.** The next day, the letter and the invoice arrive. The invoice says 150 **used** televisions. She sees no permit and nothing about their condition.
 
-Step 5. The first declaration. The declaration is lodged from the verified file: the particulars verified, the supporting documents assembled, the authority's scope checked. The first declaration is the engagement's discipline's product.
+**Step 4: Check the rules before going on.** She asks the responsible agencies whether these used goods may enter, and under which conditions.
 
-What does this example demonstrate? The engagement's due diligence is the first declaration's preparation: the client verified, the goods described, the procedure's fitness checked, the authority documented — the file assembled before the lodgement.
+**Step 5: Answer the client.** "I can't declare them yet. Here is the question that I have sent to the agency. My fee is the normal one."
 
-Key lesson: the due-diligence file is the engagement's defence — and the first declaration is the file's discipline's product.
+**What this shows.** She didn't accuse Kwabena. Perhaps he simply didn't know. But if she had said yes on the first day, **her** name would have been on the declaration.
 
 === WORKED EXAMPLE ===
-HEADING: An advisory statement's verification trail
+HEADING: Making a message better
 BODY:
-Step 1. The client's question. A client asks the agent whether the goods' classification is the row the competitor uses — the competitor's TSN is lower-duty. The agent's answer is the advisory work's test.
+**The situation.** Bright, a trainee, wants to send this message to a client:
 
-Step 2. The verification's run. The agent runs the classification's workflow on the goods: the classification-grade description (the composition, the function, the form), the candidate headings, the notes checked, the GRI applied, the TSN landed — the trail's steps cited to the workbook's tables and the verified GRI text.
+> "Good news!!! Your container will be out by Friday 100%. Duty is about 50k, just pay so that we move. No wahala."
 
-Step 3. The answer's statement. The agent's answer states the trail: the goods' classification is the row the trail lands on — the competitor's TSN is the competitor's goods' classification, and the goods' difference is the classification's difference. The answer's claim carries the trail's citations.
+**Step 1: Find the promise.** Friday depends on Customs, on the GSA and on the terminal. Bright can't promise it.
 
-Step 4. The declaration's basis. The client's declaration uses the agent's trail as the basis: the classification's particulars sourced from the trail, and the trail's citations are the declaration's defence.
+**Step 2: Find the unclear number.** What does "about 50k" include, and which exchange rate did he use?
 
-What does this example demonstrate? The advisory work's statements are verified before they are advised — the trail's citations are the advice's defence, and the declaration's trail is the advice's trail.
+**Step 3: Find what is missing.** The GSA hasn't inspected the goods yet.
 
-Key lesson: the advisory statement's trail is the declaration's trail's source — and the advice without the trail is the declaration without its defence.
+**Step 4: Write it again.**
+
+> "Your declaration has been accepted. Two steps are still open: the GSA's inspection, planned for Wednesday, and payment. We estimate duty and taxes at GHS 51,300, at today's rate of 12.00. Please pay by Tuesday noon. If the GSA agrees on Wednesday, we hope to deliver on Friday."
+
+**What this shows.** The new message is longer, but the client now knows what is **done**, what is **open** and what **he** must do.
 
 === IMPORTANT NOTE ===
-HEADING: The scope's exceedance: the agent's own risk
+HEADING: You may say no
 BODY:
-The engagement's written authority (section 44) is the scope's discipline: the agent's work outside the authority's scope is the agent's own act — the act the authority does not cover, performed at the agent's risk. The learner's practice: the authority's scope is read at the engagement's start and checked at each act — the consignment's clearance within the scope, the procedure's selection within the scope, the dispute's management within the scope. The scope's exceedance's discipline: the agent's advice to the client is the scope's expansion's request — the authority's amendment, not the act's performance outside it. The amendment's paper is the scope's expansion's evidence: the client's written instruction for the new consignment, the authority's paper amended, and the act performed within the amended scope — the amendment's trail the engagement's file's extension. The authority's amendment is the scope's lawful expansion; the act's performance outside the scope is the agent's own risk.
+You don't have to accept every client. If somebody refuses to answer simple questions, or asks you to write something untrue, you can end the work.
 
-=== IMPORTANT NOTE ===
-HEADING: The advisory work's trail is the declaration's trail's source
-BODY:
-The advisory work's statements are the declarations' particulars' basis: the classification's advice, the valuation's advice, the origin's advice — each statement is the declaration's particulars' source, and the statement's verification is the declaration's verification's source. The learner's discipline: the advisory work's trail is the declaration's trail's source — the classification's cited steps, the valuation's sourced figures, the origin's evidenced concepts — and the declaration's trail cites the advisory work's trail. The trail's retention is the advisory work's evidence's body: the trails kept under the section 9 duty, and the trails' citations the advisory work's defence's papers. The trail's extension's discipline: the advisory trail's citations are the declaration's trail's citations — and the declaration's trail without the advisory trail's citations is the declaration's trail's gap.
+Do it politely and in writing. Give back the client's documents, and keep the copies that the law requires you to keep.
 
 === MCQ 1 ===
 QUESTION:
-A new client asks the agent to clear "some machinery" without providing a composition or function description. Which option best states the agent's professional response?
+What does due diligence mean when an agent gets a new client?
 
 POINTS: 1
 OPTIONS:
-1. The agent lodges the declaration with "machinery" as the description and corrects the particulars later.
-2. The agent obtains the classification-grade description first — section 12(6)(a)'s list applied at the engagement's start: the packing weight, the chemical analysis, the description, the dates, the name and brand, the physical description, the function, the composition, the components' characteristics — before the declaration is prepared.
-3. The agent lodges the declaration and requests a ruling after the goods' release.
-4. The agent refuses the engagement entirely, because the client cannot describe the goods.
+1. Clearing the goods on the same day
+2. Checking who the client is and what is imported
+3. Asking the client to pay the whole fee in advance
+4. Sending the client's papers to a competitor
 CORRECT: 2
 EXPLANATION:
-The correct answer is Answer 2. The lesson's due-diligence standard is the classification-grade description obtained at the engagement's start — section 12(6)(a)'s list is the statute's own template for the description the classification needs. The agent's professional response is the description's obtaining: the client's product's composition, function and form obtained from the manufacturer or the source, and the description's completeness is the classification's preparation.
+The correct answer is Answer 2. Careful checking comes before the first declaration.
 
-Answer 1 lodges the declaration on an incomplete description — the false statement's material-gap risk, and the classification's guess. Answer 3's post-release ruling is the wrong instrument: the ruling is prospective (section 12's definition), and the goods' release is past. Answer 4 abandons the engagement the due-diligence process could serve: the description's obtaining is the engagement's first work, and the refusal is the process's failure, not the client's.
-
-The takeaway: the engagement's due diligence is the classification-grade description's obtaining — the statute's own list applied at the start, before the declaration is prepared.
+Answers 1 and 3 are about speed and money. Answer 4 would break the duty of confidentiality.
 
 === MCQ 2 ===
 QUESTION:
-A client asks the agent to clear a consignment that is outside the engagement's written authority's scope. Which option best states the agent's professional response?
+Which statement is good advice to a client?
 
 POINTS: 1
 OPTIONS:
-1. The agent clears the consignment, because the client's instruction overrides the authority's scope.
-2. The agent requests the authority's amendment: the scope's expansion is the authority's amendment's subject — the client's written instruction for the new consignment obtained, the authority's paper amended — and the act's performance outside the scope is the agent's own risk.
-3. The agent clears the consignment and notes the scope's exceedance in the file.
-4. The agent clears the consignment because the agent's licence covers all customs business.
-CORRECT: 2
+1. "I am sure that nobody will ask for a permit."
+2. "Everybody does it this way, so it must be right."
+3. "Your goods will be released on Friday, I promise."
+4. "I checked the GSA's list today. A test is needed."
+CORRECT: 4
 EXPLANATION:
-The correct answer is Answer 2. The lesson's scope block states the discipline: the engagement's written authority (section 44) is the scope's discipline — the agent's work outside the authority's scope is the agent's own act, performed at the agent's risk. The scope's expansion's lawful route is the authority's amendment: the client's written instruction for the new consignment obtained, the authority's paper amended, and the act performed within the amended scope.
+The correct answer is Answer 4. It has a source and a date.
 
-Answer 1 substitutes the client's instruction for the authority's scope — the instruction is the authority's content, and the scope's exceedance is the agent's own act. Answer 3's note does not cure the exceedance — the act's lawfulness is the authority's scope, and the note records the breach. Answer 4 confuses the licence with the authority: the licence authorises the profession, and the authority authorises the engagement.
-
-The takeaway: the scope's expansion is the authority's amendment — and the act's performance outside the scope is the agent's own risk, stated in the discipline and avoided in the practice.
+Answers 1 and 2 have no source. Answer 3 promises a decision that belongs to somebody else.
 
 === MCQ 3 ===
 QUESTION:
-An agent advises a client that the goods' classification is "probably the lower-duty row" without running the classification's workflow. The client lodges on the advice, and the assessment finds a different row. Which option best states the agent's position?
+A client sends a corrected invoice. What should the agent do with the first one?
 
 POINTS: 1
 OPTIONS:
-1. The agent bears no responsibility: the assessment is the officer's, not the agent's.
-2. The agent's position is the advisory work's verification failure: the advisory statement ("probably the lower-duty row") was unverified — no trail, no citations — and the declaration's particulars sourced from the unverified advice are the false statement's risk; the advisory work's trail (Module 7's cited steps) is the verification the advice required.
-3. The agent's position is the client's: the client lodged the declaration.
-4. The agent's position is the licence's: the licence covers the advice's errors.
-CORRECT: 2
+1. Keep it, with a note that explains the change
+2. Destroy it, so that nobody can be confused
+3. Change its total to match the new invoice
+4. Send it to Customs without the corrected one
+CORRECT: 1
 EXPLANATION:
-The correct answer is Answer 2. The lesson's advisory-standard block states the discipline: the advisory work's statements are verified before they are advised — the classification's advice citing the rules and the rows (Module 7's trail). The scenario's advice — "probably the lower-duty row" — is the unverified statement whose material error became the declaration's material error: the false-statement definition's reach into the advisory work's statements.
+The correct answer is Answer 1. The old version and the note show what happened and why.
 
-Answer 1 transfers the responsibility to the officer's assessment; the advisory statement is the declaration's source, and the source's verification is the advisor's discipline. Answer 3 transfers it to the client's lodgement; the declaration's particulars sourced from the agent's advice are the agent's statements' extension. Answer 4 mistakes the licence for the advice's verification — the licence authorises the profession; the trail is the profession's discipline.
+Answer 2 destroys evidence. Answer 3 changes an original, and Answer 4 gives Customs information that is known to be wrong.
 
-The takeaway: the advisory statement's trail is the declaration's trail's source — and the advice without the trail is the declaration without its defence: the false statement's risk, at the advisory work's source.
+=== RESOURCES FOR STUDENTS ===
+- Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 9, 10, 11 and 44. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
+- Customs Regulations, 2016 (L.I. 2248). Regulations 22 and 28. File: gh-act-li-2016-2248-publication-document.pdf
+- Food and Drugs Authority. https://fdaghana.gov.gh/
+- Ghana Standards Authority. https://gsa.gov.gh/
 
-=== FACTS & SOURCES ===
-- The classification-grade description's list — ACT, s.12(6)(a), quoted.
-- The written authority's scope — ACT, s.44, quoted; the licence — ACT, s.43; customs business and agent defined — ACT, s.151.
-- The records' duty — ACT, s.9; the information's provision — ACT, s.11; the audit — ACT, s.7.
-- False statement defined — ACT, s.151, quoted.
-- The classification's trail — Module 7's cited steps; the valuation's trail — Module 8's; the origin's trail — Module 9's (spec §7 anti-repetition: cited, not re-taught).
-- The advisory work's statements' sourcing — spec C4.10 applied at the client's scale; the conduct's instruments reserved to the ghana-legal-anchors fact sheet (planned).
+=== FACTS & SOURCES (for the instructor, not shown to students) ===
+- Responsibility for information, also for agents: section 11(2) and (3). Records: section 9. Laboratory and samples: section 10. Written authority: section 44.
+- Due diligence before giving a client information: L.I. 2248, regulation 28(1)(f).
+- The table for new clients, the warning signs and the writing advice are good practice, not a list from the law.
+- The lesson doesn't say whether used televisions may enter, because this wasn't checked.
+- All people, companies, messages and figures are fictional.
