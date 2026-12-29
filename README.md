@@ -29,6 +29,7 @@ The theory courses, the practical simulator and the instructor tools are built a
 - [Implementation status](docs/implementation-status.md)
 - [Demonstration guide plan](docs/demonstration-guide-plan.md)
 - [Local development](docs/local-development.md)
+- [Course import and export](docs/course-import-export.md)
 - [VPS and PostgreSQL migration](docs/VPS_POSTGRESQL_MIGRATION.md)
 - [How to review the application](docs/how-to-review.md)
 - [Product rules and decisions](docs/product-rules.md)

@@ -1,13 +1,16 @@
 """The curriculum import: a complete draft, nothing published, nothing overwritten."""
+import json
 from io import StringIO
+from pathlib import Path
 
 import pytest
+from django.conf import settings
 from django.core.management import CommandError, call_command
 
 from assessments.models import Assessment
 from instructor_portal.views import _course_issues
 from learning.curriculum_drafts import DraftError, _question, to_html
-from learning.management.commands.import_curriculum import CUSTOMS, LOGISTICS
+from learning.management.commands.import_curriculum import CUSTOMS, LOGISTICS, LOGISTICS_FILE
 from learning.models import ContentBlock, Course, Lesson, Module, Resource
 from onboarding.models import Programme, ProgrammeVersion
 
@@ -67,6 +70,29 @@ def test_customs_import_builds_a_complete_unpublished_draft():
 
     with pytest.raises(CommandError, match="already has modules"):
         _run("customs")
+
+
+@pytest.mark.django_db
+def test_logistics_import_rebuilds_the_exported_course(tmp_path):
+    version = _course(LOGISTICS)
+    _run("logistics", "--dry-run")
+    assert not version.modules.exists() and not Course.objects.exists()
+
+    _run("logistics")
+    lessons = Lesson.objects.filter(module__programme_version=version)
+    assert (version.modules.count(), lessons.count()) == (15, 60)
+    assert _final(version).items.filter(source_module__isnull=False).count() == 105
+    assert _course_issues(version) == []
+    assert not version.modules.filter(is_published=True).exists() and not lessons.filter(is_published=True).exists()
+
+    # Exporting what was imported gives the same file, so nothing was lost.
+    copy = tmp_path / "copy.json"
+    call_command("export_curriculum", "logistics", output=str(copy), stdout=StringIO())
+    saved = Path(settings.BASE_DIR) / "curriculum" / LOGISTICS_FILE
+    assert json.loads(copy.read_text(encoding="utf-8")) == json.loads(saved.read_text(encoding="utf-8"))
+
+    with pytest.raises(CommandError, match="already has modules"):
+        _run("logistics")
 
 
 @pytest.mark.django_db

@@ -2,13 +2,18 @@
 
     manage.py import_curriculum customs --dry-run     check everything, save nothing
     manage.py import_curriculum customs               the whole customs course
-    manage.py import_curriculum logistics-final       only the logistics final questions
+    manage.py import_curriculum logistics             the whole logistics course
+    manage.py import_curriculum logistics-final       only the 60 extra logistics final questions
+
+``logistics`` loads the file that ``export_curriculum`` saves, which already
+has every final question, so ``logistics-final`` is not needed after it.
 
 Nothing is published and only a draft edition is ever changed. All of it is
-saved together, or none of it. ``customs`` refuses a course that already has
-modules, so it can't overwrite work; the final exam step skips questions the
-exam already has, so it is safe to run again.
+saved together, or none of it. ``customs`` and ``logistics`` refuse a course
+that already has modules, so they can't overwrite work; the final exam step
+skips questions the exam already has, so it is safe to run again.
 """
+import json
 from pathlib import Path
 
 from django.conf import settings
@@ -25,6 +30,14 @@ from onboarding.models import Programme, ProgrammeVersion
 
 CUSTOMS = "Customs Clearance and Compliance"
 LOGISTICS = "Logistics and Supply Chain Management"
+LOGISTICS_FILE = "logistics-course.json"
+
+# What export_curriculum saves besides the title, pass mark and questions.
+ASSESSMENT_FIELDS = ("maximum_attempts", "time_limit_minutes", "randomize_questions")
+PROGRAMME_FIELDS = ("description", "learning_outcomes", "overview_summary", "target_audience",
+                    "learning_approach", "estimated_weeks")
+# The settings the builder gives a new module's assessment.
+NEW_TEST = {"pass_percentage": 70, "maximum_attempts": 3, "time_limit_minutes": 30}
 
 # Titles and goals from "Customs Clearance Curriculum - with Courses.docx".
 CUSTOMS_LEVELS = (
@@ -64,10 +77,10 @@ def _same(text):
 
 
 class Command(BaseCommand):
-    help = "Load the customs course, or the logistics final exam questions, from curriculum/ into a draft."
+    help = "Load the customs course, the logistics course or the extra logistics final questions from curriculum/ into a draft."
 
     def add_arguments(self, parser):
-        parser.add_argument("what", choices=("customs", "logistics-final"))
+        parser.add_argument("what", choices=("customs", "logistics", "logistics-final"))
         parser.add_argument("--dry-run", action="store_true", help="Check everything and save nothing.")
 
     def handle(self, *args, **options):
@@ -76,8 +89,10 @@ class Command(BaseCommand):
             with transaction.atomic():
                 if options["what"] == "customs":
                     self._customs(root / "customs" / "drafts")
+                elif options["what"] == "logistics":
+                    self._logistics(root / LOGISTICS_FILE)
                 else:
-                    self._final(self._draft(LOGISTICS), root / "drafts" / "final-exam.md")
+                    self._final(self._draft(LOGISTICS), read_questions(root / "drafts" / "final-exam.md"))
                 if options["dry_run"]:
                     transaction.set_rollback(True)
         except (DraftError, OSError) as exc:
@@ -95,67 +110,108 @@ class Command(BaseCommand):
             raise CommandError(f"Expected one draft of “{name}” but found {len(versions)}. Create the draft in the Theory Builder first.")
         return versions[0]
 
-    def _customs(self, drafts):
-        version = self._draft(CUSTOMS)
+    def _empty_draft(self, name, in_between_levels):
+        """The course's draft, which must have no modules yet, and its level rows."""
+        version = self._draft(name)
         if version.modules.exists():
-            raise CommandError("The customs draft already has modules, so nothing was changed.")
-        # The curriculum has five levels, like the logistics course.
+            raise CommandError(f"The draft of “{name}” already has modules, so nothing was changed.")
         programme = version.programme
-        if not programme.use_in_between_levels:
-            programme.use_in_between_levels = True
+        if programme.use_in_between_levels != in_between_levels:
+            programme.use_in_between_levels = in_between_levels
             programme.save(update_fields=("use_in_between_levels",))
-        levels = {row.difficulty: row for row in ensure_levels(version)}
+        return version, {row.difficulty: row for row in ensure_levels(version)}
+
+    def _level(self, levels, key, title, goal):
+        if key not in levels:
+            raise CommandError(f"The course does not offer the level “{LABELS.get(key, key)}”. Set the course level to Advanced first.")
+        level = levels[key]
+        if level.title == LABELS[key]:  # keep a title someone has already written
+            level.title = title
+        level.description = level.description or goal
+        level.save(update_fields=("title", "description"))
+        return level
+
+    def _customs(self, drafts):
+        # The curriculum has five levels, like the logistics course.
+        version, levels = self._empty_draft(CUSTOMS, in_between_levels=True)
         descriptions = read_descriptions(drafts / "module-descriptions.md")
         files, number = [], 0
         for key, title, goal, module_titles in CUSTOMS_LEVELS:
-            if key not in levels:
-                raise CommandError(f"The customs course does not offer the level “{LABELS[key]}”. Set the course level to Advanced first.")
-            level = levels[key]
-            if level.title == LABELS[key]:  # keep a title someone has already written
-                level.title = title
-            level.description = level.description or goal
-            level.save(update_fields=("title", "description"))
+            level = self._level(levels, key, title, goal)
             for module_title in module_titles:
                 number += 1
                 if module_title not in descriptions:
                     raise DraftError(f"“{module_title}” has no description.")
-                files += self._module(
-                    version, level, number, module_title, descriptions[module_title], drafts / f"module-{number:02d}",
+                folder = drafts / f"module-{number:02d}"
+                lessons = [read_lesson(folder / f"lesson-{number}.{position}.md") for position in range(1, 5)]
+                files += [line for lesson in lessons for line in lesson["files"]]
+                self._module(
+                    version, level, number, module_title, descriptions[module_title], lessons,
+                    {"title": f"{module_title} assessment", **NEW_TEST},
+                    read_questions(folder / f"assessment-module-{number:02d}.md"),
                 )
-        self.stdout.write(f"{number} modules, {Lesson.objects.filter(module__programme_version=version).count()} lessons")
-        self._final(version, drafts / "final-exam.md")
+        self._report(version)
+        self._final(version, read_questions(drafts / "final-exam.md"))
         if files:
             self.stdout.write(f"{len(files)} resource lines name a file, which can't be attached to a lesson, so they were left out:")
             for line in sorted(set(line[line.index("(file:"):] for line in files)):
                 self.stdout.write(f"  {line}")
 
-    def _module(self, version, level, number, title, description, folder):
+    def _logistics(self, path):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            raise DraftError(f"{path.name} can't be read: {exc}") from exc
+        version, levels = self._empty_draft(LOGISTICS, data["in_between_levels"])
+        programme = version.programme
+        for field, value in data["details"].items():
+            if not getattr(programme, field):  # keep what someone has already written
+                setattr(programme, field, value)
+        programme.save(update_fields=tuple(data["details"]))
+        for key, level in data["levels"].items():
+            self._level(levels, key, level["title"], level["description"])
+        for number, module in enumerate(data["modules"], start=1):
+            test = dict(module["test"])
+            questions = test.pop("questions")
+            self._module(
+                version, levels[module["level"]], number, module["title"], module["description"],
+                module["lessons"], test, questions,
+            )
+        self._report(version)
+        final = dict(data["final"])
+        questions = final.pop("questions")
+        exam = _ensure_final_exam(version)
+        for field, value in final.items():
+            setattr(exam, field, value)
+        exam.save(update_fields=tuple(final))
+        self._final(version, questions)
+
+    def _report(self, version):
+        lessons = Lesson.objects.filter(module__programme_version=version).count()
+        self.stdout.write(f"{version.modules.count()} modules, {lessons} lessons")
+
+    def _module(self, version, level, number, title, description, lesson_drafts, test_settings, questions):
         module = Module.objects.create(
             programme_version=version, course=level, title=title, description=description,
             difficulty=level.difficulty, order=number,
             code=_unique_slug(Module, "code", title, programme_version=version),
         )
-        lessons, files = {}, []
-        for position in range(1, 5):
-            draft = read_lesson(folder / f"lesson-{number}.{position}.md")
-            lessons[position] = self._lesson(module, position, draft)
-            files += draft["files"]
-        # The same settings the builder gives a new module's assessment.
+        lessons = {
+            position: self._lesson(module, position, draft) for position, draft in enumerate(lesson_drafts, start=1)
+        }
         test = Assessment.objects.create(
-            programme_version=version, module=module, title=f"{title} assessment",
-            assessment_type=Assessment.Type.MODULE, pass_percentage=70, maximum_attempts=3, time_limit_minutes=30,
+            programme_version=version, module=module, assessment_type=Assessment.Type.MODULE, **test_settings,
         )
-        for question in read_questions(folder / f"assessment-module-{number:02d}.md"):
+        for question in questions:
             if question["module"] != number or question["lesson"] not in lessons:
                 raise DraftError(f"Module {number}: a test question names lesson {question['module']}.{question['lesson']}.")
             data = {**_form_data(question), "source_lesson": lessons[question["lesson"]].pk}
             _checked(AssessmentQuestionForm(data, assessment=test), question).save(test)
-        return files
 
     def _lesson(self, module, position, draft):
         lesson = Lesson(
             module=module, title=draft["title"], summary=draft["summary"], objectives=draft["objectives"],
-            order=position, slug=_unique_slug(Lesson, "slug", draft["title"][:80], module=module)[:80],
+            key_terms=draft.get("key_terms", ""), order=position, slug=_unique_slug(Lesson, "slug", draft["title"][:80], module=module)[:80],
         )
         lesson.save()
         blocks = [
@@ -172,7 +228,10 @@ class Command(BaseCommand):
                 AnswerOption.objects.create(
                     question_version=version, label=label, order=place, is_correct=str(option) == data["correct_position"],
                 )
-            LessonCheck.objects.create(lesson=lesson, after_block=blocks[0], question_version=version, order=order)
+            place = question.get("after_block", 0)
+            LessonCheck.objects.create(
+                lesson=lesson, after_block=None if place is None else blocks[place], question_version=version, order=order,
+            )
         for title, url in draft["resources"]:
             if len(title) > 180:
                 raise DraftError(f"{draft['title']}: a resource title is longer than 180 characters.")
@@ -180,14 +239,14 @@ class Command(BaseCommand):
             lesson.resources.add(resource)
         return lesson
 
-    def _final(self, version, path):
+    def _final(self, version, questions):
         exam = _ensure_final_exam(version)
         modules = {module.order: module for module in version.modules.all()}
         if len(modules) != version.modules.count():
             raise CommandError("Two modules have the same number, so the final exam questions can't be matched to them.")
         present = {_same(prompt) for prompt in exam.items.values_list("question_version__prompt", flat=True)}
         added = skipped = 0
-        for question in read_questions(path):
+        for question in questions:
             if question["module"] not in modules:
                 raise DraftError(f"The course has no module {question['module']}.")
             if _same(question["prompt"]) in present:
