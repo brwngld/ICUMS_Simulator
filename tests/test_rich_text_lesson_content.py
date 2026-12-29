@@ -399,3 +399,26 @@ def test_the_instructor_preview_pages_the_same_parts(client, long_lesson):
     assert _lesson_markup(learner_html), "the concepts part should render a content block"
 
 
+
+
+@pytest.mark.django_db
+def test_key_terms_show_only_on_the_first_step(client, course):
+    """Approved 2026-12-29: the list is not repeated on every step."""
+    lesson = course["lesson"]
+    lesson.objectives, lesson.key_terms = "Name the documents.", "Manifest :: A list of cargo."
+    lesson.save(update_fields=("objectives", "key_terms"))
+    for order, kind in enumerate(("text", "example", "notice"), start=1):
+        ContentBlock.objects.create(lesson=lesson, kind=kind, heading=f"Block {order}", body="Text.", order=order)
+
+    client.force_login(course["learner"])
+    for position, slug in enumerate(("objectives", "concepts", "example", "note", "practice")):
+        url = reverse("lesson-section", args=[course["module"].code, lesson.slug, slug])
+        response = client.get(url)
+        assert response.status_code == 200
+        assert ("A list of cargo." in response.content.decode()) == (position == 0), slug
+        client.post(url, {"action": "continue"})
+
+    client.force_login(course["instructor"])
+    for slug in ("objectives", "concepts", "example", "note"):
+        html = client.get(reverse("lesson-preview", args=[lesson.pk]), {"section": slug}).content.decode()
+        assert ("A list of cargo." in html) == (slug == "objectives"), slug

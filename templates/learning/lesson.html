@@ -147,7 +147,7 @@ completion button on submit (data-completion-form).
         {% endif %}
       {% endif %}
 
-      {% if key_terms %}
+      {% if key_terms and current_section.slug == "objectives" %}
         <section class="cd-block stack">
           <h3 class="h3">Key terms</h3>
           <div class="stack" style="gap:8px">
