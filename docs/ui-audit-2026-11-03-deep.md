@@ -232,6 +232,6 @@ yes, in whatever order you choose.
 
 ## Audit footprint (disclosure)
 
-New artifacts: `ui-audit-admin` superuser (password `UiAudit-2026`), two disclaimer acceptances
+New artifacts: `ui-audit-admin` superuser (password removed from this file on 2026-12-29), two disclaimer acceptances
 and audit-log rows created by the walkthrough. The browser session exercised read-only pages
 except the four logins/logouts and the earlier round's disclosed writes. Nothing committed.
