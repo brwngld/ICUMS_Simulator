@@ -190,7 +190,7 @@ CORRECT: 4
 EXPLANATION:
 The correct answer is Answer 4. Section 107 excludes motor vehicles, spare parts and building materials.
 
-Answer 1 forgets this. Answer 2 is wrong because the stay must be **at least** twelve months. Answer 3 is too narrow, because household goods can qualify.
+Answer 1 forgets this. Answer 2 is wrong because the stay must be at least twelve months. Answer 3 is too narrow, because household goods can qualify.
 
 === RESOURCES FOR STUDENTS ===
 - Customs Act, 2015 (Act 891): full text as passed in 2015. Sections 104 to 107. https://gra.gov.gh/wp-content/uploads/2023/08/Customs-Act-2015.pdf
