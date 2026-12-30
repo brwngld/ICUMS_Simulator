@@ -26,9 +26,10 @@ def student_group_added(sender, instance, action, reverse, model, pk_set, **kwar
 
 
 @receiver(post_save, sender="onboarding.Enrolment")
-def enrolled(sender, instance, created, **kwargs):
-    """A new enrolment gives the student their ID and tells them (2026-12-16)."""
-    if created:
+def enrolled(sender, instance, created, raw=False, **kwargs):
+    """A new enrolment gives the student their ID and tells them (2026-12-16).
+    Not when loaddata copies one (``raw``): its ID and notice are copied too."""
+    if created and not raw:
         from django.urls import reverse
 
         from .models import Notification
