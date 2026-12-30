@@ -104,7 +104,7 @@ Any member of the Instructor group can therefore view or mutate content created 
 **Severity:** High  
 **Status:** Remediated in the repository 2026-10-21; server switches apply at next deployment
 
-`deploy/nginx-customsclearancepractice.com.conf:1-13` listens only on port 80. `config/settings/vps.py:12-29` does not enable SSL redirection, secure session cookies, secure CSRF cookies or HSTS.
+`deploy/nginx-customstrainingsimulator.tech.conf:1-13` listens only on port 80. `config/settings/vps.py:12-29` does not enable SSL redirection, secure session cookies, secure CSRF cookies or HSTS.
 
 Django's deployment check confirmed warnings W004, W008, W012 and W016.
 
@@ -271,7 +271,7 @@ fixed, and what remains:
   `config/settings/vps.py` gains `SECURE_PROXY_SSL_HEADER`, and — behind a
   `DJANGO_HTTPS=1` environment switch — SSL redirect plus secure session/CSRF
   cookies; HSTS follows a separate `DJANGO_HSTS=1` switch so it can be enabled
-  after HTTPS is verified. `deploy/nginx-customsclearancepractice.com.conf`
+  after HTTPS is verified. `deploy/nginx-customstrainingsimulator.tech.conf`
   now terminates TLS on 443 and redirects port 80. On the server: run certbot,
   then start Django with `DJANGO_HTTPS=1` (and later `DJANGO_HSTS=1`).
 - **SEC-09 (fixed).** Django upgraded 5.2.17 → 5.2.18 and pinned in

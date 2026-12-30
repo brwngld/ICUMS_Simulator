@@ -78,7 +78,7 @@ hybrid 0008_journey_verification_evidence
 
 and the corresponding tables are absent (`sqlite_master` check). `docs/instructor-builder-consolidation-delivery-2026-10-29.md:16` records the same gap **D**. Consequence: the creation ledger, the unique active-claim constraint and journey evidence rows exist in code only; the local runtime cannot serve those paths. A stray root-level `db.sqlite3` also sits beside the real `local_data/db.sqlite3` ★ (?).
 
-The production/VPS database is not reachable from this machine: `production.py:18-32` reads four required env vars, none of which are set anywhere in the tree; `.env.example` points at `config.settings.vps` on `customsclearancepractice.com`, which still uses SQLite. No connection was attempted.
+The production/VPS database is not reachable from this machine: `production.py:18-32` reads four required env vars, none of which are set anywhere in the tree; `.env.example` points at `config.settings.vps` on `customstrainingsimulator.tech`, which still uses SQLite. No connection was attempted.
 
 ### 2.5 Data model relevant to training ○
 

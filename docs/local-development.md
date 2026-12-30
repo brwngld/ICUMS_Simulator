@@ -32,11 +32,11 @@ This mode is suitable for controlled use on the same computer. It deliberately r
 
 ## Chosen hosting domain
 
-`customsclearancepractice.com` has been set aside for the hosted deployment. When Phase 6 happens, point the DNS at the server, obtain the TLS certificate, and start the production server with:
+`customstrainingsimulator.tech` is the address of the hosted site. To set up a server for it, point the DNS at the server, obtain the TLS certificate, and start the production server with:
 
 ```text
-DJANGO_ALLOWED_HOSTS=customsclearancepractice.com,www.customsclearancepractice.com
-DJANGO_CSRF_TRUSTED_ORIGINS=https://customsclearancepractice.com
+DJANGO_ALLOWED_HOSTS=customstrainingsimulator.tech,www.customstrainingsimulator.tech
+DJANGO_CSRF_TRUSTED_ORIGINS=https://customstrainingsimulator.tech
 ```
 
 (the production settings already read these from the environment alongside the PostgreSQL and secret-key variables).

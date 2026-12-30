@@ -17,7 +17,7 @@ The theory courses, the practical simulator and the instructor tools are built a
 - Certificates are issued automatically after passing in V1. A policy setting can require instructor approval instead.
 - Initial learning and scenario content may be loaded by a developer or administrator.
 - Name shown in the application: **Customs Training Simulator**.
-- Chosen domain for hosting: **customsclearancepractice.com**.
+- Chosen domain for hosting: **customstrainingsimulator.tech**.
 
 ## Planning package
 
