@@ -263,7 +263,7 @@ def _is_levelled(module):
     return bool(course and course.is_published and course.difficulty in DIFFICULTY_LEVELS)
 
 
-def _course_cards(courses, cards_by_module, enrolment):
+def _course_cards(courses, cards_by_module, enrolment, open_levels=None):
     """Course cards for the roadmap: title, description, module count and progress."""
     cards = []
     for course in courses:
@@ -281,7 +281,7 @@ def _course_cards(courses, cards_by_module, enrolment):
             "percentage": round(completed_count / lesson_count * 100) if lesson_count else 0,
             "minutes": sum(item["minutes"] for item in owned),
             "completed": enrolment is not None and course_is_completed(enrolment, course),
-            "locked": enrolment is not None and not course_is_available(enrolment, course),
+            "locked": enrolment is not None and not course_is_available(enrolment, course, open_levels),
             "url": (
                 reverse("course-content-preview", args=[course.pk])
                 if enrolment is None
@@ -330,6 +330,8 @@ def roadmap_context(version, enrolment, course=None):
         ):
             best_attempts.setdefault(attempt.assessment_id, attempt)
 
+    all_levels = level_states(version, enrolment)
+    open_levels = {item["difficulty"] for item in all_levels if not item["locked"]}
     module_cards = []
     counts = {"completed": 0, "in_progress": 0, "not_started": 0}
     next_lesson = None
@@ -341,7 +343,7 @@ def roadmap_context(version, enrolment, course=None):
     for module in modules:
         lessons = list((module.lessons.all() if preview else module.lessons.filter(is_published=True)).order_by("order", "title"))
         unlocked = (
-            module_is_unlocked(enrolment, module) and not module_is_locked(enrolment, module)
+            module_is_unlocked(enrolment, module) and not module_is_locked(enrolment, module, open_levels)
             if enrolment else True
         )
         lesson_cards = []
@@ -422,7 +424,7 @@ def roadmap_context(version, enrolment, course=None):
 
     # Difficulty levels only structure the page once a course sits at one;
     # until then every module stays listed here, exactly as before.
-    levels = [] if course is not None else level_states(version, enrolment)
+    levels = [] if course is not None else all_levels
     show_levels = any(item["courses"] for item in levels)
     roadmap_levels = []
     if show_levels:
@@ -434,7 +436,7 @@ def roadmap_context(version, enrolment, course=None):
         for index, item in enumerate(levels):
             roadmap_levels.append({
                 **item,
-                "courses": _course_cards(item["courses"], cards_by_module, enrolment),
+                "courses": _course_cards(item["courses"], cards_by_module, enrolment, open_levels),
                 "expanded": index == current_index,
             })
     # Everything a learner can be shown: published modules inside a published

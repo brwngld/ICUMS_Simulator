@@ -549,3 +549,19 @@ def test_the_quiz_result_shows_the_score_and_what_was_missed(client, theory_setu
     html = client.get(second_url).content.decode()
     assert "Well done: 100%" in html and "2 of 2 correct." in html
     assert list(LessonCheckResponse.objects.filter(lesson_check=first).order_by("attempt_number").values_list("attempt_number", flat=True)) == [1, 2]
+
+
+@pytest.mark.django_db
+def test_practice_feedback_shows_once_beside_the_question(client, theory_setup):
+    lesson = theory_setup["lesson"]
+    check = LessonCheck.objects.create(lesson=lesson, after_block=lesson.blocks.get(), question_version=theory_setup["question"], order=1)
+    DisclaimerAcceptance.objects.create(user=theory_setup["user"], disclaimer=theory_setup["disclaimer"])
+    LessonProgress.objects.create(enrolment=theory_setup["enrolment"], lesson=lesson, last_position=4)
+    client.force_login(theory_setup["user"])
+    url = reverse("lesson-section", args=(theory_setup["module"].code, lesson.slug, "practice"))
+
+    page = client.post(url, {"action": "answer_check", "check_id": str(check.pk), "option": str(theory_setup["correct"].pk)}, follow=True)
+    html = page.content.decode()
+    assert html.count("Correct. ") == 1
+    assert html.index('id="feedback"') < html.index("Correct. ") < html.index("Check response")
+    assert "data-check-form" in html  # lesson-progress.js stops a second press

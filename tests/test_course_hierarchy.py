@@ -735,3 +735,28 @@ def test_roadmap_handles_sixty_modules_grouped_into_courses(client, db):
     response = client.get(reverse("course-overview", args=[first_course.code]))
     assert response.status_code == 200
     assert len(response.context["module_summaries"]) == 10
+
+
+@pytest.mark.django_db
+def test_a_page_works_out_the_open_levels_once_however_many_modules(client, db, monkeypatch):
+    """The side menu used to walk the whole level chain again for every module."""
+    from learning import services
+
+    _programme_row, version = _programme(db, code="speedy")
+    beginner = _course(version, 1, "beginner")
+    for index in range(1, 7):
+        _module(version, index, beginner)
+    later = _course(version, 2, "intermediate")
+    for index in range(7, 13):
+        _module(version, index, later)
+    user, _enrolment = _student(db, version)
+    client.force_login(user)
+    calls = []
+    real = services.level_states
+    monkeypatch.setattr(services, "level_states", lambda *args: calls.append(1) or real(*args))
+
+    module = version.modules.get(order=1)
+    lesson_url = reverse("lesson-detail", args=[module.code, module.lessons.get().slug])
+    assert client.get(lesson_url, follow=True).status_code == 200
+    # One for the page's own check and one for the menu, on each request followed.
+    assert 1 <= len(calls) <= 4

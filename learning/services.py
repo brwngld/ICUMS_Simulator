@@ -210,8 +210,11 @@ def unlocked_difficulties(version, enrolment):
     return {item["difficulty"] for item in level_states(version, enrolment) if item["state"] != "locked"}
 
 
-def course_is_available(enrolment, course):
+def course_is_available(enrolment, course, open_levels=None):
     """Backend gate: may this learner open this course right now?
+
+    A page checking many courses passes `open_levels` (unlocked_difficulties),
+    so the whole level chain is not worked out again for each one.
 
     Previews pass no enrolment and are never gated. A course with no
     difficulty sits outside the level chain, so it stays open.
@@ -222,7 +225,9 @@ def course_is_available(enrolment, course):
         return False
     if course.difficulty not in DIFFICULTY_LEVELS:
         return True
-    return course.difficulty in unlocked_difficulties(course.programme_version, enrolment)
+    if open_levels is None:
+        open_levels = unlocked_difficulties(course.programme_version, enrolment)
+    return course.difficulty in open_levels
 
 
 def module_is_available(enrolment, module):
@@ -233,12 +238,12 @@ def module_is_available(enrolment, module):
     return course is None or course.is_published
 
 
-def module_is_locked(enrolment, module):
+def module_is_locked(enrolment, module, open_levels=None):
     """True when the module's course is at a level this learner has not reached."""
     course = module.course
     if course is None or enrolment is None:
         return False
-    return not course_is_available(enrolment, course)
+    return not course_is_available(enrolment, course, open_levels)
 
 
 def locked_course_message(course):

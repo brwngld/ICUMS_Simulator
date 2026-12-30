@@ -12,6 +12,9 @@ resources, the refresher link and the module's lessons. lesson-progress.js disab
 completion button on submit (data-completion-form).
 {% endcomment %}
 
+{% comment %}The practice section shows its messages beside the question instead.{% endcomment %}
+{% block messages %}{% if current_section.slug != "practice" %}{{ block.super }}{% endif %}{% endblock %}
+
 {% block content %}
 <div class="cd cd-page cd-course cd-lesson-page">
 <main class="cd-page-body">
@@ -108,7 +111,7 @@ completion button on submit (data-completion-form).
               {% include "learning/_part_rail.html" with unit="Question" %}
               <div class="stack">
                 {% for check in part_units %}
-                  <form method="post" class="cd-block stack cd-check-form" id="check-{{ check.pk }}">
+                  <form method="post" class="cd-block stack cd-check-form" id="check-{{ check.pk }}" data-check-form>
                     {% csrf_token %}
                     <input type="hidden" name="action" value="answer_check">
                     <input type="hidden" name="check_id" value="{{ check.pk }}">
@@ -214,5 +217,5 @@ completion button on submit (data-completion-form).
   </div>
 </main>
 </div>
-<script src="{% static 'js/lesson-progress.js' %}?v=20261014-1"></script>
+<script src="{% static 'js/lesson-progress.js' %}?v=20261230-1"></script>
 {% endblock %}

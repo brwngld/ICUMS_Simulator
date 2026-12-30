@@ -13,7 +13,7 @@ from accounts.models import User
 from assessments.models import Question, TheoryAttempt
 from evaluations.models import PracticalEvaluation
 from learning.models import Lesson, Module
-from learning.services import module_is_locked
+from learning.services import module_is_locked, unlocked_difficulties
 from onboarding.models import Enrolment, Programme
 from onboarding.services import active_enrolments, programme_href, requested_enrolment
 from reports.models import Certificate
@@ -254,6 +254,16 @@ def _admin_navigation():
         ]
 
 
+def _open_levels(request, enrolment):
+    """The levels this learner can open, worked out once per request: every
+    page builds the student navigation twice."""
+    cached = getattr(request, "_nav_open_levels", None)
+    if cached is None or cached[0] != enrolment.pk:
+        cached = (enrolment.pk, unlocked_difficulties(enrolment.programme_version, enrolment))
+        request._nav_open_levels = cached
+    return cached[1]
+
+
 def _student_navigation(request):
     """The Student and Tutor/Instructor navigation — an independent copy for
     the student portal. Editing this list never affects the administrator
@@ -277,13 +287,15 @@ def _student_navigation(request):
         # lessons must not populate the global sidebar.
         modules = list(
             enrolment.programme_version.modules.filter(is_published=True)
+            .select_related("course")
             .prefetch_related("assessments")
             .order_by("order", "title")
         )
+        open_levels = _open_levels(request, enrolment)
         for index, module in enumerate(modules, start=1):
             # Skip anything the learner cannot open yet: a module inside a
             # draft course, or one still behind a difficulty level.
-            if module_is_locked(enrolment, module):
+            if module_is_locked(enrolment, module, open_levels):
                 continue
             assessment = module.assessments.filter(is_published=True).first()
             if assessment:
