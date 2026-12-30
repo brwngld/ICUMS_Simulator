@@ -1,0 +1,37 @@
+{% comment %}
+The Enrolments list, one row per student with their courses together (approved
+mock-up, 2026-12-30). Based on Unfold's admin/change_list_results.html; the
+grouping comes from onboarding.admin.StudentChangeList.
+{% endcomment %}
+{% if results %}
+    <style>
+        #result_list tr.same-student > * { border-top-color: transparent; }
+        #result_list td.student-cell { vertical-align: top; padding-top: 12px; }
+    </style>
+    <div class="{% if cl.search_fields or cl.has_filters %}rounded-default lg:rounded-t-none lg:rounded-b-default{% else %}lg:rounded-default{% endif %} overflow-x-auto scrollbar-default border border-base-200 shadow-xs dark:border-base-800 bg-white dark:bg-base-900">
+        <table id="result_list" class="result-list border-spacing-none border-separate w-full">
+            {% include 'unfold/helpers/change_list_headers.html' %}
+
+            {% for result in results %}
+                {% if result.instance.first_of_student %}<tbody class="relative {% cycle '' 'bg-base-50 dark:bg-white/[.02]' %}">{% endif %}
+                    <tr class="data-row relative{% if not result.instance.first_of_student %} same-student{% endif %}">
+                        {% for item in result %}
+                            {% if not forloop.first %}
+                                {{ item }}
+                            {% elif result.instance.first_of_student %}
+                                <td class="field-student_name student-cell border-t border-base-200 font-normal px-3 py-1.5 text-left dark:border-base-800" rowspan="{{ result.instance.student_courses }}">
+                                    <span class="text-important">{{ result.instance.student }}</span>
+                                    {% if result.instance.student_courses > 1 %}<span class="block text-subtle text-xs">{{ result.instance.student_courses }} courses</span>{% endif %}
+                                </td>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% include 'unfold/helpers/actions_row.html' with actions=actions_row instance_pk=result.instance.pk %}
+                    </tr>
+                {% if result.instance.last_of_student %}</tbody>{% endif %}
+            {% endfor %}
+        </table>
+    </div>
+{% else %}
+    {% include 'unfold/helpers/empty_results.html' %}
+{% endif %}
