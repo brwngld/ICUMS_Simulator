@@ -75,12 +75,11 @@ For customs, type `customs` instead of `logistics`.
 
 Get the latest code onto the server first, following the "Day-2 operations" and
 "Deploying new code" steps in [Local development](local-development.md). Create
-the empty courses in the live site's Theory Builder (step 1 above), then load
-the server's settings and run the imports:
+the empty courses in the live site's Theory Builder (step 1 above), then check
+both imports. Each can take a few minutes and shows nothing while it works:
 
 ```bash
 cd ~/ICUMS_Simulator
-set -a; source .env; set +a
 .venv/bin/python manage.py import_curriculum customs --dry-run
 .venv/bin/python manage.py import_curriculum logistics --dry-run
 ```
@@ -92,8 +91,9 @@ If both checks pass:
 .venv/bin/python manage.py import_curriculum logistics
 ```
 
-Don't skip the `source .env` line: without it the command doesn't use the
-server's settings. If the server is moving to PostgreSQL, finish the move first
+`manage.py` reads the server's settings from `.env` by itself. Don't load `.env`
+into the terminal with `source`: a password with symbols such as `&` or `$`
+would be printed on the screen. If the server is moving to PostgreSQL, finish the move first
 so the courses go into the new database.
 
 ## If it stops with a message

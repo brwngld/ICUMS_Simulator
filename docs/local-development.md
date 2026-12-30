@@ -65,11 +65,10 @@ Notes:
 - Back up by copying `local_data/db.sqlite3` (the backup_local_system command also works).
 - This module is temporary by design; the Phase 6 PostgreSQL gate supersedes it.
 
-Day-2 operations under systemd: the `icums` service reads `.env` itself, but your interactive shell does not. `manage.py` defaults to the dev settings, which use plain static storage — running `collectstatic` that way quietly copies un-hashed files and writes no `staticfiles.json`, and the site then 500s on every page because the manifest-storaged `{% static %}` lookups fail. Source the environment first, every time:
+Day-2 operations under systemd: the `icums` service and `manage.py` both read `.env` themselves, so `.env` must contain `DJANGO_SETTINGS_MODULE=config.settings.vps`. Without that line `manage.py` uses the dev settings, which use plain static storage — running `collectstatic` that way quietly copies un-hashed files and writes no `staticfiles.json`, and the site then 500s on every page because the manifest-storaged `{% static %}` lookups fail. Don't load `.env` into the terminal with `source`: a password with symbols such as `&` or `$` would be printed on the screen.
 
 ```bash
 cd ~/ICUMS_Simulator
-set -a; source .env; set +a
 .venv/bin/python manage.py collectstatic --noinput   # or migrate / shell / createsuperuser
 sudo systemctl restart icums
 ```
